@@ -44,7 +44,8 @@ python3 -m matterweave fluid --backend numpy --side 48 --workers 4 --steps 10
 ```
 
 The side length sets the number of sites per axis at fixed initial density.
-The command streams total energies as CSV. [Large-system runs and measurements](docs/large-systems.md)
+The command streams total energies as CSV. For periodic and final saves during longer runs,
+add `--checkpoint fluid.npz --checkpoint-every 50`. [Large-system runs and measurements](docs/large-systems.md)
 
 ## Working with the engine
 

@@ -26,35 +26,62 @@ def example(name, side=4):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("example", choices=("fluid", "chain"))
+    parser.add_argument("example", nargs="?", choices=("fluid", "chain"))
+    parser.add_argument("--resume", metavar="FILE", help="continue a NumPy checkpoint")
+    parser.add_argument("--checkpoint", metavar="FILE", help="write the final NumPy frame")
+    parser.add_argument("--checkpoint-every", type=int, metavar="N",
+                        help="also save completed steps divisible by N")
     parser.add_argument("--steps", type=int, default=20)
-    parser.add_argument("--dt", type=float, default=0.002)
-    parser.add_argument("--side", type=int, default=4, help="fluid lattice sites per axis")
-    parser.add_argument("--backend", choices=("python", "numpy"), default="python")
+    parser.add_argument("--dt", type=float)
+    parser.add_argument("--side", type=int, help="fluid lattice sites per axis")
+    parser.add_argument("--backend", choices=("python", "numpy"))
     parser.add_argument("--workers", type=int, default=1, help="NumPy force worker threads")
     args = parser.parse_args()
+    if (args.example is None) == (args.resume is None):
+        parser.error("choose an example or --resume FILE")
+    if args.resume and (args.side is not None or args.dt is not None):
+        parser.error("a restart uses the saved timestep and box")
+    if args.backend is None:
+        args.backend = "numpy" if args.resume else "python"
+    if (args.resume or args.checkpoint) and args.backend != "numpy":
+        parser.error("checkpoints require --backend numpy")
+    if args.checkpoint_every is not None and (not args.checkpoint or args.checkpoint_every < 1):
+        parser.error("--checkpoint-every requires a positive interval and --checkpoint FILE")
+    if args.dt is None:
+        args.dt = 0.002
+    if args.side is None:
+        args.side = 4
     if args.side < 4 or (args.example == "chain" and args.side != 4):
         parser.error("--side requires a fluid lattice with at least 4 sites per axis")
     if args.workers < 1 or (args.backend == "python" and args.workers != 1):
         parser.error("multiple workers require --backend numpy")
     if args.backend == "numpy":
-        if args.example != "fluid":
+        if args.example == "chain":
             parser.error("the NumPy backend supports the periodic fluid")
         try:
             import numpy as np
             from .array_md import periodic_lj
+            from .checkpoint import restart, save_checkpoint
         except ModuleNotFoundError as error:
             if error.name != "numpy":
                 raise
             parser.error("install the arrays extra with python3 -m pip install '.[arrays]'")
-        side = args.side
-        positions = 1.3 * np.indices((side,)*3).reshape(3, -1).T
-        rng = Random(42)
-        velocities = np.fromiter((rng.gauss(0., 0.8) for _ in range(positions.size)),
-                                 dtype=float, count=positions.size).reshape(-1, 3)
+        if args.resume:
+            frames = restart(args.resume, steps=args.steps, workers=args.workers)
+        else:
+            side = args.side
+            positions = 1.3 * np.indices((side,)*3).reshape(3, -1).T
+            rng = Random(42)
+            velocities = np.fromiter((rng.gauss(0., 0.8) for _ in range(positions.size)),
+                                     dtype=float, count=positions.size).reshape(-1, 3)
+            frames = periodic_lj(positions, velocities, (1.3 * side,)*3,
+                                 dt=args.dt, steps=args.steps, workers=args.workers)
         print("step,potential,kinetic,total")
-        for frame in periodic_lj(positions, velocities, (1.3 * side,)*3,
-                                 dt=args.dt, steps=args.steps, workers=args.workers):
+        for offset, frame in enumerate(frames):
+            if args.checkpoint and (offset == args.steps or
+                                    (offset and args.checkpoint_every and
+                                     frame.step % args.checkpoint_every == 0)):
+                save_checkpoint(args.checkpoint, frame)
             u, k = frame.potential_energy, frame.kinetic_energy
             print(f"{frame.step},{u:.12g},{k:.12g},{u+k:.12g}")
         return

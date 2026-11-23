@@ -12,6 +12,15 @@ from .potentials import HarmonicBonds, LennardJones
 
 
 @dataclass(frozen=True)
+class RunSettings:
+    box: np.ndarray
+    masses: np.ndarray
+    model: LennardJones
+    bonds: HarmonicBonds | None
+    dt: float
+
+
+@dataclass(frozen=True)
 class Frame:
     step: int
     positions: np.ndarray
@@ -19,6 +28,8 @@ class Frame:
     forces: np.ndarray
     potential_energy: float
     kinetic_energy: float
+    settings: RunSettings | None = None
+    neighbors_rebuilt: bool = False
 
 
 class _Bins:
@@ -52,7 +63,11 @@ class _Bins:
             keep = (owners[active] != other) & (np.einsum("ij,ij->i", delta, delta) < radius**2)
             rows.append(active[keep])
             partners.append(other[keep])
-        return np.concatenate(rows), np.concatenate(partners)
+        row, partner = np.concatenate(rows), np.concatenate(partners)
+        # A fresh build on restart must accumulate each owner's forces in the
+        # same order as a still-valid candidate list from an earlier step.
+        order = np.lexsort((partner, row))
+        return row[order], partner[order]
 
 
 def _block_force(positions, owners, pairs, box, model, shift):
@@ -88,7 +103,7 @@ def _bond_forces(x, box, bonds, endpoints, forces):
 
 
 def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
-                steps=20, workers=1, bonds: HarmonicBonds | None = None):
+                steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -120,6 +135,11 @@ def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
                              indices.min() < 0 or indices.max() >= len(x)):
             raise ValueError("bond endpoints must be particle row indices")
         endpoints = indices.astype(np.intp).reshape(-1, 2).T
+    if not isinstance(start_step, int) or start_step < 0:
+        raise ValueError("start_step must be a nonnegative integer")
+    box.flags.writeable = False
+    mass.flags.writeable = False
+    settings = RunSettings(box, mass, model, bonds, dt)
     mass = mass.reshape(-1, 1)
     block_size = min(1024, (len(x) + workers - 1) // workers)
     blocks = [np.arange(i, min(i + block_size, len(x))) for i in range(0, len(x), block_size)]
@@ -156,4 +176,4 @@ def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
             kinetic = 0.5 * np.sum(mass * v * v)
             for array in (x, v, forces):
                 array.flags.writeable = False
-            yield Frame(step, x, v, forces, energy, float(kinetic))
+            yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings, bool(rebuild))

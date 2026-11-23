@@ -1,0 +1,58 @@
+"""Versioned checkpoints for the periodic NumPy integrator."""
+
+import json
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+import numpy as np
+
+from .array_md import Frame, periodic_lj
+from .potentials import HarmonicBonds, LennardJones
+
+
+def save_checkpoint(path, frame: Frame):
+    """Atomically replace path with a completed frame, preserving full precision."""
+    settings = frame.settings
+    if settings is None:
+        raise ValueError("frame has no simulation settings")
+    model = settings.model
+    bonds = settings.bonds
+    metadata = {
+        "version": 1,
+        "step": frame.step,
+        "dt": float(settings.dt),
+        "model": {"epsilon": float(model.epsilon), "sigma": float(model.sigma),
+                  "cutoff": float(model.cutoff), "skin": float(model.skin), "search": model.search},
+        "bonds": None if bonds is None else {"stiffness": float(bonds.stiffness),
+                                             "length": float(bonds.length)},
+    }
+    path = Path(path)
+    temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
+    try:
+        with temp:
+            np.savez(temp, metadata=json.dumps(metadata), positions=frame.positions,
+                     velocities=frame.velocities, box=settings.box, masses=settings.masses,
+                     endpoints=np.asarray(bonds.bonds if bonds else (), dtype=np.intp).reshape(-1, 2))
+            temp.flush()
+            os.fsync(temp.fileno())
+        os.replace(temp.name, path)
+    finally:
+        Path(temp.name).unlink(missing_ok=True)
+
+
+def restart(path, *, steps, workers=1):
+    """Yield the saved frame, then advance by the requested number of steps."""
+    with np.load(path, allow_pickle=False) as archive:
+        metadata = json.loads(archive["metadata"].item())
+        if metadata.get("version") != 1:
+            raise ValueError("unsupported MatterWeave checkpoint version")
+        model = LennardJones(**metadata["model"])
+        bonds = None
+        if metadata["bonds"] is not None:
+            bonds = HarmonicBonds(archive["endpoints"].tolist(), **metadata["bonds"])
+        frames = periodic_lj(archive["positions"], archive["velocities"], archive["box"],
+                             masses=archive["masses"], model=model, bonds=bonds,
+                             dt=metadata["dt"], start_step=metadata["step"],
+                             steps=steps, workers=workers)
+    return frames
