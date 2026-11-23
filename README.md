@@ -1,9 +1,10 @@
 # MatterWeave
 
-MatterWeave is a pure-Python molecular dynamics engine for small particle systems.
-Use it to integrate a trajectory, inspect forces particle by particle, or try a new
-potential alongside harmonic bonds and Lennard-Jones interactions. It runs serially
-with Python 3.10+ and the standard library.
+MatterWeave is an extensible, pure-Python molecular dynamics engine for
+classical particle systems. A particle can represent an atom or a coarse-grained
+bead. Combine Lennard-Jones interactions and harmonic bonds, or supply a
+position-dependent potential for your model. Systems can have open boundaries
+or a rectangular periodic cell.
 
 ## Run your first simulation
 
@@ -38,6 +39,8 @@ install from the repository root into your active Python environment with
 - [Write a potential](docs/custom-potential.md) and check that its forces agree with the derivative of its energy.
 - [Look up the public API and numerical conventions](docs/reference.md), including particle identity, periodic distances, units, and the cutoff convention.
 
-Lennard-Jones interactions use an automatic choice of direct or cell-list
+The current engine runs serially on a CPU with Python 3.10+ and the standard
+library. Practical system size depends on interaction range, density, trajectory
+length, and available time and memory. Lennard-Jones interactions use an automatic choice of direct or cell-list
 neighbor search. Both methods support open and periodic systems. Run the
 physics tests from the repository root with `python3 -m unittest discover -s tests -v`.
