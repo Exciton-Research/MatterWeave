@@ -1,31 +1,43 @@
 # MatterWeave
 
-A small, independent particle dynamics package written in Python 3.10+.
-The runtime uses only the standard library. From the project directory run:
+MatterWeave is a pure-Python molecular dynamics engine for small particle systems.
+Use it to integrate a trajectory, inspect forces particle by particle, or try a new
+potential alongside harmonic bonds and Lennard-Jones interactions. It runs serially
+with Python 3.10+ and the standard library.
 
-    python -m matterweave fluid --steps 20
-    python -m matterweave chain --steps 100
-    python -m unittest discover -s tests -v
+## Run your first simulation
 
-With pip available, install using `python -m pip install .`. Each example
-prints step, potential energy, kinetic energy and total energy as CSV.
+From the root of this repository, run the eight-particle chain for one step:
 
-## Model and interface
+```sh
+python3 -m matterweave chain --steps 1
+```
 
-Use consistent reduced units throughout. State contains stable integer IDs,
-masses, unwrapped Cartesian positions and velocities, and an optional
-orthorhombic periodic cell. For each potential, implement
-`evaluate(state) -> Evaluation`, returning the total potential energy and
-Cartesian forces in particle storage order. Pass any sequence of conservative
-position-dependent terms to `velocity_verlet(state, potentials, dt, steps)`.
-The iterator yields the initial state and every completed step with its force
-evaluation. Compute observables from those snapshots.
+```csv
+step,potential,kinetic,total
+0,-6.97513192054,3.52277244833,-3.45235947222
+1,-6.97424850258,3.52188724815,-3.45236125442
+```
 
-The fluid example starts 64 particles on a lattice. The open eight-particle
-chain combines harmonic bonds and Lennard-Jones interactions between all
-pairs, including bonded neighbors. The cutoff shifts the potential energy
-continuously to zero; the force jumps at the cutoff. The examples use
-deterministic initial velocities and constant-energy dynamics.
+Row 0 describes the initial configuration. Row 1 describes the system after one
+timestep. Each energy is summed over the whole system in reduced units.
+To record a longer run of the periodic 64-particle fluid:
 
-This is a serial small-system reference implementation. Pair enumeration
-takes quadratic time. Tuples and immutable snapshots prioritize inspectability.
+```sh
+python3 -m matterweave fluid --dt 0.002 --steps 100 > fluid.csv
+```
+
+Both examples start with seeded velocities. The default timestep is 0.002 and
+the default run length is 20 steps. For use from other project directories,
+install from the repository root into your active Python environment with
+`python3 -m pip install .`.
+
+## Working with the engine
+
+- [Simulate a stretched bond](docs/first-simulation.md) and check your results against the motion of two masses connected by a spring.
+- [Write a potential](docs/custom-potential.md) and check that its forces agree with the derivative of its energy.
+- [Look up the public API and numerical conventions](docs/reference.md), including particle identity, periodic distances, units, and the cutoff convention.
+
+The Lennard-Jones implementation visits every distinct particle pair at each force
+evaluation. Start with small systems when experimenting with new models. Run the
+physics tests from the repository root with `python3 -m unittest discover -s tests -v`.
