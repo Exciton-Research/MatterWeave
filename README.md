@@ -33,14 +33,27 @@ the default run length is 20 steps. For use from other project directories,
 install from the repository root into your active Python environment with
 `python3 -m pip install .`.
 
+## Run a larger periodic fluid
+
+Install the optional NumPy backend and run a 48 by 48 by 48 lattice (110,592
+particles) on one machine with four CPU workers:
+
+```sh
+python3 -m pip install '.[arrays]'
+python3 -m matterweave fluid --backend numpy --side 48 --workers 4 --steps 10
+```
+
+The side length sets the number of sites per axis at fixed initial density.
+The command streams total energies as CSV. [Large-system runs and measurements](docs/large-systems.md)
+
 ## Working with the engine
 
 - [Simulate a stretched bond](docs/first-simulation.md) and check your results against the motion of two masses connected by a spring.
 - [Write a potential](docs/custom-potential.md) and check that its forces agree with the derivative of its energy.
 - [Look up the public API and numerical conventions](docs/reference.md), including particle identity, periodic distances, units, and the cutoff convention.
 
-The current engine runs serially on a CPU with Python 3.10+ and the standard
-library. Practical system size depends on interaction range, density, trajectory
+The reference backend runs serially with Python 3.10+ and the standard
+library. The NumPy backend supports periodic Lennard-Jones dynamics on a shared-memory CPU. Practical system size depends on interaction range, density, trajectory
 length, and available time and memory. Lennard-Jones interactions use an automatic choice of direct or cell-list
 neighbor search. Both methods support open and periodic systems. Run the
 physics tests from the repository root with `python3 -m unittest discover -s tests -v`.

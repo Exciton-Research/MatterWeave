@@ -1,0 +1,137 @@
+"""Single-node, threaded dynamics for periodic Lennard-Jones particles."""
+
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
+from dataclasses import dataclass
+from itertools import product
+from math import isfinite
+
+import numpy as np
+
+from .potentials import LennardJones
+
+
+@dataclass(frozen=True)
+class Frame:
+    step: int
+    positions: np.ndarray
+    velocities: np.ndarray
+    forces: np.ndarray
+    potential_energy: float
+    kinetic_energy: float
+
+
+class _Bins:
+    """Sorted occupied cells. Space usage is independent of empty box volume."""
+
+    def __init__(self, positions, box, radius):
+        self.box = box
+        self.counts = np.maximum(1, np.floor(box / radius)).astype(np.intp)
+        self.cells = np.minimum((positions % box / box * self.counts).astype(np.intp),
+                                self.counts - 1)
+        keys = np.ravel_multi_index(self.cells.T, self.counts)
+        self.order = keys.argsort(kind="stable")
+        self.keys = keys[self.order]
+        # Across a two-cell periodic axis the left and right neighbors coincide.
+        self.offsets = tuple(product(*(range(min(3, int(n))) for n in self.counts)))
+
+    def neighbors(self, positions, owners, radius):
+        rows, partners = [], []
+        center = self.cells[owners]
+        for offset in self.offsets:
+            cells = (center + offset - 1) % self.counts
+            keys = np.ravel_multi_index(cells.T, self.counts)
+            start = self.keys.searchsorted(keys)
+            count = self.keys.searchsorted(keys, side="right") - start
+            active = np.repeat(np.arange(len(owners)), count)
+            ends = count.cumsum()
+            indices = np.arange(len(active)) + np.repeat(start - (ends - count), count)
+            other = self.order[indices]
+            delta = positions[owners[active]] - positions[other]
+            delta -= self.box * np.rint(delta / self.box)
+            keep = (owners[active] != other) & (np.einsum("ij,ij->i", delta, delta) < radius**2)
+            rows.append(active[keep])
+            partners.append(other[keep])
+        return np.concatenate(rows), np.concatenate(partners)
+
+
+def _block_force(positions, owners, pairs, box, model, shift):
+    row, partner = pairs
+    delta = positions[owners[row]] - positions[partner]
+    delta -= box * np.rint(delta / box)
+    squared = np.einsum("ij,ij->i", delta, delta)
+    inside = squared < model.cutoff**2
+    row, delta, squared = row[inside], delta[inside], squared[inside]
+    if np.any(squared == 0):
+        raise ValueError("interacting particles overlap")
+    r6 = (model.sigma**2 / squared)**3
+    # Each block writes only its own particles. Each pair contributes twice to energy.
+    energy = 0.5 * np.sum(4 * model.epsilon * r6 * (r6 - 1) - shift)
+    scale = 24 * model.epsilon * r6 * (2*r6 - 1) / squared
+    forces = np.column_stack([np.bincount(row, scale * delta[:, axis], minlength=len(owners))
+                              for axis in range(3)])
+    return forces, float(energy)
+
+
+def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
+                steps=20, workers=1):
+    """Yield independent float64 snapshots, including the initial configuration.
+
+    Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
+    uses cell bins and the model's cutoff and skin. Threads own disjoint rows.
+    Close a partially consumed generator to release its worker pool immediately.
+    """
+    x = np.array(positions, dtype=np.float64, copy=True)
+    v = np.array(velocities, dtype=np.float64, copy=True)
+    box = np.array(box, dtype=np.float64, copy=True)
+    mass = np.array(masses, dtype=np.float64, copy=True)
+    model = LennardJones(skin=0.3) if model is None else model
+    if x.ndim != 2 or x.shape[1] != 3 or not len(x) or x.shape != v.shape:
+        raise ValueError("expected matching nonempty N by 3 positions and velocities")
+    if not np.isfinite(x).all() or not np.isfinite(v).all():
+        raise ValueError("positions and velocities must be finite")
+    if mass.shape not in ((), (len(x),)) or not np.isfinite(mass).all() or np.any(mass <= 0):
+        raise ValueError("expected positive finite masses")
+    if box.shape != (3,) or not np.isfinite(box).all() or min(box) < 2 * model.cutoff:
+        raise ValueError("expected three finite box lengths at least twice the cutoff")
+    if not isfinite(dt) or dt <= 0 or not isinstance(steps, int) or steps < 0:
+        raise ValueError("expected a positive finite timestep and nonnegative integer steps")
+    if not isinstance(workers, int) or workers < 1:
+        raise ValueError("workers must be a positive integer")
+    if model.search not in ("auto", "cell"):
+        raise ValueError("the array backend uses cell search")
+    mass = mass.reshape(-1, 1)
+    block_size = min(1024, (len(x) + workers - 1) // workers)
+    blocks = [np.arange(i, min(i + block_size, len(x))) for i in range(0, len(x), block_size)]
+    c6 = (model.sigma / model.cutoff)**6
+    shift = 4 * model.epsilon * c6 * (c6 - 1)
+    reference = None
+    radius = model.cutoff + model.skin
+    pool = ThreadPoolExecutor(workers) if workers > 1 else nullcontext()
+    with pool as executor:
+        dispatch = executor.map if executor else map
+        for step in range(steps + 1):
+            if step:
+                v = v + 0.5 * dt * forces / mass
+                x = x + dt * v
+            rebuild = reference is None or model.skin == 0
+            if not rebuild:
+                moved = x - reference
+                rebuild = np.any(np.einsum("ij,ij->i", moved, moved) > (model.skin / 2)**2)
+            if rebuild:
+                bins = _Bins(x, box, radius)
+                candidates = list(dispatch(lambda owners: bins.neighbors(x, owners, radius), blocks))
+                reference = x
+            results = dispatch(lambda args: _block_force(x, *args, box, model, shift),
+                               zip(blocks, candidates))
+            forces = np.empty_like(x)
+            energy = 0.
+            for owners, (local, contribution) in zip(blocks, results):
+                forces[owners] = local
+                energy += contribution
+            if step:
+                v = v + 0.5 * dt * forces / mass
+            kinetic = 0.5 * np.sum(mass * v * v)
+            for array in (x, v, forces):
+                array.flags.writeable = False
+            yield Frame(step, x, v, forces, energy, float(kinetic))
