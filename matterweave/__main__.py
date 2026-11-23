@@ -2,9 +2,10 @@
 
 import argparse
 from itertools import product
+from math import cos, radians, sin
 from random import Random
 
-from . import Cell, HarmonicBonds, LennardJones, State, velocity_verlet
+from . import Cell, HarmonicAngles, HarmonicBonds, LennardJones, State, velocity_verlet
 
 
 def example(name, side=4):
@@ -19,6 +20,12 @@ def example(name, side=4):
         positions = tuple((1.12*i, 0., 0.) for i in range(8))
         bonds = tuple((i, i+1) for i in range(7))
         terms = [HarmonicBonds(bonds, 30., 1.12), LennardJones()]
+        if name == "bent-chain":
+            cell = Cell((14., 8., 8.))
+            positions = tuple((1.12*i*cos(radians(30)), 1.12*(i % 2)*sin(radians(30)), 0.)
+                              for i in range(8))
+            terms.append(HarmonicAngles(tuple((i, i+1, i+2) for i in range(6)),
+                                        stiffness=8., theta0=radians(110)))
     n = len(positions)
     velocities = tuple(tuple(rng.gauss(0., 0.8) for _ in range(3)) for _ in range(n))
     return State(tuple(range(n)), (1.,)*n, positions, velocities, cell), terms
@@ -26,7 +33,7 @@ def example(name, side=4):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("example", nargs="?", choices=("fluid", "chain"))
+    parser.add_argument("example", nargs="?", choices=("fluid", "chain", "bent-chain"))
     parser.add_argument("--resume", metavar="FILE", help="continue a NumPy checkpoint")
     parser.add_argument("--checkpoint", metavar="FILE", help="write the final NumPy frame")
     parser.add_argument("--checkpoint-every", type=int, metavar="N",
@@ -51,13 +58,13 @@ def main():
         args.dt = 0.002
     if args.side is None:
         args.side = 4
-    if args.side < 4 or (args.example == "chain" and args.side != 4):
+    if args.side < 4 or (args.example in ("chain", "bent-chain") and args.side != 4):
         parser.error("--side requires a fluid lattice with at least 4 sites per axis")
     if args.workers < 1 or (args.backend == "python" and args.workers != 1):
         parser.error("multiple workers require --backend numpy")
     if args.backend == "numpy":
         if args.example == "chain":
-            parser.error("the NumPy backend supports the periodic fluid")
+            parser.error("choose fluid or bent-chain for the periodic NumPy backend")
         try:
             import numpy as np
             from .array_md import periodic_lj
@@ -68,6 +75,11 @@ def main():
             parser.error("install the arrays extra with python3 -m pip install '.[arrays]'")
         if args.resume:
             frames = restart(args.resume, steps=args.steps, workers=args.workers)
+        elif args.example == "bent-chain":
+            state, (bonds, model, angles) = example(args.example)
+            frames = periodic_lj(state.positions, state.velocities, state.cell.lengths,
+                                 model=model, bonds=bonds, angles=angles,
+                                 dt=args.dt, steps=args.steps, workers=args.workers)
         else:
             side = args.side
             positions = 1.3 * np.indices((side,)*3).reshape(3, -1).T

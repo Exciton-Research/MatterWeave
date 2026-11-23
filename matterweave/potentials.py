@@ -1,7 +1,8 @@
 """Independent energy and force terms for the serial reference engine."""
 
 from dataclasses import dataclass, field
-from math import isfinite, sqrt
+from math import atan2, hypot, isfinite, pi, sqrt
+from operator import index
 
 from .core import Evaluation
 from .neighbors import Search, VerletList, neighbor_pairs
@@ -87,3 +88,68 @@ class HarmonicBonds:
             return 0.5*self.stiffness*extension**2, -self.stiffness*extension/r
 
         return _pair_sum(state, pairs(), interaction)
+
+
+def _cross(a, b):
+    return (a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0])
+
+
+@dataclass(frozen=True)
+class HarmonicAngles:
+    """Harmonic bending of i-j-k triplets about vertex j, with angles in radians."""
+
+    angles: tuple[tuple[int, int, int], ...]
+    stiffness: float
+    theta0: float
+
+    def __post_init__(self):
+        if not isfinite(self.stiffness) or self.stiffness <= 0:
+            raise ValueError("angle stiffness must be positive and finite")
+        if not 0 <= self.theta0 <= pi:
+            raise ValueError("equilibrium angle must be between zero and pi radians")
+        angles = []
+        for triplet in self.angles:
+            try:
+                i, j, k = map(index, triplet)
+            except (ValueError, TypeError) as exc:
+                raise ValueError("each angle requires three integer particle IDs") from exc
+            if len({i, j, k}) != 3:
+                raise ValueError("an angle requires three distinct particles")
+            angles.append((min(i, k), j, max(i, k)))
+        if len(set(angles)) != len(angles):
+            raise ValueError("duplicate angle")
+        object.__setattr__(self, "angles", tuple(angles))
+
+    def evaluate(self, state):
+        indices = {pid: row for row, pid in enumerate(state.ids)}
+        forces = [[0., 0., 0.] for _ in state.ids]
+        energy = 0.
+        for triplet in self.angles:
+            try:
+                i, j, k = (indices[pid] for pid in triplet)
+            except KeyError as exc:
+                raise ValueError(f"unknown angle particle ID {exc.args[0]}") from exc
+            a, b = state.displacement(i, j), state.displacement(k, j)
+            ra, rb = hypot(*a), hypot(*b)
+            if ra == 0 or rb == 0:
+                raise ValueError("angle has a zero-length arm")
+            normal = _cross(a, b)
+            area = hypot(*normal)
+            theta = atan2(area, sum(x*y for x, y in zip(a, b)))
+            deviation = theta - self.theta0
+            if area == 0:
+                if deviation != 0:
+                    raise ValueError("bending force is undefined for a collinear angle away from equilibrium")
+                continue
+            energy += 0.5 * self.stiffness * deviation**2
+            normal = tuple(x / area for x in normal)
+            tangent_i = _cross(normal, tuple(x / ra for x in a))
+            tangent_k = _cross(tuple(x / rb for x in b), normal)
+            torque = self.stiffness * deviation
+            for axis in range(3):
+                fi = torque * tangent_i[axis] / ra
+                fk = torque * tangent_k[axis] / rb
+                forces[i][axis] += fi
+                forces[k][axis] += fk
+                forces[j][axis] -= fi + fk
+        return Evaluation(energy, tuple(map(tuple, forces)))

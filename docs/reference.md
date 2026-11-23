@@ -43,12 +43,46 @@ that must exist in the state. Each contributes `0.5 * stiffness * (r - length)**
 Supply each bond once. Repeated bonds, self-bonds, and nonpositive stiffness or
 rest length raise a `ValueError`.
 
+### Harmonic bond angles
+
+`HarmonicAngles(angles, stiffness, theta0)` adds
+`0.5 * stiffness * (theta - theta0)**2` per triplet. The middle particle is
+the vertex. The two vectors point from the vertex to the outer particles,
+so a straight chain has `theta = pi`. Supply the equilibrium angle in
+radians from zero through pi and the positive stiffness in energy per
+radian squared. Each triplet has three distinct IDs. Reversing the outer
+IDs describes the same angle. Specify each angle once and list its bonds
+separately if the arm lengths should also resist stretching.
+
+```python
+from math import radians
+from matterweave import HarmonicAngles, HarmonicBonds, State, velocity_verlet
+
+state = State(ids=(10, 20, 30), masses=(1., 1., 1.),
+              positions=((1., 0., 0.), (0., 0., 0.), (0., 1., 0.)),
+              velocities=((0., 0., 0.),) * 3)
+bonds = HarmonicBonds(((10, 20), (20, 30)), stiffness=30., length=1.)
+bend = HarmonicAngles(((10, 20, 30),), stiffness=8., theta0=radians(110))
+for frame, result in velocity_verlet(state, [bonds, bend], dt=0.002, steps=100):
+    if frame.step % 10 == 0:
+        print(frame.step, result.energy, bend.evaluate(frame).energy)
+```
+
+Here the angle starts at 90 degrees and the initial bending energy is about
+0.4874. The reference engine uses stable particle IDs and supports open or
+periodic boundaries. The NumPy integrator accepts `angles=` with zero-based
+particle rows. In a periodic cell, each arm uses its own minimum image.
+A zero-length arm raises `ValueError`. An exactly collinear geometry has
+zero bending force at its equilibrium angle. Away from equilibrium it raises
+`ValueError` because the bending plane is undefined. Give a chain with a
+bent equilibrium angle a noncollinear starting geometry.
+
 ## Geometry and model limits
 
 Stored positions remain unwrapped as particles cross boundaries. Pair distances
 use the nearest periodic image on each axis. For Lennard-Jones interactions,
 choose a cutoff at most half the shortest box length. For minimum-image bonds,
-keep bond displacements away from the half-box ambiguity. Both built-in models
+keep bond displacements away from the half-box ambiguity. The pair and bond models
 raise a `ValueError` when interacting particles coincide.
 
 The fluid example starts on a simple cubic lattice. The chain example combines

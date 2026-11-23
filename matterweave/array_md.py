@@ -8,7 +8,7 @@ from math import isfinite
 
 import numpy as np
 
-from .potentials import HarmonicBonds, LennardJones
+from .potentials import HarmonicAngles, HarmonicBonds, LennardJones
 
 
 @dataclass(frozen=True)
@@ -18,6 +18,7 @@ class RunSettings:
     model: LennardJones
     bonds: HarmonicBonds | None
     dt: float
+    angles: HarmonicAngles | None = None
 
 
 @dataclass(frozen=True)
@@ -102,8 +103,34 @@ def _bond_forces(x, box, bonds, endpoints, forces):
     return 0.5 * bonds.stiffness * np.dot(extension, extension)
 
 
+def _angle_forces(x, box, angles, triplets, forces):
+    first, center, last = triplets
+    a, b = x[first] - x[center], x[last] - x[center]
+    a -= box * np.rint(a / box)
+    b -= box * np.rint(b / box)
+    ra, rb = np.linalg.norm(a, axis=1), np.linalg.norm(b, axis=1)
+    if np.any(ra == 0) or np.any(rb == 0):
+        raise ValueError("angle has a zero-length arm")
+    normal = np.cross(a, b)
+    area = np.linalg.norm(normal, axis=1)
+    theta = np.arctan2(area, np.einsum("ij,ij->i", a, b))
+    deviation = theta - angles.theta0
+    if np.any((area == 0) & (deviation != 0)):
+        raise ValueError("bending force is undefined for a collinear angle away from equilibrium")
+    # At a collinear equilibrium the torque and both endpoint forces are zero.
+    np.divide(normal, area[:, None], out=normal, where=area[:, None] != 0)
+    torque = angles.stiffness * deviation
+    fi = (torque / ra)[:, None] * np.cross(normal, a / ra[:, None])
+    fk = (torque / rb)[:, None] * np.cross(b / rb[:, None], normal)
+    np.add.at(forces, first, fi)
+    np.add.at(forces, last, fk)
+    np.add.at(forces, center, -(fi + fk))
+    return 0.5 * angles.stiffness * np.dot(deviation, deviation)
+
+
 def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
-                steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0):
+                steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
+                angles: HarmonicAngles | None = None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -135,11 +162,15 @@ def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
                              indices.min() < 0 or indices.max() >= len(x)):
             raise ValueError("bond endpoints must be particle row indices")
         endpoints = indices.astype(np.intp).reshape(-1, 2).T
+    if angles is not None:
+        if any(i < 0 or i >= len(x) for triplet in angles.angles for i in triplet):
+            raise ValueError("angle endpoints and vertices must be particle row indices")
+        triplets = np.asarray(angles.angles, dtype=np.intp).reshape(-1, 3).T
     if not isinstance(start_step, int) or start_step < 0:
         raise ValueError("start_step must be a nonnegative integer")
     box.flags.writeable = False
     mass.flags.writeable = False
-    settings = RunSettings(box, mass, model, bonds, dt)
+    settings = RunSettings(box, mass, model, bonds, dt, angles)
     mass = mass.reshape(-1, 1)
     block_size = min(1024, (len(x) + workers - 1) // workers)
     blocks = [np.arange(i, min(i + block_size, len(x))) for i in range(0, len(x), block_size)]
@@ -171,6 +202,8 @@ def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
                 energy += contribution
             if bonds is not None:
                 energy += _bond_forces(x, box, bonds, endpoints, forces)
+            if angles is not None:
+                energy += _angle_forces(x, box, angles, triplets, forces)
             if step:
                 v = v + 0.5 * dt * forces / mass
             kinetic = 0.5 * np.sum(mass * v * v)
