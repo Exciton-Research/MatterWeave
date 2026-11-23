@@ -48,7 +48,8 @@ The command streams total energies as CSV. For periodic and final saves during l
 add `--checkpoint fluid.npz --checkpoint-every 50`. [Large-system runs and measurements](docs/large-systems.md)
 
 For distributed-memory periodic fluids, install the MPI extra and launch
-one process per slab. [MPI setup, constraints, and scaling measurements](docs/mpi.md)
+one process per slab. MPI checkpoints can resume with a different rank count
+on a shared filesystem. [MPI setup, restart, and scaling measurements](docs/mpi.md)
 
 ## Working with the engine
 

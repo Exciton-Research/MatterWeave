@@ -24,6 +24,7 @@ class LocalFrame:
     halo_count: int
     communication_seconds: float  # local, this step, includes collective waiting
     force_seconds: float
+    settings: tuple  # box lengths, dt, model
 
 
 def _migrate(comm, ids, x, v, box_length):
@@ -64,7 +65,7 @@ def _collective_error(comm, message):
 
 
 def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps=20,
-                 comm=MPI.COMM_WORLD):
+                 comm=MPI.COMM_WORLD, start_step=0):
     """Collectively yield local snapshots; all ranks must advance in lockstep.
 
     Input particles may start on any rank. IDs are globally unique int64 values.
@@ -93,12 +94,14 @@ def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps
             raise ValueError("slab width must be at least the cutoff")
         if not isfinite(dt) or dt <= 0 or not isinstance(steps, int) or steps < 0:
             raise ValueError("invalid timestep or step count")
+        if type(start_step) is not int or start_step < 0:
+            raise ValueError("invalid starting step")
         if model.skin or model.search not in ("auto", "cell"):
             raise ValueError("MPI uses fresh cell searches with zero skin")
     except (ValueError, TypeError, OverflowError) as exc:
         error = str(exc)
     _collective_error(comm, error)
-    settings = (tuple(box), dt, steps, model.epsilon, model.sigma, model.cutoff)
+    settings = (tuple(box), dt, steps, start_step, model.epsilon, model.sigma, model.cutoff)
     if any(other != settings for other in comm.allgather(settings)):
         raise ValueError("simulation settings must match on all ranks")
     if comm.allreduce(len(ids), op=MPI.SUM) == 0:
@@ -144,8 +147,8 @@ def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps
         exchange += perf_counter() - start
         for array in (ids, x, v, forces):
             array.flags.writeable = False
-        yield LocalFrame(step, ids, x, v, forces, *energies, len(local)-len(x),
-                         exchange, force_seconds)
+        yield LocalFrame(start_step + step, ids, x, v, forces, *energies, len(local)-len(x),
+                         exchange, force_seconds, (tuple(box), dt, model))
 
 
 def lattice(shape, comm):
@@ -165,20 +168,36 @@ def lattice(shape, comm):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--shape", type=int, nargs=3, default=(16, 16, 16))
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--shape", type=int, nargs=3)
+    source.add_argument("--resume", metavar="FILE")
+    parser.add_argument("--checkpoint", metavar="FILE")
+    parser.add_argument("--checkpoint-every", type=int, metavar="N")
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--benchmark", action="store_true")
     args = parser.parse_args()
     comm = MPI.COMM_WORLD
-    if min(args.shape) < 4 or args.steps < 0:
+    from .mpi_checkpoint import restart, save_checkpoint
+    if args.checkpoint_every is not None and (not args.checkpoint or args.checkpoint_every < 1):
+        parser.error("--checkpoint-every requires a positive interval and --checkpoint FILE")
+    shape = args.shape or (16, 16, 16)
+    if min(shape) < 4 or args.steps < 0:
         parser.error("each dimension must be at least four and steps nonnegative")
-    frames = periodic_mpi(*lattice(args.shape, comm), 1.3*np.array(args.shape),
-                          steps=args.steps, comm=comm)
+    if args.resume:
+        frames = restart(args.resume, steps=args.steps, comm=comm)
+    else:
+        frames = periodic_mpi(*lattice(shape, comm), 1.3*np.array(shape),
+                              steps=args.steps, comm=comm)
     communication = force = 0.
     if comm.rank == 0 and not args.benchmark:
         print("step,potential,kinetic,total")
-    for frame in frames:
-        if frame.step == 0:
+    for offset, frame in enumerate(frames):
+        if args.checkpoint and (offset == args.steps or
+                                (offset and args.checkpoint_every and
+                                 frame.step % args.checkpoint_every == 0)):
+            save_checkpoint(args.checkpoint, frame, comm=comm)
+        if offset == 0:
+            particles = comm.allreduce(len(frame.ids), op=MPI.SUM)
             comm.Barrier()
             start = perf_counter()
         else:
@@ -195,7 +214,7 @@ def main():
         hosts = comm.gather(MPI.Get_processor_name(), root=0)
         if comm.rank == 0:
             elapsed, communication, force, memory = values
-            print(f"particles={np.prod(args.shape)} ranks={comm.size} hosts={len(set(hosts))} "
+            print(f"particles={particles} ranks={comm.size} hosts={len(set(hosts))} "
                   f"steps/s={args.steps/elapsed:.3f} communication_s={communication:.3f} "
                   f"force_s={force:.3f} max_rank_MiB={memory:.1f}")
 

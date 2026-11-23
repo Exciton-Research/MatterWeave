@@ -41,6 +41,47 @@ The supported model is single-species Lennard-Jones with zero skin, one unit
 of mass per particle, and a fixed orthorhombic box. Bonded forces and NPZ
 restart are available through the [single-node backend](large-systems.md).
 
+## Checkpoint and restart across rank counts
+
+Use a shared POSIX filesystem with the same path visible to every rank.
+This example advances to step 200 on two ranks, then to step 300 on three:
+
+```sh
+mpiexec -n 2 python3 -m matterweave.mpi_md --shape 32 32 32 --steps 200 \
+    --checkpoint fluid.mwmpi --checkpoint-every 50
+mpiexec -n 3 python3 -m matterweave.mpi_md --resume fluid.mwmpi --steps 100 \
+    --checkpoint fluid.mwmpi --checkpoint-every 50
+```
+
+The first row on restart repeats the saved step. Keep one copy when joining
+CSV logs. The new slab widths must still accommodate the saved cutoff.
+
+Every rank writes its owned particles into a separate range of one temporary
+file. Each record contains a signed 64-bit ID, unwrapped position, and velocity
+(56 bytes total). A version header and JSON metadata describe the run. Rank
+zero publishes the file by atomic replacement after all writers flush and
+report success. An aborted job can leave a hidden temporary file beside the
+previous checkpoint. For a restart, ranks read balanced slices, redistribute
+particles by position, and recompute halos, forces, and energies. Changes in
+summation order across decompositions can produce roundoff differences.
+
+For a custom run, call `matterweave.mpi_checkpoint.save_checkpoint(path, frame,
+comm=comm)` on every participating rank at the same completed step. Continue
+with `matterweave.mpi_checkpoint.restart(path, steps=100, comm=comm)`.
+
+### Restart measurements
+
+A 110,592-particle checkpoint occupied 6,193,410 bytes. One two-rank write
+took 0.0020 s and a three-rank restart through the first force evaluation took
+0.4319 s. Both measurements used one host and a memory-backed filesystem
+(tmpfs). Disk and cluster filesystem timings require a run on those systems.
+From the repository root, use a disposable file path to reproduce the benchmark:
+
+```sh
+mpiexec -n 2 python3 -m benchmarks.mpi_restart write bench.mwmpi
+mpiexec -n 3 python3 -m benchmarks.mpi_restart read bench.mwmpi
+```
+
 ## Verify and measure
 
 From the repository root, run the trajectory checks under two and three ranks:
