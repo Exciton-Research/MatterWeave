@@ -47,7 +47,7 @@ The backend supports scalar mass or one mass per particle. For a bead-spring mod
 `bonds=` to `periodic_lj`. Its endpoints are zero-based particle rows. Springs
 use minimum-image distances and each contributes once to energy. Bonded
 neighbors also interact through the Lennard-Jones potential. The reference
-backend additionally supports open boundaries and user-defined potentials. Multi-node MPI and GPU execution are outside this release's scope.
+backend additionally supports open boundaries and user-defined potentials. For distributed-memory periodic fluids see the [MPI backend](mpi.md).
 
 ## Checkpoint and restart
 

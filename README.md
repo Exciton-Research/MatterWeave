@@ -47,6 +47,9 @@ The side length sets the number of sites per axis at fixed initial density.
 The command streams total energies as CSV. For periodic and final saves during longer runs,
 add `--checkpoint fluid.npz --checkpoint-every 50`. [Large-system runs and measurements](docs/large-systems.md)
 
+For distributed-memory periodic fluids, install the MPI extra and launch
+one process per slab. [MPI setup, constraints, and scaling measurements](docs/mpi.md)
+
 ## Working with the engine
 
 - [Simulate a stretched bond](docs/first-simulation.md) and check your results against the motion of two masses connected by a spring.
