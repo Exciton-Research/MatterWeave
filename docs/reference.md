@@ -11,6 +11,7 @@ All names below are available directly from `matterweave`.
 | `Potential` | Protocol for a position-dependent term implementing `evaluate(state)`. Custom terms can satisfy it directly. |
 | `Evaluation(energy, forces)` | Total potential energy and one Cartesian force per particle in storage order. |
 | `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
+| `VerletList(cutoff, skin, method="auto")` | Keep the instance across frames and iterate over `pairs(state)` for current neighbors in the same format as `neighbor_pairs`. |
 | `evaluate(state, potentials)` | Evaluate and sum a sequence of terms at fixed positions. An empty sequence yields zero energy and forces. |
 | `velocity_verlet(state, potentials, dt, steps)` | Iterate over `(state, evaluation)` pairs. A positive finite timestep and a nonnegative integer step count yield the input snapshot and then one snapshot per completed step. |
 
@@ -30,7 +31,7 @@ size. [Worked convergence example](first-simulation.md)
 
 ## Built-in interactions
 
-**LennardJones(epsilon=1.0, sigma=1.0, cutoff=2.5, search="auto").** With
+**LennardJones(epsilon=1.0, sigma=1.0, cutoff=2.5, search="auto", skin=0.0).** With
 `u(r) = 4 * epsilon * ((sigma/r)**12 - (sigma/r)**6)`, the pair energy below
 the cutoff is `u(r) - u(cutoff)`. At and beyond the cutoff, both pair energy
 and force are zero. The energy is continuous at the cutoff and the force
@@ -54,6 +55,19 @@ The fluid example starts on a simple cubic lattice. The chain example combines
 seven springs and all-pairs Lennard-Jones interactions in open space. They are
 initial-value experiments with seeded velocities and no thermostat. The automatic neighbor search
 uses direct enumeration for fewer than 32 particles or periodic boxes with at most
-three bins along every axis. Larger systems use spatial bins rebuilt at every force
-evaluation. Select `search="all"` for the direct reference or `search="cell"` to
+three bins along every axis. Other systems use spatial bins during a search. Select `search="all"` for the direct reference or `search="cell"` to
 force binning. Both produce pairs in particle-index order. [Run the examples](../README.md)
+
+## Reusing neighbors during dynamics
+
+Pass `LennardJones(skin=0.3)` in the potential list to keep candidate pairs across
+timesteps, as in the fluid example. Skin is a distance in the same units as
+the cutoff. At a rebuild the engine stores pairs inside cutoff plus skin.
+Each force evaluation uses current separations and the original physical cutoff.
+The half-box restriction applies to the physical cutoff.
+
+The list rebuilds when any unwrapped position moves more than half the skin
+from its build position, the periodic box changes, or particle IDs or their
+order change. A larger skin can save rebuilds while increasing the number of
+candidate pairs checked each step. Choose the value by timing a representative
+trajectory. The default `skin=0.0` performs a fresh search each evaluation.

@@ -1,5 +1,6 @@
 """Fixed-cutoff neighbor searches on a single snapshot."""
 
+from dataclasses import dataclass, field
 from itertools import combinations, product
 from math import floor, isfinite
 from typing import Iterator, Literal
@@ -37,28 +38,84 @@ def _cell_candidates(state, cutoff, counts):
             yield i, j
 
 
-def neighbor_pairs(state: State, cutoff: float, method: Search = "auto"
-                   ) -> Iterator[tuple[int, int, Vector, float]]:
-    """Yield (i, j, displacement i-j, squared distance) strictly inside cutoff."""
+def _check_search(cutoff, method):
     if not isfinite(cutoff) or cutoff <= 0:
         raise ValueError("cutoff must be positive and finite")
     if method not in ("auto", "all", "cell"):
         raise ValueError("neighbor search must be auto, all, or cell")
+
+
+def _check_box(state, cutoff):
+    if state.cell and cutoff > min(state.cell.lengths) / 2:
+        raise ValueError("cutoff exceeds half the shortest cell length")
+
+
+def _candidates(state, radius, method):
     counts = ()
     if state.cell:
-        if cutoff > min(state.cell.lengths) / 2:
-            raise ValueError("cutoff exceeds half the shortest cell length")
-        counts = tuple(floor(length / cutoff) for length in state.cell.lengths)
-    use_all = method == "all" or (
+        counts = tuple(max(1, floor(length / radius)) for length in state.cell.lengths)
+    if method == "all" or (
         method == "auto" and (len(state.ids) < 32 or (counts and max(counts) <= 3))
-    )
-    if use_all:
-        candidates = combinations(range(len(state.ids)), 2)
-    else:
-        candidates = _cell_candidates(state, cutoff, counts)
-    cutoff_sq = cutoff * cutoff
+    ):
+        return combinations(range(len(state.ids)), 2)
+    return _cell_candidates(state, radius, counts)
+
+
+def _within(state, candidates, radius):
+    cutoff_sq = radius * radius
     for i, j in candidates:
         delta = state.displacement(i, j)
         squared = sum(d*d for d in delta)
         if squared < cutoff_sq:
             yield i, j, delta, squared
+
+
+def neighbor_pairs(state: State, cutoff: float, method: Search = "auto"
+                   ) -> Iterator[tuple[int, int, Vector, float]]:
+    """Yield (i, j, displacement i-j, squared distance) strictly inside cutoff."""
+    _check_search(cutoff, method)
+    _check_box(state, cutoff)
+    yield from _within(state, _candidates(state, cutoff, method), cutoff)
+
+
+@dataclass(frozen=True)
+class _Build:
+    state: State
+    pairs: tuple[tuple[int, int], ...]
+
+
+@dataclass(frozen=True)
+class VerletList:
+    """Reusable candidate pairs with a displacement-triggered rebuild."""
+
+    cutoff: float
+    skin: float
+    method: Search = "auto"
+    _build: _Build | None = field(default=None, init=False, repr=False, compare=False)
+
+    def __post_init__(self):
+        _check_search(self.cutoff, self.method)
+        if not isfinite(self.skin) or self.skin <= 0 or not isfinite(self.cutoff + self.skin):
+            raise ValueError("skin must be positive and the search radius finite")
+
+    def _needs_rebuild(self, state, reference):
+        if state.cell != reference.cell or state.ids != reference.ids:
+            return True
+        limit_sq = (0.5 * self.skin)**2
+        for current, initial in zip(state.positions, reference.positions):
+            dx, dy, dz = (a - b for a, b in zip(current, initial))
+            if dx*dx + dy*dy + dz*dz > limit_sq:
+                return True
+        return False
+
+    def pairs(self, state: State) -> Iterator[tuple[int, int, Vector, float]]:
+        """Return current neighbors, keeping the physical cutoff strict."""
+        _check_box(state, self.cutoff)
+        build = self._build
+        if build is None or self._needs_rebuild(state, build.state):
+            radius = self.cutoff + self.skin
+            candidates = _candidates(state, radius, self.method)
+            indices = tuple((i, j) for i, j, _, _ in _within(state, candidates, radius))
+            build = _Build(state, indices)
+            object.__setattr__(self, "_build", build)
+        return _within(state, build.pairs, self.cutoff)

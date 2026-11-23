@@ -1,10 +1,10 @@
 """Independent energy and force terms for the serial reference engine."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import isfinite, sqrt
 
 from .core import Evaluation
-from .neighbors import Search, neighbor_pairs
+from .neighbors import Search, VerletList, neighbor_pairs
 
 
 def _pair_sum(state, pairs, interaction):
@@ -30,10 +30,16 @@ class LennardJones:
     sigma: float = 1.
     cutoff: float = 2.5
     search: Search = "auto"
+    skin: float = 0.0
+    _neighbors: VerletList | None = field(default=None, init=False, compare=False, repr=False)
 
     def __post_init__(self):
         if not all(isfinite(x) and x > 0 for x in (self.epsilon, self.sigma, self.cutoff)):
             raise ValueError("Lennard-Jones parameters must be positive and finite")
+
+        if self.skin != 0:
+            neighbors = VerletList(self.cutoff, self.skin, self.search)
+            object.__setattr__(self, "_neighbors", neighbors)
 
     def evaluate(self, state):
         c6 = (self.sigma / self.cutoff)**6
@@ -44,7 +50,11 @@ class LennardJones:
             return (4 * self.epsilon * r6 * (r6 - 1) - shift,
                     24 * self.epsilon * r6 * (2*r6 - 1) / squared)
 
-        return _pair_sum(state, neighbor_pairs(state, self.cutoff, self.search), interaction)
+        if self._neighbors is None:
+            pairs = neighbor_pairs(state, self.cutoff, self.search)
+        else:
+            pairs = self._neighbors.pairs(state)
+        return _pair_sum(state, pairs, interaction)
 
 
 @dataclass(frozen=True)

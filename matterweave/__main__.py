@@ -13,7 +13,7 @@ def example(name):
         cell = Cell((5.2, 5.2, 5.2))
         positions = tuple(tuple(1.3*x for x in site)
                           for site in product(range(4), repeat=3))
-        terms = [LennardJones()]
+        terms = [LennardJones(skin=0.3)]
     else:
         cell = None
         positions = tuple((1.12*i, 0., 0.) for i in range(8))
