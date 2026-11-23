@@ -96,6 +96,49 @@ single-node engine. It checks ownership, IDs, short trajectories, forces,
 energies, empty ranks and migration across both types of boundary. Ordinary
 simulation gathers no global particle snapshots.
 
+### Trajectory agreement across rank counts
+
+On one Intel Core i9-12900K host with Python 3.14.4, NumPy 2.5.5, mpi4py
+4.1.2 and MPICH 5.0.2, the benchmark compared every frame of a 512-particle
+fluid with the single-worker NumPy trajectory. Both start from the same
+jittered lattice and velocities (seed 42), with timestep 0.002. MPI searches
+for neighbors each step. NumPy uses a neighbor list with skin 0.3. Both
+apply the same energy-shifted Lennard-Jones interaction with cutoff 2.5.
+
+| Case | Active ranks | Frames | Max position difference | Max velocity difference | Max force difference | Max total-energy difference per particle |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fluid vs NumPy | 1 | 101 | 0 | 0 | 0 | 0 |
+| Fluid vs NumPy | 2 | 101 | 1.78e-15 | 2.71e-14 | 1.05e-12 | 6.66e-16 |
+| Fluid vs NumPy | 4 | 101 | 1.78e-15 | 1.78e-14 | 1.05e-12 | 1.11e-15 |
+| Crossing pairs vs NumPy | 1 | 21 | 0 | 0 | 0 | 0 |
+| Crossing pairs vs NumPy | 2 | 21 | 0 | 0 | 0 | 5.55e-17 |
+| Crossing pairs vs NumPy | 4 | 21 | 0 | 0 | 0 | 5.55e-17 |
+| Restart vs uninterrupted 4-rank run | 2 to 4 | 51 | 1.78e-15 | 1.21e-14 | 7.78e-13 | 6.66e-16 |
+
+Every frame preserved the full set of integer particle IDs and assigned each
+particle to its expected slab. Position, velocity, and force differences
+are maxima over particles and Cartesian components. The benchmark requires
+an absolute difference below 1e-8 in each quantity, including potential,
+kinetic, and total energies per particle. [Full-precision results](../benchmarks/results/periodic-fluid/mpi-accuracy.csv)
+
+The crossing case isolates two interacting pairs in a box of length 12 along
+x. On the first step one particle crosses the internal plane at x = 6 and
+another crosses the periodic face at x = 12. On two and four ranks the check
+requires each particle on its specific source and destination rank with a
+nonzero x force immediately before and after migration. The restart case
+saves the fluid on two ranks at step 50, resumes on four, and compares every
+frame from the saved step through step 100 with a continuous four-rank run.
+
+From the repository root on a shared writable filesystem, run the command
+below. It launches four processes and uses communicators of sizes 1, 2, and 4
+in sequence. The temporary checkpoint is removed after the comparison.
+
+```sh
+mpiexec -n 4 python3 -m mpi4py -m benchmarks.mpi_accuracy > mpi-accuracy.csv
+```
+
+### Scaling
+
 For strong scaling, hold the shape fixed and change rank count. For weak
 scaling, grow the x dimension with rank count at fixed local density.
 

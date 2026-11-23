@@ -64,6 +64,17 @@ an Intel Core i9-12900K. For the 110,592-particle fluid, MatterWeave ran at
 every step, while LAMMPS reported energies less frequently.
 [Results by system, raw measurements, and reproduction instructions](docs/lammps-comparison.md)
 
+## MPI agreement and energy conservation
+
+For a 512-particle fluid, trajectories on 1, 2, and 4 MPI ranks agreed with
+NumPy to within 1.05e-12 per force component. Checks also covered interacting
+pairs crossing slab and periodic boundaries and a restart from 2 to 4 ranks.
+[MPI results](docs/mpi.md#trajectory-agreement-across-rank-counts)
+
+Over 20 reduced time units in NumPy, halving the timestep from 0.002 to 0.001
+reduced the peak total-energy change per particle from 1.45e-4 to 6.80e-5.
+[Energy conservation results](docs/large-systems.md#energy-conservation-over-20-reduced-time-units)
+
 ## Working with the engine
 
 - [Simulate a stretched bond](docs/first-simulation.md) and check your results against the motion of two masses connected by a spring.

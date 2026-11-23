@@ -113,3 +113,29 @@ Peak resident memory covers the entire process, including restart and verificati
 Both files measured 5,310,520 bytes. These are single measurements on the
 machine described above. The benchmark checks restored forces against the
 original frame before reporting results.
+
+### Energy conservation over 20 reduced time units
+
+Two single-worker NumPy runs started from the same 512-particle periodic fluid
+(8 sites per axis, spacing 1.3, seed 42) with no thermostat. They used the
+same initial state generator and energy-shifted Lennard-Jones model as the
+[LAMMPS comparison](lammps-comparison.md). The initial total energy per
+particle was -1.497266862453841 in reduced units.
+
+| Timestep | Steps | Final time | Final energy change per particle | Largest absolute change per particle |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.002 | 10,000 | 20 | -1.139e-4 | 1.453e-4 |
+| 0.001 | 20,000 | 20 | -5.499e-5 | 6.801e-5 |
+
+At each integration step, the benchmark subtracts the initial total energy
+per particle from its current value. Halving the timestep reduced the largest
+absolute change by a factor of 2.14 for this initial state and duration.
+The CSV records the signed change and the largest absolute change so far at
+intervals of 0.2 reduced time units. [Energy history](../benchmarks/results/periodic-fluid/energy.csv)
+
+To reproduce the runs from the MatterWeave repository root with the NumPy
+extra installed, run
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -m benchmarks.energy_conservation > energy.csv
+```

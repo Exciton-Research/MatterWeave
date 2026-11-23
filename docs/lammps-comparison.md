@@ -38,8 +38,9 @@ All nine runs passed the absolute tolerance of 1e-8 for all six quantities.
 The largest force-component difference, 1.70e-12, occurred in the chains
 with seed 42. The largest total-energy difference per particle, 3.64e-14,
 occurred in the dense fluid with seed 113. These values measure agreement
-between engines at the same step. Energy drift over a trajectory would
-require comparing each engine's energy with its own initial value.
+between engines at the same step. A separate longer NumPy run measures the
+change from its own initial energy as the timestep varies.
+[Energy conservation results](large-systems.md#energy-conservation-over-20-reduced-time-units)
 [Per-seed results](../benchmarks/results/lammps-cpu/accuracy.csv)
 
 ## Single-core throughput
