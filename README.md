@@ -47,12 +47,22 @@ The side length sets the number of sites per axis at fixed initial density.
 The command streams total energies as CSV. For periodic and final saves during longer runs,
 add `--checkpoint fluid.npz --checkpoint-every 50`. [Large-system runs and measurements](docs/large-systems.md)
 
-For force, energy, trajectory, and single-core timing comparisons against
-LAMMPS, see the [matched benchmarks](docs/lammps-comparison.md).
-
 For distributed-memory periodic fluids, install the MPI extra and launch
 one process per slab. MPI checkpoints can resume with a different rank count
 on a shared filesystem. [MPI setup, restart, and scaling measurements](docs/mpi.md)
+
+## Comparison with LAMMPS
+
+Across nine 100-step runs of two periodic fluids and a bonded-chain system,
+all 99 sampled frames agreed within the benchmark tolerance of 1e-8 in
+reduced units. The largest force-component difference was 1.70e-12, and the
+largest total-energy difference per particle was 3.64e-14.
+
+LAMMPS ran 20.8 to 24.8 times faster across six single-core timing cases on
+an Intel Core i9-12900K. For the 110,592-particle fluid, MatterWeave ran at
+3.83 steps/s and LAMMPS at 89.49 steps/s. MatterWeave computed frame energies
+every step, while LAMMPS reported energies less frequently.
+[Results by system, raw measurements, and reproduction instructions](docs/lammps-comparison.md)
 
 ## Working with the engine
 
