@@ -47,6 +47,9 @@ The side length sets the number of sites per axis at fixed initial density.
 The command streams total energies as CSV. For periodic and final saves during longer runs,
 add `--checkpoint fluid.npz --checkpoint-every 50`. [Large-system runs and measurements](docs/large-systems.md)
 
+For force, energy, trajectory, and single-core timing comparisons against
+LAMMPS, see the [matched benchmarks](docs/lammps-comparison.md).
+
 For distributed-memory periodic fluids, install the MPI extra and launch
 one process per slab. MPI checkpoints can resume with a different rank count
 on a shared filesystem. [MPI setup, restart, and scaling measurements](docs/mpi.md)
