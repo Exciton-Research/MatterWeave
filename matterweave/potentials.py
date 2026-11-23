@@ -1,18 +1,16 @@
 """Independent energy and force terms for the serial reference engine."""
 
 from dataclasses import dataclass
-from itertools import combinations
 from math import isfinite, sqrt
 
 from .core import Evaluation
+from .neighbors import Search, neighbor_pairs
 
 
 def _pair_sum(state, pairs, interaction):
     forces = [[0., 0., 0.] for _ in state.ids]
     energy = 0.
-    for i, j in pairs:
-        delta = state.displacement(i, j)
-        squared = sum(d*d for d in delta)
+    for i, j, delta, squared in pairs:
         if squared == 0:
             raise ValueError("interacting particles overlap")
         term, scale = interaction(squared)
@@ -31,25 +29,22 @@ class LennardJones:
     epsilon: float = 1.
     sigma: float = 1.
     cutoff: float = 2.5
+    search: Search = "auto"
 
     def __post_init__(self):
         if not all(isfinite(x) and x > 0 for x in (self.epsilon, self.sigma, self.cutoff)):
             raise ValueError("Lennard-Jones parameters must be positive and finite")
 
     def evaluate(self, state):
-        if state.cell and self.cutoff > min(state.cell.lengths) / 2:
-            raise ValueError("cutoff exceeds half the shortest cell length")
         c6 = (self.sigma / self.cutoff)**6
         shift = 4 * self.epsilon * c6 * (c6 - 1)
 
         def interaction(squared):
-            if squared >= self.cutoff**2:
-                return 0., 0.
             r6 = (self.sigma**2 / squared)**3
             return (4 * self.epsilon * r6 * (r6 - 1) - shift,
                     24 * self.epsilon * r6 * (2*r6 - 1) / squared)
 
-        return _pair_sum(state, combinations(range(len(state.ids)), 2), interaction)
+        return _pair_sum(state, neighbor_pairs(state, self.cutoff, self.search), interaction)
 
 
 @dataclass(frozen=True)
@@ -70,11 +65,15 @@ class HarmonicBonds:
 
     def evaluate(self, state):
         indices = {pid: i for i, pid in enumerate(state.ids)}
-        pairs = ((indices[a], indices[b]) for a, b in self.bonds)
+        def pairs():
+            for a, b in self.bonds:
+                i, j = indices[a], indices[b]
+                delta = state.displacement(i, j)
+                yield i, j, delta, sum(d*d for d in delta)
 
         def interaction(squared):
             r = sqrt(squared)
             extension = r - self.length
             return 0.5*self.stiffness*extension**2, -self.stiffness*extension/r
 
-        return _pair_sum(state, pairs, interaction)
+        return _pair_sum(state, pairs(), interaction)

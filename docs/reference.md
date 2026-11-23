@@ -10,6 +10,7 @@ All names below are available directly from `matterweave`.
 | `state.kinetic_energy` | Total kinetic energy, the sum of one half mass times speed squared. |
 | `Potential` | Protocol for a position-dependent term implementing `evaluate(state)`. Custom terms can satisfy it directly. |
 | `Evaluation(energy, forces)` | Total potential energy and one Cartesian force per particle in storage order. |
+| `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
 | `evaluate(state, potentials)` | Evaluate and sum a sequence of terms at fixed positions. An empty sequence yields zero energy and forces. |
 | `velocity_verlet(state, potentials, dt, steps)` | Iterate over `(state, evaluation)` pairs. A positive finite timestep and a nonnegative integer step count yield the input snapshot and then one snapshot per completed step. |
 
@@ -29,7 +30,7 @@ size. [Worked convergence example](first-simulation.md)
 
 ## Built-in interactions
 
-**LennardJones(epsilon=1.0, sigma=1.0, cutoff=2.5).** With
+**LennardJones(epsilon=1.0, sigma=1.0, cutoff=2.5, search="auto").** With
 `u(r) = 4 * epsilon * ((sigma/r)**12 - (sigma/r)**6)`, the pair energy below
 the cutoff is `u(r) - u(cutoff)`. At and beyond the cutoff, both pair energy
 and force are zero. The energy is continuous at the cutoff and the force
@@ -51,5 +52,8 @@ raise a `ValueError` when interacting particles coincide.
 
 The fluid example starts on a simple cubic lattice. The chain example combines
 seven springs and all-pairs Lennard-Jones interactions in open space. They are
-initial-value experiments with seeded velocities and no thermostat. Pair
-enumeration takes quadratic time in particle count. [Run the examples](../README.md)
+initial-value experiments with seeded velocities and no thermostat. The automatic neighbor search
+uses direct enumeration for fewer than 32 particles or periodic boxes with at most
+three bins along every axis. Larger systems use spatial bins rebuilt at every force
+evaluation. Select `search="all"` for the direct reference or `search="cell"` to
+force binning. Both produce pairs in particle-index order. [Run the examples](../README.md)

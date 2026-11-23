@@ -38,6 +38,6 @@ install from the repository root into your active Python environment with
 - [Write a potential](docs/custom-potential.md) and check that its forces agree with the derivative of its energy.
 - [Look up the public API and numerical conventions](docs/reference.md), including particle identity, periodic distances, units, and the cutoff convention.
 
-The Lennard-Jones implementation visits every distinct particle pair at each force
-evaluation. Start with small systems when experimenting with new models. Run the
+Lennard-Jones interactions use an automatic choice of direct or cell-list
+neighbor search. Both methods support open and periodic systems. Run the
 physics tests from the repository root with `python3 -m unittest discover -s tests -v`.
