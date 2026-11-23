@@ -2,8 +2,8 @@
 
 MatterWeave is an extensible, pure-Python molecular dynamics engine for
 classical particle systems. A particle can represent an atom or a coarse-grained
-bead. Combine Lennard-Jones interactions, harmonic bonds, and harmonic bond
-angles, or supply a position-dependent potential for your model. Systems can have open boundaries
+bead. Combine Lennard-Jones interactions, harmonic bonds, bond angles, and
+periodic dihedrals, or supply a position-dependent potential for your model. Systems can have open boundaries
 or a rectangular periodic cell.
 
 ## Run your first simulation
@@ -43,6 +43,16 @@ Its seven springs hold neighboring beads together, and six angle terms pull
 the initial 120-degree bends toward 110 degrees. Add `--backend numpy` to
 use the array engine, or specify your own triplets with
 [`HarmonicAngles`](docs/reference.md#harmonic-bond-angles).
+
+To simulate four beads twisting about their middle bond, run
+
+```sh
+python3 -m matterweave torsion --steps 100
+```
+
+The example has three preferred twists per revolution. Both single-node
+backends support it. [Specify Fourier dihedrals](docs/reference.md#proper-dihedrals)
+or [reproduce the rotation and LAMMPS benchmarks](docs/torsion-benchmark.md).
 
 ## Run a larger periodic fluid
 

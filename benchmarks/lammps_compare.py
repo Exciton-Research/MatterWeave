@@ -3,6 +3,7 @@
 import argparse
 import csv
 from itertools import product
+from math import degrees
 from pathlib import Path
 import re
 import subprocess
@@ -37,17 +38,21 @@ def system(kind, side, seed):
     return x, v, box, bonds
 
 
-def write_data(path, x, v, box, bonds):
+def write_data(path, x, v, box, bonds, angles=None, dihedrals=None):
     with path.open("w") as f:
         print("MatterWeave matched initial state\n", file=f)
         print(f"{len(x)} atoms\n1 atom types", file=f)
         if bonds:
             print(f"{len(bonds.bonds)} bonds\n1 bond types", file=f)
+        if angles:
+            print(f"{len(angles.angles)} angles\n1 angle types", file=f)
+        if dihedrals:
+            print(f"{len(dihedrals.dihedrals)} dihedrals\n1 dihedral types", file=f)
         for axis, length in zip("xyz", box):
             print(f"0 {length:.17g} {axis}lo {axis}hi", file=f)
         print("\nMasses\n\n1 1\n\nAtoms\n", file=f)
         for i, row in enumerate(x, 1):
-            fields = (i, 1, 1) if bonds else (i, 1)
+            fields = (i, 1, 1) if bonds or angles or dihedrals else (i, 1)
             print(*fields, *(format(z, ".17g") for z in row), file=f)
         print("\nVelocities\n", file=f)
         for i, row in enumerate(v, 1):
@@ -56,15 +61,31 @@ def write_data(path, x, v, box, bonds):
             print("\nBonds\n", file=f)
             for n, (a, b) in enumerate(bonds.bonds, 1):
                 print(n, 1, a+1, b+1, file=f)
+        for title, groups in (("Angles", angles.angles if angles else ()),
+                              ("Dihedrals", dihedrals.dihedrals if dihedrals else ())):
+            if groups:
+                print(f"\n{title}\n", file=f)
+                for n, group in enumerate(groups, 1):
+                    print(n, 1, *(i+1 for i in group), file=f)
 
 
-def lammps_run(directory, lmp, bonds, steps, every, warm):
-    lines = ["units lj", "boundary p p p", "atom_style bond" if bonds else "atom_style atomic",
+def lammps_run(directory, lmp, bonds, steps, every, warm, angles=None, dihedrals=None):
+    style = "bond" if bonds else "atomic"
+    if angles or dihedrals:
+        style = "molecular"
+    lines = ["units lj", "boundary p p p", f"atom_style {style}",
              "read_data system.data", "pair_style lj/cut 2.5", "pair_coeff 1 1 1 1",
              "pair_modify shift yes tail no", "neighbor 0.3 bin", "neigh_modify every 1 delay 0 check yes"]
+    if bonds or angles or dihedrals:
+        lines += ["special_bonds lj 1 1 1"]
     if bonds:
-        lines += ["special_bonds lj 1 1 1", "bond_style harmonic",
+        lines += ["bond_style harmonic",
                   f"bond_coeff 1 {bonds.stiffness/2} {bonds.length}"]
+    if angles:
+        lines += ["angle_style harmonic", f"angle_coeff 1 {angles.stiffness/2} {degrees(angles.theta0)}"]
+    if dihedrals:
+        coeffs = " ".join(f"{k} {n} {degrees(phase):.17g}" for k, n, phase in dihedrals.terms)
+        lines += ["dihedral_style fourier", f"dihedral_coeff 1 {len(dihedrals.terms)} {coeffs}"]
     lines += ["fix integrate all nve", f"timestep {DT}", "thermo_style custom step pe ke etotal",
               "thermo_modify norm no format float %.17g", f"thermo {every or steps}"]
     if every:
@@ -97,39 +118,45 @@ def numerics(directory, lmp, kind, side, steps, seed):
     write_data(directory/"system.data", x, v, box, bonds)
     every = 10
     _, thermo = lammps_run(directory, lmp, bonds, steps, every, 0)
+    frames = periodic_lj(x, v, box, model=MODEL, bonds=bonds, dt=DT, steps=steps)
+    sampled, errors = compare_frames(directory, frames, thermo, len(x), steps, every)
+    return [kind, len(x), seed, sampled, *errors]
+
+
+def compare_frames(directory, frames, thermo, count, steps, every):
     snapshots = iter((directory/"dump").read_text().splitlines())
     errors = np.zeros(6)
     sampled = 0
-    for frame in periodic_lj(x, v, box, model=MODEL, bonds=bonds, dt=DT, steps=steps):
+    for frame in frames:
         if frame.step % every:
             continue
         if next(snapshots) != "ITEM: TIMESTEP" or int(next(snapshots)) != frame.step:
             raise ValueError(f"Unexpected dump timestep at step {frame.step}")
-        if next(snapshots) != "ITEM: NUMBER OF ATOMS" or int(next(snapshots)) != len(x):
+        if next(snapshots) != "ITEM: NUMBER OF ATOMS" or int(next(snapshots)) != count:
             raise ValueError(f"Unexpected particle count at step {frame.step}")
         for _ in range(4):
             next(snapshots)
         if next(snapshots) != "ITEM: ATOMS id xu yu zu vx vy vz fx fy fz":
             raise ValueError("Unexpected columns in LAMMPS dump")
-        atoms = np.array([next(snapshots).split() for _ in x], dtype=float)
-        np.testing.assert_array_equal(atoms[:, 0], np.arange(1, len(x)+1))
+        atoms = np.array([next(snapshots).split() for _ in range(count)], dtype=float)
+        np.testing.assert_array_equal(atoms[:, 0], np.arange(1, count+1))
         u, k, e = thermo[frame.step]
         current = [np.max(abs(actual-reference)) for actual, reference in
                    ((frame.positions, atoms[:, 1:4]), (frame.velocities, atoms[:, 4:7]),
                     (frame.forces, atoms[:, 7:10]))]
-        current += [abs(frame.potential_energy-u)/len(x), abs(frame.kinetic_energy-k)/len(x),
-                    abs(frame.potential_energy+frame.kinetic_energy-e)/len(x)]
+        current += [abs(frame.potential_energy-u)/count, abs(frame.kinetic_energy-k)/count,
+                    abs(frame.potential_energy+frame.kinetic_energy-e)/count]
         errors = np.maximum(errors, current)
         sampled += 1
     if sampled != steps // every + 1 or next(snapshots, None) is not None:
         raise ValueError("Incomplete or mismatched trajectories")
     if not np.all(errors < 1e-8):
-        raise AssertionError(f"{kind} {seed} max absolute discrepancies: {errors}")
-    return [kind, len(x), seed, sampled, *errors]
+        raise AssertionError(f"Maximum absolute discrepancies: {errors}")
+    return sampled, errors
 
 
-def matterweave_time(x, v, box, bonds, warm, steps):
-    frames = periodic_lj(x, v, box, model=MODEL, bonds=bonds, dt=DT, steps=warm + steps)
+def matterweave_time(x, v, box, bonds, warm, steps, **terms):
+    frames = periodic_lj(x, v, box, model=MODEL, bonds=bonds, dt=DT, steps=warm + steps, **terms)
     for _ in range(warm + 1):
         next(frames)
     start = perf_counter()

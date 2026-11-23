@@ -1,7 +1,7 @@
 """Independent energy and force terms for the serial reference engine."""
 
 from dataclasses import dataclass, field
-from math import atan2, hypot, isfinite, pi, sqrt
+from math import atan2, cos, hypot, isfinite, pi, sin, sqrt
 from operator import index
 
 from .core import Evaluation
@@ -92,6 +92,92 @@ class HarmonicBonds:
 
 def _cross(a, b):
     return (a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0])
+
+
+def _dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+
+
+def _torsion(left, axis, right, terms, *, atan=atan2, cosine=cos, sine=sin, any_true=bool):
+    """One torsion or a batch. Each vector holds three scalar or array components."""
+    zero = 0. * axis[0]
+    if all(n == 0 or amplitude == 0 for amplitude, n, phase in terms):
+        energy = sum(amplitude * (1 + cos(phase)) for amplitude, n, phase in terms if n == 0)
+        return energy + zero, ((zero, zero, zero),) * 4
+    first = _cross(axis, left)
+    last = _cross(axis, right)
+    first_sq, last_sq = _dot(first, first), _dot(last, last)
+    if any_true((first_sq == 0) | (last_sq == 0)):
+        raise ValueError("torsion requires two defined bond planes")
+    length_sq = _dot(axis, axis)
+    length = length_sq**0.5
+    phi = atan(length * _dot(first, right), _dot(first, last))
+    energy = torque = zero
+    for amplitude, n, phase in terms:
+        argument = n * phi - phase
+        energy = energy + amplitude * (1 + cosine(argument))
+        torque = torque + amplitude * n * sine(argument)
+
+    # Endpoint forces follow the plane normals. The two middle forces account
+    # for the change in the rotation axis when its endpoints move.
+    fi = tuple((-torque * length / first_sq) * x for x in first)
+    fl = tuple((torque * length / last_sq) * x for x in last)
+    alpha, beta = _dot(left, axis) / length_sq, _dot(right, axis) / length_sq
+    shift = tuple(alpha * a + beta * b for a, b in zip(fi, fl))
+    fj = tuple(s - a for s, a in zip(shift, fi))
+    fk = tuple(-s - b for s, b in zip(shift, fl))
+    return energy, (fi, fj, fk, fl)
+
+
+@dataclass(frozen=True)
+class FourierDihedrals:
+    """Proper i-j-k-l torsions with (amplitude, multiplicity, phase in radians) terms."""
+
+    dihedrals: tuple[tuple[int, int, int, int], ...]
+    terms: tuple[tuple[float, int, float], ...]
+
+    def __post_init__(self):
+        topology = []
+        for group in self.dihedrals:
+            try:
+                ids = tuple(map(index, group))
+            except TypeError as exc:
+                raise ValueError("dihedral particle IDs must be integers") from exc
+            if len(ids) != 4 or len(set(ids)) != 4:
+                raise ValueError("a dihedral requires four distinct particles")
+            topology.append(min(ids, ids[::-1]))
+        if len(set(topology)) != len(topology):
+            raise ValueError("duplicate dihedral")
+        terms = []
+        for amplitude, multiplicity, phase in self.terms:
+            try:
+                n = index(multiplicity)
+            except TypeError as exc:
+                raise ValueError("torsion multiplicity must be an integer") from exc
+            if n < 0 or not isfinite(amplitude) or not isfinite(phase):
+                raise ValueError("expected finite torsion coefficients and nonnegative multiplicity")
+            terms.append((float(amplitude), n, float(phase)))
+        if not terms:
+            raise ValueError("a dihedral requires at least one Fourier term")
+        object.__setattr__(self, "dihedrals", tuple(topology))
+        object.__setattr__(self, "terms", tuple(terms))
+
+    def evaluate(self, state):
+        indices = {pid: row for row, pid in enumerate(state.ids)}
+        forces = [[0., 0., 0.] for _ in state.ids]
+        energy = 0.
+        for group in self.dihedrals:
+            try:
+                i, j, k, l = (indices[pid] for pid in group)
+            except KeyError as exc:
+                raise ValueError(f"unknown dihedral particle ID {exc.args[0]}") from exc
+            term, additions = _torsion(state.displacement(i, j), state.displacement(k, j),
+                                       state.displacement(l, k), self.terms)
+            energy += term
+            for row, addition in zip((i, j, k, l), additions):
+                for axis in range(3):
+                    forces[row][axis] += addition[axis]
+        return Evaluation(energy, tuple(map(tuple, forces)))
 
 
 @dataclass(frozen=True)

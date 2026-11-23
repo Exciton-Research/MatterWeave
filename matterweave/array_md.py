@@ -8,7 +8,7 @@ from math import isfinite
 
 import numpy as np
 
-from .potentials import HarmonicAngles, HarmonicBonds, LennardJones
+from .potentials import FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones, _torsion
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,7 @@ class RunSettings:
     bonds: HarmonicBonds | None
     dt: float
     angles: HarmonicAngles | None = None
+    dihedrals: FourierDihedrals | None = None
 
 
 @dataclass(frozen=True)
@@ -130,7 +131,7 @@ def _angle_forces(x, box, angles, triplets, forces):
 
 def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
                 steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
-                angles: HarmonicAngles | None = None):
+                angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -166,11 +167,15 @@ def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
         if any(i < 0 or i >= len(x) for triplet in angles.angles for i in triplet):
             raise ValueError("angle endpoints and vertices must be particle row indices")
         triplets = np.asarray(angles.angles, dtype=np.intp).reshape(-1, 3).T
+    if dihedrals is not None:
+        if any(i < 0 or i >= len(x) for group in dihedrals.dihedrals for i in group):
+            raise ValueError("dihedral indices must be particle row indices")
+        quartets = np.asarray(dihedrals.dihedrals, dtype=np.intp).reshape(-1, 4).T
     if not isinstance(start_step, int) or start_step < 0:
         raise ValueError("start_step must be a nonnegative integer")
     box.flags.writeable = False
     mass.flags.writeable = False
-    settings = RunSettings(box, mass, model, bonds, dt, angles)
+    settings = RunSettings(box, mass, model, bonds, dt, angles, dihedrals)
     mass = mass.reshape(-1, 1)
     block_size = min(1024, (len(x) + workers - 1) // workers)
     blocks = [np.arange(i, min(i + block_size, len(x))) for i in range(0, len(x), block_size)]
@@ -204,6 +209,17 @@ def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
                 energy += _bond_forces(x, box, bonds, endpoints, forces)
             if angles is not None:
                 energy += _angle_forces(x, box, angles, triplets, forces)
+            if dihedrals is not None:
+                i, j, k, l = quartets
+                arms = (x[i] - x[j], x[k] - x[j], x[l] - x[k])
+                for arm in arms:
+                    arm -= box * np.rint(arm / box)
+                torsion_energy, additions = _torsion(*(arm.T for arm in arms), dihedrals.terms,
+                                                     atan=np.arctan2, cosine=np.cos,
+                                                     sine=np.sin, any_true=np.any)
+                energy += torsion_energy.sum()
+                for rows, addition in zip(quartets, additions):
+                    np.add.at(forces, rows, np.column_stack(addition))
             if step:
                 v = v + 0.5 * dt * forces / mass
             kinetic = 0.5 * np.sum(mass * v * v)

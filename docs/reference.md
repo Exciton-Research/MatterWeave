@@ -77,6 +77,34 @@ zero bending force at its equilibrium angle. Away from equilibrium it raises
 `ValueError` because the bending plane is undefined. Give a chain with a
 bent equilibrium angle a noncollinear starting geometry.
 
+### Proper dihedrals
+
+`FourierDihedrals(dihedrals, terms)` acts on ordered quartets `(i, j, k, l)`.
+The twist `phi` is the right-handed rotation about the axis from j to k,
+from the projected j-to-i arm to the projected k-to-l arm. Both arms are
+projected onto the plane perpendicular to the axis. When they point the same
+way, phi is zero (cis). Reversing all four IDs gives the same torsion.
+Consecutive bond vectors use the minimum image in a periodic box.
+
+Each term `(K, n, phase)` contributes `K * (1 + cos(n*phi - phase))` per
+quartet, with signed amplitude K in energy units, nonnegative integer
+multiplicity n and phase in radians. A zero multiplicity gives a constant
+energy. A nonconstant torsion raises `ValueError` when a bond has zero length
+or three consecutive particles are exactly collinear.
+
+```python
+from math import radians
+from matterweave import FourierDihedrals
+
+twist = FourierDihedrals(((0, 1, 2, 3),), ((1.2, 3, radians(30)),))
+```
+
+This term has minima at 70, 190 and 310 degrees. Supply the object in the
+potential list to `velocity_verlet` using particle IDs, or as
+`dihedrals=twist` to `periodic_lj` using zero-based row indices. Bonds,
+angles and pair forces are specified separately and add to the total energy.
+[LAMMPS conventions, numerical checks and timing](torsion-benchmark.md)
+
 ## Geometry and model limits
 
 Stored positions remain unwrapped as particles cross boundaries. Pair distances

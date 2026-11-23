@@ -59,6 +59,6 @@ class Checkpoints(TestCase):
 
         with TemporaryDirectory() as directory:
             path = Path(directory) / "new.npz"
-            np.savez(path, metadata='{"version":3}')
+            np.savez(path, metadata='{"version":4}')
             with self.assertRaisesRegex(ValueError, "version"):
                 restart(path, steps=0)

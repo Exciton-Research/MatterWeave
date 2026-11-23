@@ -51,6 +51,9 @@ pass `angles=HarmonicAngles(triplets, stiffness, theta0)` alongside `bonds=`.
 Each triplet contains three row indices with the vertex in the middle.
 The equilibrium angle is in radians. [Angle conventions](reference.md#harmonic-bond-angles)
 
+For torsional forces, supply `dihedrals=FourierDihedrals(quartets, terms)`.
+Quartets can share particles. [Fourier coefficients and signed angles](reference.md#proper-dihedrals)
+
 The reference
 backend additionally supports open boundaries and user-defined potentials. For distributed-memory periodic fluids see the [MPI backend](mpi.md).
 
@@ -70,7 +73,7 @@ The first CSV row on resume is the saved step (200 in this example).
 The final row is step 300. Keep just one copy of the boundary row when
 combining logs. Each file contains full-precision unwrapped positions,
 velocities, masses, box, completed step, timestep, Lennard-Jones settings,
-and any harmonic bond or angle topology and coefficients. The writer flushes a temporary
+and any bond, angle or dihedral topology and coefficients. The writer flushes a temporary
 file in the destination directory and atomically replaces the previous file.
 A resumed run reconstructs the neighbor list and forces from the saved positions.
 Use the same worker count and numerical environment for exact comparisons of
@@ -79,9 +82,10 @@ reported energies. Changing the worker count can change reduction roundoff.
 To save a frame from a custom array simulation, call
 `matterweave.checkpoint.save_checkpoint(path, frame)`. Continue with
 `matterweave.checkpoint.restart(path, steps=100, workers=4)`, which returns
-the same frame iterator as `periodic_lj`. Runs with angles write version 2,
-which stores the triplets, stiffness and equilibrium angle. Runs without
-angles write version 1. The reader supports both versions. Both use NumPy's
+the same frame iterator as `periodic_lj`. Runs with dihedrals write version 3,
+including the quartets and all Fourier coefficients. Of the remaining runs,
+those with angles write version 2 and those with just pair or bond forces
+write version 1. The reader supports all three versions. They use NumPy's
 NPZ container with numeric arrays and JSON settings and can be read with
 `numpy.load(path, allow_pickle=False)`.
 

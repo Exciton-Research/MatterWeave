@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 
 from .array_md import Frame, periodic_lj
-from .potentials import HarmonicAngles, HarmonicBonds, LennardJones
+from .potentials import FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones
 
 
 def save_checkpoint(path, frame: Frame):
@@ -28,6 +28,11 @@ def save_checkpoint(path, frame: Frame):
                                              "length": float(bonds.length)},
     }
     extra_arrays = {}
+    if settings.dihedrals is not None:
+        metadata["version"] = 3
+        metadata["terms"] = settings.dihedrals.terms
+        metadata["angles"] = None
+        extra_arrays["dihedrals"] = np.asarray(settings.dihedrals.dihedrals, dtype=np.int64).reshape(-1, 4)
     if settings.angles is not None:
         angles = settings.angles
         metadata["angles"] = {"stiffness": float(angles.stiffness), "theta0": float(angles.theta0)}
@@ -51,17 +56,20 @@ def restart(path, *, steps, workers=1):
     """Yield the saved frame, then advance by the requested number of steps."""
     with np.load(path, allow_pickle=False) as archive:
         metadata = json.loads(archive["metadata"].item())
-        if metadata.get("version") not in (1, 2):
+        if metadata.get("version") not in (1, 2, 3):
             raise ValueError("unsupported MatterWeave checkpoint version")
         model = LennardJones(**metadata["model"])
         bonds = None
         if metadata["bonds"] is not None:
             bonds = HarmonicBonds(archive["endpoints"].tolist(), **metadata["bonds"])
         angles = None
-        if metadata["version"] == 2:
+        if metadata["version"] == 2 or (metadata["version"] == 3 and metadata["angles"] is not None):
             angles = HarmonicAngles(archive["triplets"].tolist(), **metadata["angles"])
+        dihedrals = None
+        if metadata["version"] == 3:
+            dihedrals = FourierDihedrals(archive["dihedrals"].tolist(), metadata["terms"])
         frames = periodic_lj(archive["positions"], archive["velocities"], archive["box"],
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
-                             dt=metadata["dt"], start_step=metadata["step"],
+                             dihedrals=dihedrals, dt=metadata["dt"], start_step=metadata["step"],
                              steps=steps, workers=workers)
     return frames
