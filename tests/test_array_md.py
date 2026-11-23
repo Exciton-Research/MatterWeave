@@ -56,3 +56,18 @@ class ArrayDynamics(TestCase):
         np.testing.assert_array_equal(frame.forces, velocities)
         with self.assertRaisesRegex(ValueError, "overlap"):
             next(periodic_lj(velocities, velocities, (10,)*3))
+
+    def test_periodic_bonds_and_nonbonded_forces(self):
+        from matterweave import HarmonicBonds
+        from matterweave.array_md import periodic_lj
+
+        bonds = HarmonicBonds(((0, 1), (1, 2)), 23., 1.15)
+        state = State((0, 1, 2), (1., 2., 1.), ((5., 0., 0.), (.2, 0., 0.), (1.4, .2, 0.)),
+                      ((.1, 0., 0.),)*3, Cell((6.,)*3))
+        frames = periodic_lj(state.positions, state.velocities, state.cell.lengths,
+                             masses=state.masses, bonds=bonds, steps=20)
+        serial = velocity_verlet(state, [LennardJones(), bonds], 0.002, 20)
+        for frame, (expected, evaluation) in zip(frames, serial, strict=True):
+            np.testing.assert_allclose(frame.forces, evaluation.forces, atol=1e-12)
+            np.testing.assert_allclose(frame.positions, expected.positions, atol=1e-13)
+            self.assertAlmostEqual(frame.potential_energy, evaluation.energy)

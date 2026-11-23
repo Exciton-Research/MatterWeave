@@ -8,7 +8,7 @@ from math import isfinite
 
 import numpy as np
 
-from .potentials import LennardJones
+from .potentials import HarmonicBonds, LennardJones
 
 
 @dataclass(frozen=True)
@@ -73,8 +73,22 @@ def _block_force(positions, owners, pairs, box, model, shift):
     return forces, float(energy)
 
 
+def _bond_forces(x, box, bonds, endpoints, forces):
+    first, second = endpoints
+    delta = x[first] - x[second]
+    delta -= box * np.rint(delta / box)
+    distance = np.sqrt(np.einsum("ij,ij->i", delta, delta))
+    if np.any(distance == 0):
+        raise ValueError("bonded particles overlap")
+    extension = distance - bonds.length
+    contribution = (-bonds.stiffness * extension / distance)[:, None] * delta
+    np.add.at(forces, first, contribution)
+    np.add.at(forces, second, -contribution)
+    return 0.5 * bonds.stiffness * np.dot(extension, extension)
+
+
 def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
-                steps=20, workers=1):
+                steps=20, workers=1, bonds: HarmonicBonds | None = None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -100,6 +114,12 @@ def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
         raise ValueError("workers must be a positive integer")
     if model.search not in ("auto", "cell"):
         raise ValueError("the array backend uses cell search")
+    if bonds is not None:
+        indices = np.asarray(bonds.bonds)
+        if indices.size and (indices.dtype.kind not in "iu" or
+                             indices.min() < 0 or indices.max() >= len(x)):
+            raise ValueError("bond endpoints must be particle row indices")
+        endpoints = indices.astype(np.intp).reshape(-1, 2).T
     mass = mass.reshape(-1, 1)
     block_size = min(1024, (len(x) + workers - 1) // workers)
     blocks = [np.arange(i, min(i + block_size, len(x))) for i in range(0, len(x), block_size)]
@@ -129,6 +149,8 @@ def periodic_lj(positions, velocities, box, *, masses=1., model=None, dt=0.002,
             for owners, (local, contribution) in zip(blocks, results):
                 forces[owners] = local
                 energy += contribution
+            if bonds is not None:
+                energy += _bond_forces(x, box, bonds, endpoints, forces)
             if step:
                 v = v + 0.5 * dt * forces / mass
             kinetic = 0.5 * np.sum(mass * v * v)
