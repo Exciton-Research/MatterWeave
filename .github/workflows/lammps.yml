@@ -1,0 +1,27 @@
+name: Matched LAMMPS benchmarks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y lammps
+      - run: python -m pip install '.[arrays]'
+      - run: python -m benchmarks.nhchains --lmp /usr/bin/lmp --out results/chains
+      - run: python -m benchmarks.npt_ramp --lmp /usr/bin/lmp --out results/ramps
+      - run: python -m benchmarks.protocol --lmp /usr/bin/lmp --out results/protocol
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matched-lammps-results
+          path: results/
