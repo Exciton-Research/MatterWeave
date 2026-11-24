@@ -1,6 +1,8 @@
 """Run a molecular dynamics simulation in reduced units."""
 
 import argparse
+import csv
+import json
 from dataclasses import replace
 import sys
 from contextlib import closing, ExitStack
@@ -71,7 +73,10 @@ def _frames(args, run):
             raise
         raise ValueError("install the arrays extra to use the NumPy backend") from exc
 
-    if args.resume:
+    if run and run.protocol:
+        from .protocol import run_protocol
+        frames = run_protocol(run, steps=args.steps, workers=args.workers, pressure=args.pressure)
+    elif args.resume:
         try:
             frames = restart(args.resume, steps=args.steps, workers=args.workers, pressure=args.pressure)
         except (ValueError, KeyError, TypeError, AttributeError, EOFError, BadZipFile) as exc:
@@ -114,9 +119,9 @@ def _run(args):
         raise ValueError("a restart uses the saved timestep")
     run = read_run(args.input) if args.input else None
     if args.backend is None:
-        args.backend = "numpy" if args.resume or (run and (run.npt or run.nvt)) else "python"
-    if run and (run.npt or run.nvt) and args.backend != "numpy":
-        raise ValueError("NPT and NVT dynamics require the NumPy backend")
+        args.backend = "numpy" if args.resume or (run and (run.npt or run.nvt or run.protocol)) else "python"
+    if run and (run.npt or run.nvt or run.protocol) and args.backend != "numpy":
+        raise ValueError("NPT, NVT and staged protocols require the NumPy backend")
     if (args.resume or args.checkpoint) and args.backend != "numpy":
         raise ValueError("checkpoints require --backend numpy")
     if args.checkpoint_every is not None and (not args.checkpoint or args.checkpoint_every < 1):
@@ -131,8 +136,14 @@ def _run(args):
                            (source.exists() and args.checkpoint.exists() and
                             source.samefile(args.checkpoint))):
                 raise ValueError("--checkpoint must be separate from the input and trajectory")
+    if run and run.protocol and args.dt is not None:
+        raise ValueError("set timesteps inside the protocol stages")
     if args.steps is None:
-        args.steps = run.steps if run else 20
+        if run and run.protocol:
+            from .protocol import parse_stages
+            args.steps = sum(stage.steps for _, stage in parse_stages(run.protocol))
+        else:
+            args.steps = run.steps if run else 20
     if args.dt is None:
         args.dt = run.dt if run else 0.002
     if args.steps < 0 or args.dt <= 0 or not isfinite(args.dt):
@@ -155,6 +166,7 @@ def _write_run(args, run):
     from .trajectory import write_dump_frame
 
     last_step = saved_step = None
+    dumped_state = None
     try:
         with ExitStack() as outputs, closing(_frames(args, run)) as frames:
             for offset, (state, forces, potential, box, tensor) in enumerate(frames):
@@ -163,18 +175,20 @@ def _write_run(args, run):
                         if box is None:
                             raise ValueError("--dump requires a periodic box")
                         dump = outputs.enter_context(args.dump.open("x", encoding="ascii", newline="\n"))
-                    varying_box = getattr(state, "npt_rates", None) is not None
+                    varying_box = (getattr(state, "npt_rates", None) is not None or
+                                   getattr(state, "protocol_state", None) is not None)
                     if varying_box:
                         masses = state.settings.masses
                         total_mass = float(masses.sum()) if masses.ndim else float(masses)*len(state.positions)
                     print("step,potential,kinetic,total" + (",temperature" if args.temperature else "")
                           + (",pressure,pxx,pyy,pzz,pxy,pxz,pyz" if args.pressure else "")
-                          + (",volume,density" if varying_box else ""))
-                if args.dump and (offset in (0, args.steps) or state.step % (args.dump_every or 1) == 0):
+                          + (",volume,density" if varying_box else "")
+                          + (",stage,stage_step" if getattr(state, "protocol_state", None) is not None else ""))
+                if args.dump and (offset == 0 or state.step % (args.dump_every or 1) == 0):
                     write_dump_frame(dump, state, forces, box)
-                if args.checkpoint and (offset == args.steps or
-                                        (offset and args.checkpoint_every and
-                                         state.step % args.checkpoint_every == 0)):
+                    dumped_state = state
+                if args.checkpoint and (offset and args.checkpoint_every and
+                                        state.step % args.checkpoint_every == 0):
                     from .checkpoint import save_checkpoint
                     save_checkpoint(args.checkpoint, state)
                     saved_step = state.step
@@ -187,8 +201,20 @@ def _write_run(args, run):
                 if varying_box:
                     volume = prod(box)
                     row += f",{volume:.12g},{total_mass/volume:.12g}"
-                print(row)
+                if getattr(state, "protocol_state", None) is not None:
+                    progress = json.loads(state.protocol_state)
+                    name = progress["spec"]["stages"][progress["stage"]]["name"]
+                    csv.writer(sys.stdout, lineterminator="\n").writerow(
+                        row.split(",") + [name, progress["stage_step"]])
+                else:
+                    print(row)
                 last_step = state.step
+            if last_step is not None:
+                if args.dump and dumped_state is not state:
+                    write_dump_frame(dump, state, forces, box)
+                if args.checkpoint:
+                    from .checkpoint import save_checkpoint
+                    save_checkpoint(args.checkpoint, state)
     except (OSError, ValueError, OverflowError) as exc:
         if last_step is None:
             raise

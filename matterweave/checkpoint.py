@@ -49,7 +49,7 @@ def save_checkpoint(path, frame: Frame):
                                  cutoff=float(model.cutoff), skin=float(model.skin), search=model.search)
         if (typed or special is not None or settings.extra_potential_names or
                 settings.thermostat is not None or settings.npt is not None or
-                settings.integrator_name is not None or settings.nvt is not None):
+                settings.integrator_name is not None or settings.nvt is not None or frame.protocol_state is not None):
             metadata.update(version=4)
             metadata["model"]["style"] = "lennard_jones"
     else:
@@ -69,7 +69,7 @@ def save_checkpoint(path, frame: Frame):
         metadata.update(version=5, langevin=asdict(settings.thermostat))
         extra_arrays["integration_forces"] = frame.forces
     if (typed or special is not None or settings.npt is not None or settings.nvt is not None or
-            settings.integrator_name is not None):
+            settings.integrator_name is not None or frame.protocol_state is not None):
         metadata["version"] = 6
         metadata.setdefault("langevin", None)
         extra_arrays["types"] = frame.types
@@ -84,6 +84,8 @@ def save_checkpoint(path, frame: Frame):
     if settings.nvt is not None or frame.chain_state is not None:
         metadata.update(version=10, nvt=asdict(settings.nvt) if settings.nvt else None,
                         chain_state=json.loads(frame.chain_state))
+    if frame.protocol_state is not None:
+        metadata.update(version=11, protocol=json.loads(frame.protocol_state))
     path = Path(path)
     temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
     try:
@@ -99,13 +101,19 @@ def save_checkpoint(path, frame: Frame):
         Path(temp.name).unlink(missing_ok=True)
 
 
-def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None):
+def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None,
+            _single_stage=False, _start_step=None):
     """Yield the saved frame, then advance by the requested number of steps."""
     with np.load(path, allow_pickle=False) as archive:
         metadata = json.loads(archive["metadata"].item())
         version = metadata.get("version")
-        if version not in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10):
+        if version not in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
             raise ValueError("unsupported MatterWeave checkpoint version")
+        if "protocol" in metadata and not _single_stage:
+            from .protocol import restart_protocol
+            if integrator is not None or extra_potentials:
+                raise ValueError("protocol checkpoints use run-file interactions")
+            return restart_protocol(path, steps=steps, workers=workers, pressure=pressure)
         integration_state = None
         if "integrator_name" in metadata:
             name = metadata["integrator_name"]
@@ -155,7 +163,7 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, in
         frames = periodic_md(archive["positions"], archive["velocities"], archive["box"],
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
                              dihedrals=dihedrals, dt=metadata["dt"],
-                             start_step=metadata["step"],
+                             start_step=metadata["step"] if _start_step is None else _start_step,
                              steps=steps, workers=workers, extra_potentials=extra_terms, pressure=pressure,
                              npt=npt, _npt_rates=rates, integrator=integrator,
                              nvt=NoseHoover(**metadata["nvt"]) if metadata.get("nvt") else None,

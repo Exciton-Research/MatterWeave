@@ -24,6 +24,7 @@ class Run:
     minimize: MinimizationSettings | None = None
     npt: IsotropicNPT | None = None
     nvt: NoseHoover | None = None
+    protocol: dict | None = None
 
 
 def _unique_fields(pairs):
@@ -47,9 +48,15 @@ def _parse(data):
     if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("expected a run file with version 1")
     unknown = data.keys() - {"version", "positions", "velocities", "masses", "types", "box",
-                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt"}
+                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages"}
     if unknown:
         raise ValueError(f"unknown run field {min(unknown)!r}")
+    if "stages" in data:
+        from .protocol import parse_stages
+        parse_stages(data)
+        base = {k: v for k, v in data.items() if k != "stages"}
+        from dataclasses import replace
+        return replace(_parse(base), protocol=data)
     for name in ("positions", "velocities", "masses", "types", "box", "dt"):
         if name in data:
             _numbers(data[name], name)

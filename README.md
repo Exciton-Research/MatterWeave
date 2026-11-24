@@ -32,9 +32,11 @@ run file. MatterWeave reports the final potential energy, force norm, and
 stopping reason. [Relax a molecular chain](examples/relax-chain.json) and
 [compare the minimized geometry with LAMMPS](docs/lammps-comparison.md#energy-minimization)
 
-Use [fixed-volume NVT](examples/nvt-liquid.json) with configurable Nose-Hoover
-chains, or add particle and piston chains to NPT runs.
-[Run-file instructions](docs/run-files.md#fixed-volume-nvt-and-thermostat-chains)
+Use [fixed-volume NVT](examples/nvt-liquid.json) with Nose-Hoover chains, or
+run [a complete liquid protocol](examples/liquid-protocol.json) through
+minimization, heating, NPT equilibration and NVE production. Protocol checkpoints
+retain the current stage and its ramp progress.
+[Run-file instructions](docs/run-files.md#staged-simulation-protocols)
 
 ## Run your own simulation
 

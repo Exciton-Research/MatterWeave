@@ -175,3 +175,7 @@ OPENBLAS_NUM_THREADS=1 python3 -m benchmarks.energy_conservation > energy.csv
 
 NVT and chained NPT checkpoints use version 10 to store the complete chain
 state. Versions 1 through 9 remain readable.
+
+Staged protocols use checkpoint version 11 to retain the stage index,
+stage-local completed step and protocol specification.
+[Protocol restart conventions](reference.md#sequential-protocols)

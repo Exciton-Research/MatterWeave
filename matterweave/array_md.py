@@ -51,6 +51,7 @@ class Frame:
     npt_rates: _Rates | None = None
     integrator_state: str | None = None
     chain_state: str | None = None
+    protocol_state: str | None = None
 
 
 class _Bins:

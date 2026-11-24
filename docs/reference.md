@@ -440,3 +440,30 @@ this interface does not accept `pchain 0`, drag, bias removal, or anisotropic
 pressure control. Chains improve sampling in the measured ideal-gas example;
 they do not guarantee ergodicity, and a force-free system cannot redistribute
 velocity directions through collisions. See [chain benchmarks](lammps-comparison.md#nose-hoover-chain-validation).
+
+## Sequential protocols
+
+`matterweave.protocol.run_protocol(run, steps=None, workers=1, pressure=False)`
+returns array frames from a run read with `read_run` that contains `stages`.
+Omitting `steps` finishes all configured stages. Each stage selects its own
+integration method and timestep. Its thermostat/barostat state starts anew;
+particle coordinates, velocities, masses, types and the current box continue
+from the previous stage. Every ramp starts at that stage's local step zero.
+The frame's `step` is the global completed dynamics step. Minimizer iterations
+do not advance it.
+
+Each stage emits its initial frame, so adjacent stages share a global boundary
+step. This makes a change of settings or a minimization observable. The
+`protocol_state` JSON string identifies the stage, local step and original
+protocol. `save_checkpoint` preserves that progress, and `restart` continues
+within the current stage before entering later ones. `restart_protocol` also
+accepts `steps=None` to finish the remaining protocol. A checkpoint of a
+completed minimization does not rerun that minimization.
+
+A minimization stage must converge before the next stage runs. Budget exhaustion
+or a stalled minimizer reports an error. The optional `on_minimize(name, result)`
+callback receives successful minimization results. At a boundary, the iterator
+enters subsequent stages at their step zero even if its dynamics budget is
+exhausted. Requesting more dynamics steps than remain reports an error.
+The current protocol interface supports periodic single-node run-file models;
+custom Python callbacks, open boundaries and MPI protocols are not supported.

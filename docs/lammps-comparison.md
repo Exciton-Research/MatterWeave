@@ -355,6 +355,22 @@ python3 -m benchmarks.nhchains --lmp /path/to/lmp --out /tmp/chains \
   --sampling-steps 48000
 ```
 
+## Complete simulation protocol
+
+An eight-particle ideal gas runs 60 heating steps under chained NVT, 60 NPT
+equilibration steps and 60 NVE production steps in both engines. All 183
+frames, including both copies of stage boundaries, agree within 1e-8.
+The largest absolute differences were 1.50e-13 in kinetic energy and
+1.25e-14 in temperature. Restarts before, inside and at the end of stages
+reproduced positions, velocities and the cell exactly. A separate bond
+minimization protocol recovered the analytic equilibrium length of 1.2
+within 2.23e-16.
+[Trajectory and restart measurements](../benchmarks/results/protocol/accuracy.csv),
+[analytic bond result](../benchmarks/results/protocol/analytic.json)
+
+```sh
+python3 -m benchmarks.protocol --lmp /path/to/lmp --out /tmp/protocol
+```
 
 These new measurements use the same installed LAMMPS 22 Jul 2025 Update 4
 reference executable, Python 3.14.4 and NumPy 2.5.5. CPU threads are limited

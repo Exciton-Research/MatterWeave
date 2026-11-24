@@ -19,6 +19,7 @@ entry point `python3 -m matterweave` accepts the same options. Start with the
 | `minimize` | Optional conjugate-gradient relaxation before dynamics. An empty object selects the defaults. |
 | `thermostat` | Optional Langevin heat bath. |
 | `nvt` | Optional fixed-volume Nose-Hoover temperature control on NumPy. |
+| `stages` | Optional sequential minimization and dynamics stages on NumPy. |
 | `npt` | Optional temperature and pressure control, with linear target ramps, for a periodic box on NumPy. Choose at most one of `thermostat`, `nvt`, and `npt`. |
 
 Bonded topology uses
@@ -269,3 +270,48 @@ For NPT, add `tchain`, `pchain`, `tloop`, or `ploop` to the existing `npt`
 object. Their defaults are 1 to preserve existing simulations. Every chain
 length and substep count must be a positive integer. Checkpoints retain all
 chain rates and accelerations. [Numerical conventions](reference.md#nose-hoover-chains-and-fixed-volume-nvt)
+
+## Staged simulation protocols
+
+A run file can contain a nonempty `stages` array instead of top-level `steps`,
+`minimize`, `thermostat`, `nvt`, or `npt`. Keep the initial state, periodic box,
+interactions and optional default `dt` at the top level. Each stage needs a
+unique nonempty `name`, plus dynamics `steps` or `minimize` settings. A dynamics
+stage can override `dt` and choose its own temperature/pressure control; a
+stage without a thermostat runs NVE. A minimization stage has zero dynamics
+steps and no thermostat.
+
+```json
+"stages": [
+  {"name": "relax", "minimize": {"ftol": 0.00001}},
+  {"name": "heat", "steps": 1000,
+   "nvt": {"temperature": 0.8, "final_temperature": 1.3,
+           "ramp_steps": 1000, "tdamp": 0.12}},
+  {"name": "equilibrate", "steps": 1000,
+   "npt": {"temperature": 1.3, "pressure": 2.0, "tdamp": 0.12,
+           "pdamp": 0.75, "tchain": 3, "pchain": 3}},
+  {"name": "production", "steps": 1000}
+]
+```
+
+Run [the complete liquid example](../examples/liquid-protocol.json), save
+partway through heating, then finish its remaining 250 dynamics steps:
+
+```sh
+matterweave --input examples/liquid-protocol.json --steps 50 \
+  --temperature --pressure --checkpoint protocol.npz > first.csv
+matterweave --resume protocol.npz --steps 250 \
+  --temperature --pressure > rest.csv
+```
+
+CSV output includes `stage` and `stage_step`, and always includes volume and
+density for a protocol. Boundary steps appear once for each adjacent stage;
+retain them to see the stage change. When combining restart logs, remove only
+the repeated saved frame from the start of the resumed log. All ramp targets
+use stage-local time and preserve it across restarts. Chain and piston rates
+reset at a new stage; they continue unchanged when restarting inside a stage.
+
+The `--steps` option limits total dynamics steps, not output rows or minimizer
+iterations. A final checkpoint always contains the last emitted frame,
+including any stage transition at that step. `--dt` overrides are not accepted
+for protocols; set the timestep in the relevant stage instead.
