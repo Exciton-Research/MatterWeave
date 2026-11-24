@@ -2,11 +2,53 @@
 
 MatterWeave is an extensible, pure-Python molecular dynamics engine for
 classical particle systems. A particle can represent an atom or a coarse-grained
-bead. Combine Lennard-Jones interactions, harmonic bonds, bond angles, and
-periodic dihedrals, or supply a position-dependent potential for your model. Systems can have open boundaries
+bead. Combine tabulated or Lennard-Jones interactions with harmonic bonds,
+bond angles, and periodic dihedrals, run bonded forces alone, or supply
+[your own position-dependent forces](docs/custom-potential.md). Systems can have open boundaries
 or a rectangular periodic cell.
 
-## Run your first simulation
+Use a [Langevin thermostat](docs/reference.md#langevin-dynamics) to equilibrate
+a system, heat or cool it on a schedule, or couple selected particles to a
+solvent bath. Both single-node engines support these runs.
+
+For a multicomponent fluid, assign a type to each particle and set the
+Lennard-Jones parameters for each species. Cross interactions can be specified
+explicitly or generated with LAMMPS mixing rules.
+[Two-species input](examples/lj-mixture.json) · [Run file format](docs/run-files.md#type-dependent-lennard-jones-interactions)
+
+For molecular chains and rings, `special_bonds` scales nonbonded forces by
+the number of connecting bonds. The folded-chain example excludes 1-2 and
+1-3 interactions and applies half the LJ force between the end beads.
+[Run file](examples/weighted-chain.json) and [comparison with LAMMPS](docs/lammps-comparison.md#special-bond-weights)
+
+To relax a strained structure before dynamics, add a `minimize` block to the
+run file. MatterWeave reports the final potential energy, force norm, and
+stopping reason. [Relax a molecular chain](examples/relax-chain.json) and
+[compare the minimized geometry with LAMMPS](docs/lammps-comparison.md#energy-minimization)
+
+## Run your own simulation
+
+Install from this repository into an active Python environment. The installed
+`matterweave` command reads a JSON run file and writes energies to standard
+output. For a periodic system, it can also record a LAMMPS custom trajectory.
+
+```sh
+python3 -m pip install '.[arrays]'
+matterweave --input examples/periodic-pair.json --backend numpy \
+  --dump pair.lammpstrj --dump-every 10 --checkpoint pair.npz > energies.csv
+matterweave --resume pair.npz --steps 100 --dump continuation.lammpstrj \
+  --dump-every 10 > continuation.csv
+```
+
+Use `python3 -m pip install .` and the default Python backend for a
+standard-library installation. [Run file fields, particle numbering, and how
+to replay a trajectory in LAMMPS](docs/run-files.md)
+
+Add `--pressure` to record scalar pressure and all six pressure tensor
+components for a periodic system. Python, NumPy, and MPI support the
+measurement. [Pressure and stress conventions](docs/reference.md#pressure-and-stress)
+
+## Run a bundled example
 
 From the root of this repository, run the eight-particle chain for one step:
 
@@ -77,13 +119,19 @@ on a shared filesystem. [MPI setup, restart, and scaling measurements](docs/mpi.
 Across nine 100-step runs of two periodic fluids and a bonded-chain system,
 all 99 sampled frames agreed within the benchmark tolerance of 1e-8 in
 reduced units. The largest force-component difference was 1.70e-12, and the
-largest total-energy difference per particle was 3.64e-14.
+largest total-energy difference per particle was 3.46e-14.
 
-LAMMPS ran 20.8 to 24.8 times faster across six single-core timing cases on
+LAMMPS ran 11.8 to 13.9 times faster across six single-core timing cases on
 an Intel Core i9-12900K. For the 110,592-particle fluid, MatterWeave ran at
-3.83 steps/s and LAMMPS at 89.49 steps/s. MatterWeave computed frame energies
+6.69 steps/s and LAMMPS at 89.50 steps/s. MatterWeave computed frame energies
 every step, while LAMMPS reported energies less frequently.
 [Results by system, raw measurements, and reproduction instructions](docs/lammps-comparison.md)
+
+For the binary fluid, all three mixing rules and an explicit cross interaction
+gave a maximum force-component difference of 4.93e-12 from LAMMPS. On 4,096 particles with
+explicit cross coefficients, median single-core throughput was 94.1 steps/s
+for MatterWeave and 1,423 steps/s for LAMMPS.
+[Binary-fluid accuracy, timings, and reproduction command](docs/lammps-comparison.md#binary-lennard-jones-fluid)
 
 ## MPI agreement and energy conservation
 
@@ -103,7 +151,7 @@ reduced the peak total-energy change per particle from 1.45e-4 to 6.80e-5.
 - [Look up the public API and numerical conventions](docs/reference.md), including particle identity, periodic distances, units, and the cutoff convention.
 
 The reference backend runs serially with Python 3.10+ and the standard
-library. The NumPy backend supports periodic Lennard-Jones dynamics on a shared-memory CPU. Practical system size depends on interaction range, density, trajectory
+library. The NumPy backend supports periodic dynamics on a shared-memory CPU. Practical system size depends on interaction range, density, trajectory
 length, and available time and memory. Lennard-Jones interactions use an automatic choice of direct or cell-list
 neighbor search. Both methods support open and periodic systems. Run the
 physics tests from the repository root with `python3 -m unittest discover -s tests -v`.

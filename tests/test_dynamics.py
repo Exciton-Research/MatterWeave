@@ -17,6 +17,14 @@ class Trap:
 
 
 class Dynamics(TestCase):
+    def test_close_pair_force_range(self):
+        lj = LennardJones()
+        forces = lj.evaluate(pair(1e-22)).forces
+        self.assertAlmostEqual(forces[1][0] / 4.8e287, 1., places=14)
+        self.assertEqual(forces[0], (-forces[1][0], 0., 0.))
+        with self.assertRaisesRegex(ValueError, "finite range"):
+            lj.evaluate(pair(1e-25))
+
     def test_force_gradient(self):
         for model in (LennardJones(), HarmonicBonds(((20, 10),), 3., 1.)):
             with self.subTest(model=model):

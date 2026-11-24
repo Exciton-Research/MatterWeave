@@ -9,6 +9,9 @@ description = "A Python reference engine for particle dynamics"
 requires-python = ">=3.10"
 readme = "README.md"
 
+[project.scripts]
+matterweave = "matterweave.__main__:main"
+
 [project.optional-dependencies]
 arrays = ["numpy>=1.24"]
 mpi = ["numpy>=1.24", "mpi4py>=4"]

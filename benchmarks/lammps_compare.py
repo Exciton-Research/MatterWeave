@@ -38,10 +38,11 @@ def system(kind, side, seed):
     return x, v, box, bonds
 
 
-def write_data(path, x, v, box, bonds, angles=None, dihedrals=None):
+def write_data(path, x, v, box, bonds, angles=None, dihedrals=None, *,
+               types=None, type_masses=(1.,)):
     with path.open("w") as f:
         print("MatterWeave matched initial state\n", file=f)
-        print(f"{len(x)} atoms\n1 atom types", file=f)
+        print(f"{len(x)} atoms\n{len(type_masses)} atom types", file=f)
         if bonds:
             print(f"{len(bonds.bonds)} bonds\n1 bond types", file=f)
         if angles:
@@ -50,9 +51,13 @@ def write_data(path, x, v, box, bonds, angles=None, dihedrals=None):
             print(f"{len(dihedrals.dihedrals)} dihedrals\n1 dihedral types", file=f)
         for axis, length in zip("xyz", box):
             print(f"0 {length:.17g} {axis}lo {axis}hi", file=f)
-        print("\nMasses\n\n1 1\n\nAtoms\n", file=f)
+        print("\nMasses\n", file=f)
+        for label, mass in enumerate(type_masses, 1):
+            print(label, format(mass, ".17g"), file=f)
+        print("\nAtoms\n", file=f)
         for i, row in enumerate(x, 1):
-            fields = (i, 1, 1) if bonds or angles or dihedrals else (i, 1)
+            label = 1 if types is None else types[i-1]
+            fields = (i, 1, label) if bonds or angles or dihedrals else (i, label)
             print(*fields, *(format(z, ".17g") for z in row), file=f)
         print("\nVelocities\n", file=f)
         for i, row in enumerate(v, 1):
@@ -69,15 +74,16 @@ def write_data(path, x, v, box, bonds, angles=None, dihedrals=None):
                     print(n, 1, *(i+1 for i in group), file=f)
 
 
-def lammps_run(directory, lmp, bonds, steps, every, warm, angles=None, dihedrals=None):
+def lammps_run(directory, lmp, bonds, steps, every, warm, angles=None, dihedrals=None,
+               pair_commands=None, fix_commands=(), special_lj=(1, 1, 1), pressure=False):
     style = "bond" if bonds else "atomic"
     if angles or dihedrals:
         style = "molecular"
-    lines = ["units lj", "boundary p p p", f"atom_style {style}",
-             "read_data system.data", "pair_style lj/cut 2.5", "pair_coeff 1 1 1 1",
-             "pair_modify shift yes tail no", "neighbor 0.3 bin", "neigh_modify every 1 delay 0 check yes"]
+    lines = ["units lj", "boundary p p p", f"atom_style {style}", "read_data system.data"]
+    lines += pair_commands or ["pair_style lj/cut 2.5", "pair_coeff 1 1 1 1", "pair_modify shift yes tail no"]
+    lines += ["neighbor 0.3 bin", "neigh_modify every 1 delay 0 check yes"]
     if bonds or angles or dihedrals:
-        lines += ["special_bonds lj 1 1 1"]
+        lines += ["special_bonds lj " + " ".join(map(str, special_lj))]
     if bonds:
         lines += ["bond_style harmonic",
                   f"bond_coeff 1 {bonds.stiffness/2} {bonds.length}"]
@@ -86,7 +92,13 @@ def lammps_run(directory, lmp, bonds, steps, every, warm, angles=None, dihedrals
     if dihedrals:
         coeffs = " ".join(f"{k} {n} {degrees(phase):.17g}" for k, n, phase in dihedrals.terms)
         lines += ["dihedral_style fourier", f"dihedral_coeff 1 {len(dihedrals.terms)} {coeffs}"]
-    lines += ["fix integrate all nve", f"timestep {DT}", "thermo_style custom step pe ke etotal",
+    lines += list(fix_commands)
+    thermo_style = "thermo_style custom step pe ke etotal"
+    columns = ["Step", "PotEng", "KinEng", "TotEng"]
+    if pressure:
+        thermo_style += " press pxx pyy pzz pxy pxz pyz"
+        columns.extend("Press Pxx Pyy Pzz Pxy Pxz Pyz".split())
+    lines += ["fix integrate all nve", f"timestep {DT}", thermo_style,
               "thermo_modify norm no format float %.17g", f"thermo {every or steps}"]
     if every:
         lines += [f"dump sample all custom {every} dump id xu yu zu vx vy vz fx fy fz",
@@ -104,11 +116,11 @@ def lammps_run(directory, lmp, bonds, steps, every, warm, angles=None, dihedrals
     in_thermo = False
     for line in proc.stdout.splitlines():
         fields = line.split()
-        if fields == ["Step", "PotEng", "KinEng", "TotEng"]:
+        if fields == columns:
             in_thermo = True
         elif line.startswith("Loop time"):
             in_thermo = False
-        elif in_thermo and len(fields) == 4 and fields[0].isdigit():
+        elif in_thermo and len(fields) == len(columns) and fields[0].isdigit():
             thermos[int(fields[0])] = list(map(float, fields[1:]))
     return seconds, thermos
 
@@ -155,8 +167,8 @@ def compare_frames(directory, frames, thermo, count, steps, every):
     return sampled, errors
 
 
-def matterweave_time(x, v, box, bonds, warm, steps, **terms):
-    frames = periodic_lj(x, v, box, model=MODEL, bonds=bonds, dt=DT, steps=warm + steps, **terms)
+def matterweave_time(x, v, box, bonds, warm, steps, *, model=MODEL, **terms):
+    frames = periodic_lj(x, v, box, model=model, bonds=bonds, dt=DT, steps=warm + steps, **terms)
     for _ in range(warm + 1):
         next(frames)
     start = perf_counter()

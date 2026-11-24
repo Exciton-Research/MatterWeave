@@ -1,30 +1,89 @@
 """Independent energy and force terms for the serial reference engine."""
 
+from bisect import bisect_right
 from dataclasses import dataclass, field
 from math import atan2, cos, hypot, isfinite, pi, sin, sqrt
 from operator import index
+from itertools import combinations_with_replacement
+from types import MappingProxyType
+from typing import NamedTuple
 
-from .core import Evaluation
+from .core import Evaluation, particle_type
+from .pressure import _add_outer
 from .neighbors import Search, VerletList, neighbor_pairs
+from .special_bonds import SpecialBonds
 
 
-def _pair_sum(state, pairs, interaction):
+class _VirialPotential:
+    def evaluate(self, state):
+        return self._evaluate(state, None)
+
+    def evaluate_with_virial(self, state):
+        # A subclass with its own force law must supply its own virial too.
+        if type(self).evaluate is not _VirialPotential.evaluate:
+            return self.evaluate(state)
+        tally = [0.]*6
+        result = self._evaluate(state, tally)
+        return Evaluation(result.energy, result.forces, tuple(tally))
+
+
+def _pair_sum(state, pairs, interaction, tally, special_bonds=None):
     forces = [[0., 0., 0.] for _ in state.ids]
     energy = 0.
+    if special_bonds is not None:
+        special_bonds._validate_ids(state.ids)
     for i, j, delta, squared in pairs:
+        if special_bonds is not None:
+            weight = special_bonds._weights.get((state.ids[i], state.ids[j]), 1.)
+            if weight == 0:
+                continue
         if squared == 0:
             raise ValueError("interacting particles overlap")
-        term, scale = interaction(squared)
+        term, scale, direction = interaction(i, j, squared, delta)
+        if special_bonds is not None:
+            term *= weight
+            scale *= weight
         energy += term
-        for axis, d in enumerate(delta):
+        if tally is not None:
+            _add_outer(tally, delta, tuple(scale*d for d in direction))
+        for axis, d in enumerate(direction):
             component = scale * d
             forces[i][axis] += component
             forces[j][axis] -= component
+    if not isfinite(energy) or not all(all(map(isfinite, row)) for row in forces):
+        raise ValueError("force or potential energy exceeds the finite range")
     return Evaluation(energy, tuple(map(tuple, forces)))
 
 
+class _LJParameters(NamedTuple):
+    epsilon: float
+    sigma_squared: float
+    cutoff_squared: float
+    shift: float
+
+
+def _lj_parameters(epsilon, sigma, cutoff):
+    c6 = (sigma / cutoff)**6
+    return _LJParameters(epsilon, sigma**2, cutoff**2, 4 * epsilon * c6 * (c6 - 1))
+
+
+def _lj_interaction(params, squared, delta):
+    epsilon, sigma_sq, _, shift = params
+    try:
+        r6 = (sigma_sq / squared)**3
+    except OverflowError as exc:
+        raise ValueError("Lennard-Jones interaction exceeds the finite range") from exc
+    virial = 24 * epsilon * r6 * (2*r6 - 1)
+    scale = virial / squared
+    if not isfinite(scale):
+        distance = sqrt(squared)
+        scale = virial / distance
+        delta = tuple(d / distance for d in delta)
+    return 4 * epsilon * r6 * (r6 - 1) - shift, scale, delta
+
+
 @dataclass(frozen=True)
-class LennardJones:
+class LennardJones(_VirialPotential):
     """Energy-shifted at the cutoff. The force is discontinuous there."""
 
     epsilon: float = 1.
@@ -32,9 +91,12 @@ class LennardJones:
     cutoff: float = 2.5
     search: Search = "auto"
     skin: float = 0.0
+    special_bonds: SpecialBonds | None = None
     _neighbors: VerletList | None = field(default=None, init=False, compare=False, repr=False)
 
     def __post_init__(self):
+        if self.special_bonds is not None and not isinstance(self.special_bonds, SpecialBonds):
+            raise ValueError("expected a SpecialBonds topology")
         if not all(isfinite(x) and x > 0 for x in (self.epsilon, self.sigma, self.cutoff)):
             raise ValueError("Lennard-Jones parameters must be positive and finite")
 
@@ -42,24 +104,168 @@ class LennardJones:
             neighbors = VerletList(self.cutoff, self.skin, self.search)
             object.__setattr__(self, "_neighbors", neighbors)
 
-    def evaluate(self, state):
-        c6 = (self.sigma / self.cutoff)**6
-        shift = 4 * self.epsilon * c6 * (c6 - 1)
+    def _evaluate(self, state, tally):
+        params = _lj_parameters(self.epsilon, self.sigma, self.cutoff)
 
-        def interaction(squared):
-            r6 = (self.sigma**2 / squared)**3
-            return (4 * self.epsilon * r6 * (r6 - 1) - shift,
-                    24 * self.epsilon * r6 * (2*r6 - 1) / squared)
+        def interaction(i, j, squared, delta):
+            return _lj_interaction(params, squared, delta)
 
         if self._neighbors is None:
             pairs = neighbor_pairs(state, self.cutoff, self.search)
         else:
             pairs = self._neighbors.pairs(state)
-        return _pair_sum(state, pairs, interaction)
+        return _pair_sum(state, pairs, interaction, tally, self.special_bonds)
+
+
+def _geometric_mean(a, b):
+    product = a * b
+    return sqrt(product) if 0 < product < float("inf") else sqrt(a) * sqrt(b)
+
+
+def _mix_distance(a, b, rule):
+    if a == b:
+        return a
+    if rule == "geometric":
+        return _geometric_mean(a, b)
+    if rule == "arithmetic":
+        return .5*a + .5*b
+    high, low = max(a, b), min(a, b)
+    return high * ((1 + (low/high)**6) / 2)**(1/6)
 
 
 @dataclass(frozen=True)
-class HarmonicBonds:
+class LennardJonesMixture(_VirialPotential):
+    """Shifted LJ for typed particles. Rows contain i, j, epsilon, sigma, cutoff."""
+
+    coefficients: tuple[tuple[int, int, float, float, float], ...]
+    mix: str = "geometric"
+    skin: float = 0.
+    search: Search = "auto"
+    cutoff: float = field(init=False)
+    special_bonds: SpecialBonds | None = None
+    _parameters: dict = field(init=False, repr=False, compare=False)
+    _neighbors: VerletList | None = field(default=None, init=False, repr=False, compare=False)
+
+    def __post_init__(self):
+        if self.special_bonds is not None and not isinstance(self.special_bonds, SpecialBonds):
+            raise ValueError("expected a SpecialBonds topology")
+        if self.mix not in ("geometric", "arithmetic", "sixthpower"):
+            raise ValueError("mix must be geometric, arithmetic, or sixthpower")
+        if self.search not in ("auto", "all", "cell"):
+            raise ValueError("neighbor search must be auto, all, or cell")
+        explicit = {}
+        for a, b, epsilon, sigma, cutoff in self.coefficients:
+            key = tuple(sorted((particle_type(a), particle_type(b))))
+            if key in explicit:
+                raise ValueError(f"duplicate LJ coefficients for types {key}")
+            if not all(isfinite(x) and x > 0 for x in (epsilon, sigma, cutoff)):
+                raise ValueError("Lennard-Jones parameters must be positive and finite")
+            explicit[key] = float(epsilon), float(sigma), float(cutoff)
+        labels = sorted({t for pair in explicit for t in pair})
+        if not labels or any((t, t) not in explicit for t in labels):
+            raise ValueError("each type requires like-pair LJ coefficients")
+        parameters = {}
+        max_cutoff = 0.
+        for a, b in combinations_with_replacement(labels, 2):
+            if (a, b) in explicit:
+                epsilon, sigma, cutoff = explicit[a, b]
+            else:
+                ea, sa, ca = explicit[a, a]
+                eb, sb, cb = explicit[b, b]
+                epsilon = _geometric_mean(ea, eb)
+                if self.mix == "sixthpower":
+                    ratio = (min(sa, sb) / max(sa, sb))**3
+                    epsilon *= 2 * ratio / (1 + ratio**2)
+                sigma = _mix_distance(sa, sb, self.mix)
+                cutoff = _mix_distance(ca, cb, self.mix)
+            parameters[a, b] = parameters[b, a] = _lj_parameters(epsilon, sigma, cutoff)
+            max_cutoff = max(max_cutoff, cutoff)
+        rows = tuple((*k, *explicit[k]) for k in sorted(explicit))
+        object.__setattr__(self, "coefficients", rows)
+        object.__setattr__(self, "_parameters", MappingProxyType(parameters))
+        object.__setattr__(self, "cutoff", max_cutoff)
+        if self.skin != 0:
+            object.__setattr__(self, "_neighbors", VerletList(max_cutoff, self.skin, self.search))
+
+    def _check_types(self, labels):
+        for t in labels:
+            if (t, t) not in self._parameters:
+                raise ValueError(f"missing like-pair LJ coefficients for type {t}")
+
+    def _evaluate(self, state, tally):
+        self._check_types(set(state.types))
+
+        def interaction(i, j, squared, delta):
+            params = self._parameters[state.types[i], state.types[j]]
+            if squared >= params.cutoff_squared:
+                return 0., 0., delta
+            return _lj_interaction(params, squared, delta)
+
+        pairs = (self._neighbors.pairs(state) if self._neighbors is not None else
+                 neighbor_pairs(state, self.cutoff, self.search))
+        return _pair_sum(state, pairs, interaction, tally, self.special_bonds)
+
+
+@dataclass(frozen=True)
+class TabulatedPair(_VirialPotential):
+    """Radial pair interaction, linear in squared distance for energy and F/r."""
+
+    radii: tuple[float, ...]
+    energies: tuple[float, ...]
+    forces: tuple[float, ...]
+    skin: float = 0.
+    search: Search = "auto"
+    special_bonds: SpecialBonds | None = None
+    _squared: tuple = field(init=False, repr=False, compare=False)
+    _scales: tuple = field(init=False, repr=False, compare=False)
+    _neighbors: VerletList | None = field(default=None, init=False, repr=False, compare=False)
+
+    def __post_init__(self):
+        if self.special_bonds is not None and not isinstance(self.special_bonds, SpecialBonds):
+            raise ValueError("expected a SpecialBonds topology")
+        for name in ("radii", "energies", "forces"):
+            values = tuple(getattr(self, name))
+            if not all(isfinite(value) for value in values):
+                raise ValueError(f"tabulated {name} must be finite")
+            object.__setattr__(self, name, tuple(map(float, values)))
+        if len(self.radii) < 2 or not len(self.radii) == len(self.energies) == len(self.forces):
+            raise ValueError("supply at least two radii and one energy and radial force per radius")
+        squared = tuple(r*r for r in self.radii)
+        if (self.radii[0] <= 0 or squared[0] == 0 or not isfinite(squared[-1]) or
+                any(a >= b for a, b in zip(self.radii, self.radii[1:])) or
+                any(a >= b for a, b in zip(squared, squared[1:]))):
+            raise ValueError("table radii must be positive and increase in squared distance")
+        scales = tuple(f/r for f, r in zip(self.forces, self.radii))
+        if not all(map(isfinite, scales)):
+            raise ValueError("tabulated force divided by radius exceeds the finite range")
+        object.__setattr__(self, "_squared", squared)
+        object.__setattr__(self, "_scales", scales)
+        if self.search not in ("auto", "all", "cell"):
+            raise ValueError("neighbor search must be auto, all, or cell")
+        if self.skin != 0:
+            object.__setattr__(self, "_neighbors", VerletList(self.cutoff, self.skin, self.search))
+
+    @property
+    def cutoff(self):
+        return self.radii[-1]
+
+    def _evaluate(self, state, tally):
+        def interaction(i, j, squared, delta):
+            i = bisect_right(self._squared, squared) - 1
+            if i < 0:
+                raise ValueError("particle separation is below the first tabulated radius")
+            t = (squared - self._squared[i]) / (self._squared[i+1] - self._squared[i])
+            energy = (1-t) * self.energies[i] + t * self.energies[i+1]
+            scale = (1-t) * self._scales[i] + t * self._scales[i+1]
+            return energy, scale, delta
+
+        pairs = (self._neighbors.pairs(state) if self._neighbors is not None else
+                 neighbor_pairs(state, self.cutoff, self.search))
+        return _pair_sum(state, pairs, interaction, tally, self.special_bonds)
+
+
+@dataclass(frozen=True)
+class HarmonicBonds(_VirialPotential):
     """Each pair uses stable particle IDs and the minimum-image distance."""
 
     bonds: tuple[tuple[int, int], ...]
@@ -74,7 +280,7 @@ class HarmonicBonds:
             raise ValueError("expected unique bonds between distinct particles")
         object.__setattr__(self, "bonds", bonds)
 
-    def evaluate(self, state):
+    def _evaluate(self, state, tally):
         indices = {pid: i for i, pid in enumerate(state.ids)}
         def pairs():
             for a, b in self.bonds:
@@ -82,12 +288,12 @@ class HarmonicBonds:
                 delta = state.displacement(i, j)
                 yield i, j, delta, sum(d*d for d in delta)
 
-        def interaction(squared):
+        def interaction(i, j, squared, delta):
             r = sqrt(squared)
             extension = r - self.length
-            return 0.5*self.stiffness*extension**2, -self.stiffness*extension/r
+            return 0.5*self.stiffness*extension**2, -self.stiffness*extension/r, delta
 
-        return _pair_sum(state, pairs(), interaction)
+        return _pair_sum(state, pairs(), interaction, tally)
 
 
 def _cross(a, b):
@@ -130,7 +336,7 @@ def _torsion(left, axis, right, terms, *, atan=atan2, cosine=cos, sine=sin, any_
 
 
 @dataclass(frozen=True)
-class FourierDihedrals:
+class FourierDihedrals(_VirialPotential):
     """Proper i-j-k-l torsions with (amplitude, multiplicity, phase in radians) terms."""
 
     dihedrals: tuple[tuple[int, int, int, int], ...]
@@ -162,7 +368,7 @@ class FourierDihedrals:
         object.__setattr__(self, "dihedrals", tuple(topology))
         object.__setattr__(self, "terms", tuple(terms))
 
-    def evaluate(self, state):
+    def _evaluate(self, state, tally):
         indices = {pid: row for row, pid in enumerate(state.ids)}
         forces = [[0., 0., 0.] for _ in state.ids]
         energy = 0.
@@ -171,8 +377,14 @@ class FourierDihedrals:
                 i, j, k, l = (indices[pid] for pid in group)
             except KeyError as exc:
                 raise ValueError(f"unknown dihedral particle ID {exc.args[0]}") from exc
-            term, additions = _torsion(state.displacement(i, j), state.displacement(k, j),
-                                       state.displacement(l, k), self.terms)
+            left = state.displacement(i, j)
+            axis_k = state.displacement(k, j)
+            right = state.displacement(l, k)
+            term, additions = _torsion(left, axis_k, right, self.terms)
+            if tally is not None:
+                _add_outer(tally, left, additions[0])
+                _add_outer(tally, axis_k, additions[2])
+                _add_outer(tally, tuple(x+y for x, y in zip(axis_k, right)), additions[3])
             energy += term
             for row, addition in zip((i, j, k, l), additions):
                 for axis in range(3):
@@ -181,7 +393,7 @@ class FourierDihedrals:
 
 
 @dataclass(frozen=True)
-class HarmonicAngles:
+class HarmonicAngles(_VirialPotential):
     """Harmonic bending of i-j-k triplets about vertex j, with angles in radians."""
 
     angles: tuple[tuple[int, int, int], ...]
@@ -206,7 +418,7 @@ class HarmonicAngles:
             raise ValueError("duplicate angle")
         object.__setattr__(self, "angles", tuple(angles))
 
-    def evaluate(self, state):
+    def _evaluate(self, state, tally):
         indices = {pid: row for row, pid in enumerate(state.ids)}
         forces = [[0., 0., 0.] for _ in state.ids]
         energy = 0.
@@ -232,9 +444,12 @@ class HarmonicAngles:
             tangent_i = _cross(normal, tuple(x / ra for x in a))
             tangent_k = _cross(tuple(x / rb for x in b), normal)
             torque = self.stiffness * deviation
-            for axis in range(3):
-                fi = torque * tangent_i[axis] / ra
-                fk = torque * tangent_k[axis] / rb
+            force_i = tuple(torque * d / ra for d in tangent_i)
+            force_k = tuple(torque * d / rb for d in tangent_k)
+            if tally is not None:
+                _add_outer(tally, a, force_i)
+                _add_outer(tally, b, force_k)
+            for axis, (fi, fk) in enumerate(zip(force_i, force_k)):
                 forces[i][axis] += fi
                 forces[k][axis] += fk
                 forces[j][axis] -= fi + fk

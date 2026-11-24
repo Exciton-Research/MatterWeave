@@ -4,10 +4,11 @@ All names below are available directly from `matterweave`.
 
 | API | Meaning |
 | --- | --- |
-| `State(ids, masses, positions, velocities, cell=None, step=0)` | Immutable snapshot. Supply one unique integer ID, positive finite mass, Cartesian position, and Cartesian velocity per particle. Each vector has three finite components. |
+| `State(ids, masses, positions, velocities, cell=None, step=0, types=None)` | Immutable snapshot. Supply one unique integer ID, positive finite mass, Cartesian position, and Cartesian velocity per particle. Each vector has three finite components. |
 | `Cell(lengths)` | Rectangular periodic box with three positive side lengths. Supply it to `State` to enable periodicity on all three axes. The default cell value gives open boundaries. |
 | `state.displacement(i, j)` | Position at storage index `i` minus position at index `j`, with the minimum image applied when a cell is present. `cell.minimum_image(delta)` applies the same operation to a displacement vector. |
 | `state.kinetic_energy` | Total kinetic energy, the sum of one half mass times speed squared. |
+| `kinetic_temperature(frame, extra_dof=0)` | Whole-system translational temperature `2*K/(3*N-extra_dof)` for a serial State or NumPy Frame. Returns zero for zero degrees of freedom. |
 | `Potential` | Protocol for a position-dependent term implementing `evaluate(state)`. Custom terms can satisfy it directly. |
 | `Evaluation(energy, forces)` | Total potential energy and one Cartesian force per particle in storage order. |
 | `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
@@ -29,19 +30,252 @@ energies refer to the same completed step. Test timestep sensitivity at a fixed
 physical duration. The shortest or stiffest motions can set the required step
 size. [Worked convergence example](first-simulation.md)
 
+## Pressure and stress
+
+For a three-dimensional periodic cell of volume `V`, the global mechanical
+pressure tensor is `P_ab = (sum_i m_i v_ia v_ib + W_ab) / V`. The velocities
+are the full velocities of the completed step, including bulk motion. The
+configurational virial `W` sums displacement-force products for each
+interaction. Pair and bond displacements use their minimum image. Each
+angle or dihedral uses the coordinates of its connected group reconstructed
+from minimum-image bond vectors. This gives the same virial when a particle
+is stored in a different periodic image. Langevin drag and noise are
+excluded from the virial.
+
+```python
+from matterweave import evaluate, pressure_tensor
+
+result = evaluate(state, potentials, virial=True)
+p = pressure_tensor(state, result)
+print(p.scalar, p.xy, p.stress)
+```
+
+The six fields are `xx, yy, zz, xy, xz, yz` in energy per volume.
+`p.scalar` is one third of the trace and is positive in compression.
+`p.stress` gives the six global Cauchy stress components in the same order,
+positive in tension. For serial dynamics, pass `virial=True` to
+`velocity_verlet` and call `pressure_tensor(state, result)` on a yielded pair.
+For NumPy or MPI dynamics and restart, pass `pressure=True` and read
+`frame.pressure_tensor`. The MPI result is global on every rank.
+The measurement is opt-in. [LAMMPS pressure convention](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_pressure.rst),
+[reference implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_pressure.cpp)
+and [matched measurements](lammps-comparison.md#pressure-tensor)
+
+## Energy minimization
+
+```python
+from matterweave import MinimizationSettings, minimize
+
+result = minimize(state, potentials, MinimizationSettings(ftol=1e-6))
+print(result.reason, result.evaluation.energy, result.force_norm)
+relaxed = result.state
+```
+
+The serial minimizer evaluates the conservative potentials at fixed box
+dimensions and updates positions along a downhill search direction.
+It preserves IDs, types, velocities, masses, and the dynamics step.
+For a custom potential, forces should equal the negative energy gradient.
+Independently interpolated table energies and forces can give a stalled
+search when they disagree. The starting configuration must have defined,
+finite energy and forces. Trial moves into invalid geometries are shortened.
+
+| Setting | Default | Meaning |
+| --- | ---: | --- |
+| `ftol` | 1e-6 | Stop when the Euclidean norm of all 3N force components is at most this value. |
+| `etol` | 0 | Stop when the absolute change in accepted energy is at most this fraction of the average of the two energy magnitudes. |
+| `dmax` | 0.1 | Maximum trial displacement along each Cartesian coordinate, in length units. |
+| `maxiter` | 1000 | Maximum number of accepted moves. Zero evaluates the starting geometry. |
+| `maxeval` | 10000 | Total evaluation budget including the initial configuration and rejected trials. Minimum 1. |
+
+A zero tolerance disables its criterion. Exactly zero force ends the search
+immediately. `result.converged` indicates that a tolerance was reached or
+the force vanished. Inspect `result.reason` for a budget limit or stalled
+line search. The returned evaluation always describes the returned coordinates.
+An energy tolerance may be reached with a residual force above `ftol`.
+
+The algorithm follows the LAMMPS Polak-Ribiere conjugate-gradient direction
+with nonnegative beta and restarts on a non-downhill direction or after 3N
+accepted moves. MatterWeave uses a halving backtracking search with a 0.4
+sufficient-decrease coefficient. At floating-point resolution a tied energy
+is accepted only when the predicted sufficient decrease is at most one
+energy ulp and the force norm falls. The MD step counter starts from the
+input state. Minimizer iterations are reported separately.
+[LAMMPS minimize manual](https://docs.lammps.org/minimize.html),
+[CG implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_cg.cpp),
+and [line search](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_linesearch.cpp)
+
+## Langevin dynamics
+
+Supply `thermostat=Langevin(temperature=1.25, damp=0.1, seed=35273)` to
+`velocity_verlet`, `periodic_md`, or `periodic_lj`. The bath acts on
+translational velocities. Choose a timestep that resolves both the damping
+time and the fastest conservative motion. A zero-temperature bath gives
+viscous drag. Potential energy counts the conservative interactions. The
+bath exchanges heat with the particles, so their mechanical energy can change.
+
+The thermostat adds `-m*v/damp` and an independent uniform random force per
+Cartesian component, with variance `2*m*T/(damp*dt)` in reduced units before
+any group correction. As in LAMMPS `fix langevin` with `fix nve`, the first
+evaluation uses the initial velocity. Subsequent evaluations use the half-step
+velocity before the final kick. Both single-node backends generate the same
+draws for the same seed, absolute step, and particle order. MatterWeave and
+LAMMPS use different random streams.
+[LAMMPS Langevin manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_langevin.rst),
+[thermostat implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_langevin.cpp),
+and [velocity Verlet implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve.cpp)
+
+`particles=(...)` selects stable IDs in a serial State or row indices in
+NumPy. Random draws follow the selected order, or storage order for the full
+system. Use `zero=True` to remove the net random force on that group. To
+ramp the target from step zero, supply `final_temperature` and `ramp_steps`.
+The final temperature is held after the ramp. NumPy checkpoints retain the
+bath configuration and the total integration force for exact continuation.
+
+For independent thermostatted particles, equipartition gives `T = 2*K/(3*N)`.
+To use the scalar convention of LAMMPS's default three-dimensional
+`compute temp` on particles without constraints, supply
+`kinetic_temperature(frame, extra_dof=3)`. This adjusts the denominator.
+Both measurements include bulk motion in the kinetic energy.
+[LAMMPS compute temp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_temp.rst)
+and [scalar implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_temp.cpp)
+
+### Matched LAMMPS checks
+
+A zero-temperature bath with damping time 0.1 acted on 216 bonded particles.
+Both engines integrated the same initial conditions for 100 steps of 0.002.
+Across 11 sampled frames the largest position difference was 5.33e-15,
+the largest force-component difference was 2.25e-13, and the largest
+total-energy difference per particle was 7.90e-15.
+
+For the finite-temperature check, both engines started 4,096 unit-mass
+particles at rest with zero pair forces. After 500 steps of 0.002 at target
+1.25 and damping time 0.05, the measured temperatures were 1.2331
+(MatterWeave) and 1.2340 (LAMMPS). The standardized fourth central moments
+of the velocity components were 2.912 and 2.923. The Maxwell-Boltzmann
+reference values are 1.25 and 3. Reproduce both checks from the checkout
+with `python3 -m benchmarks.langevin --lmp /absolute/path/to/lmp`.
+
 ## Built-in interactions
 
 **LennardJones(epsilon=1.0, sigma=1.0, cutoff=2.5, search="auto", skin=0.0).** With
 `u(r) = 4 * epsilon * ((sigma/r)**12 - (sigma/r)**6)`, the pair energy below
 the cutoff is `u(r) - u(cutoff)`. At and beyond the cutoff, both pair energy
 and force are zero. The energy is continuous at the cutoff and the force
-generally jumps there. Each distinct pair is counted once, including bonded
-neighbors when a bond potential is supplied in the same run.
+generally jumps there. Each distinct pair is counted once, with full weight for bonded
+neighbors by default.
+
+**TabulatedPair(radii, energies, forces, skin=0, search="auto").** Supply at
+least two increasing positive radii and one energy and radial force
+`F = -dU/dr` at each radius. Repulsion is positive. The engine interpolates
+energy and `F/r` separately and linearly in squared distance. It multiplies
+the interpolated `F/r` by the minimum-image displacement. The grid may be
+nonuniform. A separation below the first radius raises an error. The last
+radius is the exclusive cutoff, beyond which energy and force are zero.
+Tabulated energies retain their supplied offset. Set both final values to
+zero to make energy and force continuous at the cutoff.
+
+Separate linear interpolants can give a force that differs from the negative
+derivative of the interpolated energy between nodes. Check the grid resolution
+against your force law. For comparison with LAMMPS `pair_style table linear`,
+use uniformly spaced squared radii, an `RSQ` input section and matching file
+and internal table sizes. MatterWeave uses the supplied radii directly.
+[LAMMPS table manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_table.rst)
+and [interpolation implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_table.cpp)
+
+The matched test uses 216 particles in chains with springs and a shifted
+Morse pair energy. Both engines read the same 513 energy and force samples
+and advance the same initial state for 100 steps. Across 11 sampled frames
+on each of one and two NumPy workers, the maximum force-component difference
+was 2.66e-13 and the maximum total-energy difference per particle was 1.06e-14
+in reduced units. Reproduce with
+`python3 -m benchmarks.tabulated --lmp /absolute/path/to/lmp` from the
+MatterWeave checkout using a LAMMPS executable with harmonic bond support.
 
 **HarmonicBonds(bonds, stiffness, length).** Each bond is a pair of stable IDs
 that must exist in the state. Each contributes `0.5 * stiffness * (r - length)**2`.
 Supply each bond once. Repeated bonds, self-bonds, and nonpositive stiffness or
 rest length raise a `ValueError`.
+
+### Lennard-Jones mixtures
+
+`LennardJonesMixture(coefficients, mix="geometric", skin=0, search="auto")`
+accepts a sequence of `(i, j, epsilon, sigma, cutoff)` rows. Set `types=` on
+`State`, `periodic_md`, or `periodic_lj` to supply the particle labels in
+storage order. Labels are positive integers and can be nonconsecutive. The
+default is an array of ones. Masses are independent of type. Both single-node
+backends support mixtures. The MPI integrator supports single-species LJ.
+
+Supply one like-pair row per type and at most one row for each unlike pair.
+An explicit unlike row sets all three coefficients for both orderings. For
+every omitted unlike pair, the selected rule gives the following values.
+Here `a` and `b` denote the two like-pair values of the quantity being mixed.
+
+| Rule | Cross epsilon | Cross sigma and cutoff |
+| --- | --- | --- |
+| `geometric` | `sqrt(e_i * e_j)` | `sqrt(a * b)` |
+| `arithmetic` | `sqrt(e_i * e_j)` | `(a + b) / 2` |
+| `sixthpower` | `2 * sqrt(e_i * e_j) * s_i³ * s_j³ / (s_i⁶ + s_j⁶)`, with `s` the like-pair sigma | `((a⁶ + b⁶) / 2)^(1/6)` |
+
+MatterWeave requires positive finite epsilon, sigma, and cutoff in each
+input row. The neighbor search covers the largest pair cutoff. Each pair
+contributes only at separations strictly below its own cutoff, with energy
+shifted by the potential there and no long-range tail correction. These
+conventions correspond to `pair_style lj/cut` and `pair_modify shift yes tail no`.
+[LAMMPS LJ manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_lj.rst),
+[mixing rules](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_modify.rst),
+[mixing implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair.cpp)
+and [LJ pair initialization](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_lj_cut.cpp)
+
+For the matched NVE check, 108 particles of each species (masses 1 and 2)
+started from the same positions and velocities in both engines. Each run used
+100 steps of 0.002, sampled every 10 steps including step zero. One case used
+an explicit cross cutoff of 2.8, longer than either like cutoff (2.3 and 2.5).
+The table gives the maximum absolute differences over both worker counts.
+
+| Cross coefficients | Position component | Force component | Total energy per particle |
+| --- | ---: | ---: | ---: |
+| Geometric | 5.55e-15 | 4.93e-12 | 5.00e-15 |
+| Arithmetic | 6.21e-15 | 2.32e-12 | 4.74e-15 |
+| Sixthpower | 5.33e-15 | 1.49e-12 | 3.95e-15 |
+| Explicit | 5.44e-15 | 1.13e-12 | 6.05e-15 |
+
+Run `python3 -m benchmarks.mixture --lmp /absolute/path/to/lmp` from the
+MatterWeave checkout to reproduce the comparisons. Isolated-pair tests also
+check each rule against the analytic shifted energy and radial force.
+[Single-core timing comparison and raw results](lammps-comparison.md#binary-lennard-jones-fluid)
+
+### Special bond weights
+
+`SpecialBonds(bonds, lj)` supplies three fractions in the inclusive interval
+[0, 1]. They multiply both the pair energy (including its cutoff shift) and
+the force, according to the shortest path of one, two, or three bonds.
+More distant pairs and particles in different molecules retain unit weight.
+A zero weight skips pair evaluation, including the inner-radius check for
+tabulated interactions. Bond, angle, and torsion forces retain their own
+coefficients. The topology is fixed for the run.
+
+```python
+from matterweave import HarmonicBonds, LennardJones, SpecialBonds
+
+springs = HarmonicBonds([(0, 1), (1, 2), (2, 3)], stiffness=30, length=1.25)
+weights = SpecialBonds(springs.bonds, lj=(0, 0, 0.5))
+pair = LennardJones(cutoff=2.5, skin=0.3, special_bonds=weights)
+```
+
+Pass `[springs, pair]` to `velocity_verlet` or `evaluate`. For `periodic_md`
+supply `bonds=springs, model=pair`. The serial engine uses stable particle
+IDs and the NumPy engine uses particle rows. Select `special_bonds=weights`
+on `LennardJonesMixture` or `TabulatedPair` in the same way. The MPI backend
+supports homogeneous LJ fluids without molecular topology.
+
+MatterWeave's default is full pair interactions for all neighbors. LAMMPS
+defaults to three zero weights. An explicit triple makes both engines use
+the same convention. The bond graph alone defines the neighbor classes,
+corresponding to the LAMMPS defaults for the angle and dihedral options.
+[LAMMPS manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/special_bonds.rst),
+[bond neighbor construction](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/special.cpp),
+[LJ force and energy](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_lj_cut.cpp),
+and [tabulated pair implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_table.cpp)
 
 ### Harmonic bond angles
 

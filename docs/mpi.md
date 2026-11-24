@@ -7,6 +7,11 @@ halo, and evaluates Lennard-Jones forces on local particles. Energies are summed
 across ranks. The CLI initializes its own planes on each rank and generates the
 same lattice and velocities for every rank count.
 
+Use `--pressure` with an MPI run or restart to record the whole-cell scalar
+pressure and its six tensor components. Rank zero writes one CSV row per
+step. Each rank's Python frame contains the same global tensor.
+[Tensor convention](reference.md#pressure-and-stress)
+
 ## Launch
 
 Use an MPI installation with a matching launcher and mpi4py runtime on every

@@ -66,7 +66,7 @@ def save_checkpoint(path, frame, *, comm=MPI.COMM_WORLD):
             Path(temp).unlink(missing_ok=True)
 
 
-def restart(path, *, steps, comm=MPI.COMM_WORLD):
+def restart(path, *, steps, comm=MPI.COMM_WORLD, pressure=False):
     """Read a balanced slice per current rank, then redistribute by position."""
     error = None
     try:
@@ -95,4 +95,4 @@ def restart(path, *, steps, comm=MPI.COMM_WORLD):
     if len(set(comm.allgather(generation))) != 1:
         raise ValueError("checkpoint replaced during open; retry restart")
     return periodic_mpi(rows["id"], rows["x"], rows["v"], box, model=model, dt=dt,
-                        start_step=step, steps=steps, comm=comm)
+                        start_step=step, steps=steps, comm=comm, pressure=pressure)

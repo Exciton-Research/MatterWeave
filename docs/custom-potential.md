@@ -52,3 +52,53 @@ The trap intentionally uses unwrapped coordinates and a fixed origin. For a
 periodic pair interaction, use `state.displacement(i, j)` and add equal and
 opposite forces to the two particle rows. Check the energy gradient at a smooth
 point away from the cutoff and periodic image boundaries. [Numerical conventions](reference.md)
+
+## Vectorized forces in a periodic system
+
+`periodic_md` accepts named Python functions for position-dependent forces.
+Each function receives read-only float64 arrays of unwrapped positions
+(N by 3) and box lengths (3). Return the total potential energy and the
+negative gradient with respect to every particle position. You can capture
+particle groups, species, and coefficients in the function. Apply the
+minimum-image convention yourself for terms that depend on periodic distances.
+
+This collective harmonic restraint pulls every particle toward the group's
+instantaneous geometric center. It has zero net force. With unit masses and
+unit stiffness, the displacement from the center oscillates at unit angular
+frequency.
+
+```python
+import numpy as np
+from matterweave.array_md import periodic_md
+
+def restraint(x, box):
+    displacement = x - x.mean(axis=0)
+    return 0.5 * np.sum(displacement**2), -displacement
+
+x = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+terms = {"collective-restraint-k1": restraint}
+for frame in periodic_md(x, np.zeros_like(x), (8.,)*3, dt=.005, steps=200,
+                         extra_potentials=terms):
+    pass
+expected = x.mean(axis=0) + (x - x.mean(axis=0)) * np.cos(1.)
+np.testing.assert_allclose(frame.positions, expected, atol=1e-6, rtol=0.)
+```
+
+Add `bonds=`, `angles=`, `dihedrals=`, or a built-in pair `model=` to the
+same run. Each term contributes once to the total. With no terms, particles
+move freely. Use a stable name identifying each custom force and its
+parameters. NumPy checkpoints record these names. Supply the same functions
+and parameter values on restart via `restart(path, steps=100,
+extra_potentials=terms)`. The checkpoint cannot verify changes inside Python
+functions. These callbacks run through the single-node Python API.
+
+### Reporting a custom virial
+
+For pressure measurements, return the term's extensive virial in
+`xx, yy, zz, xy, xz, yz` order. In serial code supply
+`Evaluation(energy, forces, virial)`. To compute the virial only when
+requested, implement `evaluate_with_virial(state)` as well as
+`evaluate(state)`. A NumPy callback can return `(energy, forces, virial)`.
+Both engines require an explicit virial for every custom contribution when
+measuring pressure. Include any explicit cell dependence of the energy.
+[Pressure definition](reference.md#pressure-and-stress)

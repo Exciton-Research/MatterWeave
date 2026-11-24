@@ -1,8 +1,10 @@
 # Comparison with LAMMPS
 
 The benchmark starts MatterWeave's NumPy backend and an external LAMMPS
-executable from identical float64 positions and velocities. It covers three
-periodic systems in reduced Lennard-Jones units.
+executable from identical float64 positions and velocities. The single-species
+runs below use three periodic systems in reduced Lennard-Jones units.
+The [binary-fluid comparison](#binary-lennard-jones-fluid) uses two masses and
+type-dependent interactions.
 
 | System | Initial configuration | Interactions |
 | --- | --- | --- |
@@ -18,6 +20,18 @@ an energy shift at the cutoff. All pairs, including bonded neighbors, have
 the full Lennard-Jones interaction. Each spring adds 15 times the squared
 deviation from its rest length of 1.25.
 
+The single-worker NumPy kernel follows the LAMMPS half-list convention.
+Each pair strictly inside the cutoff contributes one shifted energy and
+equal and opposite forces. MatterWeave assigns the pair to the smaller
+particle row and processes neighbors in row order. For very close pairs it
+can compute the radial force and multiply by the unit displacement when the
+usual force multiplier overflows. The force at separation `1e-22` with unit
+epsilon and sigma is about `4.8e287` in reduced units. At `1e-25` it
+exceeds float64 range and the simulation raises an error.
+[LAMMPS lj/cut manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_lj.rst),
+[neighbor lists](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/Developer_par_neigh.rst),
+and [pair force implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_lj_cut.cpp)
+
 ## Short-trajectory accuracy
 
 Each of the three systems ran for 100 steps with seeds 42, 73, and 113. Sampling
@@ -31,12 +45,12 @@ contributions in the potential energy.
 | System | Particles | Position | Velocity | Force | Potential energy | Kinetic energy | Total energy |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Fluid | 125 | 5.33e-15 | 4.05e-14 | 1.09e-12 | 5.00e-15 | 9.09e-16 | 5.46e-15 |
-| Dense fluid | 256 | 4.44e-15 | 4.87e-14 | 9.66e-13 | 3.55e-14 | 9.99e-16 | 3.64e-14 |
+| Dense fluid | 256 | 4.44e-15 | 4.87e-14 | 9.66e-13 | 3.46e-14 | 9.99e-16 | 3.46e-14 |
 | Chains | 216 | 8.88e-15 | 5.33e-14 | 1.70e-12 | 1.11e-14 | 6.58e-16 | 1.08e-14 |
 
 All nine runs passed the absolute tolerance of 1e-8 for all six quantities.
 The largest force-component difference, 1.70e-12, occurred in the chains
-with seed 42. The largest total-energy difference per particle, 3.64e-14,
+with seed 42. The largest total-energy difference per particle, 3.46e-14,
 occurred in the dense fluid with seed 113. These values measure agreement
 between engines at the same step. A separate longer NumPy run measures the
 change from its own initial energy as the timestep varies.
@@ -54,20 +68,138 @@ exclude process startup, initialization, and trajectory dumps.
 
 | System | Particles | MatterWeave steps/s | LAMMPS steps/s | LAMMPS speedup |
 | --- | ---: | ---: | ---: | ---: |
-| Fluid | 512 | 707.60 | 17,550.33 | 24.8x |
-| Fluid | 4,096 | 99.77 | 2,162.70 | 21.7x |
-| Fluid | 32,768 | 11.53 | 279.91 | 24.3x |
-| Fluid | 110,592 | 3.83 | 89.49 | 23.3x |
-| Dense fluid | 2,048 | 95.55 | 2,128.67 | 22.3x |
-| Chains | 4,096 | 98.30 | 2,047.96 | 20.8x |
+| Fluid | 512 | 1,256.32 | 17,410.58 | 13.9x |
+| Fluid | 4,096 | 175.82 | 2,175.21 | 12.4x |
+| Fluid | 32,768 | 20.21 | 280.24 | 13.9x |
+| Fluid | 110,592 | 6.69 | 89.50 | 13.4x |
+| Dense fluid | 2,048 | 178.93 | 2,112.58 | 11.8x |
+| Chains | 4,096 | 168.61 | 2,042.61 | 12.1x |
 
 The six cases each have three paired timings, for 18 comparisons. MatterWeave
 ran first on repeats 1 and 3, and LAMMPS ran first on repeat 2. For each
 engine, divide 60 steps by its median elapsed seconds to obtain steps/s.
 The speedup is the MatterWeave median time divided by the LAMMPS median time.
-LAMMPS ran 20.8 to 24.8 times faster across these cases. At
-110,592 particles the median 60-step loop took 15.65 seconds in MatterWeave
-and 0.670 seconds in LAMMPS. [Individual timings](../benchmarks/results/lammps-cpu/timing.csv)
+At 110,592 particles the median 60-step loop took 8.97 seconds in MatterWeave
+and 0.670 seconds in LAMMPS. Across the six cases the half-list kernel ran
+1.72 to 1.87 times faster than the previous single-worker measurements.
+[Individual timings](../benchmarks/results/lammps-cpu/timing.csv)
+and [previous timings](https://github.com/Exciton-Research/matterweave/blob/c97ce74/benchmarks/results/lammps-cpu/timing.csv)
+
+## Binary Lennard-Jones fluid
+
+The accuracy check starts 108 particles of each species in a periodic box.
+The masses are 1 and 2. Both engines use shifted LJ energies, a neighbor
+skin of 0.3, and 100 NVE steps at timestep 0.002. Three runs exercise the
+geometric, arithmetic, and sixthpower mixing rules. A fourth sets the cross
+interaction explicitly to epsilon 0.42, sigma 1.06, and cutoff 2.8. This
+cutoff extends beyond both like-pair cutoffs (2.3 and 2.5).
+
+Each LAMMPS trajectory supplies 11 frames for comparison with each of one
+and two NumPy workers. All 88 frame comparisons passed the 1e-8 tolerance
+on positions, velocities, forces, and all three energies. The largest absolute
+force-component difference was 4.93e-12 (geometric mixing). The largest
+absolute total-energy difference per particle was 6.05e-15 (explicit cross
+coefficients). [Results for each mixing rule](reference.md#lennard-jones-mixtures)
+and [raw accuracy measurements](../benchmarks/results/mixture/accuracy.csv)
+
+For throughput, the explicit-cross case used 4,096 particles and one pinned
+logical CPU on an Intel Core i9-12900K. Across three paired runs of 60 steps
+after 10 warm-up steps, median throughput was 94.1 steps/s for MatterWeave
+and 1,423 steps/s for LAMMPS, a factor of 15.1. Both timed loops exclude
+trajectory dumps. MatterWeave computes frame energies each step and LAMMPS
+reports thermodynamics at the loop boundaries. [Individual timings](../benchmarks/results/mixture/timing.csv)
+
+To reproduce both tables, run the following command from the MatterWeave
+checkout, selecting a logical CPU available on your machine.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 0 \
+    python3 -m benchmarks.mixture --lmp /absolute/path/to/lmp \
+    --out /tmp/matterweave-mixture-results
+```
+
+## Special bond weights
+
+For a four-bead chain folded into three sides of a square of side 1.25, the
+three springs start at their rest length. With LJ weights `0 0 0.5`, only
+the two end beads contribute to the initial potential energy. At unit
+epsilon and sigma and cutoff 2.5, half the shifted LJ energy is
+-0.37869060096. The attractive force magnitude on each end is 1.1971684466688.
+[Runnable analytic case](../examples/weighted-chain.json)
+
+We compared two NVE trajectories against LAMMPS. The second system has 27
+four-bead chains with two species, unequal masses, explicit unlike-pair LJ
+coefficients, and nonzero weights at all three bond distances. Both engines
+start from identical coordinates and velocities. Each row shows the largest
+absolute differences over 11 frames (steps 0 through 100 at timestep 0.002)
+and both one and two NumPy workers.
+
+| Particles | LJ weights (1-2, 1-3, 1-4) | Force component | Total energy per particle |
+| ---: | --- | ---: | ---: |
+| 4 | 0, 0, 0.5 | 6.66e-15 | 1.25e-16 |
+| 108 | 0.2, 0.6, 0.85 | 8.83e-15 | 2.96e-16 |
+
+For 512 two-species chains (2,048 beads) on one pinned logical CPU, median
+throughput was 584 steps/s for MatterWeave and 16,156 steps/s for LAMMPS
+across three 60-step runs after 10 warm-up steps. The timing uses one NumPy
+worker and one LAMMPS rank on an Intel Core i9-12900K. MatterWeave computes
+energies at every step and LAMMPS reports them at loop boundaries.
+[Per-worker accuracy](../benchmarks/results/special-bonds/accuracy.csv)
+and [individual timings](../benchmarks/results/special-bonds/timing.csv)
+
+Reproduce both tables with a LAMMPS executable that includes harmonic bonds.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 0 \
+    python3 -m benchmarks.special_bonds --lmp /absolute/path/to/lmp \
+    --out /tmp/matterweave-special-bonds-results
+```
+
+## Energy minimization
+
+The serial MatterWeave minimizer and LAMMPS `min_style cg` relaxed identical
+configurations at fixed volume, with `etol=0`, `ftol=1e-6`, `dmax=0.1`,
+and budgets of 500 iterations and 5,000 evaluations. LAMMPS used its default
+CG line search. Both engines stopped on the global force tolerance in both
+cases. Distances below are compared for every distinct pair in each structure.
+
+| System | MatterWeave final force norm | LAMMPS final force norm | Absolute total energy difference | Largest internal distance difference |
+| --- | ---: | ---: | ---: | ---: |
+| Compressed LJ pair | 9.44e-7 | 2.92e-11 | 3.89e-15 | 1.17e-8 |
+| Four-bead molecular chain | 9.29e-7 | 5.55e-7 | 2.19e-14 | 5.80e-8 |
+
+The LJ pair starts at separation 0.92 with unit epsilon and sigma and cutoff
+2.5. Both final separations are within 2e-8 of the analytic minimum
+`2^(1/6)`. The second system includes three harmonic bonds, two bending
+angles, and half-strength 1-4 LJ. Its final potential energy in both engines
+is -0.474206538651 in reduced units.
+[Chain input](../examples/relax-chain.json) and [raw results and evaluation counts](../benchmarks/results/minimization/accuracy.csv)
+
+To reproduce, use a LAMMPS executable with the MOLECULE package and run
+`python3 -m benchmarks.minimize --lmp /absolute/path/to/lmp --out /tmp/mw-min-results`.
+
+## Pressure tensor
+
+An ideal gas and a fluid of eight strained four-bead chains each ran for
+100 steps with masses 1 and 2. The chains include mixed species, an explicit
+cross coefficient, scaled bonded-neighbor LJ forces, springs, bending, and
+Fourier torsions. A shear deforms the starting coordinates before wrapping
+the chains into the periodic box. Each of the Python, single-worker NumPy,
+and two-worker NumPy runs was compared with LAMMPS at steps 0, 10, ..., 100.
+
+| System | Largest scalar pressure difference | Largest difference in any tensor component |
+| --- | ---: | ---: |
+| Ideal gas | 8.67e-19 | 1.73e-18 |
+| Strained chains | 3.75e-17 | 9.54e-17 |
+
+The differences are absolute, in reduced pressure units. Independent tests
+check all six virial components against energy derivatives under homogeneous
+strain and the MPI pressure against NumPy as particles cross slab boundaries.
+[Per-component measurements](../benchmarks/results/pressure/accuracy.csv)
+
+Reproduce with `python3 -m benchmarks.pressure --lmp /absolute/path/to/lmp
+--out /tmp/mw-pressure-results` using a LAMMPS build with harmonic bonds
+and angles and Fourier dihedrals.
 
 ## Reproduce the measurements
 
@@ -92,14 +224,11 @@ elapsed seconds for the recorded number of steps.
 
 ## Verification record
 
-The benchmark script and raw measurements are recorded in MatterWeave commit
-`0a5ab06`. All 19 MatterWeave unit tests passed in the measurement environment.
+All 76 MatterWeave unit tests passed with NumPy installed. The suite also
+checks isolated-pair energies and forces against the analytic LJ expression
+and verifies mixture checkpoint continuation.
 To repeat the unit checks from the MatterWeave repository root, run
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
-
-During verification, the separate `make -C src check` in the enclosing LAMMPS
-source checkout stopped at its documentation check because Doxygen was
-unavailable. All LAMMPS simulations used for the comparison completed.

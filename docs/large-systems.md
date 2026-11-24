@@ -1,12 +1,21 @@
 # Single-node simulations with NumPy
 
-The array backend integrates a three-dimensional, single-species Lennard-Jones
-system in a fixed rectangular periodic box. It uses float64 positions, velocities
-and forces. CPU workers evaluate disjoint blocks of particles, accumulating
-each particle's force locally. A Verlet neighbor list stores candidate indices
+The array backend integrates particles in a fixed rectangular periodic box.
+Use `periodic_md` to select a pair model, run bonded terms alone, or add
+[custom position-dependent forces](custom-potential.md#vectorized-forces-in-a-periodic-system).
+The `periodic_lj` entry point supplies Lennard-Jones interactions by default.
+The backend uses float64 positions, velocities
+and forces. With one worker, a half neighbor list stores each candidate pair
+once. The worker adds the pair force to one particle and subtracts it from
+the other. With multiple workers, each thread owns disjoint particle rows
+and computes their forces independently. The Verlet list stores candidate indices
 and rebuilds when a particle moves more than half the skin from its build
 position. At fixed density and cutoff, the number of stored neighbors per
 particle typically stays bounded as system size grows.
+
+Only occupied bins consume storage. In very large boxes the engine widens
+bins as needed to keep their indices representable. It still tests each
+candidate's minimum-image distance against the same physical cutoff.
 
 ## Run a fixed-density benchmark
 
@@ -82,10 +91,16 @@ reported energies. Changing the worker count can change reduction roundoff.
 To save a frame from a custom array simulation, call
 `matterweave.checkpoint.save_checkpoint(path, frame)`. Continue with
 `matterweave.checkpoint.restart(path, steps=100, workers=4)`, which returns
-the same frame iterator as `periodic_lj`. Runs with dihedrals write version 3,
-including the quartets and all Fourier coefficients. Of the remaining runs,
-those with angles write version 2 and those with just pair or bond forces
-write version 1. The reader supports all three versions. They use NumPy's
+the same frame iterator as `periodic_md`. Tabulated, pair-free, and custom
+force runs write version 4. It includes any table samples and custom
+potential names. Lennard-Jones runs with built-in terms continue to write
+versions 1 through 3 according to their bonded topology.
+Thermostatted runs write version 5, including the last integration force
+and the bath settings. A mixture model or any particle type other than 1 selects
+version 6, which also stores the particle types and any mixture coefficients
+and mixing rule. Versions 1 through 5 restore all particles as type 1.
+Version 7 stores the special bond graph and its three LJ weights. Older
+checkpoints restore full pair weights. All versions use NumPy's
 NPZ container with numeric arrays and JSON settings and can be read with
 `numpy.load(path, allow_pickle=False)`.
 

@@ -2,13 +2,17 @@
 
 import json
 import os
+from dataclasses import asdict
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import numpy as np
 
-from .array_md import Frame, periodic_lj
-from .potentials import FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones
+from .array_md import Frame, periodic_md
+from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
+                         LennardJonesMixture, TabulatedPair)
+from .special_bonds import SpecialBonds
+from .thermostat import Langevin
 
 
 def save_checkpoint(path, frame: Frame):
@@ -22,8 +26,6 @@ def save_checkpoint(path, frame: Frame):
         "version": 1 if settings.angles is None else 2,
         "step": frame.step,
         "dt": float(settings.dt),
-        "model": {"epsilon": float(model.epsilon), "sigma": float(model.sigma),
-                  "cutoff": float(model.cutoff), "skin": float(model.skin), "search": model.search},
         "bonds": None if bonds is None else {"stiffness": float(bonds.stiffness),
                                              "length": float(bonds.length)},
     }
@@ -37,6 +39,37 @@ def save_checkpoint(path, frame: Frame):
         angles = settings.angles
         metadata["angles"] = {"stiffness": float(angles.stiffness), "theta0": float(angles.theta0)}
         extra_arrays["triplets"] = np.asarray(angles.angles, dtype=np.int64).reshape(-1, 3)
+    typed = isinstance(model, LennardJonesMixture) or (frame.types is not None and np.any(frame.types != 1))
+    special = model.special_bonds if model is not None else None
+    if isinstance(model, LennardJones):
+        metadata["model"] = dict(epsilon=float(model.epsilon), sigma=float(model.sigma),
+                                 cutoff=float(model.cutoff), skin=float(model.skin), search=model.search)
+        if typed or special is not None or settings.extra_potential_names or settings.thermostat is not None:
+            metadata.update(version=4)
+            metadata["model"]["style"] = "lennard_jones"
+    else:
+        metadata.update(version=4, model=None)
+        if isinstance(model, LennardJonesMixture):
+            metadata["model"] = dict(style="lennard_jones_mixture", coefficients=model.coefficients,
+                                     mix=model.mix, skin=float(model.skin), search=model.search)
+        elif model is not None:
+            metadata["model"] = dict(style="tabulated", skin=float(model.skin), search=model.search)
+            for name in ("radii", "energies", "forces"):
+                extra_arrays["table_" + name] = np.asarray(getattr(model, name), dtype=np.float64)
+    if metadata["version"] == 4:
+        metadata.setdefault("angles", None)
+        metadata.setdefault("terms", None)
+        metadata["extra_potentials"] = settings.extra_potential_names
+    if settings.thermostat is not None:
+        metadata.update(version=5, langevin=asdict(settings.thermostat))
+        extra_arrays["integration_forces"] = frame.forces
+    if typed or special is not None:
+        metadata["version"] = 6
+        metadata.setdefault("langevin", None)
+        extra_arrays["types"] = frame.types
+    if special is not None:
+        metadata.update(version=7, special_lj=special.lj)
+        extra_arrays["special_bonds"] = np.asarray(special.bonds, dtype=np.int64).reshape(-1, 2)
     path = Path(path)
     temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
     try:
@@ -52,24 +85,51 @@ def save_checkpoint(path, frame: Frame):
         Path(temp.name).unlink(missing_ok=True)
 
 
-def restart(path, *, steps, workers=1):
+def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False):
     """Yield the saved frame, then advance by the requested number of steps."""
     with np.load(path, allow_pickle=False) as archive:
         metadata = json.loads(archive["metadata"].item())
-        if metadata.get("version") not in (1, 2, 3):
+        version = metadata.get("version")
+        if version not in (1, 2, 3, 4, 5, 6, 7):
             raise ValueError("unsupported MatterWeave checkpoint version")
-        model = LennardJones(**metadata["model"])
+        names = metadata["extra_potentials"] if version >= 4 else ()
+        supplied = {} if extra_potentials is None else extra_potentials
+        if set(names) != set(supplied):
+            raise ValueError(f"checkpoint requires extra potential names {list(names)}")
+        extra_terms = {name: supplied[name] for name in names}
+        if version < 4:
+            model = LennardJones(**metadata["model"])
+        elif metadata["model"] is None:
+            model = None
+        else:
+            params = dict(metadata["model"])
+            style = params.pop("style")
+            if version == 7:
+                params["special_bonds"] = SpecialBonds(archive["special_bonds"], metadata["special_lj"])
+            if style == "lennard_jones":
+                model = LennardJones(**params)
+            elif style == "lennard_jones_mixture" and version >= 6:
+                model = LennardJonesMixture(**params)
+            elif style == "tabulated":
+                model = TabulatedPair(archive["table_radii"], archive["table_energies"],
+                                      archive["table_forces"], **params)
+            else:
+                raise ValueError("unknown pair model in checkpoint")
         bonds = None
         if metadata["bonds"] is not None:
             bonds = HarmonicBonds(archive["endpoints"].tolist(), **metadata["bonds"])
         angles = None
-        if metadata["version"] == 2 or (metadata["version"] == 3 and metadata["angles"] is not None):
+        if version >= 2 and metadata["angles"] is not None:
             angles = HarmonicAngles(archive["triplets"].tolist(), **metadata["angles"])
         dihedrals = None
-        if metadata["version"] == 3:
+        if version >= 3 and metadata["terms"] is not None:
             dihedrals = FourierDihedrals(archive["dihedrals"].tolist(), metadata["terms"])
-        frames = periodic_lj(archive["positions"], archive["velocities"], archive["box"],
+        thermostat = (Langevin(**metadata["langevin"]) if version >= 5 and
+                      metadata["langevin"] is not None else None)
+        frames = periodic_md(archive["positions"], archive["velocities"], archive["box"],
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
                              dihedrals=dihedrals, dt=metadata["dt"], start_step=metadata["step"],
-                             steps=steps, workers=workers)
+                             steps=steps, workers=workers, extra_potentials=extra_terms, pressure=pressure,
+                             types=archive["types"] if version >= 6 else None, thermostat=thermostat,
+                             _restart_forces=archive["integration_forces"] if thermostat is not None else None)
     return frames

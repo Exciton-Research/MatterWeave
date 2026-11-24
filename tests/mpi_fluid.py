@@ -18,9 +18,9 @@ x = np.array([(3.99, 1., 1.), (5.2, 1., 1.), (length-.01, 3., 1.),
 v = np.array([(0.8,0,0), (0.1,0,0), (0.7,0,0), (0.,0,0), (0.,0,0)])
 idx = np.arange(len(x)) if rank == 0 else np.empty(0, dtype=int)
 model = LennardJones(epsilon=.85, sigma=.95)
-frames = periodic_mpi(idx, x[idx], v[idx], box, model=model, steps=40)
+frames = periodic_mpi(idx, x[idx], v[idx], box, model=model, steps=40, pressure=True)
 if rank == 0:
-    baseline = periodic_lj(x, v, box, model=model, steps=40)
+    baseline = periodic_lj(x, v, box, model=model, steps=40, pressure=True)
 for frame in frames:
     owners = ((frame.positions[:, 0] % length) / length * comm.size).astype(int)
     assert comm.allreduce(bool(np.all(owners == rank)), op=MPI.LAND)
@@ -33,6 +33,7 @@ for frame in frames:
         for actual, expected in ((pos, reference.positions), (vel, reference.velocities),
                                  (forces, reference.forces)):
             np.testing.assert_allclose(actual[order], expected, rtol=1e-12, atol=1e-12)
+        np.testing.assert_allclose(frame.pressure_tensor, reference.pressure_tensor, rtol=1e-12, atol=1e-14)
         np.testing.assert_allclose((frame.potential_energy, frame.kinetic_energy),
                                    (reference.potential_energy, reference.kinetic_energy))
 if rank == 0:

@@ -8,7 +8,8 @@ from time import perf_counter
 import numpy as np
 from mpi4py import MPI
 
-from .array_md import _Bins, _block_force
+from .array_md import _Bins, _block_force, _outer_sum, _pair_kernel
+from .pressure import PressureTensor, _from_moments
 from .potentials import LennardJones
 
 
@@ -25,6 +26,7 @@ class LocalFrame:
     communication_seconds: float  # local, this step, includes collective waiting
     force_seconds: float
     settings: tuple  # box lengths, dt, model
+    pressure_tensor: PressureTensor | None = None
 
 
 def _migrate(comm, ids, x, v, box_length):
@@ -65,7 +67,7 @@ def _collective_error(comm, message):
 
 
 def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps=20,
-                 comm=MPI.COMM_WORLD, start_step=0):
+                 comm=MPI.COMM_WORLD, start_step=0, pressure=False):
     """Collectively yield local snapshots; all ranks must advance in lockstep.
 
     Input particles may start on any rank. IDs are globally unique int64 values.
@@ -75,6 +77,10 @@ def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps
     model = LennardJones() if model is None else model
     error = None
     try:
+        if not isinstance(model, LennardJones):
+            raise ValueError("MPI requires a Lennard-Jones pair model")
+        if model.special_bonds is not None:
+            raise ValueError("special bond weights require a single-node backend")
         ids = np.array(ids, copy=True)
         if ids.size and ids.dtype.kind not in "iu":
             raise ValueError("expected integer particle IDs")
@@ -101,7 +107,7 @@ def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps
     except (ValueError, TypeError, OverflowError) as exc:
         error = str(exc)
     _collective_error(comm, error)
-    settings = (tuple(box), dt, steps, start_step, model.epsilon, model.sigma, model.cutoff)
+    settings = (tuple(box), dt, steps, start_step, model.epsilon, model.sigma, model.cutoff, pressure)
     if any(other != settings for other in comm.allgather(settings)):
         raise ValueError("simulation settings must match on all ranks")
     if comm.allreduce(len(ids), op=MPI.SUM) == 0:
@@ -111,8 +117,7 @@ def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps
     shard = np.concatenate(comm.alltoall([ids[buckets == r] for r in range(comm.size)]))
     _collective_error(comm, "duplicate particle IDs" if len(np.unique(shard)) != len(shard) else None)
     del buckets, shard
-    c6 = (model.sigma / model.cutoff)**6
-    shift = 4 * model.epsilon * c6 * (c6 - 1)
+    kernel = _pair_kernel(model)
     for step in range(steps + 1):
         if step:
             v = v + 0.5 * dt * forces
@@ -124,6 +129,7 @@ def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps
         start = perf_counter()
         forces = np.empty_like(x)
         potential = 0.
+        tally = np.zeros(6) if pressure else None
         error = None
         try:
             if len(x):
@@ -131,7 +137,9 @@ def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps
                 for offset in range(0, len(x), 1024):
                     owners = np.arange(offset, min(offset + 1024, len(x)))
                     pairs = bins.neighbors(local, owners, model.cutoff)
-                    forces[owners], energy = _block_force(local, owners, pairs, box, model, shift)
+                    forces[owners], energy, block_tally = _block_force(local, owners, pairs, box, model, kernel, pressure)
+                    if pressure:
+                        tally += block_tally
                     potential += energy
         except ValueError as exc:
             error = str(exc)
@@ -141,14 +149,19 @@ def periodic_mpi(ids, positions, velocities, box, *, model=None, dt=0.002, steps
         exchange += perf_counter() - start
         if step:
             v += 0.5 * dt * forces
-        energies = np.array([potential, 0.5 * np.sum(v*v)])
+        totals = np.array([potential, 0.5 * np.sum(v*v)])
+        if pressure:
+            totals = np.concatenate((totals, tally + _outer_sum(v, v)))
         start = perf_counter()
-        comm.Allreduce(MPI.IN_PLACE, energies, op=MPI.SUM)
+        comm.Allreduce(MPI.IN_PLACE, totals, op=MPI.SUM)
+        if not np.isfinite(totals).all():
+            raise ValueError("global energy or pressure moment exceeds the finite range")
         exchange += perf_counter() - start
         for array in (ids, x, v, forces):
             array.flags.writeable = False
-        yield LocalFrame(start_step + step, ids, x, v, forces, *energies, len(local)-len(x),
-                         exchange, force_seconds, (tuple(box), dt, model))
+        tensor = _from_moments(totals[2:], box) if pressure else None
+        yield LocalFrame(start_step + step, ids, x, v, forces, totals[0], totals[1], len(local)-len(x),
+                         exchange, force_seconds, (tuple(box), dt, model), tensor)
 
 
 def lattice(shape, comm):
@@ -174,6 +187,7 @@ def main():
     parser.add_argument("--checkpoint", metavar="FILE")
     parser.add_argument("--checkpoint-every", type=int, metavar="N")
     parser.add_argument("--steps", type=int, default=20)
+    parser.add_argument("--pressure", action="store_true", help="also report scalar and tensor pressure")
     parser.add_argument("--benchmark", action="store_true")
     args = parser.parse_args()
     comm = MPI.COMM_WORLD
@@ -184,13 +198,13 @@ def main():
     if min(shape) < 4 or args.steps < 0:
         parser.error("each dimension must be at least four and steps nonnegative")
     if args.resume:
-        frames = restart(args.resume, steps=args.steps, comm=comm)
+        frames = restart(args.resume, steps=args.steps, comm=comm, pressure=args.pressure)
     else:
         frames = periodic_mpi(*lattice(shape, comm), 1.3*np.array(shape),
-                              steps=args.steps, comm=comm)
+                              steps=args.steps, comm=comm, pressure=args.pressure)
     communication = force = 0.
     if comm.rank == 0 and not args.benchmark:
-        print("step,potential,kinetic,total")
+        print("step,potential,kinetic,total" + (",pressure,pxx,pyy,pzz,pxy,pxz,pyz" if args.pressure else ""))
     for offset, frame in enumerate(frames):
         if args.checkpoint and (offset == args.steps or
                                 (offset and args.checkpoint_every and
@@ -205,7 +219,11 @@ def main():
             force += frame.force_seconds
         if comm.rank == 0 and not args.benchmark:
             u, k = frame.potential_energy, frame.kinetic_energy
-            print(f"{frame.step},{u:.12g},{k:.12g},{u+k:.12g}")
+            row = f"{frame.step},{u:.12g},{k:.12g},{u+k:.12g}"
+            if args.pressure:
+                tensor = frame.pressure_tensor
+                row += "".join(f",{p:.12g}" for p in (tensor.scalar, *tensor))
+            print(row)
     if args.benchmark:
         from resource import RUSAGE_SELF, getrusage
         values = np.array([perf_counter()-start, communication, force,

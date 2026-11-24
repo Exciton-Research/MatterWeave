@@ -1,11 +1,19 @@
-"""Run the bundled small-system examples."""
+"""Run a molecular dynamics simulation in reduced units."""
 
 import argparse
+from dataclasses import replace
+import sys
+from contextlib import closing, ExitStack
 from itertools import product
-from math import cos, radians, sin
+from math import cos, isfinite, radians, sin
+from pathlib import Path
 from random import Random
+from zipfile import BadZipFile
 
 from . import Cell, FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones, State, velocity_verlet
+from .potentials import LennardJonesMixture, TabulatedPair
+from .core import kinetic_temperature
+from .pressure import pressure_tensor
 
 
 def torsion_positions(phi):
@@ -44,79 +52,164 @@ def example(name, side=4):
     return State(tuple(range(n)), (1.,)*n, positions, velocities, cell), terms
 
 
+def _frames(args, run):
+    thermostat = run.thermostat if run else None
+    if args.backend == "python":
+        state, terms = (run.state, run.potentials) if run else example(args.example, args.side)
+        box = state.cell.lengths if state.cell else None
+        for state, result in velocity_verlet(state, terms, args.dt, args.steps, thermostat=thermostat,
+                                             virial=args.pressure):
+            yield state, result.forces, result.energy, box, pressure_tensor(state, result) if args.pressure else None
+        return
+
+    try:
+        import numpy as np
+        from .array_md import periodic_lj, periodic_md
+        from .checkpoint import restart
+    except ModuleNotFoundError as exc:
+        if exc.name != "numpy":
+            raise
+        raise ValueError("install the arrays extra to use the NumPy backend") from exc
+
+    if args.resume:
+        try:
+            frames = restart(args.resume, steps=args.steps, workers=args.workers, pressure=args.pressure)
+        except (ValueError, KeyError, TypeError, AttributeError, EOFError, BadZipFile) as exc:
+            raise ValueError(f"cannot read checkpoint {args.resume}: {exc}") from exc
+    elif args.example == "fluid":
+        side = args.side
+        positions = 1.3 * np.indices((side,)*3).reshape(3, -1).T
+        rng = Random(42)
+        velocities = np.fromiter((rng.gauss(0., 0.8) for _ in range(positions.size)),
+                                 dtype=float, count=positions.size).reshape(-1, 3)
+        frames = periodic_lj(positions, velocities, (1.3 * side,)*3,
+                             dt=args.dt, steps=args.steps, workers=args.workers, pressure=args.pressure)
+    else:
+        state, terms = (run.state, run.potentials) if run else example(args.example)
+        names = {LennardJones: "model", LennardJonesMixture: "model", TabulatedPair: "model",
+                 HarmonicBonds: "bonds", HarmonicAngles: "angles",
+                 FourierDihedrals: "dihedrals"}
+        models = {names[type(term)]: term for term in terms}
+        if state.cell is None:
+            raise ValueError("the NumPy backend requires a periodic box")
+        if len(models) != len(terms):
+            raise ValueError("the NumPy backend supports one nonbonded pair model per run")
+        frames = periodic_md(state.positions, state.velocities, state.cell.lengths, **models,
+                             masses=state.masses, types=state.types, dt=args.dt, steps=args.steps, workers=args.workers,
+                             thermostat=thermostat, pressure=args.pressure)
+    with closing(frames):
+        for frame in frames:
+            yield frame, frame.forces, frame.potential_energy, frame.settings.box, frame.pressure_tensor
+
+
+def _run(args):
+    from .runfile import read_run
+
+    if sum(x is not None for x in (args.example, args.input, args.resume)) != 1:
+        raise ValueError("choose one example, --input FILE, or --resume FILE")
+    if args.side is not None and args.example != "fluid":
+        raise ValueError("--side applies to the fluid example")
+    if args.resume and args.dt is not None:
+        raise ValueError("a restart uses the saved timestep")
+    if args.backend is None:
+        args.backend = "numpy" if args.resume else "python"
+    if (args.resume or args.checkpoint) and args.backend != "numpy":
+        raise ValueError("checkpoints require --backend numpy")
+    if args.checkpoint_every is not None and (not args.checkpoint or args.checkpoint_every < 1):
+        raise ValueError("--checkpoint-every requires a positive interval and --checkpoint FILE")
+    if args.dump_every is not None and (not args.dump or args.dump_every < 1):
+        raise ValueError("--dump-every requires a positive interval and --dump FILE")
+    if args.workers < 1 or (args.backend == "python" and args.workers != 1):
+        raise ValueError("use a positive worker count and --backend numpy for multiple workers")
+    if args.checkpoint:
+        for source in (args.input, args.dump):
+            if source and (source.resolve() == args.checkpoint.resolve() or
+                           (source.exists() and args.checkpoint.exists() and
+                            source.samefile(args.checkpoint))):
+                raise ValueError("--checkpoint must be separate from the input and trajectory")
+    run = read_run(args.input) if args.input else None
+    if args.steps is None:
+        args.steps = run.steps if run else 20
+    if args.dt is None:
+        args.dt = run.dt if run else 0.002
+    if args.steps < 0 or args.dt <= 0 or not isfinite(args.dt):
+        raise ValueError("use nonnegative steps and a positive finite timestep")
+    args.side = 4 if args.side is None else args.side
+    if args.side < 4:
+        raise ValueError("the fluid lattice needs at least 4 sites per axis")
+
+    if run and run.minimize is not None:
+        from .minimization import minimize
+        result = minimize(run.state, run.potentials, run.minimize)
+        print(f"Minimization stopped at {result.reason}. Iterations={result.iterations} "
+              f"evaluations={result.evaluations} energy={result.evaluation.energy:.15g} "
+              f"force_norm={result.force_norm:.8g}", file=sys.stderr)
+        run = replace(run, state=result.state)
+    _write_run(args, run)
+
+
+def _write_run(args, run):
+    from .trajectory import write_dump_frame
+
+    last_step = saved_step = None
+    try:
+        with ExitStack() as outputs, closing(_frames(args, run)) as frames:
+            for offset, (state, forces, potential, box, tensor) in enumerate(frames):
+                if offset == 0:
+                    if args.dump:
+                        if box is None:
+                            raise ValueError("--dump requires a periodic box")
+                        dump = outputs.enter_context(args.dump.open("x", encoding="ascii", newline="\n"))
+                    print("step,potential,kinetic,total" + (",temperature" if args.temperature else "")
+                          + (",pressure,pxx,pyy,pzz,pxy,pxz,pyz" if args.pressure else ""))
+                if args.dump and (offset in (0, args.steps) or state.step % (args.dump_every or 1) == 0):
+                    write_dump_frame(dump, state, forces, box)
+                if args.checkpoint and (offset == args.steps or
+                                        (offset and args.checkpoint_every and
+                                         state.step % args.checkpoint_every == 0)):
+                    from .checkpoint import save_checkpoint
+                    save_checkpoint(args.checkpoint, state)
+                    saved_step = state.step
+                kinetic = state.kinetic_energy
+                row = f"{state.step},{potential:.12g},{kinetic:.12g},{potential+kinetic:.12g}"
+                if args.temperature:
+                    row += f",{kinetic_temperature(state):.12g}"
+                if tensor is not None:
+                    row += "".join(f",{p:.12g}" for p in (tensor.scalar, *tensor))
+                print(row)
+                last_step = state.step
+    except (OSError, ValueError, OverflowError) as exc:
+        if last_step is None:
+            raise
+        message = f"{exc}. Last completed step was {last_step}."
+        if saved_step is not None:
+            message += f" Checkpoint {args.checkpoint} contains step {saved_step}."
+        raise ValueError(message) from exc
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("example", nargs="?", choices=("fluid", "chain", "bent-chain", "torsion"))
-    parser.add_argument("--resume", metavar="FILE", help="continue a NumPy checkpoint")
-    parser.add_argument("--checkpoint", metavar="FILE", help="write the final NumPy frame")
+    parser.add_argument("--input", metavar="FILE", type=Path, help="read a JSON simulation file")
+    parser.add_argument("--resume", metavar="FILE", type=Path, help="continue a NumPy checkpoint")
+    parser.add_argument("--checkpoint", metavar="FILE", type=Path, help="write the final NumPy frame")
     parser.add_argument("--checkpoint-every", type=int, metavar="N",
                         help="also save completed steps divisible by N")
-    parser.add_argument("--steps", type=int, default=20)
-    parser.add_argument("--dt", type=float)
+    parser.add_argument("--dump", metavar="FILE", type=Path, help="create a periodic LAMMPS trajectory")
+    parser.add_argument("--dump-every", type=int, metavar="N", help="trajectory interval (default 1)")
+    parser.add_argument("--steps", type=int, help="steps to advance (overrides the input file)")
+    parser.add_argument("--dt", type=float, help="timestep in reduced units (overrides the input file)")
+    parser.add_argument("--pressure", action="store_true", help="report scalar and tensor pressure for a periodic cell")
+    parser.add_argument("--temperature", action="store_true",
+                        help="also report whole-system kinetic temperature (3N degrees of freedom)")
     parser.add_argument("--side", type=int, help="fluid lattice sites per axis")
     parser.add_argument("--backend", choices=("python", "numpy"))
     parser.add_argument("--workers", type=int, default=1, help="NumPy force worker threads")
     args = parser.parse_args()
-    if (args.example is None) == (args.resume is None):
-        parser.error("choose an example or --resume FILE")
-    if args.resume and (args.side is not None or args.dt is not None):
-        parser.error("a restart uses the saved timestep and box")
-    if args.backend is None:
-        args.backend = "numpy" if args.resume else "python"
-    if (args.resume or args.checkpoint) and args.backend != "numpy":
-        parser.error("checkpoints require --backend numpy")
-    if args.checkpoint_every is not None and (not args.checkpoint or args.checkpoint_every < 1):
-        parser.error("--checkpoint-every requires a positive interval and --checkpoint FILE")
-    if args.dt is None:
-        args.dt = 0.002
-    if args.side is None:
-        args.side = 4
-    if args.side < 4 or (args.example != "fluid" and args.side != 4):
-        parser.error("--side requires a fluid lattice with at least 4 sites per axis")
-    if args.workers < 1 or (args.backend == "python" and args.workers != 1):
-        parser.error("multiple workers require --backend numpy")
-    if args.backend == "numpy":
-        if args.example == "chain":
-            parser.error("choose fluid, bent-chain, or torsion for the periodic NumPy backend")
-        try:
-            import numpy as np
-            from .array_md import periodic_lj
-            from .checkpoint import restart, save_checkpoint
-        except ModuleNotFoundError as error:
-            if error.name != "numpy":
-                raise
-            parser.error("install the arrays extra with python3 -m pip install '.[arrays]'")
-        if args.resume:
-            frames = restart(args.resume, steps=args.steps, workers=args.workers)
-        elif args.example in ("bent-chain", "torsion"):
-            state, terms = example(args.example)
-            bonds, model, angles = terms[:3]
-            dihedrals = terms[3] if args.example == "torsion" else None
-            frames = periodic_lj(state.positions, state.velocities, state.cell.lengths,
-                                 model=model, bonds=bonds, angles=angles, dihedrals=dihedrals,
-                                 dt=args.dt, steps=args.steps, workers=args.workers)
-        else:
-            side = args.side
-            positions = 1.3 * np.indices((side,)*3).reshape(3, -1).T
-            rng = Random(42)
-            velocities = np.fromiter((rng.gauss(0., 0.8) for _ in range(positions.size)),
-                                     dtype=float, count=positions.size).reshape(-1, 3)
-            frames = periodic_lj(positions, velocities, (1.3 * side,)*3,
-                                 dt=args.dt, steps=args.steps, workers=args.workers)
-        print("step,potential,kinetic,total")
-        for offset, frame in enumerate(frames):
-            if args.checkpoint and (offset == args.steps or
-                                    (offset and args.checkpoint_every and
-                                     frame.step % args.checkpoint_every == 0)):
-                save_checkpoint(args.checkpoint, frame)
-            u, k = frame.potential_energy, frame.kinetic_energy
-            print(f"{frame.step},{u:.12g},{k:.12g},{u+k:.12g}")
-        return
-    state, terms = example(args.example, args.side)
-    print("step,potential,kinetic,total")
-    for state, result in velocity_verlet(state, terms, args.dt, args.steps):
-        kinetic = state.kinetic_energy
-        print(f"{state.step},{result.energy:.12g},{kinetic:.12g},{result.energy+kinetic:.12g}")
+    try:
+        _run(args)
+    except (OSError, ValueError, OverflowError) as exc:
+        parser.exit(2, f"{parser.prog}: {exc}\n")
 
 
 if __name__ == "__main__":
