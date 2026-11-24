@@ -240,6 +240,28 @@ with NumPy installed and an external LAMMPS executable available.
 python3 -m benchmarks.npt --lmp /path/to/lmp --out /tmp/matterweave-npt
 ```
 
+## Custom integration hooks
+
+The velocity-Verlet example uses the public custom-integrator interface.
+Against LAMMPS `fix nve`, 125-particle fluid and bonded-chain runs matched
+through 100 steps at timestep 0.002, sampled every ten steps. Maximum errors
+were 5.33 × 10⁻¹⁵ in position, 4.06 × 10⁻¹⁴ in velocity, and 9.74 × 10⁻¹³
+in force. [Measured differences](../benchmarks/results/custom-integrator/lammps.csv)
+
+For a unit-mass particle in a unit-stiffness harmonic trap, the analytic
+position and velocity at time 1 are `cos(1)` and `-sin(1)`. Halving the
+timestep from 0.02 to 0.01 to 0.005 reduced both errors by approximately four
+each time. The position errors were 1.40 × 10⁻⁵, 3.51 × 10⁻⁶, and 8.77 × 10⁻⁷.
+[Harmonic convergence results](../benchmarks/results/custom-integrator/harmonic.csv)
+
+The regression suite separately checks exact restart for a stateful custom
+method, snapshot preservation, invalid outputs, and compatibility with earlier
+checkpoint formats. Reproduce the physics measurements from the repository root.
+
+```sh
+python3 -m benchmarks.custom_integrator --lmp /path/to/lmp --out /tmp/matterweave-integrators
+```
+
 ## Reproduce the measurements
 
 These runs used an Intel Core i9-12900K (logical CPU 0), Python 3.14.4,
@@ -263,7 +285,7 @@ elapsed seconds for the recorded number of steps.
 
 ## Verification record
 
-All 82 MatterWeave unit tests passed with NumPy installed. The suite also
+All 87 MatterWeave unit tests passed with NumPy installed. The suite also
 checks isolated-pair energies and forces against the analytic LJ expression
 and verifies mixture checkpoint continuation.
 To repeat the unit checks from the MatterWeave repository root, run

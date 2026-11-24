@@ -16,6 +16,13 @@ All names below are available directly from `matterweave`.
 | `evaluate(state, potentials)` | Evaluate and sum a sequence of terms at fixed positions. An empty sequence yields zero energy and forces. |
 | `velocity_verlet(state, potentials, dt, steps)` | Iterate over `(state, evaluation)` pairs. A positive finite timestep and a nonnegative integer step count yield the input snapshot and then one snapshot per completed step. |
 
+## Custom integration
+
+Use `CustomIntegrator(name, initial_integrate, final_integrate, initial_state=None)`
+with the NumPy API to control position and velocity updates while reusing the
+force engine and checkpoint workflow. Hooks receive an `IntegrationContext`.
+[Hook contract and restart example](custom-integrator.md)
+
 ## Units and timestep
 
 Choose a reference length, mass, and energy and express all inputs in that

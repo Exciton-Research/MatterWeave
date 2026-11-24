@@ -5,11 +5,13 @@ from collections.abc import Mapping
 from contextlib import nullcontext
 from dataclasses import dataclass, replace
 from itertools import product
+import json
 from math import isfinite, prod
 
 import numpy as np
 
 from .core import particle_type
+from .integrators import CustomIntegrator, IntegrationContext, _encode_state
 from .npt import IsotropicNPT, _IsotropicIntegrator, _Rates
 from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -29,6 +31,7 @@ class RunSettings:
     extra_potential_names: tuple[str, ...] = ()
     thermostat: Langevin | None = None
     npt: IsotropicNPT | None = None
+    integrator_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -44,6 +47,7 @@ class Frame:
     types: np.ndarray | None = None
     pressure_tensor: PressureTensor | None = None
     npt_rates: _Rates | None = None
+    integrator_state: str | None = None
 
 
 class _Bins:
@@ -286,19 +290,19 @@ def _langevin_update(bath, mass, count, dt):
 def periodic_lj(positions, velocities, box, *, masses=1., types=None, model=None, dt=0.002,
                 steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
-                thermostat: Langevin | None = None, pressure=False, npt=None):
+                thermostat: Langevin | None = None, pressure=False, npt=None, integrator=None):
     """Periodic dynamics with the default energy-shifted Lennard-Jones interaction."""
     model = LennardJones(skin=0.3) if model is None else model
     return periodic_md(positions, velocities, box, masses=masses, types=types, model=model, dt=dt, steps=steps,
                        workers=workers, bonds=bonds, start_step=start_step, angles=angles,
-                       dihedrals=dihedrals, thermostat=thermostat, pressure=pressure, npt=npt)
+                       dihedrals=dihedrals, thermostat=thermostat, pressure=pressure, npt=npt, integrator=integrator)
 
 
 def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None, dt=0.002,
                 steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
                 extra_potentials=None, thermostat: Langevin | None = None, pressure=False, npt=None,
-                _restart_forces=None, _npt_rates=None):
+                integrator=None, _restart_forces=None, _npt_rates=None, _integrator_state=None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -308,6 +312,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     lengths and returns (total potential energy, N by 3 Cartesian forces).
     IsotropicNPT rescales all box lengths about the origin. With NPT or
     pressure=True, each callback must also return its six virial components.
+    CustomIntegrator supplies fixed-cell initial/final integration hooks and
+    JSON state, preserved in each frame for checkpointing.
     Close a partially consumed generator to release its worker pool immediately.
     """
     x = np.array(positions, dtype=np.float64, copy=True)
@@ -375,10 +381,17 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         raise ValueError("supply one IsotropicNPT ensemble or a Langevin thermostat")
     if npt is not None and not 0 < prod(map(float, box)) < float("inf"):
         raise ValueError("NPT requires a positive finite box volume")
+    if integrator is not None:
+        if not isinstance(integrator, CustomIntegrator) or thermostat is not None or npt is not None:
+            raise ValueError("supply a CustomIntegrator with exclusive control of time integration")
+        integration_state = integrator._initial_json if _integrator_state is None else _integrator_state
+    else:
+        integration_state = None
     ensemble = _IsotropicIntegrator(npt, len(x), dt, _npt_rates) if npt is not None else None
     measure_virial = pressure or ensemble is not None
     settings = RunSettings(box, mass, model, bonds, dt, angles, dihedrals,
-                           tuple(name for name, _ in extra_terms), thermostat, npt)
+                           tuple(name for name, _ in extra_terms), thermostat, npt,
+                           integrator.name if integrator is not None else None)
     mass = mass.reshape(-1, 1)
     if thermostat is not None:
         update_bath = _langevin_update(thermostat, mass, len(x), dt)
@@ -386,6 +399,19 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         _restart_forces = np.array(_restart_forces, dtype=np.float64, copy=True)
         if thermostat is None or _restart_forces.shape != x.shape or not np.isfinite(_restart_forces).all():
             raise ValueError("invalid integration forces in Langevin checkpoint")
+
+    def context(destination_step):
+        arrays = (x, v, forces, np.broadcast_to(mass, (len(x), 1)), box)
+        for array in arrays:
+            array.flags.writeable = False
+        return IntegrationContext(*(array.view() for array in arrays), dt, destination_step)
+
+    def integration_array(value):
+        value = np.asarray(value)
+        if value.shape != x.shape or value.dtype.kind not in "fiu" or not np.isfinite(value).all():
+            raise ValueError("custom integrator must return finite N by 3 position and velocity arrays")
+        return np.array(value, dtype=np.float64, copy=True)
+
     reference = None
     if model is not None:
         block_size = min(1024, (len(x) + workers - 1) // workers)
@@ -408,6 +434,11 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     raise ValueError("NPT box contracted below twice the pair cutoff")
                 box.flags.writeable = False
                 settings = replace(settings, box=box)
+            elif step and integrator is not None:
+                next_x, next_v, state = integrator.initial_integrate(
+                    context(start_step + step), json.loads(integration_state))
+                x, v = integration_array(next_x), integration_array(next_v)
+                integration_state = _encode_state(state)
             elif step:
                 v = v + 0.5 * dt * forces / mass
                 x = x + dt * v
@@ -497,6 +528,11 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 raise ValueError("force or potential energy exceeds the finite range")
             if step and ensemble is not None:
                 v = ensemble.finish(v, box, forces, mass, tally)
+            elif step and integrator is not None:
+                next_v, state = integrator.final_integrate(
+                    context(start_step + step), json.loads(integration_state))
+                v = integration_array(next_v)
+                integration_state = _encode_state(state)
             elif step:
                 v = v + 0.5 * dt * forces / mass
             kinetic = 0.5 * np.sum(mass * v * v)
@@ -506,4 +542,5 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 array.flags.writeable = False
             tensor = _from_moments(tally + _outer_sum(v, mass*v), box) if pressure else None
             yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings,
-                        bool(rebuild), types, tensor, ensemble.rates if ensemble is not None else None)
+                        bool(rebuild), types, tensor, ensemble.rates if ensemble is not None else None,
+                        integration_state)

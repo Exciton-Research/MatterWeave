@@ -9,6 +9,7 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 
 from .npt import IsotropicNPT
+from .integrators import CustomIntegrator, _encode_state
 from .array_md import Frame, periodic_md
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
@@ -46,7 +47,8 @@ def save_checkpoint(path, frame: Frame):
         metadata["model"] = dict(epsilon=float(model.epsilon), sigma=float(model.sigma),
                                  cutoff=float(model.cutoff), skin=float(model.skin), search=model.search)
         if (typed or special is not None or settings.extra_potential_names or
-                settings.thermostat is not None or settings.npt is not None):
+                settings.thermostat is not None or settings.npt is not None or
+                settings.integrator_name is not None):
             metadata.update(version=4)
             metadata["model"]["style"] = "lennard_jones"
     else:
@@ -65,7 +67,7 @@ def save_checkpoint(path, frame: Frame):
     if settings.thermostat is not None:
         metadata.update(version=5, langevin=asdict(settings.thermostat))
         extra_arrays["integration_forces"] = frame.forces
-    if typed or special is not None or settings.npt is not None:
+    if typed or special is not None or settings.npt is not None or settings.integrator_name is not None:
         metadata["version"] = 6
         metadata.setdefault("langevin", None)
         extra_arrays["types"] = frame.types
@@ -74,6 +76,9 @@ def save_checkpoint(path, frame: Frame):
         extra_arrays["special_bonds"] = np.asarray(special.bonds, dtype=np.int64).reshape(-1, 2)
     if settings.npt is not None:
         metadata.update(version=8, npt=asdict(settings.npt), npt_rates=frame.npt_rates)
+    if settings.integrator_name is not None:
+        metadata.update(version=9, integrator_name=settings.integrator_name,
+                        integrator_state=json.loads(frame.integrator_state))
     path = Path(path)
     temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
     try:
@@ -89,13 +94,21 @@ def save_checkpoint(path, frame: Frame):
         Path(temp.name).unlink(missing_ok=True)
 
 
-def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False):
+def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None):
     """Yield the saved frame, then advance by the requested number of steps."""
     with np.load(path, allow_pickle=False) as archive:
         metadata = json.loads(archive["metadata"].item())
         version = metadata.get("version")
-        if version not in (1, 2, 3, 4, 5, 6, 7, 8):
+        if version not in (1, 2, 3, 4, 5, 6, 7, 8, 9):
             raise ValueError("unsupported MatterWeave checkpoint version")
+        integration_state = None
+        if version == 9:
+            name = metadata["integrator_name"]
+            if not isinstance(integrator, CustomIntegrator) or integrator.name != name:
+                raise ValueError(f"checkpoint requires custom integrator {name!r}")
+            integration_state = _encode_state(metadata["integrator_state"])
+        elif integrator is not None:
+            raise ValueError("checkpoint does not use a custom integrator")
         names = metadata["extra_potentials"] if version >= 4 else ()
         supplied = {} if extra_potentials is None else extra_potentials
         if set(names) != set(supplied):
@@ -108,7 +121,7 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False):
         else:
             params = dict(metadata["model"])
             style = params.pop("style")
-            if version == 7 or (version == 8 and "special_lj" in metadata):
+            if version == 7 or (version >= 8 and "special_lj" in metadata):
                 params["special_bonds"] = SpecialBonds(archive["special_bonds"], metadata["special_lj"])
             if style == "lennard_jones":
                 model = LennardJones(**params)
@@ -138,7 +151,8 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False):
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
                              dihedrals=dihedrals, dt=metadata["dt"], start_step=metadata["step"],
                              steps=steps, workers=workers, extra_potentials=extra_terms, pressure=pressure,
-                             npt=npt, _npt_rates=rates,
+                             npt=npt, _npt_rates=rates, integrator=integrator,
+                             _integrator_state=integration_state,
                              types=archive["types"] if version >= 6 else None, thermostat=thermostat,
                              _restart_forces=archive["integration_forces"] if thermostat is not None else None)
     return frames

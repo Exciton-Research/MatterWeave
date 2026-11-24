@@ -1,0 +1,45 @@
+# Working with MatterWeave in Python
+
+MatterWeave keeps the simulation state, force models, and integration code
+accessible from Python. This is useful when your workflow needs custom
+physics, repeated simulation runs, or direct access to the numerical method.
+
+## Define your own physics
+
+Write a position-dependent potential with `evaluate(state)` on the serial
+engine, or supply NumPy force functions through `extra_potentials` on the
+single-node array engine. Combine these terms with built-in pair, bond,
+angle, and dihedral forces. Custom terms can report virials for pressure
+measurements and NPT dynamics. [Custom potentials](custom-potential.md)
+
+Custom integration hooks let you update positions and velocities around the
+engine's force evaluation while reusing its interactions, neighbor lists,
+pressure reporting, and checkpoint storage. Supply evolving algorithm state
+explicitly to preserve it across restarts. The current interface supports
+fixed periodic cells and one force evaluation per step through the NumPy
+Python API. [Custom integrators](custom-integrator.md)
+
+## Connect simulation and analysis
+
+Call a simulation from a Python script or notebook and consume its frame
+iterator. The array engine returns NumPy positions, velocities, and forces,
+so analysis can run as each frame arrives. Parameter sweeps and external
+optimizers can call the same API repeatedly. MatterWeave includes energy
+minimization; fitting objectives and external optimizer adapters are supplied
+by the user. [Public API](reference.md) and [array simulations](large-systems.md)
+
+## Inspect and modify numerical methods
+
+Force laws and integration steps are Python functions that can be read,
+debugged, and modified directly. The serial engine uses the standard library.
+The array engine adds NumPy, whose compiled operations accelerate bulk
+calculations. Python-level loops and callback overhead still affect
+performance. The measured LAMMPS comparisons help assess accuracy and
+throughput for the systems tested. [Comparison results](lammps-comparison.md)
+
+## Start a simulation
+
+The run-file guide covers built-in interactions, minimization, Langevin
+thermostats, NPT, trajectory output, and restart. Python functions for custom
+forces and custom integrators are supplied directly through the Python API.
+[Run files](run-files.md) and [first simulation](first-simulation.md)
