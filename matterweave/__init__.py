@@ -1,5 +1,6 @@
 from .core import Cell, Evaluation, Potential, State, evaluate, kinetic_temperature, velocity_verlet
 from .minimization import MinimizationResult, MinimizationSettings, minimize
+from .npt import IsotropicNPT
 from .pressure import PressureTensor, pressure_tensor
 from .neighbors import VerletList, neighbor_pairs
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -7,6 +8,6 @@ from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, Lennar
 from .special_bonds import SpecialBonds
 from .thermostat import Langevin
 
-__all__ = ["PressureTensor", "pressure_tensor", "minimize", "MinimizationSettings", "MinimizationResult", "Cell", "Evaluation", "Potential", "State", "evaluate",
+__all__ = ["IsotropicNPT", "PressureTensor", "pressure_tensor", "minimize", "MinimizationSettings", "MinimizationResult", "Cell", "Evaluation", "Potential", "State", "evaluate",
            "velocity_verlet", "neighbor_pairs", "VerletList", "HarmonicBonds", "HarmonicAngles",
            "LennardJones", "LennardJonesMixture", "FourierDihedrals", "TabulatedPair", "SpecialBonds", "Langevin", "kinetic_temperature"]

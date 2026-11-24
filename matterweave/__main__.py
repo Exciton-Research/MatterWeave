@@ -5,7 +5,7 @@ from dataclasses import replace
 import sys
 from contextlib import closing, ExitStack
 from itertools import product
-from math import cos, isfinite, radians, sin
+from math import cos, isfinite, prod, radians, sin
 from pathlib import Path
 from random import Random
 from zipfile import BadZipFile
@@ -96,7 +96,7 @@ def _frames(args, run):
             raise ValueError("the NumPy backend supports one nonbonded pair model per run")
         frames = periodic_md(state.positions, state.velocities, state.cell.lengths, **models,
                              masses=state.masses, types=state.types, dt=args.dt, steps=args.steps, workers=args.workers,
-                             thermostat=thermostat, pressure=args.pressure)
+                             thermostat=thermostat, pressure=args.pressure, npt=run.npt if run else None)
     with closing(frames):
         for frame in frames:
             yield frame, frame.forces, frame.potential_energy, frame.settings.box, frame.pressure_tensor
@@ -111,8 +111,11 @@ def _run(args):
         raise ValueError("--side applies to the fluid example")
     if args.resume and args.dt is not None:
         raise ValueError("a restart uses the saved timestep")
+    run = read_run(args.input) if args.input else None
     if args.backend is None:
-        args.backend = "numpy" if args.resume else "python"
+        args.backend = "numpy" if args.resume or (run and run.npt is not None) else "python"
+    if run and run.npt is not None and args.backend != "numpy":
+        raise ValueError("NPT dynamics requires the NumPy backend")
     if (args.resume or args.checkpoint) and args.backend != "numpy":
         raise ValueError("checkpoints require --backend numpy")
     if args.checkpoint_every is not None and (not args.checkpoint or args.checkpoint_every < 1):
@@ -127,7 +130,6 @@ def _run(args):
                            (source.exists() and args.checkpoint.exists() and
                             source.samefile(args.checkpoint))):
                 raise ValueError("--checkpoint must be separate from the input and trajectory")
-    run = read_run(args.input) if args.input else None
     if args.steps is None:
         args.steps = run.steps if run else 20
     if args.dt is None:
@@ -160,8 +162,13 @@ def _write_run(args, run):
                         if box is None:
                             raise ValueError("--dump requires a periodic box")
                         dump = outputs.enter_context(args.dump.open("x", encoding="ascii", newline="\n"))
+                    varying_box = getattr(state, "npt_rates", None) is not None
+                    if varying_box:
+                        masses = state.settings.masses
+                        total_mass = float(masses.sum()) if masses.ndim else float(masses)*len(state.positions)
                     print("step,potential,kinetic,total" + (",temperature" if args.temperature else "")
-                          + (",pressure,pxx,pyy,pzz,pxy,pxz,pyz" if args.pressure else ""))
+                          + (",pressure,pxx,pyy,pzz,pxy,pxz,pyz" if args.pressure else "")
+                          + (",volume,density" if varying_box else ""))
                 if args.dump and (offset in (0, args.steps) or state.step % (args.dump_every or 1) == 0):
                     write_dump_frame(dump, state, forces, box)
                 if args.checkpoint and (offset == args.steps or
@@ -176,6 +183,9 @@ def _write_run(args, run):
                     row += f",{kinetic_temperature(state):.12g}"
                 if tensor is not None:
                     row += "".join(f",{p:.12g}" for p in (tensor.scalar, *tensor))
+                if varying_box:
+                    volume = prod(box)
+                    row += f",{volume:.12g},{total_mass/volume:.12g}"
                 print(row)
                 last_step = state.step
     except (OSError, ValueError, OverflowError) as exc:

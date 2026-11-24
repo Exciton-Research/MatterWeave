@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
+from .npt import IsotropicNPT
 from .array_md import Frame, periodic_md
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
@@ -44,7 +45,8 @@ def save_checkpoint(path, frame: Frame):
     if isinstance(model, LennardJones):
         metadata["model"] = dict(epsilon=float(model.epsilon), sigma=float(model.sigma),
                                  cutoff=float(model.cutoff), skin=float(model.skin), search=model.search)
-        if typed or special is not None or settings.extra_potential_names or settings.thermostat is not None:
+        if (typed or special is not None or settings.extra_potential_names or
+                settings.thermostat is not None or settings.npt is not None):
             metadata.update(version=4)
             metadata["model"]["style"] = "lennard_jones"
     else:
@@ -63,13 +65,15 @@ def save_checkpoint(path, frame: Frame):
     if settings.thermostat is not None:
         metadata.update(version=5, langevin=asdict(settings.thermostat))
         extra_arrays["integration_forces"] = frame.forces
-    if typed or special is not None:
+    if typed or special is not None or settings.npt is not None:
         metadata["version"] = 6
         metadata.setdefault("langevin", None)
         extra_arrays["types"] = frame.types
     if special is not None:
         metadata.update(version=7, special_lj=special.lj)
         extra_arrays["special_bonds"] = np.asarray(special.bonds, dtype=np.int64).reshape(-1, 2)
+    if settings.npt is not None:
+        metadata.update(version=8, npt=asdict(settings.npt), npt_rates=frame.npt_rates)
     path = Path(path)
     temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
     try:
@@ -90,7 +94,7 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False):
     with np.load(path, allow_pickle=False) as archive:
         metadata = json.loads(archive["metadata"].item())
         version = metadata.get("version")
-        if version not in (1, 2, 3, 4, 5, 6, 7):
+        if version not in (1, 2, 3, 4, 5, 6, 7, 8):
             raise ValueError("unsupported MatterWeave checkpoint version")
         names = metadata["extra_potentials"] if version >= 4 else ()
         supplied = {} if extra_potentials is None else extra_potentials
@@ -104,7 +108,7 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False):
         else:
             params = dict(metadata["model"])
             style = params.pop("style")
-            if version == 7:
+            if version == 7 or (version == 8 and "special_lj" in metadata):
                 params["special_bonds"] = SpecialBonds(archive["special_bonds"], metadata["special_lj"])
             if style == "lennard_jones":
                 model = LennardJones(**params)
@@ -126,10 +130,15 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False):
             dihedrals = FourierDihedrals(archive["dihedrals"].tolist(), metadata["terms"])
         thermostat = (Langevin(**metadata["langevin"]) if version >= 5 and
                       metadata["langevin"] is not None else None)
+        npt = IsotropicNPT(**metadata["npt"]) if version == 8 else None
+        rates = metadata.get("npt_rates") if version == 8 else None
+        if version == 8 and not isinstance(rates, list):
+            raise ValueError("expected NPT rates in checkpoint")
         frames = periodic_md(archive["positions"], archive["velocities"], archive["box"],
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
                              dihedrals=dihedrals, dt=metadata["dt"], start_step=metadata["step"],
                              steps=steps, workers=workers, extra_potentials=extra_terms, pressure=pressure,
+                             npt=npt, _npt_rates=rates,
                              types=archive["types"] if version >= 6 else None, thermostat=thermostat,
                              _restart_forces=archive["integration_forces"] if thermostat is not None else None)
     return frames

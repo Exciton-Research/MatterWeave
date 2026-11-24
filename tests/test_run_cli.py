@@ -115,6 +115,33 @@ class RunCLI(TestCase):
             self.assertEqual(continuation.stdout.splitlines()[1:], baseline.stdout.splitlines()[2:])
         self.assertIn("periodic cell", self.cli("chain", "--pressure", success=False).stderr)
 
+    @skipUnless(importlib.util.find_spec("numpy"), "requires arrays extra")
+    def test_npt_dump_thermo_and_restart(self):
+        example = Path(__file__).resolve().parents[1]/"examples"/"npt-liquid.json"
+        spec = json.loads(example.read_text())
+        count = len(spec["positions"])
+        spec["masses"] = [1+i%2 for i in range(count)]
+        self.input.write_text(json.dumps(spec))
+        thermo = ("--pressure", "--temperature")
+        run = ("--input", self.input, *thermo)
+        result = self.cli(*run, "--dump", self.dump, "--steps", 15)
+        rows = list(csv.DictReader(io.StringIO(result.stdout)))
+        self.assertNotEqual(rows[0]["volume"], rows[-1]["volume"])
+        samples = self.dump.read_text().split("ITEM: TIMESTEP\n")[1:]
+        for row, sample in zip(rows, samples, strict=True):
+            volume = 1.
+            for line in sample.splitlines()[4:7]:
+                lo, hi = map(float, line.split())
+                volume *= hi-lo
+            self.assertAlmostEqual(float(row["volume"]), volume, places=8)
+            self.assertAlmostEqual(float(row["density"])*volume, sum(spec["masses"]), places=8)
+        self.cli(*run, "--steps", 6, "--checkpoint", self.checkpoint)
+        path = self.directory/"continued.dump"
+        resumed = self.cli("--resume", self.checkpoint, "--steps", 9, *thermo, "--dump", path)
+        self.assertEqual(resumed.stdout.splitlines()[1:], result.stdout.splitlines()[7:])
+        self.assertEqual(path.read_text().split("ITEM: TIMESTEP\n")[1:], samples[6:])
+        self.assertIn("NumPy backend", self.cli(*run, "--backend", "python", success=False).stderr)
+
     def test_bond_and_default_velocities(self):
         self.input.write_text(json.dumps(dict(version=1, positions=[[0, 0, 0], [2, 0, 0]],
             potentials={"bonds": {"bonds": [[0, 1]], "stiffness": 3, "length": 1}})))

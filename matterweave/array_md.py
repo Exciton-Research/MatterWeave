@@ -3,13 +3,14 @@
 from concurrent.futures import ThreadPoolExecutor
 from collections.abc import Mapping
 from contextlib import nullcontext
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import product
-from math import isfinite
+from math import isfinite, prod
 
 import numpy as np
 
 from .core import particle_type
+from .npt import IsotropicNPT, _IsotropicIntegrator, _Rates
 from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair, _lj_parameters, _torsion)
@@ -27,6 +28,7 @@ class RunSettings:
     dihedrals: FourierDihedrals | None = None
     extra_potential_names: tuple[str, ...] = ()
     thermostat: Langevin | None = None
+    npt: IsotropicNPT | None = None
 
 
 @dataclass(frozen=True)
@@ -41,6 +43,7 @@ class Frame:
     neighbors_rebuilt: bool = False
     types: np.ndarray | None = None
     pressure_tensor: PressureTensor | None = None
+    npt_rates: _Rates | None = None
 
 
 class _Bins:
@@ -283,18 +286,19 @@ def _langevin_update(bath, mass, count, dt):
 def periodic_lj(positions, velocities, box, *, masses=1., types=None, model=None, dt=0.002,
                 steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
-                thermostat: Langevin | None = None, pressure=False):
+                thermostat: Langevin | None = None, pressure=False, npt=None):
     """Periodic dynamics with the default energy-shifted Lennard-Jones interaction."""
     model = LennardJones(skin=0.3) if model is None else model
     return periodic_md(positions, velocities, box, masses=masses, types=types, model=model, dt=dt, steps=steps,
                        workers=workers, bonds=bonds, start_step=start_step, angles=angles,
-                       dihedrals=dihedrals, thermostat=thermostat, pressure=pressure)
+                       dihedrals=dihedrals, thermostat=thermostat, pressure=pressure, npt=npt)
 
 
 def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None, dt=0.002,
                 steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
-                extra_potentials=None, thermostat: Langevin | None = None, pressure=False, _restart_forces=None):
+                extra_potentials=None, thermostat: Langevin | None = None, pressure=False, npt=None,
+                _restart_forces=None, _npt_rates=None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -302,7 +306,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     Optional types are positive integer labels in particle row order.
     Each named function in extra_potentials takes read-only positions and box
     lengths and returns (total potential energy, N by 3 Cartesian forces).
-    With pressure=True, each callback must also return its six virial components.
+    IsotropicNPT rescales all box lengths about the origin. With NPT or
+    pressure=True, each callback must also return its six virial components.
     Close a partially consumed generator to release its worker pool immediately.
     """
     x = np.array(positions, dtype=np.float64, copy=True)
@@ -366,8 +371,14 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         raise ValueError("each extra potential needs a nonempty name and a callable function")
     if thermostat is not None and not isinstance(thermostat, Langevin):
         raise ValueError("expected a Langevin thermostat")
+    if npt is not None and (not isinstance(npt, IsotropicNPT) or thermostat is not None):
+        raise ValueError("supply one IsotropicNPT ensemble or a Langevin thermostat")
+    if npt is not None and not 0 < prod(map(float, box)) < float("inf"):
+        raise ValueError("NPT requires a positive finite box volume")
+    ensemble = _IsotropicIntegrator(npt, len(x), dt, _npt_rates) if npt is not None else None
+    measure_virial = pressure or ensemble is not None
     settings = RunSettings(box, mass, model, bonds, dt, angles, dihedrals,
-                           tuple(name for name, _ in extra_terms), thermostat)
+                           tuple(name for name, _ in extra_terms), thermostat, npt)
     mass = mass.reshape(-1, 1)
     if thermostat is not None:
         update_bath = _langevin_update(thermostat, mass, len(x), dt)
@@ -389,13 +400,28 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     with pool as executor:
         dispatch = executor.map if executor else map
         for step in range(steps + 1):
-            if step:
+            if step and ensemble is not None:
+                x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, tally)
+                if not 0 < prod(map(float, box)) < float("inf") or not np.isfinite(x).all():
+                    raise ValueError("NPT dilation produced invalid coordinates or box lengths")
+                if model is not None and min(box) < 2 * model.cutoff:
+                    raise ValueError("NPT box contracted below twice the pair cutoff")
+                box.flags.writeable = False
+                settings = replace(settings, box=box)
+            elif step:
                 v = v + 0.5 * dt * forces / mass
                 x = x + dt * v
             rebuild = model is not None and (reference is None or model.skin == 0)
             if model is not None and not rebuild:
-                moved = x - reference
-                rebuild = np.any(np.einsum("ij,ij->i", moved, moved) > (model.skin / 2)**2)
+                if ensemble is None:
+                    moved, margin = x - reference, model.skin
+                else:
+                    # A previously excluded pair started at least radius apart.
+                    # Allow for both affine contraction and nonaffine motion.
+                    dilation = box / reference_box
+                    moved = x - reference*dilation
+                    margin = min(dilation)*radius - model.cutoff
+                rebuild = margin <= 0 or np.any(np.einsum("ij,ij->i", moved, moved) > (margin/2)**2)
             if rebuild:
                 bins = _Bins(x, box, radius)
                 candidates = list(dispatch(lambda owners: bins.neighbors(x, owners, radius,
@@ -403,19 +429,19 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 if special is not None and special._weights:
                     candidates = [_weighted_neighbors(owners, pairs, special._weights)
                                   for owners, pairs in zip(blocks, candidates)]
-                reference = x
-            tally = np.zeros(6) if pressure else None
+                reference, reference_box = x, box
+            tally = np.zeros(6) if measure_virial else None
             if model is None:
                 forces, energy = np.zeros_like(x), 0.
             elif workers == 1:
                 forces, energy = _half_list_forces(x, blocks, candidates, box, model, kernel, tally)
             else:
-                results = dispatch(lambda args: _block_force(x, *args, box, model, kernel, pressure),
+                results = dispatch(lambda args: _block_force(x, *args, box, model, kernel, measure_virial),
                                    zip(blocks, candidates))
                 forces = np.empty_like(x)
                 energy = 0.
                 for owners, (local, contribution, block_tally) in zip(blocks, results):
-                    if pressure:
+                    if measure_virial:
                         tally += block_tally
                     forces[owners] = local
                     energy += contribution
@@ -431,7 +457,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 torsion_energy, additions = _torsion(*(arm.T for arm in arms), dihedrals.terms,
                                                      atan=np.arctan2, cosine=np.cos,
                                                      sine=np.sin, any_true=np.any)
-                if pressure:
+                if measure_virial:
                     tally += _outer_sum(arms[0], np.column_stack(additions[0]))
                     tally += _outer_sum(arms[1], np.column_stack(additions[2]))
                     tally += _outer_sum(arms[1]+arms[2], np.column_stack(additions[3]))
@@ -443,7 +469,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 values = tuple(potential(x.view(), box.view()))
                 if len(values) not in (2, 3):
                     raise ValueError(f"{name}: expected energy, forces, and optionally virial")
-                if pressure:
+                if measure_virial:
                     if len(values) != 3:
                         raise ValueError(f"{name}: pressure requires six virial components")
                     contribution = np.asarray(values[2])
@@ -469,7 +495,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     update_bath(forces, v, start_step + step)
             if not np.isfinite(forces).all() or not isfinite(energy):
                 raise ValueError("force or potential energy exceeds the finite range")
-            if step:
+            if step and ensemble is not None:
+                v = ensemble.finish(v, box, forces, mass, tally)
+            elif step:
                 v = v + 0.5 * dt * forces / mass
             kinetic = 0.5 * np.sum(mass * v * v)
             if not isfinite(kinetic):
@@ -478,4 +506,4 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 array.flags.writeable = False
             tensor = _from_moments(tally + _outer_sum(v, mass*v), box) if pressure else None
             yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings,
-                        bool(rebuild), types, tensor)
+                        bool(rebuild), types, tensor, ensemble.rates if ensemble is not None else None)

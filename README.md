@@ -11,6 +11,12 @@ Use a [Langevin thermostat](docs/reference.md#langevin-dynamics) to equilibrate
 a system, heat or cool it on a schedule, or couple selected particles to a
 solvent bath. Both single-node engines support these runs.
 
+To equilibrate a fluid at a specified pressure and temperature, run
+`matterweave --input examples/npt-liquid.json --temperature --pressure` with
+the NumPy extra installed. The periodic box changes volume and each output row
+includes the mass density. [NPT run file](docs/run-files.md#constant-pressure-dynamics)
+and [measurements against LAMMPS](docs/lammps-comparison.md#isotropic-npt)
+
 For a multicomponent fluid, assign a type to each particle and set the
 Lennard-Jones parameters for each species. Cross interactions can be specified
 explicitly or generated with LAMMPS mixing rules.

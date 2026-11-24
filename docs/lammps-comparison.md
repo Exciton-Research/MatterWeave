@@ -201,6 +201,45 @@ Reproduce with `python3 -m benchmarks.pressure --lmp /absolute/path/to/lmp
 --out /tmp/mw-pressure-results` using a LAMMPS build with harmonic bonds
 and angles and Fourier dihedrals.
 
+## Isotropic NPT
+
+Four independent seeds each start an eight-particle ideal gas and a
+64-particle shifted Lennard-Jones liquid from identical states in both engines.
+Each run lasts 12,000 steps at timestep 0.004. Through step 100, sampled every
+10 steps, the largest absolute differences across both systems were
+2.42 × 10⁻¹³ in volume, 7.42 × 10⁻¹⁴ in scalar pressure, and 1.14 × 10⁻¹² in
+total potential energy. [Short-trajectory errors](../benchmarks/results/npt/accuracy.csv)
+
+For the liquid at target temperature 1.3 and pressure 2, the table averages
+the four run estimates. Each run uses 901 observations from step 3,000
+through step 12,000. Uncertainties are one standard error across seeds.
+
+| Liquid observable | MatterWeave | LAMMPS |
+| --- | ---: | ---: |
+| Mean mass density | 0.6651 ± 0.0010 | 0.6656 ± 0.0014 |
+| Volume variance | 16.8 ± 2.0 | 15.8 ± 1.0 |
+
+For the ideal gas at temperature 1 and pressure 0.5, the equilibrium volume
+follows a gamma distribution with mean 18 and variance 36. Starting every run
+at the same volume with all three extended rates zero, both engines gave a
+mean of 18.65 and an average within-run variance of 43.29. Those trajectories
+did not recover the equilibrium fluctuations over the measured interval.
+[Per-seed liquid and gas results](../benchmarks/results/npt/equilibrium.csv)
+
+A separate stationarity check started 512 independent MatterWeave replicas
+in the analytic equilibrium distribution, including the thermostat and
+barostat rates. After 500 steps the volume mean was 18.25 and the variance
+was 37.77. The maximum empirical CDF difference was 0.0316, within the 99%
+bound of 0.0719. This check measures preservation of an equilibrium ensemble.
+[Distribution results](../benchmarks/results/npt/ideal-distribution.csv)
+
+To reproduce all three tables, run the following from the repository root
+with NumPy installed and an external LAMMPS executable available.
+
+```sh
+python3 -m benchmarks.npt --lmp /path/to/lmp --out /tmp/matterweave-npt
+```
+
 ## Reproduce the measurements
 
 These runs used an Intel Core i9-12900K (logical CPU 0), Python 3.14.4,
@@ -224,7 +263,7 @@ elapsed seconds for the recorded number of steps.
 
 ## Verification record
 
-All 76 MatterWeave unit tests passed with NumPy installed. The suite also
+All 82 MatterWeave unit tests passed with NumPy installed. The suite also
 checks isolated-pair energies and forces against the analytic LJ expression
 and verifies mixture checkpoint continuation.
 To repeat the unit checks from the MatterWeave repository root, run

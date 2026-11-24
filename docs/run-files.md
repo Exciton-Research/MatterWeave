@@ -17,7 +17,8 @@ entry point `python3 -m matterweave` accepts the same options. Start with the
 | `dt`, `steps` | Positive timestep and nonnegative integer step count. Defaults are 0.002 and 20. Command-line values override these fields for the current run. |
 | `special_bonds` | Optional nonbonded weights for pairs connected by one, two, or three bonds. |
 | `minimize` | Optional conjugate-gradient relaxation before dynamics. An empty object selects the defaults. |
-| `thermostat` | Optional Langevin heat bath. Omit for ordinary velocity Verlet. |
+| `thermostat` | Optional Langevin heat bath. |
+| `npt` | Optional constant-temperature, constant-pressure ensemble for a periodic box on NumPy. Choose at most one of `thermostat` and `npt`. |
 
 Bonded topology uses
 zero-based rows in `positions`. The following are valid entries within
@@ -123,6 +124,29 @@ the measured whole-system temperature to the CSV. It includes all 3N
 translational degrees of freedom and fluctuates even at equilibrium.
 Thermostatted dumps include the bath contribution in their forces.
 [Integration and validation](reference.md#langevin-dynamics)
+
+## Constant-pressure dynamics
+
+Add an `npt` object to a periodic run to let the density respond to a target
+pressure. The four parameters use reduced units. Both damping times are in
+units of simulation time. Temperature and damping times must be positive.
+
+```json
+{"temperature": 1.3, "pressure": 2.0, "tdamp": 0.12, "pdamp": 0.75}
+```
+
+The [64-particle liquid input](../examples/npt-liquid.json) shows the object
+in context. Install the `arrays` extra. The command selects NumPy automatically.
+
+```sh
+matterweave --input examples/npt-liquid.json --temperature --pressure \
+  --dump liquid.dump --dump-every 10 --checkpoint liquid.npz > liquid.csv
+matterweave --resume liquid.npz --steps 100 --temperature --pressure > continued.csv
+```
+
+NPT output includes instantaneous `volume` and `density` (total mass divided
+by volume). Dump bounds follow the box at each saved step. The final row of
+the first CSV and the initial row of the continuation describe the same state.
 
 ## Measuring pressure
 

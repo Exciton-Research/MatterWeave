@@ -104,6 +104,27 @@ input state. Minimizer iterations are reported separately.
 [CG implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_cg.cpp),
 and [line search](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_linesearch.cpp)
 
+## Isotropic NPT dynamics
+
+Pass `npt=IsotropicNPT(temperature=1.3, pressure=2., tdamp=.12, pdamp=.75)`
+to `matterweave.array_md.periodic_md` or `periodic_lj` to integrate a
+periodic system at constant target temperature and scalar pressure. The
+single-node NumPy integrator scales all box lengths about the origin,
+preserving their ratios. Each frame records its current lengths in
+`frame.settings.box`. The shortest length must stay at least twice the
+pair cutoff throughout the run. A custom force callback must supply the
+six conservative virial components even when pressure output is disabled.
+
+The deterministic Nosé–Hoover equations include the Martyna–Tobias–Klein
+correction and one thermostat each for the particles and the isotropic
+barostat. Temperature uses all `3*N` velocity components, including bulk
+motion. Supply initial velocities for a force-free gas because the thermostat
+rescales existing velocities. The corresponding LAMMPS settings are
+`fix npt ... iso ... tchain 1 pchain 1 mtk yes fixedpoint 0 0 0` and
+`compute_modify ... extra/dof 0` on the temperature compute used by the fix.
+Targets are constant over a run. [LAMMPS fix npt manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nh.rst)
+and [integration equations](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nh.cpp)
+
 ## Langevin dynamics
 
 Supply `thermostat=Langevin(temperature=1.25, damp=0.1, seed=35273)` to

@@ -99,8 +99,10 @@ Thermostatted runs write version 5, including the last integration force
 and the bath settings. A mixture model or any particle type other than 1 selects
 version 6, which also stores the particle types and any mixture coefficients
 and mixing rule. Versions 1 through 5 restore all particles as type 1.
-Version 7 stores the special bond graph and its three LJ weights. Older
-checkpoints restore full pair weights. All versions use NumPy's
+Version 7 stores the special bond graph and its three LJ weights. Versions
+1 through 6 restore full pair weights. Version 8 stores NPT settings, the
+current cell, and all three thermostat and barostat rates so a simulation can
+continue through a change in volume. All versions use NumPy's
 NPZ container with numeric arrays and JSON settings and can be read with
 `numpy.load(path, allow_pickle=False)`.
 

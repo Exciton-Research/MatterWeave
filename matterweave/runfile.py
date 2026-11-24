@@ -4,6 +4,7 @@ import json
 from dataclasses import dataclass
 from math import isfinite
 
+from .npt import IsotropicNPT
 from .core import Cell, State
 from .minimization import MinimizationSettings
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -20,6 +21,7 @@ class Run:
     steps: int
     thermostat: Langevin | None = None
     minimize: MinimizationSettings | None = None
+    npt: IsotropicNPT | None = None
 
 
 def _unique_fields(pairs):
@@ -43,7 +45,7 @@ def _parse(data):
     if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("expected a run file with version 1")
     unknown = data.keys() - {"version", "positions", "velocities", "masses", "types", "box",
-                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize"}
+                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt"}
     if unknown:
         raise ValueError(f"unknown run field {min(unknown)!r}")
     for name in ("positions", "velocities", "masses", "types", "box", "dt"):
@@ -119,7 +121,12 @@ def _parse(data):
         if not isinstance(data["minimize"], dict):
             raise ValueError("minimize must be an object containing convergence and search settings")
         minimization = MinimizationSettings(**data["minimize"])
-    return Run(state, tuple(terms), dt, steps, thermostat, minimization)
+    npt = None
+    if "npt" in data:
+        if not isinstance(data["npt"], dict) or cell is None or thermostat is not None:
+            raise ValueError("npt requires a settings object, a periodic box, and its own thermostat")
+        npt = IsotropicNPT(**data["npt"])
+    return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt)
 
 
 def read_run(path):
