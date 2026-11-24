@@ -18,7 +18,7 @@ entry point `python3 -m matterweave` accepts the same options. Start with the
 | `special_bonds` | Optional nonbonded weights for pairs connected by one, two, or three bonds. |
 | `minimize` | Optional conjugate-gradient relaxation before dynamics. An empty object selects the defaults. |
 | `thermostat` | Optional Langevin heat bath. |
-| `npt` | Optional constant-temperature, constant-pressure ensemble for a periodic box on NumPy. Choose at most one of `thermostat` and `npt`. |
+| `npt` | Optional temperature and pressure control, with linear target ramps, for a periodic box on NumPy. Choose at most one of `thermostat` and `npt`. |
 
 Bonded topology uses
 zero-based rows in `positions`. The following are valid entries within
@@ -147,6 +147,32 @@ matterweave --resume liquid.npz --steps 100 --temperature --pressure > continued
 NPT output includes instantaneous `volume` and `density` (total mass divided
 by volume). Dump bounds follow the box at each saved step. The final row of
 the first CSV and the initial row of the continuation describe the same state.
+
+### Heating, cooling, compression, and expansion
+
+Add `final_temperature`, `final_pressure`, or both, together with a positive
+integer `ramp_steps`. Targets vary linearly from their initial values at
+absolute step zero to the final values at `ramp_steps`, then stay at their
+final values. An omitted final target keeps that quantity constant.
+Actual temperature and pressure fluctuate and respond to these targets.
+
+```json
+{
+  "temperature": 1.3, "pressure": 2.0, "tdamp": 0.12, "pdamp": 0.75,
+  "final_temperature": 1.56, "final_pressure": 2.4, "ramp_steps": 100
+}
+```
+
+The [liquid ramp example](../examples/npt-ramp.json) heats and compresses over
+100 steps. A checkpoint retains the full schedule and its absolute step.
+The commands below split it at step 40 and continue through step 120,
+including 20 steps with the final targets held constant.
+
+```sh
+matterweave --input examples/npt-ramp.json --steps 40 --temperature --pressure \
+  --checkpoint ramp.npz > ramp-first.csv
+matterweave --resume ramp.npz --steps 80 --temperature --pressure > ramp-rest.csv
+```
 
 ## Measuring pressure
 

@@ -115,7 +115,7 @@ and [line search](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9
 
 Pass `npt=IsotropicNPT(temperature=1.3, pressure=2., tdamp=.12, pdamp=.75)`
 to `matterweave.array_md.periodic_md` or `periodic_lj` to integrate a
-periodic system at constant target temperature and scalar pressure. The
+periodic system with target temperature and scalar pressure. The
 single-node NumPy integrator scales all box lengths about the origin,
 preserving their ratios. Each frame records its current lengths in
 `frame.settings.box`. The shortest length must stay at least twice the
@@ -129,7 +129,18 @@ motion. Supply initial velocities for a force-free gas because the thermostat
 rescales existing velocities. The corresponding LAMMPS settings are
 `fix npt ... iso ... tchain 1 pchain 1 mtk yes fixedpoint 0 0 0` and
 `compute_modify ... extra/dof 0` on the temperature compute used by the fix.
-Targets are constant over a run. [LAMMPS fix npt manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nh.rst)
+Supply `final_temperature` and/or `final_pressure` with `ramp_steps` to
+linearly change targets from absolute step zero. Final temperature must be
+positive and pressure may be signed. After the specified step, targets remain
+at their final values. `ensemble.targets(step)` returns the temperature and
+pressure targets as a pair. Checkpoints preserve the schedule.
+
+The particle thermostat mass follows the current temperature target. The
+piston and its thermostat keep masses based on the initial `temperature`,
+including on restart. Within each step the first piston thermostat update
+uses the previous step's target, following the LAMMPS integration ordering.
+This convention preserves an uninterrupted MatterWeave trajectory when
+restarted midway through a ramp. [LAMMPS fix npt manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nh.rst)
 and [integration equations](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nh.cpp)
 
 ## Langevin dynamics

@@ -38,21 +38,22 @@ def initial(case, seed):
     return x, v, box, model, ensemble
 
 
-def reference(directory, lmp, x, v, box, model, ensemble):
+def reference(directory, lmp, x, v, box, model, ensemble, *, steps=STEPS, every=STRIDE):
     write_data(directory/"system.data", x, v, box, None)
     commands = ["units lj", "atom_style atomic", "read_data system.data"]
     if model:
         commands.extend([f"pair_style lj/cut {model.cutoff}", "pair_coeff 1 1 1 1", "pair_modify shift yes tail no"])
     else:
         commands.extend(["pair_style zero 1.0", "pair_coeff 1 1"])
+    final_temperature, final_pressure = ensemble.targets(steps)
     commands += ["neighbor 0.35 bin", "neigh_modify every 1 delay 0 check yes",
                  "compute full all temp", "compute_modify full extra/dof 0",
                  "compute tensor all pressure full",
-                 f"fix ensemble all npt temp {ensemble.temperature} {ensemble.temperature} {ensemble.tdamp} "
-                 f"iso {ensemble.pressure} {ensemble.pressure} {ensemble.pdamp} tchain 1 pchain 1 mtk yes fixedpoint 0 0 0",
+                 f"fix ensemble all npt temp {ensemble.temperature} {final_temperature} {ensemble.tdamp} "
+                 f"iso {ensemble.pressure} {final_pressure} {ensemble.pdamp} tchain 1 pchain 1 mtk yes fixedpoint 0 0 0",
                  "fix_modify ensemble temp full press tensor", f"timestep {DT}",
                  "thermo_style custom step vol density temp press pe", "thermo_modify temp full press tensor norm no format float %.17g",
-                 f"thermo {STRIDE}", f"run {STEPS}"]
+                 f"thermo {every}", f"run {steps}"]
     (directory/"in.npt").write_text("\n".join(commands)+"\n")
     proc = subprocess.run([lmp, "-in", "in.npt", "-log", "none"], cwd=directory,
                           text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -61,7 +62,7 @@ def reference(directory, lmp, x, v, box, model, ensemble):
     rows = [list(map(float, line.split())) for line in proc.stdout.splitlines()
             if len(line.split()) == 6 and line.split()[0].isdigit()]
     data = np.array(rows)
-    np.testing.assert_array_equal(data[:, 0], np.arange(0, STEPS+1, STRIDE))
+    np.testing.assert_array_equal(data[:, 0], np.arange(0, steps+1, every))
     return data[:, 1:]
 
 

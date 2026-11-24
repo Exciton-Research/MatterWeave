@@ -40,6 +40,6 @@ throughput for the systems tested. [Comparison results](lammps-comparison.md)
 ## Start a simulation
 
 The run-file guide covers built-in interactions, minimization, Langevin
-thermostats, NPT, trajectory output, and restart. Python functions for custom
+thermostats, NPT temperature and pressure ramps, trajectory output, and restart. Python functions for custom
 forces and custom integrators are supplied directly through the Python API.
 [Run files](run-files.md) and [first simulation](first-simulation.md)

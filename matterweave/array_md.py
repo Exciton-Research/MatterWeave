@@ -387,7 +387,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         integration_state = integrator._initial_json if _integrator_state is None else _integrator_state
     else:
         integration_state = None
-    ensemble = _IsotropicIntegrator(npt, len(x), dt, _npt_rates) if npt is not None else None
+    ensemble = _IsotropicIntegrator(npt, len(x), dt, _npt_rates, start_step) if npt is not None else None
     measure_virial = pressure or ensemble is not None
     settings = RunSettings(box, mass, model, bonds, dt, angles, dihedrals,
                            tuple(name for name, _ in extra_terms), thermostat, npt,
@@ -427,7 +427,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         dispatch = executor.map if executor else map
         for step in range(steps + 1):
             if step and ensemble is not None:
-                x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, tally)
+                x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, tally, start_step + step)
                 if not 0 < prod(map(float, box)) < float("inf") or not np.isfinite(x).all():
                     raise ValueError("NPT dilation produced invalid coordinates or box lengths")
                 if model is not None and min(box) < 2 * model.cutoff:

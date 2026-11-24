@@ -8,21 +8,44 @@ from typing import NamedTuple
 
 @dataclass(frozen=True)
 class IsotropicNPT:
-    """Constant targets and thermostat/barostat damping times in reduced units."""
+    """NPT targets and damping times, with an optional absolute-step linear ramp."""
 
     temperature: float
     pressure: float
     tdamp: float
     pdamp: float
+    final_temperature: float | None = None
+    final_pressure: float | None = None
+    ramp_steps: int | None = None
 
     def __post_init__(self):
-        for name in ("temperature", "pressure", "tdamp", "pdamp"):
+        for name in ("temperature", "pressure", "tdamp", "pdamp", "final_temperature", "final_pressure"):
             value = getattr(self, name)
+            if name.startswith("final_") and value is None:
+                continue
             if isinstance(value, bool) or not isinstance(value, Real) or not isfinite(value):
                 raise ValueError(f"NPT {name} must be finite")
-            if name != "pressure" and value <= 0:
+            if name not in ("pressure", "final_pressure") and value <= 0:
                 raise ValueError(f"NPT {name} must be positive")
             object.__setattr__(self, name, float(value))
+
+        has_final = self.final_temperature is not None or self.final_pressure is not None
+        if has_final != (self.ramp_steps is not None) or (self.ramp_steps is not None and
+                (type(self.ramp_steps) is not int or self.ramp_steps < 1)):
+            raise ValueError("an NPT ramp requires a final target and positive integer ramp_steps")
+
+    def targets(self, step):
+        """Return temperature and pressure targets at a nonnegative absolute step."""
+        if type(step) is not int or step < 0:
+            raise ValueError("target step must be a nonnegative integer")
+        if self.ramp_steps is None or step == 0:
+            return self.temperature, self.pressure
+        fraction = min(step / self.ramp_steps, 1.)
+        temperature = self.temperature if self.final_temperature is None else (
+            (1-fraction)*self.temperature + fraction*self.final_temperature)
+        pressure = self.pressure if self.final_pressure is None else (
+            (1-fraction)*self.pressure + fraction*self.final_pressure)
+        return temperature, pressure
 
 
 class _Rates(NamedTuple):
@@ -34,7 +57,7 @@ class _Rates(NamedTuple):
 class _IsotropicIntegrator:
     """One thermostat each for the particle velocities and the isotropic piston."""
 
-    def __init__(self, settings, count, dt, rates):
+    def __init__(self, settings, count, dt, rates, start_step=0):
         self.settings = settings
         self.count = count
         self.dt = dt
@@ -44,6 +67,11 @@ class _IsotropicIntegrator:
         self.bath_mass = settings.temperature * settings.pdamp**2
         if not all(isfinite(m) and m > 0 for m in (self.particle_mass, self.piston_mass, self.bath_mass)):
             raise ValueError("NPT damping parameters give an unrepresentable extended mass")
+        if settings.final_temperature is not None:
+            final_mass = 3*count*settings.final_temperature * settings.tdamp**2
+            if not isfinite(final_mass) or final_mass <= 0:
+                raise ValueError("NPT final temperature gives an unrepresentable extended mass")
+        self._set_targets(start_step)
         if rates is None:
             self.rates = _Rates()
         else:
@@ -51,6 +79,13 @@ class _IsotropicIntegrator:
                                       or not isfinite(x) for x in rates):
                 raise ValueError("expected three finite NPT rates")
             self.rates = _Rates(*map(float, rates))
+
+    def _set_targets(self, step):
+        self.temperature, self.pressure = self.settings.targets(step)
+        self.target_mvv = 3*self.count*self.temperature
+        # LAMMPS updates the particle thermostat mass with its target, while
+        # the piston and piston-thermostat masses retain their reference values.
+        self.particle_mass = self.target_mvv * self.settings.tdamp**2
 
     def _thermostat(self, rate, mvv, target, mass):
         rate += self.dt/4 * ((mvv-target)/mass)
@@ -60,20 +95,22 @@ class _IsotropicIntegrator:
 
     def _piston_bath(self, rate, piston):
         mvv = 3*self.piston_mass*piston*piston
-        rate, scale = self._thermostat(rate, mvv, self.settings.temperature, self.bath_mass)
+        rate, scale = self._thermostat(rate, mvv, self.temperature, self.bath_mass)
         return rate, piston*scale
 
     def _piston_kick(self, piston, mvv, virial, box):
         # V(P-Ptarget), plus the isotropic MTK kinetic correction.
-        drive = (mvv + sum(virial[:3]) + mvv/self.count)/3 - self.settings.pressure*prod(map(float, box))
+        drive = (mvv + sum(virial[:3]) + mvv/self.count)/3 - self.pressure*prod(map(float, box))
         return piston + self.dt/2 * drive/self.piston_mass
 
     def _velocity_scale(self, piston):
         return exp(-self.dt/2 * piston * (1 + 1/self.count))
 
-    def advance(self, x, v, box, forces, mass, kinetic, virial):
+    def advance(self, x, v, box, forces, mass, kinetic, virial, step):
         bath, piston, piston_bath = self.rates
         piston_bath, piston = self._piston_bath(piston_bath, piston)
+        # The first piston thermostat half-step uses the previous target.
+        self._set_targets(step)
         bath, scale = self._thermostat(bath, 2*kinetic, self.target_mvv, self.particle_mass)
         piston = self._piston_kick(piston, 2*kinetic*scale*scale, virial, box)
         v = v * (scale*self._velocity_scale(piston)) + self.dt/2 * forces/mass

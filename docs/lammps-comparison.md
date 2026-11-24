@@ -240,6 +240,29 @@ with NumPy installed and an external LAMMPS executable available.
 python3 -m benchmarks.npt --lmp /path/to/lmp --out /tmp/matterweave-npt
 ```
 
+### NPT target ramps
+
+A separate comparison changes temperature and pressure targets linearly over
+100 steps at timestep 0.004. It covers joint heating/compression, joint
+cooling/expansion, pressure-only ramps, and temperature-only ramps for both
+the ideal gas and liquid above, with seeds 23 and 41. Final targets are 20%
+above their initial values for heating/compression and 20% below for
+cooling/expansion. Each of the 16 comparisons checks all 101 frames.
+
+The largest absolute differences were 3.84 × 10⁻¹³ in volume,
+1.85 × 10⁻¹⁴ in temperature, 1.12 × 10⁻¹³ in pressure, and 1.28 × 10⁻¹²
+in total potential energy. [Per-run errors](../benchmarks/results/npt-ramp/accuracy.csv)
+
+Unit tests additionally check analytic linear interpolation, exact endpoint
+values, target holding after the ramp, and exact checkpoint continuation at
+steps zero, 13, 30, and 40 for a 30-step ramp. The CLI test splits a ramp
+before its endpoint and resumes beyond it while comparing output and dump
+bounds to the uninterrupted run.
+
+```sh
+python3 -m benchmarks.npt_ramp --lmp /path/to/lmp --out /tmp/matterweave-npt-ramp
+```
+
 ## Custom integration hooks
 
 The velocity-Verlet example uses the public custom-integrator interface.
@@ -285,7 +308,7 @@ elapsed seconds for the recorded number of steps.
 
 ## Verification record
 
-All 87 MatterWeave unit tests passed with NumPy installed. The suite also
+All 89 MatterWeave unit tests passed with NumPy installed. The suite also
 checks isolated-pair energies and forces against the analytic LJ expression
 and verifies mixture checkpoint continuation.
 To repeat the unit checks from the MatterWeave repository root, run

@@ -121,6 +121,7 @@ class RunCLI(TestCase):
         spec = json.loads(example.read_text())
         count = len(spec["positions"])
         spec["masses"] = [1+i%2 for i in range(count)]
+        spec["npt"].update(final_temperature=1.5, final_pressure=2.5, ramp_steps=10)
         self.input.write_text(json.dumps(spec))
         thermo = ("--pressure", "--temperature")
         run = ("--input", self.input, *thermo)

@@ -19,6 +19,27 @@ class Settings(TestCase):
             with self.assertRaises(ValueError):
                 IsotropicNPT(*params)
 
+    def test_linear_ramp_targets_and_validation(self):
+        heating = IsotropicNPT(1., 2., .1, .5, final_temperature=3., ramp_steps=100)
+        self.assertEqual(heating.targets(0), (1., 2.))
+        self.assertEqual(heating.targets(25), (1.5, 2.))
+        self.assertEqual(heating.targets(100), (3., 2.))
+        self.assertEqual(heating.targets(101), (3., 2.))
+        cooling = replace(heating, final_temperature=.5, final_pressure=-2.)
+        self.assertEqual(cooling.targets(50), (.75, 0.))
+        pressure = IsotropicNPT(1., 2., .1, .5, final_pressure=4., ramp_steps=100)
+        self.assertEqual(pressure.targets(50), (1., 3.))
+        for params in ({"ramp_steps": 10}, {"final_pressure": 2.},
+                       {"final_temperature": 0., "ramp_steps": 10},
+                       {"final_pressure": float("nan"), "ramp_steps": 10},
+                       {"final_pressure": 2., "ramp_steps": True},
+                       {"final_pressure": 2., "ramp_steps": 0}):
+            with self.subTest(params=params), self.assertRaises(ValueError):
+                IsotropicNPT(1., 1., .1, .5, **params)
+        for step in (-1, 1.5, True):
+            with self.assertRaises(ValueError):
+                heating.targets(step)
+
 
 @skipUnless(np is not None, "requires arrays extra")
 class Ensemble(TestCase):
@@ -55,6 +76,33 @@ class Ensemble(TestCase):
                         self.assertEqual(a.settings.model, model)
                         self.assertEqual(a.npt_rates, b.npt_rates)
                         self.assertIsNotNone(a.pressure_tensor)
+
+    def test_ramps_restart_before_during_and_after_schedule(self):
+        from matterweave.array_md import periodic_md
+        from matterweave.checkpoint import save_checkpoint, restart
+        ensemble = IsotropicNPT(1., .03, .2, .7, final_temperature=.8,
+                                final_pressure=.05, ramp_steps=30)
+        x = [[1., 0., 0.], [2.2, 0., 0.]]
+        v = [[.1, .8, .3], [-.1, -.8, -.3]]
+        args = dict(npt=ensemble, dt=.002, steps=50, model=LennardJones(), masses=[1., 2.])
+        frames = list(periodic_md(x, v, (8.,)*3, **args))
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"ramp.npz"
+            for step in (0, 13, 30, 40):
+                save_checkpoint(path, frames[step])
+                for actual, expected in zip(restart(path, steps=50-step), frames[step:], strict=True):
+                    np.testing.assert_array_equal(actual.positions, expected.positions)
+                    np.testing.assert_array_equal(actual.velocities, expected.velocities)
+                    np.testing.assert_array_equal(actual.settings.box, expected.settings.box)
+                    self.assertEqual(actual.npt_rates, expected.npt_rates)
+                    self.assertEqual(actual.settings.npt, ensemble)
+        constant = replace(ensemble, final_temperature=None, final_pressure=None, ramp_steps=None)
+        flat = replace(constant, final_temperature=constant.temperature,
+                       final_pressure=constant.pressure, ramp_steps=1)
+        a = list(periodic_md(x, v, (8.,)*3, **{**args, "npt": constant}))
+        b = list(periodic_md(x, v, (8.,)*3, **{**args, "npt": flat}))
+        np.testing.assert_array_equal(a[-1].positions, b[-1].positions)
+        self.assertEqual(a[-1].npt_rates, b[-1].npt_rates)
 
     def test_box_contraction_updates_cached_neighbors(self):
         from matterweave.array_md import periodic_md

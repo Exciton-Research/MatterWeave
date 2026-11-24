@@ -102,7 +102,9 @@ and mixing rule. Versions 1 through 5 restore all particles as type 1.
 Version 7 stores the special bond graph and its three LJ weights. Versions
 1 through 6 restore full pair weights. Version 8 stores NPT settings, the
 current cell, and all three thermostat and barostat rates so a simulation can
-continue through a change in volume. Version 9 stores custom integrator names and JSON state. Supply the matching
+continue through a change in volume. NPT settings also retain final targets
+and the absolute ramp duration when a schedule is supplied. Version 9 stores
+custom integrator names and JSON state. Supply the matching
 Python hooks on restart. [Custom integration](custom-integrator.md)
 
 All versions use NumPy's
