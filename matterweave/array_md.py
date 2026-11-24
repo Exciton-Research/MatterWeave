@@ -86,7 +86,7 @@ class _Bins:
             other = self.order[indices]
             eligible = owners[active] < other if half else owners[active] != other
             active, other = active[eligible], other[eligible]
-            delta = positions[owners[active]] - positions[other]
+            delta = np.take(positions, owners[active], axis=0) - np.take(positions, other, axis=0)
             delta -= self.box * np.rint(delta / self.box)
             keep = np.einsum("ij,ij->i", delta, delta) < radius**2
             rows.append(active[keep])
@@ -173,7 +173,7 @@ def _outer_sum(displacements, forces):
 
 def _pair_forces(positions, owners, pairs, box, model, kernel, tally):
     row, partner = pairs[:2]
-    delta = positions[owners[row]] - positions[partner]
+    delta = np.take(positions, owners[row], axis=0) - np.take(positions, partner, axis=0)
     delta -= box * np.rint(delta / box)
     squared = np.einsum("ij,ij->i", delta, delta)
     if isinstance(kernel, _MixtureKernel):

@@ -179,3 +179,24 @@ state. Versions 1 through 9 remain readable.
 Staged protocols use checkpoint version 11 to retain the stage index,
 stage-local completed step and protocol specification.
 [Protocol restart conventions](reference.md#sequential-protocols)
+
+### Profile force and neighbor costs
+
+Use `python3 -m benchmarks.profile_md --side 16 --steps 80 --workers 1
+--repeats 3 --out /tmp/profile-md` for repeated timings plus a separate
+`cProfile` run. Initialization and the first force calculation are excluded.
+The output includes raw trial times, neighbor rebuild counts, Python/NumPy
+versions and platform details, a sorted function report, and a profile file
+that can be opened with Python's `pstats` module. Threaded native work is not
+attributed to Python worker functions; use single-worker profiles to identify
+kernel costs and unprofiled trials to compare throughput.
+
+In a 4,096-particle, 80-step, single-worker test, gathering coordinate rows
+with `numpy.take` increased median throughput from 188.95 to 225.55 steps/s
+(19.4%). Both builds used Python 3.14.4, NumPy 2.5.5, timestep 0.002, cutoff
+2.5, skin 0.3, the same seed and three timed trials. Neighbor lists rebuilt
+three times in every trial. Across 972 separately checked frames, positions,
+velocities, forces, energies and pressure tensors were identical before and
+after the change, including multiple workers, mixtures, NVE and NPT. These
+measurements describe this system and environment; they are not a general
+speedup guarantee. [Raw before/after timings](../benchmarks/results/coordinate-gather/)
