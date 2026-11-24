@@ -34,7 +34,7 @@ matterweave chain --steps 100
 | Distributed fluids | NumPy, mpi4py, compatible MPI runtime/launcher | `python -m pip install '.[mpi]'`, plus your system's MPI |
 | Separate desktop GUI | Tk and the core engine; NumPy optional | See the GUI repository README |
 | Comparisons against LAMMPS | NumPy and an external LAMMPS executable | Development/verification only |
-| Headless desktop testing | Tk and a virtual display such as Xvfb | Development/CI only |
+| Headless desktop testing | Tk and a virtual display such as Xvfb | Local development only |
 
 Choose the reference backend for a standard-library installation. Requesting
 an unavailable array feature produces an installation hint; it does not change
@@ -75,9 +75,9 @@ the exact versions used for a particular experiment.
 
 ## Checks without extras
 
-CI runs the suite both without NumPy and with NumPy on Python 3.10 and 3.14.
+Run the suite locally both without NumPy and with NumPy.
 Array-specific cases explicitly skip when NumPy is absent. The reference tests
-still execute. MPI and external LAMMPS comparisons run in separate jobs.
+still execute. Run MPI checks and external LAMMPS comparisons separately.
 
 Developers can additionally use `python3 -S -m unittest discover -s tests -v`
 from the source tree to exclude site-packages. This is a dependency check, not
