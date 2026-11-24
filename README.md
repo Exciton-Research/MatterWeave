@@ -32,6 +32,13 @@ run file. MatterWeave reports the final potential energy, force norm, and
 stopping reason. [Relax a molecular chain](examples/relax-chain.json) and
 [compare the minimized geometry with LAMMPS](docs/lammps-comparison.md#energy-minimization)
 
+## Installation choices
+
+The reference engine uses the Python standard library. NumPy, MPI and the
+separate desktop GUI are optional; LAMMPS is needed only to reproduce external
+comparisons. No simulation command installs packages automatically.
+[Minimal, optional and offline installation](docs/installation.md)
+
 Use [fixed-volume NVT](examples/nvt-liquid.json) with Nose-Hoover chains, or
 run [a complete liquid protocol](examples/liquid-protocol.json) through
 minimization, heating, NPT equilibration and NVE production. Protocol checkpoints

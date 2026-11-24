@@ -1,0 +1,84 @@
+# Install only what you need
+
+The core engine requires Python 3.10 or newer and the Python standard library.
+It does not require NumPy, MPI, LAMMPS, a compiler, a GPU, or desktop libraries.
+No simulation command downloads or installs packages automatically.
+
+From a source checkout, you can run the reference engine without installing
+anything:
+
+```sh
+python3 -m matterweave chain --steps 100
+python3 -m unittest discover -s tests -v
+```
+
+For an installed command, create a virtual environment and install the local
+source. Python's pip builds the package using setuptools; those are installation
+tools, not simulation dependencies. Some operating systems provide pip and
+venv as separate packages.
+
+```sh
+python3 -m venv .venv
+# Linux/macOS; on Windows use .venv\Scripts\activate
+. .venv/bin/activate
+python -m pip install .
+matterweave chain --steps 100
+```
+
+## Optional features
+
+| Feature | Additional runtime requirement | Installation |
+| --- | --- | --- |
+| Reference simulations, custom forces, minimization | None | `python -m pip install .` |
+| Array backend, checkpoints, NVT, NPT, staged protocols | NumPy >= 1.24 | `python -m pip install '.[arrays]'` |
+| Distributed fluids | NumPy, mpi4py, compatible MPI runtime/launcher | `python -m pip install '.[mpi]'`, plus your system's MPI |
+| Separate desktop GUI | Tk and the core engine; NumPy optional | See the GUI repository README |
+| Comparisons against LAMMPS | NumPy and an external LAMMPS executable | Development/verification only |
+| Headless desktop testing | Tk and a virtual display such as Xvfb | Development/CI only |
+
+Choose the reference backend for a standard-library installation. Requesting
+an unavailable array feature produces an installation hint; it does not change
+the environment. The core package never imports the GUI. Core 0.2.0 and GUI 0.1.0 were
+installed together from local wheels into a clean virtual environment with
+no NumPy, mpi4py or Tk. The reference CLI and all 51 applicable core tests
+passed there. GUI session tests passed without NumPy; launching the GUI
+without Tk reported an installation hint.
+
+MPI must match mpi4py and the launcher used on each host. Use your cluster's
+module/environment instructions. MPI is not needed for multiple NumPy CPU
+workers on one machine.
+
+## Offline and reproducible installations
+
+On a connected machine using the same operating system, CPU architecture and
+Python version as the destination, prepare wheels for the selected features:
+
+```sh
+python -m pip wheel '.[arrays]' --wheel-dir wheelhouse
+```
+
+Copy `wheelhouse` to the destination, then install without network access:
+
+```sh
+python -m pip install --no-index --find-links wheelhouse 'matterweave[arrays]'
+```
+
+For a standard-library runtime, build wheels for `.` and install `matterweave`
+without the arrays extra instead. Include the GUI
+wheel separately if needed. Tk and MPI are system components and must be
+provided independently; pip does not install them for this project.
+
+Save `python -m pip freeze` with published results. The benchmark profiler also
+records Python and NumPy versions and the operating system. General installation
+instructions use supported version ranges; reproducibility records should use
+the exact versions used for a particular experiment.
+
+## Checks without extras
+
+CI runs the suite both without NumPy and with NumPy on Python 3.10 and 3.14.
+Array-specific cases explicitly skip when NumPy is absent. The reference tests
+still execute. MPI and external LAMMPS comparisons run in separate jobs.
+
+Developers can additionally use `python3 -S -m unittest discover -s tests -v`
+from the source tree to exclude site-packages. This is a dependency check, not
+a replacement for testing an installed package.

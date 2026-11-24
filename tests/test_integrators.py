@@ -1,10 +1,13 @@
 import json
+import runpy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
 
 from matterweave import CustomIntegrator, IsotropicNPT, LennardJones, SpecialBonds
-from examples.custom_integrator import velocity_verlet
+
+velocity_verlet = runpy.run_path(
+    str(Path(__file__).resolve().parents[1]/"examples"/"custom_integrator.py"))["velocity_verlet"]
 
 try:
     import numpy as np
