@@ -4,6 +4,7 @@ import json
 from dataclasses import dataclass
 from math import isfinite
 
+from .nhchains import NoseHoover
 from .npt import IsotropicNPT
 from .core import Cell, State
 from .minimization import MinimizationSettings
@@ -22,6 +23,7 @@ class Run:
     thermostat: Langevin | None = None
     minimize: MinimizationSettings | None = None
     npt: IsotropicNPT | None = None
+    nvt: NoseHoover | None = None
 
 
 def _unique_fields(pairs):
@@ -45,7 +47,7 @@ def _parse(data):
     if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("expected a run file with version 1")
     unknown = data.keys() - {"version", "positions", "velocities", "masses", "types", "box",
-                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt"}
+                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt"}
     if unknown:
         raise ValueError(f"unknown run field {min(unknown)!r}")
     for name in ("positions", "velocities", "masses", "types", "box", "dt"):
@@ -126,7 +128,12 @@ def _parse(data):
         if not isinstance(data["npt"], dict) or cell is None or thermostat is not None:
             raise ValueError("npt requires a settings object, a periodic box, and its own thermostat")
         npt = IsotropicNPT(**data["npt"])
-    return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt)
+    nvt = None
+    if "nvt" in data:
+        if not isinstance(data["nvt"], dict) or cell is None or thermostat is not None or npt is not None:
+            raise ValueError("nvt requires a settings object, a periodic box, and its own thermostat")
+        nvt = NoseHoover(**data["nvt"])
+    return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt)
 
 
 def read_run(path):

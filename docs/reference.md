@@ -406,3 +406,37 @@ from its build position, the periodic box changes, or particle IDs or their
 order change. A larger skin can save rebuilds while increasing the number of
 candidate pairs checked each step. Choose the value by timing a representative
 trajectory. The default `skin=0.0` performs a fresh search each evaluation.
+
+## Nose-Hoover chains and fixed-volume NVT
+
+Use `nvt=NoseHoover(temperature=1.3, tdamp=.12, tchain=3, tloop=1)` with
+`matterweave.array_md.periodic_md` or `periodic_lj` for fixed-volume temperature
+control. `NoseHoover` is exported from `matterweave` and requires the NumPy
+backend when running dynamics. It does not require NumPy merely to construct
+or inspect the settings. Supply `final_temperature` and `ramp_steps` for a
+linear target schedule. `target(step)` returns the target at a nonnegative
+absolute integration step. Temperature counts all `3*N` velocity components;
+no center-of-mass subtraction or constrained degrees of freedom is applied.
+
+`IsotropicNPT` now accepts `tchain`, `pchain`, `tloop`, and `ploop`. The first
+two select the number of thermostats controlling particles and the piston;
+the other two subdivide each chain half-step. All four must be positive
+integers. Defaults remain 1 for existing NPT runs. NVT defaults to three
+particle thermostats and one substep. The volume, pressure and MTK conventions
+are the same as the original isotropic integrator.
+
+The symmetric chain splitting follows `FixNH::nhc_temp_integrate()` and
+`FixNH::nhc_press_integrate()` in [the LAMMPS implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nh.cpp).
+Particle chain masses follow the temperature target. Piston and piston-chain
+masses retain the initial reference temperature. The first piston-chain
+half-step uses the previous target. Higher-link accelerations are retained
+between half-steps and across checkpoints, including during ramps. Thermostat
+coordinates do not affect these trajectories and are not stored; extended
+Hamiltonian output is not provided.
+
+For matched LAMMPS runs use `compute_modify ... extra/dof 0`, the same chain
+lengths and substeps, and for NPT `mtk yes fixedpoint 0 0 0`. Unlike LAMMPS,
+this interface does not accept `pchain 0`, drag, bias removal, or anisotropic
+pressure control. Chains improve sampling in the measured ideal-gas example;
+they do not guarantee ergodicity, and a force-free system cannot redistribute
+velocity directions through collisions. See [chain benchmarks](lammps-comparison.md#nose-hoover-chain-validation).

@@ -12,6 +12,7 @@ import numpy as np
 
 from .core import particle_type
 from .integrators import CustomIntegrator, IntegrationContext, _encode_state
+from .nhchains import NoseHoover, _NVTIntegrator
 from .npt import IsotropicNPT, _IsotropicIntegrator, _Rates
 from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -32,6 +33,7 @@ class RunSettings:
     thermostat: Langevin | None = None
     npt: IsotropicNPT | None = None
     integrator_name: str | None = None
+    nvt: NoseHoover | None = None
 
 
 @dataclass(frozen=True)
@@ -48,6 +50,7 @@ class Frame:
     pressure_tensor: PressureTensor | None = None
     npt_rates: _Rates | None = None
     integrator_state: str | None = None
+    chain_state: str | None = None
 
 
 class _Bins:
@@ -290,19 +293,20 @@ def _langevin_update(bath, mass, count, dt):
 def periodic_lj(positions, velocities, box, *, masses=1., types=None, model=None, dt=0.002,
                 steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
-                thermostat: Langevin | None = None, pressure=False, npt=None, integrator=None):
+                thermostat: Langevin | None = None, pressure=False, npt=None, nvt=None, integrator=None):
     """Periodic dynamics with the default energy-shifted Lennard-Jones interaction."""
     model = LennardJones(skin=0.3) if model is None else model
     return periodic_md(positions, velocities, box, masses=masses, types=types, model=model, dt=dt, steps=steps,
                        workers=workers, bonds=bonds, start_step=start_step, angles=angles,
-                       dihedrals=dihedrals, thermostat=thermostat, pressure=pressure, npt=npt, integrator=integrator)
+                       dihedrals=dihedrals, thermostat=thermostat, pressure=pressure, npt=npt, nvt=nvt, integrator=integrator)
 
 
 def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None, dt=0.002,
                 steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
                 extra_potentials=None, thermostat: Langevin | None = None, pressure=False, npt=None,
-                integrator=None, _restart_forces=None, _npt_rates=None, _integrator_state=None):
+                integrator=None, nvt=None, _restart_forces=None, _npt_rates=None, _integrator_state=None,
+                _chain_state=None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -379,19 +383,25 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         raise ValueError("expected a Langevin thermostat")
     if npt is not None and (not isinstance(npt, IsotropicNPT) or thermostat is not None):
         raise ValueError("supply one IsotropicNPT ensemble or a Langevin thermostat")
+    if nvt is not None and (not isinstance(nvt, NoseHoover) or thermostat is not None or npt is not None):
+        raise ValueError("supply one NoseHoover NVT, IsotropicNPT, or Langevin thermostat")
     if npt is not None and not 0 < prod(map(float, box)) < float("inf"):
         raise ValueError("NPT requires a positive finite box volume")
     if integrator is not None:
-        if not isinstance(integrator, CustomIntegrator) or thermostat is not None or npt is not None:
+        if not isinstance(integrator, CustomIntegrator) or thermostat is not None or npt is not None or nvt is not None:
             raise ValueError("supply a CustomIntegrator with exclusive control of time integration")
         integration_state = integrator._initial_json if _integrator_state is None else _integrator_state
     else:
         integration_state = None
-    ensemble = _IsotropicIntegrator(npt, len(x), dt, _npt_rates, start_step) if npt is not None else None
-    measure_virial = pressure or ensemble is not None
+    ensemble = (_IsotropicIntegrator(npt, len(x), dt, _npt_rates, start_step, _chain_state)
+                if npt is not None else
+                _NVTIntegrator(nvt, len(x), dt, _chain_state, start_step) if nvt is not None else None)
+    if _chain_state is not None and ensemble is None:
+        raise ValueError("chain state requires NVT or NPT")
+    measure_virial = pressure or npt is not None
     settings = RunSettings(box, mass, model, bonds, dt, angles, dihedrals,
                            tuple(name for name, _ in extra_terms), thermostat, npt,
-                           integrator.name if integrator is not None else None)
+                           integrator.name if integrator is not None else None, nvt)
     mass = mass.reshape(-1, 1)
     if thermostat is not None:
         update_bath = _langevin_update(thermostat, mass, len(x), dt)
@@ -429,11 +439,12 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             if step and ensemble is not None:
                 x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, tally, start_step + step)
                 if not 0 < prod(map(float, box)) < float("inf") or not np.isfinite(x).all():
-                    raise ValueError("NPT dilation produced invalid coordinates or box lengths")
+                    raise ValueError("integration produced invalid coordinates or box lengths")
                 if model is not None and min(box) < 2 * model.cutoff:
                     raise ValueError("NPT box contracted below twice the pair cutoff")
                 box.flags.writeable = False
-                settings = replace(settings, box=box)
+                if npt is not None:
+                    settings = replace(settings, box=box)
             elif step and integrator is not None:
                 next_x, next_v, state = integrator.initial_integrate(
                     context(start_step + step), json.loads(integration_state))
@@ -444,7 +455,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 x = x + dt * v
             rebuild = model is not None and (reference is None or model.skin == 0)
             if model is not None and not rebuild:
-                if ensemble is None:
+                if npt is None:
                     moved, margin = x - reference, model.skin
                 else:
                     # A previously excluded pair started at least radius apart.
@@ -542,5 +553,5 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 array.flags.writeable = False
             tensor = _from_moments(tally + _outer_sum(v, mass*v), box) if pressure else None
             yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings,
-                        bool(rebuild), types, tensor, ensemble.rates if ensemble is not None else None,
-                        integration_state)
+                        bool(rebuild), types, tensor, ensemble.rates if npt is not None else None,
+                        integration_state, ensemble.chain_state if ensemble is not None else None)

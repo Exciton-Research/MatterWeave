@@ -50,7 +50,7 @@ def reference(directory, lmp, x, v, box, model, ensemble, *, steps=STEPS, every=
                  "compute full all temp", "compute_modify full extra/dof 0",
                  "compute tensor all pressure full",
                  f"fix ensemble all npt temp {ensemble.temperature} {final_temperature} {ensemble.tdamp} "
-                 f"iso {ensemble.pressure} {final_pressure} {ensemble.pdamp} tchain 1 pchain 1 mtk yes fixedpoint 0 0 0",
+                 f"iso {ensemble.pressure} {final_pressure} {ensemble.pdamp} tchain {ensemble.tchain} pchain {ensemble.pchain} tloop {ensemble.tloop} ploop {ensemble.ploop} mtk yes fixedpoint 0 0 0",
                  "fix_modify ensemble temp full press tensor", f"timestep {DT}",
                  "thermo_style custom step vol density temp press pe", "thermo_modify temp full press tensor norm no format float %.17g",
                  f"thermo {every}", f"run {steps}"]

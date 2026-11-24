@@ -18,7 +18,8 @@ entry point `python3 -m matterweave` accepts the same options. Start with the
 | `special_bonds` | Optional nonbonded weights for pairs connected by one, two, or three bonds. |
 | `minimize` | Optional conjugate-gradient relaxation before dynamics. An empty object selects the defaults. |
 | `thermostat` | Optional Langevin heat bath. |
-| `npt` | Optional temperature and pressure control, with linear target ramps, for a periodic box on NumPy. Choose at most one of `thermostat` and `npt`. |
+| `nvt` | Optional fixed-volume Nose-Hoover temperature control on NumPy. |
+| `npt` | Optional temperature and pressure control, with linear target ramps, for a periodic box on NumPy. Choose at most one of `thermostat`, `nvt`, and `npt`. |
 
 Bonded topology uses
 zero-based rows in `positions`. The following are valid entries within
@@ -250,3 +251,21 @@ force-component difference from the NumPy trajectory was 1.48e-14. The largest
 whole-system energy difference from the 12-significant-digit CSV was 4.36e-13.
 At step zero the pair separation is 1.2 and the analytic shifted potential
 energy is -0.874648396447076 in reduced units.
+
+## Fixed-volume NVT and thermostat chains
+
+The `nvt` object requires `temperature` and `tdamp`. It accepts `tchain`
+(default 3), `tloop` (default 1), and an optional `final_temperature` with
+`ramp_steps`. Choose at most one of `thermostat`, `nvt`, and `npt`.
+NVT selects the NumPy backend automatically unless a backend was explicitly
+requested. [Runnable NVT liquid](../examples/nvt-liquid.json)
+
+```json
+"nvt": {"temperature": 0.8, "tdamp": 0.12, "tchain": 3,
+        "final_temperature": 1.3, "ramp_steps": 1000}
+```
+
+For NPT, add `tchain`, `pchain`, `tloop`, or `ploop` to the existing `npt`
+object. Their defaults are 1 to preserve existing simulations. Every chain
+length and substep count must be a positive integer. Checkpoints retain all
+chain rates and accelerations. [Numerical conventions](reference.md#nose-hoover-chains-and-fixed-volume-nvt)

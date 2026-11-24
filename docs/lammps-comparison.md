@@ -316,3 +316,48 @@ To repeat the unit checks from the MatterWeave repository root, run
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+## Nose-Hoover chain validation
+
+Twenty-four 100-step comparisons cover ideal gas and Lennard-Jones liquid,
+NVT and NPT, constant and ramped temperature targets, and chain/substep
+settings `(1, 1)`, `(3, 1)` and `(4, 3)`. NPT uses the same particle and
+piston chain lengths. Every sampled observable agreed with LAMMPS within
+1e-8 in reduced units; the largest absolute difference was 1.26e-12.
+[Per-case errors](../benchmarks/results/chains/accuracy.csv)
+
+Four independent ideal-gas runs of 48,000 steps each compared one-link and
+three-link NPT thermostats. Measurements use every tenth step from 12,000
+through 48,000. The analytic volume mean is 18 and variance is 36. Values
+below average the per-run estimates; uncertainties are one standard error
+across the four seeds, not errors computed from correlated frames.
+
+| Chain length | Mean volume | Within-run volume variance |
+| --- | ---: | ---: |
+| 1 | 18.627 +/- 0.027 | 41.50 +/- 1.23 |
+| 3 | 17.984 +/- 0.060 | 35.43 +/- 1.42 |
+
+The three-link trajectories sampled these observables more closely in this
+experiment. This is not a claim of ergodicity for every system or schedule.
+[Raw per-seed observations](../benchmarks/results/chains/sampling.csv)
+
+An independent stationarity check starts 512 replicas in each analytic
+extended equilibrium distribution and advances 500 steps. For NVT, the final
+kinetic-energy mean/variance were 12.05/11.87, compared with 12/12. For NPT,
+the volume mean/variance were 17.83/37.39, compared with 18/36. Empirical CDF
+differences were 0.0317 and 0.0348; both lie below the 99% DKW bound of
+0.0719. This tests preservation of an equilibrium ensemble, separately from
+relaxation of arbitrary initial conditions.
+[Analytic-distribution measurements](../benchmarks/results/chains/stationarity.csv)
+
+```sh
+python3 -m benchmarks.nhchains --lmp /path/to/lmp --out /tmp/chains \
+  --sampling-steps 48000
+```
+
+
+These new measurements use the same installed LAMMPS 22 Jul 2025 Update 4
+reference executable, Python 3.14.4 and NumPy 2.5.5. CPU threads are limited
+to one with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`. The implementation
+was checked against this checkout's `doc/src/fix_nh.rst` and `src/fix_nh.cpp`;
+the reference executable's release differs from the source checkout.

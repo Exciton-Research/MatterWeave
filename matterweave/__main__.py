@@ -96,7 +96,8 @@ def _frames(args, run):
             raise ValueError("the NumPy backend supports one nonbonded pair model per run")
         frames = periodic_md(state.positions, state.velocities, state.cell.lengths, **models,
                              masses=state.masses, types=state.types, dt=args.dt, steps=args.steps, workers=args.workers,
-                             thermostat=thermostat, pressure=args.pressure, npt=run.npt if run else None)
+                             thermostat=thermostat, pressure=args.pressure, npt=run.npt if run else None,
+                             nvt=run.nvt if run else None)
     with closing(frames):
         for frame in frames:
             yield frame, frame.forces, frame.potential_energy, frame.settings.box, frame.pressure_tensor
@@ -113,9 +114,9 @@ def _run(args):
         raise ValueError("a restart uses the saved timestep")
     run = read_run(args.input) if args.input else None
     if args.backend is None:
-        args.backend = "numpy" if args.resume or (run and run.npt is not None) else "python"
-    if run and run.npt is not None and args.backend != "numpy":
-        raise ValueError("NPT dynamics requires the NumPy backend")
+        args.backend = "numpy" if args.resume or (run and (run.npt or run.nvt)) else "python"
+    if run and (run.npt or run.nvt) and args.backend != "numpy":
+        raise ValueError("NPT and NVT dynamics require the NumPy backend")
     if (args.resume or args.checkpoint) and args.backend != "numpy":
         raise ValueError("checkpoints require --backend numpy")
     if args.checkpoint_every is not None and (not args.checkpoint or args.checkpoint_every < 1):

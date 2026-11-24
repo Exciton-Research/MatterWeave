@@ -172,3 +172,6 @@ extra installed, run
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 -m benchmarks.energy_conservation > energy.csv
 ```
+
+NVT and chained NPT checkpoints use version 10 to store the complete chain
+state. Versions 1 through 9 remain readable.

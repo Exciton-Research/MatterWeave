@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
+from .nhchains import NoseHoover
 from .npt import IsotropicNPT
 from .integrators import CustomIntegrator, _encode_state
 from .array_md import Frame, periodic_md
@@ -48,7 +49,7 @@ def save_checkpoint(path, frame: Frame):
                                  cutoff=float(model.cutoff), skin=float(model.skin), search=model.search)
         if (typed or special is not None or settings.extra_potential_names or
                 settings.thermostat is not None or settings.npt is not None or
-                settings.integrator_name is not None):
+                settings.integrator_name is not None or settings.nvt is not None):
             metadata.update(version=4)
             metadata["model"]["style"] = "lennard_jones"
     else:
@@ -67,7 +68,8 @@ def save_checkpoint(path, frame: Frame):
     if settings.thermostat is not None:
         metadata.update(version=5, langevin=asdict(settings.thermostat))
         extra_arrays["integration_forces"] = frame.forces
-    if typed or special is not None or settings.npt is not None or settings.integrator_name is not None:
+    if (typed or special is not None or settings.npt is not None or settings.nvt is not None or
+            settings.integrator_name is not None):
         metadata["version"] = 6
         metadata.setdefault("langevin", None)
         extra_arrays["types"] = frame.types
@@ -79,6 +81,9 @@ def save_checkpoint(path, frame: Frame):
     if settings.integrator_name is not None:
         metadata.update(version=9, integrator_name=settings.integrator_name,
                         integrator_state=json.loads(frame.integrator_state))
+    if settings.nvt is not None or frame.chain_state is not None:
+        metadata.update(version=10, nvt=asdict(settings.nvt) if settings.nvt else None,
+                        chain_state=json.loads(frame.chain_state))
     path = Path(path)
     temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
     try:
@@ -99,10 +104,10 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, in
     with np.load(path, allow_pickle=False) as archive:
         metadata = json.loads(archive["metadata"].item())
         version = metadata.get("version")
-        if version not in (1, 2, 3, 4, 5, 6, 7, 8, 9):
+        if version not in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10):
             raise ValueError("unsupported MatterWeave checkpoint version")
         integration_state = None
-        if version == 9:
+        if "integrator_name" in metadata:
             name = metadata["integrator_name"]
             if not isinstance(integrator, CustomIntegrator) or integrator.name != name:
                 raise ValueError(f"checkpoint requires custom integrator {name!r}")
@@ -143,15 +148,18 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, in
             dihedrals = FourierDihedrals(archive["dihedrals"].tolist(), metadata["terms"])
         thermostat = (Langevin(**metadata["langevin"]) if version >= 5 and
                       metadata["langevin"] is not None else None)
-        npt = IsotropicNPT(**metadata["npt"]) if version == 8 else None
-        rates = metadata.get("npt_rates") if version == 8 else None
-        if version == 8 and not isinstance(rates, list):
+        npt = IsotropicNPT(**metadata["npt"]) if "npt" in metadata else None
+        rates = metadata.get("npt_rates")
+        if npt is not None and not isinstance(rates, list):
             raise ValueError("expected NPT rates in checkpoint")
         frames = periodic_md(archive["positions"], archive["velocities"], archive["box"],
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
-                             dihedrals=dihedrals, dt=metadata["dt"], start_step=metadata["step"],
+                             dihedrals=dihedrals, dt=metadata["dt"],
+                             start_step=metadata["step"],
                              steps=steps, workers=workers, extra_potentials=extra_terms, pressure=pressure,
                              npt=npt, _npt_rates=rates, integrator=integrator,
+                             nvt=NoseHoover(**metadata["nvt"]) if metadata.get("nvt") else None,
+                             _chain_state=json.dumps(metadata["chain_state"]) if "chain_state" in metadata else None,
                              _integrator_state=integration_state,
                              types=archive["types"] if version >= 6 else None, thermostat=thermostat,
                              _restart_forces=archive["integration_forces"] if thermostat is not None else None)
