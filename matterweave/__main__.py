@@ -138,6 +138,11 @@ def _run(args):
                 raise ValueError("--checkpoint must be separate from the input and trajectory")
     if run and run.protocol and args.dt is not None:
         raise ValueError("set timesteps inside the protocol stages")
+    if args.stop_file:
+        for source in (args.input, args.resume, args.dump, args.checkpoint):
+            if source and (source.resolve() == args.stop_file.resolve() or
+                           (source.exists() and args.stop_file.exists() and source.samefile(args.stop_file))):
+                raise ValueError("--stop-file must be separate from input and output files")
     if args.steps is None:
         if run and run.protocol:
             from .protocol import parse_stages
@@ -209,6 +214,8 @@ def _write_run(args, run):
                 else:
                     print(row)
                 last_step = state.step
+                if args.stop_file and args.stop_file.exists():
+                    break
             if last_step is not None:
                 if args.dump and dumped_state is not state:
                     write_dump_frame(dump, state, forces, box)
@@ -232,6 +239,8 @@ def main():
     parser.add_argument("--checkpoint", metavar="FILE", type=Path, help="write the final NumPy frame")
     parser.add_argument("--checkpoint-every", type=int, metavar="N",
                         help="also save completed steps divisible by N")
+    parser.add_argument("--stop-file", metavar="FILE", type=Path,
+                        help="stop after a completed frame when this file exists")
     parser.add_argument("--dump", metavar="FILE", type=Path, help="create a periodic LAMMPS trajectory")
     parser.add_argument("--dump-every", type=int, metavar="N", help="trajectory interval (default 1)")
     parser.add_argument("--steps", type=int, help="steps to advance (overrides the input file)")

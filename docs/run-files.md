@@ -315,3 +315,8 @@ The `--steps` option limits total dynamics steps, not output rows or minimizer
 iterations. A final checkpoint always contains the last emitted frame,
 including any stage transition at that step. `--dt` overrides are not accepted
 for protocols; set the timestep in the relevant stage instead.
+
+For a cooperative stop, pass `--stop-file PATH` and create that file from
+another process. The CLI stops after a completed frame and writes its final
+checkpoint. The stop path must be separate from every input and output path.
+This mechanism is also used by the desktop GUI.

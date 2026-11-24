@@ -94,3 +94,22 @@ class Protocol(TestCase):
                     np.testing.assert_array_equal(a.velocities, b.velocities)
                     np.testing.assert_array_equal(a.forces, b.forces)
                     self.assertEqual(a.settings.dt, b.settings.dt)
+
+    def test_cooperative_stop_checkpoint_and_stage_columns(self):
+        with TemporaryDirectory() as tmp:
+            path, checkpoint, stop = (Path(tmp)/name for name in ("run.json", "state.npz", "stop"))
+            data = spec()
+            data["stages"][1]["name"] = 'heat, "carefully"'
+            path.write_text(json.dumps(data))
+            stop.touch()
+            result = subprocess.run([sys.executable, "-m", "matterweave", "--input", str(path),
+                                     "--stop-file", str(stop), "--checkpoint", str(checkpoint)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            row, = csv.DictReader(io.StringIO(result.stdout))
+            self.assertEqual(row["stage"], "relax")
+            self.assertEqual(row["stage_step"], "0")
+            from matterweave.checkpoint import restart
+            from contextlib import closing
+            with closing(restart(checkpoint, steps=0)) as frames:
+                self.assertEqual(next(frames).step, 0)
