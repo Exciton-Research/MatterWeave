@@ -393,15 +393,15 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             chain_state=_chain_state,restart_virial_lower=_restart_virial_lower,thermostat=thermostat)
         return
     if radii is not None or angular_velocities is not None:
-        if any(p is not None for p in (thermostat,npt,nvt,integrator,constraints)) or extra_potentials:
-            raise ValueError('sphere array dynamics supports fixed-cell NVE and registered native potentials')
+        if any(p is not None for p in (npt,integrator,constraints)) or extra_potentials:
+            raise ValueError('sphere array dynamics supports fixed-cell NVE/NVT/Langevin and native potentials')
         from .array_spheres import sphere_frames
         yield from sphere_frames(positions,velocities,box,masses=masses,types=types,model=model,
             dt=dt,steps=steps,workers=workers,bonds=bonds,angles=angles,dihedrals=dihedrals,
             start_step=start_step,charges=charges,potentials=potentials,radii=radii,
             angular_velocities=angular_velocities,pressure=pressure,restart_forces=_restart_forces,
             restart_torques=_restart_torques,restart_virial=_restart_virial,restart_energy=_restart_energy,
-            contact_history=contact_history)
+            contact_history=contact_history,nvt=nvt,thermostat=thermostat,chain_state=_chain_state)
         return
     if contact_history or any(v is not None for v in (_restart_torques,_restart_virial,_restart_energy)):
         raise ValueError('saved sphere integration values require sphere radii')
@@ -480,6 +480,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         raise ValueError("expected a Langevin thermostat")
     if thermostat is not None and thermostat.angmom is not None:
         raise ValueError('Langevin angmom requires ellipsoid angular momenta')
+    if thermostat is not None and thermostat.omega:
+        raise ValueError('Langevin omega requires sphere radii and angular velocities')
     if npt is not None and (not isinstance(npt, IsotropicNPT) or thermostat is not None):
         raise ValueError("supply one NPT ensemble or a Langevin thermostat")
     if nvt is not None and (not isinstance(nvt, NoseHoover) or thermostat is not None or npt is not None):

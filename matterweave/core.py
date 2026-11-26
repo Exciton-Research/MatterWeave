@@ -383,8 +383,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     if not isfinite(dt) or dt <= 0 or not isinstance(steps, int) or steps < 0:
         raise ValueError("expected a positive finite timestep and nonnegative integer steps")
     potentials = tuple(potentials)
-    if state.radii is not None and (thermostat is not None or constraints is not None):
-        raise ValueError('sphere dynamics currently supports fixed-cell NVE without RATTLE or Langevin')
+    if state.radii is not None and constraints is not None:
+        raise ValueError('sphere dynamics does not support RATTLE')
     if state.semiaxes is not None and constraints is not None:
         raise ValueError('ellipsoid dynamics does not support RATTLE')
     if constraints is not None:
@@ -399,6 +399,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         raise ValueError("expected a Langevin thermostat")
     if thermostat is not None and thermostat.angmom is not None and state.semiaxes is None:
         raise ValueError('Langevin angmom requires ellipsoid angular momenta')
+    if thermostat is not None and thermostat.omega and state.radii is None:
+        raise ValueError('Langevin omega requires sphere radii and angular velocities')
     if thermostat is not None and (type(state.step) is not int or state.step < 0):
         raise ValueError("Langevin requires a nonnegative integer starting step")
     rows = thermostat._rows(state.ids) if thermostat is not None else ()

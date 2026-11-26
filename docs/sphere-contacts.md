@@ -97,6 +97,44 @@ velocities. Frames report these integration forces, not a second force
 evaluation at completed velocities. Pressure combines that virial with
 completed translational velocities; spin does not enter its kinetic term.
 
+## Full-body thermostats
+
+The array engine supports `nvt=NoseHoover(temperature=.1, tdamp=.2)` for
+spheres, including chains, substeps and temperature ramps. Both center
+velocities and angular velocities are scaled. Temperature and thermostat
+masses use all `6*N` translational/rotational degrees of freedom; no bulk
+motion is removed automatically. The CLI `--body-temperature` reports the
+same full-body temperature, while `--temperature` retains its translational
+convention. Conservative constant-target systems report extended energy.
+Ramps and velocity-dependent/history contacts return `None` for this
+diagnostic, because friction and contact history exchange or dissipate
+mechanical energy independently of the thermostat.
+
+The scalar and array engines also accept
+`thermostat=Langevin(temperature=.1, damp=.2, seed=91, omega=True)`.
+Omitting `omega` thermostats translation only. With `omega=True`, the
+rotational drag torque is `-(10/3)*I*omega/damp`, and each component's
+uniform random torque has variance `2*(10/3)*I*T/(damp*dt)`. This matches
+LAMMPS `fix langevin ... omega yes`, including the spherical
+rotational/translational diffusivity ratio. A separate random stream
+preserves existing translational and ellipsoid trajectories. Temperature
+ramps and particle selection act on both translation and spin. `zero=True`
+removes mean random translational force only. The ellipsoid `angmom`
+option and sphere `omega` option require their respective representations.
+
+Both bath types compose with native pair potentials, Hooke/Hertz contacts,
+friction and contact memory. NVT and Langevin have exclusive thermostat
+control. The [staged sphere example](../examples/thermostatted-spheres.json)
+demonstrates switching from NVT to a Langevin bath while retaining contact
+history:
+
+```sh
+matterweave --input examples/thermostatted-spheres.json --body-temperature \
+  --pressure --steps 150 --checkpoint spheres.npz --dump spheres.dump > spheres.csv
+matterweave --resume spheres.npz --steps 150 --body-temperature \
+  --pressure > continued.csv
+```
+
 ## System import and restart
 
 LAMMPS `Atoms # sphere` data rows use
@@ -114,8 +152,15 @@ velocities or advance shear a second time. Protocol stages retain them
 across NVE boundaries. Older point-particle checkpoint formats remain
 readable. Failed validation preserves the previous checkpoint.
 
-Sphere dynamics currently supports fixed-cell NVE, including dissipative
-contact laws. Spherical thermostats/barostats, RATTLE, general aspherical
+Thermostatted spheres use checkpoint version 24, retaining radius, spin,
+actual integration forces/torques, pressure virial, energy, contact memory
+and either the NVT chain state or Langevin configuration. Continuation
+is exact, including during ramps. Protocol transitions refresh forces when
+entering or leaving a Langevin bath without advancing shear history twice.
+Versions 17 and 18 remain the formats for unthermostatted sphere runs.
+
+Sphere dynamics supports fixed-cell NVE, NVT and Langevin, including
+dissipative contact laws. Spherical barostats, RATTLE, general aspherical
 particles, rolling/twisting resistance and cohesive contacts are separate
 extensions. Velocity-dependent contact models reject energy minimization.
 
@@ -135,3 +180,11 @@ were consulted with `src/GRANULAR/pair_gran_hooke.cpp`,
 `pair_gran_hooke_history.cpp`, `pair_gran_hertz_history.cpp` and
 `src/fix_nve_sphere.cpp`, at LAMMPS revision
 `06428256f980b63d014d81b9ad973a6141976a1b`.
+
+Thermostat conventions were checked against the
+[NVT/sphere manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nvt_sphere.rst)
+and `src/fix_nh_sphere.cpp`, `src/fix_nh.cpp`, `src/compute_temp_sphere.cpp`,
+plus the [Langevin manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_langevin.rst)
+and `src/fix_langevin.cpp` (`omega_thermostat`).
+[Matched thermostat controls, analytic checks and equilibrium measurements](../benchmarks/results/sphere-thermostats/README.md)
+cover these additions separately from the original NVE contact benchmark.

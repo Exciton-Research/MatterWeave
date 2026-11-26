@@ -5,7 +5,8 @@ from dataclasses import replace
 from math import isfinite
 
 from .array_spheres import _readonly
-from .core import Cell,Evaluation,State,evaluate,velocity_verlet
+from .core import Cell,Evaluation,State,evaluate
+from .finite_thermostats import steps as _steps
 from .native import potential_spec
 from .nhchains import NoseHoover,_NVTIntegrator
 from .potentials import LennardJones,LennardJonesMixture,TabulatedPair
@@ -29,6 +30,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         raise ValueError('choose one ellipsoid NVT or NPT ensemble')
     if thermostat is not None and (not isinstance(thermostat,Langevin) or nvt is not None or npt is not None):
         raise ValueError('ellipsoid Langevin requires exclusive thermostat control')
+    if thermostat is not None and thermostat.omega:
+        raise ValueError('Langevin omega requires sphere radii and angular velocities')
     if chain_state is not None and nvt is None and npt is None:
         raise ValueError('ellipsoid chain state requires NVT or NPT')
     if npt_rates is not None and npt is None:
@@ -94,26 +97,3 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
             integration_virial=result.virial,chain_state=ensemble.chain_state if ensemble is not None else None,
             integration_virial_lower=result.virial_lower if result.virial_lower is not None else result.virial[3:],
             npt_rates=ensemble.rates if npt is not None else None,extended_energy=extended)
-
-
-def _steps(state,terms,dt,steps,saved,ensemble,thermostat):
-    if ensemble is None:
-        yield from velocity_verlet(state,terms,dt,steps,virial=True,_restart_evaluation=saved,thermostat=thermostat)
-        return
-    state,result = next(velocity_verlet(state,terms,dt,0,virial=True,_restart_evaluation=saved))
-    yield state,result
-    def thermalize(state):
-        temperature = ensemble.settings.target(ensemble.step)
-        scale = ensemble.chain.advance(2*state.kinetic_energy,ensemble.dof*temperature,temperature,
-                                       ensemble.masses(ensemble.step),dt,ensemble.settings.tloop)
-        return replace(state,velocities=tuple(tuple(v*scale for v in row) for row in state.velocities),
-                       angular_momenta=tuple(tuple(l*scale for l in row) for row in state.angular_momenta))
-    for _ in range(steps):
-        ensemble.step = state.step+1
-        state = thermalize(state)
-        integration = velocity_verlet(state,terms,dt,1,virial=True,_restart_evaluation=result)
-        next(integration)
-        state,result = next(integration)
-        integration.close()
-        state = thermalize(state)
-        yield state,result

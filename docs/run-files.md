@@ -186,6 +186,12 @@ unthermostatted. `particles` selects the same particles for translation
 and rotation. `zero` affects only translational noise.
 [Body-frame convention and validation](ellipsoids.md)
 
+For spheres represented by `radii`/`angular_velocities`, use `"omega":true`
+inside `thermostat` to thermostat spin with the spherical `10/3` factor.
+Alternatively, a top-level `nvt` object thermostats translation and spin
+over `6*N` degrees of freedom. Both support ramps, contact history and
+exact restart. [Sphere baths and staged example](sphere-contacts.md)
+
 Use `matterweave --input run.json --backend numpy --temperature` to append
 the measured whole-system temperature to the CSV. It includes all 3N
 translational degrees of freedom and fluctuates even at equilibrium.

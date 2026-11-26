@@ -1,4 +1,4 @@
-"""Translational and rigid-ellipsoid Langevin heat baths in reduced units."""
+"""Translational, sphere and ellipsoid Langevin heat baths in reduced units."""
 
 from dataclasses import dataclass
 from math import isfinite, sqrt
@@ -16,6 +16,7 @@ class Langevin:
     zero removes the group's mean random force at every force evaluation.
     angmom additionally thermostats ellipsoid spin with a positive damping
     multiplier; omission leaves rotations coupled only to physical torques.
+    omega thermostats sphere angular velocity with the physical 10/3 factor.
     """
 
     temperature: float
@@ -26,6 +27,7 @@ class Langevin:
     particles: tuple[int, ...] | None = None
     zero: bool = False
     angmom: float | None = None
+    omega: bool = False
 
     def __post_init__(self):
         for name in ("temperature", "damp", "final_temperature"):
@@ -42,6 +44,10 @@ class Langevin:
             raise ValueError("a temperature ramp requires final_temperature and a positive integer ramp_steps")
         if type(self.zero) is not bool:
             raise ValueError("Langevin zero must be a boolean")
+        if type(self.omega) is not bool:
+            raise ValueError('Langevin omega must be a boolean')
+        if self.omega and self.angmom is not None:
+            raise ValueError('choose sphere omega or ellipsoid angmom Langevin control')
         if self.angmom is not None:
             if (isinstance(self.angmom,bool) or not isinstance(self.angmom,Real)
                     or not isfinite(self.angmom) or self.angmom <= 0):
@@ -78,6 +84,8 @@ class Langevin:
         return sqrt(self.target(step)) / sqrt(self.damp) / sqrt(dt) * sqrt(24.)
 
     def _torques(self,state,conservative,dt,rows):
+        if self.omega:
+            return self._sphere_torques(state,conservative,dt,rows)
         if self.angmom is None:
             return conservative
         if state.semiaxes is None:
@@ -97,6 +105,23 @@ class Langevin:
             torques[row] = tuple(t+drag*l+n for t,l,n in zip(torques[row],state.angular_momenta[row],noise))
             if not all(map(isfinite,torques[row])):
                 raise ValueError('Langevin torque exceeds the finite range')
+        return tuple(torques)
+
+    def _sphere_torques(self,state,conservative,dt,rows):
+        if state.radii is None:
+            raise ValueError('Langevin omega requires sphere radii and angular velocities')
+        # The 10/3 factor gives D_rot/D_trans=3/(4*r^2) for a solid sphere.
+        data = Random(f'matterweave-langevin-sphere-rotation/{self.seed}/{state.step}').randbytes(12*len(rows))
+        scale = self._noise_scale(state.step,dt)*sqrt(10/3)
+        drag = -(10/3)/self.damp
+        inertia = state.moments_of_inertia
+        torques = list(conservative)
+        for row,values in zip(rows,iter_unpack('<III',data)):
+            amplitude = sqrt(inertia[row])*scale
+            torques[row] = tuple(t+drag*inertia[row]*w+amplitude*(u/2**32-.5)
+                for t,w,u in zip(torques[row],state.angular_velocities[row],values))
+            if not all(map(isfinite,torques[row])):
+                raise ValueError('Langevin sphere torque exceeds the finite range')
         return tuple(torques)
 
     def _forces(self, state, conservative, dt, rows):

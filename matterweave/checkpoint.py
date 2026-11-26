@@ -136,6 +136,8 @@ def save_checkpoint(path, frame: Frame):
         if any(getattr(p,'history',False) for p in settings.potentials):
             metadata['version'] = 18
             metadata['contact_history'] = frame.contact_history
+        if settings.nvt is not None or settings.thermostat is not None:
+            metadata.update(version=24,particle_kind='sphere',contact_history=frame.contact_history)
     if isinstance(settings.npt,TriclinicNPT):
         metadata['version'] = 19
         metadata['npt']['mode'] = 'tri'
@@ -174,12 +176,14 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
-    if type(version) is not int or not 1 <= version <= 23:
+    if type(version) is not int or not 1 <= version <= 24:
         raise ValueError("unsupported MatterWeave checkpoint version")
     if version in (21,22,23) and metadata.get('particle_kind') != 'ellipsoid':
         raise ValueError('version 21/22/23 checkpoint requires ellipsoid particle state')
-    if version not in (21,22,23) and 'particle_kind' in metadata:
-        raise ValueError('ellipsoid particle state requires checkpoint version 21/22/23')
+    if version == 24 and metadata.get('particle_kind') != 'sphere':
+        raise ValueError('version 24 checkpoint requires sphere particle state')
+    if version not in (21,22,23,24) and 'particle_kind' in metadata:
+        raise ValueError('finite-particle state marker requires checkpoint version 21-24')
     if version == 21 and metadata.get('npt') is not None:
         raise ValueError('ellipsoid NPT requires checkpoint version 22')
     if version == 22 and metadata.get('npt') is None:
@@ -189,6 +193,16 @@ def _metadata(archive):
     if version == 23 and (metadata.get('langevin') is None or metadata.get('npt') is not None
                          or metadata.get('nvt') is not None):
         raise ValueError('version 23 checkpoint requires exclusive ellipsoid Langevin control')
+    if version in (17,18) and any(metadata.get(name) is not None for name in ('nvt','langevin','npt')):
+        raise ValueError('thermostatted spheres require checkpoint version 24')
+    if version == 24:
+        if (metadata.get('npt') is not None or
+                sum(metadata.get(name) is not None for name in ('nvt','langevin')) != 1):
+            raise ValueError('version 24 checkpoint requires exclusive sphere NVT or Langevin control')
+        if metadata.get('nvt') is not None and 'chain_state' not in metadata:
+            raise ValueError('sphere NVT checkpoint requires its thermostat state')
+        if not isinstance(metadata.get('contact_history'),list):
+            raise ValueError('version 24 checkpoint requires its sphere contact history')
     if type(metadata.get("step")) is not int or metadata["step"] < 0:
         raise ValueError("checkpoint step must be a nonnegative integer")
     if type(metadata.get("dt")) not in (int, float) or not isfinite(metadata["dt"]) or metadata["dt"] <= 0:
@@ -243,6 +257,18 @@ def _validate_frame(frame):
         if charges.shape != (n,) or charges.dtype.kind not in 'fiu' or not np.isfinite(charges).all():
             raise ValueError('checkpoint charges must be finite with one entry per particle')
     if frame.radii is not None:
+        if any(v is not None for v in (frame.settings.npt,frame.settings.constraints,frame.settings.integrator_name)):
+            raise ValueError('sphere checkpoints require fixed-cell native dynamics without RATTLE')
+        if frame.settings.nvt is not None:
+            from .nhchains import _NVTIntegrator
+            if frame.settings.thermostat is not None or frame.chain_state is None:
+                raise ValueError('sphere NVT checkpoint requires exclusive NVT and its thermostat state')
+            _NVTIntegrator(frame.settings.nvt,n,frame.settings.dt,frame.chain_state,frame.step,dof=6*n)
+        elif frame.chain_state is not None:
+            raise ValueError('sphere thermostat chain state requires NVT')
+        if frame.settings.thermostat is not None and (not isinstance(frame.settings.thermostat,Langevin)
+                or frame.settings.thermostat.angmom is not None):
+            raise ValueError('sphere Langevin checkpoints require sphere thermostat settings')
         radii = np.asarray(frame.radii)
         if radii.shape != (n,) or radii.dtype.kind not in 'fiu' or not np.isfinite(radii).all() or np.any(radii <= 0):
             raise ValueError('checkpoint sphere radii must be finite and positive')
@@ -385,8 +411,8 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
         terms = metadata.get('potentials', [])
         if not isinstance(terms, list):
             raise ValueError('checkpoint potentials must be a list')
-        # Versions 17/18 describe spheres; later versions can describe points.
-        spheres = version in (17,18)
+        # Particle kind is explicit: later versions can also describe points.
+        spheres = version in (17,18,24)
         ellipsoids = version in (21,22,23)
         finite = spheres or ellipsoids
         if ellipsoids:
@@ -424,7 +450,7 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
                              semiaxes=archive['semiaxes'] if ellipsoids else None,
                              quaternions=archive['quaternions'] if ellipsoids else None,
                              angular_momenta=archive['angular_momenta'] if ellipsoids else None,
-                             contact_history=metadata['contact_history'] if version == 18 else (),
+                             contact_history=metadata['contact_history'] if version in (18,24) else (),
                              charges=archive['charges'] if version >= 14 else None,
                              potentials=tuple(potential_from_spec(p) for p in terms),
                              constraints=Rattle(**metadata['constraints']) if metadata.get('constraints') else None)

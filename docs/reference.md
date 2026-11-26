@@ -177,6 +177,12 @@ requires ellipsoid angular momenta and exclusive fixed-cell Langevin
 control; it cannot be combined with NVT/NPT. The `zero` option affects
 translational noise only.
 [Rotational conventions, distributions and reference differences](ellipsoids.md)
+For spheres represented by `radii`/`angular_velocities`, use `omega=True`
+instead of `angmom`. It applies the spherical `10/3` damping multiplier
+with matching random torque variance. Sphere NVT similarly thermostats
+all `6*N` degrees of freedom through `nvt=NoseHoover(...)` in the array
+API. Both paths retain actual integration forces, torques and any contact
+history on restart. [Sphere thermostat conventions](sphere-contacts.md)
 [LAMMPS Langevin manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_langevin.rst),
 [thermostat implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_langevin.cpp),
 and [velocity Verlet implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve.cpp)

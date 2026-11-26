@@ -12,7 +12,7 @@ from time import perf_counter
 
 import numpy as np
 
-from matterweave import Cell, GranularContact, State, evaluate, velocity_verlet
+from matterweave import Cell, GranularContact,LennardJones, State, evaluate, velocity_verlet
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import restart,save_checkpoint
 
@@ -34,14 +34,20 @@ def write_data(path,state):
 
 def reference(root,lmp,state,term,dt,steps,extra_fixes=()):
     write_data(root/'spheres.data',state)
-    style = ('gran/hertz/history' if term.method == 'hertz' else
-             'gran/hooke/history' if term.history else 'gran/hooke')
+    if isinstance(term,LennardJones):
+        pair = [f'pair_style lj/cut {term.cutoff:.17g}',
+                f'pair_coeff * * {term.epsilon:.17g} {term.sigma:.17g}',
+                'pair_modify shift '+('yes' if term.cutoff_mode == 'energy_shift' else 'no')]
+    else:
+        style = ('gran/hertz/history' if term.method == 'hertz' else
+                 'gran/hooke/history' if term.history else 'gran/hooke')
+        pair = [f'pair_style {style} {term.normal_stiffness:.17g} {term.tangential_stiffness:.17g} '
+            f'{term.normal_damping:.17g} {term.tangential_damping:.17g} {term.friction:.17g} 1'+
+            (' limit_damping' if term.limit_damping else ''),'pair_coeff * *']
     lines = ['units lj','atom_style sphere','newton off','boundary '+ ' '.join('p' if p else 'f' for p in state.cell.periodic),
         'atom_modify sort 0 0.0','read_data spheres.data','comm_modify vel yes']
     lines += [f'set atom {i} mass {m:.17g}' for i,m in enumerate(state.masses,1)]
-    lines += [f'pair_style {style} {term.normal_stiffness:.17g} {term.tangential_stiffness:.17g} '
-        f'{term.normal_damping:.17g} {term.tangential_damping:.17g} {term.friction:.17g} 1'+
-        (' limit_damping' if term.limit_damping else ''),'pair_coeff * *',
+    lines += [*pair,
         'neighbor .2 bin','neigh_modify every 10 delay 0 check no','fix integrate all nve/sphere',*extra_fixes,
         'compute trans all temp','compute_modify trans extra/dof 0','compute rot all erotate/sphere',
         'compute pressure all pressure trans','thermo_style custom step ke c_rot press pxx pyy pzz pxy pxz pyz',

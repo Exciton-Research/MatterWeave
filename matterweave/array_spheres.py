@@ -4,10 +4,13 @@ from math import isfinite
 
 import numpy as np
 
-from .core import Cell, Evaluation, State, _history_models, velocity_verlet
+from .core import Cell, Evaluation, State, _history_models
+from .finite_thermostats import steps as finite_steps
 from .native import potential_spec
+from .nhchains import NoseHoover,_NVTIntegrator
 from .potentials import LennardJones, LennardJonesMixture, TabulatedPair
 from .pressure import pressure_tensor
+from .thermostat import Langevin
 
 
 def _readonly(values):
@@ -18,10 +21,21 @@ def _readonly(values):
 
 def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers,bonds,angles,
                   dihedrals,start_step,charges,potentials,radii,angular_velocities,pressure,
-                  restart_forces=None,restart_torques=None,restart_virial=None,restart_energy=None,contact_history=()):
+                  restart_forces=None,restart_torques=None,restart_virial=None,restart_energy=None,contact_history=(),
+                  nvt=None,thermostat=None,chain_state=None):
     from .array_md import Frame,RunSettings
     if type(workers) is not int or workers < 1 or type(start_step) is not int or start_step < 0:
         raise ValueError('sphere dynamics requires positive integer workers and a nonnegative integer start_step')
+    if not isfinite(dt) or dt <= 0 or not isinstance(steps,int) or steps < 0:
+        raise ValueError('sphere dynamics requires a positive finite timestep and nonnegative integer steps')
+    if nvt is not None and not isinstance(nvt,NoseHoover):
+        raise ValueError('sphere NVT requires a NoseHoover thermostat')
+    if thermostat is not None and (not isinstance(thermostat,Langevin) or nvt is not None):
+        raise ValueError('sphere Langevin requires exclusive thermostat control')
+    if thermostat is not None and thermostat.angmom is not None:
+        raise ValueError('Langevin angmom requires ellipsoid angular momenta')
+    if chain_state is not None and nvt is None:
+        raise ValueError('sphere thermostat chain state requires NVT')
     if model is not None and not isinstance(model,(LennardJones,LennardJonesMixture,TabulatedPair)):
         raise ValueError('expected an LJ or tabulated primary pair model')
     if radii is None:
@@ -53,17 +67,23 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
                            state.charges,tuple(map(tuple,restart_torques)))
     lengths = _readonly(cell.lengths)
     settings = RunSettings(lengths,mass,model,bonds,dt,angles=angles,dihedrals=dihedrals,
-        potentials=potentials,cell=cell if any(cell.tilts) or not all(cell.periodic) else None)
+        potentials=potentials,cell=cell if any(cell.tilts) or not all(cell.periodic) else None,nvt=nvt,thermostat=thermostat)
     radius = _readonly(state.radii)
     labels = np.array(state.types,dtype=np.int64)
     labels.flags.writeable = False
-    for state,result in velocity_verlet(state,terms,dt,steps,virial=True,_restart_evaluation=saved):
+    ensemble = _NVTIntegrator(nvt,n,dt,chain_state,start_step,dof=6*n) if nvt is not None else None
+    conservative = not any(getattr(term,'velocity_dependent',False) for term in terms)
+    for state,result in finite_steps(state,terms,dt,steps,saved,ensemble,thermostat):
         rotation = state.rotational_kinetic_energy
         if not isfinite(rotation):
             raise ValueError('rotational kinetic energy exceeds the finite range')
+        extended = ensemble.energy(result.energy+state.kinetic_energy,state.cell.lengths) if ensemble is not None and conservative else None
+        if extended is not None and not isfinite(extended):
+            raise ValueError('sphere extended energy exceeds the finite range')
         yield Frame(state.step,_readonly(state.positions),_readonly(state.velocities),_readonly(result.forces),
             result.energy,state.kinetic_energy,settings=settings,types=labels,
             pressure_tensor=pressure_tensor(state,result) if pressure else None,
             charges=_readonly(state.charges),radii=radius,angular_velocities=_readonly(state.angular_velocities),
             torques=_readonly(result.torques),rotational_kinetic_energy=rotation,integration_virial=result.virial,
-            contact_history=state.contact_history)
+            contact_history=state.contact_history,chain_state=ensemble.chain_state if ensemble is not None else None,
+            extended_energy=extended)
