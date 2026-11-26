@@ -22,6 +22,7 @@ files are not yet supported.
 | Torsions | `FourierDihedrals` / `dihedrals`, `TypedDihedrals` / `typed_dihedrals`, `OPLSDihedrals` / `opls_dihedrals`, `HarmonicImpropers` / `harmonic_impropers` |
 | CHARMM molecular terms | `CharmmLennardJones` / `charmm_lj`, `UreyBradleyAngles` / `urey_bradley_angles`, `CharmmDihedrals` / `charmm_dihedrals`, `TypedImpropers` / `typed_impropers`; [conventions and peptide validation](charmm.md) |
 | Metals | `EAM` / `eam`: DYNAMO funcfl, setfl alloy and Finnis-Sinclair files; `ADP` / `adp`: extended setfl angular-dependent alloys, [conventions](angular-metals.md) |
+| Spline MEAM | `SplineMEAM` / `meam_spline`: single/multicomponent spline-based angular density, native analytic forces and embedded file coefficients; [conventions](spline-meam.md) |
 | Covalent materials | `StillingerWeber` / `stillinger_weber`, `Tersoff` / `tersoff`, plus `StillingerWeberMixture` / `stillinger_weber_mixture` and `TersoffMixture` / `tersoff_mixture` |
 | Geometry and constraints | Restricted triclinic cells, independently periodic lattice directions; `Rattle` fixed-distance constraints |
 | Rotating spheres and contacts | `State.radii`, `angular_velocities`; `GranularContact` / `granular`: Hooke/Hertz, damping, friction and persistent shear memory; [conventions and validation](sphere-contacts.md) |
@@ -204,7 +205,7 @@ agreement, mixed species, constrained NVT, and exact checkpoint continuation.
 
 LAMMPS coverage is not complete. Major remaining families include
 reactive models, further charge-equilibration methods and long-range coupling,
-MEAM, machine-learned
+conventional MEAM/MS-MEAM, machine-learned
 potentials, aspherical particles, rolling/cohesive contact models, shear/deviatoric NPT,
 additional force-field cross terms and constraints, further system formats,
 and distributed/accelerated kernels for the new physics. This page tracks

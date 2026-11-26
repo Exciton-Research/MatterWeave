@@ -188,6 +188,9 @@ reduced the peak total-energy change per particle from 1.45e-4 to 6.80e-5.
 
 ## Working with the engine
 
+Native [spline MEAM](docs/spline-meam.md) supports single/multicomponent
+parameter files, angular density forces, minimization and exact restart.
+
 Native [rotating spheres and granular contacts](docs/sphere-contacts.md)
 support Hooke/Hertz forces, damping, friction, shear history, sphere system
 import, spin output and exact damped restart.

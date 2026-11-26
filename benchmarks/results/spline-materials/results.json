@@ -1,0 +1,53 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_reference": "22 Jul 2025 Update 4",
+  "comparisons": [
+    {
+      "case": "ti",
+      "particles": 128,
+      "frames": 13,
+      "max_position": 0.0,
+      "max_velocity": 3.3306690738754696e-16,
+      "max_force": 3.5388358909926865e-15,
+      "max_energy": 2.7284841053187847e-12,
+      "max_kinetic_energy": 3.469446951953614e-17,
+      "max_pressure_tensor": 7.511352650979575e-16,
+      "real_table_gradient_error": 1.1907239146416448e-07,
+      "native_trajectory_seconds": 10.089178377995268,
+      "exact_restart": true
+    },
+    {
+      "case": "ti-o",
+      "particles": 128,
+      "frames": 13,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 4.035660694512444e-14,
+      "max_force": 1.765254609153999e-13,
+      "max_energy": 3.637978807091713e-12,
+      "max_kinetic_energy": 1.096345236817342e-15,
+      "max_pressure_tensor": 2.5379004453540688e-15,
+      "real_table_gradient_error": 5.724024920716886e-08,
+      "native_trajectory_seconds": 10.127636215067469,
+      "exact_restart": true
+    },
+    {
+      "case": "ti-o-triclinic",
+      "particles": 128,
+      "frames": 1,
+      "max_position": 8.881784197001252e-15,
+      "max_velocity": 0.0,
+      "max_force": 1.396660564978447e-13,
+      "max_energy": 1.0231815394945443e-12,
+      "max_kinetic_energy": 0.0,
+      "max_pressure_tensor": 1.8006429680639258e-15,
+      "real_table_gradient_error": 2.1935668991293622e-07,
+      "native_trajectory_seconds": 0.6279960180399939
+    }
+  ],
+  "potential_sha256": {
+    "Ti.meam.spline": "3a5d6e520e7ae134e0a057d0ddc2fec8ec9e23f767fbbb0cd5ecd99e43510731",
+    "TiO.meam.spline": "144f99046e735a7ba125e0db3a4e3c639292a971ffb1b21727fb5c45dbdcc2d5"
+  },
+  "conventions": "Clamped cubic splines on actual knots, linear extrapolation, U(0) subtracted per species; explicit metal-unit conversions. Native supports nonuniform knots without a compile-time option."
+}

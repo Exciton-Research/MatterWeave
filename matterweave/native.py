@@ -12,6 +12,7 @@ from .qeq import ChargeEquilibration
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
+from .meam_spline import SplineMEAM
 from .granular import GranularContact, GranularPlane
 from .fields import UniformField
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
@@ -36,7 +37,7 @@ STYLES = {
     'urey_bradley_angles': UreyBradleyAngles, 'typed_impropers': TypedImpropers,
     'morse_bonds': MorseBonds, 'cosine_angles': CosineAngles,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
-    'eam': EAM, 'adp': ADP,
+    'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
     'stillinger_weber_mixture': StillingerWeberMixture, 'tersoff_mixture': TersoffMixture,
 }
@@ -73,6 +74,8 @@ def potential_from_spec(spec, *, base_directory=None):
                 params['special_bonds'] = SpecialBonds(**params['special_bonds'])
             return ChargeEquilibration.from_file(path,**params)
         mapping = params.pop('type_elements', ())
+        if style == 'meam_spline':
+            return SplineMEAM.from_file(path,type_elements=mapping,**params)
         if style == 'adp':
             if params:
                 raise ValueError('ADP file accepts only type_elements')
