@@ -86,13 +86,15 @@ def _read_file(path,header,extra_parameters=0):
 
 
 class _Parameters:
-    def __init__(self,parameters,angular,domains,rebo):
-        if len(parameters) != len(_NAMES):
-            raise ValueError('REBO requires all 65 scalar hydrocarbon coefficients')
-        self.data = dict(zip(_NAMES,parameters))
+    def __init__(self,parameters,angular,domains,rebo,extra_names=()):
+        names = _NAMES+extra_names
+        if len(parameters) != len(names):
+            raise ValueError(f'hydrocarbon model requires all {len(names)} scalar coefficients')
+        self.data = dict(zip(names,parameters))
         self.angular = angular
         self.domains = domains
         self.splines = presets(rebo)
+        self.bond_spline = None
         if len(angular) != 5:
             raise ValueError('hydrocarbon angular data requires carbon/hydrogen domains and polynomial fits')
         c,g1,g2,h,gh = angular
@@ -149,9 +151,11 @@ class _Parameters:
         first,second = self.polynomial(cosine,g1[interval]),self.polynomial(cosine,g2[interval])
         return second+switch(coordination,lo,hi)*(first-second)
 
-    def correction(self,carbon,hydrogen,center,neighbor):
+    def correction(self,carbon,hydrogen,center,neighbor,other_carbon=0.,other_hydrogen=0.):
         if center == 1:
             return 0.
+        if neighbor == 0 and self.bond_spline is not None:
+            return self.bond_spline.at((carbon+other_carbon,hydrogen+other_hydrogen),((0.,6.),(0.,6.)))
         index = neighbor
         return self.splines[index].at((carbon,hydrogen),self.domains[index])
 
@@ -191,7 +195,7 @@ class _Environment:
             self.counts[i][b] += w
             self.counts[j][a] += w
 
-    def side(self,i,j):
+    def side(self,i,j,modified_length=None):
         p,a,b = self.p,self.labels[i],self.labels[j]
         w,r,vector = self.weights[i,j],self.radii[i,j],self.vectors[i,j]
         carbon = self.counts[i][0]-(w if b == 0 else 0.)
@@ -204,7 +208,8 @@ class _Environment:
             c = self.labels[k]
             rk,wk,vk = self.radii[i,k],self.weights[i,k],self.vectors[i,k]
             cosine = clamp(dot(vector,vk)/(r*rk),-1.,1.)
-            angular += wk*p.g(cosine,coordination,a)*(exp(4.*(p.p('rho',c,1)-rk-p.p('rho',b,1)+r)) if a == 1 else 1.)
+            length = r if modified_length is None else modified_length
+            angular += wk*p.g(cosine,coordination,a)*(exp(4.*(p.p('rho',c,1)-rk-p.p('rho',b,1)+length)) if a == 1 else 1.)
             if c == 0:
                 neighbor_count = sum(self.counts[k])-wk
                 conjugation += wk*switch(neighbor_count,p.data['Nmin'],p.data['Nmax'])
@@ -243,12 +248,12 @@ class _Environment:
                 total += wi*wj*(1.-cosine_squared)
         return total
 
-    def bond_order(self,i,j):
+    def bond_order(self,i,j,modified_length=None):
         a,b = self.labels[i],self.labels[j]
-        ci,hi,ai,ni = self.side(i,j)
-        cj,hj,aj,nj = self.side(j,i)
-        pi = (1.+ai+self.p.correction(ci,hi,a,b))**-.5
-        pj = (1.+aj+self.p.correction(cj,hj,b,a))**-.5
+        ci,hi,ai,ni = self.side(i,j,modified_length)
+        cj,hj,aj,nj = self.side(j,i,modified_length)
+        pi = (1.+ai+self.p.correction(ci,hi,a,b,cj,hj))**-.5
+        pj = (1.+aj+self.p.correction(cj,hj,b,a,ci,hi))**-.5
         conjugation = 1.+ni*ni+nj*nj
         result = .5*(pi+pj)+self.p.conjugation(ci+hi,cj+hj,conjugation,a,b)
         if a == b == 0:
@@ -268,6 +273,9 @@ class _Environment:
             energy += repulsive+self.bond_order(i,j)*attractive
         return energy
 
+    def add_direct(self,forces,tally):
+        """Additional analytically evaluated force terms, if a model has them."""
+
 
 @dataclass(frozen=True)
 class REBO(_VirialPotential):
@@ -280,10 +288,12 @@ class REBO(_VirialPotential):
 
     _header = '# REBO2 '
     _rebo_fit = True
+    _extra_names = ()
+    _environment = _Environment
 
     def __post_init__(self):
         parameters,angular,domains = _nested(self.parameters),_nested(self.angular),_nested(self.spline_domains)
-        p = _Parameters(parameters,angular,domains,self._rebo_fit)
+        p = _Parameters(parameters,angular,domains,self._rebo_fit,self._extra_names)
         mapping = tuple(self.type_elements) or ((1,'C'),(2,'H'))
         labels,normalized = {},[]
         for label,element in mapping:
@@ -313,7 +323,7 @@ class REBO(_VirialPotential):
             labels = [self._labels[t] for t in state.types]
         except KeyError as exc:
             raise ValueError('particle type has no hydrocarbon element mapping') from exc
-        environment = _Environment(state,labels,self._parameters,self.cutoff)
+        environment = self._environment(state,labels,self._parameters,self.cutoff)
         energy = environment.energy()
         reverse(energy)
         forces = [[0.,0.,0.] for _ in state.ids]
@@ -324,6 +334,7 @@ class REBO(_VirialPotential):
                 forces[j][axis] += gradient[axis]
             if tally is not None:
                 _add_outer(tally,delta,tuple(-x for x in gradient))
+        environment.add_direct(forces,tally)
         if not isfinite(value(energy)) or not all(isfinite(x) for row in forces for x in row):
             raise ValueError('hydrocarbon energy or forces exceed the finite range')
         return Evaluation(value(energy),tuple(tuple(row) for row in forces))

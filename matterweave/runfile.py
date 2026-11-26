@@ -236,10 +236,10 @@ def _parse(data):
         params = dict(entry)
         name = params['style']
         for field, value in params.items():
-            if field in ('particles','tangential_stiffness') and value is None:
+            if field in ('particles','tangential_stiffness','cutoff_min') and value is None:
                 continue
             if field not in ('style', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
-                             'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'virial_mode', 'include_charge_charge'):
+                             'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
             if 'special_bonds' in params:

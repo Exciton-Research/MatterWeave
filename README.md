@@ -10,7 +10,8 @@ or orthorhombic/triclinic cells with independently periodic directions.
 Native models now include Coulomb/DSF, direct Ewald and FFT PPPM electrostatics,
 heterogeneous molecular topology, fixed-distance RATTLE constraints, EAM
 alloy/FS metals, conventional, multi-state and spline MEAM, Stillinger-Weber/Tersoff
-covalent materials and mixtures, and reactive C/H REBO interactions.
+covalent materials and mixtures, and reactive C/H REBO and AIREBO interactions,
+including AIREBO-M and bond-centric fits.
 These models run within MatterWeave, with no LAMMPS runtime dependency.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
