@@ -1,0 +1,177 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "stress",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 2.1219784933634855e-06,
+      "max_velocity": 3.71424184186786e-08,
+      "max_force": 1.843149394220589e-07,
+      "max_box_length": 2.35441888207788e-10,
+      "max_box_tilt": 2.48343070602397e-06,
+      "max_potential_energy": 1.5441046663511315e-07,
+      "max_kinetic_energy": 4.666595998514822e-08,
+      "max_pressure_tensor": 5.4762833521376786e-09,
+      "initial_tilts": [
+        0.6,
+        -0.4,
+        0.3
+      ],
+      "final_tilts": [
+        0.5993007937058478,
+        -0.3954293388074275,
+        0.2693629392035758
+      ],
+      "exact_restart": true,
+      "same_state_max_force": 2.4980018054066022e-15,
+      "same_state_max_potential_energy": 1.2434497875801753e-14,
+      "same_state_max_pressure": 8.326672684688674e-17,
+      "dt": 0.002,
+      "max_extended_energy_drift_per_particle": 8.851631982942365e-08
+    },
+    {
+      "case": "stress-refined",
+      "particles": 64,
+      "frames": 161,
+      "max_position": 1.0610298311064525e-06,
+      "max_velocity": 1.8571624349483784e-08,
+      "max_force": 9.216047347493372e-08,
+      "max_box_length": 1.177573594191017e-10,
+      "max_box_tilt": 1.241761678538733e-06,
+      "max_potential_energy": 7.720847250425322e-08,
+      "max_kinetic_energy": 2.333671034193685e-08,
+      "max_pressure_tensor": 2.7382500615916183e-09,
+      "initial_tilts": [
+        0.6,
+        -0.4,
+        0.3
+      ],
+      "final_tilts": [
+        0.5993008213373048,
+        -0.3954293929046139,
+        0.269362887049367
+      ],
+      "exact_restart": true,
+      "same_state_max_force": 1.3461454173580023e-15,
+      "same_state_max_potential_energy": 1.2434497875801753e-14,
+      "same_state_max_pressure": 1.1102230246251565e-16,
+      "dt": 0.001,
+      "max_extended_energy_drift_per_particle": 2.2606875482722444e-08
+    },
+    {
+      "case": "stress-chains",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 2.122500210255396e-06,
+      "max_velocity": 3.7157184024083634e-08,
+      "max_force": 1.843653448796445e-07,
+      "max_box_length": 2.354729744524775e-10,
+      "max_box_tilt": 2.484037461725208e-06,
+      "max_potential_energy": 1.5445232648403362e-07,
+      "max_kinetic_energy": 4.6664609953950276e-08,
+      "max_pressure_tensor": 5.479129802643534e-09,
+      "initial_tilts": [
+        0.6,
+        -0.4,
+        0.3
+      ],
+      "final_tilts": [
+        0.5993009404909598,
+        -0.395429051568303,
+        0.26936016414006897
+      ],
+      "exact_restart": true,
+      "same_state_max_force": 1.3461454173580023e-15,
+      "same_state_max_potential_energy": 1.2434497875801753e-14,
+      "same_state_max_pressure": 8.326672684688674e-17,
+      "dt": 0.002,
+      "max_extended_energy_drift_per_particle": 8.971023923720622e-08
+    },
+    {
+      "case": "stress-ramp",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 2.225849824455395e-06,
+      "max_velocity": 3.832736222841859e-08,
+      "max_force": 1.9375998161486052e-07,
+      "max_box_length": 2.4361579420428825e-10,
+      "max_box_tilt": 2.6045130395724314e-06,
+      "max_potential_energy": 1.61767550466152e-07,
+      "max_kinetic_energy": 4.9368054533260874e-08,
+      "max_pressure_tensor": 5.733107391603376e-09,
+      "initial_tilts": [
+        0.6,
+        -0.4,
+        0.3
+      ],
+      "final_tilts": [
+        0.5996470501399513,
+        -0.3956316714099485,
+        0.26933354261158643
+      ],
+      "exact_restart": true,
+      "same_state_max_force": 2.1788126858268697e-15,
+      "same_state_max_potential_energy": 1.2434497875801753e-14,
+      "same_state_max_pressure": 1.1102230246251565e-16,
+      "dt": 0.002
+    },
+    {
+      "case": "stress-reset",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 2.1211558989264745e-06,
+      "max_velocity": 3.711155124874743e-08,
+      "max_force": 1.842412296060303e-07,
+      "max_box_length": 1.5360246408135936e-10,
+      "max_box_tilt": 2.4824166264258984e-06,
+      "max_potential_energy": 1.5456589252949016e-07,
+      "max_kinetic_energy": 4.73994816729828e-08,
+      "max_pressure_tensor": 5.472024700546585e-09,
+      "initial_tilts": [
+        0.6,
+        -0.4,
+        0.3
+      ],
+      "final_tilts": [
+        0.5992942576129563,
+        -0.3954265265323939,
+        0.2693685719905307
+      ],
+      "exact_restart": true,
+      "same_state_max_force": 2.2412627309620348e-15,
+      "same_state_max_potential_energy": 1.2434497875801753e-14,
+      "same_state_max_pressure": 8.326672684688674e-17,
+      "dt": 0.002
+    }
+  ],
+  "analytic_ideal_gas": {
+    "timesteps": [
+      0.001,
+      0.0005
+    ],
+    "max_acceleration_errors": [
+      1.315564720050233e-06,
+      3.2968667418309394e-07
+    ],
+    "expected": [
+      [
+        -0.01266666666666664,
+        -0.10533333333333333,
+        0.514
+      ],
+      [
+        0.0,
+        0.5533333333333333,
+        0.11066666666666665
+      ],
+      [
+        0.0,
+        0.0,
+        1.0433333333333332
+      ]
+    ]
+  },
+  "conventions": "Fixed or periodically reset reference-cell deviatoric work; all six cell components; fixedpoint 0 0 0; flip no; full 3N temperature."
+}

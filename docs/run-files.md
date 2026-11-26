@@ -211,6 +211,11 @@ support chains, ramps, protocols and exact restart.
 [Independent-axis equations, limits and validation](anisotropic-pressure.md)
 and [six-component cell dynamics](triclinic-pressure.md).
 
+For nonhydrostatic loading, select `"mode":"stress"` and provide six
+`deviatoric` components in xx,yy,zz,xy,xz,yz order, with zero diagonal
+trace. Optional `reference_reset_steps` refreshes the strain reference
+during large deformations. [Reference-cell work and validation](stress-control.md)
+
 ### Heating, cooling, compression, and expansion
 
 Add `final_temperature`, `final_pressure`, or both, together with a positive

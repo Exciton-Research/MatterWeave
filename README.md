@@ -207,6 +207,8 @@ setfl files, angular forces and exact restart.
 orthorhombic length dynamics, thermostat chains and ramps.
 [Six-component NPT](docs/triclinic-pressure.md) also controls all three
 cell tilts with symmetric shear integration and exact restart.
+[Nonhydrostatic stress control](docs/stress-control.md) adds unequal normal
+and nonzero shear loading, reference-cell work and optional reference resets.
 
 Native [charge equilibration](docs/charge-equilibration.md) supports point
 and shielded models with consistent energy, forces and charge output.

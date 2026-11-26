@@ -71,9 +71,10 @@ Callback potentials still receive positions and the three diagonal
 lengths, so any shear dependence must be handled by the caller.
 
 The mode keeps the unreduced cell (`flip no` in LAMMPS). Very large tilts
-can increase neighbor-search cost. Selected fixed axes, nonzero external
-shear/deviatoric targets, partial coupling, dilation groups and constrained
-NPT remain separate extensions. `iso` and `aniso` retain their existing
+can increase neighbor-search cost. Nonzero external shear/deviatoric loading
+is available in [StressNPT](stress-control.md). Selected fixed axes,
+partial coupling, dilation groups and constrained NPT remain separate
+extensions. `iso` and `aniso` retain their existing
 orthorhombic behavior.
 
 ## Validation and references

@@ -68,7 +68,8 @@ terms, including ADP, EAM, QEq and PPPM, are supported. Callbacks must
 supply six virial components. Cutoffs must remain valid as the box contracts.
 
 Shear/tilt pistons are available in [TriclinicNPT](triclinic-pressure.md).
-Deviatoric stress targets, selected fixed axes,
+Deviatoric loading is available in [StressNPT](stress-control.md).
+Selected fixed axes,
 partial axis coupling, dilation groups and RATTLE-constrained NPT are
 not implemented. Isotropic NPT and fixed-cell dynamics retain their
 existing conventions.

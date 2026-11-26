@@ -11,7 +11,7 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .nhchains import NoseHoover
-from .npt import AnisotropicNPT, IsotropicNPT, TriclinicNPT, npt_from_spec
+from .npt import AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT, npt_from_spec
 from .integrators import CustomIntegrator, _encode_state
 from .array_md import Frame, periodic_md
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -139,6 +139,9 @@ def save_checkpoint(path, frame: Frame):
     if isinstance(settings.npt,TriclinicNPT):
         metadata['version'] = 19
         metadata['npt']['mode'] = 'tri'
+    if isinstance(settings.npt,StressNPT):
+        metadata['version'] = 20
+        metadata['npt']['mode'] = 'stress'
     if model is not None and model.special_bonds is not None and model.special_bonds.coul != (1.,1.,1.):
         metadata['special_coul'] = model.special_bonds.coul
     path = Path(path)
@@ -162,7 +165,7 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
-    if type(version) is not int or not 1 <= version <= 19:
+    if type(version) is not int or not 1 <= version <= 20:
         raise ValueError("unsupported MatterWeave checkpoint version")
     if type(metadata.get("step")) is not int or metadata["step"] < 0:
         raise ValueError("checkpoint step must be a nonnegative integer")
@@ -200,6 +203,12 @@ def _validate_frame(frame):
         raise ValueError('checkpoint cell lengths must match the box')
     if isinstance(frame.settings.npt,TriclinicNPT) and frame.settings.cell is None:
         raise ValueError('triclinic NPT checkpoint requires the complete cell')
+    if isinstance(frame.settings.npt,StressNPT):
+        from .npt import _StressIntegrator
+        if frame.chain_state is None:
+            raise ValueError('stress NPT checkpoint requires its reference cell state')
+        _StressIntegrator(frame.settings.npt,n,frame.settings.dt,frame.npt_rates,frame.step,
+                          frame.chain_state,cell=frame.settings.cell)
     if mass.shape not in ((), (n,)) or not np.isfinite(mass).all() or np.any(mass <= 0):
         raise ValueError("checkpoint masses must be positive and finite")
     if frame.types is not None:
@@ -295,6 +304,8 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
         thermostat = (Langevin(**metadata["langevin"]) if version >= 5 and
                       metadata["langevin"] is not None else None)
         npt = npt_from_spec(metadata["npt"]) if "npt" in metadata else None
+        if isinstance(npt,StressNPT) and (version < 20 or 'chain_state' not in metadata):
+            raise ValueError('stress NPT requires checkpoint version 20 and its reference cell state')
         if isinstance(npt,TriclinicNPT) and version < 19:
             raise ValueError('triclinic NPT requires checkpoint version 19')
         if isinstance(npt, AnisotropicNPT) and version < 16:

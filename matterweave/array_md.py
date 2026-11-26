@@ -13,8 +13,8 @@ import numpy as np
 from .core import Cell, State, evaluate, particle_type
 from .integrators import CustomIntegrator, IntegrationContext, _encode_state
 from .nhchains import NoseHoover, _NVTIntegrator
-from .npt import (AnisotropicNPT, IsotropicNPT, TriclinicNPT, _AnisotropicIntegrator,
-                  _IsotropicIntegrator, _TriclinicIntegrator, _Rates)
+from .npt import (AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT, _AnisotropicIntegrator,
+                  _IsotropicIntegrator, _StressIntegrator, _TriclinicIntegrator, _Rates)
 from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair, _hermite, _lj_parameters, _torsion)
@@ -493,7 +493,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     else:
         integration_state = None
     npt_integrator = _AnisotropicIntegrator if isinstance(npt, AnisotropicNPT) else _IsotropicIntegrator
-    ensemble = (_TriclinicIntegrator(npt,len(x),dt,_npt_rates,start_step,_chain_state,cell=cell)
+    flexible_integrator = _StressIntegrator if isinstance(npt,StressNPT) else _TriclinicIntegrator
+    ensemble = (flexible_integrator(npt,len(x),dt,_npt_rates,start_step,_chain_state,cell=cell)
                 if triclinic_npt else
                 npt_integrator(npt, len(x), dt, _npt_rates, start_step, _chain_state)
                 if npt is not None else

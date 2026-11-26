@@ -81,12 +81,37 @@ class TriclinicNPT(AnisotropicNPT):
     """
 
 
+@dataclass(frozen=True)
+class StressNPT(TriclinicNPT):
+    """Hydrostatic pressure plus constant deviatoric stress in a reference cell.
+
+    deviatoric order is xx,yy,zz,xy,xz,yz, positive in compression; its
+    diagonal trace must be zero. The reference cell is the stage's initial cell.
+    """
+    deviatoric: tuple = (0.,0.,0.,0.,0.,0.)
+    reference_reset_steps: int = 0
+
+    def __post_init__(self):
+        super().__post_init__()
+        if type(self.reference_reset_steps) is not int or self.reference_reset_steps < 0:
+            raise ValueError('reference_reset_steps must be a nonnegative integer')
+        try:
+            values = tuple(self.deviatoric)
+        except TypeError as exc:
+            raise ValueError('deviatoric stress requires six finite components') from exc
+        if len(values) != 6 or any(isinstance(v,bool) or not isinstance(v,Real) or not isfinite(v) for v in values):
+            raise ValueError('deviatoric stress requires six finite components')
+        if abs(sum(values[:3])) > 1e-12*max(1.,*(abs(v) for v in values[:3])):
+            raise ValueError('deviatoric diagonal stresses must sum to zero')
+        object.__setattr__(self,'deviatoric',tuple(map(float,values)))
+
+
 def npt_from_spec(spec):
     params = dict(spec)
     mode = params.pop('mode','iso')
-    modes = dict(iso=IsotropicNPT,aniso=AnisotropicNPT,tri=TriclinicNPT)
+    modes = dict(iso=IsotropicNPT,aniso=AnisotropicNPT,tri=TriclinicNPT,stress=StressNPT)
     if not isinstance(mode,str) or mode not in modes:
-        raise ValueError('NPT mode must be iso, aniso or tri')
+        raise ValueError('NPT mode must be iso, aniso, tri or stress')
     try:
         return modes[mode](**params)
     except TypeError as exc:
@@ -453,3 +478,74 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
                     .5*self.bath_mass*self.rates.piston_bath**2+6*temperature*self.piston_coordinate)
         kinetic = .5*self.piston_mass*sum(p*p for p in self.rates[1:7])
         return physical+self.pressure*prod(map(float,box))+kinetic+bath
+
+
+class _StressIntegrator(_TriclinicIntegrator):
+    """Reference-cell strain potential, with the same six symmetric cell rates."""
+
+    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, cell):
+        from .core import Cell
+
+        self._stress_ready = False
+        if not all(cell.periodic) or not 0 < cell.volume < float('inf'):
+            raise ValueError('stress NPT requires a fully periodic cell with finite positive volume')
+        reference = cell
+        if chain_state is not None:
+            saved = json.loads(chain_state)
+            if (not isinstance(saved,dict) or not isinstance(saved.get('reference_cell'),dict)
+                    or set(saved['reference_cell']) != {'lengths','tilts','periodic'}):
+                raise ValueError('stress NPT restart requires its reference cell')
+            reference = Cell(**saved.pop('reference_cell'))
+            if not all(reference.periodic) or not 0 < reference.volume < float('inf'):
+                raise ValueError('stress NPT reference cell must be fully periodic with finite volume')
+            chain_state = json.dumps(saved,allow_nan=False)
+        super().__init__(settings,count,dt,rates,start_step,chain_state,cell=cell)
+        self._reference(reference)
+        self._stress_ready = True
+
+    def _reference(self, cell):
+        import numpy as np
+
+        self.reference_cell = cell
+        xx,yy,zz,xy,xz,yz = self.settings.deviatoric
+        stress = np.array([[xx,xy,xz],[xy,yy,yz],[xz,yz,zz]])
+        # h contains lattice vectors as columns. At the reference shape,
+        # h*Sigma*h.T = V0*deviatoric; subsequent forces follow strain work.
+        inverse = np.linalg.inv(np.array(cell.vectors).T)
+        self.sigma = cell.volume*(inverse @ stress @ inverse.T)
+        if not np.isfinite(self.sigma).all():
+            raise ValueError('reference stress exceeds the finite range')
+
+    def _set_targets(self, step):
+        super()._set_targets(step)
+        reset = self.settings.reference_reset_steps
+        if self._stress_ready and reset and step and step % reset == 0:
+            self._reference(self.cell)
+
+    @property
+    def chain_state(self):
+        saved = json.loads(super().chain_state)
+        cell = self.reference_cell
+        saved['reference_cell'] = dict(lengths=cell.lengths,tilts=cell.tilts,periodic=cell.periodic)
+        return json.dumps(saved,allow_nan=False)
+
+    def _strain_force(self):
+        import numpy as np
+
+        h = np.array(self.cell.vectors).T
+        return h @ self.sigma @ h.T
+
+    def _piston_kick(self, piston, moments, virial, box):
+        kicked = super()._piston_kick(piston,moments,virial,box)
+        external = self._strain_force()
+        components = ((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))
+        return tuple(p-self.dt/2*float(external[i,j])/self.piston_mass
+                     for p,(i,j) in zip(kicked,components))
+
+    def energy(self, physical, box):
+        if self.settings.reference_reset_steps:
+            return None
+        value = super().energy(physical,box)
+        # U_strain = Tr(h*Sigma*h.T)/2. Its exact cell derivative is the
+        # external piston force, including when the reference cell is tilted.
+        return None if value is None else value+.5*float(self._strain_force().trace())

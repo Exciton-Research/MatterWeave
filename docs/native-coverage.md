@@ -29,6 +29,7 @@ files are not yet supported.
 | Rotating spheres and contacts | `State.radii`, `angular_velocities`; `GranularContact` / `granular`: Hooke/Hertz, damping, friction and persistent shear memory; [conventions and validation](sphere-contacts.md) |
 | Confinement and loading | `GranularPlane` / `granular_plane`: frictional walls with history and tangential motion; `UniformField` / `uniform_field`: selected gravity/force loading; [conventions](walls-fields.md) |
 | Pressure control | `IsotropicNPT`; `AnisotropicNPT` / `npt.mode="aniso"`; `TriclinicNPT` / `npt.mode="tri"`: independent lengths and tilts, chains, ramps and exact restart; [axis scope](anisotropic-pressure.md), [shear scope](triclinic-pressure.md) |
+| Nonhydrostatic loading | `StressNPT` / `npt.mode="stress"`: unequal normal and nonzero shear components, reference-cell work and resets; [scope](stress-control.md) |
 
 Each conservative model supplies analytic Cartesian forces and all six global
 virial components. Models can be added together, including multiple models
@@ -207,7 +208,7 @@ agreement, mixed species, constrained NVT, and exact checkpoint continuation.
 LAMMPS coverage is not complete. Major remaining families include
 reactive models, further charge-equilibration methods and long-range coupling,
 conventional MEAM/MS-MEAM, machine-learned
-potentials, aspherical particles, rolling/cohesive contact models, general deviatoric stress targets,
+potentials, aspherical particles, rolling/cohesive contact models, selected-axis and coupled pressure control,
 additional force-field cross terms and constraints, further system formats,
 and distributed/accelerated kernels for the new physics. This page tracks
 implemented behavior; it is not a claim of compatibility with arbitrary

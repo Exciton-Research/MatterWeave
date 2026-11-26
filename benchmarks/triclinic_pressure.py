@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from matterweave import ADP, Cell, LennardJones, State, TriclinicNPT, evaluate
+from matterweave import ADP, Cell, LennardJones, State, StressNPT, TriclinicNPT, evaluate
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import restart,save_checkpoint
 from benchmarks.anisotropic_pressure import fluid
@@ -26,10 +26,17 @@ def tilted(state,tilts):
 def compare(args,name,state,term,settings,commands,*,units='lj',temperature_scale=1.,pressure_scale=1.,dt=.002,steps=80):
     tf = settings.final_temperature if settings.final_temperature is not None else settings.temperature
     pf = settings.final_pressure if settings.final_pressure is not None else settings.pressure
+    if isinstance(settings,StressNPT):
+        target = ' '.join(f'{name} {(settings.pressure+dev if a < 3 else dev)*pressure_scale:.17g} '
+                         f'{(pf+dev if a < 3 else dev)*pressure_scale:.17g} {settings.pdamp:.17g}'
+                         for a,(name,dev) in enumerate(zip(('x','y','z','xy','xz','yz'),settings.deviatoric)))
+    else:
+        target = f'tri {settings.pressure*pressure_scale:.17g} {pf*pressure_scale:.17g} {settings.pdamp:.17g}'
     fix = (f'fix bath all npt temp {settings.temperature*temperature_scale:.17g} {tf*temperature_scale:.17g} {settings.tdamp:.17g} '
-           f'tri {settings.pressure*pressure_scale:.17g} {pf*pressure_scale:.17g} {settings.pdamp:.17g} '
+           f'{target} '
            f'tchain {settings.tchain} pchain {settings.pchain} tloop {settings.tloop} ploop {settings.ploop} '
-           'fixedpoint 0 0 0 flip no')
+           'fixedpoint 0 0 0 flip no'+
+           (f' nreset {settings.reference_reset_steps}' if isinstance(settings,StressNPT) else ''))
     with TemporaryDirectory() as tmp:
         thermo,snapshots,cells = reference(Path(tmp),args.lmp,state,{},commands,dt,steps,
             fixes=['unfix integrate',fix,'compute bath_temperature all temp',
