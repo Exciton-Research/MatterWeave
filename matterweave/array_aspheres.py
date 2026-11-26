@@ -50,7 +50,10 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         raise ValueError('ellipsoid masses must be a scalar or one mass per particle')
     cell = box if isinstance(box,Cell) else Cell(box)
     state = State(range(n),np.broadcast_to(mass,(n,)),positions,velocities,cell,
-        step=start_step,types=types,charges=charges,semiaxes=semiaxes,quaternions=quaternions,angular_momenta=angular_momenta)
+        step=start_step,types=types,charges=charges,semiaxes=semiaxes,quaternions=quaternions,
+        # Rotation contains scalar sums. Keep the same NumPy momentum
+        # arithmetic for Python-list input and checkpoint-loaded arrays.
+        angular_momenta=None if angular_momenta is None else np.asarray(angular_momenta,dtype=float))
     potentials = tuple(potentials)
     terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
     for term in terms:

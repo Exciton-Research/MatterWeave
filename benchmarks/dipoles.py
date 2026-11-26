@@ -44,13 +44,33 @@ def write_data(path,state,pair):
             print(i,*(f'{a:.17g}' for a in (*v,*omega)),file=stream)
 
 
-def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None,ewald=False):
+def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None,ewald=False,shifted=False,lj=None):
     if pair.special_bonds is not None or (field is not None and field.dipoles != pair.dipoles):
         raise ValueError('reference helper requires one consistent moment set and no special topology')
     write_data(directory/'system.data',state,pair)
     lines = ['units lj','atom_style hybrid sphere dipole','read_data system.data']
     lines += [f'set atom {i} mass {m:.17g}' for i,m in enumerate(state.masses,1)]
-    if ewald:
+    if shifted:
+        if ewald or not pair.include_charge_charge:
+            raise ValueError('the shifted-force reference helper includes all charge terms without Ewald')
+        lines += [f'pair_style lj/sf/dipole/sf {lj.cutoff if lj else pair.cutoff} {pair.cutoff}']
+        if lj is not None and hasattr(lj,'coefficients'):
+            lines += [f'pair_coeff {a} {b} {e:.17g} {s:.17g} {rc:.17g} {pair.cutoff:.17g}'
+                      for a,b,e,s,rc in lj.coefficients]
+            lines += [f'pair_modify mix {lj.mix}']
+        else:
+            lines += [f'pair_coeff * * {lj.epsilon if lj else 0.} {lj.sigma if lj else 1.}']
+        if any(rc != pair.cutoff or scale != 1. for _,_,rc,scale in getattr(pair,'coefficients',())):
+            for a,b,rc,scale in pair.coefficients:
+                if lj is None:
+                    epsilon,sigma,lj_cutoff = 0.,1.,pair.cutoff
+                elif hasattr(lj,'coefficients'):
+                    record = lj._parameters[a,b]
+                    epsilon,sigma,lj_cutoff = record.epsilon,np.sqrt(record.sigma_squared),np.sqrt(record.cutoff_squared)
+                else:
+                    epsilon,sigma,lj_cutoff = lj.epsilon,lj.sigma,lj.cutoff
+                lines += [f'pair_coeff {a} {b} {epsilon:.17g} {sigma:.17g} {lj_cutoff:.17g} {rc:.17g} scale {scale:.17g}']
+    elif ewald:
         if not pair.include_charge_charge:
             raise ValueError('the reference Ewald helper includes all charge terms')
         lines += [f'pair_style lj/cut/dipole/long {pair.cutoff}','pair_coeff * * 0 1',

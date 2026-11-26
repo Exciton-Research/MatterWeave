@@ -68,10 +68,24 @@ def _lj_parameters(epsilon, sigma, cutoff):
     return _LJParameters(epsilon, sigma**2, cutoff**2, 4 * epsilon * c6 * (c6 - 1))
 
 
-def _lj_interaction(params, squared, delta, force_shift=False):
+def _quadratic_lj(r6,u,gap,epsilon):
+    # Factored forms retain the quadratic energy and linear force limits
+    # near the cutoff without subtracting almost equal endpoint values.
+    p2 = 1.+u*(2.+3.*u)
+    p5 = 1.+u*(2.+u*(3.+u*(4.+u*(5.+6.*u))))
+    p3 = 1.+u*(1.+u*(1.+u))
+    p6 = 1.+u*(1.+u*(1.+u*(1.+u*(1.+u*(1.+u)))))
+    return (4.*epsilon*gap*gap*(r6*r6*p5-r6*p2),
+            24.*epsilon*gap*(2.*r6*r6*p6-r6*p3))
+
+
+def _lj_interaction(params, squared, delta, force_shift=False,quadratic_shift=False):
     epsilon, sigma_sq, _, shift = params
     if epsilon == 0:
         return 0., 0., delta
+    if quadratic_shift:
+        delta = tuple(map(float,delta))
+        squared = sum(d*d for d in delta)
     try:
         r6 = (sigma_sq / squared)**3
     except OverflowError as exc:
@@ -84,6 +98,10 @@ def _lj_interaction(params, squared, delta, force_shift=False):
         at_cutoff = 24 * epsilon * c6 * (2*c6 - 1) / cutoff
         energy += (distance-cutoff)*at_cutoff
         virial -= distance*at_cutoff
+    elif quadratic_shift:
+        u = squared/params.cutoff_squared
+        gap = (params.cutoff_squared-squared)/params.cutoff_squared
+        energy,virial = _quadratic_lj(r6,u,gap,epsilon)
     scale = virial / squared
     if not isfinite(scale):
         distance = sqrt(squared)
@@ -94,7 +112,7 @@ def _lj_interaction(params, squared, delta, force_shift=False):
 
 @dataclass(frozen=True)
 class LennardJones(_VirialPotential):
-    """LJ with an energy-shifted or continuous force-shifted cutoff."""
+    """LJ with an energy shift, linear force shift or quadratic energy shift."""
 
     epsilon: float = 1.
     sigma: float = 1.
@@ -112,6 +130,9 @@ class LennardJones(_VirialPotential):
         if (not isfinite(self.epsilon) or self.epsilon < 0 or
                 not all(isfinite(x) and x > 0 for x in (self.sigma,self.cutoff))):
             raise ValueError("Lennard-Jones epsilon must be nonnegative; sigma and cutoff must be positive and finite")
+        if self.cutoff_mode == 'quadratic_shift':
+            for name in ('epsilon','sigma','cutoff'):
+                object.__setattr__(self,name,float(getattr(self,name)))
 
         if self.skin != 0:
             neighbors = VerletList(self.cutoff, self.skin, self.search)
@@ -121,7 +142,7 @@ class LennardJones(_VirialPotential):
         params = _lj_parameters(self.epsilon, self.sigma, self.cutoff)
 
         def interaction(i, j, squared, delta):
-            return _lj_interaction(params, squared, delta, self.cutoff_mode == "force_shift")
+            return _lj_interaction(params, squared, delta, self.cutoff_mode == "force_shift",self.cutoff_mode == "quadratic_shift")
 
         if self._neighbors is None:
             pairs = neighbor_pairs(state, self.cutoff, self.search)
@@ -133,8 +154,8 @@ class LennardJones(_VirialPotential):
 
 
 def _check_cutoff_mode(mode):
-    if mode not in ("energy_shift", "force_shift"):
-        raise ValueError("cutoff_mode must be energy_shift or force_shift")
+    if mode not in ("energy_shift", "force_shift", "quadratic_shift"):
+        raise ValueError("cutoff_mode must be energy_shift, force_shift or quadratic_shift")
 
 
 def _geometric_mean(a, b):
@@ -222,7 +243,7 @@ class LennardJonesMixture(_VirialPotential):
             params = self._parameters[state.types[i], state.types[j]]
             if squared >= params.cutoff_squared:
                 return 0., 0., delta
-            return _lj_interaction(params, squared, delta, self.cutoff_mode == "force_shift")
+            return _lj_interaction(params, squared, delta, self.cutoff_mode == "force_shift",self.cutoff_mode == "quadratic_shift")
 
         pairs = (self._neighbors.pairs(state) if self._neighbors is not None else
                  neighbor_pairs(state, self.cutoff, self.search))

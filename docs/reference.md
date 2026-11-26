@@ -25,6 +25,7 @@ All names below are available directly from `matterweave`.
 | `AIREBO.from_file(path, cutoff_scale=3, lj=True, torsion=True, cutoff_min=None, type_elements=())` | Adaptive REBO with screened intermolecular forces and explicit torsion; `AIREBOMorse` and `AIREBOBC` provide Morse and bond-centric variants. [Conventions](airebo.md) |
 | `ReaxFF.from_file(path, type_elements=(), lgvdw=False, control_file=None, **options)` | Full reactive energy, analytic forces/virials and variational charges from conventional or low-gradient force fields. [Conventions and solver options](reaxff.md) |
 | `DipoleEwald(cutoff, dipoles, alpha=.8, kmax=7, dielectric=1, neutralizing_background=False, include_charge_charge=True, special_bonds=None)` | Periodic long-range charge/dipole energy, forces, body torques and full cell-work tensor; [convergence and scope](dipole-ewald.md). |
+| `DipoleShiftedForce(cutoff, dipoles, dielectric=1, include_charge_charge=True, special_bonds=None, coefficients=(), mix="geometric")` | Smooth electrostatic energy, forces and torques; optional typed cutoff/scale rows; [quadratic LJ composition](dipole-shifted.md). |
 | `AnisotropicNPT(temperature, pressure, tdamp, pdamp, ...)` | Independent x/y/z box lengths under a common pressure, with chains and ramps. [Equations and scope](anisotropic-pressure.md) |
 | `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
 | `VerletList(cutoff, skin, method="auto")` | Keep the instance across frames and iterate over `pairs(state)` for current neighbors in the same format as `neighbor_pairs`. |
@@ -247,6 +248,11 @@ special-bond weighting. It corresponds to LAMMPS
 [`pair_style lj/smooth/linear`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_lj_smooth_linear.rst)
 and its [force and energy calculation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lj_smooth_linear.cpp).
 No long-range tail correction is added.
+
+`cutoff_mode="quadratic_shift"` uses
+`U(r)=u(r)-u(rc)+(r*r-rc*rc)*F(rc)/(2*rc)` and
+`F_quadratic(r)=F(r)-r*F(rc)/rc`. It is the quadratic LJ prescription
+in `lj/sf/dipole/sf`; [equations and validation](dipole-shifted.md).
 
 **TabulatedPair(radii, energies, forces, skin=0, search="auto").** Supply at
 least two increasing positive radii and one energy and radial force

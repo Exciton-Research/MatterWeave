@@ -24,6 +24,7 @@ from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Cla
 from .gayberne import GayBerne
 from .dipoles import DipoleCut,DipoleField
 from .dipole_ewald import DipoleEwald
+from .dipole_shifted import DipoleShiftedForce
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
@@ -37,6 +38,7 @@ STYLES = {
     'rebo': REBO,'airebo': AIREBO,'airebo_morse': AIREBOMorse,'airebo_bc': AIREBOBC,
     'dipole_cut': DipoleCut,'dipole_field': DipoleField,
     'dipole_ewald': DipoleEwald,
+    'dipole_sf': DipoleShiftedForce,
     'gayberne': GayBerne,
     'class2_lj': Class2LennardJones,
     'class2_bonds': Class2Bonds,'class2_angles': Class2Angles,

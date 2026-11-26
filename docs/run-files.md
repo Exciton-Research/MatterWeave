@@ -59,6 +59,8 @@ where your model varies rapidly. [Force and interpolation conventions](reference
 Set `"cutoff_mode": "force_shift"` inside either LJ potential object for
 continuous energy and force at the cutoff. Set `"interpolation": "hermite"`
 inside `tabulated_pair` to derive forces from a cubic energy interpolant.
+LJ also accepts `"cutoff_mode": "quadratic_shift"`, the quadratic
+shift used with [smooth dipolar interactions](dipole-shifted.md).
 The defaults remain `"energy_shift"` and `"linear"`, respectively.
 Both options survive checkpoint and restart. [Conventions and validation](engine-validation.md)
 

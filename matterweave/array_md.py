@@ -17,7 +17,7 @@ from .npt import (AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT, _Anisot
                   _IsotropicIntegrator, _StressIntegrator, _TriclinicIntegrator, _Rates)
 from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
-                         LennardJonesMixture, TabulatedPair, _hermite, _lj_parameters, _torsion)
+                         LennardJonesMixture, TabulatedPair, _hermite, _lj_parameters, _quadratic_lj, _torsion)
 from .thermostat import Langevin
 
 
@@ -168,16 +168,19 @@ def _pair_kernel(model):
 
     def lennard_jones(squared, delta, weights=None):
         return _lj_force(squared, delta, epsilon, sigma_sq, shift, weights,
-                         model.cutoff**2 if model.cutoff_mode == "force_shift" else None)
+                         model.cutoff**2 if model.cutoff_mode != "energy_shift" else None,
+                         model.cutoff_mode == "quadratic_shift")
     return lennard_jones
 
 
-def _lj_force(squared, delta, epsilon, sigma_sq, shift, weights=None, cutoff_sq=None):
+def _lj_force(squared, delta, epsilon, sigma_sq, shift, weights=None, cutoff_sq=None,quadratic_shift=False):
     with np.errstate(over="ignore", invalid="ignore"):
         r6 = (sigma_sq / squared)**3
         pair_energy = 4 * epsilon * r6 * (r6 - 1) - shift
         virial = 24 * epsilon * r6 * (2*r6 - 1)
-        if cutoff_sq is not None:
+        if quadratic_shift:
+            pair_energy,virial = _quadratic_lj(r6,squared/cutoff_sq,(cutoff_sq-squared)/cutoff_sq,epsilon)
+        elif cutoff_sq is not None:
             radius, cutoff = np.sqrt(squared), np.sqrt(cutoff_sq)
             c6 = (sigma_sq/cutoff_sq)**3
             at_cutoff = 24*epsilon*c6*(2*c6-1)/cutoff
@@ -241,7 +244,8 @@ def _pair_forces(positions, owners, pairs, box, model, kernel, tally):
         raise ValueError("interacting particles overlap")
     if isinstance(kernel, _MixtureKernel):
         energy = _lj_force(squared, delta, epsilon[inside], sigma_sq[inside], shift[inside], weights,
-                           cutoff_sq[inside] if model.cutoff_mode == "force_shift" else None)
+                           cutoff_sq[inside] if model.cutoff_mode != "energy_shift" else None,
+                           model.cutoff_mode == "quadratic_shift")
     else:
         energy = kernel(squared, delta, weights)
     if tally is not None:

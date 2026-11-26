@@ -65,6 +65,8 @@ Gay-Berne model for short-range repulsion when needed. With
 and dipole-dipole interactions remain. This allows composition with a
 separate native charge solver, using a consistent dielectric if desired.
 For long-range dipolar interactions use [DipoleEwald](dipole-ewald.md).
+For a smooth truncated model use [DipoleShiftedForce](dipole-shifted.md),
+with its distinct charge, mixed and pure-dipole switches.
 Coulomb `special_bonds`
 weights scale all pair energies, forces and both torques once; LJ weights
 do not scale this model.
