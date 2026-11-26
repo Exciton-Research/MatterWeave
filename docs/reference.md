@@ -23,6 +23,7 @@ All names below are available directly from `matterweave`.
 | `MSMEAM.from_files(library_file, parameter_file=None, elements=..., type_elements=())` | Native multi-state MEAM with primary minus secondary angular invariants and 25-column libraries. [Conventions](ms-meam.md) |
 | `REBO.from_file(path, type_elements=())` | Native second-generation C/H reactive bond order, angular/conjugation/dihedral terms and analytic forces. [Conventions](rebo.md) |
 | `AIREBO.from_file(path, cutoff_scale=3, lj=True, torsion=True, cutoff_min=None, type_elements=())` | Adaptive REBO with screened intermolecular forces and explicit torsion; `AIREBOMorse` and `AIREBOBC` provide Morse and bond-centric variants. [Conventions](airebo.md) |
+| `ReaxFF.from_file(path, type_elements=(), lgvdw=False, control_file=None, **options)` | Full reactive energy, analytic forces/virials and variational charges from conventional or low-gradient force fields. [Conventions and solver options](reaxff.md) |
 | `AnisotropicNPT(temperature, pressure, tdamp, pdamp, ...)` | Independent x/y/z box lengths under a common pressure, with chains and ramps. [Equations and scope](anisotropic-pressure.md) |
 | `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
 | `VerletList(cutoff, skin, method="auto")` | Keep the instance across frames and iterate over `pairs(state)` for current neighbors in the same format as `neighbor_pairs`. |
@@ -138,7 +139,7 @@ preserving their ratios. Each frame records its current lengths in
 pair cutoff throughout the run. A custom force callback must supply the
 six conservative virial components even when pressure output is disabled.
 
-The deterministic Nosé–Hoover equations include the Martyna–Tobias–Klein
+The deterministic Nose-Hoover equations include the Martyna-Tobias-Klein
 correction and one thermostat each for the particles and the isotropic
 barostat. Temperature uses all `3*N` velocity components, including bulk
 motion. Supply initial velocities for a force-free gas because the thermostat
@@ -305,7 +306,7 @@ Here `a` and `b` denote the two like-pair values of the quantity being mixed.
 | --- | --- | --- |
 | `geometric` | `sqrt(e_i * e_j)` | `sqrt(a * b)` |
 | `arithmetic` | `sqrt(e_i * e_j)` | `(a + b) / 2` |
-| `sixthpower` | `2 * sqrt(e_i * e_j) * s_i³ * s_j³ / (s_i⁶ + s_j⁶)`, with `s` the like-pair sigma | `((a⁶ + b⁶) / 2)^(1/6)` |
+| `sixthpower` | `2 * sqrt(e_i * e_j) * s_i^3 * s_j^3 / (s_i^6 + s_j^6)`, with `s` the like-pair sigma | `((a^6 + b^6) / 2)^(1/6)` |
 
 MatterWeave requires nonnegative finite epsilon and positive finite sigma and cutoff in each
 input row. The neighbor search covers the largest pair cutoff. Each pair

@@ -11,7 +11,9 @@ Native models now include Coulomb/DSF, direct Ewald and FFT PPPM electrostatics,
 heterogeneous molecular topology, fixed-distance RATTLE constraints, EAM
 alloy/FS metals, conventional, multi-state and spline MEAM, Stillinger-Weber/Tersoff
 covalent materials and mixtures, and reactive C/H REBO and AIREBO interactions,
-including AIREBO-M and bond-centric fits.
+including AIREBO-M and bond-centric fits. Native [ReaxFF](docs/reaxff.md)
+adds general reactive force fields with bond-order corrections, coordination,
+angles, conjugation, torsion, hydrogen bonds and self-consistent charges.
 These models run within MatterWeave, with no LAMMPS runtime dependency.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
@@ -39,7 +41,7 @@ and [measurements against LAMMPS](docs/lammps-comparison.md#isotropic-npt)
 For a multicomponent fluid, assign a type to each particle and set the
 Lennard-Jones parameters for each species. Cross interactions can be specified
 explicitly or generated with LAMMPS mixing rules.
-[Two-species input](examples/lj-mixture.json) · [Run file format](docs/run-files.md#type-dependent-lennard-jones-interactions)
+[Two-species input](examples/lj-mixture.json) | [Run file format](docs/run-files.md#type-dependent-lennard-jones-interactions)
 
 For molecular chains and rings, `special_bonds` scales nonbonded forces by
 the number of connecting bonds. The folded-chain example excludes 1-2 and

@@ -17,6 +17,7 @@ from .meam import MEAM
 from .meam_multistate import MSMEAM
 from .rebo import REBO
 from .airebo import AIREBO,AIREBOMorse,AIREBOBC
+from .reaxff import ReaxFF
 from .granular import GranularContact, GranularPlane
 from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
@@ -31,6 +32,7 @@ from .special_bonds import SpecialBonds
 
 
 STYLES = {
+    'reaxff': ReaxFF,
     'rebo': REBO,'airebo': AIREBO,'airebo_morse': AIREBOMorse,'airebo_bc': AIREBOBC,
     'dipole_cut': DipoleCut,'dipole_field': DipoleField,
     'gayberne': GayBerne,
@@ -87,6 +89,13 @@ def potential_from_spec(spec, *, base_directory=None):
                 params['special_bonds'] = SpecialBonds(**params['special_bonds'])
             return ChargeEquilibration.from_file(path,**params)
         mapping = params.pop('type_elements', ())
+        if style == 'reaxff':
+            control_file = params.pop('control_file',None)
+            if control_file is not None:
+                if not isinstance(control_file,str) or not control_file:
+                    raise ValueError('ReaxFF control_file must be a nonempty local path')
+                control_file = Path(base_directory or Path.cwd())/control_file
+            return ReaxFF.from_file(path,type_elements=mapping,control_file=control_file,**params)
         if style in ('rebo','airebo','airebo_morse','airebo_bc'):
             return STYLES[style].from_file(path,type_elements=mapping,**params)
         if style in ('meam','meam_ms'):

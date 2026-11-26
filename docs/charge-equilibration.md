@@ -135,7 +135,9 @@ alone is not a certificate of stability for arbitrary larger parameter
 sets. Parameter selection and validation remain the caller's responsibility.
 
 This is self-consistent electrostatics with variable point or shielded
-charges. It does not implement ReaxFF/COMB bond orders, chemical reactions,
+charges. For reactive bond orders and chemical reactions use the separate
+[ReaxFF model](reaxff.md), which includes its own complete energy and charge
+conventions. This standalone electrostatic model does not implement COMB,
 Slater QEq, CTIP bounds, extended-Lagrangian charge dynamics, Drude dipoles,
 or charge equilibration against Ewald/PPPM. MPI does not yet distribute
 the QEq solver.

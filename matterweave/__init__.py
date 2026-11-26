@@ -22,6 +22,7 @@ from .meam import MEAM
 from .meam_multistate import MSMEAM
 from .rebo import REBO
 from .airebo import AIREBO,AIREBOMorse,AIREBOBC
+from .reaxff import ReaxFF
 from .granular import GranularContact, GranularPlane
 from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
@@ -44,6 +45,7 @@ __all__ += ['SplineMEAM']
 __all__ += ['MEAM','MSMEAM']
 __all__ += ['REBO']
 __all__ += ['AIREBO','AIREBOMorse','AIREBOBC']
+__all__ += ['ReaxFF']
 __all__ += ['GranularContact']
 __all__ += ['GranularPlane','UniformField']
 __all__ += ['AnisotropicNPT','TriclinicNPT']

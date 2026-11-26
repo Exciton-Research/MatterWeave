@@ -239,7 +239,7 @@ def _parse(data):
             if field in ('particles','tangential_stiffness','cutoff_min') and value is None:
                 continue
             if field not in ('style', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
-                             'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'virial_mode', 'include_charge_charge'):
+                             'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
             if 'special_bonds' in params:
@@ -315,6 +315,8 @@ def read_run(path):
                     sources.append((directory/entry['file']).resolve())
                     if isinstance(entry.get('parameter_file'),str):
                         sources.append((directory/entry['parameter_file']).resolve())
+                    if isinstance(entry.get('control_file'),str):
+                        sources.append((directory/entry['control_file']).resolve())
         from dataclasses import replace
         return replace(_parse(_resolve_files(data,directory)),source_paths=tuple(sources))
     except (TypeError, ValueError, OverflowError) as exc:
