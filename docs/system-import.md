@@ -83,6 +83,12 @@ The `class2_lj` pair style imports `"lj/class2"` coefficients with
 sixth-power epsilon/sigma mixing.
 [Complete example and supported scope](class2.md)
 
+`atom_style ellipsoid` additionally reads finite-size shapes, orientations,
+space angular momenta and density-derived masses. The native `gayberne`
+style imports per-type relative well depths and pair coefficients using
+`lammps_coefficients:"gayberne"`.
+[Ellipsoid conventions and runnable NVT example](ellipsoids.md)
+
 Use `"topology": {"types": [1,3]}` to select interactions by their topology
 type. Explicit native `coefficients` can replace source coefficient import.
 For a uniform bonded model such as FENE, use its native parameters together

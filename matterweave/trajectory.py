@@ -20,8 +20,10 @@ def write_dump_frame(stream, state, forces, box):
     charged = charges is not None and any(charges)
     radii = getattr(state,'radii',None)
     spin = getattr(state,'angular_velocities',None)
+    axes = getattr(state,'semiaxes',None)
     stream.write("ITEM: ATOMS id type xu yu zu vx vy vz fx fy fz" + (' q' if charged else '') +
-                 (' radius omegax omegay omegaz' if radii is not None else '') + '\n')
+                 (' radius omegax omegay omegaz' if radii is not None else '') +
+                 (' shapex shapey shapez quatw quati quatj quatk angmomx angmomy angmomz' if axes is not None else '') + '\n')
     types = state.types if state.types is not None else (1,) * len(forces)
     rows = zip(types, state.positions, state.velocities, forces, strict=True)
     for atom_id, (atom_type, x, v, f) in enumerate(rows, 1):
@@ -29,5 +31,8 @@ def write_dump_frame(stream, state, forces, box):
         suffix = f' {charges[atom_id-1]:.17g}' if charged else ''
         if radii is not None:
             suffix += ' '+' '.join(format(v,'.17g') for v in (radii[atom_id-1],*spin[atom_id-1]))
+        if axes is not None:
+            suffix += ' '+' '.join(format(v,'.17g') for v in
+                (*(2*a for a in axes[atom_id-1]),*state.quaternions[atom_id-1],*state.angular_momenta[atom_id-1]))
         stream.write(f"{atom_id} {atom_type} {values}{suffix}\n")
     stream.flush()

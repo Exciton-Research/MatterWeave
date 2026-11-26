@@ -1,4 +1,4 @@
-"""Native LAMMPS data-file import for point particles, spheres and molecular topology."""
+"""Native LAMMPS data-file import for point particles, spheres, ellipsoids and molecular topology."""
 
 from dataclasses import dataclass
 from math import isfinite,pi
@@ -13,8 +13,8 @@ _ARITY = {'Bonds':2,'Angles':3,'Dihedrals':4,'Impropers':4}
 _COEFFICIENTS = {'Pair Coeffs','PairIJ Coeffs','Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs',
     'BondBond Coeffs','BondAngle Coeffs','MiddleBondTorsion Coeffs','EndBondTorsion Coeffs',
     'AngleTorsion Coeffs','AngleAngleTorsion Coeffs','BondBond13 Coeffs','AngleAngle Coeffs'}
-_SECTIONS = set(_ARITY) | _COEFFICIENTS | {'Atoms','Masses','Velocities'}
-_STYLES = {'atomic':5,'charge':6,'molecular':6,'full':7,'bond':6,'angle':6,'sphere':7}
+_SECTIONS = set(_ARITY) | _COEFFICIENTS | {'Atoms','Masses','Velocities','Ellipsoids'}
+_STYLES = {'atomic':5,'charge':6,'molecular':6,'full':7,'bond':6,'angle':6,'sphere':7,'ellipsoid':7}
 
 
 def _integer(value,minimum=1):
@@ -54,6 +54,9 @@ class LammpsData:
                     tilts=state.cell.tilts,periodic=state.cell.periodic)
         if state.radii is not None:
             result.update(radii=list(state.radii),angular_velocities=[list(v) for v in state.angular_velocities])
+        if state.semiaxes is not None:
+            result.update(semiaxes=[list(a) for a in state.semiaxes],quaternions=[list(q) for q in state.quaternions],
+                          angular_momenta=[list(l) for l in state.angular_momenta])
         return result
 
     def rows(self,kind,types=None):
@@ -163,9 +166,34 @@ class LammpsData:
             result.append((*(labels*2 if diagonal else labels),epsilon,sigma,radius))
         return tuple(result)
 
+    def gayberne_parameters(self,cutoff=None):
+        """Read pair coefficients and consistent per-type relative well depths."""
+        diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
+        if bool(diagonal) == bool(pairs):
+            raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
+        coefficients,wells = [],{}
+        for row in diagonal or pairs:
+            offset = 1 if diagonal else 2
+            labels = tuple(_integer(v) for v in row[:offset])
+            a,b = labels*2 if diagonal else labels
+            values = _floats(row[offset:])
+            if len(values) not in (8,9):
+                raise ValueError('Gay-Berne coefficients require epsilon, sigma, six relative well depths and optional cutoff')
+            radius = values[8] if len(values) == 9 else cutoff
+            if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius <= 0:
+                raise ValueError('supply a positive cutoff for Gay-Berne coefficient import')
+            coefficients.append((a,b,*values[:2],radius))
+            for label,depths in ((a,values[2:5]),(b,values[5:8])):
+                if not any(depths):
+                    continue
+                if min(depths) <= 0 or (label in wells and wells[label] != depths):
+                    raise ValueError('Gay-Berne relative well depths must be positive and consistent for each type')
+                wells[label] = depths
+        return dict(coefficients=tuple(coefficients),well_depths=tuple((label,*depths) for label,depths in sorted(wells.items())))
+
 
 def read_lammps_data(path,*,atom_style=None,periodic=(True,True,True),mass_by_type=()):
-    """Read atomic, charge, molecular/full, bond or angle point-particle data.
+    """Read point-particle, molecular, sphere or finite-size ellipsoid data.
 
     Boundary flags and units are external to the file and must match the
     intended simulation. Unknown sections/fields are rejected. Masses may be
@@ -210,7 +238,7 @@ def _read(path,atom_style,periodic,mass_by_type):
                 name,values = 'tilts',_floats(fields[:-3])
                 if len(values) != 3:
                     raise ValueError('cell tilts require three values')
-            elif ' '.join(fields[1:]) in ('atoms','bonds','angles','dihedrals','impropers',
+            elif ' '.join(fields[1:]) in ('atoms','bonds','angles','dihedrals','impropers','ellipsoids',
                     'atom types','bond types','angle types','dihedral types','improper types'):
                 name,values = ' '.join(fields[1:]),_integer(fields[0],0)
             else:
@@ -229,10 +257,11 @@ def _read(path,atom_style,periodic,mass_by_type):
     elif comment_style and atom_style != comment_style[0]:
         raise ValueError('atom_style conflicts with the Atoms section comment')
     if atom_style not in _STYLES:
-        raise ValueError('select supported atom_style: atomic, charge, molecular, full, bond, angle or sphere')
+        raise ValueError('select supported atom_style: atomic, charge, molecular, full, bond, angle, sphere or ellipsoid')
     expected = _STYLES[atom_style]
     atoms = {}
     radii,particle_masses = {},{}
+    densities = {}
     image_sizes = set()
     for row in sections.get('Atoms',[]):
         if len(row) not in (expected,expected+3):
@@ -254,6 +283,13 @@ def _read(path,atom_style,periodic,mass_by_type):
                 raise ValueError('sphere diameter and density must be positive')
             radii[pid] = diameter/2
             particle_masses[pid] = density*pi*diameter**3/6
+        if atom_style == 'ellipsoid':
+            if _integer(row[2],0) != 1:
+                raise ValueError('ellipsoid import currently requires finite-size particles with ellipsoidflag 1')
+            density = _floats([row[3]])[0]
+            if density <= 0:
+                raise ValueError('ellipsoid density must be positive')
+            densities[pid] = density
         x = _floats(row[expected-3:expected])
         images = tuple(_integer(v,-2**63) for v in row[expected:]) if len(row) > expected else (0,0,0)
         if any(image and not p for image,p in zip(images,cell.periodic)):
@@ -262,6 +298,25 @@ def _read(path,atom_style,periodic,mass_by_type):
         atoms[pid] = (label,charge,tuple(a-o+b for a,o,b in zip(x,origin,shift)),molecule)
     if len(atoms) != header['atoms'] or len(image_sizes) > 1:
         raise ValueError('atom count or image-flag columns do not match the data header')
+    semiaxes,orientations = {},{}
+    if 'Ellipsoids' in sections and atom_style != 'ellipsoid':
+        raise ValueError('Ellipsoids section requires atom_style ellipsoid')
+    for row in sections.get('Ellipsoids',()):
+        if atom_style != 'ellipsoid' or len(row) != 8:
+            raise ValueError('Ellipsoids rows require atom ID, three diameters and four quaternion components')
+        pid = _integer(row[0])
+        if pid not in atoms or pid in semiaxes:
+            raise ValueError('unknown or duplicate ellipsoid atom ID')
+        values = _floats(row[1:])
+        a,b,c = (v/2 for v in values[:3])
+        if min(a,b,c) <= 0:
+            raise ValueError('ellipsoid diameters must be positive')
+        semiaxes[pid],orientations[pid] = (a,b,c),values[3:]
+        particle_masses[pid] = densities[pid]*(4*pi/3)*a*b*c
+    if atom_style == 'ellipsoid' and (header.get('ellipsoids') != len(atoms) or len(semiaxes) != len(atoms)):
+        raise ValueError('ellipsoid header and shape section must contain every finite-size particle')
+    if atom_style != 'ellipsoid' and header.get('ellipsoids',0):
+        raise ValueError('ellipsoid counts require atom_style ellipsoid')
     masses = {}
     for row in sections.get('Masses',[]):
         if len(row) != 2:
@@ -278,21 +333,21 @@ def _read(path,atom_style,periodic,mass_by_type):
             raise ValueError('mass overrides must be finite and positive')
         overrides[label] = mass
     masses.update(overrides)
-    if atom_style == 'sphere' and sections.get('Masses'):
-        raise ValueError('sphere data uses per-particle diameter and density rather than a Masses section')
-    if (atom_style != 'sphere' and any(row[0] not in masses for row in atoms.values())) or any(m <= 0 for m in masses.values()):
+    if atom_style in ('sphere','ellipsoid') and sections.get('Masses'):
+        raise ValueError('sphere and ellipsoid data uses per-particle shape and density rather than a Masses section')
+    if (atom_style not in ('sphere','ellipsoid') and any(row[0] not in masses for row in atoms.values())) or any(m <= 0 for m in masses.values()):
         raise ValueError('supply positive Masses or mass_by_type for every used atom type')
     velocities = {}
     angular = {}
     for row in sections.get('Velocities',[]):
-        if len(row) != (7 if atom_style == 'sphere' else 4):
-            raise ValueError('velocity rows require ID, three velocities and three angular velocities for spheres')
+        if len(row) != (7 if atom_style in ('sphere','ellipsoid') else 4):
+            raise ValueError('velocity rows require ID, three velocities and three spin components for extended particles')
         pid = _integer(row[0])
         if pid not in atoms or pid in velocities:
             raise ValueError('unknown or duplicate velocity atom ID')
         values = _floats(row[1:])
         velocities[pid] = values[:3]
-        if atom_style == 'sphere':
+        if atom_style in ('sphere','ellipsoid'):
             angular[pid] = values[3:]
     if 'Velocities' in sections and len(velocities) != len(atoms):
         raise ValueError('Velocities section must contain every atom')
@@ -312,15 +367,18 @@ def _read(path,atom_style,periodic,mass_by_type):
         if len(rows) != header.get(kind.lower(),0):
             raise ValueError(f'{kind} count does not match the data header')
         topology[kind] = tuple(rows)
-    if atom_style in ('atomic','charge','sphere') and any(topology.values()):
+    if atom_style in ('atomic','charge','sphere','ellipsoid') and any(topology.values()):
         raise ValueError('molecular topology requires a molecular atom style')
     coefficients = {name:tuple(sections[name]) for name in _COEFFICIENTS if name in sections}
     ids = tuple(sorted(atoms))
-    state = State(ids,[(overrides.get(atoms[i][0],particle_masses[i]) if atom_style == 'sphere' else masses[atoms[i][0]])
+    state = State(ids,[(overrides.get(atoms[i][0],particle_masses[i]) if atom_style in ('sphere','ellipsoid') else masses[atoms[i][0]])
                       for i in ids],[atoms[i][2] for i in ids],
                   [velocities.get(i,(0,0,0)) for i in ids],cell,
                   types=[atoms[i][0] for i in ids],charges=[atoms[i][1] for i in ids],
                   radii=[radii[i] for i in ids] if atom_style == 'sphere' else None,
-                  angular_velocities=[angular.get(i,(0.,0.,0.)) for i in ids] if atom_style == 'sphere' else None)
+                  angular_velocities=[angular.get(i,(0.,0.,0.)) for i in ids] if atom_style == 'sphere' else None,
+                  semiaxes=[semiaxes[i] for i in ids] if atom_style == 'ellipsoid' else None,
+                  quaternions=[orientations[i] for i in ids] if atom_style == 'ellipsoid' else None,
+                  angular_momenta=[angular.get(i,(0.,0.,0.)) for i in ids] if atom_style == 'ellipsoid' else None)
     return LammpsData(state,MappingProxyType(topology),MappingProxyType(coefficients),
                       tuple(atoms[i][3] for i in ids),origin,atom_style)

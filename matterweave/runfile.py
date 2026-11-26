@@ -100,6 +100,10 @@ def _resolve_system(data,directory):
             raise ValueError('each potential must be an object')
         params = dict(entry)
         style = params.get('style')
+        if style == 'gayberne' and 'lammps_coefficients' in params:
+            if 'coefficients' in params or 'well_depths' in params or params.pop('lammps_coefficients') != 'gayberne':
+                raise ValueError('choose imported Gay-Berne parameters or explicit pair and well-depth rows')
+            params.update(imported.gayberne_parameters(params.pop('cutoff',None)))
         if style in ('lennard_jones_mixture','class2_lj') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
@@ -164,7 +168,7 @@ def _parse(data):
     if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("expected a run file with version 1")
     unknown = data.keys() - {"version", "positions", "velocities", "masses", "types", "box",
-                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages", "charges", "tilts", "periodic", "constraints", "radii", "angular_velocities"}
+                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages", "charges", "tilts", "periodic", "constraints", "radii", "angular_velocities", "semiaxes", "quaternions", "angular_momenta"}
     if unknown:
         raise ValueError(f"unknown run field {min(unknown)!r}")
     data = _resolve_files(data)
@@ -174,7 +178,7 @@ def _parse(data):
         base = {k: v for k, v in data.items() if k != "stages"}
         from dataclasses import replace
         return replace(_parse(base), protocol=data)
-    for name in ("positions", "velocities", "masses", "types", "box", "dt", "charges", "tilts", "radii", "angular_velocities"):
+    for name in ("positions", "velocities", "masses", "types", "box", "dt", "charges", "tilts", "radii", "angular_velocities", "semiaxes", "quaternions", "angular_momenta"):
         if name in data:
             _numbers(data[name], name)
     x = data.get("positions")
@@ -191,7 +195,8 @@ def _parse(data):
         raise ValueError("types must be an array with one type per particle")
     state = State(range(n), masses, x, data.get("velocities", ((0., 0., 0.),) * n), cell,
                   types=data.get("types"), charges=data.get("charges"),radii=data.get('radii'),
-                  angular_velocities=data.get('angular_velocities'))
+                  angular_velocities=data.get('angular_velocities'),semiaxes=data.get('semiaxes'),
+                  quaternions=data.get('quaternions'),angular_momenta=data.get('angular_momenta'))
     dt, steps = data.get("dt", .002), data.get("steps", 20)
     if type(dt) not in (float, int) or dt <= 0 or type(steps) is not int or steps < 0:
         raise ValueError("dt must be positive and steps must be a nonnegative integer")
@@ -210,7 +215,7 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'class2_lj'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'class2_lj', 'gayberne'}
     if 'special_bonds' in data:
         spec = data['special_bonds']
         if (not isinstance(spec, dict) or not {'lj', 'coul'} & set(spec)
@@ -281,6 +286,8 @@ def _parse(data):
             raise ValueError('constraints currently support fixed-cell NVE/NVT without minimization')
     if state.radii is not None and any(term is not None for term in (npt,nvt,thermostat,constraints)):
         raise ValueError('sphere dynamics currently supports fixed-cell NVE without thermostat or RATTLE')
+    if state.semiaxes is not None and any(term is not None for term in (npt,thermostat,constraints,minimization)):
+        raise ValueError('ellipsoid dynamics supports fixed-cell NVE/Nose-Hoover NVT without RATTLE or minimization')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
         if state.radii is None:
             raise ValueError('granular contacts require sphere radii')

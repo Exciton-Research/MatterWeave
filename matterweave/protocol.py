@@ -83,10 +83,11 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
         else:
             sphere_cache = (dict(_restart_forces=last.forces,_restart_torques=last.torques,
                                 _restart_virial=last.integration_virial,_restart_energy=last.potential_energy)
-                            if last is not None and state.radii is not None and run.minimize is None else {})
+                            if last is not None and (state.radii is not None or state.semiaxes is not None) and run.minimize is None else {})
             frames = periodic_md(state.positions, state.velocities, state.cell,
                                  masses=state.masses, types=state.types, charges=state.charges, dt=run.dt, steps=count,
                                  radii=state.radii,angular_velocities=state.angular_velocities,
+                                 semiaxes=state.semiaxes,quaternions=state.quaternions,angular_momenta=state.angular_momenta,
                                  contact_history=state.contact_history,**sphere_cache,
                                  thermostat=run.thermostat, npt=run.npt, nvt=run.nvt,
                                  constraints=run.constraints, workers=workers, pressure=pressure, **_models(run))
@@ -108,7 +109,8 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
         state = State(range(len(last.positions)), last.settings.masses if last.settings.masses.ndim else
                       [float(last.settings.masses)]*len(last.positions), last.positions, last.velocities,
                       last.settings.cell or Cell(last.settings.box), step=global_step, types=last.types, charges=last.charges,
-                      radii=last.radii,angular_velocities=last.angular_velocities,contact_history=last.contact_history)
+                      radii=last.radii,angular_velocities=last.angular_velocities,contact_history=last.contact_history,
+                      semiaxes=last.semiaxes,quaternions=last.quaternions,angular_momenta=last.angular_momenta)
         resumed = None
 
 

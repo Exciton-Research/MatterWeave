@@ -66,10 +66,13 @@ class Frame:
     rotational_kinetic_energy: float = 0.
     integration_virial: tuple | None = None
     contact_history: tuple = ()
+    semiaxes: np.ndarray | None = None
+    quaternions: np.ndarray | None = None
+    angular_momenta: np.ndarray | None = None
 
     @property
     def translational_kinetic_energy(self):
-        if self.radii is None:
+        if self.radii is None and self.semiaxes is None:
             return self.kinetic_energy
         return float(.5*np.sum(self.settings.masses*np.sum(self.velocities*self.velocities,axis=1)))
 
@@ -359,7 +362,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 integrator=None, nvt=None, _restart_forces=None, _npt_rates=None, _integrator_state=None,
                 _chain_state=None, charges=None, potentials=(), constraints=None,
                 radii=None, angular_velocities=None, _restart_torques=None,
-                _restart_virial=None, _restart_energy=None,contact_history=()):
+                _restart_virial=None, _restart_energy=None,contact_history=(),
+                semiaxes=None,quaternions=None,angular_momenta=None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -374,6 +378,18 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     JSON state, preserved in each frame for checkpointing.
     Close a partially consumed generator to release its worker pool immediately.
     """
+    if semiaxes is not None or quaternions is not None or angular_momenta is not None:
+        if (any(p is not None for p in (radii,angular_velocities,thermostat,npt,integrator,constraints))
+                or extra_potentials or contact_history):
+            raise ValueError('ellipsoid dynamics supports fixed-cell NVE/NVT and registered native potentials')
+        from .array_aspheres import ellipsoid_frames
+        yield from ellipsoid_frames(positions,velocities,box,masses=masses,types=types,model=model,
+            dt=dt,steps=steps,workers=workers,bonds=bonds,angles=angles,dihedrals=dihedrals,
+            start_step=start_step,charges=charges,potentials=potentials,semiaxes=semiaxes,
+            quaternions=quaternions,angular_momenta=angular_momenta,pressure=pressure,
+            restart_forces=_restart_forces,restart_torques=_restart_torques,
+            restart_virial=_restart_virial,restart_energy=_restart_energy,nvt=nvt,chain_state=_chain_state)
+        return
     if radii is not None or angular_velocities is not None:
         if any(p is not None for p in (thermostat,npt,nvt,integrator,constraints)) or extra_potentials:
             raise ValueError('sphere array dynamics supports fixed-cell NVE and registered native potentials')

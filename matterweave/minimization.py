@@ -66,6 +66,8 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
     """
     if not isinstance(settings, MinimizationSettings):
         raise ValueError("expected MinimizationSettings")
+    if state.semiaxes is not None:
+        raise ValueError('ellipsoid minimization requires orientation relaxation and is not yet supported')
     potentials = tuple(potentials)
     if any(getattr(p,'velocity_dependent',False) for p in potentials):
         raise ValueError('velocity-dependent contacts require dynamics rather than energy minimization')

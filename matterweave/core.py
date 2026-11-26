@@ -128,6 +128,9 @@ class State:
     radii: tuple[float, ...] | None = None
     angular_velocities: tuple[Vector, ...] | None = None
     contact_history: tuple = ()
+    semiaxes: tuple[Vector, ...] | None = None
+    quaternions: tuple | None = None
+    angular_momenta: tuple[Vector, ...] | None = None
 
     def __post_init__(self):
         for name in ("ids", "masses"):
@@ -144,6 +147,23 @@ class State:
         if len(charges) != n or any(isinstance(q, bool) or not isfinite(q) for q in charges):
             raise ValueError("expected one finite charge per particle")
         object.__setattr__(self, "charges", tuple(map(float, charges)))
+        if self.semiaxes is None:
+            if self.quaternions is not None or self.angular_momenta is not None:
+                raise ValueError('quaternions and angular momenta require ellipsoid semiaxes')
+        else:
+            from .rotation import quaternion
+            if self.radii is not None or self.angular_velocities is not None:
+                raise ValueError('choose ellipsoid semiaxes and angular momenta or sphere radii and angular velocities')
+            shape = tuple(map(vector,self.semiaxes))
+            if len(shape) != n or any(isinstance(v,bool) or v <= 0 for row in shape for v in row):
+                raise ValueError('ellipsoid semiaxes must be three positive finite values per particle')
+            orientations = ((1.,0.,0.,0.),)*n if self.quaternions is None else tuple(map(quaternion,self.quaternions))
+            momentum = ((0.,0.,0.),)*n if self.angular_momenta is None else tuple(map(vector,self.angular_momenta))
+            if len(orientations) != n or len(momentum) != n or any(isinstance(v,bool) for row in momentum for v in row):
+                raise ValueError('each ellipsoid requires one quaternion and one angular momentum')
+            object.__setattr__(self,'semiaxes',shape)
+            object.__setattr__(self,'quaternions',orientations)
+            object.__setattr__(self,'angular_momenta',momentum)
         if self.radii is None:
             if self.angular_velocities is not None:
                 raise ValueError('angular velocities require finite-size sphere radii')
@@ -176,6 +196,8 @@ class State:
             raise ValueError("masses must be finite and positive")
         if self.radii is not None and any(not isfinite(i) or i <= 0 for i in self.moments_of_inertia):
             raise ValueError('sphere moments of inertia must be finite and positive')
+        if self.semiaxes is not None and any(not isfinite(i) or i <= 0 for row in self.principal_moments_of_inertia for i in row):
+            raise ValueError('ellipsoid principal moments of inertia must be finite and positive')
 
     def displacement(self, i, j):
         delta = tuple(a - b for a, b in zip(self.positions[i], self.positions[j]))
@@ -192,13 +214,30 @@ class State:
 
     @property
     def rotational_kinetic_energy(self):
+        if self.semiaxes is not None:
+            from .rotation import to_body
+            return sum(.5*sum(l*l/i for l,i in zip(to_body(q,momentum),inertia))
+                       for q,momentum,inertia in zip(self.quaternions,self.angular_momenta,self.principal_moments_of_inertia))
         return 0. if self.radii is None else sum(.5*i*sum(w*w for w in omega)
             for i,omega in zip(self.moments_of_inertia,self.angular_velocities))
 
     @property
+    def principal_moments_of_inertia(self):
+        return None if self.semiaxes is None else tuple(
+            (.2*m*(b*b+c*c),.2*m*(a*a+c*c),.2*m*(a*a+b*b)) for m,(a,b,c) in zip(self.masses,self.semiaxes))
+
+    @property
+    def spin_angular_velocities(self):
+        if self.semiaxes is None:
+            return self.angular_velocities
+        from .rotation import angular_velocity
+        return tuple(angular_velocity(q,l,i) for q,l,i in zip(
+            self.quaternions,self.angular_momenta,self.principal_moments_of_inertia))
+
+    @property
     def kinetic_energy(self):
         trans = self.translational_kinetic_energy
-        return trans if self.radii is None else trans+self.rotational_kinetic_energy
+        return trans if self.radii is None and self.semiaxes is None else trans+self.rotational_kinetic_energy
 
 
 @dataclass(frozen=True)
@@ -211,17 +250,24 @@ class Evaluation:
     contact_history: tuple | None = None
 
 
-def kinetic_temperature(frame, *, extra_dof=0):
+def kinetic_temperature(frame, *, extra_dof=0,include_rotation=False):
     """Translational temperature from a State or array Frame, in reduced units.
 
     Constraint degrees of freedom are removed automatically. extra_dof removes
-    additional degrees of freedom. Velocities include bulk motion.
+    additional degrees of freedom. Velocities include bulk motion. With
+    include_rotation=True, extended particles contribute 3N additional spin
+    degrees of freedom and their rotational kinetic energy.
     """
     dof = 3 * len(frame.velocities)-getattr(frame, 'removed_dof', 0)
+    if type(include_rotation) is not bool:
+        raise ValueError('include_rotation must be true or false')
+    if include_rotation and (getattr(frame,'radii',None) is not None or getattr(frame,'semiaxes',None) is not None):
+        dof += 3*len(frame.velocities)
     if type(extra_dof) is not int or not 0 <= extra_dof <= dof:
-        raise ValueError("removed degrees of freedom must be an integer between 0 and 3N")
+        raise ValueError("removed degrees of freedom must be an integer within the available degrees of freedom" if include_rotation
+                         else "removed degrees of freedom must be an integer between 0 and 3N")
     dof -= extra_dof
-    kinetic = getattr(frame,'translational_kinetic_energy',frame.kinetic_energy)
+    kinetic = frame.kinetic_energy if include_rotation else getattr(frame,'translational_kinetic_energy',frame.kinetic_energy)
     return kinetic / (0.5*dof) if dof else 0.
 
 
@@ -257,7 +303,7 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
         state = replace(state, charges=provider.equilibrate(state))
         charges = state.charges
     forces = [[0., 0., 0.] for _ in state.ids]
-    torques = [[0.,0.,0.] for _ in state.ids] if state.radii is not None else None
+    torques = [[0.,0.,0.] for _ in state.ids] if state.radii is not None or state.semiaxes is not None else None
     energy = 0.
     tally = [0.]*6 if virial else None
     for potential in potentials:
@@ -282,7 +328,7 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
         energy += term.energy
         if term.torques is not None:
             if torques is None or len(term.torques) != len(torques):
-                raise ValueError('torques require finite-size spheres with one torque per particle')
+                raise ValueError('torques require finite-size particles with one torque per particle')
             for total,addition in zip(torques,term.torques):
                 for axis,value in enumerate(vector(addition)):
                     total[axis] += value
@@ -328,6 +374,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     potentials = tuple(potentials)
     if state.radii is not None and (thermostat is not None or constraints is not None):
         raise ValueError('sphere dynamics currently supports fixed-cell NVE without RATTLE or Langevin')
+    if state.semiaxes is not None and (thermostat is not None or constraints is not None):
+        raise ValueError('ellipsoid dynamics supports fixed-cell NVE without RATTLE or Langevin')
     if constraints is not None:
         from .constraints import Rattle
         if not isinstance(constraints, Rattle) or thermostat is not None:
@@ -355,7 +403,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     if _restart_evaluation is not None:
         if (not isinstance(result,Evaluation) or not isfinite(result.energy)
                 or len(result.forces) != len(state.ids)
-                or (state.radii is not None and (result.torques is None or len(result.torques) != len(state.ids)))
+                or ((state.radii is not None or state.semiaxes is not None) and
+                    (result.torques is None or len(result.torques) != len(state.ids)))
                 or (virial and (result.virial is None or len(result.virial) != 6 or not all(map(isfinite,result.virial))))):
             raise ValueError('invalid saved integration evaluation')
         for rows in (result.forces,result.torques or ()):
@@ -379,9 +428,15 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     for _ in range(steps):
         previous = state.positions
         half = _kick(state, result.forces, dt / 2)
+        rotation = {}
+        if state.semiaxes is not None:
+            from .rotation import drift
+            momentum = _advance(state.angular_momenta,result.torques,dt/2)
+            rotation = dict(angular_momenta=momentum,quaternions=tuple(drift(q,l,i,dt) for q,l,i in
+                zip(state.quaternions,momentum,state.principal_moments_of_inertia)))
         state = replace(state, positions=_advance(state.positions, half, dt),
                         velocities=half, step=state.step + 1,
-                        angular_velocities=_spin_kick(state,result.torques,dt/2))
+                        angular_velocities=_spin_kick(state,result.torques,dt/2),**rotation)
         if constraints is not None:
             x,v = constraints.positions(previous,state.positions,state.velocities,state.masses,state.cell,dt,state.ids)
             state = replace(state, positions=x, velocities=v)
@@ -390,8 +445,10 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
             state = replace(state, charges=result.charges)
         if result.contact_history is not None:
             state = replace(state,contact_history=result.contact_history)
+        rotation = (dict(angular_momenta=_advance(state.angular_momenta,result.torques,dt/2))
+                    if state.semiaxes is not None else {})
         state = replace(state, velocities=_kick(state, result.forces, dt / 2),
-                        angular_velocities=_spin_kick(state,result.torques,dt/2))
+                        angular_velocities=_spin_kick(state,result.torques,dt/2),**rotation)
         if constraints is not None:
             state = replace(state, velocities=constraints.velocities(state.positions,state.velocities,
                             state.masses,state.cell,dt,state.ids))

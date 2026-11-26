@@ -201,6 +201,10 @@ Native [Class II molecular force fields](docs/class2.md) support 9-6 LJ,
 anharmonic bonds/angles, every base class2 bonded cross term, charge coupling
 and complete LAMMPS coefficient-section import.
 
+Native [ellipsoids and Gay-Berne fluids](docs/ellipsoids.md) support analytic
+forces/torques, reversible rigid-rotor integration, NVE/NVT, shape and
+force-field import, orientation output and exact restart.
+
 Native [ADP metals and alloys](docs/angular-metals.md) support extended
 setfl files, angular forces and exact restart.
 [Independent-axis NPT](docs/anisotropic-pressure.md) supports separate

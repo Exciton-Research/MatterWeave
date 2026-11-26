@@ -84,6 +84,12 @@ Use `class2_lj`, `class2_bonds`, `class2_angles`, `class2_dihedrals` and
 cross terms and complete coefficient-section import.
 [Imported molecular example and coefficient conventions](class2.md)
 
+`gayberne` supports ellipsoid mixtures with top-level `semiaxes`,
+`quaternions` and `angular_momenta`, or native ellipsoid data import.
+Fixed-cell NVE and Nose-Hoover NVT include rotation; `--body-temperature`
+reports temperature over translation and spin.
+[Conventions, example and validation](ellipsoids.md)
+
 File-based EAM, SW and Tersoff styles accept a local `file` path relative to
 the run file. For example, `{"style":"eam","file":"CuNi.eam.alloy",
 "format":"setfl","type_elements":[[1,"Cu"],[2,"Ni"]]}` maps particle

@@ -105,7 +105,7 @@ def save_checkpoint(path, frame: Frame):
             metadata["model"].update(style="lennard_jones_mixture" if isinstance(model, LennardJonesMixture)
                                      else "lennard_jones", cutoff_mode=model.cutoff_mode)
     if (settings.potentials or settings.cell is not None or settings.constraints is not None
-            or isinstance(settings.npt, AnisotropicNPT) or frame.radii is not None
+            or isinstance(settings.npt, AnisotropicNPT) or frame.radii is not None or frame.semiaxes is not None
             or (frame.charges is not None and np.any(frame.charges))):
         from .native import potential_spec
         metadata['version'] = 14
@@ -142,6 +142,12 @@ def save_checkpoint(path, frame: Frame):
     if isinstance(settings.npt,StressNPT):
         metadata['version'] = 20
         metadata['npt']['mode'] = 'stress'
+    if frame.semiaxes is not None:
+        metadata.update(version=21,particle_kind='ellipsoid',ellipsoid_energy=float(frame.potential_energy))
+        for name in ('semiaxes','quaternions','angular_momenta','torques'):
+            extra_arrays[name] = getattr(frame,name)
+        extra_arrays['integration_forces'] = frame.forces
+        extra_arrays['integration_virial'] = np.asarray(frame.integration_virial)
     if model is not None and model.special_bonds is not None and model.special_bonds.coul != (1.,1.,1.):
         metadata['special_coul'] = model.special_bonds.coul
     path = Path(path)
@@ -165,8 +171,12 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
-    if type(version) is not int or not 1 <= version <= 20:
+    if type(version) is not int or not 1 <= version <= 21:
         raise ValueError("unsupported MatterWeave checkpoint version")
+    if version == 21 and metadata.get('particle_kind') != 'ellipsoid':
+        raise ValueError('version 21 checkpoint requires ellipsoid particle state')
+    if version != 21 and 'particle_kind' in metadata:
+        raise ValueError('ellipsoid particle state requires checkpoint version 21')
     if type(metadata.get("step")) is not int or metadata["step"] < 0:
         raise ValueError("checkpoint step must be a nonnegative integer")
     if type(metadata.get("dt")) not in (int, float) or not isfinite(metadata["dt"]) or metadata["dt"] <= 0:
@@ -236,6 +246,29 @@ def _validate_frame(frame):
         snapshot = State(range(n),np.broadcast_to(mass,(n,)),frame.positions,frame.velocities,
                          radii=frame.radii,angular_velocities=frame.angular_velocities,contact_history=frame.contact_history)
         _history_models(snapshot,frame.settings.potentials)
+    if frame.semiaxes is not None:
+        from .core import State
+        if (frame.radii is not None or frame.contact_history or any(v is not None for v in
+                (frame.settings.npt,frame.settings.thermostat,frame.settings.constraints,
+                 frame.settings.integrator_name))):
+            raise ValueError('ellipsoid checkpoints require fixed-cell native NVE/NVT')
+        if frame.settings.nvt is not None:
+            from .nhchains import _NVTIntegrator
+            if frame.chain_state is None:
+                raise ValueError('ellipsoid NVT checkpoint requires its thermostat state')
+            _NVTIntegrator(frame.settings.nvt,n,frame.settings.dt,frame.chain_state,frame.step,dof=6*n)
+        for name,width in (('semiaxes',3),('quaternions',4),('angular_momenta',3),('torques',3)):
+            values = np.asarray(getattr(frame,name))
+            if values.shape != (n,width) or values.dtype.kind not in 'fiu' or not np.isfinite(values).all():
+                raise ValueError(f'checkpoint {name} requires one finite vector per ellipsoid')
+        snapshot = State(range(n),np.broadcast_to(mass,(n,)),frame.positions,frame.velocities,
+            semiaxes=frame.semiaxes,quaternions=frame.quaternions,angular_momenta=frame.angular_momenta)
+        if not np.array_equal(frame.quaternions,snapshot.quaternions):
+            raise ValueError('checkpoint ellipsoid quaternions must already be normalized')
+        if (not isfinite(frame.rotational_kinetic_energy) or frame.rotational_kinetic_energy < 0
+                or frame.integration_virial is None or len(frame.integration_virial) != 6
+                or not all(map(isfinite,frame.integration_virial))):
+            raise ValueError('checkpoint ellipsoid rotation energy or integration virial is invalid')
 
 
 def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None,
@@ -325,6 +358,14 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
             raise ValueError('checkpoint potentials must be a list')
         # Versions 17/18 describe spheres; later versions can describe points.
         spheres = version in (17,18)
+        ellipsoids = version == 21
+        finite = spheres or ellipsoids
+        if ellipsoids:
+            orientations = archive['quaternions']
+            if (orientations.shape != (len(archive['positions']),4) or orientations.dtype.kind not in 'fiu'
+                    or not np.isfinite(orientations).all()
+                    or np.any(abs(np.linalg.norm(orientations,axis=1)-1.) > 1e-14)):
+                raise ValueError('checkpoint ellipsoid quaternions must be finite and normalized')
         frames = periodic_md(archive["positions"], archive["velocities"], cell,
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
                              dihedrals=dihedrals, dt=metadata["dt"],
@@ -335,12 +376,16 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
                              _chain_state=json.dumps(metadata["chain_state"]) if "chain_state" in metadata else None,
                              _integrator_state=integration_state,
                              types=archive["types"] if version >= 6 else None, thermostat=thermostat,
-                             _restart_forces=archive["integration_forces"] if thermostat is not None or spheres else None,
+                             _restart_forces=archive["integration_forces"] if thermostat is not None or finite else None,
                              radii=archive['radii'] if spheres else None,
                              angular_velocities=archive['angular_velocities'] if spheres else None,
-                             _restart_torques=archive['torques'] if spheres else None,
-                             _restart_virial=archive['integration_virial'] if spheres else None,
-                             _restart_energy=metadata['sphere_energy'] if spheres else None,
+                             _restart_torques=archive['torques'] if finite else None,
+                             _restart_virial=archive['integration_virial'] if finite else None,
+                             _restart_energy=(metadata['sphere_energy'] if spheres else
+                                              metadata['ellipsoid_energy'] if ellipsoids else None),
+                             semiaxes=archive['semiaxes'] if ellipsoids else None,
+                             quaternions=archive['quaternions'] if ellipsoids else None,
+                             angular_momenta=archive['angular_momenta'] if ellipsoids else None,
                              contact_history=metadata['contact_history'] if version == 18 else (),
                              charges=archive['charges'] if version >= 14 else None,
                              potentials=tuple(potential_from_spec(p) for p in terms),
