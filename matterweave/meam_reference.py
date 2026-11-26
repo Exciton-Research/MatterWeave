@@ -79,10 +79,14 @@ class _PairTable:
 
 
 class _Parameters:
+    multistate = False
+
     def __init__(self,library,records):
         self.library = library
         self.n = n = len(library)
         self.flags = dict(_GLOBAL)
+        if self.multistate:
+            self.flags['ialloy'] = 1
         self.pairs = {name:[[value for _ in range(n)] for _ in range(n)] for name,value in _PAIR.items()}
         self.cmin = [[[2. for _ in range(n)] for _ in range(n)] for _ in range(n)]
         self.cmax = [[[2.8 for _ in range(n)] for _ in range(n)] for _ in range(n)]
@@ -112,6 +116,8 @@ class _Parameters:
                     i,j = min(i,j),max(i,j)
                 self.pairs[name][i][j] = value
         f = self.flags
+        if self.multistate and f['ialloy'] != 1:
+            raise ValueError('MS-MEAM requires ialloy = 1 for consistent energy and force density weights')
         if f['rc'] <= 0. or not 0. < f['delr'] <= f['rc'] or f['gsmooth_factor'] <= 0.:
             raise ValueError('MEAM requires positive rc and gsmooth_factor, and 0 < delr <= rc')
         for name,allowed in (('ialloy',(0,1,2)),('erose_form',(0,1,2)),('augt1',(0,1)),
@@ -214,6 +220,12 @@ class _Parameters:
         scaled = r/self.p('re',a,a)-1.
         return [self.rho0[a]*exp(-beta*scaled) for beta in self.beta[a]]
 
+    def decay(self,a,k):
+        return self.beta[a][k]/self.p('re',a,a)
+
+    def reference_radial(self,r,a):
+        return self.radial(r,a)
+
     def background(self,a,t):
         z = _COORDINATION[self.p('lattce',a,a)]
         if self.flags['mixture_ref_t']:
@@ -241,15 +253,14 @@ class _Parameters:
             cubic /= x
         return -self.p('Ec',a,b)*(1.+scaled+cubic*scaled**3)*exp(-scaled)
 
-    def densities(self,r,a,b):
-        ra,rb = self.radial(r,a),self.radial(r,b)
+    def density_moments(self,a,b,ra,rb,*,weighted=False):
         lattice = self.p('lattce',a,b)
         z = _COORDINATION[lattice]
         if lattice == 'c11':
             first,second = ra[:],rb[:]
         elif lattice == 'l12':
             first,second = [8*ra[0]+4*rb[0],0.,0.,0.],[12*ra[0],0.,0.,0.]
-            if self.flags['ialloy'] == 1:
+            if self.flags['ialloy'] == 1 and not weighted:
                 value = 8./3.*(ra[2]*self.t[a][1]-rb[2]*self.t[b][1])**2
                 denom = 8*ra[0]*self.t[a][1]**2+4*rb[0]*self.t[b][1]**2
                 first[2] = value*first[0]/denom if denom > 0. else value
@@ -262,6 +273,12 @@ class _Parameters:
                 sa = shape('dim')
             first = [rb[0]*(1 if lattice == 'tri' else z)]+[s*rho*rho for s,rho in zip(sa,rb[1:])]
             second = [ra[0]*(1 if lattice == 'ch4' else z)]+[s*rho*rho for s,rho in zip(sb,ra[1:])]
+        return first,second
+
+    def densities(self,r,a,b):
+        ra,rb = self.reference_radial(r,a),self.reference_radial(r,b)
+        first,second = self.density_moments(a,b,ra,rb,weighted=self.multistate)
+        lattice = self.p('lattce',a,b)
         if self.p('nn2',a,b):
             z2,ratio,s = self.second(a,b,a,a,b)
             if lattice == 'l12':
@@ -274,6 +291,9 @@ class _Parameters:
                 _,_,s = self.second(a,b,b,b,a)
                 second[0] += z2*s*self.radial(r*ratio,b)[0]
         return first,second,ra,rb
+
+    def reference_gamma(self,density,t):
+        return sum(x*y for x,y in zip(t,density[1:]))/density[0]**2 if density[0] >= 1e-14 else 0.
 
     def raw_pair(self,r,a,b):
         if abs(r) < 1e-20:
@@ -302,8 +322,8 @@ class _Parameters:
                             +tb[1]/6.*(first[2]+second[2])**2+121./40.*tb[2]*(first[3]-second[3])**2)
                 rhoa = sqrt((z*second[0])**2+2./3.*tb[1]*second[2]**2)
         else:
-            ga = sum(t*x for t,x in zip(ta,first[1:]))/first[0]**2 if first[0] >= 1e-14 else 0.
-            gb = sum(t*x for t,x in zip(tb,second[1:]))/second[0]**2 if second[0] >= 1e-14 else 0.
+            ga = self.reference_gamma(first,ta)
+            gb = self.reference_gamma(second,tb)
             rhoa = first[0]*self.g(ga,a)/self.background(a,ta)
             rhob = second[0]*self.g(gb,b)/self.background(b,tb)
         fa,fb,eu = self.embedding(rhoa,a),self.embedding(rhob,b),self.rose(r,a,b)

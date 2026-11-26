@@ -6,7 +6,7 @@ from .meam_reference import _COORDINATION,cutoff,gamma_function,shape
 
 
 class _Node:
-    """Local scalar differentiation, limited to one atom's 30 density moments."""
+    """Local scalar differentiation, limited to one atom's density moments."""
 
     __slots__ = ('value','parents','gradient','tape')
 
@@ -66,19 +66,25 @@ def _g(node,ibar,smooth):
 def embedding_gradient(parameters,element,values):
     p,a = parameters,element
     if values[0] == 0.:
-        return 0.,[0.]*30
+        return 0.,[0.]*len(values)
     tape = []
     x = [_Node(v,tape) for v in values]
-    invariants = [sum(v*v for v in x[2:5]),
+    def invariants(x):
+        return [sum(v*v for v in x[2:5]),
         sum(w*v*v for w,v in zip((1,2,2,1,2,1),x[5:11]))-x[1]*x[1]/3.,
         sum(w*v*v for w,v in zip((1,3,3,3,6,3,1,3,3,1),x[11:21]))-.6*sum(v*v for v in x[21:24])]
-    if p.flags['ialloy'] == 2:
+    angular = invariants(x)
+    if p.multistate:
+        minus = invariants([x[0]]+x[24:47])
+        angular = [v-w for v,w in zip(angular,minus)]
+        t = x[47:50]
+    elif p.flags['ialloy'] == 2:
         t = [_Node(v,tape) for v in p.t[a]]
     elif p.flags['ialloy'] == 1:
         t = [x[24+k]/x[27+k] if abs(x[27+k].value) >= 1e-20 else _Node(0.,tape) for k in range(3)]
     else:
         t = [v/x[0] for v in x[24:27]]
-    gamma = sum(v*w for v,w in zip(t,invariants))/(x[0]*x[0])
+    gamma = (sum(angular) if p.multistate else sum(v*w for v,w in zip(t,angular)))/(x[0]*x[0])
     rho = x[0]*_g(gamma,p.ibar[a],p.flags['gsmooth_factor'])
     z = _COORDINATION[p.p('lattce',a,a)]
     if p.flags['mixture_ref_t']:
@@ -97,7 +103,7 @@ def embedding_gradient(parameters,element,values):
     elif p.flags['emb_lin_neg']:
         result = -amplitude*rho
     else:
-        return 0.,[0.]*30
+        return 0.,[0.]*len(values)
     result.gradient = 1.
     for node in reversed(tape):
         for parent,derivative in node.parents:
@@ -116,6 +122,12 @@ def features(parameters,element):
     result += [(2,axes,1.) for axes in _SECOND]
     result += [(3,axes,1.) for axes in _THIRD]
     result += [(3,(axis,),1.) for axis in range(3)]
+    if p.multistate:
+        angular = result[1:]
+        result = [(k,axes,scale*(p.t[a][k-1] if k else 1.)) for k,axes,scale in result]
+        result += [(k+3,axes,scale*p.t_m[a][k-1]) for k,axes,scale in angular]
+        result += [(0,(),t) for t in p.t[a]]
+        return tuple(result)
     result += [(0,(),t if p.flags['ialloy'] != 2 else 0.) for t in p.t[a]]
     result += [(0,(),t*t if p.flags['ialloy'] == 1 else 0.) for t in p.t[a]]
     if p.flags['ialloy'] == 1:
@@ -142,7 +154,7 @@ def contribution(parameters,element,vector,r,terms):
         projected = sum(x*y for x,y in zip(u,partial))
         value = radial[k]*scale*monomial
         gradients.append(tuple(radial[k]*scale*((partial[c]-u[c]*projected)/r
-                              -p.beta[a][k]/p.p('re',a,a)*monomial*u[c]) for c in range(3)))
+                              -p.decay(a,k)*monomial*u[c]) for c in range(3)))
         values.append(value)
     return values,gradients
 

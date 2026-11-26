@@ -20,6 +20,7 @@ All names below are available directly from `matterweave`.
 | `ADP.from_file(path, type_elements=())` | Extended setfl angular-dependent metal/alloy potentials, including explicit excluded types. [Conventions](angular-metals.md) |
 | `SplineMEAM.from_file(path, element=None, type_elements=())` | Native single/multicomponent spline MEAM with angular density, actual-knot cubic splines and analytic forces. [Conventions](spline-meam.md) |
 | `MEAM.from_files(library_file, parameter_file=None, elements=..., type_elements=())` | Native conventional MEAM with screened angular densities, alloy mixing, second-neighbor reference functions and ZBL blending. [Conventions](meam.md) |
+| `MSMEAM.from_files(library_file, parameter_file=None, elements=..., type_elements=())` | Native multi-state MEAM with primary minus secondary angular invariants and 25-column libraries. [Conventions](ms-meam.md) |
 | `AnisotropicNPT(temperature, pressure, tdamp, pdamp, ...)` | Independent x/y/z box lengths under a common pressure, with chains and ramps. [Equations and scope](anisotropic-pressure.md) |
 | `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
 | `VerletList(cutoff, skin, method="auto")` | Keep the instance across frames and iterate over `pairs(state)` for current neighbors in the same format as `neighbor_pairs`. |

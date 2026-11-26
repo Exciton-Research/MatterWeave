@@ -19,6 +19,7 @@ from .eam import EAM
 from .adp import ADP
 from .meam_spline import SplineMEAM
 from .meam import MEAM
+from .meam_multistate import MSMEAM
 from .granular import GranularContact, GranularPlane
 from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
@@ -38,7 +39,7 @@ __all__ += ['Rattle']
 __all__ += ['EAM']
 __all__ += ['ADP']
 __all__ += ['SplineMEAM']
-__all__ += ['MEAM']
+__all__ += ['MEAM','MSMEAM']
 __all__ += ['GranularContact']
 __all__ += ['GranularPlane','UniformField']
 __all__ += ['AnisotropicNPT','TriclinicNPT']

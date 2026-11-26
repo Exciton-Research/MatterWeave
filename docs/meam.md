@@ -128,8 +128,9 @@ different third-atom set there; MatterWeave uses the geometric radius
 independently of a neighbor-list rebuild schedule.
 
 The model works with minimization, scalar/array NVE, NVT and all four native
-NPT modes. This implementation covers conventional MEAM. MS-MEAM has extra
-density channels and a different library format and remains unimplemented.
+NPT modes. This implementation covers conventional MEAM. [MS-MEAM](ms-meam.md)
+has extra density channels and a different library format, implemented by
+the separate `MSMEAM` class and `meam_ms` run-file style.
 It is also distinct from [spline MEAM](spline-meam.md). Distributed MEAM
 and accelerator kernels remain outside this implementation.
 

@@ -14,6 +14,7 @@ from .eam import EAM
 from .adp import ADP
 from .meam_spline import SplineMEAM
 from .meam import MEAM
+from .meam_multistate import MSMEAM
 from .granular import GranularContact, GranularPlane
 from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
@@ -46,7 +47,7 @@ STYLES = {
     'urey_bradley_angles': UreyBradleyAngles, 'typed_impropers': TypedImpropers,
     'morse_bonds': MorseBonds, 'cosine_angles': CosineAngles,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
-    'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM,
+    'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
     'stillinger_weber_mixture': StillingerWeberMixture, 'tersoff_mixture': TersoffMixture,
 }
@@ -83,13 +84,13 @@ def potential_from_spec(spec, *, base_directory=None):
                 params['special_bonds'] = SpecialBonds(**params['special_bonds'])
             return ChargeEquilibration.from_file(path,**params)
         mapping = params.pop('type_elements', ())
-        if style == 'meam':
+        if style in ('meam','meam_ms'):
             parameter_file = params.pop('parameter_file',None)
             if parameter_file is not None:
                 if not isinstance(parameter_file,str) or not parameter_file:
                     raise ValueError('MEAM parameter_file must be a nonempty local path')
                 parameter_file = Path(base_directory or Path.cwd())/parameter_file
-            return MEAM.from_files(path,parameter_file,type_elements=mapping,**params)
+            return STYLES[style].from_files(path,parameter_file,type_elements=mapping,**params)
         if style == 'meam_spline':
             return SplineMEAM.from_file(path,type_elements=mapping,**params)
         if style == 'adp':

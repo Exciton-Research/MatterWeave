@@ -83,8 +83,12 @@ class MEAM(_VirialPotential):
     parameters: tuple = ()
     type_elements: tuple = ()
 
+    _columns = 19
+    _read_library = staticmethod(_library)
+    _parameter_class = _Parameters
+
     def __post_init__(self):
-        library = _library(self.library)
+        library = self._read_library(self.library)
         records = _records(self.parameters,len(library))
         elements = tuple(row[0] for row in library)
         mapping = tuple(self.type_elements) or tuple(enumerate(elements,1))
@@ -100,7 +104,7 @@ class MEAM(_VirialPotential):
         if not any(v is not None for v in labels.values()):
             raise ValueError('MEAM requires at least one included element mapping')
         try:
-            p = _Parameters(library,records)
+            p = self._parameter_class(library,records)
         except (OverflowError,ZeroDivisionError) as exc:
             raise ValueError('MEAM coefficients cannot produce finite reference densities and pair tables') from exc
         for name,value in (('library',library),('parameters',records),('type_elements',tuple(normalized)),
@@ -115,11 +119,12 @@ class MEAM(_VirialPotential):
         if not elements or len(set(elements)) != len(elements) or any(not isinstance(e,str) or not e for e in elements):
             raise ValueError('MEAM files require an ordered list of distinct element names')
         tokens = shlex.split(Path(library_file).read_text(encoding='ascii'),comments=True)
-        if len(tokens)%19:
-            raise ValueError('conventional MEAM library entries require 19 columns')
+        columns = cls._columns
+        if len(tokens)%columns:
+            raise ValueError(f'{cls.__name__} library entries require {columns} columns')
         selected = {}
-        for start in range(0,len(tokens),19):
-            row = tokens[start:start+19]
+        for start in range(0,len(tokens),columns):
+            row = tokens[start:start+columns]
             if row[0] in elements and row[0] not in selected:
                 selected[row[0]] = row
         if set(elements)-selected.keys():
@@ -168,7 +173,8 @@ class MEAM(_VirialPotential):
             raise ValueError('particle type has no MEAM element mapping') from exc
         p = self._parameters
         count = len(state.ids)
-        moments = [[0.]*30 for _ in range(count)]
+        width = len(self._features[0])
+        moments = [[0.]*width for _ in range(count)]
         neighbors = [[] for _ in range(count)]
         pairs = []
         # Include the complete screening ellipse; unlike a Verlet list this
@@ -194,7 +200,7 @@ class MEAM(_VirialPotential):
             r = sqrt(squared)
             ci,gi = contribution(p,b,v,r,self._features[b])
             cj,gj = contribution(p,a,tuple(-x for x in v),r,self._features[a])
-            for k in range(30):
+            for k in range(width):
                 moments[i][k] += s*ci[k]
                 moments[j][k] += s*cj[k]
             phi,dphi = p.tables[min(a,b),max(a,b)].at(r)
@@ -202,7 +208,7 @@ class MEAM(_VirialPotential):
             active.append((i,j,v,r,s,ds,ci,gi,cj,gj,phi,dphi))
         derivatives = []
         for a,values in zip(types,moments):
-            value,gradient = embedding_gradient(p,a,values) if a is not None else (0.,[0.]*30)
+            value,gradient = embedding_gradient(p,a,values) if a is not None else (0.,[0.]*width)
             energy += value
             derivatives.append(gradient)
         forces = [[0.,0.,0.] for _ in range(count)]
@@ -216,7 +222,7 @@ class MEAM(_VirialPotential):
 
         for i,j,v,r,s,ds,ci,gi,cj,gj,phi,dphi in active:
             di,dj = derivatives[i],derivatives[j]
-            gradient = tuple(s*(dphi*v[c]/r+sum(di[k]*gi[k][c]-dj[k]*gj[k][c] for k in range(30))) for c in range(3))
+            gradient = tuple(s*(dphi*v[c]/r+sum(di[k]*gi[k][c]-dj[k]*gj[k][c] for k in range(width))) for c in range(3))
             apply(i,j,v,gradient)
             coefficient = phi+sum(x*y for x,y in zip(di,ci))+sum(x*y for x,y in zip(dj,cj))
             for k,vector,gradient in ds:
