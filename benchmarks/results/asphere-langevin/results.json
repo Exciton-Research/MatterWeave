@@ -1,0 +1,82 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "reference_controls": [
+    {
+      "case": "spheres-0.002",
+      "frames": 51,
+      "dt": 0.002,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 5.551115123125783e-17,
+      "max_force": 4.440892098500626e-16,
+      "max_quaternion": 2.155506773071636e-08,
+      "max_angular_momentum": 1.1102230246251565e-16,
+      "max_torque": 3.1086244689504383e-15
+    },
+    {
+      "case": "spheres-0.001",
+      "frames": 101,
+      "dt": 0.001,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 2.220446049250313e-16,
+      "max_quaternion": 5.433644811869698e-09,
+      "max_angular_momentum": 2.7755575615628914e-17,
+      "max_torque": 3.552713678800501e-15
+    },
+    {
+      "case": "principal-axis-0.002",
+      "frames": 51,
+      "dt": 0.002,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 5.551115123125783e-17,
+      "max_force": 4.440892098500626e-16,
+      "max_quaternion": 5.432687570638972e-09,
+      "max_angular_momentum": 0.0,
+      "max_torque": 4.996003610813204e-16
+    },
+    {
+      "case": "principal-axis-0.001",
+      "frames": 101,
+      "dt": 0.001,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 6.661338147750939e-16,
+      "max_quaternion": 1.3601227297210805e-09,
+      "max_angular_momentum": 0.0,
+      "max_torque": 4.996003610813204e-16
+    }
+  ],
+  "stochastic_exact_restarts": 3,
+  "reference_frame_convention": {
+    "native_isotropic_drag_error": 1.1102230246251565e-16,
+    "reference_body_drag_difference": 0.49284271267706525,
+    "reference_lab_diagonal_formula_error": 1.3322676295501878e-15,
+    "convention": "Reference multiplies space angular velocity by unrotated principal moments; native isotropic body drag is -angmom*L/damp and rotates principal-axis noise into space. No reference mismatch is hidden."
+  },
+  "equilibrium": {
+    "particles": 64,
+    "dt": 0.001,
+    "steps": 6000,
+    "burn_steps": 1000,
+    "sample_every": 25,
+    "samples_per_energy": 12864,
+    "temperature": 0.5,
+    "body_axis_temperatures": [
+      0.5085857864706647,
+      0.4916784890791027,
+      0.49125759335277863
+    ],
+    "mean_translational_energy": 0.7455067673894265,
+    "mean_rotational_energy": 0.7457609344512729,
+    "variance_translational_energy": 0.3633793240230115,
+    "variance_rotational_energy": 0.3654978556869374,
+    "expected_mean": 0.75,
+    "expected_variance": 0.375
+  },
+  "conventions": "Reduced units; body-axis fluctuation-dissipation, torque in laboratory frame; independent absolute-step uniform noise streams; original translational stream unchanged. Reference stochastic draws differ, so finite-temperature validation uses distributions rather than identical trajectories."
+}

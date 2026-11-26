@@ -380,9 +380,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     Close a partially consumed generator to release its worker pool immediately.
     """
     if semiaxes is not None or quaternions is not None or angular_momenta is not None:
-        if (any(p is not None for p in (radii,angular_velocities,thermostat,integrator,constraints))
+        if (any(p is not None for p in (radii,angular_velocities,integrator,constraints))
                 or extra_potentials or contact_history):
-            raise ValueError('ellipsoid dynamics requires native potentials without RATTLE or Langevin')
+            raise ValueError('ellipsoid dynamics requires native potentials without RATTLE')
         from .array_aspheres import ellipsoid_frames
         yield from ellipsoid_frames(positions,velocities,box,masses=masses,types=types,model=model,
             dt=dt,steps=steps,workers=workers,bonds=bonds,angles=angles,dihedrals=dihedrals,
@@ -390,7 +390,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             quaternions=quaternions,angular_momenta=angular_momenta,pressure=pressure,
             restart_forces=_restart_forces,restart_torques=_restart_torques,
             restart_virial=_restart_virial,restart_energy=_restart_energy,nvt=nvt,npt=npt,npt_rates=_npt_rates,
-            chain_state=_chain_state,restart_virial_lower=_restart_virial_lower)
+            chain_state=_chain_state,restart_virial_lower=_restart_virial_lower,thermostat=thermostat)
         return
     if radii is not None or angular_velocities is not None:
         if any(p is not None for p in (thermostat,npt,nvt,integrator,constraints)) or extra_potentials:
@@ -478,6 +478,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         raise ValueError("each extra potential needs a nonempty name and a callable function")
     if thermostat is not None and not isinstance(thermostat, Langevin):
         raise ValueError("expected a Langevin thermostat")
+    if thermostat is not None and thermostat.angmom is not None:
+        raise ValueError('Langevin angmom requires ellipsoid angular momenta')
     if npt is not None and (not isinstance(npt, IsotropicNPT) or thermostat is not None):
         raise ValueError("supply one NPT ensemble or a Langevin thermostat")
     if nvt is not None and (not isinstance(nvt, NoseHoover) or thermostat is not None or npt is not None):

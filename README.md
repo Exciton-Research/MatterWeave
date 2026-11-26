@@ -206,6 +206,8 @@ forces/torques, reversible rigid-rotor integration, NVE/NVT/NPT, shape and
 force-field import, orientation output and exact restart. Ellipsoid pressure
 control includes independent lengths, tilts and applied stress, with full
 translation/rotation thermostats and conservative shear work.
+Fixed-cell Langevin dynamics also support rotational drag, thermal noise,
+particle selection, temperature ramps and exact restart.
 
 Native [ADP metals and alloys](docs/angular-metals.md) support extended
 setfl files, angular forces and exact restart.

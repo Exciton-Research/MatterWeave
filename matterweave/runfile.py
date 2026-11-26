@@ -259,6 +259,8 @@ def _parse(data):
         if not isinstance(spec, dict) or spec.get("style") != "langevin":
             raise ValueError("thermostat requires style 'langevin'")
         thermostat = Langevin(**{key: value for key, value in spec.items() if key != "style"})
+        if thermostat.angmom is not None and state.semiaxes is None:
+            raise ValueError('Langevin angmom requires ellipsoid angular momenta')
     minimization = None
     if "minimize" in data:
         if not isinstance(data["minimize"], dict):
@@ -286,7 +288,7 @@ def _parse(data):
             raise ValueError('constraints currently support fixed-cell NVE/NVT without minimization')
     if state.radii is not None and any(term is not None for term in (npt,nvt,thermostat,constraints)):
         raise ValueError('sphere dynamics currently supports fixed-cell NVE without thermostat or RATTLE')
-    if state.semiaxes is not None and any(term is not None for term in (thermostat,constraints,minimization)):
+    if state.semiaxes is not None and any(term is not None for term in (constraints,minimization)):
         raise ValueError('ellipsoid dynamics supports NVE/NVT/NPT without RATTLE or minimization')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
         if state.radii is None:

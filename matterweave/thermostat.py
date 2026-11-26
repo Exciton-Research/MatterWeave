@@ -1,4 +1,4 @@
-"""Translational Langevin heat bath in reduced units (Boltzmann constant 1)."""
+"""Translational and rigid-ellipsoid Langevin heat baths in reduced units."""
 
 from dataclasses import dataclass
 from math import isfinite, sqrt
@@ -14,6 +14,8 @@ class Langevin:
     An optional linear ramp runs from absolute step zero to ramp_steps.
     particles selects IDs in a State or zero-based rows in the array engine.
     zero removes the group's mean random force at every force evaluation.
+    angmom additionally thermostats ellipsoid spin with a positive damping
+    multiplier; omission leaves rotations coupled only to physical torques.
     """
 
     temperature: float
@@ -23,6 +25,7 @@ class Langevin:
     ramp_steps: int | None = None
     particles: tuple[int, ...] | None = None
     zero: bool = False
+    angmom: float | None = None
 
     def __post_init__(self):
         for name in ("temperature", "damp", "final_temperature"):
@@ -39,6 +42,11 @@ class Langevin:
             raise ValueError("a temperature ramp requires final_temperature and a positive integer ramp_steps")
         if type(self.zero) is not bool:
             raise ValueError("Langevin zero must be a boolean")
+        if self.angmom is not None:
+            if (isinstance(self.angmom,bool) or not isinstance(self.angmom,Real)
+                    or not isfinite(self.angmom) or self.angmom <= 0):
+                raise ValueError('Langevin angmom must be a positive finite rotational damping factor')
+            object.__setattr__(self,'angmom',float(self.angmom))
         if self.particles is not None:
             ids = tuple(self.particles)
             if not ids or any(type(i) is not int for i in ids) or len(set(ids)) != len(ids):
@@ -68,6 +76,28 @@ class Langevin:
 
     def _noise_scale(self, step, dt):
         return sqrt(self.target(step)) / sqrt(self.damp) / sqrt(dt) * sqrt(24.)
+
+    def _torques(self,state,conservative,dt,rows):
+        if self.angmom is None:
+            return conservative
+        if state.semiaxes is None:
+            raise ValueError('Langevin angmom requires ellipsoid angular momenta')
+        from .rotation import to_space
+        # Body-axis noise covariance 2*T*gamma*I/dt, rotated to space.
+        # Keep the original translational stream unchanged and independent.
+        data = Random(f'matterweave-langevin-rotation/{self.seed}/{state.step}').randbytes(12*len(rows))
+        draws = iter_unpack('<III',data)
+        scale = self._noise_scale(state.step,dt)*sqrt(self.angmom)
+        drag = -self.angmom/self.damp
+        inertias = state.principal_moments_of_inertia
+        torques = list(conservative)
+        for row,values in zip(rows,draws):
+            body = tuple(sqrt(i)*scale*(u/2**32-.5) for i,u in zip(inertias[row],values))
+            noise = to_space(state.quaternions[row],body)
+            torques[row] = tuple(t+drag*l+n for t,l,n in zip(torques[row],state.angular_momenta[row],noise))
+            if not all(map(isfinite,torques[row])):
+                raise ValueError('Langevin torque exceeds the finite range')
+        return tuple(torques)
 
     def _forces(self, state, conservative, dt, rows):
         scale = self._noise_scale(state.step, dt)

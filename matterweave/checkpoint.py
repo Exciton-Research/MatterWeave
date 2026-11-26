@@ -143,7 +143,7 @@ def save_checkpoint(path, frame: Frame):
         metadata['version'] = 20
         metadata['npt']['mode'] = 'stress'
     if frame.semiaxes is not None:
-        metadata.update(version=22 if settings.npt is not None else 21,
+        metadata.update(version=23 if settings.thermostat is not None else 22 if settings.npt is not None else 21,
                         particle_kind='ellipsoid',ellipsoid_energy=float(frame.potential_energy))
         for name in ('semiaxes','quaternions','angular_momenta','torques'):
             extra_arrays[name] = getattr(frame,name)
@@ -174,16 +174,21 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
-    if type(version) is not int or not 1 <= version <= 22:
+    if type(version) is not int or not 1 <= version <= 23:
         raise ValueError("unsupported MatterWeave checkpoint version")
-    if version in (21,22) and metadata.get('particle_kind') != 'ellipsoid':
-        raise ValueError('version 21/22 checkpoint requires ellipsoid particle state')
-    if version not in (21,22) and 'particle_kind' in metadata:
-        raise ValueError('ellipsoid particle state requires checkpoint version 21/22')
+    if version in (21,22,23) and metadata.get('particle_kind') != 'ellipsoid':
+        raise ValueError('version 21/22/23 checkpoint requires ellipsoid particle state')
+    if version not in (21,22,23) and 'particle_kind' in metadata:
+        raise ValueError('ellipsoid particle state requires checkpoint version 21/22/23')
     if version == 21 and metadata.get('npt') is not None:
         raise ValueError('ellipsoid NPT requires checkpoint version 22')
     if version == 22 and metadata.get('npt') is None:
         raise ValueError('version 22 checkpoint requires ellipsoid NPT')
+    if version in (21,22) and metadata.get('langevin') is not None:
+        raise ValueError('ellipsoid Langevin requires checkpoint version 23')
+    if version == 23 and (metadata.get('langevin') is None or metadata.get('npt') is not None
+                         or metadata.get('nvt') is not None):
+        raise ValueError('version 23 checkpoint requires exclusive ellipsoid Langevin control')
     if type(metadata.get("step")) is not int or metadata["step"] < 0:
         raise ValueError("checkpoint step must be a nonnegative integer")
     if type(metadata.get("dt")) not in (int, float) or not isfinite(metadata["dt"]) or metadata["dt"] <= 0:
@@ -256,9 +261,12 @@ def _validate_frame(frame):
     if frame.semiaxes is not None:
         from .core import State
         if (frame.radii is not None or frame.contact_history or any(v is not None for v in
-                (frame.settings.thermostat,frame.settings.constraints,
+                (frame.settings.constraints,
                  frame.settings.integrator_name))):
-            raise ValueError('ellipsoid checkpoints require native NVE/NVT/NPT')
+            raise ValueError('ellipsoid checkpoints require native dynamics without RATTLE')
+        if frame.settings.thermostat is not None and (not isinstance(frame.settings.thermostat,Langevin)
+                or frame.settings.nvt is not None or frame.settings.npt is not None or frame.chain_state is not None):
+            raise ValueError('ellipsoid Langevin checkpoints require exclusive thermostat control')
         if frame.settings.npt is not None:
             from .asphere_npt import _EllipsoidNPT
             if frame.settings.nvt is not None or frame.chain_state is None or frame.npt_rates is None:
@@ -379,7 +387,7 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
             raise ValueError('checkpoint potentials must be a list')
         # Versions 17/18 describe spheres; later versions can describe points.
         spheres = version in (17,18)
-        ellipsoids = version in (21,22)
+        ellipsoids = version in (21,22,23)
         finite = spheres or ellipsoids
         if ellipsoids:
             if version == 22 and (not isinstance(cell,Cell) or

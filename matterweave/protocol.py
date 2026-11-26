@@ -83,7 +83,9 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
         else:
             sphere_cache = (dict(_restart_forces=last.forces,_restart_torques=last.torques,
                                 _restart_virial=last.integration_virial,_restart_energy=last.potential_energy)
-                            if last is not None and (state.radii is not None or state.semiaxes is not None) and run.minimize is None else {})
+                            if last is not None and (state.radii is not None or state.semiaxes is not None)
+                            and run.minimize is None and run.thermostat is None
+                            and last.settings.thermostat is None else {})
             if sphere_cache and state.semiaxes is not None:
                 sphere_cache['_restart_virial_lower'] = last.integration_virial_lower
             frames = periodic_md(state.positions, state.velocities, state.cell,

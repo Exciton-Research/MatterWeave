@@ -122,6 +122,38 @@ are independently checked for second-order energy convergence and
 reversibility in every pressure mode. See the
 [pressure benchmark](../benchmarks/results/ellipsoid-pressure/README.md).
 
+For a stochastic fixed-cell bath, supply
+`thermostat=Langevin(temperature=.06, damp=.2, seed=517, angmom=1.)`.
+The scalar and NumPy engines support translation and rotation, selection
+of particles, temperature ramps, output and exact continuation. Omitting
+`angmom` thermostats translation only. A positive `angmom` value sets
+`gamma_rot=angmom/damp`; cold rotational drag is `-gamma_rot*L` in space.
+Principal-axis uniform noise has covariance
+`2*T*gamma_rot*diag(I)/dt` and is rotated into space before adding torque.
+This gives rotational fluctuation-dissipation and covariant drag/noise
+under a global rotation. A factor `10/3` gives the usual spherical
+rotational/translational diffusivity ratio; a single scalar factor does
+not model anisotropic solvent hydrodynamics for a general ellipsoid.
+
+Translation retains its original random stream. Spin uses a separate
+stream indexed by seed, absolute step and selected particle order. Saved
+integration forces and torques include the actual bath contributions;
+checkpoint version 23 retains them along with the bath settings. Protocol
+boundaries refresh these contributions when entering or leaving a bath.
+The `zero` option subtracts only the mean random translational force,
+without subtracting rotational noise. Heat exchange means there is no
+conserved extended-energy diagnostic for this thermostat.
+
+The reference `angmom_thermostat` multiplies laboratory angular velocity
+by unrotated principal moments and applies principal-axis noise directly
+to laboratory torque components. Native dynamics use a body-frame bath
+and rotate its noise into space. A zero-temperature reproducer exposes
+the resulting difference for generally oriented triaxial particles.
+Matched reference controls use the spherical limit or a principal-axis
+rotor. Positive-temperature validation checks the target distributions
+instead of comparing different random streams. See the
+[rotational Langevin measurements](../benchmarks/results/asphere-langevin/README.md).
+
 `kinetic_temperature` and CLI `--temperature` retain their translational
 convention. Use `kinetic_temperature(frame, include_rotation=True)` or
 CLI `--body-temperature` to include spin. No center-of-mass degrees of
@@ -196,8 +228,8 @@ native model follows the energy derivative. Matched trajectory controls
 use fully anisotropic particles at mu=2, or mixed shapes at mu=1.
 The CPU OpenMP implementation calls the same analytic pair helper.
 
-Current support is NVE and Nose-Hoover NVT/NPT. Langevin rotation,
-constraints, orientation minimization, mixed point/
+Current support is NVE, Nose-Hoover NVT/NPT and fixed-cell Langevin
+translation/rotation. Constraints, orientation minimization, mixed point/
 ellipsoid data, lines, triangles, general bodies and superellipsoids
 remain extensions. Gay-Berne force evaluation requires the arrays extra;
 the free rigid-rotor scalar integrator does not require NumPy.
@@ -208,4 +240,5 @@ References consulted at revision `06428256f980b63d014d81b9ad973a6141976a1b`:
 - [NVE/asphere](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nve_asphere.rst), `src/ASPHERE/fix_nve_asphere.cpp`, `src/math_extra.cpp`.
 - [NVT/asphere](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nvt_asphere.rst), `src/ASPHERE/fix_nh_asphere.cpp`, `src/ASPHERE/compute_temp_asphere.cpp`.
 - [NPT/asphere](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_npt_asphere.rst), `src/fix_nh.cpp` (`nh_omega_dot`, `nh_v_press`, `remap`), `src/ASPHERE/fix_nh_asphere.cpp`.
+- [Langevin rotation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_langevin.rst), `src/fix_langevin.cpp` (`angmom_thermostat`), `src/math_extra.cpp` (`mq_to_omega`). The KOKKOS suffix has the same laboratory-diagonal frame convention.
 - [Data-file conventions](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/read_data.rst), `src/atom_vec_ellipsoid.cpp`.

@@ -179,6 +179,13 @@ to couple only those particle rows to the bath. Other particles can still
 exchange energy through their interactions. Set `"zero": true` to remove
 the group's mean random force each step.
 
+For ellipsoid systems add `"angmom":1.0` inside `thermostat` to include
+rotational damping and thermal noise. The positive factor sets the
+rotational relaxation rate to `angmom/damp`; omitting it leaves spin
+unthermostatted. `particles` selects the same particles for translation
+and rotation. `zero` affects only translational noise.
+[Body-frame convention and validation](ellipsoids.md)
+
 Use `matterweave --input run.json --backend numpy --temperature` to append
 the measured whole-system temperature to the CSV. It includes all 3N
 translational degrees of freedom and fluctuates even at equilibrium.

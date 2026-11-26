@@ -385,8 +385,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     potentials = tuple(potentials)
     if state.radii is not None and (thermostat is not None or constraints is not None):
         raise ValueError('sphere dynamics currently supports fixed-cell NVE without RATTLE or Langevin')
-    if state.semiaxes is not None and (thermostat is not None or constraints is not None):
-        raise ValueError('ellipsoid dynamics supports fixed-cell NVE without RATTLE or Langevin')
+    if state.semiaxes is not None and constraints is not None:
+        raise ValueError('ellipsoid dynamics does not support RATTLE')
     if constraints is not None:
         from .constraints import Rattle
         if not isinstance(constraints, Rattle) or thermostat is not None:
@@ -397,6 +397,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         state = replace(state, positions=x, velocities=v, removed_dof=len(constraints.bonds))
     if thermostat is not None and not isinstance(thermostat, Langevin):
         raise ValueError("expected a Langevin thermostat")
+    if thermostat is not None and thermostat.angmom is not None and state.semiaxes is None:
+        raise ValueError('Langevin angmom requires ellipsoid angular momenta')
     if thermostat is not None and (type(state.step) is not int or state.step < 0):
         raise ValueError("Langevin requires a nonnegative integer starting step")
     rows = thermostat._rows(state.ids) if thermostat is not None else ()
@@ -407,7 +409,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         result = evaluate(current, potentials, virial=virial,contact_dt=contact_dt)
         if thermostat is not None:
             return Evaluation(result.energy, thermostat._forces(current, result.forces, dt, rows),
-                              result.virial, result.charges, result.torques,result.contact_history,result.virial_lower)
+                              result.virial, result.charges,thermostat._torques(current,result.torques,dt,rows),
+                              result.contact_history,result.virial_lower)
         return result
 
     result = evaluate_step(state) if _restart_evaluation is None else _restart_evaluation
@@ -418,8 +421,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
                     (result.torques is None or len(result.torques) != len(state.ids)))
                 or (virial and (result.virial is None or len(result.virial) != 6 or not all(map(isfinite,result.virial))))):
             raise ValueError('invalid saved integration evaluation')
-        for rows in (result.forces,result.torques or ()):
-            for row in rows:
+        for vectors in (result.forces,result.torques or ()):
+            for row in vectors:
                 vector(row)
         if result.virial_lower is not None and (len(result.virial_lower) != 3 or not all(map(isfinite,result.virial_lower))):
             raise ValueError('invalid saved lower virial')

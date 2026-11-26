@@ -53,7 +53,7 @@ def write_data(path,state):
             print(i,*(f'{x:.17g}' for x in (*v,*l)),file=stream)
 
 
-def reference(directory,lmp,state,term,dt,steps,nvt=None,npt=None,return_cells=False):
+def reference(directory,lmp,state,term,dt,steps,nvt=None,npt=None,return_cells=False,thermostat=None):
     write_data(directory/'system.data',state)
     lines = ['units lj','atom_style ellipsoid','read_data system.data',
         f'pair_style gayberne {term.gamma} {term.nu} {term.mu} {term.cutoff}']
@@ -84,6 +84,11 @@ def reference(directory,lmp,state,term,dt,steps,nvt=None,npt=None,return_cells=F
         target = nvt.final_temperature if nvt.final_temperature is not None else nvt.temperature
         integration = [f'fix integrate all nvt/asphere temp {nvt.temperature} {target} {nvt.tdamp} '
                        f'tchain {nvt.tchain} tloop {nvt.tloop}','compute_modify integrate_temp extra/dof 0']
+    if thermostat is not None:
+        target = thermostat.final_temperature if thermostat.final_temperature is not None else thermostat.temperature
+        integration.append(f'fix bath all langevin {thermostat.temperature} {target} {thermostat.damp} {thermostat.seed}'+
+            (f' angmom {thermostat.angmom}' if thermostat.angmom is not None else '')+
+            (' zero yes' if thermostat.zero else ''))
     lines += [f'pair_modify mix {term.mix} shift '+('yes' if term.cutoff_mode == 'energy_shift' else 'no'),
         'neighbor .3 bin','neigh_modify every 1 delay 0 check yes',*integration,
         'compute trans all ke','compute rot all erotate/asphere','compute temperature all temp/asphere',

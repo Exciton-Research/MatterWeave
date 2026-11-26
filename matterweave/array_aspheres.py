@@ -10,12 +10,13 @@ from .native import potential_spec
 from .nhchains import NoseHoover,_NVTIntegrator
 from .potentials import LennardJones,LennardJonesMixture,TabulatedPair
 from .pressure import pressure_tensor
+from .thermostat import Langevin
 
 
 def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers,bonds,angles,
                      dihedrals,start_step,charges,potentials,semiaxes,quaternions,angular_momenta,pressure,
                      restart_forces=None,restart_torques=None,restart_virial=None,restart_energy=None,
-                     nvt=None,npt=None,npt_rates=None,chain_state=None,restart_virial_lower=None):
+                     nvt=None,npt=None,npt_rates=None,chain_state=None,restart_virial_lower=None,thermostat=None):
     from .array_md import Frame,RunSettings
 
     if type(workers) is not int or workers < 1 or type(start_step) is not int or start_step < 0:
@@ -26,6 +27,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         raise ValueError('ellipsoid NVT requires a NoseHoover thermostat')
     if nvt is not None and npt is not None:
         raise ValueError('choose one ellipsoid NVT or NPT ensemble')
+    if thermostat is not None and (not isinstance(thermostat,Langevin) or nvt is not None or npt is not None):
+        raise ValueError('ellipsoid Langevin requires exclusive thermostat control')
     if chain_state is not None and nvt is None and npt is None:
         raise ValueError('ellipsoid chain state requires NVT or NPT')
     if npt_rates is not None and npt is None:
@@ -64,7 +67,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
                            state.charges,tuple(map(tuple,restart_torques)),
                            virial_lower=tuple(restart_virial_lower) if restart_virial_lower is not None else None)
     settings = RunSettings(_readonly(cell.lengths),mass,model,bonds,dt,angles=angles,dihedrals=dihedrals,
-        potentials=potentials,cell=cell if npt is not None or any(cell.tilts) or not all(cell.periodic) else None,nvt=nvt,npt=npt)
+        potentials=potentials,cell=cell if npt is not None or any(cell.tilts) or not all(cell.periodic) else None,
+        nvt=nvt,npt=npt,thermostat=thermostat)
     axes = _readonly(state.semiaxes)
     labels = np.array(state.types,dtype=np.int64)
     labels.flags.writeable = False
@@ -74,7 +78,7 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         ensemble = _EllipsoidNPT(npt,state,dt,npt_rates,chain_state)
         frames = pressure_steps(state,terms,dt,steps,saved,ensemble)
     else:
-        frames = _steps(state,terms,dt,steps,saved,ensemble)
+        frames = _steps(state,terms,dt,steps,saved,ensemble,thermostat)
     for state,result in frames:
         if npt is not None:
             settings = replace(settings,box=_readonly(state.cell.lengths),cell=state.cell)
@@ -92,9 +96,9 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
             npt_rates=ensemble.rates if npt is not None else None,extended_energy=extended)
 
 
-def _steps(state,terms,dt,steps,saved,ensemble):
+def _steps(state,terms,dt,steps,saved,ensemble,thermostat):
     if ensemble is None:
-        yield from velocity_verlet(state,terms,dt,steps,virial=True,_restart_evaluation=saved)
+        yield from velocity_verlet(state,terms,dt,steps,virial=True,_restart_evaluation=saved,thermostat=thermostat)
         return
     state,result = next(velocity_verlet(state,terms,dt,0,virial=True,_restart_evaluation=saved))
     yield state,result

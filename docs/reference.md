@@ -169,6 +169,14 @@ evaluation uses the initial velocity. Subsequent evaluations use the half-step
 velocity before the final kick. Both single-node backends generate the same
 draws for the same seed, absolute step, and particle order. MatterWeave and
 LAMMPS use different random streams.
+For ellipsoids, add `angmom=1.` to thermostat spin as well. A positive
+factor multiplies rotational damping and its matching noise variance.
+Noise is generated in principal axes and rotated into the laboratory
+frame. The default `None` leaves spin untouched by the bath. This option
+requires ellipsoid angular momenta and exclusive fixed-cell Langevin
+control; it cannot be combined with NVT/NPT. The `zero` option affects
+translational noise only.
+[Rotational conventions, distributions and reference differences](ellipsoids.md)
 [LAMMPS Langevin manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_langevin.rst),
 [thermostat implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_langevin.cpp),
 and [velocity Verlet implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve.cpp)

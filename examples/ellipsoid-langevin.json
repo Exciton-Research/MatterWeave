@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "system": {"file": "ellipsoid-fluid.data"},
+  "potentials": {
+    "gayberne": {"lammps_coefficients": "gayberne", "gamma": 1.0, "nu": 1.0, "mu": 2.0}
+  },
+  "thermostat": {
+    "style": "langevin",
+    "temperature": 0.04,
+    "final_temperature": 0.08,
+    "ramp_steps": 100,
+    "damp": 0.2,
+    "seed": 517,
+    "angmom": 1.0,
+    "zero": true
+  },
+  "dt": 0.001,
+  "steps": 200
+}

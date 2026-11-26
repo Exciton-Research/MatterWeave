@@ -27,7 +27,7 @@ files are not yet supported.
 | Covalent materials | `StillingerWeber` / `stillinger_weber`, `Tersoff` / `tersoff`, plus `StillingerWeberMixture` / `stillinger_weber_mixture` and `TersoffMixture` / `tersoff_mixture` |
 | Geometry and constraints | Restricted triclinic cells, independently periodic lattice directions; `Rattle` fixed-distance constraints |
 | Rotating spheres and contacts | `State.radii`, `angular_velocities`; `GranularContact` / `granular`: Hooke/Hertz, damping, friction and persistent shear memory; [conventions and validation](sphere-contacts.md) |
-| Ellipsoids and liquid crystals | `State.semiaxes`, `quaternions`, `angular_momenta`; `GayBerne` / `gayberne`: analytic forces/torques, reversible rotation, NVE/NVT/NPT in all four pressure modes and exact restart; [scope and reference differences](ellipsoids.md) |
+| Ellipsoids and liquid crystals | `State.semiaxes`, `quaternions`, `angular_momenta`; `GayBerne` / `gayberne`: analytic forces/torques, reversible rotation, NVE/NVT/NPT in all four pressure modes, rotational Langevin baths and exact restart; [scope and reference differences](ellipsoids.md) |
 | Confinement and loading | `GranularPlane` / `granular_plane`: frictional walls with history and tangential motion; `UniformField` / `uniform_field`: selected gravity/force loading; [conventions](walls-fields.md) |
 | Pressure control | `IsotropicNPT`; `AnisotropicNPT` / `npt.mode="aniso"`; `TriclinicNPT` / `npt.mode="tri"`: independent lengths and tilts, chains, ramps and exact restart; [axis scope](anisotropic-pressure.md), [shear scope](triclinic-pressure.md) |
 | Nonhydrostatic loading | `StressNPT` / `npt.mode="stress"`: unequal normal and nonzero shear components, reference-cell work and resets; [scope](stress-control.md) |

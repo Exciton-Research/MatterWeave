@@ -146,9 +146,7 @@ Pair Coeffs
                 replace(original,**change)
         with self.assertRaises(ValueError):
             State([0],[1.],[[0.,0.,0.]],[[0.,0.,0.]],quaternions=[(1.,0.,0.,0.)])
-        from matterweave import Langevin,minimize
-        with self.assertRaisesRegex(ValueError,'ellipsoid'):
-            next(velocity_verlet(original,[],.001,1,thermostat=Langevin(1.,1.,1)))
+        from matterweave import minimize
         with self.assertRaisesRegex(ValueError,'orientation'):
             minimize(original,[])
 
