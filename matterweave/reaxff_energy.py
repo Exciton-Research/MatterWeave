@@ -5,6 +5,7 @@ from math import acos,exp as real_exp,fsum,sqrt as real_sqrt
 
 from .differentiation import Scalar,clamp,compose,cross,dot,exp,reverse,sqrt,value
 from .neighbors import neighbor_pairs
+from .acks2 import softness_pair
 
 
 COULOMB = 332.06371
@@ -62,8 +63,9 @@ def nonbonded(p,r,a,b,qi,qj):
 
 
 class Environment:
-    def __init__(self,state,labels,parameters):
+    def __init__(self,state,labels,parameters,effective_potentials=None):
         self.state,self.labels,self.p = state,labels,parameters
+        self.effective_potentials = effective_potentials
         self.tape,self.leaves,self.pairs = [],[],[]
         self.vectors,self.radii,self.bonds = {},{},{}
         self.neighbors = [[] for _ in state.ids]
@@ -310,5 +312,15 @@ class Environment:
             a,q = self.p.atoms[self.labels[i]],self.state.charges[i]
             polarization.append(POLARIZATION*(a['chi']*q+.5*a['eta']*q*q))
         components.update(vdw=_sum(vdw),coulomb=_sum(coulomb),polarization=fsum(polarization))
+        if self.effective_potentials is not None:
+            potentials = self.effective_potentials
+            kinetic = []
+            for i,j,r in self.pairs:
+                cutoff = .5*(self.p.atoms[self.labels[i]]['bcut_acks2']+self.p.atoms[self.labels[j]]['bcut_acks2'])
+                weight,derivative = softness_pair(value(r),cutoff,self.p.g[34])
+                difference = (potentials[i]-potentials[j])**2
+                kinetic.append(compose(-.5*POLARIZATION*weight*difference,(r,),(-.5*POLARIZATION*derivative*difference,)))
+            components['acks2_kinetic'] = _sum(kinetic)
+            components['acks2_coupling'] = POLARIZATION*fsum(self.state.charges[i]*potentials[i] for i in self.active)
         self.components = {name:value(x)*self.p.energy_scale for name,x in components.items()}
         return _sum(tuple(components.values()))*self.p.energy_scale

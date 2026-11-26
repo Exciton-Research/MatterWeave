@@ -398,6 +398,14 @@ or relative parameter files are supported. Equilibrated charges propagate
 through minimization, every dynamics frame, dumps, stage transitions and
 restart files.
 
+Native [ACKS2](acks2.md) uses style `acks2`, inline
+`coefficients=[[type,chi,eta,gamma,bcut],...]` and `bond_softness`,
+or a relative `file` containing those parameters. ReaxFF reads the
+kinetic parameters from its own force field when
+`"charge_method":"acks2"` is set. Both provide complete charge energies;
+compose them with charge-independent interactions. Each disconnected
+kinetic component is neutral.
+
 ## Staged simulation protocols
 
 A run file can contain a nonempty `stages` array instead of top-level `steps`,

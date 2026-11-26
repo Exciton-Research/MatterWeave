@@ -9,6 +9,7 @@ from dataclasses import fields
 from .electrostatics import Coulomb, Ewald
 from .mesh import PPPM
 from .qeq import ChargeEquilibration
+from .acks2 import ACKS2
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
@@ -46,6 +47,7 @@ STYLES = {
     'granular': GranularContact,
     'granular_plane': GranularPlane, 'uniform_field': UniformField,
     'qeq': ChargeEquilibration,
+    'acks2': ACKS2,
     'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
     'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,
     'dihedrals': FourierDihedrals, 'morse': Morse, 'buckingham': Buckingham,
@@ -92,6 +94,8 @@ def potential_from_spec(spec, *, base_directory=None):
             if params.get('special_bonds') is not None:
                 params['special_bonds'] = SpecialBonds(**params['special_bonds'])
             return ChargeEquilibration.from_file(path,**params)
+        if style == 'acks2':
+            return ACKS2.from_file(path,**params)
         mapping = params.pop('type_elements', ())
         if style == 'reaxff':
             control_file = params.pop('control_file',None)

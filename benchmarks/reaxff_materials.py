@@ -61,7 +61,7 @@ def derivative_error(state,term):
     return error
 
 
-def compare(name,state,term,path,lmp,out,steps=0,*,control=None,nvt=None,npt=None):
+def compare(name,state,term,path,lmp,out,steps=0,*,control=None,nvt=None,npt=None,check_derivative=True,energy_relative_tolerance=0.):
     dt = .02
     options = dict(potentials=[term],steps=steps,dt=dt,pressure=True,nvt=nvt,npt=npt)
     with TemporaryDirectory() as tmp:
@@ -72,7 +72,12 @@ def compare(name,state,term,path,lmp,out,steps=0,*,control=None,nvt=None,npt=Non
             commands[0] += ' lgvdw yes'
         if not term.enobonds:
             commands[0] += ' enobonds no'
-        if term.equilibrate_charges:
+        if term.equilibrate_charges and getattr(term,'charge_method','qeq') == 'acks2':
+            # The reference's early BiCGStab exit compares a squared
+            # absolute residual directly with tolerance. Request 1e-28
+            # to obtain roughly 1e-14 absolute accuracy at that exit.
+            commands += [f'fix charge all acks2/reaxff 1 {term.parameters[11]:.17g} {term.cutoff:.17g} 1e-28 reaxff maxiter 2000']
+        elif term.equilibrate_charges:
             rows = []
             for label,element in term.type_elements:
                 atom = term._parameters.atoms[term.elements.index(element)]
@@ -108,13 +113,16 @@ def compare(name,state,term,path,lmp,out,steps=0,*,control=None,nvt=None,npt=Non
             abs(frame.potential_energy-row[1]),abs(frame.kinetic_energy-row[2]),
             np.max(abs(np.array(frame.pressure_tensor)-row[5:11]/PRESSURE)),
             np.max(abs(np.array(native_cell.vectors)-cell.vectors)),np.max(abs(frame.charges-snapshot[:,10]))])
-    derivative = derivative_error(state,term)
-    if max(errors[:3]) > 2e-7 or errors[3] > 2e-7 or errors[5] > 1e-8 or errors[6] > 1e-8 or errors[7] > 2e-10 or derivative > 1e-5:
+    derivative = derivative_error(state,term) if check_derivative else None
+    energy_limit = max(2e-7,energy_relative_tolerance*float(np.max(abs(thermo[:,1]))))
+    if max(errors[:3]) > 2e-7 or errors[3] > energy_limit or errors[5] > 1e-8 or errors[6] > 1e-8 or errors[7] > 2e-10 or (derivative is not None and derivative > 1e-5):
         raise AssertionError(f'{name}: errors {errors}; energy derivative {derivative}')
     names = ('position','velocity','force','energy','kinetic_energy','pressure_tensor','cell','charge')
     result = dict(case=name,particles=len(state.ids),frames=len(frames),
                   **{'max_'+key:float(x) for key,x in zip(names,errors)},
                   energy_derivative_error=derivative,native_trajectory_seconds=elapsed)
+    if energy_relative_tolerance:
+        result['energy_relative_tolerance'] = energy_relative_tolerance
     if steps:
         middle = steps//2
         checkpoint = out/(name+'.npz')

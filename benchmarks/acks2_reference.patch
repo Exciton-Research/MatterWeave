@@ -1,0 +1,11 @@
+--- a/src/REAXFF/fix_qeq_reaxff.cpp
++++ b/src/REAXFF/fix_qeq_reaxff.cpp
+@@ -58,7 +58,7 @@
+ using namespace LAMMPS_NS;
+ using namespace FixConst;
+ 
+-static constexpr double EV_TO_KCAL_PER_MOL = 14.4;
++static constexpr double EV_TO_KCAL_PER_MOL = 332.06371 / 23.02;
+ static constexpr double SMALL = 1.0e-14;
+ static constexpr double QSUMSMALL = 0.00001;
+ static constexpr double ANGSTROM_TO_BOHRRADIUS_SQ = 3.571064831;

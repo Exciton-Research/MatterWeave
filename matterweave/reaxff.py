@@ -11,6 +11,7 @@ from .pressure import _add_outer
 from .qeq import ChargeEquilibration,ChargeSolution
 from .reaxff_energy import COULOMB,POLARIZATION,Environment,taper
 from .reaxff_parameters import Parameters,number,read_force_field,read_control_file
+from .acks2 import ACKS2System
 
 
 def _numeric_rows(rows):
@@ -46,11 +47,14 @@ class ReaxFF(_VirialPotential):
     enobonds: bool = True
     lgvdw: bool = False
     energy_scale: float = 1.
+    charge_method: str = 'qeq'
 
     equilibrates_charges = True
     uses_charges = True
 
     def __post_init__(self):
+        if self.charge_method not in ('qeq','acks2'):
+            raise ValueError('ReaxFF charge_method must be qeq or acks2')
         for flag in ('equilibrate_charges','enobonds','lgvdw'):
             if type(getattr(self,flag)) is not bool:
                 raise ValueError('ReaxFF '+flag+' must be true or false')
@@ -86,6 +90,11 @@ class ReaxFF(_VirialPotential):
                           _parameters=p,_labels=labels,cutoff=p.g[12])
         for key,x in normalized.items():
             object.__setattr__(self,key,x)
+        if self.charge_method == 'acks2':
+            if self.total_charge != 0.:
+                raise ValueError('ReaxFF ACKS2 requires neutral kinetic components and total_charge zero')
+            if p.g[34] < 0. or any(not 0. <= p.atoms[a]['bcut_acks2'] <= self.cutoff for a in labels.values() if a is not None):
+                raise ValueError('ReaxFF ACKS2 requires nonnegative softness and kinetic cutoffs within the nonbonded cutoff')
         for key in ('bond_cutoff','hbond_cutoff','angle_cutoff','angle_product_cutoff','enobonds','lgvdw','energy_scale'):
             setattr(p,key,getattr(self,key))
         coefficients = tuple((label,p.atoms[a]['chi'],p.atoms[a]['eta'],p.atoms[a]['gamma'])
@@ -116,6 +125,8 @@ class ReaxFF(_VirialPotential):
         indices = [i for i,a in enumerate(labels) if a is not None]
         if not self.equilibrate_charges or not indices:
             return ChargeSolution(tuple(state.charges),0,0.,0.)
+        if self.charge_method == 'acks2':
+            return self._acks_system(state).solve(self.tolerance,self.max_iterations)
         p = self._parameters
         rows = [(p.atoms[a]['chi'],p.atoms[a]['eta'],p.atoms[a]['gamma']) if a is not None else (0.,1.,1.) for a in labels]
         pairs = []
@@ -128,6 +139,17 @@ class ReaxFF(_VirialPotential):
             coefficient = COULOMB/POLARIZATION*taper(p,r)[0]/shield
             pairs.append((i,j,delta,coefficient,0.))
         return self._solver._solve(state,rows,indices,pairs)
+
+    def _acks_system(self,state):
+        p = self._parameters
+        rows = [tuple(p.atoms[a][key] for key in ('chi','eta','gamma','bcut_acks2')) if a is not None else None
+                for a in self._types(state)]
+        return ACKS2System(state,rows,p.g[34],self.cutoff,p.g[11],COULOMB/POLARIZATION)
+
+    def _effective_potentials(self,state):
+        if self.charge_method == 'acks2':
+            return self._acks_system(state).auxiliary(state.charges,self.tolerance,self.max_iterations)
+        return None
 
     def equilibrate(self,state):
         return self.solve(state).charges
@@ -145,7 +167,7 @@ class ReaxFF(_VirialPotential):
 
     def energy_components(self,state):
         state = replace(state,charges=self.equilibrate(state))
-        environment = Environment(state,self._types(state),self._parameters)
+        environment = Environment(state,self._types(state),self._parameters,self._effective_potentials(state))
         try:
             environment.energy()
             return dict(environment.components)
@@ -164,7 +186,7 @@ class ReaxFF(_VirialPotential):
             environment.tape.clear()
 
     def _evaluate(self,state,tally):
-        environment = Environment(state,self._types(state),self._parameters)
+        environment = Environment(state,self._types(state),self._parameters,self._effective_potentials(state))
         try:
             energy = environment.energy()
             reverse(energy)

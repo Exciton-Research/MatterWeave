@@ -13,7 +13,8 @@ alloy/FS metals, conventional, multi-state and spline MEAM, Stillinger-Weber/Ter
 covalent materials and mixtures, and reactive C/H REBO and AIREBO interactions,
 including AIREBO-M and bond-centric fits. Native [ReaxFF](docs/reaxff.md)
 adds general reactive force fields with bond-order corrections, coordination,
-angles, conjugation, torsion, hydrogen bonds and self-consistent charges.
+angles, conjugation, torsion, hydrogen bonds and self-consistent QEq or
+[ACKS2 charges](docs/acks2.md), including neutral fragment dissociation.
 Permanent body dipoles support truncated and [periodic Ewald](docs/dipole-ewald.md)
 forces, torques and pressure work, including mixed charge-dipole interactions.
 These models run within MatterWeave, with no LAMMPS runtime dependency.
