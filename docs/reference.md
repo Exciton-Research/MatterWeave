@@ -13,6 +13,7 @@ All names below are available directly from `matterweave`.
 | `Evaluation(energy, forces, virial=None, charges=None, torques=None, contact_history=None)` | Energy and forces, optional six-component virial, equilibrated charges, sphere torques and contact memory. |
 | `State(..., radii=None, angular_velocities=None, contact_history=())` | Optional finite-size solid spheres with spin, inertia and separate translational/rotational energies. [Sphere conventions](sphere-contacts.md) |
 | `GranularContact(...)` | Hooke/Hertz normal contacts, mass-weighted damping, Coulomb friction and optional shear history. [Parameters](sphere-contacts.md) |
+| `GranularPlane(...)`, `UniformField(...)` | Planar granular confinement and uniform acceleration/force loading with particle selection. [Parameters](walls-fields.md) |
 | `ChargeEquilibration(coefficients, ...)` | Point or shielded variable charges with atomic self energy and matched pair forces. [Parameters and charge constraints](charge-equilibration.md) |
 | `ADP.from_file(path, type_elements=())` | Extended setfl angular-dependent metal/alloy potentials, including explicit excluded types. [Conventions](angular-metals.md) |
 | `AnisotropicNPT(temperature, pressure, tdamp, pdamp, ...)` | Independent x/y/z box lengths under a common pressure, with chains and ramps. [Equations and scope](anisotropic-pressure.md) |

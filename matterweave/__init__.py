@@ -17,7 +17,8 @@ from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradle
 from .constraints import Rattle
 from .eam import EAM
 from .adp import ADP
-from .granular import GranularContact
+from .granular import GranularContact, GranularPlane
+from .fields import UniformField
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
@@ -32,6 +33,7 @@ __all__ += ['Rattle']
 __all__ += ['EAM']
 __all__ += ['ADP']
 __all__ += ['GranularContact']
+__all__ += ['GranularPlane','UniformField']
 __all__ += ['AnisotropicNPT']
 __all__ += ['StillingerWeber', 'Tersoff']
 __all__ += ['StillingerWeberMixture', 'TersoffMixture']

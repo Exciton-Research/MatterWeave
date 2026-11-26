@@ -160,7 +160,7 @@ class State:
         for row in self.contact_history:
             row = tuple(row)
             if (self.radii is None or len(row) != 6 or any(type(v) is not int for v in row[:3])
-                    or row[0] < 0 or row[1] >= row[2] or row[1] not in id_set or row[2] not in id_set
+                    or row[0] < 0 or row[1] > row[2] or row[1] not in id_set or row[2] not in id_set
                     or row[:3] in seen):
                 raise ValueError('contact history needs distinct model index, ordered particle IDs and a finite shear vector')
             seen.add(row[:3])
@@ -229,14 +229,22 @@ class Potential(Protocol):
     def evaluate(self, state: State) -> Evaluation: ...
 
 
+def _history_models(state,potentials):
+    models = [p for p in potentials if getattr(p,'history',False)]
+    for row in state.contact_history:
+        if row[0] >= len(models):
+            raise ValueError('contact history requires the original ordered history contact models')
+        if (row[1] == row[2]) != bool(getattr(models[row[0]],'wall_contact',False)):
+            raise ValueError('wall contact history and particle-pair contact history must use their original model')
+    return models
+
+
 def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, contact_dt=0.) -> Evaluation:
     """Sum contributions in particle storage order."""
     potentials = tuple(potentials)
     if isinstance(contact_dt,bool) or not isfinite(contact_dt) or contact_dt < 0:
         raise ValueError('contact history time increment must be finite and nonnegative')
-    histories = [p for p in potentials if getattr(p,'history',False)]
-    if any(row[0] >= len(histories) for row in state.contact_history):
-        raise ValueError('contact history requires the original ordered history contact models')
+    histories = _history_models(state,potentials)
     contact_history = [] if histories else None
     contact_index = 0
     providers = [p for p in potentials if getattr(p, 'equilibrates_charges', False)]

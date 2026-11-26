@@ -1,0 +1,53 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_reference": "22 Jul 2025 Update 4; modular wall/gran granular models",
+  "comparisons": [
+    {
+      "case": "loaded-rolling",
+      "particles": 1,
+      "frames": 5001,
+      "max_position": 0.0,
+      "max_velocity": 1.1102230246251565e-16,
+      "max_force": 1.4181364416110398e-15,
+      "max_spin": 2.220446049250313e-16,
+      "max_torque": 7.095019016745141e-16,
+      "max_kinetic_energy": 2.5153490401663703e-17,
+      "max_pressure_tensor": 6.776263578034403e-20,
+      "exact_restart": true,
+      "rolling_velocity_error": 2.186568703876901e-09,
+      "rolling_spin_error": 1.09329019171156e-08
+    },
+    {
+      "case": "moving-belt",
+      "particles": 1,
+      "frames": 2001,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-17,
+      "max_force": 8.326672684688674e-16,
+      "max_spin": 1.1102230246251565e-16,
+      "max_torque": 4.1622521401718515e-16,
+      "max_kinetic_energy": 4.7704895589362195e-18,
+      "max_pressure_tensor": 1.6093625997831706e-20,
+      "exact_restart": true
+    },
+    {
+      "case": "hertz-bounce",
+      "particles": 1,
+      "frames": 5001,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 5.329070518200751e-15,
+      "max_spin": 0.0,
+      "max_torque": 0.0,
+      "max_kinetic_energy": 1.1102230246251565e-16,
+      "max_pressure_tensor": 0.0,
+      "exact_restart": true
+    }
+  ],
+  "uniform_field": {
+    "analytic_position_error": 1.3322676295501878e-15,
+    "lammps_position_error": 0.0
+  },
+  "notes": "Reduced units; fixed one-sided planes; separate wall shear memory; body/wall virials excluded. Modular wall reference avoids the pre-July-2026 classic wall tangential-force bug."
+}

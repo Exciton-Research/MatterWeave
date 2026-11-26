@@ -4,7 +4,7 @@ from math import isfinite
 
 import numpy as np
 
-from .core import Cell, Evaluation, State, velocity_verlet
+from .core import Cell, Evaluation, State, _history_models, velocity_verlet
 from .native import potential_spec
 from .potentials import LennardJones, LennardJonesMixture, TabulatedPair
 from .pressure import pressure_tensor
@@ -43,6 +43,7 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
     terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
     for potential in terms:
         potential_spec(potential)
+    _history_models(state,terms)
     saved = None
     cached = (restart_forces,restart_torques,restart_virial,restart_energy)
     if any(v is not None for v in cached):

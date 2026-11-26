@@ -63,6 +63,36 @@ class GranularContact(_VirialPotential):
         return Evaluation(result.energy,result.forces,tuple(tally) if virial else None,
                           torques=result.torques,contact_history=result.contact_history)
 
+    def _tangent(self,normal,slip,factor,mass,fn,shear,dt):
+        damping = mass*self.tangential_damping
+        limit = self.friction*abs(fn)
+        if not self.history:
+            speed = sqrt(sum(v*v for v in slip))
+            drag = factor*damping
+            if speed:
+                drag = min(drag,limit/speed)
+            return tuple(-drag*v for v in slip),None,0.
+        shear = list(shear)
+        if dt:
+            shear = [s+dt*v for s,v in zip(shear,slip)]
+        magnitude_before = sqrt(sum(s*s for s in shear))
+        if dt:
+            projection = sum(a*b for a,b in zip(shear,normal))
+            shear = [s-projection*n for s,n in zip(shear,normal)]
+        kt = self.tangential_stiffness
+        tangent = tuple(-factor*(kt*s+damping*v) for s,v in zip(shear,slip))
+        magnitude = sqrt(sum(v*v for v in tangent))
+        if magnitude > limit:
+            if magnitude_before != 0 and kt > 0:
+                scale = limit/magnitude
+                shear = [scale*(s+damping*v/kt)-damping*v/kt for s,v in zip(shear,slip)]
+                tangent = tuple(scale*v for v in tangent)
+            elif kt == 0:
+                tangent = tuple(v*limit/magnitude for v in tangent)
+            else:
+                tangent = (0.,0.,0.)
+        return tangent,tuple(shear),.5*factor*kt*sum(s*s for s in shear)
+
     def _contacts(self,state,tally,dt,index):
         if state.radii is None:
             raise ValueError('granular contacts require finite-size sphere radii')
@@ -97,44 +127,19 @@ class GranularContact(_VirialPotential):
             spin = tuple(ai*a+aj*b for a,b in zip(omega[i],omega[j]))
             surface_spin = _cross(normal,spin)
             slip = tuple(v-speed*n+s for v,n,s in zip(relative,normal,surface_spin))
-            slip_speed = sqrt(sum(v*v for v in slip))
             factor = sqrt(overlap*radii[i]*radii[j]/distance_sum) if self.method == 'hertz' else 1.
             fn = factor*(self.normal_stiffness*overlap-reduced_mass*self.normal_damping*speed)
             if self.limit_damping:
                 fn = max(0.,fn)
-            damping = reduced_mass*self.tangential_damping
-            limit = self.friction*abs(fn)
+            shear = (0.,0.,0.)
             if self.history:
                 first,second = sorted((state.ids[i],state.ids[j]))
                 sign = 1 if state.ids[i] == first else -1
-                shear = [sign*v for v in previous.get((first,second),(0.,0.,0.))]
-                if dt:
-                    shear = [s+dt*v for s,v in zip(shear,slip)]
-                shear_magnitude = sqrt(sum(s*s for s in shear))
-                if dt:
-                    projection = sum(a*b for a,b in zip(shear,normal))
-                    shear = [s-projection*n for s,n in zip(shear,normal)]
-                kt = self.tangential_stiffness
-                tangent = tuple(-factor*(kt*s+damping*v) for s,v in zip(shear,slip))
-                magnitude = sqrt(sum(v*v for v in tangent))
-                if magnitude > limit:
-                    if shear_magnitude != 0 and kt > 0:
-                        scale = limit/magnitude
-                        shear = [scale*(s+damping*v/kt)-damping*v/kt for s,v in zip(shear,slip)]
-                        tangent = tuple(scale*v for v in tangent)
-                    elif kt == 0:
-                        tangent = tuple(v*limit/magnitude for v in tangent)
-                    else:
-                        # Classic LAMMPS history contacts suppress a capped
-                        # dashpot force when the shear displacement is zero.
-                        tangent = (0.,0.,0.)
+                shear = tuple(sign*v for v in previous.get((first,second),(0.,0.,0.)))
+            tangent,shear,spring_energy = self._tangent(normal,slip,factor,reduced_mass,fn,shear,dt)
+            if self.history:
                 updated.append((index,first,second)+tuple(sign*s for s in shear))
-                energy += weight*.5*factor*kt*sum(s*s for s in shear)
-            else:
-                drag = factor*damping
-                if slip_speed:
-                    drag = min(drag,limit/slip_speed)
-                tangent = tuple(-drag*v for v in slip)
+            energy += weight*spring_energy
             addition = tuple(weight*(fn*n+t) for n,t in zip(normal,tangent))
             couple = _cross(normal,tangent)
             for axis,value in enumerate(addition):
@@ -149,3 +154,84 @@ class GranularContact(_VirialPotential):
             raise ValueError('contact energy, force or torque exceeds the finite range')
         return Evaluation(energy,tuple(map(tuple,forces)),torques=tuple(map(tuple,torques)),
                           contact_history=tuple(sorted(updated)) if self.history else None)
+
+
+@dataclass(frozen=True)
+class GranularPlane(GranularContact):
+    """One-sided Cartesian plane with the infinite-mass sphere contact law.
+
+    side lower confines centers above position; upper confines them below it.
+    wall_velocity is tangential. Each wall/history model owns a separate ledger.
+    """
+
+    axis: str = 'z'
+    position: float = 0.
+    side: str = 'lower'
+    wall_velocity: tuple = (0.,0.,0.)
+    particles: tuple = None
+    wall_contact = True
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.axis not in ('x','y','z') or self.side not in ('lower','upper'):
+            raise ValueError('wall needs Cartesian axis x/y/z and side lower/upper')
+        _number(self.position,'wall position')
+        velocity = tuple(self.wall_velocity)
+        if len(velocity) != 3:
+            raise ValueError('wall_velocity requires three components')
+        for value in velocity:
+            _number(value,'wall velocity')
+        if velocity['xyz'.index(self.axis)] != 0:
+            raise ValueError('a fixed plane may have only tangential wall velocity')
+        object.__setattr__(self,'wall_velocity',tuple(map(float,velocity)))
+        if self.special_bonds is not None:
+            raise ValueError('plane walls use particle selection rather than special_bonds')
+        if self.particles is not None:
+            ids = tuple(self.particles)
+            if not ids or any(type(i) is not int for i in ids) or len(set(ids)) != len(ids):
+                raise ValueError('wall particles must be distinct integer IDs')
+            object.__setattr__(self,'particles',ids)
+
+    def _contacts(self,state,tally,dt,index):
+        if state.radii is None:
+            raise ValueError('granular plane contacts require finite-size sphere radii')
+        axis = 'xyz'.index(self.axis)
+        if state.cell is not None and any(p and state.cell.vectors[a][axis] != 0
+                                         for a,p in enumerate(state.cell.periodic)):
+            raise ValueError('periodic lattice translations must be tangent to the fixed wall plane')
+        selected = set(state.ids if self.particles is None else self.particles)
+        if not selected.issubset(state.ids):
+            raise ValueError('wall selection contains unknown particle IDs')
+        normal = tuple((1. if self.side == 'lower' else -1.) if a == axis else 0. for a in range(3))
+        previous = {row[1]:row[3:] for row in state.contact_history if row[0] == index and row[1] == row[2]}
+        forces,torques = ([[0.,0.,0.] for _ in state.ids] for _ in range(2))
+        history,energy = [],0.
+        for i,(pid,radius) in enumerate(zip(state.ids,state.radii)):
+            if pid not in selected:
+                continue
+            distance = (state.positions[i][axis]-self.position)*normal[axis]
+            overlap = radius-distance
+            if overlap <= 0:
+                continue
+            relative = tuple(a-b for a,b in zip(state.velocities[i],self.wall_velocity))
+            speed = relative[axis]*normal[axis]
+            arm = radius if self.lever_arm == 'radius' else max(0.,distance)
+            spin = _cross(normal,tuple(arm*w for w in state.angular_velocities[i]))
+            slip = tuple(v-speed*n+s for v,n,s in zip(relative,normal,spin))
+            factor = sqrt(overlap*radius) if self.method == 'hertz' else 1.
+            fn = factor*(self.normal_stiffness*overlap-state.masses[i]*self.normal_damping*speed)
+            if self.limit_damping:
+                fn = max(0.,fn)
+            tangent,shear,spring = self._tangent(normal,slip,factor,state.masses[i],fn,
+                                               previous.get(pid,(0.,0.,0.)),dt)
+            forces[i] = [fn*n+t for n,t in zip(normal,tangent)]
+            torques[i] = [-arm*v for v in _cross(normal,tangent)]
+            energy += self.normal_stiffness*overlap*overlap*factor*(.4 if self.method == 'hertz' else .5)+spring
+            if self.history:
+                history.append((index,pid,pid)+shear)
+            # Wall loading is external. Its virial is excluded, matching
+            # fix wall/gran; contact forces and torques are still reported.
+        if not isfinite(energy) or not all(isfinite(v) for rows in (forces,torques) for row in rows for v in row):
+            raise ValueError('wall energy, force or torque exceeds the finite range')
+        return Evaluation(energy,tuple(map(tuple,forces)),torques=tuple(map(tuple,torques)),
+                          contact_history=tuple(sorted(history)) if self.history else None)

@@ -32,7 +32,7 @@ def write_data(path,state):
             stream.write(str(i)+' '+' '.join(format(x,'.17g') for x in (*v,*w))+'\n')
 
 
-def reference(root,lmp,state,term,dt,steps):
+def reference(root,lmp,state,term,dt,steps,extra_fixes=()):
     write_data(root/'spheres.data',state)
     style = ('gran/hertz/history' if term.method == 'hertz' else
              'gran/hooke/history' if term.history else 'gran/hooke')
@@ -42,7 +42,7 @@ def reference(root,lmp,state,term,dt,steps):
     lines += [f'pair_style {style} {term.normal_stiffness:.17g} {term.tangential_stiffness:.17g} '
         f'{term.normal_damping:.17g} {term.tangential_damping:.17g} {term.friction:.17g} 1'+
         (' limit_damping' if term.limit_damping else ''),'pair_coeff * *',
-        'neighbor .2 bin','neigh_modify every 10 delay 0 check no','fix integrate all nve/sphere',
+        'neighbor .2 bin','neigh_modify every 10 delay 0 check no','fix integrate all nve/sphere',*extra_fixes,
         'compute trans all temp','compute_modify trans extra/dof 0','compute rot all erotate/sphere',
         'compute pressure all pressure trans','thermo_style custom step ke c_rot press pxx pyy pzz pxy pxz pyz',
         'thermo_modify temp trans press pressure norm no format float %.17g','thermo 1',

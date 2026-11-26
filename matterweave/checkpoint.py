@@ -216,9 +216,10 @@ def _validate_frame(frame):
                 or frame.integration_virial is None or len(frame.integration_virial) != 6
                 or not all(map(isfinite,frame.integration_virial))):
             raise ValueError('checkpoint sphere kinetic energy or integration virial is invalid')
-        from .core import State
-        State(range(n),np.broadcast_to(mass,(n,)),frame.positions,frame.velocities,
-              radii=frame.radii,angular_velocities=frame.angular_velocities,contact_history=frame.contact_history)
+        from .core import State,_history_models
+        snapshot = State(range(n),np.broadcast_to(mass,(n,)),frame.positions,frame.velocities,
+                         radii=frame.radii,angular_velocities=frame.angular_velocities,contact_history=frame.contact_history)
+        _history_models(snapshot,frame.settings.potentials)
 
 
 def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None,
