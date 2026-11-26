@@ -44,13 +44,18 @@ def write_data(path,state,pair):
             print(i,*(f'{a:.17g}' for a in (*v,*omega)),file=stream)
 
 
-def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None):
+def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None,ewald=False):
     if pair.special_bonds is not None or (field is not None and field.dipoles != pair.dipoles):
         raise ValueError('reference helper requires one consistent moment set and no special topology')
     write_data(directory/'system.data',state,pair)
     lines = ['units lj','atom_style hybrid sphere dipole','read_data system.data']
     lines += [f'set atom {i} mass {m:.17g}' for i,m in enumerate(state.masses,1)]
-    if pair.include_charge_charge:
+    if ewald:
+        if not pair.include_charge_charge:
+            raise ValueError('the reference Ewald helper includes all charge terms')
+        lines += [f'pair_style lj/cut/dipole/long {pair.cutoff}','pair_coeff * * 0 1',
+                  'kspace_style ewald/disp/dipole 1e-13',f'kspace_modify gewald {pair.alpha}']
+    elif pair.include_charge_charge:
         lines += [f'pair_style lj/cut/dipole/cut {pair.cutoff}','pair_coeff * * 0 1']
     else:
         lines += [f'pair_style hybrid/scaled 1.0 lj/cut/dipole/cut {pair.cutoff} -1.0 coul/cut {pair.cutoff}',
@@ -114,6 +119,9 @@ def aligned_state(initial,pair,atoms,cell):
     moments = pair.space_dipoles(initial)
     orientations = []
     for before,after,q in zip(moments,atoms[:,10:13],initial.quaternions):
+        if not np.any(before) and not np.any(after):
+            orientations.append(q)
+            continue
         turn = (np.linalg.norm(before)*np.linalg.norm(after)+np.dot(before,after),*np.cross(before,after))
         orientations.append(multiply(quaternion(turn),q))
     inertia = np.array(initial.principal_moments_of_inertia)

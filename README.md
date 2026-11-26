@@ -14,6 +14,8 @@ covalent materials and mixtures, and reactive C/H REBO and AIREBO interactions,
 including AIREBO-M and bond-centric fits. Native [ReaxFF](docs/reaxff.md)
 adds general reactive force fields with bond-order corrections, coordination,
 angles, conjugation, torsion, hydrogen bonds and self-consistent charges.
+Permanent body dipoles support truncated and [periodic Ewald](docs/dipole-ewald.md)
+forces, torques and pressure work, including mixed charge-dipole interactions.
 These models run within MatterWeave, with no LAMMPS runtime dependency.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 

@@ -64,7 +64,8 @@ Gay-Berne model for short-range repulsion when needed. With
 `include_charge_charge=False`, only `U_qq` is removed; mixed charge-dipole
 and dipole-dipole interactions remain. This allows composition with a
 separate native charge solver, using a consistent dielectric if desired.
-It does not add long-range dipolar interactions. Coulomb `special_bonds`
+For long-range dipolar interactions use [DipoleEwald](dipole-ewald.md).
+Coulomb `special_bonds`
 weights scale all pair energies, forces and both torques once; LJ weights
 do not scale this model.
 
@@ -93,7 +94,8 @@ Protocol stages and body-temperature reporting work through the same API.
 
 Charge equilibration with these charge-dependent terms is rejected:
 the existing QEq minimum does not include dipolar or external-field
-contributions. Long-range dipolar Ewald/PPPM, induced/polarizable moments,
+contributions. [Direct long-range dipolar Ewald](dipole-ewald.md) is available;
+dipolar FFT PPPM, induced/polarizable moments,
 per-particle moment overrides, field gradients and orientation minimization
 remain unsupported.
 

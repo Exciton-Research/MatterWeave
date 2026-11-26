@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from itertools import product
 from math import cos, erfc, exp, fsum, isfinite, pi, sin, sqrt
 
-from .core import Evaluation
+from .core import Cell,Evaluation
 from .interactions import _number
 from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
@@ -32,6 +32,13 @@ def _ewald_state(state, background):
     if abs(qsum) > 1e-12*max(1., fsum(abs(q) for q in state.charges)) and not background:
         raise ValueError('Ewald requires neutrality or neutralizing_background=true')
     return qsum
+
+
+def _ewald_cell(state):
+    # Checkpoints can restore an orthorhombic box as NumPy scalars. Python
+    # and NumPy scalar sums use different rounding rules. Direct reciprocal
+    # sums must use the same scalar arithmetic before and after restart.
+    return Cell(tuple(map(float,state.cell.lengths)),tuple(map(float,state.cell.tilts)),state.cell.periodic)
 
 
 def _ewald_real(state, cutoff, alpha, dielectric, forces, tally):
@@ -164,8 +171,8 @@ class Ewald(_VirialPotential):
             raise ValueError('expected a SpecialBonds topology')
 
     def _evaluate(self, state, tally):
-        cell = state.cell
         qsum = _ewald_state(state,self.neutralizing_background)
+        cell = _ewald_cell(state)
         forces, energy = [[0.,0.,0.] for _ in state.ids], 0.
         a = self.alpha
         energy = _ewald_real(state,self.cutoff,a,self.dielectric,forces,tally)

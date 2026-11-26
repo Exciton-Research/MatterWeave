@@ -28,6 +28,7 @@ from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
 from .gayberne import GayBerne
 from .dipoles import DipoleCut,DipoleField
+from .dipole_ewald import DipoleEwald
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
@@ -60,3 +61,4 @@ __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']
 __all__ += ['Class2LennardJones']
 __all__ += ['GayBerne']
 __all__ += ['DipoleCut','DipoleField']
+__all__ += ['DipoleEwald']
