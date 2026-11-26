@@ -24,6 +24,7 @@ files are not yet supported.
 | CHARMM molecular terms | `CharmmLennardJones` / `charmm_lj`, `UreyBradleyAngles` / `urey_bradley_angles`, `CharmmDihedrals` / `charmm_dihedrals`, `TypedImpropers` / `typed_impropers`; [conventions and peptide validation](charmm.md) |
 | Class II molecular terms | `Class2LennardJones` / `class2_lj`, `Class2Bonds` / `class2_bonds`, `Class2Angles` / `class2_angles`, `Class2Dihedrals` / `class2_dihedrals`, `Class2Impropers` / `class2_impropers`: 9-6 LJ and all base class2 bonded cross terms; [conventions and validation](class2.md) |
 | Metals | `EAM` / `eam`: DYNAMO funcfl, setfl alloy and Finnis-Sinclair files; `ADP` / `adp`: extended setfl angular-dependent alloys, [conventions](angular-metals.md) |
+| Conventional MEAM | `MEAM` / `meam`: conventional element libraries and alloy parameters, screened angular density, second-neighbor reference functions, ZBL blending and analytic forces; [conventions](meam.md) |
 | Spline MEAM | `SplineMEAM` / `meam_spline`: single/multicomponent spline-based angular density, native analytic forces and embedded file coefficients; [conventions](spline-meam.md) |
 | Covalent materials | `StillingerWeber` / `stillinger_weber`, `Tersoff` / `tersoff`, plus `StillingerWeberMixture` / `stillinger_weber_mixture` and `TersoffMixture` / `tersoff_mixture` |
 | Geometry and constraints | Restricted triclinic cells, independently periodic lattice directions; `Rattle` fixed-distance constraints |
@@ -209,7 +210,7 @@ agreement, mixed species, constrained NVT, and exact checkpoint continuation.
 
 LAMMPS coverage is not complete. Major remaining families include
 reactive models, long-range dipolar solvers, further charge-equilibration methods and long-range coupling,
-conventional MEAM/MS-MEAM, machine-learned
+MS-MEAM, machine-learned
 potentials, additional aspherical particle models, rolling/cohesive contact models, selected-axis and coupled pressure control,
 additional force-field cross terms and constraints, further system formats,
 and distributed/accelerated kernels for the new physics. This page tracks
