@@ -393,15 +393,16 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             chain_state=_chain_state,restart_virial_lower=_restart_virial_lower,thermostat=thermostat)
         return
     if radii is not None or angular_velocities is not None:
-        if any(p is not None for p in (npt,integrator,constraints)) or extra_potentials:
-            raise ValueError('sphere array dynamics supports fixed-cell NVE/NVT/Langevin and native potentials')
+        if any(p is not None for p in (integrator,constraints)) or extra_potentials:
+            raise ValueError('sphere array dynamics requires native potentials without RATTLE')
         from .array_spheres import sphere_frames
         yield from sphere_frames(positions,velocities,box,masses=masses,types=types,model=model,
             dt=dt,steps=steps,workers=workers,bonds=bonds,angles=angles,dihedrals=dihedrals,
             start_step=start_step,charges=charges,potentials=potentials,radii=radii,
             angular_velocities=angular_velocities,pressure=pressure,restart_forces=_restart_forces,
             restart_torques=_restart_torques,restart_virial=_restart_virial,restart_energy=_restart_energy,
-            contact_history=contact_history,nvt=nvt,thermostat=thermostat,chain_state=_chain_state)
+            contact_history=contact_history,nvt=nvt,thermostat=thermostat,chain_state=_chain_state,
+            npt=npt,npt_rates=_npt_rates,restart_virial_lower=_restart_virial_lower)
         return
     if contact_history or any(v is not None for v in (_restart_torques,_restart_virial,_restart_energy)):
         raise ValueError('saved sphere integration values require sphere radii')

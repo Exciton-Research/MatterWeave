@@ -135,6 +135,43 @@ matterweave --resume spheres.npz --steps 150 --body-temperature \
   --pressure > continued.csv
 ```
 
+## Constant-pressure dynamics
+
+Native sphere NPT supports isotropic, independent-axis, triclinic and
+applied-stress modes through the existing `npt` settings. Its full-body
+thermostat controls all `6*N` degrees of freedom. Pressure and the MTK
+kinetic correction use center translation; spin changes through torque
+and the thermal bath, while radii, masses and moments of inertia remain
+fixed as the cell changes. All modes require a fully periodic cell;
+isotropic/independent-axis modes require orthorhombic geometry. Chains,
+substeps, temperature/pressure ramps, reference-cell resets and protocols
+are supported. See the [sphere pressure example](../examples/sphere-pressure.json)
+and [pressure measurements](../benchmarks/results/sphere-pressure/README.md).
+
+Frictional contacts have a generally nonsymmetric center virial. Along
+with the six reported `W_ab=sum r_a*F_b` components, native evaluation
+retains `W_yx,W_zx,W_zy`. An upper-triangular cell rate `G` performs
+coordinate work `-sum_ab G_ab*W_ba`; the shear barostat therefore uses
+these lower components. Contact history advances once per pressure step.
+Conservative constant-target runs report extended energy. Frictional or
+history-dependent models report `None` for that diagnostic.
+
+LAMMPS `npt/sphere` normally uses a rotational temperature tensor in its
+pressure compute; its MTK correction also includes rotational energy.
+Native center-pressure dynamics exclude these spin terms, consistently
+with volume-independent rotational kinetic energy. Matched spinning
+controls explicitly select a translational pressure compute and disable
+MTK in both engines. Native `mtk` defaults to `true`; independent energy
+and ideal spinning-gas checks validate this default. As for ellipsoid
+pressure control, `mtk=false` changes the ensemble's volume measure.
+
+```sh
+matterweave --input examples/sphere-pressure.json --body-temperature \
+  --pressure --extended-energy --checkpoint pressure.npz > pressure.csv
+matterweave --resume pressure.npz --steps 100 --body-temperature \
+  --pressure --extended-energy > continued.csv
+```
+
 ## System import and restart
 
 LAMMPS `Atoms # sphere` data rows use
@@ -152,15 +189,20 @@ velocities or advance shear a second time. Protocol stages retain them
 across NVE boundaries. Older point-particle checkpoint formats remain
 readable. Failed validation preserves the previous checkpoint.
 
-Thermostatted spheres use checkpoint version 24, retaining radius, spin,
+Fixed-cell thermostatted spheres use checkpoint version 24, retaining radius, spin,
 actual integration forces/torques, pressure virial, energy, contact memory
 and either the NVT chain state or Langevin configuration. Continuation
 is exact, including during ramps. Protocol transitions refresh forces when
 entering or leaving a Langevin bath without advancing shear history twice.
 Versions 17 and 18 remain the formats for unthermostatted sphere runs.
+Sphere NPT uses version 25, additionally requiring the complete current
+cell, pressure rates, thermostat/reference state and lower shear virial.
+Older sphere archives remain readable; their actual force/torque cache is
+preserved even when the old file lacks lower shear moments. A new pressure
+stage can refresh the force evaluation without advancing history twice.
 
-Sphere dynamics supports fixed-cell NVE, NVT and Langevin, including
-dissipative contact laws. Spherical barostats, RATTLE, general aspherical
+Sphere dynamics supports NVE, NVT, NPT and fixed-cell Langevin, including
+dissipative contact laws. RATTLE, general aspherical
 particles, rolling/twisting resistance and cohesive contacts are separate
 extensions. Velocity-dependent contact models reject energy minimization.
 
@@ -186,5 +228,10 @@ Thermostat conventions were checked against the
 and `src/fix_nh_sphere.cpp`, `src/fix_nh.cpp`, `src/compute_temp_sphere.cpp`,
 plus the [Langevin manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_langevin.rst)
 and `src/fix_langevin.cpp` (`omega_thermostat`).
+Pressure control additionally follows the
+[NPT/sphere manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_npt_sphere.rst),
+`src/fix_npt_sphere.cpp`, `src/fix_nh_sphere.cpp`, `src/fix_nh.cpp` and
+`src/compute_temp_sphere.cpp`, with the center-pressure and symmetric
+shear conventions described above.
 [Matched thermostat controls, analytic checks and equilibrium measurements](../benchmarks/results/sphere-thermostats/README.md)
 cover these additions separately from the original NVE contact benchmark.

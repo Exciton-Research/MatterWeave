@@ -191,6 +191,10 @@ inside `thermostat` to thermostat spin with the spherical `10/3` factor.
 Alternatively, a top-level `nvt` object thermostats translation and spin
 over `6*N` degrees of freedom. Both support ramps, contact history and
 exact restart. [Sphere baths and staged example](sphere-contacts.md)
+Sphere systems also accept the existing `npt` object in all four pressure
+modes. The full-body thermostat includes spin; mechanical pressure uses
+center translation and the complete contact virial. Radii remain fixed.
+[Pressure example and conventions](sphere-contacts.md)
 
 Use `matterweave --input run.json --backend numpy --temperature` to append
 the measured whole-system temperature to the CSV. It includes all 3N

@@ -47,7 +47,16 @@ For constant-target NVT/NPT, `Frame.extended_energy` includes the thermostat
 coordinates and rates. NPT adds pressure-volume and piston kinetic terms.
 The coordinates are advanced using the same symmetric splitting as the
 thermostat rates and are saved in checkpoints. This adds a diagnostic without
-changing the particle equations. The CLI exposes it for single runs:
+changing the particle equations.
+
+Energy diagnostics explicitly convert thermostat scalars to ordinary
+floats before summation. This keeps the saved frame identical after JSON
+restores its chain state: Python 3.12+ compensates sums of native floats,
+but sums of NumPy scalars otherwise follow a different rounding path.
+The correction can change earlier diagnostic values at roundoff, while
+leaving particle trajectories and thermostat evolution unchanged.
+
+The CLI exposes it for single runs:
 
 ```sh
 matterweave --input examples/nvt-liquid.json --extended-energy --checkpoint nvt.npz

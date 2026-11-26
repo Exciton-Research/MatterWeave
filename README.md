@@ -196,6 +196,8 @@ support Hooke/Hertz forces, damping, friction, shear history, sphere system
 import, spin output and exact damped restart.
 Full-body sphere NVT and Langevin baths add rotational equilibration,
 temperature ramps and exact continuation of thermostatted contact memory.
+Sphere NPT also supports all four pressure modes, with fixed radii,
+full-body thermostatting and exact restart of frictional contact histories.
 [Planar walls and uniform fields](docs/walls-fields.md) add confinement,
 gravity, conveyor shear and selected force loading.
 

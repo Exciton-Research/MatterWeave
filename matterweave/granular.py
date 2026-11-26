@@ -61,7 +61,7 @@ class GranularContact(_VirialPotential):
         tally = [0.]*6 if virial else None
         result = self._contacts(state,tally,dt,index)
         return Evaluation(result.energy,result.forces,tuple(tally) if virial else None,
-                          torques=result.torques,contact_history=result.contact_history)
+                          torques=result.torques,contact_history=result.contact_history,virial_lower=result.virial_lower)
 
     def _tangent(self,normal,slip,factor,mass,fn,shear,dt):
         damping = mass*self.tangential_damping
@@ -99,6 +99,7 @@ class GranularContact(_VirialPotential):
         radii,omega = state.radii,state.angular_velocities
         forces,torques = ([[0.,0.,0.] for _ in state.ids] for _ in range(2))
         energy = 0.
+        lower = [0.,0.,0.] if tally is not None else None
         previous = {(row[1],row[2]):row[3:] for row in state.contact_history if row[0] == index}
         updated = []
         special = self.special_bonds
@@ -150,10 +151,13 @@ class GranularContact(_VirialPotential):
             energy += weight*self.normal_stiffness*overlap*overlap*factor*(.4 if self.method == 'hertz' else .5)
             if tally is not None:
                 _add_outer(tally,delta,addition)
+                for k,(a,b) in enumerate(((1,0),(2,0),(2,1))):
+                    lower[k] += delta[a]*addition[b]
         if not isfinite(energy) or not all(isfinite(v) for rows in (forces,torques) for row in rows for v in row):
             raise ValueError('contact energy, force or torque exceeds the finite range')
         return Evaluation(energy,tuple(map(tuple,forces)),torques=tuple(map(tuple,torques)),
-                          contact_history=tuple(sorted(updated)) if self.history else None)
+                          contact_history=tuple(sorted(updated)) if self.history else None,
+                          virial_lower=tuple(lower) if lower is not None else None)
 
 
 @dataclass(frozen=True)

@@ -244,10 +244,10 @@ class _IsotropicIntegrator:
             bath += self.piston_chain.energy(temperature,
                 _masses(self.settings.pchain, temperature, self.settings.pdamp, 1), 1)
         else:
-            bath = (.5*self.particle_mass*self.rates.particle_bath**2 +
-                    self.dof*temperature*self.particle_coordinate +
-                    .5*self.bath_mass*self.rates.piston_bath**2 + temperature*self.piston_coordinate)
-        return physical + self.pressure*prod(map(float, box)) + 1.5*self.piston_mass*self.rates.piston**2 + bath
+            bath = (.5*self.particle_mass*float(self.rates.particle_bath)**2 +
+                    self.dof*temperature*float(self.particle_coordinate) +
+                    .5*self.bath_mass*float(self.rates.piston_bath)**2 + temperature*float(self.piston_coordinate))
+        return physical + self.pressure*prod(map(float, box)) + 1.5*self.piston_mass*float(self.rates.piston)**2 + bath
 
     def _piston_kick(self, piston, mvv, virial, box):
         # V(P-Ptarget), plus the isotropic MTK kinetic correction.
@@ -359,10 +359,10 @@ class _AnisotropicIntegrator(_IsotropicIntegrator):
             bath += self.piston_chain.energy(temperature,
                 _masses(self.settings.pchain,temperature,self.settings.pdamp,1),3)
         else:
-            bath = (.5*self.particle_mass*self.rates.particle_bath**2+
-                    self.dof*temperature*self.particle_coordinate+
-                    .5*self.bath_mass*self.rates.piston_bath**2+3*temperature*self.piston_coordinate)
-        kinetic = .5*self.piston_mass*sum(p*p for p in self.rates[1:4])
+            bath = (.5*self.particle_mass*float(self.rates.particle_bath)**2+
+                    self.dof*temperature*float(self.particle_coordinate)+
+                    .5*self.bath_mass*float(self.rates.piston_bath)**2+3*temperature*float(self.piston_coordinate))
+        kinetic = .5*self.piston_mass*sum(float(p)*float(p) for p in self.rates[1:4])
         return physical+self.pressure*prod(map(float,box))+kinetic+bath
 
 
@@ -480,10 +480,10 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
             bath += self.piston_chain.energy(temperature,
                 _masses(self.settings.pchain,temperature,self.settings.pdamp,1),6)
         else:
-            bath = (.5*self.particle_mass*self.rates.particle_bath**2+
-                    self.dof*temperature*self.particle_coordinate+
-                    .5*self.bath_mass*self.rates.piston_bath**2+6*temperature*self.piston_coordinate)
-        kinetic = .5*self.piston_mass*sum(p*p for p in self.rates[1:7])
+            bath = (.5*self.particle_mass*float(self.rates.particle_bath)**2+
+                    self.dof*temperature*float(self.particle_coordinate)+
+                    .5*self.bath_mass*float(self.rates.piston_bath)**2+6*temperature*float(self.piston_coordinate))
+        kinetic = .5*self.piston_mass*sum(float(p)*float(p) for p in self.rates[1:7])
         return physical+self.pressure*prod(map(float,box))+kinetic+bath
 
 

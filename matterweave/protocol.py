@@ -86,7 +86,11 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
                             if last is not None and (state.radii is not None or state.semiaxes is not None)
                             and run.minimize is None and run.thermostat is None
                             and last.settings.thermostat is None else {})
-            if sphere_cache and state.semiaxes is not None:
+            if sphere_cache and run.npt is not None and last.integration_virial_lower is None:
+                # Old finite-particle archives lack lower shear moments. A new
+                # pressure stage can refresh forces without advancing history.
+                sphere_cache = {}
+            if sphere_cache:
                 sphere_cache['_restart_virial_lower'] = last.integration_virial_lower
             frames = periodic_md(state.positions, state.velocities, state.cell,
                                  masses=state.masses, types=state.types, charges=state.charges, dt=run.dt, steps=count,

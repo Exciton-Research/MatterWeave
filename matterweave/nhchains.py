@@ -95,8 +95,11 @@ class _Chain:
         return dict(rates=self.rates[:], accelerations=self.accelerations[:], coordinates=self.coordinates[:])
 
     def energy(self, temperature, masses, dof):
-        return (sum(.5*m*r*r for m, r in zip(masses, self.rates)) +
-                temperature*(dof*self.coordinates[0]+sum(self.coordinates[1:])))
+        # JSON restores Python floats. Explicit conversion gives the same
+        # summation before/after restart when integration produced NumPy
+        # scalars (Python 3.12+ compensates sums of native floats only).
+        return (sum(.5*float(m)*float(r)*float(r) for m,r in zip(masses,self.rates)) +
+                float(temperature)*(dof*float(self.coordinates[0])+sum(map(float,self.coordinates[1:]))))
 
 
 def _masses(count, temperature, damp, dof):

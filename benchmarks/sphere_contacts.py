@@ -32,7 +32,7 @@ def write_data(path,state):
             stream.write(str(i)+' '+' '.join(format(x,'.17g') for x in (*v,*w))+'\n')
 
 
-def reference(root,lmp,state,term,dt,steps,extra_fixes=()):
+def reference(root,lmp,state,term,dt,steps,extra_fixes=(),return_cells=False):
     write_data(root/'spheres.data',state)
     if isinstance(term,LennardJones):
         pair = [f'pair_style lj/cut {term.cutoff:.17g}',
@@ -62,15 +62,19 @@ def reference(root,lmp,state,term,dt,steps,extra_fixes=()):
         if len(line.split()) == 10 and line.split()[0].isdigit()])
     np.testing.assert_array_equal(thermo[:,0],np.arange(steps+1))
     lines = iter((root/'spheres.dump').read_text().splitlines())
-    frames = []
+    frames,cells = [],[]
     for step in range(steps+1):
         assert next(lines) == 'ITEM: TIMESTEP' and int(next(lines)) == step
         assert next(lines) == 'ITEM: NUMBER OF ATOMS' and int(next(lines)) == len(state.ids)
-        for _ in range(4):
-            next(lines)
+        header = next(lines)
+        bounds = [list(map(float,next(lines).split())) for _ in range(3)]
+        xy,xz,yz = (row[2] for row in bounds) if 'xy' in header.split() else (0.,0.,0.)
+        lengths = (bounds[0][1]-bounds[0][0]-max(0.,xy,xz,xy+xz)+min(0.,xy,xz,xy+xz),
+                   bounds[1][1]-bounds[1][0]-max(0.,yz)+min(0.,yz),bounds[2][1]-bounds[2][0])
+        cells.append(Cell(lengths,(xy,xz,yz),state.cell.periodic))
         assert next(lines).startswith('ITEM: ATOMS id xu yu zu')
         frames.append(np.array([list(map(float,next(lines).split())) for _ in state.ids]))
-    return thermo,frames
+    return (thermo,frames,cells) if return_cells else (thermo,frames)
 
 
 def compare(args,name,state,term,dt,steps):

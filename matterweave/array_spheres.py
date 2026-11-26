@@ -1,6 +1,7 @@
 """Array snapshots for native sphere integration, sharing the scalar force engine."""
 
 from math import isfinite
+from dataclasses import replace
 
 import numpy as np
 
@@ -22,7 +23,7 @@ def _readonly(values):
 def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers,bonds,angles,
                   dihedrals,start_step,charges,potentials,radii,angular_velocities,pressure,
                   restart_forces=None,restart_torques=None,restart_virial=None,restart_energy=None,contact_history=(),
-                  nvt=None,thermostat=None,chain_state=None):
+                  nvt=None,thermostat=None,chain_state=None,npt=None,npt_rates=None,restart_virial_lower=None):
     from .array_md import Frame,RunSettings
     if type(workers) is not int or workers < 1 or type(start_step) is not int or start_step < 0:
         raise ValueError('sphere dynamics requires positive integer workers and a nonnegative integer start_step')
@@ -30,12 +31,16 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
         raise ValueError('sphere dynamics requires a positive finite timestep and nonnegative integer steps')
     if nvt is not None and not isinstance(nvt,NoseHoover):
         raise ValueError('sphere NVT requires a NoseHoover thermostat')
-    if thermostat is not None and (not isinstance(thermostat,Langevin) or nvt is not None):
+    if nvt is not None and npt is not None:
+        raise ValueError('choose one sphere NVT or NPT ensemble')
+    if thermostat is not None and (not isinstance(thermostat,Langevin) or nvt is not None or npt is not None):
         raise ValueError('sphere Langevin requires exclusive thermostat control')
     if thermostat is not None and thermostat.angmom is not None:
         raise ValueError('Langevin angmom requires ellipsoid angular momenta')
-    if chain_state is not None and nvt is None:
-        raise ValueError('sphere thermostat chain state requires NVT')
+    if chain_state is not None and nvt is None and npt is None:
+        raise ValueError('sphere thermostat chain state requires NVT or NPT')
+    if npt_rates is not None and npt is None:
+        raise ValueError('sphere pressure rates require NPT')
     if model is not None and not isinstance(model,(LennardJones,LennardJonesMixture,TabulatedPair)):
         raise ValueError('expected an LJ or tabulated primary pair model')
     if radii is None:
@@ -63,17 +68,29 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
     if any(v is not None for v in cached):
         if any(v is None for v in cached):
             raise ValueError('sphere restart requires saved forces, torques, virial and energy')
+        if npt is not None and restart_virial_lower is None:
+            raise ValueError('sphere NPT restart requires the lower shear virial')
         saved = Evaluation(float(restart_energy),tuple(map(tuple,restart_forces)),tuple(restart_virial),
-                           state.charges,tuple(map(tuple,restart_torques)))
+                           state.charges,tuple(map(tuple,restart_torques)),
+                           virial_lower=tuple(restart_virial_lower) if restart_virial_lower is not None else None)
     lengths = _readonly(cell.lengths)
     settings = RunSettings(lengths,mass,model,bonds,dt,angles=angles,dihedrals=dihedrals,
-        potentials=potentials,cell=cell if any(cell.tilts) or not all(cell.periodic) else None,nvt=nvt,thermostat=thermostat)
+        potentials=potentials,cell=cell if npt is not None or any(cell.tilts) or not all(cell.periodic) else None,
+        nvt=nvt,npt=npt,thermostat=thermostat)
     radius = _readonly(state.radii)
     labels = np.array(state.types,dtype=np.int64)
     labels.flags.writeable = False
     ensemble = _NVTIntegrator(nvt,n,dt,chain_state,start_step,dof=6*n) if nvt is not None else None
     conservative = not any(getattr(term,'velocity_dependent',False) for term in terms)
-    for state,result in finite_steps(state,terms,dt,steps,saved,ensemble,thermostat):
+    if npt is not None:
+        from .finite_npt import _FiniteParticleNPT,pressure_steps
+        ensemble = _FiniteParticleNPT(npt,state,dt,npt_rates,chain_state)
+        frames = pressure_steps(state,terms,dt,steps,saved,ensemble)
+    else:
+        frames = finite_steps(state,terms,dt,steps,saved,ensemble,thermostat)
+    for state,result in frames:
+        if npt is not None:
+            settings = replace(settings,box=_readonly(state.cell.lengths),cell=state.cell)
         rotation = state.rotational_kinetic_energy
         if not isfinite(rotation):
             raise ValueError('rotational kinetic energy exceeds the finite range')
@@ -86,4 +103,6 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
             charges=_readonly(state.charges),radii=radius,angular_velocities=_readonly(state.angular_velocities),
             torques=_readonly(result.torques),rotational_kinetic_energy=rotation,integration_virial=result.virial,
             contact_history=state.contact_history,chain_state=ensemble.chain_state if ensemble is not None else None,
-            extended_energy=extended)
+            extended_energy=extended,npt_rates=ensemble.rates if npt is not None else None,
+            integration_virial_lower=result.virial_lower if result.virial_lower is not None else
+                (result.virial[3:] if saved is None or state.step != start_step or restart_virial_lower is not None else None))
