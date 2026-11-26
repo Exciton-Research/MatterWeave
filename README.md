@@ -201,6 +201,8 @@ Native [ADP metals and alloys](docs/angular-metals.md) support extended
 setfl files, angular forces and exact restart.
 [Independent-axis NPT](docs/anisotropic-pressure.md) supports separate
 orthorhombic length dynamics, thermostat chains and ramps.
+[Six-component NPT](docs/triclinic-pressure.md) also controls all three
+cell tilts with symmetric shear integration and exact restart.
 
 Native [charge equilibration](docs/charge-equilibration.md) supports point
 and shielded models with consistent energy, forces and charge output.

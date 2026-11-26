@@ -1,4 +1,4 @@
-"""Isotropic and independent-axis Nose-Hoover NPT in reduced units."""
+"""Isotropic, independent-axis and triclinic Nose-Hoover NPT in reduced units."""
 
 import json
 from dataclasses import dataclass
@@ -72,13 +72,23 @@ class AnisotropicNPT(IsotropicNPT):
     """
 
 
+class TriclinicNPT(AnisotropicNPT):
+    """Independent lengths and tilts under scalar normal pressure and zero shear.
+
+    LAMMPS fix npt tri equations, with symmetric shear integration, a fixed
+    cell origin and no box flips.
+    All six cell components share pdamp; temperature uses all 3*N velocities.
+    """
+
+
 def npt_from_spec(spec):
     params = dict(spec)
     mode = params.pop('mode','iso')
-    if mode not in ('iso','aniso'):
-        raise ValueError('NPT mode must be iso or aniso')
+    modes = dict(iso=IsotropicNPT,aniso=AnisotropicNPT,tri=TriclinicNPT)
+    if not isinstance(mode,str) or mode not in modes:
+        raise ValueError('NPT mode must be iso, aniso or tri')
     try:
-        return (AnisotropicNPT if mode == 'aniso' else IsotropicNPT)(**params)
+        return modes[mode](**params)
     except TypeError as exc:
         raise ValueError(f'invalid NPT settings: {exc}') from exc
 
@@ -88,6 +98,17 @@ class _AnisotropicRates(NamedTuple):
     piston_x: float = 0.
     piston_y: float = 0.
     piston_z: float = 0.
+    piston_bath: float = 0.
+
+
+class _TriclinicRates(NamedTuple):
+    particle_bath: float = 0.
+    piston_x: float = 0.
+    piston_y: float = 0.
+    piston_z: float = 0.
+    piston_xy: float = 0.
+    piston_xz: float = 0.
+    piston_yz: float = 0.
     piston_bath: float = 0.
 
 
@@ -310,4 +331,125 @@ class _AnisotropicIntegrator(_IsotropicIntegrator):
                     3*self.count*temperature*self.particle_coordinate+
                     .5*self.bath_mass*self.rates.piston_bath**2+3*temperature*self.piston_coordinate)
         kinetic = .5*self.piston_mass*sum(p*p for p in self.rates[1:4])
+        return physical+self.pressure*prod(map(float,box))+kinetic+bath
+
+
+class _TriclinicIntegrator(_IsotropicIntegrator):
+    """Six cell rates in xx,yy,zz,xy,xz,yz order (the native virial order)."""
+
+    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, cell):
+        super().__init__(settings,count,dt,None,start_step,chain_state)
+        self.cell = cell
+        if rates is None:
+            self.rates = _TriclinicRates()
+        else:
+            if len(rates) != 8 or any(isinstance(x,bool) or not isinstance(x,Real) or not isfinite(x) for x in rates):
+                raise ValueError('expected eight finite triclinic NPT rates')
+            self.rates = _TriclinicRates(*map(float,rates))
+        if self.chained and chain_state is None:
+            self.particle_chain.rates[0] = self.rates.particle_bath
+            self.piston_chain.rates[0] = self.rates.piston_bath
+
+    def _piston_bath(self, rate, piston):
+        mvv = self.piston_mass*sum(p*p for p in piston)
+        if self.chained:
+            scale = self.piston_chain.advance(mvv,6*self.temperature,self.temperature,
+                        _masses(self.settings.pchain,self.settings.temperature,self.settings.pdamp,1),
+                        self.dt,self.settings.ploop)
+            rate = self.piston_chain.rates[0]
+        else:
+            rate,scale,increment = self._thermostat(rate,mvv,6*self.temperature,self.bath_mass)
+            self.piston_coordinate += increment
+        return rate,tuple(p*scale for p in piston)
+
+    def _kinetic_tensor(self, v, mass):
+        from .array_md import _outer_sum
+        return _outer_sum(v,mass*v)
+
+    def _piston_kick(self, piston, moments, virial, box):
+        correction = sum(moments[:3])/(3*self.count)
+        target = self.pressure*prod(map(float,box))
+        return tuple(p+self.dt/2*(k+w+(correction-target if a < 3 else 0.))/self.piston_mass
+                     for a,(p,k,w) in enumerate(zip(piston,moments,virial)))
+
+    def _pressure_velocity(self, v, piston):
+        px,py,pz,pxy,pxz,pyz = piston
+        correction = (px+py+pz)/(3*self.count)
+        factors = tuple(exp(-self.dt/4*(p+correction)) for p in (px,py,pz))
+        v = v*factors
+        # Symmetric xy/yz shear splitting includes their cross term. Omitting
+        # it (as in LAMMPS nh_v_press) loses exact time reversibility.
+        v[:,0] -= self.dt/4*v[:,1]*pxy+self.dt/2*v[:,2]*pxz
+        v[:,1] -= self.dt/2*v[:,2]*pyz
+        v[:,0] -= self.dt/4*v[:,1]*pxy
+        return v*factors
+
+    def _remap(self, x, piston):
+        from .core import Cell
+        px,py,pz,pxy,pxz,pyz = piston
+        lx,ly,lz = self.cell.lengths
+        xy,xz,yz = self.cell.tilts
+        fractional = x.copy()
+        fractional[:,2] /= lz
+        fractional[:,1] = (x[:,1]-yz*fractional[:,2])/ly
+        fractional[:,0] = (x[:,0]-xy*fractional[:,1]-xz*fractional[:,2])/lx
+        half = self.dt/2
+        # Symmetric upper-triangular cell update: h_dot = piston * h.
+        # Independent shear pistons disable tilt scaling with ly/lz.
+        def shear(xy,xz,yz,lx,ly,lz):
+            factor = exp(half/8*px)
+            xz = factor*(factor*xz+half/4*(pxy*yz+pxz*lz))
+            factor_y = exp(half/4*py)
+            yz = factor_y*(factor_y*yz+half/2*pyz*lz)
+            factor_x = exp(half/4*px)
+            xy = factor_x*(factor_x*xy+half/2*pxy*ly)
+            xz = factor*(factor*xz+half/4*(pxy*yz+pxz*lz))
+            return xy,xz,yz
+        xy,xz,yz = shear(xy,xz,yz,lx,ly,lz)
+        lx,ly,lz = (length*exp(half*p) for length,p in zip((lx,ly,lz),(px,py,pz)))
+        xy,xz,yz = shear(xy,xz,yz,lx,ly,lz)
+        self.cell = Cell((lx,ly,lz),(xy,xz,yz))
+        return fractional @ self.cell.vectors
+
+    def advance(self, x, v, box, forces, mass, kinetic, virial, step):
+        import numpy as np
+
+        bath,*piston,piston_bath = self.rates
+        piston_bath,piston = self._piston_bath(piston_bath,piston)
+        self._set_targets(step)
+        bath,scale = self._particle_bath(bath,2*kinetic)
+        piston = self._piston_kick(piston,self._kinetic_tensor(v*scale,mass),virial,box)
+        v = self._pressure_velocity(v*scale,piston)+self.dt/2*forces/mass
+        x = self._remap(x,piston)+self.dt*v
+        x = self._remap(x,piston)
+        self.rates = _TriclinicRates(bath,*piston,piston_bath)
+        # Keep box snapshots independent of the integrator's later cell updates.
+        return x,v,np.array(self.cell.lengths)
+
+    def finish(self, v, box, forces, mass, virial):
+        bath,*piston,piston_bath = self.rates
+        v = self._pressure_velocity(v+self.dt/2*forces/mass,piston)
+        moments = self._kinetic_tensor(v,mass)
+        piston = self._piston_kick(piston,moments,virial,box)
+        bath,scale = self._particle_bath(bath,sum(moments[:3]))
+        piston_bath,piston = self._piston_bath(piston_bath,piston)
+        self.rates = _TriclinicRates(bath,*piston,piston_bath)
+        if not all(map(isfinite,self.rates)):
+            raise ValueError('triclinic NPT rates exceed the finite range')
+        return v*scale
+
+    def energy(self, physical, box):
+        if self.settings.final_temperature is not None or self.settings.final_pressure is not None:
+            return None
+        temperature = self.temperature
+        if self.chained:
+            bath = self.particle_chain.energy(temperature,
+                _masses(self.settings.tchain,temperature,self.settings.tdamp,3*self.count),3*self.count)
+            bath += self.piston_chain.energy(temperature,
+                _masses(self.settings.pchain,temperature,self.settings.pdamp,1),6)
+        else:
+            bath = (.5*self.particle_mass*self.rates.particle_bath**2+
+                    3*self.count*temperature*self.particle_coordinate+
+                    .5*self.bath_mass*self.rates.piston_bath**2+6*temperature*self.piston_coordinate)
+        kinetic = .5*self.piston_mass*sum(p*p for p in self.rates[1:7])
         return physical+self.pressure*prod(map(float,box))+kinetic+bath

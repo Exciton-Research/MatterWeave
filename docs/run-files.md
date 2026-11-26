@@ -194,14 +194,17 @@ matterweave --resume liquid.npz --steps 100 --temperature --pressure > continued
 ```
 
 NPT output includes instantaneous `volume` and `density` (total mass divided
-by volume). NPT requires a fully periodic orthorhombic cell without RATTLE
-constraints. Dump bounds follow the box at each saved step. The final row of
+by volume). NPT requires a fully periodic cell without RATTLE constraints;
+`iso` and `aniso` require orthorhombic cells. Dump bounds follow the box at each saved step. The final row of
 the first CSV and the initial row of the continuation describe the same state.
 
 Add `"mode":"aniso"` inside `npt` to control the three box lengths
 independently under the same scalar pressure. Omitting it preserves isotropic
-NPT. Both modes support chains, ramps, protocols and exact restart.
+NPT. Add `"mode":"tri"` to control all three lengths and all three tilts
+with scalar normal pressure and zero external shear stress. All modes
+support chains, ramps, protocols and exact restart.
 [Independent-axis equations, limits and validation](anisotropic-pressure.md)
+and [six-component cell dynamics](triclinic-pressure.md).
 
 ### Heating, cooling, compression, and expansion
 

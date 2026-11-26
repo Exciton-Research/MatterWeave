@@ -101,7 +101,8 @@ def configuration(term):
 
 
 def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj',
-              data_file=None,special='special_bonds lj/coul 1 1 1',pre_commands=(),charges=False,record_boxes=False):
+              data_file=None,special='special_bonds lj/coul 1 1 1',pre_commands=(),charges=False,record_boxes=False,
+              record_cells=False):
     if data_file is None:
         write_data(directory/'system.data',state,topology)
     else:
@@ -123,20 +124,25 @@ def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj'
               if len(line.split()) == 11 and line.split()[0].isdigit()]
     np.testing.assert_array_equal(np.array(thermo)[:,0],np.arange(steps+1))
     lines = iter((directory/'dump').read_text().splitlines())
-    frames,boxes = [],[]
+    frames,boxes,cells = [],[],[]
     for step in range(steps+1):
         assert next(lines) == 'ITEM: TIMESTEP' and int(next(lines)) == step
         assert next(lines) == 'ITEM: NUMBER OF ATOMS' and int(next(lines)) == len(state.ids)
         header = next(lines)
         bounds = [list(map(float,next(lines).split())) for _ in range(3)]
         lengths = [row[1]-row[0] for row in bounds]
+        xy,xz,yz = 0.,0.,0.
         if 'xy xz yz' in header:
             xy,xz,yz = (row[2] for row in bounds)
             lengths[0] -= max(0.,xy,xz,xy+xz)-min(0.,xy,xz,xy+xz)
             lengths[1] -= max(0.,yz)-min(0.,yz)
         boxes.append(lengths)
+        if record_cells:
+            cells.append(Cell(lengths,(xy,xz,yz),state.cell.periodic))
         assert next(lines) == 'ITEM: ATOMS id xu yu zu vx vy vz fx fy fz'+(' q' if charges else '')
         frames.append(np.array([list(map(float,next(lines).split())) for _ in state.ids]))
+    if record_cells:
+        return np.array(thermo),frames,cells
     if record_boxes:
         return np.array(thermo),frames,np.array(boxes)
     return np.array(thermo),frames

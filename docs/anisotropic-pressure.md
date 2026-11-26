@@ -67,7 +67,8 @@ fluctuate with one shared scalar pressure and damping time. Native force
 terms, including ADP, EAM, QEq and PPPM, are supported. Callbacks must
 supply six virial components. Cutoffs must remain valid as the box contracts.
 
-Shear/tilt pistons, deviatoric stress targets, selected fixed axes,
+Shear/tilt pistons are available in [TriclinicNPT](triclinic-pressure.md).
+Deviatoric stress targets, selected fixed axes,
 partial axis coupling, dilation groups and RATTLE-constrained NPT are
 not implemented. Isotropic NPT and fixed-cell dynamics retain their
 existing conventions.

@@ -25,7 +25,7 @@ class Settings(TestCase):
                                      final_temperature=2.,final_pressure=.3,ramp_steps=20))
         self.assertIsInstance(settings,AnisotropicNPT)
         self.assertEqual(settings.targets(10),(1.5,.2))
-        for params in (dict(mode='tri'),dict(mode='aniso',temperature=False),dict(mode='aniso',unknown=1)):
+        for params in (dict(mode='unknown'),dict(mode='aniso',temperature=False),dict(mode='aniso',unknown=1)):
             base = dict(temperature=1.,pressure=.1,tdamp=.2,pdamp=1.)
             with self.assertRaises(ValueError):
                 npt_from_spec(dict(base,**params))

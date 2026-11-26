@@ -13,7 +13,8 @@ import numpy as np
 from .core import Cell, State, evaluate, particle_type
 from .integrators import CustomIntegrator, IntegrationContext, _encode_state
 from .nhchains import NoseHoover, _NVTIntegrator
-from .npt import AnisotropicNPT, IsotropicNPT, _AnisotropicIntegrator, _IsotropicIntegrator, _Rates
+from .npt import (AnisotropicNPT, IsotropicNPT, TriclinicNPT, _AnisotropicIntegrator,
+                  _IsotropicIntegrator, _TriclinicIntegrator, _Rates)
 from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair, _hermite, _lj_parameters, _torsion)
@@ -389,7 +390,10 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     x = np.array(positions, dtype=np.float64, copy=True)
     v = np.array(velocities, dtype=np.float64, copy=True)
     cell = box if isinstance(box, Cell) else None
-    general_cell = cell is not None and (any(cell.tilts) or not all(cell.periodic))
+    triclinic_npt = isinstance(npt,TriclinicNPT)
+    if triclinic_npt and cell is None:
+        cell = Cell(box)
+    general_cell = triclinic_npt or (cell is not None and (any(cell.tilts) or not all(cell.periodic)))
     box = np.array(cell.lengths if cell is not None else box, dtype=np.float64, copy=True)
     mass = np.array(masses, dtype=np.float64, copy=True)
     if model is not None and not isinstance(model, (LennardJones, LennardJonesMixture, TabulatedPair)):
@@ -457,12 +461,14 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     if thermostat is not None and not isinstance(thermostat, Langevin):
         raise ValueError("expected a Langevin thermostat")
     if npt is not None and (not isinstance(npt, IsotropicNPT) or thermostat is not None):
-        raise ValueError("supply one IsotropicNPT or AnisotropicNPT ensemble or a Langevin thermostat")
+        raise ValueError("supply one NPT ensemble or a Langevin thermostat")
     if nvt is not None and (not isinstance(nvt, NoseHoover) or thermostat is not None or npt is not None):
         raise ValueError("supply one NoseHoover NVT, IsotropicNPT, or Langevin thermostat")
     if npt is not None and not 0 < prod(map(float, box)) < float("inf"):
         raise ValueError("NPT requires a positive finite box volume")
-    if npt is not None and general_cell:
+    if triclinic_npt and not all(cell.periodic):
+        raise ValueError('triclinic NPT requires a fully periodic cell')
+    if npt is not None and general_cell and not triclinic_npt:
         raise ValueError('NPT currently requires a fully periodic orthorhombic cell')
     removed_dof = 0
     if constraints is not None:
@@ -487,7 +493,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     else:
         integration_state = None
     npt_integrator = _AnisotropicIntegrator if isinstance(npt, AnisotropicNPT) else _IsotropicIntegrator
-    ensemble = (npt_integrator(npt, len(x), dt, _npt_rates, start_step, _chain_state)
+    ensemble = (_TriclinicIntegrator(npt,len(x),dt,_npt_rates,start_step,_chain_state,cell=cell)
+                if triclinic_npt else
+                npt_integrator(npt, len(x), dt, _npt_rates, start_step, _chain_state)
                 if npt is not None else
                 _NVTIntegrator(nvt, len(x), dt, _chain_state, start_step,
                                dof=3*len(x)-removed_dof) if nvt is not None else None)
@@ -555,11 +563,14 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, tally, start_step + step)
                 if not 0 < prod(map(float, box)) < float("inf") or not np.isfinite(x).all():
                     raise ValueError("integration produced invalid coordinates or box lengths")
-                if model is not None and min(box) < 2 * model.cutoff:
+                if triclinic_npt:
+                    cell = ensemble.cell
+                widths = cell.face_heights if triclinic_npt else box
+                if model is not None and min(widths) < 2 * model.cutoff:
                     raise ValueError("NPT box contracted below twice the pair cutoff")
                 box.flags.writeable = False
                 if npt is not None:
-                    settings = replace(settings, box=box)
+                    settings = replace(settings, box=box,cell=cell if triclinic_npt else settings.cell)
             elif step and integrator is not None:
                 next_x, next_v, state = integrator.initial_integrate(
                     context(start_step + step), json.loads(integration_state))

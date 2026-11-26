@@ -11,7 +11,7 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .nhchains import NoseHoover
-from .npt import AnisotropicNPT, IsotropicNPT, npt_from_spec
+from .npt import AnisotropicNPT, IsotropicNPT, TriclinicNPT, npt_from_spec
 from .integrators import CustomIntegrator, _encode_state
 from .array_md import Frame, periodic_md
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -136,6 +136,9 @@ def save_checkpoint(path, frame: Frame):
         if any(getattr(p,'history',False) for p in settings.potentials):
             metadata['version'] = 18
             metadata['contact_history'] = frame.contact_history
+    if isinstance(settings.npt,TriclinicNPT):
+        metadata['version'] = 19
+        metadata['npt']['mode'] = 'tri'
     if model is not None and model.special_bonds is not None and model.special_bonds.coul != (1.,1.,1.):
         metadata['special_coul'] = model.special_bonds.coul
     path = Path(path)
@@ -159,7 +162,7 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
-    if type(version) is not int or not 1 <= version <= 18:
+    if type(version) is not int or not 1 <= version <= 19:
         raise ValueError("unsupported MatterWeave checkpoint version")
     if type(metadata.get("step")) is not int or metadata["step"] < 0:
         raise ValueError("checkpoint step must be a nonnegative integer")
@@ -193,6 +196,10 @@ def _validate_frame(frame):
         raise ValueError("checkpoint extended energy must be finite")
     if box.shape != (3,) or not np.isfinite(box).all() or np.any(box <= 0):
         raise ValueError("checkpoint box lengths must be positive and finite")
+    if frame.settings.cell is not None and not np.array_equal(box,frame.settings.cell.lengths):
+        raise ValueError('checkpoint cell lengths must match the box')
+    if isinstance(frame.settings.npt,TriclinicNPT) and frame.settings.cell is None:
+        raise ValueError('triclinic NPT checkpoint requires the complete cell')
     if mass.shape not in ((), (n,)) or not np.isfinite(mass).all() or np.any(mass <= 0):
         raise ValueError("checkpoint masses must be positive and finite")
     if frame.types is not None:
@@ -288,6 +295,8 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
         thermostat = (Langevin(**metadata["langevin"]) if version >= 5 and
                       metadata["langevin"] is not None else None)
         npt = npt_from_spec(metadata["npt"]) if "npt" in metadata else None
+        if isinstance(npt,TriclinicNPT) and version < 19:
+            raise ValueError('triclinic NPT requires checkpoint version 19')
         if isinstance(npt, AnisotropicNPT) and version < 16:
             raise ValueError('anisotropic NPT requires checkpoint version 16')
         rates = metadata.get("npt_rates")
@@ -297,9 +306,14 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
         from .native import potential_from_spec
         from .constraints import Rattle
         cell = Cell(**metadata['cell']) if metadata.get('cell') is not None else archive['box']
+        if isinstance(npt,TriclinicNPT) and (not isinstance(cell,Cell)
+                or not np.array_equal(archive['box'],cell.lengths)):
+            raise ValueError('triclinic NPT checkpoint requires a matching complete cell')
         terms = metadata.get('potentials', [])
         if not isinstance(terms, list):
             raise ValueError('checkpoint potentials must be a list')
+        # Versions 17/18 describe spheres; later versions can describe points.
+        spheres = version in (17,18)
         frames = periodic_md(archive["positions"], archive["velocities"], cell,
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
                              dihedrals=dihedrals, dt=metadata["dt"],
@@ -310,13 +324,13 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
                              _chain_state=json.dumps(metadata["chain_state"]) if "chain_state" in metadata else None,
                              _integrator_state=integration_state,
                              types=archive["types"] if version >= 6 else None, thermostat=thermostat,
-                             _restart_forces=archive["integration_forces"] if thermostat is not None or version >= 17 else None,
-                             radii=archive['radii'] if version >= 17 else None,
-                             angular_velocities=archive['angular_velocities'] if version >= 17 else None,
-                             _restart_torques=archive['torques'] if version >= 17 else None,
-                             _restart_virial=archive['integration_virial'] if version >= 17 else None,
-                             _restart_energy=metadata['sphere_energy'] if version >= 17 else None,
-                             contact_history=metadata['contact_history'] if version >= 18 else (),
+                             _restart_forces=archive["integration_forces"] if thermostat is not None or spheres else None,
+                             radii=archive['radii'] if spheres else None,
+                             angular_velocities=archive['angular_velocities'] if spheres else None,
+                             _restart_torques=archive['torques'] if spheres else None,
+                             _restart_virial=archive['integration_virial'] if spheres else None,
+                             _restart_energy=metadata['sphere_energy'] if spheres else None,
+                             contact_history=metadata['contact_history'] if version == 18 else (),
                              charges=archive['charges'] if version >= 14 else None,
                              potentials=tuple(potential_from_spec(p) for p in terms),
                              constraints=Rattle(**metadata['constraints']) if metadata.get('constraints') else None)
