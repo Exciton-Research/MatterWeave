@@ -3,13 +3,15 @@
 import json
 import os
 from dataclasses import asdict
+from math import isfinite
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from zipfile import BadZipFile
 
 import numpy as np
 
 from .nhchains import NoseHoover
-from .npt import IsotropicNPT
+from .npt import AnisotropicNPT, IsotropicNPT, npt_from_spec
 from .integrators import CustomIntegrator, _encode_state
 from .array_md import Frame, periodic_md
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -23,6 +25,7 @@ def save_checkpoint(path, frame: Frame):
     settings = frame.settings
     if settings is None:
         raise ValueError("frame has no simulation settings")
+    _validate_frame(frame)
     model = settings.model
     bonds = settings.bonds
     metadata = {
@@ -86,6 +89,45 @@ def save_checkpoint(path, frame: Frame):
                         chain_state=json.loads(frame.chain_state))
     if frame.protocol_state is not None:
         metadata.update(version=11, protocol=json.loads(frame.protocol_state))
+    if frame.chain_state is not None:
+        metadata["version"] = 13
+    if model is not None and (getattr(model, "cutoff_mode", "energy_shift") != "energy_shift" or
+                              getattr(model, "interpolation", "linear") != "linear"):
+        metadata["version"] = max(metadata["version"], 12)
+        metadata.setdefault("angles", None)
+        metadata.setdefault("terms", None)
+        metadata.setdefault("extra_potentials", settings.extra_potential_names)
+        metadata.setdefault("langevin", None)
+        extra_arrays["types"] = frame.types
+        if isinstance(model, TabulatedPair):
+            metadata["model"]["interpolation"] = model.interpolation
+        else:
+            metadata["model"].update(style="lennard_jones_mixture" if isinstance(model, LennardJonesMixture)
+                                     else "lennard_jones", cutoff_mode=model.cutoff_mode)
+    if (settings.potentials or settings.cell is not None or settings.constraints is not None
+            or isinstance(settings.npt, AnisotropicNPT)
+            or (frame.charges is not None and np.any(frame.charges))):
+        from .native import potential_spec
+        metadata['version'] = 14
+        metadata.setdefault('angles', None)
+        metadata.setdefault('terms', None)
+        metadata.setdefault('extra_potentials', settings.extra_potential_names)
+        metadata.setdefault('langevin', None)
+        if isinstance(model, LennardJones):
+            metadata['model']['style'] = 'lennard_jones'
+        metadata['potentials'] = [potential_spec(p) for p in settings.potentials]
+        metadata['cell'] = None if settings.cell is None else dict(lengths=settings.cell.lengths,
+            tilts=settings.cell.tilts, periodic=settings.cell.periodic)
+        extra_arrays['charges'] = frame.charges if frame.charges is not None else np.zeros(len(frame.positions))
+        extra_arrays['types'] = frame.types
+    if settings.constraints is not None:
+        metadata['version'] = 15
+        metadata['constraints'] = asdict(settings.constraints)
+    if isinstance(settings.npt, AnisotropicNPT):
+        metadata['version'] = 16
+        metadata['npt']['mode'] = 'aniso'
+    if model is not None and model.special_bonds is not None and model.special_bonds.coul != (1.,1.,1.):
+        metadata['special_coul'] = model.special_bonds.coul
     path = Path(path)
     temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
     try:
@@ -101,14 +143,76 @@ def save_checkpoint(path, frame: Frame):
         Path(temp.name).unlink(missing_ok=True)
 
 
+def _metadata(archive):
+    from .runfile import _unique_fields
+    metadata = json.loads(archive["metadata"].item(), object_pairs_hook=_unique_fields)
+    if not isinstance(metadata, dict):
+        raise ValueError("checkpoint metadata must be an object")
+    version = metadata.get("version")
+    if type(version) is not int or not 1 <= version <= 16:
+        raise ValueError("unsupported MatterWeave checkpoint version")
+    if type(metadata.get("step")) is not int or metadata["step"] < 0:
+        raise ValueError("checkpoint step must be a nonnegative integer")
+    if type(metadata.get("dt")) not in (int, float) or not isfinite(metadata["dt"]) or metadata["dt"] <= 0:
+        raise ValueError("checkpoint timestep must be positive and finite")
+    for name in ("model", "bonds", "angles", "langevin", "npt", "nvt", "protocol", "cell", "constraints"):
+        if name in metadata and metadata[name] is not None and not isinstance(metadata[name], dict):
+            raise ValueError(f"checkpoint {name} must be an object")
+    names = metadata.get("extra_potentials", [])
+    if (not isinstance(names, list) or any(not isinstance(n, str) or not n for n in names)
+            or len(set(names)) != len(names)):
+        raise ValueError("checkpoint extra potential names must be distinct strings")
+    return metadata
+
+
+def _validate_frame(frame):
+    n = len(frame.positions)
+    if type(frame.step) is not int or frame.step < 0 or n == 0:
+        raise ValueError("checkpoint needs a completed nonnegative step and particles")
+    for name in ("positions", "velocities", "forces"):
+        values = np.asarray(getattr(frame, name))
+        if values.shape != (n, 3) or values.dtype.kind not in "fiu" or not np.isfinite(values).all():
+            raise ValueError(f"checkpoint {name} must contain finite Cartesian vectors")
+    if (not all(isfinite(e) for e in (frame.potential_energy, frame.kinetic_energy))
+            or not isfinite(frame.potential_energy+frame.kinetic_energy)):
+        raise ValueError("checkpoint energies must be finite")
+    box, mass = np.asarray(frame.settings.box), np.asarray(frame.settings.masses)
+    if not isfinite(frame.settings.dt) or frame.settings.dt <= 0:
+        raise ValueError("checkpoint timestep must be positive and finite")
+    if frame.extended_energy is not None and not isfinite(frame.extended_energy):
+        raise ValueError("checkpoint extended energy must be finite")
+    if box.shape != (3,) or not np.isfinite(box).all() or np.any(box <= 0):
+        raise ValueError("checkpoint box lengths must be positive and finite")
+    if mass.shape not in ((), (n,)) or not np.isfinite(mass).all() or np.any(mass <= 0):
+        raise ValueError("checkpoint masses must be positive and finite")
+    if frame.types is not None:
+        labels = np.asarray(frame.types)
+        if (labels.shape != (n,) or labels.dtype.kind not in 'iu' or np.any(labels <= 0)
+                or int(labels.max()) >= 2**63):
+            raise ValueError("checkpoint needs one positive signed 64-bit type per particle")
+    if frame.charges is not None:
+        charges = np.asarray(frame.charges)
+        if charges.shape != (n,) or charges.dtype.kind not in 'fiu' or not np.isfinite(charges).all():
+            raise ValueError('checkpoint charges must be finite with one entry per particle')
+
+
 def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None,
+            _single_stage=False, _start_step=None):
+    """Read a checkpoint, reporting malformed contents as a ValueError."""
+    try:
+        return _restart(path, steps=steps, workers=workers, extra_potentials=extra_potentials,
+                        pressure=pressure, integrator=integrator, _single_stage=_single_stage,
+                        _start_step=_start_step)
+    except (KeyError, TypeError, AttributeError, IndexError, EOFError, BadZipFile, OverflowError) as exc:
+        raise ValueError(f"invalid MatterWeave checkpoint: {exc}") from exc
+
+
+def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None,
             _single_stage=False, _start_step=None):
     """Yield the saved frame, then advance by the requested number of steps."""
     with np.load(path, allow_pickle=False) as archive:
-        metadata = json.loads(archive["metadata"].item())
-        version = metadata.get("version")
-        if version not in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
-            raise ValueError("unsupported MatterWeave checkpoint version")
+        metadata = _metadata(archive)
+        version = metadata["version"]
         if "protocol" in metadata and not _single_stage:
             from .protocol import restart_protocol
             if integrator is not None or extra_potentials:
@@ -135,7 +239,8 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, in
             params = dict(metadata["model"])
             style = params.pop("style")
             if version == 7 or (version >= 8 and "special_lj" in metadata):
-                params["special_bonds"] = SpecialBonds(archive["special_bonds"], metadata["special_lj"])
+                params["special_bonds"] = SpecialBonds(archive["special_bonds"], metadata["special_lj"],
+                                                       metadata.get('special_coul', (1.,1.,1.)))
             if style == "lennard_jones":
                 model = LennardJones(**params)
             elif style == "lennard_jones_mixture" and version >= 6:
@@ -156,11 +261,20 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, in
             dihedrals = FourierDihedrals(archive["dihedrals"].tolist(), metadata["terms"])
         thermostat = (Langevin(**metadata["langevin"]) if version >= 5 and
                       metadata["langevin"] is not None else None)
-        npt = IsotropicNPT(**metadata["npt"]) if "npt" in metadata else None
+        npt = npt_from_spec(metadata["npt"]) if "npt" in metadata else None
+        if isinstance(npt, AnisotropicNPT) and version < 16:
+            raise ValueError('anisotropic NPT requires checkpoint version 16')
         rates = metadata.get("npt_rates")
         if npt is not None and not isinstance(rates, list):
             raise ValueError("expected NPT rates in checkpoint")
-        frames = periodic_md(archive["positions"], archive["velocities"], archive["box"],
+        from .core import Cell
+        from .native import potential_from_spec
+        from .constraints import Rattle
+        cell = Cell(**metadata['cell']) if metadata.get('cell') is not None else archive['box']
+        terms = metadata.get('potentials', [])
+        if not isinstance(terms, list):
+            raise ValueError('checkpoint potentials must be a list')
+        frames = periodic_md(archive["positions"], archive["velocities"], cell,
                              masses=archive["masses"], model=model, bonds=bonds, angles=angles,
                              dihedrals=dihedrals, dt=metadata["dt"],
                              start_step=metadata["step"] if _start_step is None else _start_step,
@@ -170,5 +284,8 @@ def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, in
                              _chain_state=json.dumps(metadata["chain_state"]) if "chain_state" in metadata else None,
                              _integrator_state=integration_state,
                              types=archive["types"] if version >= 6 else None, thermostat=thermostat,
-                             _restart_forces=archive["integration_forces"] if thermostat is not None else None)
+                             _restart_forces=archive["integration_forces"] if thermostat is not None else None,
+                             charges=archive['charges'] if version >= 14 else None,
+                             potentials=tuple(potential_from_spec(p) for p in terms),
+                             constraints=Rattle(**metadata['constraints']) if metadata.get('constraints') else None)
     return frames

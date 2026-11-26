@@ -1,7 +1,7 @@
 """Serial dynamics in consistent reduced units. Positions are unwrapped."""
 
 from dataclasses import dataclass, replace
-from math import isfinite
+from math import ceil, floor, isfinite, pi, sqrt
 from numbers import Integral
 from typing import Protocol, Sequence
 
@@ -19,18 +19,92 @@ def vector(values):
 
 @dataclass(frozen=True)
 class Cell:
-    """Orthorhombic periodic cell."""
+    """Restricted triclinic cell with independently periodic lattice axes.
+
+    Lattice vectors are (lx,0,0), (xy,ly,0), (xz,yz,lz). Coordinates remain
+    Cartesian and unwrapped. The origin is zero.
+    """
 
     lengths: Vector
+    tilts: Vector = (0., 0., 0.)
+    periodic: tuple[bool, bool, bool] = (True, True, True)
 
     def __post_init__(self):
         object.__setattr__(self, "lengths", vector(self.lengths))
         if min(self.lengths) <= 0:
             raise ValueError("cell lengths must be positive")
+        object.__setattr__(self, "tilts", vector(self.tilts))
+        periodic = tuple(self.periodic)
+        if len(periodic) != 3 or any(type(p) is not bool for p in periodic):
+            raise ValueError("periodic requires three booleans")
+        object.__setattr__(self, "periodic", periodic)
+
+    @property
+    def volume(self):
+        lx, ly, lz = self.lengths
+        return lx*ly*lz
+
+    @property
+    def vectors(self):
+        lx, ly, lz = self.lengths
+        xy, xz, yz = self.tilts
+        return ((lx, 0., 0.), (xy, ly, 0.), (xz, yz, lz))
+
+    def fractional(self, position):
+        lx, ly, lz = self.lengths
+        xy, xz, yz = self.tilts
+        z = position[2]/lz
+        y = (position[1]-yz*z)/ly
+        return ((position[0]-xy*y-xz*z)/lx, y, z)
+
+    def cartesian(self, fractional):
+        return tuple(sum(fractional[j]*self.vectors[j][i] for j in range(3)) for i in range(3))
+
+    def reciprocal(self, indices):
+        lx, ly, lz = self.lengths
+        xy, xz, yz = self.tilts
+        x = indices[0]/lx
+        y = (indices[1]-xy*x)/ly
+        z = (indices[2]-xz*x-yz*y)/lz
+        return tuple(2*pi*p for p in (x, y, z))
+
+    @property
+    def face_heights(self):
+        if not any(self.tilts):
+            return self.lengths
+        return tuple(2*pi/sqrt(sum(v*v for v in self.reciprocal(axis)))
+                     for axis in ((1,0,0), (0,1,0), (0,0,1)))
 
     def minimum_image(self, delta):
-        return tuple(d - length * round(d / length)
-                     for d, length in zip(delta, self.lengths))
+        if not any(self.tilts):
+            return tuple(d - length*round(d/length) if p else d
+                         for d, length, p in zip(delta, self.lengths, self.periodic))
+        # Exact closest-lattice-vector search in three dimensions. Fractional
+        # component rounding alone is incorrect for skewed cells. Start with a
+        # Babai candidate, then enumerate all candidates inside its sphere.
+        lx, ly, lz = self.lengths
+        xy, xz, yz = self.tilts
+        dx, dy, dz = delta
+        nz = round(dz/lz) if self.periodic[2] else 0
+        ny = round((dy-yz*nz)/ly) if self.periodic[1] else 0
+        nx = round((dx-xy*ny-xz*nz)/lx) if self.periodic[0] else 0
+        best = (dx-lx*nx-xy*ny-xz*nz, dy-ly*ny-yz*nz, dz-lz*nz)
+        norm = sum(v*v for v in best)
+        def candidates(center, length, bound, periodic):
+            if not periodic:
+                return (0,)
+            radius = sqrt(max(0., bound))/length
+            return range(ceil(center-radius), floor(center+radius)+1)
+        for k in candidates(dz/lz, lz, norm, self.periodic[2]):
+            z = dz-lz*k
+            for j in candidates((dy-yz*k)/ly, ly, norm-z*z, self.periodic[1]):
+                y = dy-ly*j-yz*k
+                i = round((dx-xy*j-xz*k)/lx) if self.periodic[0] else 0
+                x = dx-lx*i-xy*j-xz*k
+                squared = x*x+y*y+z*z
+                if squared < norm:
+                    best, norm = (x,y,z), squared
+        return best
 
 
 def particle_type(value):
@@ -49,6 +123,8 @@ class State:
     cell: Cell | None = None
     step: int = 0
     types: tuple[int, ...] | None = None
+    charges: tuple[float, ...] | None = None
+    removed_dof: int = 0
 
     def __post_init__(self):
         for name in ("ids", "masses"):
@@ -60,6 +136,12 @@ class State:
         if len(types) != n:
             raise ValueError("expected one type per particle")
         object.__setattr__(self, "types", types)
+        charges = (0.,)*n if self.charges is None else tuple(self.charges)
+        if len(charges) != n or any(isinstance(q, bool) or not isfinite(q) for q in charges):
+            raise ValueError("expected one finite charge per particle")
+        object.__setattr__(self, "charges", tuple(map(float, charges)))
+        if type(self.removed_dof) is not int or not 0 <= self.removed_dof <= 3*n:
+            raise ValueError('removed_dof must be an integer between zero and 3N')
         if not n or len(set(self.ids)) != n or not all(isinstance(i, int) for i in self.ids):
             raise ValueError("particle IDs must be unique integers")
         if any(len(a) != n for a in (self.positions, self.velocities, self.masses)):
@@ -82,14 +164,16 @@ class Evaluation:
     energy: float
     forces: tuple[Vector, ...]
     virial: tuple[float, ...] | None = None
+    charges: tuple[float, ...] | None = None
 
 
 def kinetic_temperature(frame, *, extra_dof=0):
     """Translational temperature from a State or array Frame, in reduced units.
 
-    extra_dof subtracts degrees of freedom from 3N. Velocities include bulk motion.
+    Constraint degrees of freedom are removed automatically. extra_dof removes
+    additional degrees of freedom. Velocities include bulk motion.
     """
-    dof = 3 * len(frame.velocities)
+    dof = 3 * len(frame.velocities)-getattr(frame, 'removed_dof', 0)
     if type(extra_dof) is not int or not 0 <= extra_dof <= dof:
         raise ValueError("removed degrees of freedom must be an integer between 0 and 3N")
     dof -= extra_dof
@@ -102,11 +186,23 @@ class Potential(Protocol):
 
 def evaluate(state: State, potentials: Sequence[Potential], *, virial=False) -> Evaluation:
     """Sum contributions in particle storage order."""
+    potentials = tuple(potentials)
+    providers = [p for p in potentials if getattr(p, 'equilibrates_charges', False)]
+    if len(providers) > 1:
+        raise ValueError('only one charge equilibration model may be used')
+    provider = providers[0] if providers else None
+    charges = None
+    if provider is not None:
+        provider.validate_companions(potentials)
+        state = replace(state, charges=provider.equilibrate(state))
+        charges = state.charges
     forces = [[0., 0., 0.] for _ in state.ids]
     energy = 0.
     tally = [0.]*6 if virial else None
     for potential in potentials:
-        if virial and hasattr(potential, "evaluate_with_virial"):
+        if potential is provider:
+            term = provider.evaluate_equilibrated(state, virial=virial)
+        elif virial and hasattr(potential, "evaluate_with_virial"):
             term = potential.evaluate_with_virial(state)
         else:
             term = potential.evaluate(state)
@@ -122,7 +218,9 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False) -> 
         for total, addition in zip(forces, term.forces):
             for axis, value in enumerate(vector(addition)):
                 total[axis] += value
-    return Evaluation(energy, tuple(map(tuple, forces)), tuple(tally) if virial else None)
+    if not isfinite(energy) or (tally is not None and not all(map(isfinite, tally))):
+        raise ValueError("total energy or virial exceeds the finite range")
+    return Evaluation(energy, tuple(map(vector, forces)), tuple(tally) if virial else None, charges)
 
 
 def _advance(values, rates, dt):
@@ -136,7 +234,7 @@ def _kick(state, forces, dt):
 
 
 def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, steps: int, *,
-                    thermostat: Langevin | None = None, virial=False):
+                    thermostat: Langevin | None = None, virial=False, constraints=None):
     """Yield (state, evaluation) at step zero and each complete timestep.
 
     Potentials supply conservative forces. With a Langevin bath the evaluation
@@ -145,6 +243,14 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     if not isfinite(dt) or dt <= 0 or not isinstance(steps, int) or steps < 0:
         raise ValueError("expected a positive finite timestep and nonnegative integer steps")
     potentials = tuple(potentials)
+    if constraints is not None:
+        from .constraints import Rattle
+        if not isinstance(constraints, Rattle) or thermostat is not None:
+            raise ValueError('RATTLE supports fixed-cell NVE or Nose-Hoover NVT')
+        x, _ = constraints.positions(state.positions, state.positions, state.velocities,
+                                    state.masses, state.cell, dt, state.ids)
+        v = constraints.velocities(x, state.velocities, state.masses, state.cell, dt, state.ids)
+        state = replace(state, positions=x, velocities=v, removed_dof=len(constraints.bonds))
     if thermostat is not None and not isinstance(thermostat, Langevin):
         raise ValueError("expected a Langevin thermostat")
     if thermostat is not None and (type(state.step) is not int or state.step < 0):
@@ -152,18 +258,43 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     rows = thermostat._rows(state.ids) if thermostat is not None else ()
 
     def evaluate_step(current):
+        if not isfinite(current.kinetic_energy):
+            raise ValueError("kinetic energy exceeds the finite range")
         result = evaluate(current, potentials, virial=virial)
         if thermostat is not None:
             return Evaluation(result.energy, thermostat._forces(current, result.forces, dt, rows),
-                              result.virial)
+                              result.virial, result.charges)
         return result
 
     result = evaluate_step(state)
-    yield state, result
+    if result.charges is not None:
+        state = replace(state, charges=result.charges)
+    def reported(current, result):
+        if constraints is None:
+            return result
+        _, tally = constraints.forces(current.positions, current.velocities, result.forces,
+                                      current.masses, current.cell, current.ids)
+        return Evaluation(result.energy, result.forces,
+                          tuple(a+b for a,b in zip(result.virial,tally)) if virial else None,
+                          result.charges)
+    if not isfinite(result.energy+state.kinetic_energy):
+        raise ValueError("total energy exceeds the finite range")
+    yield state, reported(state, result)
     for _ in range(steps):
+        previous = state.positions
         half = _kick(state, result.forces, dt / 2)
         state = replace(state, positions=_advance(state.positions, half, dt),
                         velocities=half, step=state.step + 1)
+        if constraints is not None:
+            x,v = constraints.positions(previous,state.positions,state.velocities,state.masses,state.cell,dt,state.ids)
+            state = replace(state, positions=x, velocities=v)
         result = evaluate_step(state)
+        if result.charges is not None:
+            state = replace(state, charges=result.charges)
         state = replace(state, velocities=_kick(state, result.forces, dt / 2))
-        yield state, result
+        if constraints is not None:
+            state = replace(state, velocities=constraints.velocities(state.positions,state.velocities,
+                            state.masses,state.cell,dt,state.ids))
+        if not isfinite(state.kinetic_energy) or not isfinite(result.energy+state.kinetic_energy):
+            raise ValueError("kinetic or total energy exceeds the finite range")
+        yield state, reported(state, result)

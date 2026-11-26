@@ -46,11 +46,14 @@ def _check_search(cutoff, method):
 
 
 def _check_box(state, cutoff):
-    if state.cell and cutoff > min(state.cell.lengths) / 2:
+    widths = [h for h, p in zip(state.cell.face_heights, state.cell.periodic) if p] if state.cell else []
+    if widths and cutoff > min(widths) / 2:
         raise ValueError("cutoff exceeds half the shortest cell length")
 
 
 def _candidates(state, radius, method):
+    if state.cell and (any(state.cell.tilts) or not all(state.cell.periodic)):
+        return combinations(range(len(state.ids)), 2)
     counts = ()
     if state.cell:
         counts = tuple(max(1, floor(length / radius)) for length in state.cell.lengths)

@@ -1,0 +1,136 @@
+"""Explicit native interaction registry and safe JSON specifications.
+
+No source code or import path from an input file is executed. Only classes
+listed here may be reconstructed from a run file or checkpoint.
+"""
+
+from dataclasses import fields
+
+from .electrostatics import Coulomb, Ewald
+from .mesh import PPPM
+from .qeq import ChargeEquilibration
+from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
+from .eam import EAM
+from .adp import ADP
+from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
+from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
+                           MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
+from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
+                         LennardJonesMixture, TabulatedPair)
+from .special_bonds import SpecialBonds
+
+
+STYLES = {
+    'qeq': ChargeEquilibration,
+    'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
+    'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,
+    'dihedrals': FourierDihedrals, 'morse': Morse, 'buckingham': Buckingham,
+    'yukawa': Yukawa, 'soft': SoftPair, 'fene_bonds': FENEBonds,
+    'typed_bonds': TypedBonds, 'typed_angles': TypedAngles, 'typed_dihedrals': TypedDihedrals,
+    'coulomb': Coulomb, 'ewald': Ewald, 'pppm': PPPM,
+    'charmm_lj': CharmmLennardJones, 'charmm_dihedrals': CharmmDihedrals,
+    'urey_bradley_angles': UreyBradleyAngles, 'typed_impropers': TypedImpropers,
+    'morse_bonds': MorseBonds, 'cosine_angles': CosineAngles,
+    'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
+    'eam': EAM, 'adp': ADP,
+    'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
+    'stillinger_weber_mixture': StillingerWeberMixture, 'tersoff_mixture': TersoffMixture,
+}
+
+
+def potential_spec(potential):
+    styles = {cls: name for name, cls in STYLES.items()}
+    if type(potential) not in styles:
+        raise ValueError('native interactions must use a registered potential class')
+    result = dict(style=styles[type(potential)])
+    for f in fields(potential):
+        if not f.init:
+            continue
+        value = getattr(potential, f.name)
+        if isinstance(value, SpecialBonds):
+            value = dict(bonds=value.bonds, lj=value.lj, coul=value.coul)
+        result[f.name] = value
+    return result
+
+
+def potential_from_spec(spec, *, base_directory=None):
+    if not isinstance(spec, dict) or not isinstance(spec.get('style'),str) or spec['style'] not in STYLES:
+        raise ValueError('expected a registered native interaction style')
+    params = dict(spec)
+    style = params.pop('style')
+    if 'file' in params:
+        from pathlib import Path
+        filename = params.pop('file')
+        if not isinstance(filename,str) or not filename:
+            raise ValueError('potential file must be a nonempty local path')
+        path = Path(base_directory or Path.cwd())/filename
+        if style == 'qeq':
+            if params.get('special_bonds') is not None:
+                params['special_bonds'] = SpecialBonds(**params['special_bonds'])
+            return ChargeEquilibration.from_file(path,**params)
+        mapping = params.pop('type_elements', ())
+        if style == 'adp':
+            if params:
+                raise ValueError('ADP file accepts only type_elements')
+            return ADP.from_file(path,type_elements=mapping)
+        if style == 'eam':
+            format_ = params.pop('format', 'setfl')
+            if format_ != 'funcfl' and 'element' in params:
+                raise ValueError('setfl and fs files use type_elements; element is for funcfl')
+            element = params.pop('element', 'X')
+            if params or format_ not in ('setfl','funcfl','fs'):
+                raise ValueError('EAM file accepts format, element and type_elements')
+            if format_ == 'funcfl':
+                return EAM.from_funcfl(path,element=element,type_elements=mapping)
+            return EAM.from_setfl(path,type_elements=mapping,fs=format_ == 'fs')
+        if style in ('stillinger_weber','tersoff'):
+            element = params.pop('element', None)
+            if params or mapping or not isinstance(element,str):
+                raise ValueError('single-element covalent files require element')
+            return STYLES[style].from_file(path,element=element)
+        if style in ('stillinger_weber_mixture','tersoff_mixture'):
+            if params:
+                raise ValueError('covalent mixture files accept type_elements')
+            return STYLES[style].from_file(path,type_elements=mapping)
+        raise ValueError('this interaction style does not read a potential file')
+    if params.get('special_bonds') is not None:
+        if not isinstance(params['special_bonds'], dict):
+            raise ValueError('interaction special_bonds must be an object')
+        params['special_bonds'] = SpecialBonds(**params['special_bonds'])
+    try:
+        return STYLES[style](**params)
+    except (TypeError, ValueError, IndexError, KeyError, OverflowError) as exc:
+        raise ValueError(f'{style}: {exc}') from exc
+
+
+def split_potentials(potentials):
+    """Keep available optimized kernels and compose all other native terms."""
+    potentials = tuple(potentials)
+    names = {LennardJones: 'model', LennardJonesMixture: 'model', TabulatedPair: 'model',
+             HarmonicBonds: 'bonds', HarmonicAngles: 'angles', FourierDihedrals: 'dihedrals'}
+    result, additional = {}, []
+    providers = [p for p in potentials if getattr(p,'equilibrates_charges',False)]
+    if len(providers) > 1:
+        raise ValueError('only one charge equilibration model may be used')
+    for provider in providers:
+        provider.validate_companions(potentials)
+    for potential in potentials:
+        potential_spec(potential)  # Validate serializability before a run starts.
+        key = names.get(type(potential))
+        if key is not None and key not in result:
+            result[key] = potential
+        else:
+            additional.append(potential)
+    if additional:
+        result['potentials'] = tuple(additional)
+    return result
+
+
+def validate_topology(potential, count):
+    typed = isinstance(potential, (TypedBonds, TypedAngles, TypedDihedrals,
+                                  CharmmDihedrals,TypedImpropers,UreyBradleyAngles))
+    for name in ('bonds', 'angles', 'dihedrals', 'impropers'):
+        for group in getattr(potential, name, ()):
+            ids = group[:-1] if typed else group
+            if any(type(i) is not int or not 0 <= i < count for i in ids):
+                raise ValueError(f'particle rows must be integers from 0 through {count-1}')

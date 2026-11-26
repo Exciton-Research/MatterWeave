@@ -4,17 +4,23 @@ All names below are available directly from `matterweave`.
 
 | API | Meaning |
 | --- | --- |
-| `State(ids, masses, positions, velocities, cell=None, step=0, types=None)` | Immutable snapshot. Supply one unique integer ID, positive finite mass, Cartesian position, and Cartesian velocity per particle. Each vector has three finite components. |
-| `Cell(lengths)` | Rectangular periodic box with three positive side lengths. Supply it to `State` to enable periodicity on all three axes. The default cell value gives open boundaries. |
+| `State(ids, masses, positions, velocities, cell=None, step=0, types=None, charges=None, removed_dof=0)` | Immutable snapshot. Supply one unique integer ID, positive finite mass, Cartesian position, and Cartesian velocity per particle. Each vector has three finite components. Charges default to zero. |
+| `Cell(lengths, tilts=(0,0,0), periodic=(True,True,True))` | Orthorhombic or restricted triclinic cell with positive side lengths and independently periodic lattice directions. Omit the cell for open boundaries. |
 | `state.displacement(i, j)` | Position at storage index `i` minus position at index `j`, with the minimum image applied when a cell is present. `cell.minimum_image(delta)` applies the same operation to a displacement vector. |
 | `state.kinetic_energy` | Total kinetic energy, the sum of one half mass times speed squared. |
-| `kinetic_temperature(frame, extra_dof=0)` | Whole-system translational temperature `2*K/(3*N-extra_dof)` for a serial State or NumPy Frame. Returns zero for zero degrees of freedom. |
+| `kinetic_temperature(frame, extra_dof=0)` | Whole-system translational temperature `2*K/(3*N-removed_dof-extra_dof)` for a serial State or NumPy Frame. Constraints set `removed_dof` automatically. Returns zero for zero degrees of freedom. |
 | `Potential` | Protocol for a position-dependent term implementing `evaluate(state)`. Custom terms can satisfy it directly. |
-| `Evaluation(energy, forces)` | Total potential energy and one Cartesian force per particle in storage order. |
+| `Evaluation(energy, forces, virial=None, charges=None)` | Total potential energy and one Cartesian force per particle in storage order. Optional six-component virial and equilibrated charges; charges are `None` for fixed-charge models. |
+| `ChargeEquilibration(coefficients, ...)` | Point or shielded variable charges with atomic self energy and matched pair forces. [Parameters and charge constraints](charge-equilibration.md) |
+| `ADP.from_file(path, type_elements=())` | Extended setfl angular-dependent metal/alloy potentials, including explicit excluded types. [Conventions](angular-metals.md) |
+| `AnisotropicNPT(temperature, pressure, tdamp, pdamp, ...)` | Independent x/y/z box lengths under a common pressure, with chains and ramps. [Equations and scope](anisotropic-pressure.md) |
 | `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
 | `VerletList(cutoff, skin, method="auto")` | Keep the instance across frames and iterate over `pairs(state)` for current neighbors in the same format as `neighbor_pairs`. |
 | `evaluate(state, potentials)` | Evaluate and sum a sequence of terms at fixed positions. An empty sequence yields zero energy and forces. |
-| `velocity_verlet(state, potentials, dt, steps)` | Iterate over `(state, evaluation)` pairs. A positive finite timestep and a nonnegative integer step count yield the input snapshot and then one snapshot per completed step. |
+| `velocity_verlet(state, potentials, dt, steps)` | Iterate over `(state, evaluation)` pairs. A positive finite timestep and a nonnegative integer step count yield the initial snapshot and then one snapshot per completed step. Charge equilibration updates each snapshot's charges, including the initial one. |
+
+Additional native models, coefficient definitions, file import conventions,
+constraints and geometry are documented in [native coverage](native-coverage.md).
 
 ## Custom integration
 
@@ -203,6 +209,17 @@ and force are zero. The energy is continuous at the cutoff and the force
 generally jumps there. Each distinct pair is counted once, with full weight for bonded
 neighbors by default.
 
+Set `cutoff_mode="force_shift"` on `LennardJones` or `LennardJonesMixture`
+for continuous energy and force at the cutoff. The default `"energy_shift"`
+preserves the existing convention. For raw LJ energy `u` and radial force
+`F`, the new mode uses `U(r)=u(r)-u(rc)+(r-rc)*F(rc)` and
+`F_shift(r)=F(r)-F(rc)` inside each pair's cutoff. Both vanish outside it.
+This changes the interaction throughout its range and applies before any
+special-bond weighting. It corresponds to LAMMPS
+[`pair_style lj/smooth/linear`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_lj_smooth_linear.rst)
+and its [force and energy calculation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lj_smooth_linear.cpp).
+No long-range tail correction is added.
+
 **TabulatedPair(radii, energies, forces, skin=0, search="auto").** Supply at
 least two increasing positive radii and one energy and radial force
 `F = -dU/dr` at each radius. Repulsion is positive. The engine interpolates
@@ -218,6 +235,15 @@ derivative of the interpolated energy between nodes. Check the grid resolution
 against your force law. For comparison with LAMMPS `pair_style table linear`,
 use uniformly spaced squared radii, an `RSQ` input section and matching file
 and internal table sizes. MatterWeave uses the supplied radii directly.
+
+For an exactly conservative interpolant, set `interpolation="hermite"`.
+Each interval uses a cubic energy in radius, matching both endpoint energies
+and endpoint derivatives `dU/dr=-F`; forces are its exact negative derivative.
+Energy and radial force are continuous at internal samples. Set both final
+values to zero for continuity at the cutoff. Coarse tables can overshoot
+between samples; check resolution for the intended interaction. This optional
+mode intentionally differs from LAMMPS `table linear`; `"linear"` remains
+the default. [Analytic and LAMMPS checks](engine-validation.md)
 [LAMMPS table manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_table.rst)
 and [interpolation implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_table.cpp)
 
@@ -255,7 +281,7 @@ Here `a` and `b` denote the two like-pair values of the quantity being mixed.
 | `arithmetic` | `sqrt(e_i * e_j)` | `(a + b) / 2` |
 | `sixthpower` | `2 * sqrt(e_i * e_j) * s_i³ * s_j³ / (s_i⁶ + s_j⁶)`, with `s` the like-pair sigma | `((a⁶ + b⁶) / 2)^(1/6)` |
 
-MatterWeave requires positive finite epsilon, sigma, and cutoff in each
+MatterWeave requires nonnegative finite epsilon and positive finite sigma and cutoff in each
 input row. The neighbor search covers the largest pair cutoff. Each pair
 contributes only at separations strictly below its own cutoff, with energy
 shifted by the potential there and no long-range tail correction. These
@@ -431,8 +457,21 @@ Particle chain masses follow the temperature target. Piston and piston-chain
 masses retain the initial reference temperature. The first piston-chain
 half-step uses the previous target. Higher-link accelerations are retained
 between half-steps and across checkpoints, including during ramps. Thermostat
-coordinates do not affect these trajectories and are not stored; extended
-Hamiltonian output is not provided.
+coordinates do not affect the particle trajectories, but are now stored for
+the extended-energy diagnostic and its restart continuity.
+
+For constant-target NVT/NPT, `Frame.extended_energy` includes physical energy
+and thermostat energy. NPT also includes `P*V` and the kinetic energy of the
+three isotropic piston components. For a chain with coordinates `eta`, rates
+`zeta`, masses `Q`, and first-link degree count `g`, thermostat energy is
+`sum(Q*zeta**2/2) + T*(g*eta[0]+sum(eta[1:]))`. Particle chains use `g=3N`;
+the isotropic piston thermostat uses `g=1`. This follows the extended-system
+equations and the coordinate updates in the referenced `fix_nh` implementation.
+The diagnostic returns `None` for target ramps and other integration methods.
+It has finite timestep error; it is not a guarantee of equilibration.
+The CLI option `--extended-energy` appends it for a single constant-target run.
+Checkpoints predating coordinate storage start their diagnostic at a new
+additive offset while preserving their particle and rate trajectories.
 
 For matched LAMMPS runs use `compute_modify ... extra/dof 0`, the same chain
 lengths and substeps, and for NPT `mtk yes fixedpoint 0 0 0`. Unlike LAMMPS,

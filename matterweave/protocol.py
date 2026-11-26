@@ -17,7 +17,7 @@ def parse_stages(data):
         raise ValueError("staged protocols require a periodic box")
     base = {key: value for key, value in data.items() if key != "stages"}
     stages, names = [], set()
-    allowed = {"name", "steps", "dt", "thermostat", "nvt", "npt", "minimize"}
+    allowed = {"name", "steps", "dt", "thermostat", "nvt", "npt", "minimize", "constraints"}
     for spec in specs:
         if not isinstance(spec, dict) or spec.keys() - allowed:
             raise ValueError("each stage needs a name and simulation or minimization settings")
@@ -37,14 +37,8 @@ def parse_stages(data):
 
 
 def _models(run):
-    from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds,
-                             LennardJones, LennardJonesMixture, TabulatedPair)
-    names = {LennardJones: "model", LennardJonesMixture: "model", TabulatedPair: "model",
-             HarmonicBonds: "bonds", HarmonicAngles: "angles", FourierDihedrals: "dihedrals"}
-    models = {names[type(term)]: term for term in run.potentials}
-    if len(models) != len(run.potentials):
-        raise ValueError("staged protocols support one nonbonded pair model per run")
-    return models
+    from .native import split_potentials
+    return split_potentials(run.potentials)
 
 
 def run_protocol(run, *, steps=None, workers=1, pressure=False, on_minimize=None):
@@ -87,10 +81,10 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
         if resumed is not None and i == index:
             frames = resumed(count)
         else:
-            frames = periodic_md(state.positions, state.velocities, state.cell.lengths,
-                                 masses=state.masses, types=state.types, dt=run.dt, steps=count,
+            frames = periodic_md(state.positions, state.velocities, state.cell,
+                                 masses=state.masses, types=state.types, charges=state.charges, dt=run.dt, steps=count,
                                  thermostat=run.thermostat, npt=run.npt, nvt=run.nvt,
-                                 workers=workers, pressure=pressure, **_models(run))
+                                 constraints=run.constraints, workers=workers, pressure=pressure, **_models(run))
         begin = global_step
         with closing(frames):
             for frame in frames:
@@ -108,7 +102,7 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
         # state a checkpoint must resume, and zero-step minimizations still run.
         state = State(range(len(last.positions)), last.settings.masses if last.settings.masses.ndim else
                       [float(last.settings.masses)]*len(last.positions), last.positions, last.velocities,
-                      Cell(last.settings.box), step=global_step, types=last.types)
+                      last.settings.cell or Cell(last.settings.box), step=global_step, types=last.types, charges=last.charges)
         resumed = None
 
 

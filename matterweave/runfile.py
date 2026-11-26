@@ -1,17 +1,19 @@
 """Read a single-node simulation in reduced units from a versioned JSON file."""
 
 import json
+from pathlib import Path
 from dataclasses import dataclass
 from math import isfinite
 
 from .nhchains import NoseHoover
-from .npt import IsotropicNPT
+from .npt import IsotropicNPT, npt_from_spec
 from .core import Cell, State
 from .minimization import MinimizationSettings
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds
 from .thermostat import Langevin
+from .constraints import Rattle
 
 
 @dataclass(frozen=True)
@@ -25,6 +27,8 @@ class Run:
     npt: IsotropicNPT | None = None
     nvt: NoseHoover | None = None
     protocol: dict | None = None
+    constraints: Rattle | None = None
+    source_paths: tuple = ()
 
 
 def _unique_fields(pairs):
@@ -37,27 +41,124 @@ def _unique_fields(pairs):
 
 
 def _numbers(value, name):
-    if isinstance(value, list):
+    if isinstance(value, (list, tuple)):
         for item in value:
             _numbers(item, name)
     elif type(value) not in (float, int) or not isfinite(value):
         raise ValueError(f"{name} requires finite numbers")
 
 
+def _resolve_files(data, directory=None):
+    from .native import potential_spec, potential_from_spec
+    if not isinstance(data,dict):
+        return data
+    if 'system' in data:
+        data = _resolve_system(data,directory)
+    specs = data.get('potentials')
+    if isinstance(specs,dict):
+        result = {}
+        for style,params in specs.items():
+            if isinstance(params,dict) and 'file' in params:
+                spec = potential_spec(potential_from_spec(dict(params,style=style),base_directory=directory))
+                spec.pop('style')
+                result[style] = spec
+            else:
+                result[style] = params
+    elif isinstance(specs,list):
+        result = [potential_spec(potential_from_spec(spec,base_directory=directory))
+                  if isinstance(spec,dict) and 'file' in spec else spec for spec in specs]
+    else:
+        return data
+    return dict(data,potentials=result)
+
+
+def _resolve_system(data,directory):
+    from .datafile import read_lammps_data
+    spec = data['system']
+    if (not isinstance(spec,dict) or not isinstance(spec.get('file'),str) or not spec['file']
+            or spec.get('format','lammps_data') != 'lammps_data'
+            or spec.keys()-{'file','format','atom_style','periodic','mass_by_type'}):
+        raise ValueError('system requires a LAMMPS data file and optional atom_style, periodic and mass_by_type')
+    imported = read_lammps_data(Path(directory or Path.cwd())/spec['file'],
+                               **{k:v for k,v in spec.items() if k not in ('file','format')})
+    result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
+    potentials = result.get('potentials',{})
+    mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
+               'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
+               'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
+               'harmonic_impropers':'Impropers','typed_impropers':'Impropers',
+               'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals'}
+    entries = ([dict(params,style=style) for style,params in potentials.items()]
+               if isinstance(potentials,dict) else potentials)
+    if not isinstance(entries,list):
+        raise ValueError('potentials must be an object or list')
+    resolved = []
+    for entry in entries:
+        if not isinstance(entry,dict):
+            raise ValueError('each potential must be an object')
+        params = dict(entry)
+        style = params.get('style')
+        if style == 'lennard_jones_mixture' and 'lammps_coefficients' in params:
+            if 'coefficients' in params:
+                raise ValueError('choose imported or explicit pair coefficients')
+            params['coefficients'] = imported.pair_coefficients(params.pop('lammps_coefficients'),params.pop('cutoff',None))
+        if style == 'charmm_lj' and 'lammps_coefficients' in params:
+            if 'coefficients' in params:
+                raise ValueError('choose imported or explicit pair coefficients')
+            params['coefficients'] = imported.pair_coefficients(params.pop('lammps_coefficients'))
+        if 'topology' in params or 'lammps_coefficients' in params:
+            kind = mapping.get(style) if isinstance(style,str) else None
+            if kind is None:
+                raise ValueError('system topology requires a supported bonded potential')
+            source = params.pop('topology','system')
+            if source != 'system' and (not isinstance(source,dict) or source.keys() != {'types'}
+                                       or not isinstance(source['types'],list)):
+                raise ValueError('topology must be system or an object containing selected types')
+            rows = imported.rows(kind,source.get('types') if isinstance(source,dict) else None)
+            if not rows:
+                raise ValueError(f'system has no selected {kind}')
+            field = kind.lower()
+            if field in params:
+                raise ValueError('choose system topology or explicit particle rows')
+            typed = style.startswith('typed_') or style in ('charmm_dihedrals','urey_bradley_angles')
+            params[field] = rows if typed else tuple(row[:-1] for row in rows)
+            if 'lammps_coefficients' in params:
+                if not typed or 'coefficients' in params:
+                    raise ValueError('LAMMPS coefficient conversion requires a typed potential without explicit coefficients')
+                params['coefficients'] = imported.typed_coefficients(kind,params.pop('lammps_coefficients'))
+                if (style == 'charmm_dihedrals' and 'pair_coefficients' not in params
+                        and any(row[-1] for row in params['coefficients'])):
+                    params['pair_coefficients'] = imported.pair_coefficients('lj/charmm')
+        resolved.append(params)
+    result['potentials'] = resolved
+    if isinstance(result.get('special_bonds'),dict) and result['special_bonds'].get('bonds') == 'system':
+        result['special_bonds'] = dict(result['special_bonds'],bonds=[row[:-1] for row in imported.rows('Bonds')])
+        # These connections already cover imported bonded potentials. Avoid
+        # counting the same graph edges twice when the regular parser adds them.
+        connections = {tuple(sorted(row)) for row in result['special_bonds']['bonds']}
+        for entry in resolved:
+            if mapping.get(entry.get('style')) == 'Bonds':
+                for row in entry.get('bonds',()):
+                    connections.discard(tuple(sorted(row[:2])))
+        result['special_bonds']['bonds'] = sorted(connections)
+    return result
+
+
 def _parse(data):
     if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("expected a run file with version 1")
     unknown = data.keys() - {"version", "positions", "velocities", "masses", "types", "box",
-                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages"}
+                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages", "charges", "tilts", "periodic", "constraints"}
     if unknown:
         raise ValueError(f"unknown run field {min(unknown)!r}")
+    data = _resolve_files(data)
     if "stages" in data:
         from .protocol import parse_stages
         parse_stages(data)
         base = {k: v for k, v in data.items() if k != "stages"}
         from dataclasses import replace
         return replace(_parse(base), protocol=data)
-    for name in ("positions", "velocities", "masses", "types", "box", "dt"):
+    for name in ("positions", "velocities", "masses", "types", "box", "dt", "charges", "tilts"):
         if name in data:
             _numbers(data[name], name)
     x = data.get("positions")
@@ -67,58 +168,69 @@ def _parse(data):
     masses = data.get("masses", 1.)
     if not isinstance(masses, list):
         masses = (masses,) * n
-    cell = Cell(data["box"]) if "box" in data else None
+    if 'box' not in data and any(k in data for k in ('tilts', 'periodic')):
+        raise ValueError('tilts and periodic require a box')
+    cell = Cell(data['box'], data.get('tilts', (0.,0.,0.)), data.get('periodic', (True,True,True))) if 'box' in data else None
     if "types" in data and not isinstance(data["types"], list):
         raise ValueError("types must be an array with one type per particle")
     state = State(range(n), masses, x, data.get("velocities", ((0., 0., 0.),) * n), cell,
-                  types=data.get("types"))
+                  types=data.get("types"), charges=data.get("charges"))
     dt, steps = data.get("dt", .002), data.get("steps", 20)
     if type(dt) not in (float, int) or dt <= 0 or type(steps) is not int or steps < 0:
         raise ValueError("dt must be positive and steps must be a nonnegative integer")
 
-    models = {"lennard_jones": LennardJones, "lennard_jones_mixture": LennardJonesMixture,
-              "tabulated_pair": TabulatedPair, "bonds": HarmonicBonds,
-              "angles": HarmonicAngles, "dihedrals": FourierDihedrals}
-    specs = data.get("potentials")
-    if not isinstance(specs, dict):
-        raise ValueError("potentials must be an object containing the named interactions")
+    from .native import STYLES, potential_from_spec, validate_topology
+    specs = data.get('potentials')
+    if isinstance(specs, dict):
+        entries = [dict(settings, style=name) if isinstance(settings, dict) else None
+                   for name, settings in specs.items()]
+    elif isinstance(specs, list):
+        entries = specs
+    else:
+        raise ValueError('potentials must be an object or a list of interaction specifications')
+    if any(not isinstance(entry, dict) or not isinstance(entry.get('style'), str)
+           or entry['style'] not in STYLES for entry in entries):
+        raise ValueError('expected parameters for a supported potential')
     special = None
-    if "special_bonds" in data:
-        spec = data["special_bonds"]
-        if not isinstance(spec, dict) or "lj" not in spec or spec.keys() - {"lj", "bonds"}:
-            raise ValueError("special_bonds requires lj weights and optional additional bonds")
-        spring = specs.get("bonds", {})
-        if not isinstance(spring, dict):
-            raise ValueError("expected parameters for bonds")
-        edges = [*spring.get("bonds", []), *spec.get("bonds", [])]
-        special = SpecialBonds(edges, spec["lj"])
+    pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq'}
+    if 'special_bonds' in data:
+        spec = data['special_bonds']
+        if (not isinstance(spec, dict) or not {'lj', 'coul'} & set(spec)
+                or spec.keys() - {'lj', 'coul', 'bonds'}):
+            raise ValueError('special_bonds requires lj or coul weights and optional additional bonds')
+        edges = list(spec.get('bonds', []))
+        for entry in entries:
+            if entry['style'] in ('bonds', 'fene_bonds', 'morse_bonds'):
+                edges.extend(entry.get('bonds', []))
+            elif entry['style'] == 'typed_bonds':
+                edges.extend(row[:-1] for row in entry.get('bonds', []))
+        special = SpecialBonds(edges, spec.get('lj', (1.,1.,1.)), spec.get('coul', (1.,1.,1.)))
         special._validate_ids(range(n))
-        if not any(key in specs for key in ("lennard_jones", "lennard_jones_mixture", "tabulated_pair")):
-            raise ValueError("special_bonds requires a nonbonded pair potential")
+        if not any(entry['style'] in pair_styles for entry in entries):
+            raise ValueError('special_bonds requires a nonbonded pair potential')
     terms = []
-    for name, settings in specs.items():
-        if name not in models or not isinstance(settings, dict):
-            raise ValueError(f"expected parameters for a supported potential, got {name!r}")
-        for field, value in settings.items():
-            if name in ("lennard_jones", "lennard_jones_mixture", "tabulated_pair") and field == "search":
-                if value not in ("all", "cell", "auto"):
-                    raise ValueError("search must be all, cell, or auto")
-            elif name == "lennard_jones_mixture" and field == "mix":
-                continue  # Validated by the model.
-            else:
-                _numbers(value, f"{name}.{field}")
-        try:
-            if name in ("lennard_jones", "lennard_jones_mixture", "tabulated_pair"):
-                term = models[name](**settings, special_bonds=special)
-            else:
-                term = models[name](**settings)
-            if name in ("bonds", "angles", "dihedrals"):
-                for group in getattr(term, name):
-                    if any(type(i) is not int or not 0 <= i < n for i in group):
-                        raise ValueError(f"particle rows must be integers from 0 through {n-1}")
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"{name}: {exc}") from exc
+    for entry in entries:
+        params = dict(entry)
+        name = params['style']
+        for field, value in params.items():
+            if field == 'particles' and value is None:
+                continue
+            if field not in ('style', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
+                             'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records'):
+                _numbers(value, f'{name}.{field}')
+        if special is not None and name in pair_styles:
+            if 'special_bonds' in params:
+                raise ValueError('choose top-level or per-interaction special_bonds')
+            params['special_bonds'] = dict(bonds=special.bonds, lj=special.lj, coul=special.coul)
+        term = potential_from_spec(params)
+        validate_topology(term, n)
         terms.append(term)
+    providers = [p for p in terms if getattr(p, 'equilibrates_charges', False)]
+    if len(providers) > 1:
+        raise ValueError('only one charge equilibration model may be used')
+    for provider in providers:
+        provider.validate_companions(terms)
     thermostat = None
     if "thermostat" in data:
         spec = data["thermostat"]
@@ -132,20 +244,39 @@ def _parse(data):
         minimization = MinimizationSettings(**data["minimize"])
     npt = None
     if "npt" in data:
-        if not isinstance(data["npt"], dict) or cell is None or thermostat is not None:
+        if not isinstance(data["npt"], dict) or cell is None or not all(cell.periodic) or any(cell.tilts) or thermostat is not None:
             raise ValueError("npt requires a settings object, a periodic box, and its own thermostat")
-        npt = IsotropicNPT(**data["npt"])
+        npt = npt_from_spec(data["npt"])
     nvt = None
     if "nvt" in data:
         if not isinstance(data["nvt"], dict) or cell is None or thermostat is not None or npt is not None:
             raise ValueError("nvt requires a settings object, a periodic box, and its own thermostat")
         nvt = NoseHoover(**data["nvt"])
-    return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt)
+    constraints = None
+    if data.get('constraints') is not None:
+        if not isinstance(data['constraints'],dict):
+            raise ValueError('constraints must be an object with distances and convergence settings')
+        constraints = Rattle(**data['constraints'])
+        constraints.rows(state.ids)
+        if any(term is not None for term in (npt,thermostat,minimization)):
+            raise ValueError('constraints currently support fixed-cell NVE/NVT without minimization')
+    return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt, constraints=constraints)
 
 
 def read_run(path):
     try:
         with open(path, encoding="utf-8") as stream:
-            return _parse(json.load(stream, object_pairs_hook=_unique_fields))
+            data = json.load(stream,object_pairs_hook=_unique_fields)
+        directory = Path(path).resolve().parent
+        sources = [Path(path).resolve()]
+        if isinstance(data,dict):
+            specs = data.get('potentials',())
+            entries = list(specs.values()) if isinstance(specs,dict) else specs if isinstance(specs,list) else []
+            entries = [data.get('system')]+list(entries)
+            for entry in entries:
+                if isinstance(entry,dict) and isinstance(entry.get('file'),str):
+                    sources.append((directory/entry['file']).resolve())
+        from dataclasses import replace
+        return replace(_parse(_resolve_files(data,directory)),source_paths=tuple(sources))
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{path}: {exc}") from exc

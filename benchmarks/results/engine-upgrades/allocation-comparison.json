@@ -1,0 +1,37 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "particles": 4096,
+  "steps": 160,
+  "workers": 1,
+  "repeats": 7,
+  "bit_identical_frames": 972,
+  "seconds": {
+    "baseline": [
+      0.7794466189807281,
+      0.7414129039971158,
+      0.7636748120421544,
+      0.7539133739774115,
+      0.7609124660375528,
+      0.7812851709895767,
+      0.7837538910098374
+    ],
+    "current": [
+      0.7229530070326291,
+      0.7098204559879377,
+      0.7211945010349154,
+      0.7307959080208093,
+      0.7211796939955093,
+      0.7239845630247146,
+      0.7140379780321382
+    ]
+  },
+  "median_seconds": {
+    "baseline": 0.7636748120421544,
+    "current": 0.7211945010349154
+  },
+  "speedup": 1.0589027106367002,
+  "baseline": "/tmp/mw-engine-before/matterweave/array_md.py",
+  "notes": "Alternating timing order; initialization excluded. Only pair-kernel allocation differs."
+}

@@ -1,8 +1,8 @@
 # Distributed periodic fluid
 
 The MPI backend splits a rectangular periodic box into equal slabs along x.
-Each rank integrates its owned particles using velocity Verlet and unit masses.
-It migrates particles by global ID after the drift, exchanges a cutoff-wide
+Each rank integrates its owned particles using velocity Verlet and their masses.
+It migrates particles by global ID after the drift, exchanges a cutoff-plus-skin
 halo, and evaluates Lennard-Jones forces on local particles. Energies are summed
 across ranks. The CLI initializes its own planes on each rank and generates the
 same lattice and velocities for every rank count.
@@ -23,8 +23,9 @@ mpiexec -n 2 python3 -m matterweave.mpi_md --shape 32 32 32 --steps 30
 ```
 
 Rank zero writes total energies as CSV. Each dimension sets the lattice site
-count at spacing 1.3. The slab width must be at least the force cutoff (default
-2.5), and each box length must be at least twice the cutoff. With two ranks
+count at spacing 1.3. The slab width must be at least cutoff plus skin, and
+each box length must be at least twice the cutoff. The default cutoff is
+2.5 and default skin is zero. Use `--skin 0.3` for neighbor reuse. With two ranks
 the same peer owns both neighboring slabs. A particle within reach of both
 faces is sent once.
 
@@ -37,14 +38,26 @@ and velocities of shape (local particle count, 3). An empty input rank supplies
 arrays of shape (0, 3). Initial ownership may be arbitrary. Each completed
 frame returns rank-local IDs, positions, velocities and forces in corresponding
 row order, plus global energies. Follow particles by ID across migrations.
-All ranks must consume the generator in lockstep.
+All ranks must consume the generator in lockstep. Optional `masses=` accepts
+a positive scalar or one mass per local particle. Optional `types=` supplies
+positive integer labels, one per local particle, defaulting to 1. Both follow
+particles across migration. `LocalFrame.masses` and `LocalFrame.types` use
+the same row order as IDs and coordinates.
 
-This first implementation performs cell search at every step, exchanges migration
-packets through an all-to-all collective and exchanges halo coordinates only
-with adjacent ranks. Communication and force computation run sequentially.
-The supported model is single-species Lennard-Jones with zero skin, one unit
-of mass per particle, and a fixed orthorhombic box. Bonded forces and NPZ
-restart are available through the [single-node backend](large-systems.md).
+The implementation exchanges migration packets through an all-to-all collective
+and exchanges halo IDs, coordinates and types only with adjacent ranks.
+Communication and force computation run sequentially. A positive model skin
+caches candidate neighbors; a displacement beyond half the skin or a change
+in local/halo membership rebuilds the cache. `LocalFrame.neighbors_rebuilt`
+reports each rank's rebuilds. The halo extends to cutoff plus skin.
+
+Supported models are `LennardJones` and `LennardJonesMixture`, including
+`cutoff_mode="force_shift"`, in a fixed orthorhombic box. Pass the same model
+on every rank. For example, use
+`LennardJonesMixture([(1,1,1.,1.,2.5),(2,2,.7,.9,2.4)], skin=.3)`
+with each rank's masses and types. Bonded forces, special-bond weights,
+thermostats, NPT and custom potentials require the
+[single-node backend](large-systems.md).
 
 ## Checkpoint and restart across rank counts
 
@@ -59,16 +72,20 @@ mpiexec -n 3 python3 -m matterweave.mpi_md --resume fluid.mwmpi --steps 100 \
 ```
 
 The first row on restart repeats the saved step. Keep one copy when joining
-CSV logs. The new slab widths must still accommodate the saved cutoff.
+CSV logs. The new slab widths must accommodate the saved cutoff plus skin.
 
 Every rank writes its owned particles into a separate range of one temporary
-file. Each record contains a signed 64-bit ID, unwrapped position, and velocity
-(56 bytes total). A version header and JSON metadata describe the run. Rank
+file. Each record contains a signed 64-bit ID, unwrapped position, velocity,
+mass and type (72 bytes total). A version-two header and JSON metadata preserve
+mixture coefficients, mixing rule, cutoff mode and skin. Rank
 zero publishes the file by atomic replacement after all writers flush and
 report success. An aborted job can leave a hidden temporary file beside the
 previous checkpoint. For a restart, ranks read balanced slices, redistribute
 particles by position, and recompute halos, forces, and energies. Changes in
 summation order across decompositions can produce roundoff differences.
+
+The reader also accepts version-one files (56-byte records), restoring their
+original unit masses and type 1. Previous binaries cannot read version two.
 
 For a custom run, call `matterweave.mpi_checkpoint.save_checkpoint(path, frame,
 comm=comm)` on every participating rank at the same completed step. Continue
@@ -76,7 +93,7 @@ with `matterweave.mpi_checkpoint.restart(path, steps=100, comm=comm)`.
 
 ### Restart measurements
 
-A 110,592-particle checkpoint occupied 6,193,410 bytes. One two-rank write
+A version-one 110,592-particle checkpoint occupied 6,193,410 bytes. One two-rank write
 took 0.0020 s and a three-rank restart through the first force evaluation took
 0.4319 s. Both measurements used one host and a memory-backed filesystem
 (tmpfs). Disk and cluster filesystem timings require a run on those systems.

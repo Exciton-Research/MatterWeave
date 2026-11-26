@@ -1,9 +1,14 @@
 # Single-node simulations with NumPy
 
-The array backend integrates particles in a fixed rectangular periodic box.
+The array backend integrates particles in a fixed cell, including triclinic
+and partially periodic cells supplied as `Cell` objects. The optimized neighbor
+kernels and timings below apply to fully periodic orthorhombic boxes.
 Use `periodic_md` to select a pair model, run bonded terms alone, or add
 [custom position-dependent forces](custom-potential.md#vectorized-forces-in-a-periodic-system).
 The `periodic_lj` entry point supplies Lennard-Jones interactions by default.
+Pass additional registered interactions through `potentials=`, charges through
+`charges=`, and fixed-distance constraints through `constraints=`.
+[Native model coverage and performance limits](native-coverage.md)
 The backend uses float64 positions, velocities
 and forces. With one worker, a half neighbor list stores each candidate pair
 once. The worker adds the pair force to one particle and subtracts it from
@@ -180,6 +185,21 @@ Staged protocols use checkpoint version 11 to retain the stage index,
 stage-local completed step and protocol specification.
 [Protocol restart conventions](reference.md#sequential-protocols)
 
+Force-shifted LJ and Hermite tables use version 12 to preserve their numerical
+options. Runs with thermostat coordinates use version 13, also preserving
+extended-energy continuity. Versions 1 through 11 remain readable. An old
+thermostatted checkpoint restores its particle trajectory but starts its
+extended-energy diagnostic at a fresh additive offset.
+
+Native interactions, charges and triclinic/partial-periodic cells use version
+14. Fixed-distance constraints use version 15. Their tables and coefficients
+are self-contained in the checkpoint. [Coverage and conventions](native-coverage.md)
+
+Nonfinite coordinates, velocities, energies, or forces are rejected before
+a completed frame is returned or a checkpoint is replaced. Malformed
+checkpoint metadata produces a readable error. Atomic replacement still
+preserves the previous checkpoint if writing fails.
+
 ### Profile force and neighbor costs
 
 Use `python3 -m benchmarks.profile_md --side 16 --steps 80 --workers 1
@@ -190,6 +210,11 @@ versions and platform details, a sorted function report, and a profile file
 that can be opened with Python's `pstats` module. Threaded native work is not
 attributed to Python worker functions; use single-worker profiles to identify
 kernel costs and unprofiled trials to compare throughput.
+
+The profiler also writes `phases.csv`, with separate initialization,
+integration, and CSV formatting/write measurements for fluids and bonded
+chains. CSV uses a temporary local file; these timings do not measure a
+cluster filesystem or trajectory dumps. [New measurements](engine-validation.md)
 
 In a 4,096-particle, 80-step, single-worker test, gathering coordinate rows
 with `numpy.take` increased median throughput from 188.95 to 225.55 steps/s

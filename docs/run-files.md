@@ -8,14 +8,19 @@ entry point `python3 -m matterweave` accepts the same options. Start with the
 | JSON field | Meaning |
 | --- | --- |
 | `version` | Required integer, currently 1. |
-| `positions` | Required nonempty array of unwrapped Cartesian vectors, one per particle. |
-| `potentials` | Required object containing the interactions below. An empty object gives free motion. |
-| `box` | Three positive lengths for a periodic orthorhombic box with origin at zero. Omit for open boundaries on the Python backend. |
+| `positions` | Required nonempty array of unwrapped Cartesian vectors, one per particle, unless imported through `system`. |
+| `system` | Import a local LAMMPS data file, with optional atom style, boundary flags and mass overrides. [Import fields and coefficient conversion](system-import.md) |
+| `potentials` | Required object containing the interactions below, or a list of objects with a `style` field. An empty object/list gives free motion. |
+| `box` | Three positive cell lengths with origin at zero. Omit for open boundaries on the Python backend. |
+| `tilts` | Optional `[xy,xz,yz]` restricted triclinic tilts, default zero. Requires `box`. |
+| `periodic` | Optional three booleans for periodic lattice directions, default all true. Requires `box`. |
 | `velocities` | One Cartesian velocity per particle. Defaults to zero. |
 | `masses` | Positive scalar shared by all particles, or one positive mass per particle. Defaults to 1. |
 | `types` | One positive integer particle type per row. Defaults to type 1 for all particles. |
+| `charges` | One finite charge per row. Defaults to zero. Coulomb conversion constant is one. |
 | `dt`, `steps` | Positive timestep and nonnegative integer step count. Defaults are 0.002 and 20. Command-line values override these fields for the current run. |
 | `special_bonds` | Optional nonbonded weights for pairs connected by one, two, or three bonds. |
+| `constraints` | Optional RATTLE fixed-distance constraints for fixed-cell NVE/NVT. |
 | `minimize` | Optional conjugate-gradient relaxation before dynamics. An empty object selects the defaults. |
 | `thermostat` | Optional Langevin heat bath. |
 | `nvt` | Optional fixed-volume Nose-Hoover temperature control on NumPy. |
@@ -39,7 +44,7 @@ An empty `lennard_jones` object uses unit epsilon and sigma, cutoff 2.5,
 and zero skin. Angles and dihedral phases are in radians. Bonded neighbors receive
 the full pair interaction by default. With `--backend numpy`,
 supply a periodic box. You can use bonded terms alone or add a Lennard-Jones
-or tabulated pair model. For example, the following replaces the entire
+or additional [native interactions](native-coverage.md). For example, the following replaces the entire
 `potentials` object with a short-range repulsive interaction.
 
 ```json
@@ -50,6 +55,44 @@ or tabulated pair model. For example, the following replaces the entire
 
 The entries sample `U = (2-r)^2` and `F = 2(2-r)`. Supply more samples
 where your model varies rapidly. [Force and interpolation conventions](reference.md)
+
+Set `"cutoff_mode": "force_shift"` inside either LJ potential object for
+continuous energy and force at the cutoff. Set `"interpolation": "hermite"`
+inside `tabulated_pair` to derive forces from a cubic energy interpolant.
+The defaults remain `"energy_shift"` and `"linear"`, respectively.
+Both options survive checkpoint and restart. [Conventions and validation](engine-validation.md)
+
+## Native molecular and material models
+
+List form allows multiple interactions of the same style and arbitrary
+combinations of registered native terms:
+
+```json
+"potentials": [
+  {"style": "lennard_jones", "epsilon": 0.2, "sigma": 1, "cutoff": 2.5},
+  {"style": "ewald", "cutoff": 3, "alpha": 0.8, "kmax": 7},
+  {"style": "typed_bonds", "bonds": [[0, 1, 1], [1, 2, 2]],
+   "coefficients": [[1, 50, 1], [2, 80, 1.2]]}
+]
+```
+
+Use `pppm` for the native FFT long-range solver, with explicit `mesh`, `order`,
+`alpha` and `cutoff`. [Mesh convergence, force schemes and supported ensembles](mesh-electrostatics.md)
+
+File-based EAM, SW and Tersoff styles accept a local `file` path relative to
+the run file. For example, `{"style":"eam","file":"CuNi.eam.alloy",
+"format":"setfl","type_elements":[[1,"Cu"],[2,"Ni"]]}` maps particle
+types to file elements. Imported tables are embedded in checkpoints, including
+protocol checkpoints. Values retain their file units; no mass, time or
+temperature conversion is automatic. See [supported styles, coefficient
+definitions and limitations](native-coverage.md).
+
+Add `"constraints":{"bonds":[[0,1,1.0],[1,2,1.2]]}` at top level to hold
+these two distances fixed. The integrator projects positions and velocities
+and subtracts two constraint degrees of freedom from temperature. Fixed-cell
+NVE and NumPy NVT support constraints; incompatible integration/minimization
+combinations fail before simulation output opens.
+[Complete charged, constrained example](../examples/native-charged-chain.json)
 
 ## Type-dependent Lennard-Jones interactions
 
@@ -74,10 +117,13 @@ or two bonds apart and apply half the pair force and energy at three bonds.
 "special_bonds": {"lj": [0, 0, 0.5]}
 ```
 
-The bond list in `potentials.bonds.bonds` supplies the connections. To add
+Harmonic, typed, FENE and Morse bond topology supplies the connections. To add
 connections without adding spring forces, supply their zero-based row pairs
 in `special_bonds.bonds`. Include each connection once across both lists.
-The weights apply to Lennard-Jones, LJ mixtures, and tabulated pair forces.
+The `lj` weights apply to Lennard-Jones, LJ mixtures, tabulated and other
+short-range pair forces. Add `"coul": [0,0,0.5]` for separate electrostatic
+weights; omitted weight triples default to one. Many-body models do not
+apply these pair exclusions.
 Both single-node backends support this setting and NumPy checkpoints save it.
 [Complete folded-chain input](../examples/weighted-chain.json) and
 [shortest-path and force conventions](reference.md#special-bond-weights)
@@ -124,6 +170,7 @@ the group's mean random force each step.
 Use `matterweave --input run.json --backend numpy --temperature` to append
 the measured whole-system temperature to the CSV. It includes all 3N
 translational degrees of freedom and fluctuates even at equilibrium.
+Independent distance constraints subtract their degrees of freedom.
 Thermostatted dumps include the bath contribution in their forces.
 [Integration and validation](reference.md#langevin-dynamics)
 
@@ -147,8 +194,14 @@ matterweave --resume liquid.npz --steps 100 --temperature --pressure > continued
 ```
 
 NPT output includes instantaneous `volume` and `density` (total mass divided
-by volume). Dump bounds follow the box at each saved step. The final row of
+by volume). NPT requires a fully periodic orthorhombic cell without RATTLE
+constraints. Dump bounds follow the box at each saved step. The final row of
 the first CSV and the initial row of the continuation describe the same state.
+
+Add `"mode":"aniso"` inside `npt` to control the three box lengths
+independently under the same scalar pressure. Omitting it preserves isotropic
+NPT. Both modes support chains, ramps, protocols and exact restart.
+[Independent-axis equations, limits and validation](anisotropic-pressure.md)
 
 ### Heating, cooling, compression, and expansion
 
@@ -181,7 +234,8 @@ matterweave --resume ramp.npz --steps 80 --temperature --pressure > ramp-rest.cs
 For a periodic liquid or molecular system, append `--pressure` to the run or
 restart command. The CSV adds `pressure,pxx,pyy,pzz,pxy,pxz,pyz` after the
 energy columns and optional temperature. Each row uses its own completed
-velocities and conservative virial.
+velocities and conservative virial, plus the continuous constraint-force
+virial when RATTLE is active.
 
 ```sh
 matterweave --input examples/weighted-chain.json --backend numpy --pressure
@@ -203,12 +257,13 @@ completed step. The dump contains the initial state, completed steps
 divisible by the requested interval, and the final state. The default dump
 interval is one. Each snapshot contains one-based IDs in input order, the
 supplied particle types, unwrapped coordinates, velocities, and forces at 17 significant
-digits. Particle row 0 is dump ID 1. The bounds are periodic in all three
-directions. These columns and bounds follow the LAMMPS native text format.
+digits. Particle row 0 is dump ID 1. Nonzero charges add a `q` column.
+Bounds preserve periodic flags and triclinic tilts. Constrained runs report
+conservative forces in dumps. These columns and bounds follow the LAMMPS native text format.
 [LAMMPS dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst)
 and [custom dump writer](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.cpp)
 
-For restart, use the NumPy checkpoint. It stores masses, types, interactions,
+For restart, use the NumPy checkpoint. It stores masses, types, charges, interactions,
 the timestep, and a complete state, and is replaced atomically at the
 chosen interval and final step. A trajectory opens as a new file and flushes
 each complete frame. Give each continuation a fresh trajectory path. The
@@ -261,6 +316,12 @@ The `nvt` object requires `temperature` and `tdamp`. It accepts `tchain`
 NVT selects the NumPy backend automatically unless a backend was explicitly
 requested. [Runnable NVT liquid](../examples/nvt-liquid.json)
 
+For a single NVT or NPT run with constant targets, add `--extended-energy`
+to append the extended-system energy to the CSV. The diagnostic includes
+thermostat coordinates, and in NPT also pressure-volume and piston terms.
+It continues across checkpoints. Ramps, protocols, and other integrators
+are not accepted with this CLI option. [Diagnostic conventions](reference.md#nose-hoover-chains-and-fixed-volume-nvt)
+
 ```json
 "nvt": {"temperature": 0.8, "tdamp": 0.12, "tchain": 3,
         "final_temperature": 1.3, "ramp_steps": 1000}
@@ -270,6 +331,14 @@ For NPT, add `tchain`, `pchain`, `tloop`, or `ploop` to the existing `npt`
 object. Their defaults are 1 to preserve existing simulations. Every chain
 length and substep count must be a positive integer. Checkpoints retain all
 chain rates and accelerations. [Numerical conventions](reference.md#nose-hoover-chains-and-fixed-volume-nvt)
+
+## Charge equilibration
+
+Native [charge equilibration](charge-equilibration.md) uses potential style
+`qeq`, with `method` equal to `point` or `shielded`. Inline type coefficients
+or relative parameter files are supported. Equilibrated charges propagate
+through minimization, every dynamics frame, dumps, stage transitions and
+restart files.
 
 ## Staged simulation protocols
 

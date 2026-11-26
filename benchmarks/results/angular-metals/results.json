@@ -1,0 +1,128 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_version": "Large-scale Atomic/Molecular Massively Parallel Simulator - 22 Jul 2025 - Update 4",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "analytic": {
+    "energy_error": 1.1102230246251565e-16,
+    "force_error": 1.6653345369377348e-16
+  },
+  "cases": [
+    {
+      "case": "nickel",
+      "particles": 256,
+      "frames": 31,
+      "max_position": 1.1102230246251565e-16,
+      "max_velocity": 1.3322676295501878e-15,
+      "max_force": 1.0824674490095276e-14,
+      "max_energy": 1.3642420526593924e-12,
+      "max_kinetic_energy": 5.551115123125783e-16,
+      "max_pressure_tensor": 8.977193988179977e-17,
+      "angular_energy": 0.15904737911091615,
+      "native_trajectory_seconds": 7.5636528639588505,
+      "exact_restart": true,
+      "max_energy_drift_per_particle": 3.596693431973108e-08,
+      "real_table_gradient_error": 5.398242193255243e-07,
+      "evaluation_seconds": [
+        0.23615100292954594,
+        0.2414000490680337,
+        0.23746711295098066
+      ],
+      "median_evaluation_seconds": 0.23746711295098066
+    },
+    {
+      "case": "al-cu",
+      "particles": 256,
+      "frames": 31,
+      "max_position": 3.3306690738754696e-15,
+      "max_velocity": 6.643574579356937e-13,
+      "max_force": 4.97990537695614e-12,
+      "max_energy": 6.332356861094013e-11,
+      "max_kinetic_energy": 1.687538997430238e-14,
+      "max_pressure_tensor": 7.965850201685498e-15,
+      "angular_energy": 14.267162241866913,
+      "native_trajectory_seconds": 7.472692338982597,
+      "exact_restart": true,
+      "max_energy_drift_per_particle": 8.673720479634994e-07,
+      "real_table_gradient_error": 1.1612766445678879e-07,
+      "evaluation_seconds": [
+        0.23824406089261174,
+        0.23950669297482818,
+        0.24245834699831903
+      ],
+      "median_evaluation_seconds": 0.23950669297482818
+    },
+    {
+      "case": "al-cu-triclinic",
+      "particles": 256,
+      "frames": 1,
+      "max_position": 1.0658141036401503e-14,
+      "max_velocity": 0.0,
+      "max_force": 3.124722702807503e-12,
+      "max_energy": 3.524291969370097e-11,
+      "max_kinetic_energy": 1.6653345369377348e-16,
+      "max_pressure_tensor": 7.716050021144838e-15,
+      "angular_energy": 14.575463979601068,
+      "native_trajectory_seconds": 0.3794641880085692,
+      "real_table_gradient_error": 2.0789501797846555e-07,
+      "evaluation_seconds": [
+        0.37609732092823833,
+        0.429971412057057,
+        0.3912663859082386
+      ],
+      "median_evaluation_seconds": 0.3912663859082386
+    },
+    {
+      "case": "aluminum",
+      "particles": 256,
+      "frames": 1,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.711753127078055e-12,
+      "max_energy": 3.183231456205249e-11,
+      "max_kinetic_energy": 1.6653345369377348e-16,
+      "max_pressure_tensor": 5.6314545041069586e-15,
+      "angular_energy": 0.0,
+      "native_trajectory_seconds": 0.24813015502877533,
+      "real_table_gradient_error": 3.0542955203882727e-07,
+      "evaluation_seconds": [
+        0.24830609606578946,
+        0.2509645849931985,
+        0.23707311297766864
+      ],
+      "median_evaluation_seconds": 0.24830609606578946
+    },
+    {
+      "case": "copper",
+      "particles": 256,
+      "frames": 1,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 5.127842594987442e-15,
+      "max_energy": 1.4779288903810084e-12,
+      "max_kinetic_energy": 1.1102230246251565e-16,
+      "max_pressure_tensor": 8.413408858487514e-17,
+      "angular_energy": 0.0,
+      "native_trajectory_seconds": 0.28027107391972095,
+      "real_table_gradient_error": 1.5695427113548988e-07,
+      "evaluation_seconds": [
+        0.27641268097795546,
+        0.2777104889973998,
+        0.2790237150620669
+      ],
+      "median_evaluation_seconds": 0.2777104889973998
+    }
+  ],
+  "potential_sha256": {
+    "Ni.adp": "316085519bb8eaf2cf842fabc9edca5750fbe1eadf5eb59633d5d07370648ca7",
+    "AlCu.adp": "a854f9b48aabc0da554e90e26592b000feefd06a8cf2e70c72f6b7d2cffb4501"
+  },
+  "units": {
+    "length": "Angstrom",
+    "time": "ps",
+    "energy": "eV",
+    "force": "eV/Angstrom",
+    "pressure": "eV/Angstrom^3",
+    "amu_to_native_mass": 0.00010364269
+  }
+}

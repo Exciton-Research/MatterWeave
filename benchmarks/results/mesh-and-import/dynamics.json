@@ -1,0 +1,33 @@
+{
+  "particles": 64,
+  "frames": 31,
+  "max_position": 3.3458458226220955e-11,
+  "max_velocity": 1.2061697335363775e-09,
+  "max_force": 6.158472591610842e-08,
+  "max_energy": 1.271257438872908e-06,
+  "max_pressure": 2.2789925363531083e-09,
+  "conservation": [
+    {
+      "dt": 0.004,
+      "steps": 100,
+      "max_energy_drift": 8.570678602382031e-07
+    },
+    {
+      "dt": 0.002,
+      "steps": 200,
+      "max_energy_drift": 2.1294216878686711e-07
+    }
+  ],
+  "conservation_settings": {
+    "alpha": 1.2,
+    "cutoff": 3.5,
+    "mesh": [
+      48,
+      48,
+      48
+    ],
+    "order": 8,
+    "lj_cutoff_mode": "force_shift"
+  },
+  "madelung_error": 2.191580250610059e-11
+}

@@ -1,0 +1,8 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "lammps": "/tmp/mw-lammps-reference/lammps/lmp",
+  "repeats": 3,
+  "notes": "Single process, one FFT/BLAS thread. Timings include full energy/force/virial evaluation. Warm measurements reuse fixed-cell spectra and real-space neighbor candidates. LAMMPS supplies fully converged direct Ewald references, not timing baselines."
+}

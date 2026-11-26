@@ -9,10 +9,11 @@ import platform
 import pstats
 from statistics import median
 from time import perf_counter
+from tempfile import TemporaryFile
 
 import numpy as np
 
-from matterweave import LennardJones
+from matterweave import HarmonicBonds, LennardJones
 from matterweave.array_md import periodic_md
 
 
@@ -37,6 +38,34 @@ def consume(side, steps, workers, profile=None):
     return elapsed, rebuilds
 
 
+def measure_phases(side, steps, workers, system):
+    """Separate initialization, integration and four-column CSV output time."""
+    start = perf_counter()
+    x, v, box = initial(side)
+    bonds = None
+    if system == 'chains':
+        bonds = HarmonicBonds([(i, i+1) for i in range(len(x)) if (i+1) % side], 30., 1.3)
+    frames = periodic_md(x, v, box, model=LennardJones(skin=.3), bonds=bonds,
+                         steps=steps, workers=workers)
+    next(frames)
+    initialization = perf_counter()-start
+    output_seconds, rebuilds = 0., 0
+    with TemporaryFile(mode='w+t') as output:
+        writer = csv.writer(output, lineterminator='\n')
+        start = perf_counter()
+        for frame in frames:
+            rebuilds += frame.neighbors_rebuilt
+            before_output = perf_counter()
+            writer.writerow([frame.step, f'{frame.potential_energy:.12g}', f'{frame.kinetic_energy:.12g}',
+                             f'{frame.potential_energy+frame.kinetic_energy:.12g}'])
+            output_seconds += perf_counter()-before_output
+        before_flush = perf_counter()
+        output.flush()
+        output_seconds += perf_counter()-before_flush
+        elapsed = perf_counter()-start
+    return initialization, elapsed-output_seconds, output_seconds, rebuilds
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--side", type=int, default=16)
@@ -48,6 +77,14 @@ def main():
     if args.side < 4 or min(args.steps, args.workers, args.repeats) < 1:
         parser.error("side must be at least 4; steps, workers and repeats must be positive")
     args.out.mkdir(parents=True, exist_ok=True)
+    with (args.out/'phases.csv').open('w') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['system', 'particles', 'workers', 'steps', 'trial', 'initialization_seconds',
+                         'integration_seconds', 'csv_output_seconds', 'neighbor_rebuilds'])
+        for system in ('fluid', 'chains'):
+            for trial in range(args.repeats):
+                writer.writerow([system, args.side**3, args.workers, args.steps, trial,
+                                 *measure_phases(args.side, args.steps, args.workers, system)])
     trials = [consume(args.side, args.steps, args.workers) for _ in range(args.repeats)]
     with (args.out/"timing.csv").open("w") as stream:
         writer = csv.writer(stream, lineterminator="\n")

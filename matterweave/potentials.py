@@ -24,7 +24,7 @@ class _VirialPotential:
             return self.evaluate(state)
         tally = [0.]*6
         result = self._evaluate(state, tally)
-        return Evaluation(result.energy, result.forces, tuple(tally))
+        return Evaluation(result.energy, result.forces, tuple(tally), result.charges)
 
 
 def _pair_sum(state, pairs, interaction, tally, special_bonds=None):
@@ -67,24 +67,33 @@ def _lj_parameters(epsilon, sigma, cutoff):
     return _LJParameters(epsilon, sigma**2, cutoff**2, 4 * epsilon * c6 * (c6 - 1))
 
 
-def _lj_interaction(params, squared, delta):
+def _lj_interaction(params, squared, delta, force_shift=False):
     epsilon, sigma_sq, _, shift = params
+    if epsilon == 0:
+        return 0., 0., delta
     try:
         r6 = (sigma_sq / squared)**3
     except OverflowError as exc:
         raise ValueError("Lennard-Jones interaction exceeds the finite range") from exc
     virial = 24 * epsilon * r6 * (2*r6 - 1)
+    energy = 4 * epsilon * r6 * (r6 - 1) - shift
+    if force_shift:
+        distance, cutoff = sqrt(squared), sqrt(params.cutoff_squared)
+        c6 = (sigma_sq / params.cutoff_squared)**3
+        at_cutoff = 24 * epsilon * c6 * (2*c6 - 1) / cutoff
+        energy += (distance-cutoff)*at_cutoff
+        virial -= distance*at_cutoff
     scale = virial / squared
     if not isfinite(scale):
         distance = sqrt(squared)
         scale = virial / distance
         delta = tuple(d / distance for d in delta)
-    return 4 * epsilon * r6 * (r6 - 1) - shift, scale, delta
+    return energy, scale, delta
 
 
 @dataclass(frozen=True)
 class LennardJones(_VirialPotential):
-    """Energy-shifted at the cutoff. The force is discontinuous there."""
+    """LJ with an energy-shifted or continuous force-shifted cutoff."""
 
     epsilon: float = 1.
     sigma: float = 1.
@@ -92,13 +101,16 @@ class LennardJones(_VirialPotential):
     search: Search = "auto"
     skin: float = 0.0
     special_bonds: SpecialBonds | None = None
+    cutoff_mode: str = "energy_shift"
     _neighbors: VerletList | None = field(default=None, init=False, compare=False, repr=False)
 
     def __post_init__(self):
+        _check_cutoff_mode(self.cutoff_mode)
         if self.special_bonds is not None and not isinstance(self.special_bonds, SpecialBonds):
             raise ValueError("expected a SpecialBonds topology")
-        if not all(isfinite(x) and x > 0 for x in (self.epsilon, self.sigma, self.cutoff)):
-            raise ValueError("Lennard-Jones parameters must be positive and finite")
+        if (not isfinite(self.epsilon) or self.epsilon < 0 or
+                not all(isfinite(x) and x > 0 for x in (self.sigma,self.cutoff))):
+            raise ValueError("Lennard-Jones epsilon must be nonnegative; sigma and cutoff must be positive and finite")
 
         if self.skin != 0:
             neighbors = VerletList(self.cutoff, self.skin, self.search)
@@ -108,13 +120,20 @@ class LennardJones(_VirialPotential):
         params = _lj_parameters(self.epsilon, self.sigma, self.cutoff)
 
         def interaction(i, j, squared, delta):
-            return _lj_interaction(params, squared, delta)
+            return _lj_interaction(params, squared, delta, self.cutoff_mode == "force_shift")
 
         if self._neighbors is None:
             pairs = neighbor_pairs(state, self.cutoff, self.search)
         else:
             pairs = self._neighbors.pairs(state)
+        if self.epsilon == 0:
+            pairs = (p for p in pairs if False)
         return _pair_sum(state, pairs, interaction, tally, self.special_bonds)
+
+
+def _check_cutoff_mode(mode):
+    if mode not in ("energy_shift", "force_shift"):
+        raise ValueError("cutoff_mode must be energy_shift or force_shift")
 
 
 def _geometric_mean(a, b):
@@ -143,10 +162,12 @@ class LennardJonesMixture(_VirialPotential):
     search: Search = "auto"
     cutoff: float = field(init=False)
     special_bonds: SpecialBonds | None = None
+    cutoff_mode: str = "energy_shift"
     _parameters: dict = field(init=False, repr=False, compare=False)
     _neighbors: VerletList | None = field(default=None, init=False, repr=False, compare=False)
 
     def __post_init__(self):
+        _check_cutoff_mode(self.cutoff_mode)
         if self.special_bonds is not None and not isinstance(self.special_bonds, SpecialBonds):
             raise ValueError("expected a SpecialBonds topology")
         if self.mix not in ("geometric", "arithmetic", "sixthpower"):
@@ -158,8 +179,9 @@ class LennardJonesMixture(_VirialPotential):
             key = tuple(sorted((particle_type(a), particle_type(b))))
             if key in explicit:
                 raise ValueError(f"duplicate LJ coefficients for types {key}")
-            if not all(isfinite(x) and x > 0 for x in (epsilon, sigma, cutoff)):
-                raise ValueError("Lennard-Jones parameters must be positive and finite")
+            if (not isfinite(epsilon) or epsilon < 0 or
+                    not all(isfinite(x) and x > 0 for x in (sigma,cutoff))):
+                raise ValueError("Lennard-Jones epsilon must be nonnegative; sigma and cutoff must be positive and finite")
             explicit[key] = float(epsilon), float(sigma), float(cutoff)
         labels = sorted({t for pair in explicit for t in pair})
         if not labels or any((t, t) not in explicit for t in labels):
@@ -199,16 +221,27 @@ class LennardJonesMixture(_VirialPotential):
             params = self._parameters[state.types[i], state.types[j]]
             if squared >= params.cutoff_squared:
                 return 0., 0., delta
-            return _lj_interaction(params, squared, delta)
+            return _lj_interaction(params, squared, delta, self.cutoff_mode == "force_shift")
 
         pairs = (self._neighbors.pairs(state) if self._neighbors is not None else
                  neighbor_pairs(state, self.cutoff, self.search))
+        pairs = (p for p in pairs if self._parameters[state.types[p[0]],state.types[p[1]]].epsilon != 0)
         return _pair_sum(state, pairs, interaction, tally, self.special_bonds)
+
+
+def _hermite(radius, left, right, e0, e1, f0, f1):
+    """Cubic energy and its exact negative radial derivative."""
+    h = right-left
+    t = (radius-left)/h
+    b = -h*f0
+    c = 3*(e1-e0) + h*(2*f0+f1)
+    d = 2*(e0-e1) - h*(f0+f1)
+    return e0+t*(b+t*(c+t*d)), -(b+t*(2*c+3*t*d))/h
 
 
 @dataclass(frozen=True)
 class TabulatedPair(_VirialPotential):
-    """Radial pair interaction, linear in squared distance for energy and F/r."""
+    """Radial pair tables with linear or conservative cubic interpolation."""
 
     radii: tuple[float, ...]
     energies: tuple[float, ...]
@@ -216,11 +249,14 @@ class TabulatedPair(_VirialPotential):
     skin: float = 0.
     search: Search = "auto"
     special_bonds: SpecialBonds | None = None
+    interpolation: str = "linear"
     _squared: tuple = field(init=False, repr=False, compare=False)
     _scales: tuple = field(init=False, repr=False, compare=False)
     _neighbors: VerletList | None = field(default=None, init=False, repr=False, compare=False)
 
     def __post_init__(self):
+        if self.interpolation not in ("linear", "hermite"):
+            raise ValueError("interpolation must be linear or hermite")
         if self.special_bonds is not None and not isinstance(self.special_bonds, SpecialBonds):
             raise ValueError("expected a SpecialBonds topology")
         for name in ("radii", "energies", "forces"):
@@ -254,6 +290,12 @@ class TabulatedPair(_VirialPotential):
             i = bisect_right(self._squared, squared) - 1
             if i < 0:
                 raise ValueError("particle separation is below the first tabulated radius")
+            if self.interpolation == "hermite":
+                radius = sqrt(squared)
+                energy, force = _hermite(radius, self.radii[i], self.radii[i+1],
+                                         self.energies[i], self.energies[i+1],
+                                         self.forces[i], self.forces[i+1])
+                return energy, force/radius, delta
             t = (squared - self._squared[i]) / (self._squared[i+1] - self._squared[i])
             energy = (1-t) * self.energies[i] + t * self.energies[i+1]
             scale = (1-t) * self._scales[i] + t * self._scales[i+1]
@@ -304,10 +346,10 @@ def _dot(a, b):
     return sum(x*y for x, y in zip(a, b))
 
 
-def _torsion(left, axis, right, terms, *, atan=atan2, cosine=cos, sine=sin, any_true=bool):
+def _torsion(left, axis, right, terms, *, atan=atan2, cosine=cos, sine=sin, any_true=bool, law=None):
     """One torsion or a batch. Each vector holds three scalar or array components."""
     zero = 0. * axis[0]
-    if all(n == 0 or amplitude == 0 for amplitude, n, phase in terms):
+    if law is None and all(n == 0 or amplitude == 0 for amplitude, n, phase in terms):
         energy = sum(amplitude * (1 + cos(phase)) for amplitude, n, phase in terms if n == 0)
         return energy + zero, ((zero, zero, zero),) * 4
     first = _cross(axis, left)
@@ -323,6 +365,8 @@ def _torsion(left, axis, right, terms, *, atan=atan2, cosine=cos, sine=sin, any_
         argument = n * phi - phase
         energy = energy + amplitude * (1 + cosine(argument))
         torque = torque + amplitude * n * sine(argument)
+    if law is not None:
+        energy, torque = law(phi)
 
     # Endpoint forces follow the plane normals. The two middle forces account
     # for the change in the rotation axis when its endpoints move.

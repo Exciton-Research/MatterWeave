@@ -1,0 +1,42 @@
+{
+  "particles": 2004,
+  "bonds": 1365,
+  "angles": 786,
+  "dihedrals": 207,
+  "impropers": 12,
+  "frames": 11,
+  "timestep_fs": 0.1,
+  "elapsed_seconds": 8.888959031028207,
+  "checkpoint_continuation_exact": true,
+  "max_position_A": 5.02222974319011e-09,
+  "max_velocity_A_per_fs": 1.3728239286851796e-07,
+  "max_force_kcal_per_mol_A": 0.010739485338983723,
+  "max_energy_kcal_per_mol": 0.01223849442521896,
+  "max_pressure_atm": 0.014307643788924906,
+  "static_residual_after_erfc_difference": {
+    "energy": 5.968051292742915e-09,
+    "force": 9.358731949499557e-09,
+    "pressure": 2.3011276500430056e-07
+  },
+  "max_same_position_residual": {
+    "energy": 6.937208063204081e-09,
+    "force": 9.40953775842604e-09,
+    "pressure": 2.3011276500430056e-07
+  },
+  "frames_with_lammps_improper_clamp": [
+    {
+      "step": 9,
+      "impropers": 1
+    },
+    {
+      "step": 10,
+      "impropers": 1
+    }
+  ],
+  "source_sha256": "6809254d4459950fc66ca7493c87290db7e811939995a09923c7ae6357daf73b",
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "notes": "Flexible, fixed-cell NVE comparison. LAMMPS reads the unchanged real-unit data file. Raw errors include its erfc/Gaussian approximations and legacy improper sine clamp. All force laws are additionally compared at identical reference coordinates, with those effects diagnosed independently. Native force gradients, all six virials and restart behavior are checked separately. This short comparison does not establish equilibrium biomolecular properties.",
+  "elapsed_includes": "Native trajectory, same-coordinate reevaluation, approximation diagnostics and checkpoint write."
+}

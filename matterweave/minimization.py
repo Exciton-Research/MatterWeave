@@ -68,6 +68,8 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
         raise ValueError("expected MinimizationSettings")
     potentials = tuple(potentials)
     current, norm = _measure(state, potentials)
+    if current.charges is not None:
+        state = replace(state, charges=current.charges)
     iterations, evaluations = 0, 1
     direction = None
     while True:
@@ -129,6 +131,8 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
         previous_unit, previous_norm = unit, norm
         average_energy = .5*abs(current.energy) + .5*abs(trial.energy)
         state, current, norm = trial_state, trial, trial_norm
+        if current.charges is not None:
+            state = replace(state, charges=current.charges)
         iterations += 1
         if settings.etol and abs(change) <= settings.etol*average_energy:
             reason = "energy tolerance"

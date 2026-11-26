@@ -60,7 +60,7 @@ def _frames(args, run):
         state, terms = (run.state, run.potentials) if run else example(args.example, args.side)
         box = state.cell.lengths if state.cell else None
         for state, result in velocity_verlet(state, terms, args.dt, args.steps, thermostat=thermostat,
-                                             virial=args.pressure):
+                                             virial=args.pressure, constraints=run.constraints if run else None):
             yield state, result.forces, result.energy, box, pressure_tensor(state, result) if args.pressure else None
         return
 
@@ -91,18 +91,14 @@ def _frames(args, run):
                              dt=args.dt, steps=args.steps, workers=args.workers, pressure=args.pressure)
     else:
         state, terms = (run.state, run.potentials) if run else example(args.example)
-        names = {LennardJones: "model", LennardJonesMixture: "model", TabulatedPair: "model",
-                 HarmonicBonds: "bonds", HarmonicAngles: "angles",
-                 FourierDihedrals: "dihedrals"}
-        models = {names[type(term)]: term for term in terms}
+        from .native import split_potentials
+        models = split_potentials(terms)
         if state.cell is None:
-            raise ValueError("the NumPy backend requires a periodic box")
-        if len(models) != len(terms):
-            raise ValueError("the NumPy backend supports one nonbonded pair model per run")
-        frames = periodic_md(state.positions, state.velocities, state.cell.lengths, **models,
-                             masses=state.masses, types=state.types, dt=args.dt, steps=args.steps, workers=args.workers,
+            raise ValueError('the NumPy backend requires a box')
+        frames = periodic_md(state.positions, state.velocities, state.cell, **models,
+                             masses=state.masses, types=state.types, charges=state.charges, dt=args.dt, steps=args.steps, workers=args.workers,
                              thermostat=thermostat, pressure=args.pressure, npt=run.npt if run else None,
-                             nvt=run.nvt if run else None)
+                             nvt=run.nvt if run else None, constraints=run.constraints if run else None)
     with closing(frames):
         for frame in frames:
             yield frame, frame.forces, frame.potential_energy, frame.settings.box, frame.pressure_tensor
@@ -131,6 +127,10 @@ def _run(args):
     if args.workers < 1 or (args.backend == "python" and args.workers != 1):
         raise ValueError("use a positive worker count and --backend numpy for multiple workers")
     if args.checkpoint:
+        for source in run.source_paths if run else ():
+            if source.resolve() == args.checkpoint.resolve() or (
+                    source.exists() and args.checkpoint.exists() and source.samefile(args.checkpoint)):
+                raise ValueError('--checkpoint must be separate from imported system and potential files')
         for source in (args.input, args.dump):
             if source and (source.resolve() == args.checkpoint.resolve() or
                            (source.exists() and args.checkpoint.exists() and
@@ -138,6 +138,8 @@ def _run(args):
                 raise ValueError("--checkpoint must be separate from the input and trajectory")
     if run and run.protocol and args.dt is not None:
         raise ValueError("set timesteps inside the protocol stages")
+    if run and run.protocol and args.extended_energy:
+        raise ValueError("--extended-energy applies to a single constant-target NVT or NPT run")
     if args.stop_file:
         for source in (args.input, args.resume, args.dump, args.checkpoint):
             if source and (source.resolve() == args.stop_file.resolve() or
@@ -176,6 +178,10 @@ def _write_run(args, run):
         with ExitStack() as outputs, closing(_frames(args, run)) as frames:
             for offset, (state, forces, potential, box, tensor) in enumerate(frames):
                 if offset == 0:
+                    if args.extended_energy and getattr(state, "protocol_state", None) is not None:
+                        raise ValueError("--extended-energy applies to a single constant-target NVT or NPT run")
+                    if args.extended_energy and getattr(state, "extended_energy", None) is None:
+                        raise ValueError("--extended-energy requires constant-target NVT or NPT")
                     if args.dump:
                         if box is None:
                             raise ValueError("--dump requires a periodic box")
@@ -188,6 +194,7 @@ def _write_run(args, run):
                     print("step,potential,kinetic,total" + (",temperature" if args.temperature else "")
                           + (",pressure,pxx,pyy,pzz,pxy,pxz,pyz" if args.pressure else "")
                           + (",volume,density" if varying_box else "")
+                          + (",extended_energy" if args.extended_energy else "")
                           + (",stage,stage_step" if getattr(state, "protocol_state", None) is not None else ""))
                 if args.dump and (offset == 0 or state.step % (args.dump_every or 1) == 0):
                     write_dump_frame(dump, state, forces, box)
@@ -206,6 +213,8 @@ def _write_run(args, run):
                 if varying_box:
                     volume = prod(box)
                     row += f",{volume:.12g},{total_mass/volume:.12g}"
+                if args.extended_energy:
+                    row += f",{state.extended_energy:.12g}"
                 if getattr(state, "protocol_state", None) is not None:
                     progress = json.loads(state.protocol_state)
                     name = progress["spec"]["stages"][progress["stage"]]["name"]
@@ -247,7 +256,9 @@ def main():
     parser.add_argument("--dt", type=float, help="timestep in reduced units (overrides the input file)")
     parser.add_argument("--pressure", action="store_true", help="report scalar and tensor pressure for a periodic cell")
     parser.add_argument("--temperature", action="store_true",
-                        help="also report whole-system kinetic temperature (3N degrees of freedom)")
+                        help="also report kinetic temperature with constraint degrees of freedom removed")
+    parser.add_argument("--extended-energy", action="store_true",
+                        help="report the extended energy for constant-target NVT or NPT")
     parser.add_argument("--side", type=int, help="fluid lattice sites per axis")
     parser.add_argument("--backend", choices=("python", "numpy"))
     parser.add_argument("--workers", type=int, default=1, help="NumPy force worker threads")

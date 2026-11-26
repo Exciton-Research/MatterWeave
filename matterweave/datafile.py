@@ -1,0 +1,278 @@
+"""Native LAMMPS data-file import for point particles and molecular topology."""
+
+from dataclasses import dataclass
+from math import isfinite,pi
+from pathlib import Path
+import re
+from types import MappingProxyType
+
+from .core import Cell,State
+
+
+_ARITY = {'Bonds':2,'Angles':3,'Dihedrals':4,'Impropers':4}
+_COEFFICIENTS = {'Pair Coeffs','PairIJ Coeffs','Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs'}
+_SECTIONS = set(_ARITY) | _COEFFICIENTS | {'Atoms','Masses','Velocities'}
+_STYLES = {'atomic':5,'charge':6,'molecular':6,'full':7,'bond':6,'angle':6}
+
+
+def _integer(value,minimum=1):
+    if not re.fullmatch(r'[+-]?[0-9]+',value):
+        raise ValueError(f'expected an integer, found {value!r}')
+    result = int(value)
+    if result < minimum:
+        raise ValueError(f'integer must be at least {minimum}')
+    return result
+
+
+def _floats(values):
+    result = tuple(float(value) for value in values)
+    if not all(map(isfinite,result)):
+        raise ValueError('data file requires finite numeric values')
+    return result
+
+
+@dataclass(frozen=True)
+class LammpsData:
+    """Imported State and typed topology using original atom IDs.
+
+    Coordinates are unwrapped, with the source origin subtracted. Coefficient
+    lines remain strings until a caller explicitly selects their force style.
+    """
+    state: State
+    topology: object
+    coefficients: object
+    molecule_ids: tuple
+    origin: tuple
+    atom_style: str
+
+    def run_fields(self):
+        state = self.state
+        return dict(positions=[list(p) for p in state.positions],velocities=[list(v) for v in state.velocities],
+                    masses=list(state.masses),types=list(state.types),charges=list(state.charges),box=state.cell.lengths,
+                    tilts=state.cell.tilts,periodic=state.cell.periodic)
+
+    def rows(self,kind,types=None):
+        """Return zero-based particle rows and an interaction type per row."""
+        index = {pid:i for i,pid in enumerate(self.state.ids)}
+        if kind not in _ARITY:
+            raise ValueError('unknown molecular topology kind')
+        selected = None if types is None else set(types)
+        if selected is not None and any(type(t) is not int or t < 1 for t in selected):
+            raise ValueError('topology type selection requires positive integers')
+        return tuple(tuple(index[i] for i in row[:-1])+(row[-1],)
+                     for row in self.topology[kind] if selected is None or row[-1] in selected)
+
+    def typed_coefficients(self,kind,style):
+        """Convert explicitly selected LAMMPS coefficients to native units."""
+        section = {'Bonds':'Bond Coeffs','Angles':'Angle Coeffs','Dihedrals':'Dihedral Coeffs',
+                   'Impropers':'Improper Coeffs'}.get(kind)
+        rows = self.coefficients.get(section,())
+        if not rows:
+            raise ValueError(f'data file has no {section or kind}')
+        result = []
+        for row in rows:
+            label = _integer(row[0])
+            values = _floats(row[1:])
+            if style == 'harmonic' and kind in ('Bonds','Angles','Impropers') and len(values) == 2:
+                k,target = values
+                result.append((label,2*k,target if kind == 'Bonds' else target*pi/180))
+            elif style == 'charmm' and kind == 'Angles' and len(values) == 4:
+                k,target,kub,rub = values
+                result.append((label,2*k,target*pi/180,2*kub,rub))
+            elif style == 'charmm' and kind == 'Dihedrals' and len(values) == 4:
+                k,n,phase,weight = values
+                if n != int(n) or n < 0:
+                    raise ValueError('CHARMM multiplicity must be a nonnegative integer')
+                result.append((label,k,int(n),phase*pi/180,weight))
+            elif style == 'opls' and kind == 'Dihedrals' and len(values) == 4:
+                result.append((label,tuple((k/2,n,0. if n%2 else pi) for n,k in enumerate(values,1))))
+            elif style == 'harmonic' and kind == 'Dihedrals' and len(values) == 3:
+                k,sign,n = values
+                if sign not in (-1.,1.) or n != int(n):
+                    raise ValueError('invalid harmonic dihedral sign or multiplicity')
+                result.append((label,((k,int(n),0. if sign == 1 else pi),)))
+            elif style == 'fourier' and kind == 'Dihedrals' and values and values[0] == int(values[0]):
+                n = int(values[0])
+                if len(values) != 1+3*n:
+                    raise ValueError('invalid Fourier dihedral coefficient count')
+                terms = []
+                for k,m,phase in zip(values[1::3],values[2::3],values[3::3]):
+                    if m != int(m):
+                        raise ValueError('Fourier multiplicity must be an integer')
+                    terms.append((k,int(m),phase*pi/180))
+                result.append((label,tuple(terms)))
+            else:
+                raise ValueError(f'unsupported {kind} coefficient style or row: {style}')
+        return tuple(result)
+
+    def pair_coefficients(self,style,cutoff=None):
+        """Import explicit lj/cut or lj/charmm diagonal/PairIJ coefficients."""
+        if style not in ('lj/cut','lj/charmm'):
+            raise ValueError('pair coefficient import supports lj/cut or lj/charmm')
+        diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
+        if bool(diagonal) == bool(pairs):
+            raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
+        result = []
+        for row in diagonal or pairs:
+            offset = 1 if diagonal else 2
+            labels = tuple(_integer(value) for value in row[:offset])
+            values = _floats(row[offset:])
+            if style == 'lj/charmm':
+                if len(values) not in (2,4):
+                    raise ValueError('lj/charmm coefficients require epsilon, sigma and optional epsilon14, sigma14')
+                result.append((*(labels*2 if diagonal else labels),*(values*2 if len(values) == 2 else values)))
+                continue
+            if len(values) not in (2,3):
+                raise ValueError('lj/cut coefficients require epsilon, sigma and optional cutoff')
+            epsilon,sigma = values[:2]
+            radius = values[2] if len(values) == 3 else cutoff
+            if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius <= 0:
+                raise ValueError('supply a positive cutoff for lj/cut coefficient import')
+            result.append((*(labels*2 if diagonal else labels),epsilon,sigma,radius))
+        return tuple(result)
+
+
+def read_lammps_data(path,*,atom_style=None,periodic=(True,True,True),mass_by_type=()):
+    """Read atomic, charge, molecular/full, bond or angle point-particle data.
+
+    Boundary flags and units are external to the file and must match the
+    intended simulation. Unknown sections/fields are rejected. Masses may be
+    supplied as (type,mass) overrides when absent from the file.
+    """
+    try:
+        return _read(Path(path),atom_style,periodic,mass_by_type)
+    except (TypeError,ValueError,OverflowError,IndexError) as exc:
+        raise ValueError(f'{path}: {exc}') from exc
+
+
+def _read(path,atom_style,periodic,mass_by_type):
+    sections,comments,header = {},{},{}
+    section = None
+    lines = path.read_text(encoding='ascii').splitlines()
+    if not lines:
+        raise ValueError('empty LAMMPS data file')
+    for line_number,raw in enumerate(lines[1:],2):
+        body,_,comment = raw.partition('#')
+        body = body.strip()
+        if not body:
+            continue
+        if body in _SECTIONS:
+            if body in sections:
+                raise ValueError(f'duplicate {body} section')
+            section = body
+            sections[body] = []
+            comments[body] = comment.strip().split()
+        elif re.match(r'[A-Za-z]',body):
+            raise ValueError(f'unsupported data section at line {line_number}: {body}')
+        elif section is not None:
+            sections[section].append(tuple(body.split()))
+        else:
+            fields = body.split()
+            if len(fields) < 2:
+                raise ValueError(f'invalid data header at line {line_number}')
+            if fields[-2:] in (['xlo','xhi'],['ylo','yhi'],['zlo','zhi']):
+                name,values = ' '.join(fields[-2:]),_floats(fields[:-2])
+                if len(values) != 2:
+                    raise ValueError('cell bounds require two values')
+            elif fields[-3:] == ['xy','xz','yz']:
+                name,values = 'tilts',_floats(fields[:-3])
+                if len(values) != 3:
+                    raise ValueError('cell tilts require three values')
+            elif ' '.join(fields[1:]) in ('atoms','bonds','angles','dihedrals','impropers',
+                    'atom types','bond types','angle types','dihedral types','improper types'):
+                name,values = ' '.join(fields[1:]),_integer(fields[0],0)
+            else:
+                raise ValueError(f'unsupported data header at line {line_number}: {body}')
+            if name in header:
+                raise ValueError(f'duplicate data header {name}')
+            header[name] = values
+    bounds = [header.get(f'{a}lo {a}hi') for a in 'xyz']
+    if any(b is None for b in bounds) or header.get('atoms',0) < 1 or header.get('atom types',0) < 1:
+        raise ValueError('data file requires atoms, atom types and all three cell bounds')
+    origin = tuple(b[0] for b in bounds)
+    cell = Cell([b[1]-b[0] for b in bounds],header.get('tilts',(0,0,0)),periodic)
+    comment_style = comments.get('Atoms',[])
+    if atom_style is None:
+        atom_style = comment_style[0] if comment_style else None
+    elif comment_style and atom_style != comment_style[0]:
+        raise ValueError('atom_style conflicts with the Atoms section comment')
+    if atom_style not in _STYLES:
+        raise ValueError('select supported atom_style: atomic, charge, molecular, full, bond or angle')
+    expected = _STYLES[atom_style]
+    atoms = {}
+    image_sizes = set()
+    for row in sections.get('Atoms',[]):
+        if len(row) not in (expected,expected+3):
+            raise ValueError(f'invalid {atom_style} atom row length')
+        image_sizes.add(len(row)-expected)
+        pid = _integer(row[0])
+        if pid in atoms:
+            raise ValueError('duplicate atom ID')
+        molecular = atom_style in ('full','molecular','bond','angle')
+        molecule = _integer(row[1],0) if molecular else 0
+        label = _integer(row[2] if molecular else row[1])
+        if label > header['atom types']:
+            raise ValueError('atom type exceeds declared type count')
+        charged = atom_style in ('full','charge')
+        charge = _floats([row[3] if molecular else row[2]])[0] if charged else 0.
+        x = _floats(row[expected-3:expected])
+        images = tuple(_integer(v,-2**63) for v in row[expected:]) if len(row) > expected else (0,0,0)
+        if any(image and not p for image,p in zip(images,cell.periodic)):
+            raise ValueError('nonperiodic directions cannot have nonzero image flags')
+        shift = cell.cartesian(images)
+        atoms[pid] = (label,charge,tuple(a-o+b for a,o,b in zip(x,origin,shift)),molecule)
+    if len(atoms) != header['atoms'] or len(image_sizes) > 1:
+        raise ValueError('atom count or image-flag columns do not match the data header')
+    masses = {}
+    for row in sections.get('Masses',[]):
+        if len(row) != 2:
+            raise ValueError('Masses rows require a type and mass')
+        label = _integer(row[0])
+        if label in masses or label > header['atom types']:
+            raise ValueError('duplicate or unknown mass type')
+        masses[label] = _floats(row[1:])[0]
+    overrides = {}
+    for label,mass in mass_by_type:
+        if type(label) is not int or not 1 <= label <= header['atom types'] or label in overrides:
+            raise ValueError('mass overrides require distinct declared integer types')
+        if isinstance(mass,bool) or not isfinite(mass) or mass <= 0:
+            raise ValueError('mass overrides must be finite and positive')
+        overrides[label] = mass
+    masses.update(overrides)
+    if any(row[0] not in masses for row in atoms.values()) or any(m <= 0 for m in masses.values()):
+        raise ValueError('supply positive Masses or mass_by_type for every used atom type')
+    velocities = {}
+    for row in sections.get('Velocities',[]):
+        if len(row) != 4:
+            raise ValueError('velocity rows require an atom ID and three components')
+        pid = _integer(row[0])
+        if pid not in atoms or pid in velocities:
+            raise ValueError('unknown or duplicate velocity atom ID')
+        velocities[pid] = _floats(row[1:])
+    if 'Velocities' in sections and len(velocities) != len(atoms):
+        raise ValueError('Velocities section must contain every atom')
+    topology = {}
+    for kind,arity in _ARITY.items():
+        rows,seen = [],set()
+        for row in sections.get(kind,[]):
+            if len(row) != arity+2:
+                raise ValueError(f'invalid {kind} row length')
+            number,label,*ids = map(_integer,row)
+            if number in seen or any(pid not in atoms for pid in ids) or len(set(ids)) != len(ids):
+                raise ValueError(f'duplicate ID, unknown atom, or repeated atom in {kind}')
+            if label > header.get(kind[:-1].lower()+' types',0):
+                raise ValueError(f'{kind} type exceeds declared count')
+            seen.add(number)
+            rows.append((*ids,label))
+        if len(rows) != header.get(kind.lower(),0):
+            raise ValueError(f'{kind} count does not match the data header')
+        topology[kind] = tuple(rows)
+    if atom_style in ('atomic','charge') and any(topology.values()):
+        raise ValueError('molecular topology requires a molecular atom style')
+    coefficients = {name:tuple(sections[name]) for name in _COEFFICIENTS if name in sections}
+    ids = tuple(sorted(atoms))
+    state = State(ids,[masses[atoms[i][0]] for i in ids],[atoms[i][2] for i in ids],
+                  [velocities.get(i,(0,0,0)) for i in ids],cell,
+                  types=[atoms[i][0] for i in ids],charges=[atoms[i][1] for i in ids])
+    return LammpsData(state,MappingProxyType(topology),MappingProxyType(coefficients),
+                      tuple(atoms[i][3] for i in ids),origin,atom_style)

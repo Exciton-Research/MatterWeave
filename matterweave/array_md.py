@@ -10,13 +10,13 @@ from math import isfinite, prod
 
 import numpy as np
 
-from .core import particle_type
+from .core import Cell, State, evaluate, particle_type
 from .integrators import CustomIntegrator, IntegrationContext, _encode_state
 from .nhchains import NoseHoover, _NVTIntegrator
-from .npt import IsotropicNPT, _IsotropicIntegrator, _Rates
+from .npt import AnisotropicNPT, IsotropicNPT, _AnisotropicIntegrator, _IsotropicIntegrator, _Rates
 from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
-                         LennardJonesMixture, TabulatedPair, _lj_parameters, _torsion)
+                         LennardJonesMixture, TabulatedPair, _hermite, _lj_parameters, _torsion)
 from .thermostat import Langevin
 
 
@@ -34,6 +34,9 @@ class RunSettings:
     npt: IsotropicNPT | None = None
     integrator_name: str | None = None
     nvt: NoseHoover | None = None
+    potentials: tuple = ()
+    cell: Cell | None = None
+    constraints: object = None
 
 
 @dataclass(frozen=True)
@@ -52,12 +55,16 @@ class Frame:
     integrator_state: str | None = None
     chain_state: str | None = None
     protocol_state: str | None = None
+    extended_energy: float | None = None
+    charges: np.ndarray | None = None
+    removed_dof: int = 0
+    constraint_forces: np.ndarray | None = None
 
 
 class _Bins:
     """Sorted occupied cells. Space usage is independent of empty box volume."""
 
-    def __init__(self, positions, box, radius):
+    def __init__(self, positions, box, radius, active=None):
         self.box = box
         # Wider bins preserve coverage. Bound their product so a flattened
         # cell index fits in np.intp even in a very large, mostly empty box.
@@ -67,8 +74,16 @@ class _Bins:
         self.cells = np.minimum((positions % box / box * self.counts).astype(np.intp),
                                 self.counts - 1)
         keys = np.ravel_multi_index(self.cells.T, self.counts)
-        self.order = keys.argsort(kind="stable")
-        self.keys = keys[self.order]
+        if active is None:
+            self.order = keys.argsort(kind="stable")
+            self.keys = keys[self.order]
+        else:
+            # Retain global particle indices while omitting sites with no
+            # interaction in this pair model (for example, LJ-free hydrogens).
+            indices = np.flatnonzero(active)
+            selected = keys[indices]
+            order = selected.argsort(kind="stable")
+            self.order,self.keys = indices[order],selected[order]
         # Across a two-cell periodic axis the left and right neighbors coincide.
         self.offsets = tuple(product(*(range(min(3, int(n))) for n in self.counts)))
 
@@ -110,6 +125,7 @@ def _pair_kernel(model):
     if isinstance(model, TabulatedPair):
         grid = np.asarray(model._squared)
         energies, scales = np.asarray(model.energies), np.asarray(model._scales)
+        radii, radial = np.asarray(model.radii), np.asarray(model.forces)
 
         def table(squared, delta, weights=None):
             i = grid.searchsorted(squared, side="right") - 1
@@ -118,6 +134,11 @@ def _pair_kernel(model):
             t = (squared - grid[i]) / (grid[i+1] - grid[i])
             scale = (1-t) * scales[i] + t * scales[i+1]
             energy = (1-t) * energies[i] + t * energies[i+1]
+            if model.interpolation == "hermite":
+                radius = np.sqrt(squared)
+                energy, force = _hermite(radius, radii[i], radii[i+1], energies[i], energies[i+1],
+                                         radial[i], radial[i+1])
+                scale = force/radius
             if weights is not None:
                 scale *= weights
                 energy *= weights
@@ -129,15 +150,22 @@ def _pair_kernel(model):
     epsilon, sigma_sq, _, shift = _lj_parameters(model.epsilon, model.sigma, model.cutoff)
 
     def lennard_jones(squared, delta, weights=None):
-        return _lj_force(squared, delta, epsilon, sigma_sq, shift, weights)
+        return _lj_force(squared, delta, epsilon, sigma_sq, shift, weights,
+                         model.cutoff**2 if model.cutoff_mode == "force_shift" else None)
     return lennard_jones
 
 
-def _lj_force(squared, delta, epsilon, sigma_sq, shift, weights=None):
+def _lj_force(squared, delta, epsilon, sigma_sq, shift, weights=None, cutoff_sq=None):
     with np.errstate(over="ignore", invalid="ignore"):
         r6 = (sigma_sq / squared)**3
         pair_energy = 4 * epsilon * r6 * (r6 - 1) - shift
         virial = 24 * epsilon * r6 * (2*r6 - 1)
+        if cutoff_sq is not None:
+            radius, cutoff = np.sqrt(squared), np.sqrt(cutoff_sq)
+            c6 = (sigma_sq/cutoff_sq)**3
+            at_cutoff = 24*epsilon*c6*(2*c6-1)/cutoff
+            pair_energy += (radius-cutoff)*at_cutoff
+            virial -= radius*at_cutoff
         if weights is not None:
             pair_energy *= weights
             virial *= weights
@@ -173,14 +201,20 @@ def _outer_sum(displacements, forces):
 
 def _pair_forces(positions, owners, pairs, box, model, kernel, tally):
     row, partner = pairs[:2]
-    delta = np.take(positions, owners[row], axis=0) - np.take(positions, partner, axis=0)
-    delta -= box * np.rint(delta / box)
+    delta = np.take(positions, owners[row], axis=0)
+    delta -= np.take(positions, partner, axis=0)
+    wrapped = delta / box
+    np.rint(wrapped, out=wrapped)
+    wrapped *= box
+    delta -= wrapped
     squared = np.einsum("ij,ij->i", delta, delta)
     if isinstance(kernel, _MixtureKernel):
         epsilon, sigma_sq, cutoff_sq, shift = kernel.parameters(owners[row], partner)
-        inside = squared < cutoff_sq
+        inside = (squared < cutoff_sq) & (epsilon != 0)
     else:
         inside = squared < model.cutoff * model.cutoff
+        if isinstance(model,LennardJones) and model.epsilon == 0:
+            inside &= False
     weights = pairs[2][inside] if len(pairs) == 3 else None
     row, partner = row[inside], partner[inside]
     delta, squared = delta[inside], squared[inside]
@@ -189,7 +223,8 @@ def _pair_forces(positions, owners, pairs, box, model, kernel, tally):
     if np.any(squared == 0):
         raise ValueError("interacting particles overlap")
     if isinstance(kernel, _MixtureKernel):
-        energy = _lj_force(squared, delta, epsilon[inside], sigma_sq[inside], shift[inside], weights)
+        energy = _lj_force(squared, delta, epsilon[inside], sigma_sq[inside], shift[inside], weights,
+                           cutoff_sq[inside] if model.cutoff_mode == "force_shift" else None)
     else:
         energy = kernel(squared, delta, weights)
     if tally is not None:
@@ -294,12 +329,14 @@ def _langevin_update(bath, mass, count, dt):
 def periodic_lj(positions, velocities, box, *, masses=1., types=None, model=None, dt=0.002,
                 steps=20, workers=1, bonds: HarmonicBonds | None = None, start_step=0,
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
-                thermostat: Langevin | None = None, pressure=False, npt=None, nvt=None, integrator=None):
+                thermostat: Langevin | None = None, pressure=False, npt=None, nvt=None, integrator=None,
+                charges=None, potentials=(), constraints=None):
     """Periodic dynamics with the default energy-shifted Lennard-Jones interaction."""
     model = LennardJones(skin=0.3) if model is None else model
     return periodic_md(positions, velocities, box, masses=masses, types=types, model=model, dt=dt, steps=steps,
                        workers=workers, bonds=bonds, start_step=start_step, angles=angles,
-                       dihedrals=dihedrals, thermostat=thermostat, pressure=pressure, npt=npt, nvt=nvt, integrator=integrator)
+                       dihedrals=dihedrals, thermostat=thermostat, pressure=pressure, npt=npt, nvt=nvt,
+                       integrator=integrator, charges=charges, potentials=potentials, constraints=constraints)
 
 
 def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None, dt=0.002,
@@ -307,7 +344,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
                 extra_potentials=None, thermostat: Langevin | None = None, pressure=False, npt=None,
                 integrator=None, nvt=None, _restart_forces=None, _npt_rates=None, _integrator_state=None,
-                _chain_state=None):
+                _chain_state=None, charges=None, potentials=(), constraints=None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -315,7 +352,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     Optional types are positive integer labels in particle row order.
     Each named function in extra_potentials takes read-only positions and box
     lengths and returns (total potential energy, N by 3 Cartesian forces).
-    IsotropicNPT rescales all box lengths about the origin. With NPT or
+    IsotropicNPT rescales lengths together; AnisotropicNPT controls each
+    length independently. Both rescale positions about the origin. With NPT or
     pressure=True, each callback must also return its six virial components.
     CustomIntegrator supplies fixed-cell initial/final integration hooks and
     JSON state, preserved in each frame for checkpointing.
@@ -323,7 +361,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     """
     x = np.array(positions, dtype=np.float64, copy=True)
     v = np.array(velocities, dtype=np.float64, copy=True)
-    box = np.array(box, dtype=np.float64, copy=True)
+    cell = box if isinstance(box, Cell) else None
+    general_cell = cell is not None and (any(cell.tilts) or not all(cell.periodic))
+    box = np.array(cell.lengths if cell is not None else box, dtype=np.float64, copy=True)
     mass = np.array(masses, dtype=np.float64, copy=True)
     if model is not None and not isinstance(model, (LennardJones, LennardJonesMixture, TabulatedPair)):
         raise ValueError("expected a LennardJones, LennardJonesMixture, or TabulatedPair model")
@@ -341,19 +381,26 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         if types.shape != (len(x),):
             raise ValueError("expected one type per particle")
     types.flags.writeable = False
+    if charges is not None and np.asarray(charges).dtype.kind not in 'fiu':
+        raise ValueError('charges must be finite numbers')
+    charge = np.zeros(len(x)) if charges is None else np.array(charges, dtype=np.float64, copy=True)
+    if charge.shape != (len(x),) or not np.isfinite(charge).all():
+        raise ValueError('expected one finite charge per particle')
+    charge.flags.writeable = False
     if not np.isfinite(x).all() or not np.isfinite(v).all():
         raise ValueError("positions and velocities must be finite")
     if mass.shape not in ((), (len(x),)) or not np.isfinite(mass).all() or np.any(mass <= 0):
         raise ValueError("expected positive finite masses")
     if box.shape != (3,) or not np.isfinite(box).all() or min(box) <= 0:
         raise ValueError("expected three positive finite box lengths")
-    if model is not None and min(box) < 2 * model.cutoff:
+    widths = [h for h, p in zip(cell.face_heights, cell.periodic) if p] if general_cell else list(box)
+    if model is not None and widths and min(widths) < 2 * model.cutoff:
         raise ValueError("expected three finite box lengths at least twice the cutoff")
     if not isfinite(dt) or dt <= 0 or not isinstance(steps, int) or steps < 0:
         raise ValueError("expected a positive finite timestep and nonnegative integer steps")
     if not isinstance(workers, int) or workers < 1:
         raise ValueError("workers must be a positive integer")
-    if model is not None and model.search not in ("auto", "cell"):
+    if model is not None and not general_cell and model.search not in ("auto", "cell"):
         raise ValueError("the array backend uses cell search")
     if bonds is not None:
         indices = np.asarray(bonds.bonds)
@@ -383,26 +430,51 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     if thermostat is not None and not isinstance(thermostat, Langevin):
         raise ValueError("expected a Langevin thermostat")
     if npt is not None and (not isinstance(npt, IsotropicNPT) or thermostat is not None):
-        raise ValueError("supply one IsotropicNPT ensemble or a Langevin thermostat")
+        raise ValueError("supply one IsotropicNPT or AnisotropicNPT ensemble or a Langevin thermostat")
     if nvt is not None and (not isinstance(nvt, NoseHoover) or thermostat is not None or npt is not None):
         raise ValueError("supply one NoseHoover NVT, IsotropicNPT, or Langevin thermostat")
     if npt is not None and not 0 < prod(map(float, box)) < float("inf"):
         raise ValueError("NPT requires a positive finite box volume")
+    if npt is not None and general_cell:
+        raise ValueError('NPT currently requires a fully periodic orthorhombic cell')
+    removed_dof = 0
+    if constraints is not None:
+        from .constraints import Rattle
+        from .array_constraints import _ArrayRattle
+        if not isinstance(constraints,Rattle) or any(p is not None for p in (thermostat,npt,integrator)):
+            raise ValueError('RATTLE supports fixed-cell NVE and Nose-Hoover NVT')
+        removed_dof = len(constraints.bonds)
+        constraint_mass = np.broadcast_to(mass, (len(x),))
+        constraint_cell = cell if general_cell else Cell(box)
+        constraint_solver = _ArrayRattle(constraints,constraint_mass,constraint_cell,dt,range(len(x)))
+        x, _ = constraint_solver.positions(x,x,v)
+        v = constraint_solver.velocities(x,v)
+    from .native import potential_spec
+    potentials = tuple(potentials)
+    for term in potentials:
+        potential_spec(term)
     if integrator is not None:
         if not isinstance(integrator, CustomIntegrator) or thermostat is not None or npt is not None or nvt is not None:
             raise ValueError("supply a CustomIntegrator with exclusive control of time integration")
         integration_state = integrator._initial_json if _integrator_state is None else _integrator_state
     else:
         integration_state = None
-    ensemble = (_IsotropicIntegrator(npt, len(x), dt, _npt_rates, start_step, _chain_state)
+    npt_integrator = _AnisotropicIntegrator if isinstance(npt, AnisotropicNPT) else _IsotropicIntegrator
+    ensemble = (npt_integrator(npt, len(x), dt, _npt_rates, start_step, _chain_state)
                 if npt is not None else
-                _NVTIntegrator(nvt, len(x), dt, _chain_state, start_step) if nvt is not None else None)
+                _NVTIntegrator(nvt, len(x), dt, _chain_state, start_step,
+                               dof=3*len(x)-removed_dof) if nvt is not None else None)
     if _chain_state is not None and ensemble is None:
         raise ValueError("chain state requires NVT or NPT")
     measure_virial = pressure or npt is not None
     settings = RunSettings(box, mass, model, bonds, dt, angles, dihedrals,
                            tuple(name for name, _ in extra_terms), thermostat, npt,
-                           integrator.name if integrator is not None else None, nvt)
+                           integrator.name if integrator is not None else None, nvt, potentials,
+                           cell if general_cell else None, constraints)
+    native_terms = potentials
+    if general_cell:
+        native_terms = tuple(p for p in (model, bonds, angles, dihedrals) if p is not None)+potentials
+    fast_model = model is not None and not general_cell
     mass = mass.reshape(-1, 1)
     if thermostat is not None:
         update_bath = _langevin_update(thermostat, mass, len(x), dt)
@@ -424,19 +496,34 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         return np.array(value, dtype=np.float64, copy=True)
 
     reference = None
-    if model is not None:
+    if fast_model:
         block_size = min(1024, (len(x) + workers - 1) // workers)
-        blocks = [np.arange(i, min(i + block_size, len(x))) for i in range(0, len(x), block_size)]
         kernel = (_MixtureKernel(model, types) if isinstance(model, LennardJonesMixture)
                   else _pair_kernel(model))
+        participating = None
+        if isinstance(kernel,_MixtureKernel):
+            active_types = np.any(kernel.params[:,:,0] != 0,axis=1)
+            if not np.all(active_types):
+                participating = active_types[kernel.rows]
+        elif isinstance(model,LennardJones) and model.epsilon == 0:
+            participating = np.zeros(len(x),dtype=bool)
+        blocks = [np.arange(i, min(i + block_size, len(x))) for i in range(0, len(x), block_size)]
+        if participating is not None:
+            # Keep the original block boundaries and pair accumulation order.
+            blocks = [owners[participating[owners]] for owners in blocks]
         radius = model.cutoff + model.skin
         special = model.special_bonds
+        special_weights = special._weights if special is not None else {}
         if special is not None:
             special._validate_ids(range(len(x)))
-    pool = ThreadPoolExecutor(workers) if model is not None and workers > 1 else nullcontext()
+            if participating is not None:
+                special_weights = {key:value for key,value in special_weights.items()
+                                   if participating[key[0]] and participating[key[1]]}
+    pool = ThreadPoolExecutor(workers) if fast_model and workers > 1 else nullcontext()
     with pool as executor:
         dispatch = executor.map if executor else map
         for step in range(steps + 1):
+            previous_positions = x
             if step and ensemble is not None:
                 x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, tally, start_step + step)
                 if not 0 < prod(map(float, box)) < float("inf") or not np.isfinite(x).all():
@@ -454,8 +541,12 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             elif step:
                 v = v + 0.5 * dt * forces / mass
                 x = x + dt * v
-            rebuild = model is not None and (reference is None or model.skin == 0)
-            if model is not None and not rebuild:
+            if step and constraints is not None:
+                x,v = constraint_solver.positions(previous_positions,x,v)
+            if not np.isfinite(x).all() or not np.isfinite(v).all():
+                raise ValueError("integration produced nonfinite positions or velocities")
+            rebuild = fast_model and (reference is None or model.skin == 0)
+            if fast_model and not rebuild:
                 if npt is None:
                     moved, margin = x - reference, model.skin
                 else:
@@ -464,35 +555,37 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     dilation = box / reference_box
                     moved = x - reference*dilation
                     margin = min(dilation)*radius - model.cutoff
+                if participating is not None:
+                    moved = moved[participating]
                 rebuild = margin <= 0 or np.any(np.einsum("ij,ij->i", moved, moved) > (margin/2)**2)
             if rebuild:
-                bins = _Bins(x, box, radius)
+                bins = _Bins(x, box, radius,participating)
                 candidates = list(dispatch(lambda owners: bins.neighbors(x, owners, radius,
                                                                          half=workers == 1), blocks))
-                if special is not None and special._weights:
-                    candidates = [_weighted_neighbors(owners, pairs, special._weights)
+                if special_weights:
+                    candidates = [_weighted_neighbors(owners, pairs, special_weights)
                                   for owners, pairs in zip(blocks, candidates)]
                 reference, reference_box = x, box
             tally = np.zeros(6) if measure_virial else None
-            if model is None:
+            if not fast_model:
                 forces, energy = np.zeros_like(x), 0.
             elif workers == 1:
                 forces, energy = _half_list_forces(x, blocks, candidates, box, model, kernel, tally)
             else:
                 results = dispatch(lambda args: _block_force(x, *args, box, model, kernel, measure_virial),
                                    zip(blocks, candidates))
-                forces = np.empty_like(x)
+                forces = np.empty_like(x) if participating is None else np.zeros_like(x)
                 energy = 0.
                 for owners, (local, contribution, block_tally) in zip(blocks, results):
                     if measure_virial:
                         tally += block_tally
                     forces[owners] = local
                     energy += contribution
-            if bonds is not None:
+            if bonds is not None and not general_cell:
                 energy += _bond_forces(x, box, bonds, endpoints, forces, tally)
-            if angles is not None:
+            if angles is not None and not general_cell:
                 energy += _angle_forces(x, box, angles, triplets, forces, tally)
-            if dihedrals is not None:
+            if dihedrals is not None and not general_cell:
                 i, j, k, l = quartets
                 arms = (x[i] - x[j], x[k] - x[j], x[l] - x[k])
                 for arm in arms:
@@ -507,6 +600,18 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 energy += torsion_energy.sum()
                 for rows, addition in zip(quartets, additions):
                     np.add.at(forces, rows, np.column_stack(addition))
+            if native_terms:
+                native_cell = cell if general_cell else Cell(box)
+                snapshot = State(range(len(x)), np.broadcast_to(mass[:, 0], (len(x),)), x, v,
+                                 native_cell, step=start_step+step, types=types, charges=charge)
+                result = evaluate(snapshot, native_terms, virial=measure_virial)
+                if result.charges is not None:
+                    charge = np.asarray(result.charges, dtype=float)
+                    charge.flags.writeable = False
+                forces += np.asarray(result.forces)
+                energy += result.energy
+                if measure_virial:
+                    tally += np.asarray(result.virial)
             x.flags.writeable = False
             for name, potential in extra_terms:
                 values = tuple(potential(x.view(), box.view()))
@@ -539,7 +644,14 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             if not np.isfinite(forces).all() or not isfinite(energy):
                 raise ValueError("force or potential energy exceeds the finite range")
             if step and ensemble is not None:
-                v = ensemble.finish(v, box, forces, mass, tally)
+                if constraints is not None:
+                    # Thermostat kinetic energy must use tangent velocities,
+                    # after the RATTLE velocity projection, not the unconstrained kick.
+                    def project_velocity(values):
+                        return constraint_solver.velocities(x,values)
+                    v = ensemble.finish(v, box, forces, mass, tally, project_velocity=project_velocity)
+                else:
+                    v = ensemble.finish(v, box, forces, mass, tally)
             elif step and integrator is not None:
                 next_v, state = integrator.final_integrate(
                     context(start_step + step), json.loads(integration_state))
@@ -547,12 +659,23 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 integration_state = _encode_state(state)
             elif step:
                 v = v + 0.5 * dt * forces / mass
+            constraint_forces = None
+            constraint_tally = np.zeros(6)
+            if constraints is not None:
+                v = constraint_solver.velocities(x,v)
+                constraint_forces, constraint_tally = constraint_solver.forces(x,v,forces)
+                constraint_forces.flags.writeable = False
             kinetic = 0.5 * np.sum(mass * v * v)
-            if not isfinite(kinetic):
-                raise ValueError("kinetic energy exceeds the finite range")
+            if not isfinite(kinetic) or not isfinite(float(energy)+float(kinetic)):
+                raise ValueError("kinetic or total energy exceeds the finite range")
             for array in (x, v, forces):
                 array.flags.writeable = False
-            tensor = _from_moments(tally + _outer_sum(v, mass*v), box) if pressure else None
+            tensor = _from_moments(tally + constraint_tally + _outer_sum(v, mass*v), box) if pressure else None
+            extended = ensemble.energy(float(energy+kinetic), box) if ensemble is not None else None
+            if extended is not None and not isfinite(extended):
+                raise ValueError("extended energy exceeds the finite range")
             yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings,
                         bool(rebuild), types, tensor, ensemble.rates if npt is not None else None,
-                        integration_state, ensemble.chain_state if ensemble is not None else None)
+                        integration_state, ensemble.chain_state if ensemble is not None else None,
+                        extended_energy=extended, charges=charge, removed_dof=removed_dof,
+                        constraint_forces=constraint_forces)

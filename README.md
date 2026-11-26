@@ -2,10 +2,27 @@
 
 MatterWeave is an extensible, pure-Python molecular dynamics engine for
 classical particle systems. A particle can represent an atom or a coarse-grained
-bead. Combine tabulated or Lennard-Jones interactions with harmonic bonds,
-bond angles, and periodic dihedrals, run bonded forces alone, or supply
+bead. Combine pair, electrostatic, bonded, metal and covalent interactions,
+run bonded forces alone, or supply
 [your own position-dependent forces](docs/custom-potential.md). Systems can have open boundaries
-or a rectangular periodic cell.
+or orthorhombic/triclinic cells with independently periodic directions.
+
+Native models now include Coulomb/DSF, direct Ewald and FFT PPPM electrostatics,
+heterogeneous molecular topology, fixed-distance RATTLE constraints, EAM
+alloy/FS metals, and Stillinger-Weber/Tersoff covalent materials and mixtures.
+These models run within MatterWeave, with no LAMMPS runtime dependency.
+[Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
+
+Import existing point-particle LAMMPS data files, including charges, masses,
+triclinic image flags and typed molecular topology, through the native reader.
+[System import and unit conversion](docs/system-import.md) and
+[mesh electrostatics, convergence and timings](docs/mesh-electrostatics.md)
+
+Native CHARMM energy-switched LJ, Urey-Bradley angles, weighted 1-4 terms
+and typed impropers support the imported 2004-atom solvated peptide case.
+Batched molecular constraints accelerate the 1500-molecule water case while
+preserving its completed state and diagnostic values exactly.
+[CHARMM conventions](docs/charmm.md) and [validation and timings](benchmarks/results/constraints-and-charmm/README.md)
 
 Use a [Langevin thermostat](docs/reference.md#langevin-dynamics) to equilibrate
 a system, heat or cool it on a schedule, or couple selected particles to a
@@ -58,6 +75,12 @@ matterweave --input examples/periodic-pair.json --backend numpy \
 matterweave --resume pair.npz --steps 100 --dump continuation.lammpstrj \
   --dump-every 10 > continuation.csv
 ```
+
+For a charged molecule with typed bonds/angles, OPLS torsions, Ewald,
+nonbonded exclusions and fixed-distance constraints, run
+`matterweave --input examples/native-charged-chain.json --temperature --pressure`.
+This is an illustrative reduced-unit model; supply a suitable parameter set
+for the physical system being studied.
 
 Use `python3 -m pip install .` and the default Python backend for a
 standard-library installation. [Run file fields, particle numbering, and how
@@ -164,6 +187,20 @@ reduced the peak total-energy change per particle from 1.45e-4 to 6.80e-5.
 [Energy conservation results](docs/large-systems.md#energy-conservation-over-20-reduced-time-units)
 
 ## Working with the engine
+
+Native [ADP metals and alloys](docs/angular-metals.md) support extended
+setfl files, angular forces and exact restart.
+[Independent-axis NPT](docs/anisotropic-pressure.md) supports separate
+orthorhombic length dynamics, thermostat chains and ramps.
+
+Native [charge equilibration](docs/charge-equilibration.md) supports point
+and shielded models with consistent energy, forces and charge output.
+It works with minimization, dynamics, staged runs and exact restart.
+
+Optional force-shifted LJ and conservative Hermite tables support smoother
+energy-conserving dynamics. Constant-target NVT/NPT can report extended energy.
+MPI fluids now support unequal masses, mixtures and reusable neighbor lists.
+[Numerical conventions, measurements, and reproduction commands](docs/engine-validation.md)
 
 - [Simulate a stretched bond](docs/first-simulation.md) and check your results against the motion of two masses connected by a spring.
 - [Write a potential](docs/custom-potential.md) and check that its forces agree with the derivative of its energy.

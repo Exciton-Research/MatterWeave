@@ -1,0 +1,268 @@
+[
+  {
+    "particles": 64,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 24,
+    "order": 6,
+    "differentiation": "analytic",
+    "cold_seconds": 0.0046867410419508815,
+    "samples_seconds": [
+      0.0014705269713886082,
+      0.0011894830386154354,
+      0.0011825410183519125
+    ],
+    "median_seconds": 0.0011894830386154354
+  },
+  {
+    "particles": 64,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 32,
+    "order": 6,
+    "differentiation": "analytic",
+    "cold_seconds": 0.003954078012611717,
+    "samples_seconds": [
+      0.0019231709884479642,
+      0.001896996982395649,
+      0.0019395690178498626
+    ],
+    "median_seconds": 0.0019231709884479642
+  },
+  {
+    "particles": 64,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 32,
+    "order": 6,
+    "differentiation": "ik",
+    "cold_seconds": 0.00323277001734823,
+    "samples_seconds": [
+      0.0029673909884877503,
+      0.002948164998088032,
+      0.0029693690012209117
+    ],
+    "median_seconds": 0.0029673909884877503
+  },
+  {
+    "particles": 64,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 32,
+    "order": 8,
+    "differentiation": "analytic",
+    "cold_seconds": 0.003180583007633686,
+    "samples_seconds": [
+      0.0019643650157377124,
+      0.0019322289736010134,
+      0.0019318219856359065
+    ],
+    "median_seconds": 0.0019322289736010134
+  },
+  {
+    "particles": 64,
+    "cell": "orthorhombic",
+    "solver": "direct_ewald",
+    "kmax": 9,
+    "cold_seconds": 0.19139967299997807,
+    "samples_seconds": [
+      0.18951883300906047,
+      0.1891288229962811,
+      0.18939667503582314
+    ],
+    "median_seconds": 0.18939667503582314
+  },
+  {
+    "particles": 64,
+    "cell": "triclinic",
+    "solver": "pppm",
+    "mesh": 24,
+    "order": 6,
+    "differentiation": "analytic",
+    "cold_seconds": 0.013027788023464382,
+    "samples_seconds": [
+      0.012343181995674968,
+      0.012229295971337706,
+      0.0123562469962053
+    ],
+    "median_seconds": 0.012343181995674968
+  },
+  {
+    "particles": 64,
+    "cell": "triclinic",
+    "solver": "pppm",
+    "mesh": 32,
+    "order": 6,
+    "differentiation": "analytic",
+    "cold_seconds": 0.014434445998631418,
+    "samples_seconds": [
+      0.013397599977906793,
+      0.012939348991494626,
+      0.012847855978179723
+    ],
+    "median_seconds": 0.012939348991494626
+  },
+  {
+    "particles": 64,
+    "cell": "triclinic",
+    "solver": "pppm",
+    "mesh": 32,
+    "order": 6,
+    "differentiation": "ik",
+    "cold_seconds": 0.013448978017549962,
+    "samples_seconds": [
+      0.013416718982625753,
+      0.013333873997908086,
+      0.013362055993638933
+    ],
+    "median_seconds": 0.013362055993638933
+  },
+  {
+    "particles": 64,
+    "cell": "triclinic",
+    "solver": "pppm",
+    "mesh": 32,
+    "order": 8,
+    "differentiation": "analytic",
+    "cold_seconds": 0.014109114010352641,
+    "samples_seconds": [
+      0.013146860990673304,
+      0.012980066007003188,
+      0.012992000032681972
+    ],
+    "median_seconds": 0.012992000032681972
+  },
+  {
+    "particles": 512,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 48,
+    "order": 6,
+    "differentiation": "analytic",
+    "cold_seconds": 0.01942084397887811,
+    "samples_seconds": [
+      0.008277361979708076,
+      0.008801950956694782,
+      0.008626608992926776
+    ],
+    "median_seconds": 0.008626608992926776
+  },
+  {
+    "particles": 512,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 64,
+    "order": 6,
+    "differentiation": "analytic",
+    "cold_seconds": 0.028712177998386323,
+    "samples_seconds": [
+      0.014714616001583636,
+      0.01442915596999228,
+      0.014235135982744396
+    ],
+    "median_seconds": 0.01442915596999228
+  },
+  {
+    "particles": 512,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 64,
+    "order": 6,
+    "differentiation": "ik",
+    "cold_seconds": 0.026891670015174896,
+    "samples_seconds": [
+      0.02295044402126223,
+      0.022831629030406475,
+      0.022888316016178578
+    ],
+    "median_seconds": 0.022888316016178578
+  },
+  {
+    "particles": 512,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 64,
+    "order": 8,
+    "differentiation": "analytic",
+    "cold_seconds": 0.028177553962450475,
+    "samples_seconds": [
+      0.01620417198864743,
+      0.016002385993488133,
+      0.015865709050558507
+    ],
+    "median_seconds": 0.016002385993488133
+  },
+  {
+    "particles": 512,
+    "cell": "orthorhombic",
+    "solver": "direct_ewald",
+    "kmax": 18,
+    "cold_seconds": 10.422894232964609,
+    "samples_seconds": [
+      10.379882855981123,
+      10.37648266996257,
+      10.398030355980154
+    ],
+    "median_seconds": 10.379882855981123
+  },
+  {
+    "particles": 4096,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 96,
+    "order": 6,
+    "differentiation": "analytic",
+    "cold_seconds": 0.12137647502822801,
+    "samples_seconds": [
+      0.07199127896456048,
+      0.0712644350132905,
+      0.07244974601780996
+    ],
+    "median_seconds": 0.07199127896456048
+  },
+  {
+    "particles": 4096,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 128,
+    "order": 6,
+    "differentiation": "analytic",
+    "cold_seconds": 0.27124824799830094,
+    "samples_seconds": [
+      0.15882941300515085,
+      0.1585515410406515,
+      0.15665564604569227
+    ],
+    "median_seconds": 0.1585515410406515
+  },
+  {
+    "particles": 4096,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 128,
+    "order": 6,
+    "differentiation": "ik",
+    "cold_seconds": 0.2644975720322691,
+    "samples_seconds": [
+      0.2428057039505802,
+      0.2405717380461283,
+      0.24403753998922184
+    ],
+    "median_seconds": 0.2428057039505802
+  },
+  {
+    "particles": 4096,
+    "cell": "orthorhombic",
+    "solver": "pppm",
+    "mesh": 128,
+    "order": 8,
+    "differentiation": "analytic",
+    "cold_seconds": 0.26613167399773374,
+    "samples_seconds": [
+      0.17608976498013362,
+      0.1769166700541973,
+      0.17372313898522407
+    ],
+    "median_seconds": 0.17608976498013362
+  }
+]

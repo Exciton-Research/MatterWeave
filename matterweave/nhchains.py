@@ -51,11 +51,13 @@ class _Chain:
     def __init__(self, count, temperature, masses, state=None):
         self.rates = [0.] * count
         self.accelerations = [0.] + [-temperature/m for m in masses[1:]]
+        self.coordinates = [0.] * count
         if state is not None:
-            if not isinstance(state, dict) or set(state) != {"rates", "accelerations"}:
+            if (not isinstance(state, dict) or not {"rates", "accelerations"} <= set(state)
+                    or set(state) - {"rates", "accelerations", "coordinates"}):
                 raise ValueError("invalid thermostat chain state")
-            for name in ("rates", "accelerations"):
-                values = state[name]
+            for name in ("rates", "accelerations", "coordinates"):
+                values = state.get(name, [0.]*count)
                 if (not isinstance(values, list) or len(values) != count or
                         any(isinstance(v, bool) or not isinstance(v, Real) or not isfinite(v) for v in values)):
                     raise ValueError("expected finite thermostat chain rates and accelerations")
@@ -78,17 +80,23 @@ class _Chain:
             mvv *= factor*factor
             acceleration[0] = (mvv-target)/masses[0]
             for i in range(len(masses)):
+                self.coordinates[i] += h/2*rates[i]
+            for i in range(len(masses)):
                 damping = exp(-h/8 * rates[i+1])
                 if i:
                     acceleration[i] = (masses[i-1]*rates[i-1]**2-temperature)/masses[i]
                 rates[i] = (rates[i]*damping + acceleration[i]*h/4)*damping
         self.rates = rates[:-1]
-        if not all(map(isfinite, self.rates + acceleration)) or not isfinite(scale):
+        if not all(map(isfinite, self.rates + acceleration + self.coordinates)) or not isfinite(scale):
             raise ValueError("thermostat chain exceeds finite range")
         return scale
 
     def state(self):
-        return dict(rates=self.rates[:], accelerations=self.accelerations[:])
+        return dict(rates=self.rates[:], accelerations=self.accelerations[:], coordinates=self.coordinates[:])
+
+    def energy(self, temperature, masses, dof):
+        return (sum(.5*m*r*r for m, r in zip(masses, self.rates)) +
+                temperature*(dof*self.coordinates[0]+sum(self.coordinates[1:])))
 
 
 def _masses(count, temperature, damp, dof):
@@ -100,8 +108,11 @@ def _masses(count, temperature, damp, dof):
 
 
 class _NVTIntegrator:
-    def __init__(self, settings, count, dt, state=None, start_step=0):
-        self.settings, self.dof, self.dt = settings, 3*count, dt
+    def __init__(self, settings, count, dt, state=None, start_step=0, dof=None):
+        self.settings, self.dof, self.dt = settings, 3*count if dof is None else dof, dt
+        if self.dof <= 0:
+            raise ValueError('NVT requires positive unconstrained degrees of freedom')
+        self.step = start_step
         masses = self.masses(start_step)
         if state is not None:
             state = json.loads(state)
@@ -115,6 +126,11 @@ class _NVTIntegrator:
     def masses(self, step):
         return _masses(self.settings.tchain, self.settings.target(step), self.settings.tdamp, self.dof)
 
+    def energy(self, physical, box):
+        if self.settings.final_temperature is not None:
+            return None
+        return physical + self.chain.energy(self.settings.temperature, self.masses(self.step), self.dof)
+
     @property
     def chain_state(self):
         return json.dumps(dict(particle=self.chain.state()), allow_nan=False)
@@ -127,8 +143,10 @@ class _NVTIntegrator:
         v = v*scale + self.dt/2*forces/mass
         return x + self.dt*v, v, box
 
-    def finish(self, v, box, forces, mass, virial):
+    def finish(self, v, box, forces, mass, virial, project_velocity=None):
         v = v + self.dt/2*forces/mass
+        if project_velocity is not None:
+            v = project_velocity(v)
         temperature = self.settings.target(self.step)
         mvv = float((mass*v*v).sum())
         return v*self.chain.advance(mvv, self.dof*temperature, temperature,

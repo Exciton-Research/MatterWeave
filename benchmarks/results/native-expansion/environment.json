@@ -1,0 +1,17 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "lammps": "/tmp/mw-lammps-reference/lammps/lmp",
+  "lammps_version": "Large-scale Atomic/Molecular Massively Parallel Simulator - 22 Jul 2025 - Update 4",
+  "potential_sha256": {
+    "Cu_u3.eam": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+    "CuNi.eam.alloy": "6147066a4d27379a5e48b565a43da19ed4e8c98bb6c3dd5e84517b31df881fd3",
+    "FeP_mm.eam.fs": "40a3fb9afa7da378dbb94a705d4c8143055221c8b1fbbd351a6ca0aa168020dc",
+    "Si.sw": "c6d3a7d26db28ee8e3feaf2f8059607de9a4accb45d9719fcabe59488ecf1cad",
+    "Si.tersoff": "5b55dc7be1569193f468b9f56128a36e67feedd8e145561f61aec4b49a33d723",
+    "GaN.sw": "06ca569a1e74db865af87c5620614057bfe0bd65a16d80ede3f5bcf0c2c28b13",
+    "SiCGe.tersoff": "c2c065fa75d7946f16e0f867de2d77da77e2b5515a9919ce9950bc23e107cd80"
+  },
+  "notes": "Reduced units for molecular trajectories; metal units for static EAM/covalent checks. Independent native kernels; full per-atom masses represented by distinct LAMMPS types."
+}

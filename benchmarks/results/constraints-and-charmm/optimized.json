@@ -1,0 +1,38 @@
+{
+  "particles": 4500,
+  "constraints": 4500,
+  "steps": 10,
+  "setup_seconds": [
+    0.989893566002138,
+    0.9312213610392064,
+    0.9340708900126629
+  ],
+  "samples_seconds": [
+    6.371934273978695,
+    6.369340089033358,
+    6.3865020900266245
+  ],
+  "median_seconds": 6.371934273978695,
+  "median_steps_per_second": 1.56938216403728,
+  "matches_baseline_exactly": true,
+  "max_difference": {
+    "positions": 0.0,
+    "velocities": 0.0,
+    "forces": 0.0,
+    "constraint_forces": 0.0,
+    "pressure": 0.0,
+    "energy": 0.0
+  },
+  "package": "/home/tshi/lammps/matterweave/matterweave/__init__.py",
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "notes": "One worker, one FFT/BLAS thread. Pressure and all completed-step diagnostics enabled.",
+  "code_sha256": {
+    "array_md.py": "3b84c4e38602d99e3e3c24e801ae7b2f5b1d3d2acf5feef4968d7350c39a441b",
+    "array_constraints.py": "8a5c4fd52a01201e25532de5a62082be11fc9911a211264c0a9985b1af65b617",
+    "constraints.py": "bb552ee04c3fdc05bfb3a101259076d6f7384a22bf577b40a24b7bef6e4fc094",
+    "mesh.py": "c783eba2d7095e689e4c23c3be06c350cd219fd535a78a4cf087d69270b09329"
+  },
+  "input_sha256": "13b9e17cdf78bd9907464027f5a68f46cadd8c458b7b6ec44094f99a69c4e656"
+}

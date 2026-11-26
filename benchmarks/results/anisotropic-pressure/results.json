@@ -1,0 +1,92 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "lj",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 1.5987211554602254e-14,
+      "max_velocity": 1.1102230246251565e-14,
+      "max_force": 3.008704396734174e-14,
+      "max_box_length": 0.0,
+      "max_potential_energy": 3.019806626980426e-14,
+      "max_kinetic_energy": 4.405364961712621e-13,
+      "max_pressure_tensor": 2.55351295663786e-15,
+      "box_length_ratios": [
+        0.9902325217036125,
+        1.0030746909975656,
+        1.01775331879909
+      ],
+      "exact_restart": true,
+      "max_extended_energy_drift_per_particle": 7.344638963679984e-08
+    },
+    {
+      "case": "lj-chains",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 1.687538997430238e-14,
+      "max_velocity": 9.325873406851315e-15,
+      "max_force": 4.113376306236205e-14,
+      "max_box_length": 0.0,
+      "max_potential_energy": 1.5987211554602254e-14,
+      "max_kinetic_energy": 2.1316282072803006e-13,
+      "max_pressure_tensor": 9.159339953157541e-16,
+      "box_length_ratios": [
+        0.9902322137741647,
+        1.0030750233472412,
+        1.0177544308097095
+      ],
+      "exact_restart": true,
+      "max_extended_energy_drift_per_particle": 7.642035804167335e-08
+    },
+    {
+      "case": "lj-ramp",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 1.687538997430238e-14,
+      "max_velocity": 6.217248937900877e-15,
+      "max_force": 3.4916514124461173e-14,
+      "max_box_length": 0.0,
+      "max_potential_energy": 1.4210854715202004e-14,
+      "max_kinetic_energy": 2.2737367544323206e-13,
+      "max_pressure_tensor": 8.881784197001252e-16,
+      "box_length_ratios": [
+        0.990742377441722,
+        1.003637040063353,
+        1.0183831740140403
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "nickel-adp",
+      "particles": 256,
+      "frames": 31,
+      "max_position": 2.3092638912203256e-14,
+      "max_velocity": 1.5026868638301494e-13,
+      "max_force": 2.775002450050579e-13,
+      "max_box_length": 0.0,
+      "max_potential_energy": 2.2737367544323206e-12,
+      "max_kinetic_energy": 3.219646771412954e-15,
+      "max_pressure_tensor": 1.465841337200402e-16,
+      "box_length_ratios": [
+        1.0000175504275464,
+        1.0000178190824238,
+        1.000019518529542
+      ],
+      "exact_restart": true,
+      "max_extended_energy_drift_per_particle": 3.6114244927887285e-08
+    }
+  ],
+  "analytic_ideal_gas": {
+    "timesteps": [
+      0.001,
+      0.0005
+    ],
+    "max_acceleration_errors": [
+      1.043266556699507e-06,
+      2.591029317766669e-07
+    ]
+  },
+  "conventions": "LAMMPS fix npt aniso; full 3N temperature; fixedpoint 0 0 0; LJ reduced units or explicit metal conversion."
+}
