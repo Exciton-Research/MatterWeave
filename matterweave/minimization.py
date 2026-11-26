@@ -67,6 +67,8 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
     if not isinstance(settings, MinimizationSettings):
         raise ValueError("expected MinimizationSettings")
     potentials = tuple(potentials)
+    if any(getattr(p,'velocity_dependent',False) for p in potentials):
+        raise ValueError('velocity-dependent contacts require dynamics rather than energy minimization')
     current, norm = _measure(state, potentials)
     if current.charges is not None:
         state = replace(state, charges=current.charges)

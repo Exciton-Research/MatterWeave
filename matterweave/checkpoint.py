@@ -105,7 +105,7 @@ def save_checkpoint(path, frame: Frame):
             metadata["model"].update(style="lennard_jones_mixture" if isinstance(model, LennardJonesMixture)
                                      else "lennard_jones", cutoff_mode=model.cutoff_mode)
     if (settings.potentials or settings.cell is not None or settings.constraints is not None
-            or isinstance(settings.npt, AnisotropicNPT)
+            or isinstance(settings.npt, AnisotropicNPT) or frame.radii is not None
             or (frame.charges is not None and np.any(frame.charges))):
         from .native import potential_spec
         metadata['version'] = 14
@@ -126,6 +126,16 @@ def save_checkpoint(path, frame: Frame):
     if isinstance(settings.npt, AnisotropicNPT):
         metadata['version'] = 16
         metadata['npt']['mode'] = 'aniso'
+    if frame.radii is not None:
+        metadata['version'] = 17
+        metadata['sphere_energy'] = float(frame.potential_energy)
+        for name in ('radii','angular_velocities','torques'):
+            extra_arrays[name] = getattr(frame,name)
+        extra_arrays['integration_forces'] = frame.forces
+        extra_arrays['integration_virial'] = np.asarray(frame.integration_virial)
+        if any(getattr(p,'history',False) for p in settings.potentials):
+            metadata['version'] = 18
+            metadata['contact_history'] = frame.contact_history
     if model is not None and model.special_bonds is not None and model.special_bonds.coul != (1.,1.,1.):
         metadata['special_coul'] = model.special_bonds.coul
     path = Path(path)
@@ -149,7 +159,7 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
-    if type(version) is not int or not 1 <= version <= 16:
+    if type(version) is not int or not 1 <= version <= 18:
         raise ValueError("unsupported MatterWeave checkpoint version")
     if type(metadata.get("step")) is not int or metadata["step"] < 0:
         raise ValueError("checkpoint step must be a nonnegative integer")
@@ -194,6 +204,21 @@ def _validate_frame(frame):
         charges = np.asarray(frame.charges)
         if charges.shape != (n,) or charges.dtype.kind not in 'fiu' or not np.isfinite(charges).all():
             raise ValueError('checkpoint charges must be finite with one entry per particle')
+    if frame.radii is not None:
+        radii = np.asarray(frame.radii)
+        if radii.shape != (n,) or radii.dtype.kind not in 'fiu' or not np.isfinite(radii).all() or np.any(radii <= 0):
+            raise ValueError('checkpoint sphere radii must be finite and positive')
+        for name in ('angular_velocities','torques'):
+            values = np.asarray(getattr(frame,name))
+            if values.shape != (n,3) or values.dtype.kind not in 'fiu' or not np.isfinite(values).all():
+                raise ValueError(f'checkpoint {name} must be finite with one vector per sphere')
+        if (not isfinite(frame.rotational_kinetic_energy) or frame.rotational_kinetic_energy < 0
+                or frame.integration_virial is None or len(frame.integration_virial) != 6
+                or not all(map(isfinite,frame.integration_virial))):
+            raise ValueError('checkpoint sphere kinetic energy or integration virial is invalid')
+        from .core import State
+        State(range(n),np.broadcast_to(mass,(n,)),frame.positions,frame.velocities,
+              radii=frame.radii,angular_velocities=frame.angular_velocities,contact_history=frame.contact_history)
 
 
 def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None,
@@ -284,7 +309,13 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
                              _chain_state=json.dumps(metadata["chain_state"]) if "chain_state" in metadata else None,
                              _integrator_state=integration_state,
                              types=archive["types"] if version >= 6 else None, thermostat=thermostat,
-                             _restart_forces=archive["integration_forces"] if thermostat is not None else None,
+                             _restart_forces=archive["integration_forces"] if thermostat is not None or version >= 17 else None,
+                             radii=archive['radii'] if version >= 17 else None,
+                             angular_velocities=archive['angular_velocities'] if version >= 17 else None,
+                             _restart_torques=archive['torques'] if version >= 17 else None,
+                             _restart_virial=archive['integration_virial'] if version >= 17 else None,
+                             _restart_energy=metadata['sphere_energy'] if version >= 17 else None,
+                             contact_history=metadata['contact_history'] if version >= 18 else (),
                              charges=archive['charges'] if version >= 14 else None,
                              potentials=tuple(potential_from_spec(p) for p in terms),
                              constraints=Rattle(**metadata['constraints']) if metadata.get('constraints') else None)

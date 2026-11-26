@@ -18,11 +18,16 @@ def write_dump_frame(stream, state, forces, box):
             stream.write(f"0 {length:.17g}\n")
     charges = getattr(state, 'charges', None)
     charged = charges is not None and any(charges)
-    stream.write("ITEM: ATOMS id type xu yu zu vx vy vz fx fy fz" + (' q' if charged else '') + '\n')
+    radii = getattr(state,'radii',None)
+    spin = getattr(state,'angular_velocities',None)
+    stream.write("ITEM: ATOMS id type xu yu zu vx vy vz fx fy fz" + (' q' if charged else '') +
+                 (' radius omegax omegay omegaz' if radii is not None else '') + '\n')
     types = state.types if state.types is not None else (1,) * len(forces)
     rows = zip(types, state.positions, state.velocities, forces, strict=True)
     for atom_id, (atom_type, x, v, f) in enumerate(rows, 1):
         values = " ".join(format(value, ".17g") for value in (*x, *v, *f))
         suffix = f' {charges[atom_id-1]:.17g}' if charged else ''
+        if radii is not None:
+            suffix += ' '+' '.join(format(v,'.17g') for v in (radii[atom_id-1],*spin[atom_id-1]))
         stream.write(f"{atom_id} {atom_type} {values}{suffix}\n")
     stream.flush()

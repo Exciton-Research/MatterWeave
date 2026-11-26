@@ -332,6 +332,14 @@ object. Their defaults are 1 to preserve existing simulations. Every chain
 length and substep count must be a positive integer. Checkpoints retain all
 chain rates and accelerations. [Numerical conventions](reference.md#nose-hoover-chains-and-fixed-volume-nvt)
 
+## Rotating spheres and granular contacts
+
+Supply positive per-particle `radii` and optional `angular_velocities`.
+Native potential style `granular` supports Hooke/Hertz contact, damping,
+friction and tangential history. Sphere runs support fixed-cell NVE,
+rotation output, imported LAMMPS sphere data, protocols and exact restart.
+[Complete input and contact conventions](sphere-contacts.md)
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

@@ -125,6 +125,9 @@ class State:
     types: tuple[int, ...] | None = None
     charges: tuple[float, ...] | None = None
     removed_dof: int = 0
+    radii: tuple[float, ...] | None = None
+    angular_velocities: tuple[Vector, ...] | None = None
+    contact_history: tuple = ()
 
     def __post_init__(self):
         for name in ("ids", "masses"):
@@ -132,6 +135,7 @@ class State:
         for name in ("positions", "velocities"):
             object.__setattr__(self, name, tuple(map(vector, getattr(self, name))))
         n = len(self.ids)
+        id_set = set(self.ids)
         types = (1,) * n if self.types is None else tuple(map(particle_type, self.types))
         if len(types) != n:
             raise ValueError("expected one type per particle")
@@ -140,23 +144,61 @@ class State:
         if len(charges) != n or any(isinstance(q, bool) or not isfinite(q) for q in charges):
             raise ValueError("expected one finite charge per particle")
         object.__setattr__(self, "charges", tuple(map(float, charges)))
+        if self.radii is None:
+            if self.angular_velocities is not None:
+                raise ValueError('angular velocities require finite-size sphere radii')
+        else:
+            radii = tuple(self.radii)
+            if len(radii) != n or any(isinstance(r,bool) or not isfinite(r) or r <= 0 for r in radii):
+                raise ValueError('sphere radii must be finite and positive with one value per particle')
+            omega = ((0.,0.,0.),)*n if self.angular_velocities is None else tuple(map(vector,self.angular_velocities))
+            if len(omega) != n:
+                raise ValueError('expected one angular velocity per sphere')
+            object.__setattr__(self,'radii',tuple(map(float,radii)))
+            object.__setattr__(self,'angular_velocities',omega)
+        history,seen = [],set()
+        for row in self.contact_history:
+            row = tuple(row)
+            if (self.radii is None or len(row) != 6 or any(type(v) is not int for v in row[:3])
+                    or row[0] < 0 or row[1] >= row[2] or row[1] not in id_set or row[2] not in id_set
+                    or row[:3] in seen):
+                raise ValueError('contact history needs distinct model index, ordered particle IDs and a finite shear vector')
+            seen.add(row[:3])
+            history.append(row[:3]+vector(row[3:]))
+        object.__setattr__(self,'contact_history',tuple(sorted(history)))
         if type(self.removed_dof) is not int or not 0 <= self.removed_dof <= 3*n:
             raise ValueError('removed_dof must be an integer between zero and 3N')
-        if not n or len(set(self.ids)) != n or not all(isinstance(i, int) for i in self.ids):
+        if not n or len(id_set) != n or not all(isinstance(i, int) for i in self.ids):
             raise ValueError("particle IDs must be unique integers")
         if any(len(a) != n for a in (self.positions, self.velocities, self.masses)):
             raise ValueError("each particle needs a mass, position and velocity")
         if not all(isfinite(m) and m > 0 for m in self.masses):
             raise ValueError("masses must be finite and positive")
+        if self.radii is not None and any(not isfinite(i) or i <= 0 for i in self.moments_of_inertia):
+            raise ValueError('sphere moments of inertia must be finite and positive')
 
     def displacement(self, i, j):
         delta = tuple(a - b for a, b in zip(self.positions[i], self.positions[j]))
         return self.cell.minimum_image(delta) if self.cell else delta
 
     @property
-    def kinetic_energy(self):
+    def translational_kinetic_energy(self):
         return sum(0.5 * m * sum(x*x for x in v)
                    for m, v in zip(self.masses, self.velocities))
+
+    @property
+    def moments_of_inertia(self):
+        return None if self.radii is None else tuple(.4*m*r*r for m,r in zip(self.masses,self.radii))
+
+    @property
+    def rotational_kinetic_energy(self):
+        return 0. if self.radii is None else sum(.5*i*sum(w*w for w in omega)
+            for i,omega in zip(self.moments_of_inertia,self.angular_velocities))
+
+    @property
+    def kinetic_energy(self):
+        trans = self.translational_kinetic_energy
+        return trans if self.radii is None else trans+self.rotational_kinetic_energy
 
 
 @dataclass(frozen=True)
@@ -165,6 +207,8 @@ class Evaluation:
     forces: tuple[Vector, ...]
     virial: tuple[float, ...] | None = None
     charges: tuple[float, ...] | None = None
+    torques: tuple[Vector, ...] | None = None
+    contact_history: tuple | None = None
 
 
 def kinetic_temperature(frame, *, extra_dof=0):
@@ -177,16 +221,24 @@ def kinetic_temperature(frame, *, extra_dof=0):
     if type(extra_dof) is not int or not 0 <= extra_dof <= dof:
         raise ValueError("removed degrees of freedom must be an integer between 0 and 3N")
     dof -= extra_dof
-    return frame.kinetic_energy / (0.5*dof) if dof else 0.
+    kinetic = getattr(frame,'translational_kinetic_energy',frame.kinetic_energy)
+    return kinetic / (0.5*dof) if dof else 0.
 
 
 class Potential(Protocol):
     def evaluate(self, state: State) -> Evaluation: ...
 
 
-def evaluate(state: State, potentials: Sequence[Potential], *, virial=False) -> Evaluation:
+def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, contact_dt=0.) -> Evaluation:
     """Sum contributions in particle storage order."""
     potentials = tuple(potentials)
+    if isinstance(contact_dt,bool) or not isfinite(contact_dt) or contact_dt < 0:
+        raise ValueError('contact history time increment must be finite and nonnegative')
+    histories = [p for p in potentials if getattr(p,'history',False)]
+    if any(row[0] >= len(histories) for row in state.contact_history):
+        raise ValueError('contact history requires the original ordered history contact models')
+    contact_history = [] if histories else None
+    contact_index = 0
     providers = [p for p in potentials if getattr(p, 'equilibrates_charges', False)]
     if len(providers) > 1:
         raise ValueError('only one charge equilibration model may be used')
@@ -197,10 +249,15 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False) -> 
         state = replace(state, charges=provider.equilibrate(state))
         charges = state.charges
     forces = [[0., 0., 0.] for _ in state.ids]
+    torques = [[0.,0.,0.] for _ in state.ids] if state.radii is not None else None
     energy = 0.
     tally = [0.]*6 if virial else None
     for potential in potentials:
-        if potential is provider:
+        if getattr(potential,'history',False):
+            term = potential.evaluate_contact(state,dt=contact_dt,index=contact_index,virial=virial)
+            contact_history.extend(term.contact_history)
+            contact_index += 1
+        elif potential is provider:
             term = provider.evaluate_equilibrated(state, virial=virial)
         elif virial and hasattr(potential, "evaluate_with_virial"):
             term = potential.evaluate_with_virial(state)
@@ -215,12 +272,20 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False) -> 
         if len(term.forces) != len(forces) or not isfinite(term.energy):
             raise ValueError("invalid potential evaluation")
         energy += term.energy
+        if term.torques is not None:
+            if torques is None or len(term.torques) != len(torques):
+                raise ValueError('torques require finite-size spheres with one torque per particle')
+            for total,addition in zip(torques,term.torques):
+                for axis,value in enumerate(vector(addition)):
+                    total[axis] += value
         for total, addition in zip(forces, term.forces):
             for axis, value in enumerate(vector(addition)):
                 total[axis] += value
     if not isfinite(energy) or (tally is not None and not all(map(isfinite, tally))):
         raise ValueError("total energy or virial exceeds the finite range")
-    return Evaluation(energy, tuple(map(vector, forces)), tuple(tally) if virial else None, charges)
+    return Evaluation(energy, tuple(map(vector, forces)), tuple(tally) if virial else None, charges,
+                      tuple(map(vector,torques)) if torques is not None else None,
+                      tuple(sorted(contact_history)) if contact_history is not None else None)
 
 
 def _advance(values, rates, dt):
@@ -233,8 +298,18 @@ def _kick(state, forces, dt):
     return _advance(state.velocities, accelerations, dt)
 
 
+def _spin_kick(state, torques, dt):
+    if state.radii is None:
+        return None
+    inertias = state.moments_of_inertia
+    if any(not isfinite(i) or i <= 0 for i in inertias):
+        raise ValueError('sphere moment of inertia exceeds the finite positive range')
+    return _advance(state.angular_velocities,(tuple(t/i for t in row) for row,i in zip(torques,inertias)),dt)
+
+
 def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, steps: int, *,
-                    thermostat: Langevin | None = None, virial=False, constraints=None):
+                    thermostat: Langevin | None = None, virial=False, constraints=None,
+                    _restart_evaluation=None):
     """Yield (state, evaluation) at step zero and each complete timestep.
 
     Potentials supply conservative forces. With a Langevin bath the evaluation
@@ -243,6 +318,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     if not isfinite(dt) or dt <= 0 or not isinstance(steps, int) or steps < 0:
         raise ValueError("expected a positive finite timestep and nonnegative integer steps")
     potentials = tuple(potentials)
+    if state.radii is not None and (thermostat is not None or constraints is not None):
+        raise ValueError('sphere dynamics currently supports fixed-cell NVE without RATTLE or Langevin')
     if constraints is not None:
         from .constraints import Rattle
         if not isinstance(constraints, Rattle) or thermostat is not None:
@@ -257,18 +334,29 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         raise ValueError("Langevin requires a nonnegative integer starting step")
     rows = thermostat._rows(state.ids) if thermostat is not None else ()
 
-    def evaluate_step(current):
+    def evaluate_step(current,contact_dt=0.):
         if not isfinite(current.kinetic_energy):
             raise ValueError("kinetic energy exceeds the finite range")
-        result = evaluate(current, potentials, virial=virial)
+        result = evaluate(current, potentials, virial=virial,contact_dt=contact_dt)
         if thermostat is not None:
             return Evaluation(result.energy, thermostat._forces(current, result.forces, dt, rows),
-                              result.virial, result.charges)
+                              result.virial, result.charges, result.torques,result.contact_history)
         return result
 
-    result = evaluate_step(state)
+    result = evaluate_step(state) if _restart_evaluation is None else _restart_evaluation
+    if _restart_evaluation is not None:
+        if (not isinstance(result,Evaluation) or not isfinite(result.energy)
+                or len(result.forces) != len(state.ids)
+                or (state.radii is not None and (result.torques is None or len(result.torques) != len(state.ids)))
+                or (virial and (result.virial is None or len(result.virial) != 6 or not all(map(isfinite,result.virial))))):
+            raise ValueError('invalid saved integration evaluation')
+        for rows in (result.forces,result.torques or ()):
+            for row in rows:
+                vector(row)
     if result.charges is not None:
         state = replace(state, charges=result.charges)
+    if result.contact_history is not None:
+        state = replace(state,contact_history=result.contact_history)
     def reported(current, result):
         if constraints is None:
             return result
@@ -276,7 +364,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
                                       current.masses, current.cell, current.ids)
         return Evaluation(result.energy, result.forces,
                           tuple(a+b for a,b in zip(result.virial,tally)) if virial else None,
-                          result.charges)
+                          result.charges, result.torques,result.contact_history)
     if not isfinite(result.energy+state.kinetic_energy):
         raise ValueError("total energy exceeds the finite range")
     yield state, reported(state, result)
@@ -284,14 +372,18 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         previous = state.positions
         half = _kick(state, result.forces, dt / 2)
         state = replace(state, positions=_advance(state.positions, half, dt),
-                        velocities=half, step=state.step + 1)
+                        velocities=half, step=state.step + 1,
+                        angular_velocities=_spin_kick(state,result.torques,dt/2))
         if constraints is not None:
             x,v = constraints.positions(previous,state.positions,state.velocities,state.masses,state.cell,dt,state.ids)
             state = replace(state, positions=x, velocities=v)
-        result = evaluate_step(state)
+        result = evaluate_step(state,contact_dt=dt)
         if result.charges is not None:
             state = replace(state, charges=result.charges)
-        state = replace(state, velocities=_kick(state, result.forces, dt / 2))
+        if result.contact_history is not None:
+            state = replace(state,contact_history=result.contact_history)
+        state = replace(state, velocities=_kick(state, result.forces, dt / 2),
+                        angular_velocities=_spin_kick(state,result.torques,dt/2))
         if constraints is not None:
             state = replace(state, velocities=constraints.velocities(state.positions,state.velocities,
                             state.masses,state.cell,dt,state.ids))

@@ -97,6 +97,7 @@ def _frames(args, run):
             raise ValueError('the NumPy backend requires a box')
         frames = periodic_md(state.positions, state.velocities, state.cell, **models,
                              masses=state.masses, types=state.types, charges=state.charges, dt=args.dt, steps=args.steps, workers=args.workers,
+                             radii=state.radii,angular_velocities=state.angular_velocities,
                              thermostat=thermostat, pressure=args.pressure, npt=run.npt if run else None,
                              nvt=run.nvt if run else None, constraints=run.constraints if run else None)
     with closing(frames):
@@ -191,7 +192,8 @@ def _write_run(args, run):
                     if varying_box:
                         masses = state.settings.masses
                         total_mass = float(masses.sum()) if masses.ndim else float(masses)*len(state.positions)
-                    print("step,potential,kinetic,total" + (",temperature" if args.temperature else "")
+                    print("step,potential,kinetic,total" + (",rotational_kinetic" if getattr(state,'radii',None) is not None else '')
+                          + (",temperature" if args.temperature else "")
                           + (",pressure,pxx,pyy,pzz,pxy,pxz,pyz" if args.pressure else "")
                           + (",volume,density" if varying_box else "")
                           + (",extended_energy" if args.extended_energy else "")
@@ -206,6 +208,8 @@ def _write_run(args, run):
                     saved_step = state.step
                 kinetic = state.kinetic_energy
                 row = f"{state.step},{potential:.12g},{kinetic:.12g},{potential+kinetic:.12g}"
+                if getattr(state,'radii',None) is not None:
+                    row += f',{state.rotational_kinetic_energy:.12g}'
                 if args.temperature:
                     row += f",{kinetic_temperature(state):.12g}"
                 if tensor is not None:

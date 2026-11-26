@@ -1,0 +1,130 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_version": "Large-scale Atomic/Molecular Massively Parallel Simulator - 22 Jul 2025 - Update 4",
+  "comparisons": [
+    {
+      "case": "hooke-impact",
+      "particles": 2,
+      "frames": 401,
+      "max_position": 0.0,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 7.105427357601002e-15,
+      "max_angular_velocity": 5.551115123125783e-17,
+      "max_torque": 8.326672684688674e-17,
+      "max_total_kinetic_energy": 5.551115123125783e-17,
+      "max_pressure_tensor": 1.3877787807814457e-17,
+      "peak_remembered_contacts": 0,
+      "exact_restart": true,
+      "native_seconds": 0.03141307400073856
+    },
+    {
+      "case": "hooke-dense",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.6653345369377348e-15,
+      "max_force": 8.242295734817162e-13,
+      "max_angular_velocity": 1.1102230246251565e-15,
+      "max_torque": 9.50350909079134e-14,
+      "max_total_kinetic_energy": 1.4210854715202004e-14,
+      "max_pressure_tensor": 1.7053025658242404e-13,
+      "peak_remembered_contacts": 0,
+      "exact_restart": true,
+      "native_seconds": 0.556140924920328
+    },
+    {
+      "case": "hooke-history-impact",
+      "particles": 2,
+      "frames": 401,
+      "max_position": 0.0,
+      "max_velocity": 5.551115123125783e-17,
+      "max_force": 7.105427357601002e-15,
+      "max_angular_velocity": 1.1102230246251565e-16,
+      "max_torque": 6.661338147750939e-16,
+      "max_total_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure_tensor": 1.3877787807814457e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true,
+      "native_seconds": 0.03834022406954318
+    },
+    {
+      "case": "hooke-history-dense",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 5.551115123125783e-17,
+      "max_velocity": 1.3322676295501878e-15,
+      "max_force": 6.377121053446899e-13,
+      "max_angular_velocity": 2.609024107869118e-15,
+      "max_torque": 9.103828801926284e-14,
+      "max_total_kinetic_energy": 2.4868995751603507e-14,
+      "max_pressure_tensor": 1.2789769243681803e-13,
+      "peak_remembered_contacts": 170,
+      "exact_restart": true,
+      "native_seconds": 0.6802237199153751
+    },
+    {
+      "case": "hertz-history-impact",
+      "particles": 2,
+      "frames": 401,
+      "max_position": 0.0,
+      "max_velocity": 1.196959198423997e-16,
+      "max_force": 2.6645352591003757e-15,
+      "max_angular_velocity": 5.551115123125783e-17,
+      "max_torque": 2.220446049250313e-16,
+      "max_total_kinetic_energy": 1.1102230246251565e-16,
+      "max_pressure_tensor": 5.204170427930421e-18,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true,
+      "native_seconds": 0.06244689098093659
+    },
+    {
+      "case": "hertz-history-dense",
+      "particles": 64,
+      "frames": 81,
+      "max_position": 2.7755575615628914e-17,
+      "max_velocity": 2.7755575615628914e-16,
+      "max_force": 1.8118839761882555e-13,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 3.816391647148976e-15,
+      "max_total_kinetic_energy": 1.3322676295501878e-15,
+      "max_pressure_tensor": 1.4210854715202004e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true,
+      "native_seconds": 0.6751976899104193
+    }
+  ],
+  "analytic": {
+    "restitution_exact": 0.8795349334232592,
+    "restitution": [
+      {
+        "dt": 0.0002,
+        "measured": 0.8796276999259725,
+        "error": 9.27665027132818e-05
+      },
+      {
+        "dt": 0.0001,
+        "measured": 0.8795476614557657,
+        "error": 1.2728032506514886e-05
+      },
+      {
+        "dt": 5e-05,
+        "measured": 0.8795518426223707,
+        "error": 1.690919911156996e-05
+      },
+      {
+        "dt": 2.5e-05,
+        "measured": 0.8795539233135701,
+        "error": 1.8989890310905366e-05
+      },
+      {
+        "dt": 1.25e-05,
+        "measured": 0.879543984384884,
+        "error": 9.050961624845755e-06
+      }
+    ],
+    "hertz_force_error": 6.661338147750939e-16,
+    "hertz_energy_error": 5.551115123125783e-17
+  },
+  "conventions": "LJ reduced units; solid sphere inertia 2/5*m*R^2; radius lever arms; native elastic energy is diagnostic, classic LAMMPS reports zero pair energy."
+}

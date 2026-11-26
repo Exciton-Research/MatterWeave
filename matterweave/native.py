@@ -12,6 +12,7 @@ from .qeq import ChargeEquilibration
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
+from .granular import GranularContact
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
@@ -21,6 +22,7 @@ from .special_bonds import SpecialBonds
 
 
 STYLES = {
+    'granular': GranularContact,
     'qeq': ChargeEquilibration,
     'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
     'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,

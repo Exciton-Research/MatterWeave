@@ -7,10 +7,12 @@ All names below are available directly from `matterweave`.
 | `State(ids, masses, positions, velocities, cell=None, step=0, types=None, charges=None, removed_dof=0)` | Immutable snapshot. Supply one unique integer ID, positive finite mass, Cartesian position, and Cartesian velocity per particle. Each vector has three finite components. Charges default to zero. |
 | `Cell(lengths, tilts=(0,0,0), periodic=(True,True,True))` | Orthorhombic or restricted triclinic cell with positive side lengths and independently periodic lattice directions. Omit the cell for open boundaries. |
 | `state.displacement(i, j)` | Position at storage index `i` minus position at index `j`, with the minimum image applied when a cell is present. `cell.minimum_image(delta)` applies the same operation to a displacement vector. |
-| `state.kinetic_energy` | Total kinetic energy, the sum of one half mass times speed squared. |
-| `kinetic_temperature(frame, extra_dof=0)` | Whole-system translational temperature `2*K/(3*N-removed_dof-extra_dof)` for a serial State or NumPy Frame. Constraints set `removed_dof` automatically. Returns zero for zero degrees of freedom. |
-| `Potential` | Protocol for a position-dependent term implementing `evaluate(state)`. Custom terms can satisfy it directly. |
-| `Evaluation(energy, forces, virial=None, charges=None)` | Total potential energy and one Cartesian force per particle in storage order. Optional six-component virial and equilibrated charges; charges are `None` for fixed-charge models. |
+| `state.kinetic_energy` | Translational kinetic energy plus solid-sphere rotational energy when radii are present. Both components are available separately. |
+| `kinetic_temperature(frame, extra_dof=0)` | Translational temperature `2*K_trans/(3*N-removed_dof-extra_dof)` for a State or Frame, excluding spin. Constraints set `removed_dof` automatically. Returns zero for zero degrees of freedom. |
+| `Potential` | Protocol for a term implementing `evaluate(state)`. Conservative custom terms and native velocity-dependent contacts can satisfy it. |
+| `Evaluation(energy, forces, virial=None, charges=None, torques=None, contact_history=None)` | Energy and forces, optional six-component virial, equilibrated charges, sphere torques and contact memory. |
+| `State(..., radii=None, angular_velocities=None, contact_history=())` | Optional finite-size solid spheres with spin, inertia and separate translational/rotational energies. [Sphere conventions](sphere-contacts.md) |
+| `GranularContact(...)` | Hooke/Hertz normal contacts, mass-weighted damping, Coulomb friction and optional shear history. [Parameters](sphere-contacts.md) |
 | `ChargeEquilibration(coefficients, ...)` | Point or shielded variable charges with atomic self energy and matched pair forces. [Parameters and charge constraints](charge-equilibration.md) |
 | `ADP.from_file(path, type_elements=())` | Extended setfl angular-dependent metal/alloy potentials, including explicit excluded types. [Conventions](angular-metals.md) |
 | `AnisotropicNPT(temperature, pressure, tdamp, pdamp, ...)` | Independent x/y/z box lengths under a common pressure, with chains and ramps. [Equations and scope](anisotropic-pressure.md) |

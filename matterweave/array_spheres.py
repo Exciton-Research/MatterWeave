@@ -1,0 +1,68 @@
+"""Array snapshots for native sphere integration, sharing the scalar force engine."""
+
+from math import isfinite
+
+import numpy as np
+
+from .core import Cell, Evaluation, State, velocity_verlet
+from .native import potential_spec
+from .potentials import LennardJones, LennardJonesMixture, TabulatedPair
+from .pressure import pressure_tensor
+
+
+def _readonly(values):
+    result = np.array(values,dtype=float,copy=True)
+    result.flags.writeable = False
+    return result
+
+
+def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers,bonds,angles,
+                  dihedrals,start_step,charges,potentials,radii,angular_velocities,pressure,
+                  restart_forces=None,restart_torques=None,restart_virial=None,restart_energy=None,contact_history=()):
+    from .array_md import Frame,RunSettings
+    if type(workers) is not int or workers < 1 or type(start_step) is not int or start_step < 0:
+        raise ValueError('sphere dynamics requires positive integer workers and a nonnegative integer start_step')
+    if model is not None and not isinstance(model,(LennardJones,LennardJonesMixture,TabulatedPair)):
+        raise ValueError('expected an LJ or tabulated primary pair model')
+    if radii is None:
+        raise ValueError('angular velocities require sphere radii')
+    for name,values in (('masses',masses),('radii',radii),('positions',positions),('velocities',velocities)):
+        if np.asarray(values).dtype.kind not in 'fiu':
+            raise ValueError(f'sphere {name} requires finite numbers')
+    if angular_velocities is not None and np.asarray(angular_velocities).dtype.kind not in 'fiu':
+        raise ValueError('sphere angular velocities require finite numbers')
+    mass = _readonly(masses)
+    n = len(positions)
+    if mass.shape not in ((),(n,)):
+        raise ValueError('sphere masses must be a scalar or one mass per particle')
+    cell = box if isinstance(box,Cell) else Cell(box)
+    state = State(range(n),np.broadcast_to(mass,(n,)),positions,velocities,cell,
+        step=start_step,types=types,charges=charges,radii=radii,angular_velocities=angular_velocities,
+        contact_history=contact_history)
+    potentials = tuple(potentials)
+    terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
+    for potential in terms:
+        potential_spec(potential)
+    saved = None
+    cached = (restart_forces,restart_torques,restart_virial,restart_energy)
+    if any(v is not None for v in cached):
+        if any(v is None for v in cached):
+            raise ValueError('sphere restart requires saved forces, torques, virial and energy')
+        saved = Evaluation(float(restart_energy),tuple(map(tuple,restart_forces)),tuple(restart_virial),
+                           state.charges,tuple(map(tuple,restart_torques)))
+    lengths = _readonly(cell.lengths)
+    settings = RunSettings(lengths,mass,model,bonds,dt,angles=angles,dihedrals=dihedrals,
+        potentials=potentials,cell=cell if any(cell.tilts) or not all(cell.periodic) else None)
+    radius = _readonly(state.radii)
+    labels = np.array(state.types,dtype=np.int64)
+    labels.flags.writeable = False
+    for state,result in velocity_verlet(state,terms,dt,steps,virial=True,_restart_evaluation=saved):
+        rotation = state.rotational_kinetic_energy
+        if not isfinite(rotation):
+            raise ValueError('rotational kinetic energy exceeds the finite range')
+        yield Frame(state.step,_readonly(state.positions),_readonly(state.velocities),_readonly(result.forces),
+            result.energy,state.kinetic_energy,settings=settings,types=labels,
+            pressure_tensor=pressure_tensor(state,result) if pressure else None,
+            charges=_readonly(state.charges),radii=radius,angular_velocities=_readonly(state.angular_velocities),
+            torques=_readonly(result.torques),rotational_kinetic_energy=rotation,integration_virial=result.virial,
+            contact_history=state.contact_history)

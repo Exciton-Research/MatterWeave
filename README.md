@@ -188,6 +188,10 @@ reduced the peak total-energy change per particle from 1.45e-4 to 6.80e-5.
 
 ## Working with the engine
 
+Native [rotating spheres and granular contacts](docs/sphere-contacts.md)
+support Hooke/Hertz forces, damping, friction, shear history, sphere system
+import, spin output and exact damped restart.
+
 Native [ADP metals and alloys](docs/angular-metals.md) support extended
 setfl files, angular forces and exact restart.
 [Independent-axis NPT](docs/anisotropic-pressure.md) supports separate

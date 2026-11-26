@@ -24,6 +24,7 @@ files are not yet supported.
 | Metals | `EAM` / `eam`: DYNAMO funcfl, setfl alloy and Finnis-Sinclair files; `ADP` / `adp`: extended setfl angular-dependent alloys, [conventions](angular-metals.md) |
 | Covalent materials | `StillingerWeber` / `stillinger_weber`, `Tersoff` / `tersoff`, plus `StillingerWeberMixture` / `stillinger_weber_mixture` and `TersoffMixture` / `tersoff_mixture` |
 | Geometry and constraints | Restricted triclinic cells, independently periodic lattice directions; `Rattle` fixed-distance constraints |
+| Rotating spheres and contacts | `State.radii`, `angular_velocities`; `GranularContact` / `granular`: Hooke/Hertz, damping, friction and persistent shear memory; [conventions and validation](sphere-contacts.md) |
 | Pressure control | `IsotropicNPT`; `AnisotropicNPT` / `npt.mode="aniso"`: independent orthorhombic lengths, chains, ramps and exact restart; [scope](anisotropic-pressure.md) |
 
 Each conservative model supplies analytic Cartesian forces and all six global
@@ -203,7 +204,7 @@ agreement, mixed species, constrained NVT, and exact checkpoint continuation.
 LAMMPS coverage is not complete. Major remaining families include
 reactive models, further charge-equilibration methods and long-range coupling,
 MEAM, machine-learned
-potentials, finite-size rotational/contact particles, shear/deviatoric NPT,
+potentials, aspherical particles, rolling/cohesive contact models, shear/deviatoric NPT,
 additional force-field cross terms and constraints, further system formats,
 and distributed/accelerated kernels for the new physics. This page tracks
 implemented behavior; it is not a claim of compatibility with arbitrary

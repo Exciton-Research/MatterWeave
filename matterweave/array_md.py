@@ -59,6 +59,18 @@ class Frame:
     charges: np.ndarray | None = None
     removed_dof: int = 0
     constraint_forces: np.ndarray | None = None
+    radii: np.ndarray | None = None
+    angular_velocities: np.ndarray | None = None
+    torques: np.ndarray | None = None
+    rotational_kinetic_energy: float = 0.
+    integration_virial: tuple | None = None
+    contact_history: tuple = ()
+
+    @property
+    def translational_kinetic_energy(self):
+        if self.radii is None:
+            return self.kinetic_energy
+        return float(.5*np.sum(self.settings.masses*np.sum(self.velocities*self.velocities,axis=1)))
 
 
 class _Bins:
@@ -344,7 +356,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 angles: HarmonicAngles | None = None, dihedrals: FourierDihedrals | None = None,
                 extra_potentials=None, thermostat: Langevin | None = None, pressure=False, npt=None,
                 integrator=None, nvt=None, _restart_forces=None, _npt_rates=None, _integrator_state=None,
-                _chain_state=None, charges=None, potentials=(), constraints=None):
+                _chain_state=None, charges=None, potentials=(), constraints=None,
+                radii=None, angular_velocities=None, _restart_torques=None,
+                _restart_virial=None, _restart_energy=None,contact_history=()):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -359,6 +373,19 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     JSON state, preserved in each frame for checkpointing.
     Close a partially consumed generator to release its worker pool immediately.
     """
+    if radii is not None or angular_velocities is not None:
+        if any(p is not None for p in (thermostat,npt,nvt,integrator,constraints)) or extra_potentials:
+            raise ValueError('sphere array dynamics supports fixed-cell NVE and registered native potentials')
+        from .array_spheres import sphere_frames
+        yield from sphere_frames(positions,velocities,box,masses=masses,types=types,model=model,
+            dt=dt,steps=steps,workers=workers,bonds=bonds,angles=angles,dihedrals=dihedrals,
+            start_step=start_step,charges=charges,potentials=potentials,radii=radii,
+            angular_velocities=angular_velocities,pressure=pressure,restart_forces=_restart_forces,
+            restart_torques=_restart_torques,restart_virial=_restart_virial,restart_energy=_restart_energy,
+            contact_history=contact_history)
+        return
+    if contact_history or any(v is not None for v in (_restart_torques,_restart_virial,_restart_energy)):
+        raise ValueError('saved sphere integration values require sphere radii')
     x = np.array(positions, dtype=np.float64, copy=True)
     v = np.array(velocities, dtype=np.float64, copy=True)
     cell = box if isinstance(box, Cell) else None

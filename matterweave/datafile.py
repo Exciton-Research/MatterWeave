@@ -1,4 +1,4 @@
-"""Native LAMMPS data-file import for point particles and molecular topology."""
+"""Native LAMMPS data-file import for point particles, spheres and molecular topology."""
 
 from dataclasses import dataclass
 from math import isfinite,pi
@@ -12,7 +12,7 @@ from .core import Cell,State
 _ARITY = {'Bonds':2,'Angles':3,'Dihedrals':4,'Impropers':4}
 _COEFFICIENTS = {'Pair Coeffs','PairIJ Coeffs','Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs'}
 _SECTIONS = set(_ARITY) | _COEFFICIENTS | {'Atoms','Masses','Velocities'}
-_STYLES = {'atomic':5,'charge':6,'molecular':6,'full':7,'bond':6,'angle':6}
+_STYLES = {'atomic':5,'charge':6,'molecular':6,'full':7,'bond':6,'angle':6,'sphere':7}
 
 
 def _integer(value,minimum=1):
@@ -47,9 +47,12 @@ class LammpsData:
 
     def run_fields(self):
         state = self.state
-        return dict(positions=[list(p) for p in state.positions],velocities=[list(v) for v in state.velocities],
+        result = dict(positions=[list(p) for p in state.positions],velocities=[list(v) for v in state.velocities],
                     masses=list(state.masses),types=list(state.types),charges=list(state.charges),box=state.cell.lengths,
                     tilts=state.cell.tilts,periodic=state.cell.periodic)
+        if state.radii is not None:
+            result.update(radii=list(state.radii),angular_velocities=[list(v) for v in state.angular_velocities])
+        return result
 
     def rows(self,kind,types=None):
         """Return zero-based particle rows and an interaction type per row."""
@@ -197,9 +200,10 @@ def _read(path,atom_style,periodic,mass_by_type):
     elif comment_style and atom_style != comment_style[0]:
         raise ValueError('atom_style conflicts with the Atoms section comment')
     if atom_style not in _STYLES:
-        raise ValueError('select supported atom_style: atomic, charge, molecular, full, bond or angle')
+        raise ValueError('select supported atom_style: atomic, charge, molecular, full, bond, angle or sphere')
     expected = _STYLES[atom_style]
     atoms = {}
+    radii,particle_masses = {},{}
     image_sizes = set()
     for row in sections.get('Atoms',[]):
         if len(row) not in (expected,expected+3):
@@ -215,6 +219,12 @@ def _read(path,atom_style,periodic,mass_by_type):
             raise ValueError('atom type exceeds declared type count')
         charged = atom_style in ('full','charge')
         charge = _floats([row[3] if molecular else row[2]])[0] if charged else 0.
+        if atom_style == 'sphere':
+            diameter,density = _floats(row[2:4])
+            if diameter <= 0 or density <= 0:
+                raise ValueError('sphere diameter and density must be positive')
+            radii[pid] = diameter/2
+            particle_masses[pid] = density*pi*diameter**3/6
         x = _floats(row[expected-3:expected])
         images = tuple(_integer(v,-2**63) for v in row[expected:]) if len(row) > expected else (0,0,0)
         if any(image and not p for image,p in zip(images,cell.periodic)):
@@ -239,16 +249,22 @@ def _read(path,atom_style,periodic,mass_by_type):
             raise ValueError('mass overrides must be finite and positive')
         overrides[label] = mass
     masses.update(overrides)
-    if any(row[0] not in masses for row in atoms.values()) or any(m <= 0 for m in masses.values()):
+    if atom_style == 'sphere' and sections.get('Masses'):
+        raise ValueError('sphere data uses per-particle diameter and density rather than a Masses section')
+    if (atom_style != 'sphere' and any(row[0] not in masses for row in atoms.values())) or any(m <= 0 for m in masses.values()):
         raise ValueError('supply positive Masses or mass_by_type for every used atom type')
     velocities = {}
+    angular = {}
     for row in sections.get('Velocities',[]):
-        if len(row) != 4:
-            raise ValueError('velocity rows require an atom ID and three components')
+        if len(row) != (7 if atom_style == 'sphere' else 4):
+            raise ValueError('velocity rows require ID, three velocities and three angular velocities for spheres')
         pid = _integer(row[0])
         if pid not in atoms or pid in velocities:
             raise ValueError('unknown or duplicate velocity atom ID')
-        velocities[pid] = _floats(row[1:])
+        values = _floats(row[1:])
+        velocities[pid] = values[:3]
+        if atom_style == 'sphere':
+            angular[pid] = values[3:]
     if 'Velocities' in sections and len(velocities) != len(atoms):
         raise ValueError('Velocities section must contain every atom')
     topology = {}
@@ -267,12 +283,15 @@ def _read(path,atom_style,periodic,mass_by_type):
         if len(rows) != header.get(kind.lower(),0):
             raise ValueError(f'{kind} count does not match the data header')
         topology[kind] = tuple(rows)
-    if atom_style in ('atomic','charge') and any(topology.values()):
+    if atom_style in ('atomic','charge','sphere') and any(topology.values()):
         raise ValueError('molecular topology requires a molecular atom style')
     coefficients = {name:tuple(sections[name]) for name in _COEFFICIENTS if name in sections}
     ids = tuple(sorted(atoms))
-    state = State(ids,[masses[atoms[i][0]] for i in ids],[atoms[i][2] for i in ids],
+    state = State(ids,[(overrides.get(atoms[i][0],particle_masses[i]) if atom_style == 'sphere' else masses[atoms[i][0]])
+                      for i in ids],[atoms[i][2] for i in ids],
                   [velocities.get(i,(0,0,0)) for i in ids],cell,
-                  types=[atoms[i][0] for i in ids],charges=[atoms[i][1] for i in ids])
+                  types=[atoms[i][0] for i in ids],charges=[atoms[i][1] for i in ids],
+                  radii=[radii[i] for i in ids] if atom_style == 'sphere' else None,
+                  angular_velocities=[angular.get(i,(0.,0.,0.)) for i in ids] if atom_style == 'sphere' else None)
     return LammpsData(state,MappingProxyType(topology),MappingProxyType(coefficients),
                       tuple(atoms[i][3] for i in ids),origin,atom_style)
