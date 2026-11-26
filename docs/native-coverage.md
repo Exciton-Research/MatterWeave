@@ -16,6 +16,7 @@ files are not yet supported.
 | --- | --- |
 | Pair interactions | `LennardJones`, `LennardJonesMixture`, `TabulatedPair`; `Morse` / `morse`, `Buckingham` / `buckingham`, `Yukawa` / `yukawa`, `SoftPair` / `soft` |
 | Charges | `Coulomb` / `coulomb`, with `method` equal to `cut`, `debye`, or `dsf`; `Ewald` / `ewald`; FFT `PPPM` / `pppm` |
+| Polar rigid particles | `DipoleCut` / `dipole_cut`: bare charge-charge, charge-dipole and dipole-dipole forces/torques; `DipoleField` / `dipole_field`: uniform external fields; [body moments and scope](dipoles.md) |
 | Variable charges | `ChargeEquilibration` / `qeq`: native point or shielded charge equilibration, atomic self energy and consistent pair forces; [conventions and validation](charge-equilibration.md) |
 | Bonds | `HarmonicBonds` / `bonds`, `TypedBonds` / `typed_bonds`, `FENEBonds` / `fene_bonds`, `MorseBonds` / `morse_bonds` |
 | Angles | `HarmonicAngles` / `angles`, `TypedAngles` / `typed_angles`, `CosineAngles` / `cosine_angles` |
@@ -207,7 +208,7 @@ gradients and diagonal/shear virials. Execution tests cover serial/NumPy
 agreement, mixed species, constrained NVT, and exact checkpoint continuation.
 
 LAMMPS coverage is not complete. Major remaining families include
-reactive models, further charge-equilibration methods and long-range coupling,
+reactive models, long-range dipolar solvers, further charge-equilibration methods and long-range coupling,
 conventional MEAM/MS-MEAM, machine-learned
 potentials, additional aspherical particle models, rolling/cohesive contact models, selected-axis and coupled pressure control,
 additional force-field cross terms and constraints, further system formats,

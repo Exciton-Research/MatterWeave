@@ -212,6 +212,9 @@ control includes independent lengths, tilts and applied stress, with full
 translation/rotation thermostats and conservative shear work.
 Fixed-cell Langevin dynamics also support rotational drag, thermal noise,
 particle selection, temperature ramps and exact restart.
+Native [dipolar rigid particles](docs/dipoles.md) add charge-dipole and
+dipole-dipole interactions, uniform-field torques, full noncentral virials
+and exact continuation with the existing body integrators.
 
 Native [ADP metals and alloys](docs/angular-metals.md) support extended
 setfl files, angular forces and exact restart.

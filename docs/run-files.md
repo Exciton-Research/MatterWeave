@@ -91,6 +91,12 @@ reports temperature over translation and spin. Ellipsoid NPT supports all
 four pressure modes with a full-body thermostat and center pressure.
 [Conventions, example and validation](ellipsoids.md)
 
+Use `dipole_cut` with `cutoff` and body-coordinate `dipoles` rows
+`[type,mux,muy,muz]` for charge/dipole pair interactions. `dipole_field`
+uses the same rows and a uniform `field` vector. Both require the existing
+quaternion-based body representation, including equal semiaxes for spheres.
+[Polar-fluid example, pressure conventions and validation](dipoles.md)
+
 File-based EAM, SW and Tersoff styles accept a local `file` path relative to
 the run file. For example, `{"style":"eam","file":"CuNi.eam.alloy",
 "format":"setfl","type_elements":[[1,"Cu"],[2,"Ni"]]}` maps particle

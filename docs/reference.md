@@ -13,6 +13,8 @@ All names below are available directly from `matterweave`.
 | `Evaluation(energy, forces, virial=None, charges=None, torques=None, contact_history=None, virial_lower=None)` | Energy and forces, optional six-component virial, equilibrated charges, finite-particle torques and contact memory. `virial_lower` stores yx,zx,zy for noncentral conservative forces; omission assumes a symmetric virial. |
 | `State(..., radii=None, angular_velocities=None, contact_history=())` | Optional finite-size solid spheres with spin, inertia and separate translational/rotational energies. [Sphere conventions](sphere-contacts.md) |
 | `GranularContact(...)` | Hooke/Hertz normal contacts, mass-weighted damping, Coulomb friction and optional shear history. [Parameters](sphere-contacts.md) |
+| `DipoleCut(cutoff, dipoles, dielectric=1., include_charge_charge=True, special_bonds=None)` | Bare electrostatic multipoles with body-fixed moment rows `(type,mux,muy,muz)`, analytic forces/torques and full virials. [Conventions](dipoles.md) |
+| `DipoleField(field, dipoles, particles=None, virial_mode="none")` | Uniform electric-field force, torque and conservative energy for selected rotating bodies. [Conventions](dipoles.md) |
 | `GranularPlane(...)`, `UniformField(...)` | Planar granular confinement and uniform acceleration/force loading with particle selection. [Parameters](walls-fields.md) |
 | `ChargeEquilibration(coefficients, ...)` | Point or shielded variable charges with atomic self energy and matched pair forces. [Parameters and charge constraints](charge-equilibration.md) |
 | `ADP.from_file(path, type_elements=())` | Extended setfl angular-dependent metal/alloy potentials, including explicit excluded types. [Conventions](angular-metals.md) |

@@ -215,7 +215,7 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'class2_lj', 'gayberne'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'class2_lj', 'gayberne', 'dipole_cut'}
     if 'special_bonds' in data:
         spec = data['special_bonds']
         if (not isinstance(spec, dict) or not {'lj', 'coul'} & set(spec)
@@ -239,7 +239,7 @@ def _parse(data):
             if field in ('particles','tangential_stiffness') and value is None:
                 continue
             if field not in ('style', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
-                             'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'virial_mode'):
+                             'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
             if 'special_bonds' in params:
