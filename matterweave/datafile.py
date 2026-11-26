@@ -10,7 +10,9 @@ from .core import Cell,State
 
 
 _ARITY = {'Bonds':2,'Angles':3,'Dihedrals':4,'Impropers':4}
-_COEFFICIENTS = {'Pair Coeffs','PairIJ Coeffs','Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs'}
+_COEFFICIENTS = {'Pair Coeffs','PairIJ Coeffs','Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs',
+    'BondBond Coeffs','BondAngle Coeffs','MiddleBondTorsion Coeffs','EndBondTorsion Coeffs',
+    'AngleTorsion Coeffs','AngleAngleTorsion Coeffs','BondBond13 Coeffs','AngleAngle Coeffs'}
 _SECTIONS = set(_ARITY) | _COEFFICIENTS | {'Atoms','Masses','Velocities'}
 _STYLES = {'atomic':5,'charge':6,'molecular':6,'full':7,'bond':6,'angle':6,'sphere':7}
 
@@ -76,7 +78,13 @@ class LammpsData:
         for row in rows:
             label = _integer(row[0])
             values = _floats(row[1:])
-            if style == 'harmonic' and kind in ('Bonds','Angles','Impropers') and len(values) == 2:
+            if style == 'class2':
+                count,angles = {'Bonds':(4,()),'Angles':(4,(0,)),
+                                'Dihedrals':(6,(1,3,5)),'Impropers':(2,(1,))}[kind]
+                if len(values) != count:
+                    raise ValueError(f'invalid Class II {kind} coefficient count')
+                result.append((label,*(v*pi/180 if i in angles else v for i,v in enumerate(values))))
+            elif style == 'harmonic' and kind in ('Bonds','Angles','Impropers') and len(values) == 2:
                 k,target = values
                 result.append((label,2*k,target if kind == 'Bonds' else target*pi/180))
             elif style == 'charmm' and kind == 'Angles' and len(values) == 4:
@@ -108,10 +116,31 @@ class LammpsData:
                 raise ValueError(f'unsupported {kind} coefficient style or row: {style}')
         return tuple(result)
 
+    def class2_parameters(self,kind):
+        """Main and cross coefficients for an explicitly selected Class II style."""
+        result = dict(coefficients=self.typed_coefficients(kind,'class2'))
+        groups = {
+            'Bonds':(),
+            'Angles':(('bond_bond','BondBond',3,()),('bond_angle','BondAngle',4,())),
+            'Dihedrals':(('middle_bond_torsion','MiddleBondTorsion',4,()),
+                ('end_bond_torsion','EndBondTorsion',8,()),('angle_torsion','AngleTorsion',8,(6,7)),
+                ('angle_angle_torsion','AngleAngleTorsion',3,(1,2)),('bond_bond13','BondBond13',3,())),
+            'Impropers':(('angle_angle','AngleAngle',6,(3,4,5)),)}
+        for name,section,count,angles in groups[kind]:
+            rows = []
+            for row in self.coefficients.get(section+' Coeffs',()):
+                if len(row) != count+1:
+                    raise ValueError(f'invalid Class II {section} coefficient count')
+                values = _floats(row[1:])
+                rows.append((_integer(row[0]),*(v*pi/180 if i in angles else v for i,v in enumerate(values))))
+            if rows:
+                result[name] = tuple(rows)
+        return result
+
     def pair_coefficients(self,style,cutoff=None):
-        """Import explicit lj/cut or lj/charmm diagonal/PairIJ coefficients."""
-        if style not in ('lj/cut','lj/charmm'):
-            raise ValueError('pair coefficient import supports lj/cut or lj/charmm')
+        """Import explicit LJ 12-6, CHARMM or Class II diagonal/PairIJ rows."""
+        if style not in ('lj/cut','lj/charmm','lj/class2'):
+            raise ValueError('pair coefficient import supports lj/cut, lj/charmm or lj/class2')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal) == bool(pairs):
             raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')

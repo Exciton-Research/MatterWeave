@@ -21,6 +21,7 @@ files are not yet supported.
 | Angles | `HarmonicAngles` / `angles`, `TypedAngles` / `typed_angles`, `CosineAngles` / `cosine_angles` |
 | Torsions | `FourierDihedrals` / `dihedrals`, `TypedDihedrals` / `typed_dihedrals`, `OPLSDihedrals` / `opls_dihedrals`, `HarmonicImpropers` / `harmonic_impropers` |
 | CHARMM molecular terms | `CharmmLennardJones` / `charmm_lj`, `UreyBradleyAngles` / `urey_bradley_angles`, `CharmmDihedrals` / `charmm_dihedrals`, `TypedImpropers` / `typed_impropers`; [conventions and peptide validation](charmm.md) |
+| Class II molecular terms | `Class2LennardJones` / `class2_lj`, `Class2Bonds` / `class2_bonds`, `Class2Angles` / `class2_angles`, `Class2Dihedrals` / `class2_dihedrals`, `Class2Impropers` / `class2_impropers`: 9-6 LJ and all base class2 bonded cross terms; [conventions and validation](class2.md) |
 | Metals | `EAM` / `eam`: DYNAMO funcfl, setfl alloy and Finnis-Sinclair files; `ADP` / `adp`: extended setfl angular-dependent alloys, [conventions](angular-metals.md) |
 | Spline MEAM | `SplineMEAM` / `meam_spline`: single/multicomponent spline-based angular density, native analytic forces and embedded file coefficients; [conventions](spline-meam.md) |
 | Covalent materials | `StillingerWeber` / `stillinger_weber`, `Tersoff` / `tersoff`, plus `StillingerWeberMixture` / `stillinger_weber_mixture` and `TersoffMixture` / `tersoff_mixture` |

@@ -20,6 +20,7 @@ from .adp import ADP
 from .meam_spline import SplineMEAM
 from .granular import GranularContact, GranularPlane
 from .fields import UniformField
+from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
@@ -43,3 +44,5 @@ __all__ += ['PPPM']
 __all__ += ['ChargeEquilibration','ChargeSolution']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
+__all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']
+__all__ += ['Class2LennardJones']

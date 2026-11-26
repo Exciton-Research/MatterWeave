@@ -79,6 +79,11 @@ combinations of registered native terms:
 Use `pppm` for the native FFT long-range solver, with explicit `mesh`, `order`,
 `alpha` and `cutoff`. [Mesh convergence, force schemes and supported ensembles](mesh-electrostatics.md)
 
+Use `class2_lj`, `class2_bonds`, `class2_angles`, `class2_dihedrals` and
+`class2_impropers` for native Class II force fields, including all bonded
+cross terms and complete coefficient-section import.
+[Imported molecular example and coefficient conventions](class2.md)
+
 File-based EAM, SW and Tersoff styles accept a local `file` path relative to
 the run file. For example, `{"style":"eam","file":"CuNi.eam.alloy",
 "format":"setfl","type_elements":[[1,"Cu"],[2,"Ni"]]}` maps particle

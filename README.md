@@ -197,6 +197,10 @@ import, spin output and exact damped restart.
 [Planar walls and uniform fields](docs/walls-fields.md) add confinement,
 gravity, conveyor shear and selected force loading.
 
+Native [Class II molecular force fields](docs/class2.md) support 9-6 LJ,
+anharmonic bonds/angles, every base class2 bonded cross term, charge coupling
+and complete LAMMPS coefficient-section import.
+
 Native [ADP metals and alloys](docs/angular-metals.md) support extended
 setfl files, angular forces and exact restart.
 [Independent-axis NPT](docs/anisotropic-pressure.md) supports separate

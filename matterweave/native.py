@@ -15,6 +15,7 @@ from .adp import ADP
 from .meam_spline import SplineMEAM
 from .granular import GranularContact, GranularPlane
 from .fields import UniformField
+from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
@@ -24,6 +25,9 @@ from .special_bonds import SpecialBonds
 
 
 STYLES = {
+    'class2_lj': Class2LennardJones,
+    'class2_bonds': Class2Bonds,'class2_angles': Class2Angles,
+    'class2_dihedrals': Class2Dihedrals,'class2_impropers': Class2Impropers,
     'granular': GranularContact,
     'granular_plane': GranularPlane, 'uniform_field': UniformField,
     'qeq': ChargeEquilibration,
@@ -135,7 +139,8 @@ def split_potentials(potentials):
 
 def validate_topology(potential, count):
     typed = isinstance(potential, (TypedBonds, TypedAngles, TypedDihedrals,
-                                  CharmmDihedrals,TypedImpropers,UreyBradleyAngles))
+                                  CharmmDihedrals,TypedImpropers,UreyBradleyAngles,
+                                  Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers))
     for name in ('bonds', 'angles', 'dihedrals', 'impropers'):
         for group in getattr(potential, name, ()):
             ids = group[:-1] if typed else group

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "system": {
+    "file": "class2-molecules.data"
+  },
+  "potentials": [
+    {
+      "style": "class2_bonds",
+      "topology": "system",
+      "lammps_coefficients": "class2"
+    },
+    {
+      "style": "class2_angles",
+      "topology": "system",
+      "lammps_coefficients": "class2"
+    },
+    {
+      "style": "class2_dihedrals",
+      "topology": "system",
+      "lammps_coefficients": "class2"
+    },
+    {
+      "style": "class2_impropers",
+      "topology": "system",
+      "lammps_coefficients": "class2"
+    },
+    {
+      "style": "class2_lj",
+      "cutoff_mode": "energy_shift",
+      "lammps_coefficients": "lj/class2"
+    },
+    {
+      "style": "coulomb",
+      "cutoff": 3.5
+    }
+  ],
+  "dt": 0.0005,
+  "steps": 100,
+  "special_bonds": {
+    "bonds": "system",
+    "lj": [
+      0.0,
+      0.0,
+      0.5
+    ],
+    "coul": [
+      0.0,
+      0.0,
+      0.7
+    ]
+  }
+}

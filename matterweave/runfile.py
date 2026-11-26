@@ -87,7 +87,9 @@ def _resolve_system(data,directory):
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
                'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
                'harmonic_impropers':'Impropers','typed_impropers':'Impropers',
-               'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals'}
+               'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals',
+               'class2_bonds':'Bonds','class2_angles':'Angles','class2_dihedrals':'Dihedrals',
+               'class2_impropers':'Impropers'}
     entries = ([dict(params,style=style) for style,params in potentials.items()]
                if isinstance(potentials,dict) else potentials)
     if not isinstance(entries,list):
@@ -98,10 +100,13 @@ def _resolve_system(data,directory):
             raise ValueError('each potential must be an object')
         params = dict(entry)
         style = params.get('style')
-        if style == 'lennard_jones_mixture' and 'lammps_coefficients' in params:
+        if style in ('lennard_jones_mixture','class2_lj') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
-            params['coefficients'] = imported.pair_coefficients(params.pop('lammps_coefficients'),params.pop('cutoff',None))
+            coefficient_style = params.pop('lammps_coefficients')
+            if coefficient_style != ('lj/class2' if style == 'class2_lj' else 'lj/cut'):
+                raise ValueError('pair coefficient style must match the selected potential')
+            params['coefficients'] = imported.pair_coefficients(coefficient_style,params.pop('cutoff',None))
         if style == 'charmm_lj' and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
@@ -120,12 +125,23 @@ def _resolve_system(data,directory):
             field = kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
-            typed = style.startswith('typed_') or style in ('charmm_dihedrals','urey_bradley_angles')
+            typed = style.startswith(('typed_','class2_')) or style in ('charmm_dihedrals','urey_bradley_angles')
             params[field] = rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
                     raise ValueError('LAMMPS coefficient conversion requires a typed potential without explicit coefficients')
-                params['coefficients'] = imported.typed_coefficients(kind,params.pop('lammps_coefficients'))
+                coefficient_style = params.pop('lammps_coefficients')
+                if style.startswith('class2_'):
+                    if coefficient_style != 'class2':
+                        raise ValueError('Class II potentials require class2 coefficient import')
+                    converted = imported.class2_parameters(kind)
+                    if converted.keys() & params.keys():
+                        raise ValueError('choose imported or explicit Class II cross coefficients')
+                    params.update(converted)
+                else:
+                    if coefficient_style == 'class2':
+                        raise ValueError('Class II coefficient import requires a class2 potential')
+                    params['coefficients'] = imported.typed_coefficients(kind,coefficient_style)
                 if (style == 'charmm_dihedrals' and 'pair_coefficients' not in params
                         and any(row[-1] for row in params['coefficients'])):
                     params['pair_coefficients'] = imported.pair_coefficients('lj/charmm')
@@ -194,7 +210,7 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'class2_lj'}
     if 'special_bonds' in data:
         spec = data['special_bonds']
         if (not isinstance(spec, dict) or not {'lj', 'coul'} & set(spec)
@@ -204,7 +220,7 @@ def _parse(data):
         for entry in entries:
             if entry['style'] in ('bonds', 'fene_bonds', 'morse_bonds'):
                 edges.extend(entry.get('bonds', []))
-            elif entry['style'] == 'typed_bonds':
+            elif entry['style'] in ('typed_bonds','class2_bonds'):
                 edges.extend(row[:-1] for row in entry.get('bonds', []))
         special = SpecialBonds(edges, spec.get('lj', (1.,1.,1.)), spec.get('coul', (1.,1.,1.)))
         special._validate_ids(range(n))

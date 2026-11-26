@@ -75,6 +75,14 @@ CHARMM import additionally supports energy-switched LJ with distinct 1-4
 parameters, Urey-Bradley angles, weighted dihedrals and harmonic impropers.
 [Model names, coefficient conventions and peptide example](charmm.md)
 
+Class II import reads the main and all eight bonded cross-coefficient
+sections with `lammps_coefficients:"class2"`. Select `class2_bonds`,
+`class2_angles`, `class2_dihedrals` or `class2_impropers`; their energy
+coefficients retain LAMMPS factors and their imported angles become radians.
+The `class2_lj` pair style imports `"lj/class2"` coefficients with
+sixth-power epsilon/sigma mixing.
+[Complete example and supported scope](class2.md)
+
 Use `"topology": {"types": [1,3]}` to select interactions by their topology
 type. Explicit native `coefficients` can replace source coefficient import.
 For a uniform bonded model such as FENE, use its native parameters together
