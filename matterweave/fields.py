@@ -43,12 +43,15 @@ class UniformField(_VirialPotential):
         if not selected.issubset(state.ids):
             raise ValueError('field selection contains unknown particle IDs')
         energy,forces = 0.,[]
+        lower = [0.]*3 if tally is not None and self.virial_mode == 'position' else None
         for pid,mass,x in zip(state.ids,state.masses,state.positions):
             force = tuple(mass*a+f for a,f in zip(self.acceleration,self.force)) if pid in selected else (0.,0.,0.)
             forces.append(force)
             energy -= sum(a*b for a,b in zip(force,x))
             if tally is not None and self.virial_mode == 'position':
                 _add_outer(tally,x,force)
+                for k,(a,b) in enumerate(((1,0),(2,0),(2,1))):
+                    lower[k] += x[a]*force[b]
         if not isfinite(energy) or not all(isfinite(v) for row in forces for v in row):
             raise ValueError('external-field energy or force exceeds the finite range')
-        return Evaluation(energy,tuple(forces))
+        return Evaluation(energy,tuple(forces),virial_lower=tuple(lower) if lower is not None else None)

@@ -24,7 +24,8 @@ class _VirialPotential:
             return self.evaluate(state)
         tally = [0.]*6
         result = self._evaluate(state, tally)
-        return Evaluation(result.energy, result.forces, tuple(tally), result.charges, result.torques,result.contact_history)
+        return Evaluation(result.energy, result.forces, tuple(tally), result.charges, result.torques,result.contact_history,
+                          result.virial_lower)
 
 
 def _pair_sum(state, pairs, interaction, tally, special_bonds=None):

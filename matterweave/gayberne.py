@@ -90,6 +90,7 @@ class GayBerne(_VirialPotential):
             geometry.append((shape,energy,lshape,spherical))
         forces,torques = np.zeros((len(state.ids),3)),np.zeros((len(state.ids),3))
         total = 0.
+        lower = [0.,0.,0.] if tally is not None else None
         for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
             params = self._mixture._parameters[state.types[i],state.types[j]]
             epsilon,sigma_squared,cutoff_squared,shift = params
@@ -141,6 +142,9 @@ class GayBerne(_VirialPotential):
             torques[j] += weight*torque_j
             if tally is not None:
                 _add_outer(tally,delta,weight*force)
+                for k,(a,b) in enumerate(((1,0),(2,0),(2,1))):
+                    lower[k] += delta[a]*weight*force[b]
         if not isfinite(total) or not np.isfinite(forces).all() or not np.isfinite(torques).all():
             raise ValueError('Gay-Berne energy, forces or torques exceed the finite range')
-        return Evaluation(float(total),tuple(map(tuple,forces)),torques=tuple(map(tuple,torques)))
+        return Evaluation(float(total),tuple(map(tuple,forces)),torques=tuple(map(tuple,torques)),
+                          virial_lower=tuple(lower) if lower is not None else None)

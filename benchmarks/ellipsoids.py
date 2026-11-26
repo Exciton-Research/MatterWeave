@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from matterweave import Cell,GayBerne,NoseHoover,State,evaluate,read_lammps_data,velocity_verlet
+from matterweave.npt import AnisotropicNPT,StressNPT,TriclinicNPT
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import restart,save_checkpoint
 from matterweave.rotation import multiply,quaternion
@@ -52,14 +53,32 @@ def write_data(path,state):
             print(i,*(f'{x:.17g}' for x in (*v,*l)),file=stream)
 
 
-def reference(directory,lmp,state,term,dt,steps,nvt=None):
+def reference(directory,lmp,state,term,dt,steps,nvt=None,npt=None,return_cells=False):
     write_data(directory/'system.data',state)
     lines = ['units lj','atom_style ellipsoid','read_data system.data',
         f'pair_style gayberne {term.gamma} {term.nu} {term.mu} {term.cutoff}']
     wells = {row[0]:row[1:] for row in term.well_depths}
     for a,b,epsilon,sigma,cutoff in term.coefficients:
         lines.append(f'pair_coeff {a} {b} '+' '.join(f'{v:.17g}' for v in (epsilon,sigma,*wells[a],*wells[b],cutoff)))
-    if nvt is None:
+    if npt is not None:
+        target,pf = npt.targets(npt.ramp_steps or 0)
+        pressure = f'iso {npt.pressure} {pf} {npt.pdamp}'
+        if isinstance(npt,AnisotropicNPT):
+            pressure = f'aniso {npt.pressure} {pf} {npt.pdamp}'
+        if isinstance(npt,TriclinicNPT):
+            pressure = f'tri {npt.pressure} {pf} {npt.pdamp}'
+        if isinstance(npt,StressNPT):
+            pressure = ' '.join(f'{name} {(npt.pressure if a < 3 else 0)+dev:.17g} '
+                f'{(pf if a < 3 else 0)+dev:.17g} {npt.pdamp}' for a,(name,dev) in
+                enumerate(zip(('x','y','z','xy','xz','yz'),npt.deviatoric)))
+        integration = [f'fix integrate all npt/asphere temp {npt.temperature} {target} {npt.tdamp} '
+            f'{pressure} tchain {npt.tchain} pchain {npt.pchain} tloop {npt.tloop} ploop {npt.ploop} '
+            f'mtk '+('yes' if npt.mtk else 'no')+' fixedpoint 0 0 0 flip no'+
+            (f' nreset {npt.reference_reset_steps}' if isinstance(npt,StressNPT) else ''),
+            'compute_modify integrate_temp extra/dof 0',
+            'compute center_temperature all temp','compute_modify center_temperature extra/dof 0',
+            'compute center_pressure all pressure center_temperature','fix_modify integrate press center_pressure']
+    elif nvt is None:
         integration = ['fix integrate all nve/asphere']
     else:
         target = nvt.final_temperature if nvt.final_temperature is not None else nvt.temperature
@@ -83,14 +102,20 @@ def reference(directory,lmp,state,term,dt,steps,nvt=None):
               if len(line.split()) == 11 and line.split()[0].isdigit()]
     assert len(thermo) == steps+1
     lines = iter((directory/'dump').read_text().splitlines())
-    frames = []
+    frames,cells = [],[]
     for step in range(steps+1):
         assert next(lines) == 'ITEM: TIMESTEP' and int(next(lines)) == step
         assert next(lines) == 'ITEM: NUMBER OF ATOMS' and int(next(lines)) == len(state.ids)
-        for _ in range(5):
-            next(lines)
+        header = next(lines)
+        bounds = [list(map(float,next(lines).split())) for _ in range(3)]
+        tilted = 'xy' in header.split()
+        xy,xz,yz = (row[2] for row in bounds) if tilted else (0.,0.,0.)
+        lengths = [bounds[0][1]-bounds[0][0]-max(0.,xy,xz,xy+xz)+min(0.,xy,xz,xy+xz),
+                   bounds[1][1]-bounds[1][0]-max(0.,yz)+min(0.,yz),bounds[2][1]-bounds[2][0]]
+        cells.append(Cell(lengths,(xy,xz,yz)))
+        assert next(lines).startswith('ITEM: ATOMS')
         frames.append(np.array([list(map(float,next(lines).split())) for _ in state.ids]))
-    return np.array(thermo),frames
+    return (np.array(thermo),frames,cells) if return_cells else (np.array(thermo),frames)
 
 
 def compare(args,name,state,term,dt,steps,nvt=None):

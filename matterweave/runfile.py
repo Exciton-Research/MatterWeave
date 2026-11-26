@@ -286,8 +286,8 @@ def _parse(data):
             raise ValueError('constraints currently support fixed-cell NVE/NVT without minimization')
     if state.radii is not None and any(term is not None for term in (npt,nvt,thermostat,constraints)):
         raise ValueError('sphere dynamics currently supports fixed-cell NVE without thermostat or RATTLE')
-    if state.semiaxes is not None and any(term is not None for term in (npt,thermostat,constraints,minimization)):
-        raise ValueError('ellipsoid dynamics supports fixed-cell NVE/Nose-Hoover NVT without RATTLE or minimization')
+    if state.semiaxes is not None and any(term is not None for term in (thermostat,constraints,minimization)):
+        raise ValueError('ellipsoid dynamics supports NVE/NVT/NPT without RATTLE or minimization')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
         if state.radii is None:
             raise ValueError('granular contacts require sphere radii')

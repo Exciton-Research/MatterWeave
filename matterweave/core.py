@@ -248,6 +248,7 @@ class Evaluation:
     charges: tuple[float, ...] | None = None
     torques: tuple[Vector, ...] | None = None
     contact_history: tuple | None = None
+    virial_lower: tuple[float, ...] | None = None
 
 
 def kinetic_temperature(frame, *, extra_dof=0,include_rotation=False):
@@ -306,6 +307,7 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
     torques = [[0.,0.,0.] for _ in state.ids] if state.radii is not None or state.semiaxes is not None else None
     energy = 0.
     tally = [0.]*6 if virial else None
+    lower,has_lower = [0.]*3,False
     for potential in potentials:
         if getattr(potential,'history',False):
             term = potential.evaluate_contact(state,dt=contact_dt,index=contact_index,virial=virial)
@@ -323,6 +325,13 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
                 raise ValueError(f"{type(potential).__name__} must supply six finite virial components")
             for k, value in enumerate(values):
                 tally[k] += value
+            extra = getattr(term,'virial_lower',None)
+            has_lower = has_lower or extra is not None
+            extra = values[3:] if extra is None else extra
+            if len(extra) != 3 or not all(map(isfinite,extra)):
+                raise ValueError('lower virial requires finite yx, zx and zy components')
+            for k,value in enumerate(extra):
+                lower[k] += value
         if len(term.forces) != len(forces) or not isfinite(term.energy):
             raise ValueError("invalid potential evaluation")
         energy += term.energy
@@ -335,11 +344,13 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
         for total, addition in zip(forces, term.forces):
             for axis, value in enumerate(vector(addition)):
                 total[axis] += value
-    if not isfinite(energy) or (tally is not None and not all(map(isfinite, tally))):
+    if (not isfinite(energy) or (tally is not None and not all(map(isfinite,tally)))
+            or (virial and has_lower and not all(map(isfinite,lower)))):
         raise ValueError("total energy or virial exceeds the finite range")
     return Evaluation(energy, tuple(map(vector, forces)), tuple(tally) if virial else None, charges,
                       tuple(map(vector,torques)) if torques is not None else None,
-                      tuple(sorted(contact_history)) if contact_history is not None else None)
+                      tuple(sorted(contact_history)) if contact_history is not None else None,
+                      tuple(lower) if virial and has_lower else None)
 
 
 def _advance(values, rates, dt):
@@ -396,7 +407,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         result = evaluate(current, potentials, virial=virial,contact_dt=contact_dt)
         if thermostat is not None:
             return Evaluation(result.energy, thermostat._forces(current, result.forces, dt, rows),
-                              result.virial, result.charges, result.torques,result.contact_history)
+                              result.virial, result.charges, result.torques,result.contact_history,result.virial_lower)
         return result
 
     result = evaluate_step(state) if _restart_evaluation is None else _restart_evaluation
@@ -410,6 +421,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         for rows in (result.forces,result.torques or ()):
             for row in rows:
                 vector(row)
+        if result.virial_lower is not None and (len(result.virial_lower) != 3 or not all(map(isfinite,result.virial_lower))):
+            raise ValueError('invalid saved lower virial')
     if result.charges is not None:
         state = replace(state, charges=result.charges)
     if result.contact_history is not None:
@@ -421,7 +434,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
                                       current.masses, current.cell, current.ids)
         return Evaluation(result.energy, result.forces,
                           tuple(a+b for a,b in zip(result.virial,tally)) if virial else None,
-                          result.charges, result.torques,result.contact_history)
+                          result.charges, result.torques,result.contact_history,
+                          tuple(a+b for a,b in zip(result.virial_lower,tally[3:])) if result.virial_lower is not None else None)
     if not isfinite(result.energy+state.kinetic_energy):
         raise ValueError("total energy exceeds the finite range")
     yield state, reported(state, result)

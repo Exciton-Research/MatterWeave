@@ -69,6 +69,7 @@ class Frame:
     semiaxes: np.ndarray | None = None
     quaternions: np.ndarray | None = None
     angular_momenta: np.ndarray | None = None
+    integration_virial_lower: tuple | None = None
 
     @property
     def translational_kinetic_energy(self):
@@ -363,7 +364,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 _chain_state=None, charges=None, potentials=(), constraints=None,
                 radii=None, angular_velocities=None, _restart_torques=None,
                 _restart_virial=None, _restart_energy=None,contact_history=(),
-                semiaxes=None,quaternions=None,angular_momenta=None):
+                semiaxes=None,quaternions=None,angular_momenta=None,_restart_virial_lower=None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -379,16 +380,17 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     Close a partially consumed generator to release its worker pool immediately.
     """
     if semiaxes is not None or quaternions is not None or angular_momenta is not None:
-        if (any(p is not None for p in (radii,angular_velocities,thermostat,npt,integrator,constraints))
+        if (any(p is not None for p in (radii,angular_velocities,thermostat,integrator,constraints))
                 or extra_potentials or contact_history):
-            raise ValueError('ellipsoid dynamics supports fixed-cell NVE/NVT and registered native potentials')
+            raise ValueError('ellipsoid dynamics requires native potentials without RATTLE or Langevin')
         from .array_aspheres import ellipsoid_frames
         yield from ellipsoid_frames(positions,velocities,box,masses=masses,types=types,model=model,
             dt=dt,steps=steps,workers=workers,bonds=bonds,angles=angles,dihedrals=dihedrals,
             start_step=start_step,charges=charges,potentials=potentials,semiaxes=semiaxes,
             quaternions=quaternions,angular_momenta=angular_momenta,pressure=pressure,
             restart_forces=_restart_forces,restart_torques=_restart_torques,
-            restart_virial=_restart_virial,restart_energy=_restart_energy,nvt=nvt,chain_state=_chain_state)
+            restart_virial=_restart_virial,restart_energy=_restart_energy,nvt=nvt,npt=npt,npt_rates=_npt_rates,
+            chain_state=_chain_state,restart_virial_lower=_restart_virial_lower)
         return
     if radii is not None or angular_velocities is not None:
         if any(p is not None for p in (thermostat,npt,nvt,integrator,constraints)) or extra_potentials:

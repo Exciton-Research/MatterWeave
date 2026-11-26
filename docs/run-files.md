@@ -86,8 +86,9 @@ cross terms and complete coefficient-section import.
 
 `gayberne` supports ellipsoid mixtures with top-level `semiaxes`,
 `quaternions` and `angular_momenta`, or native ellipsoid data import.
-Fixed-cell NVE and Nose-Hoover NVT include rotation; `--body-temperature`
-reports temperature over translation and spin.
+NVE and Nose-Hoover NVT/NPT include rotation; `--body-temperature`
+reports temperature over translation and spin. Ellipsoid NPT supports all
+four pressure modes with a full-body thermostat and center pressure.
 [Conventions, example and validation](ellipsoids.md)
 
 File-based EAM, SW and Tersoff styles accept a local `file` path relative to
@@ -221,6 +222,11 @@ For nonhydrostatic loading, select `"mode":"stress"` and provide six
 `deviatoric` components in xx,yy,zz,xy,xz,yz order, with zero diagonal
 trace. Optional `reference_reset_steps` refreshes the strain reference
 during large deformations. [Reference-cell work and validation](stress-control.md)
+
+`"mtk":false` explicitly disables the MTK terms; the default is `true`.
+This changes the ensemble's volume measure and is primarily useful for
+matched reference controls. For ellipsoid rotation, see the
+[center-pressure and rotational conventions](ellipsoids.md).
 
 ### Heating, cooling, compression, and expansion
 

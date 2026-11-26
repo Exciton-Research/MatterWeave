@@ -1,0 +1,270 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "iso-spin-0.002",
+      "frames": 51,
+      "dt": 0.002,
+      "mtk": false,
+      "exact_restart": true,
+      "max_position": 2.2049267656143456e-07,
+      "max_velocity": 7.921653388809347e-09,
+      "max_quaternion": 3.2094562840701e-08,
+      "max_angular_momentum": 2.6644547679310904e-11,
+      "max_cell": 3.762780114158204e-07,
+      "max_potential_energy": 3.343723856130687e-08,
+      "max_rotational_energy": 1.2607581645340815e-10,
+      "max_pressure": 2.448316481734429e-11,
+      "same_state_force": 2.211772431870429e-17,
+      "same_state_torque": 5.637851296924623e-18,
+      "same_state_energy": 5.551115123125783e-17,
+      "max_extended_energy_drift_per_particle": 1.1734584033691649e-07
+    },
+    {
+      "case": "iso-spin-0.001",
+      "frames": 101,
+      "dt": 0.001,
+      "mtk": false,
+      "exact_restart": true,
+      "max_position": 1.12135653651535e-07,
+      "max_velocity": 4.028094302555019e-09,
+      "max_quaternion": 8.024994474498115e-09,
+      "max_angular_momentum": 1.3954781774572211e-11,
+      "max_cell": 1.913637674988422e-07,
+      "max_potential_energy": 1.702953464355339e-08,
+      "max_rotational_energy": 7.344502783723783e-11,
+      "max_pressure": 1.2542239301175165e-11,
+      "same_state_force": 2.42861286636753e-17,
+      "same_state_torque": 5.637851296924623e-18,
+      "same_state_energy": 5.551115123125783e-17,
+      "max_extended_energy_drift_per_particle": 2.9336021217179425e-08
+    },
+    {
+      "case": "aniso-spin-0.002",
+      "frames": 51,
+      "dt": 0.002,
+      "mtk": false,
+      "exact_restart": true,
+      "max_position": 2.5081621135569776e-07,
+      "max_velocity": 9.019520130770786e-09,
+      "max_quaternion": 3.2094580160180186e-08,
+      "max_angular_momentum": 2.81856760153687e-11,
+      "max_cell": 4.2826810897622636e-07,
+      "max_potential_energy": 3.397416889483473e-08,
+      "max_rotational_energy": 1.2637757507150127e-10,
+      "max_pressure": 2.6096287985915255e-11,
+      "same_state_force": 2.211772431870429e-17,
+      "same_state_torque": 5.637851296924623e-18,
+      "same_state_energy": 5.551115123125783e-17,
+      "max_extended_energy_drift_per_particle": 1.1733074796511973e-07
+    },
+    {
+      "case": "aniso-spin-0.001",
+      "frames": 101,
+      "dt": 0.001,
+      "mtk": false,
+      "exact_restart": true,
+      "max_position": 1.2749054789651382e-07,
+      "max_velocity": 4.584052859524235e-09,
+      "max_quaternion": 8.02500324526001e-09,
+      "max_angular_momentum": 1.474445565641247e-11,
+      "max_cell": 2.176910065543325e-07,
+      "max_potential_energy": 1.730181892201088e-08,
+      "max_rotational_energy": 7.377964905685985e-11,
+      "max_pressure": 1.3278550662992016e-11,
+      "same_state_force": 2.2551405187698492e-17,
+      "same_state_torque": 6.749158523722265e-18,
+      "same_state_energy": 5.551115123125783e-17,
+      "max_extended_energy_drift_per_particle": 2.9332248580655257e-08
+    },
+    {
+      "case": "iso-spin-ramp",
+      "frames": 51,
+      "dt": 0.002,
+      "mtk": false,
+      "exact_restart": true,
+      "max_position": 4.6975365286527904e-07,
+      "max_velocity": 1.6814618530869296e-08,
+      "max_quaternion": 3.176511426117301e-08,
+      "max_angular_momentum": 5.559913640595937e-11,
+      "max_cell": 8.016513639574896e-07,
+      "max_potential_energy": 7.188369410826567e-08,
+      "max_rotational_energy": 2.55689025507877e-10,
+      "max_pressure": 5.4683605815166944e-11,
+      "same_state_force": 2.211772431870429e-17,
+      "same_state_torque": 8.592302216947623e-18,
+      "same_state_energy": 8.326672684688674e-17
+    },
+    {
+      "case": "tri-central-0.002",
+      "frames": 51,
+      "dt": 0.002,
+      "mtk": true,
+      "exact_restart": true,
+      "max_position": 2.9035806470290026e-07,
+      "max_velocity": 1.1087161355671782e-08,
+      "max_quaternion": 2.220446049250313e-16,
+      "max_angular_momentum": 0.0,
+      "max_cell": 4.6190465852191664e-07,
+      "max_potential_energy": 2.395827614076751e-08,
+      "max_rotational_energy": 0.0,
+      "max_pressure": 1.3755274046525767e-11,
+      "same_state_force": 4.119968255444917e-18,
+      "same_state_torque": 0.0,
+      "same_state_energy": 8.326672684688674e-17,
+      "max_extended_energy_drift_per_particle": 1.9550931722538494e-06
+    },
+    {
+      "case": "tri-central-0.001",
+      "frames": 101,
+      "dt": 0.001,
+      "mtk": true,
+      "exact_restart": true,
+      "max_position": 1.4751989052541603e-07,
+      "max_velocity": 5.628714827565773e-09,
+      "max_quaternion": 2.220446049250313e-16,
+      "max_angular_momentum": 0.0,
+      "max_cell": 2.345288603322615e-07,
+      "max_potential_energy": 1.2174542679543876e-08,
+      "max_rotational_energy": 0.0,
+      "max_pressure": 6.9911578154217835e-12,
+      "same_state_force": 3.903127820947816e-18,
+      "same_state_torque": 0.0,
+      "same_state_energy": 2.7755575615628914e-17,
+      "max_extended_energy_drift_per_particle": 4.887356775005345e-07
+    },
+    {
+      "case": "stress-central-0.002",
+      "frames": 51,
+      "dt": 0.002,
+      "mtk": true,
+      "exact_restart": true,
+      "max_position": 3.756902522411565e-07,
+      "max_velocity": 1.394779625130127e-08,
+      "max_quaternion": 2.220446049250313e-16,
+      "max_angular_momentum": 0.0,
+      "max_cell": 5.164196199558546e-07,
+      "max_potential_energy": 2.428540210597241e-08,
+      "max_rotational_energy": 0.0,
+      "max_pressure": 1.513420908505394e-11,
+      "same_state_force": 3.686287386450715e-18,
+      "same_state_torque": 0.0,
+      "same_state_energy": 5.551115123125783e-17,
+      "max_extended_energy_drift_per_particle": 1.9550564337486073e-06
+    },
+    {
+      "case": "stress-central-0.001",
+      "frames": 101,
+      "dt": 0.001,
+      "mtk": true,
+      "exact_restart": true,
+      "max_position": 1.907912299259351e-07,
+      "max_velocity": 7.081329689295757e-09,
+      "max_quaternion": 2.220446049250313e-16,
+      "max_angular_momentum": 0.0,
+      "max_cell": 2.6235322003742567e-07,
+      "max_potential_energy": 1.2340732075122318e-08,
+      "max_rotational_energy": 0.0,
+      "max_pressure": 7.688548894226564e-12,
+      "same_state_force": 3.469446951953614e-18,
+      "same_state_torque": 0.0,
+      "same_state_energy": 5.551115123125783e-17,
+      "max_extended_energy_drift_per_particle": 4.887264941221969e-07
+    }
+  ],
+  "mechanics": {
+    "convergence": [
+      {
+        "mode": "IsotropicNPT",
+        "chain": 1,
+        "mtk": true,
+        "energy_errors": [
+          1.5114618682404917e-06,
+          3.7786494266066903e-07
+        ],
+        "refined_ratio": 0.24999965305148286,
+        "exact_restart": true
+      },
+      {
+        "mode": "IsotropicNPT",
+        "chain": 3,
+        "mtk": true,
+        "energy_errors": [
+          4.0566247184777905e-06,
+          1.0163965487853521e-06
+        ],
+        "refined_ratio": 0.25055227419871984,
+        "exact_restart": true
+      },
+      {
+        "mode": "AnisotropicNPT",
+        "chain": 1,
+        "mtk": true,
+        "energy_errors": [
+          1.5116793534143948e-06,
+          3.7791931092364715e-07
+        ],
+        "refined_ratio": 0.2499996510966758,
+        "exact_restart": true
+      },
+      {
+        "mode": "AnisotropicNPT",
+        "chain": 3,
+        "mtk": true,
+        "energy_errors": [
+          4.056079212647982e-06,
+          1.01625643867254e-06
+        ],
+        "refined_ratio": 0.2505514279660935,
+        "exact_restart": true
+      },
+      {
+        "mode": "TriclinicNPT",
+        "chain": 1,
+        "mtk": true,
+        "energy_errors": [
+          1.512599054207284e-06,
+          3.781492171576154e-07
+        ],
+        "refined_ratio": 0.24999963877128967,
+        "exact_restart": true
+      },
+      {
+        "mode": "TriclinicNPT",
+        "chain": 3,
+        "mtk": true,
+        "energy_errors": [
+          4.0549555713198515e-06,
+          1.0159694934724289e-06
+        ],
+        "refined_ratio": 0.2505500924987299,
+        "exact_restart": true
+      },
+      {
+        "mode": "StressNPT",
+        "chain": 1,
+        "mtk": true,
+        "energy_errors": [
+          1.5124718849527333e-06,
+          3.7811742397224704e-07
+        ],
+        "refined_ratio": 0.24999963816455584,
+        "exact_restart": true
+      },
+      {
+        "mode": "StressNPT",
+        "chain": 3,
+        "mtk": true,
+        "energy_errors": [
+          4.054869167892229e-06,
+          1.0159480594244766e-06
+        ],
+        "refined_ratio": 0.25055014535834674,
+        "exact_restart": true
+      }
+    ],
+    "ideal_spin_piston_error": 0.0
+  },
+  "conventions": "6N full-body thermostat; center translation pressure and MTK kinetic correction; nonsymmetric lower virial for shear work; fixed origin; no flips; native symmetric rotor/shear. Spinning reference controls explicitly disable MTK, whose LAMMPS implementation uses rotational kinetic energy; central zero-spin controls retain MTK."
+}

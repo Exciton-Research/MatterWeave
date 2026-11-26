@@ -79,6 +79,49 @@ Chains, substeps and absolute-step temperature ramps are supported.
 Constant-target NVT reports extended energy including the thermostat;
 ramps return `None`.
 
+Native NPT supports `IsotropicNPT`, `AnisotropicNPT`, `TriclinicNPT` and
+`StressNPT` through the same `npt` argument or run-file object used for
+point particles. The thermostat scales both velocities and angular
+momenta with `6*N` degrees of freedom. Cell dilation and shear act on
+particle centers; inertia and rotational angular momentum do not receive
+a pressure scaling. All modes support thermostat chains/substeps,
+temperature/pressure ramps, staged protocols and exact restart. Isotropic
+and independent-axis modes require an orthorhombic cell; triclinic and
+stress modes accept tilted cells. All cell directions must be periodic.
+
+```sh
+matterweave --input examples/ellipsoid-pressure.json --body-temperature \
+  --pressure --extended-energy --checkpoint pressure.npz > pressure.csv
+matterweave --resume pressure.npz --steps 100 --body-temperature \
+  --pressure --extended-energy > continued.csv
+```
+
+The default MTK correction uses translational kinetic energy, since
+rotational energy at fixed orientation/momentum is independent of cell
+volume. The six reported center-virial components retain their `r_a*F_b`
+convention. The integrator additionally retains `W_yx,W_zx,W_zy`:
+for an upper-triangular cell rate `G`, conservative coordinate work is
+`-sum_ab G_ab*W_ba`. Noncentral Gay-Berne forces generally give
+`W_ab != W_ba`; assuming symmetry gives incorrect shear work. Constant
+targets report conserved extended energy, including both rotor kinetic
+energy and the six-degree particle thermostat. Ramps and reference-cell
+resets return `None` for this diagnostic.
+
+LAMMPS `npt/asphere` normally uses the `temp/asphere` tensor, which adds
+body-frame spin moments to its pressure compute. Even with a separate
+translational pressure compute, its MTK piston correction uses the full
+kinetic energy when its thermostat uses `6*N` degrees of freedom. The
+native center-pressure convention deliberately excludes that spin term.
+Matched spinning reference controls explicitly use translational pressure
+and `mtk no`; the native JSON option is `"mtk":false` inside `npt`.
+This comparison option disables MTK in every pressure mode and changes
+the ensemble's volume measure; the default remains `true`. Triclinic
+reference controls use central forces to remove the additional
+nonsymmetric-virial difference, while fully spinning anisotropic systems
+are independently checked for second-order energy convergence and
+reversibility in every pressure mode. See the
+[pressure benchmark](../benchmarks/results/ellipsoid-pressure/README.md).
+
 `kinetic_temperature` and CLI `--temperature` retain their translational
 convention. Use `kinetic_temperature(frame, include_rotation=True)` or
 CLI `--body-temperature` to include spin. No center-of-mass degrees of
@@ -89,6 +132,10 @@ Dumps include shape **diameters**, quaternion components and angular
 momentum. Checkpoint version 21 stores shape, orientation, momentum,
 actual forces, torques, virial, energy and any thermostat chain state.
 Continuation is exact, including during NVT ramps and protocol changes.
+Ellipsoid NPT uses version 22, additionally requiring the complete current
+cell, pressure rates, thermostat/reference state and lower shear virial.
+Original version 21 files remain readable: missing lower virials are
+recomputed without replacing the saved completed-step forces or torques.
 Older point-particle, sphere and pressure-control archives remain readable.
 
 ## Gay-Berne conventions
@@ -149,8 +196,8 @@ native model follows the energy derivative. Matched trajectory controls
 use fully anisotropic particles at mu=2, or mixed shapes at mu=1.
 The CPU OpenMP implementation calls the same analytic pair helper.
 
-Current support is fixed-cell NVE and Nose-Hoover NVT. Ellipsoid NPT,
-Langevin rotation, constraints, orientation minimization, mixed point/
+Current support is NVE and Nose-Hoover NVT/NPT. Langevin rotation,
+constraints, orientation minimization, mixed point/
 ellipsoid data, lines, triangles, general bodies and superellipsoids
 remain extensions. Gay-Berne force evaluation requires the arrays extra;
 the free rigid-rotor scalar integrator does not require NumPy.
@@ -160,4 +207,5 @@ References consulted at revision `06428256f980b63d014d81b9ad973a6141976a1b`:
 - [Gay-Berne manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_gayberne.rst), `src/ASPHERE/pair_gayberne.cpp`.
 - [NVE/asphere](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nve_asphere.rst), `src/ASPHERE/fix_nve_asphere.cpp`, `src/math_extra.cpp`.
 - [NVT/asphere](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nvt_asphere.rst), `src/ASPHERE/fix_nh_asphere.cpp`, `src/ASPHERE/compute_temp_asphere.cpp`.
+- [NPT/asphere](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_npt_asphere.rst), `src/fix_nh.cpp` (`nh_omega_dot`, `nh_v_press`, `remap`), `src/ASPHERE/fix_nh_asphere.cpp`.
 - [Data-file conventions](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/read_data.rst), `src/atom_vec_ellipsoid.cpp`.

@@ -143,11 +143,14 @@ def save_checkpoint(path, frame: Frame):
         metadata['version'] = 20
         metadata['npt']['mode'] = 'stress'
     if frame.semiaxes is not None:
-        metadata.update(version=21,particle_kind='ellipsoid',ellipsoid_energy=float(frame.potential_energy))
+        metadata.update(version=22 if settings.npt is not None else 21,
+                        particle_kind='ellipsoid',ellipsoid_energy=float(frame.potential_energy))
         for name in ('semiaxes','quaternions','angular_momenta','torques'):
             extra_arrays[name] = getattr(frame,name)
         extra_arrays['integration_forces'] = frame.forces
         extra_arrays['integration_virial'] = np.asarray(frame.integration_virial)
+        if frame.integration_virial_lower is not None:
+            extra_arrays['integration_virial_lower'] = np.asarray(frame.integration_virial_lower)
     if model is not None and model.special_bonds is not None and model.special_bonds.coul != (1.,1.,1.):
         metadata['special_coul'] = model.special_bonds.coul
     path = Path(path)
@@ -171,12 +174,16 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
-    if type(version) is not int or not 1 <= version <= 21:
+    if type(version) is not int or not 1 <= version <= 22:
         raise ValueError("unsupported MatterWeave checkpoint version")
-    if version == 21 and metadata.get('particle_kind') != 'ellipsoid':
-        raise ValueError('version 21 checkpoint requires ellipsoid particle state')
-    if version != 21 and 'particle_kind' in metadata:
-        raise ValueError('ellipsoid particle state requires checkpoint version 21')
+    if version in (21,22) and metadata.get('particle_kind') != 'ellipsoid':
+        raise ValueError('version 21/22 checkpoint requires ellipsoid particle state')
+    if version not in (21,22) and 'particle_kind' in metadata:
+        raise ValueError('ellipsoid particle state requires checkpoint version 21/22')
+    if version == 21 and metadata.get('npt') is not None:
+        raise ValueError('ellipsoid NPT requires checkpoint version 22')
+    if version == 22 and metadata.get('npt') is None:
+        raise ValueError('version 22 checkpoint requires ellipsoid NPT')
     if type(metadata.get("step")) is not int or metadata["step"] < 0:
         raise ValueError("checkpoint step must be a nonnegative integer")
     if type(metadata.get("dt")) not in (int, float) or not isfinite(metadata["dt"]) or metadata["dt"] <= 0:
@@ -213,7 +220,7 @@ def _validate_frame(frame):
         raise ValueError('checkpoint cell lengths must match the box')
     if isinstance(frame.settings.npt,TriclinicNPT) and frame.settings.cell is None:
         raise ValueError('triclinic NPT checkpoint requires the complete cell')
-    if isinstance(frame.settings.npt,StressNPT):
+    if isinstance(frame.settings.npt,StressNPT) and frame.semiaxes is None:
         from .npt import _StressIntegrator
         if frame.chain_state is None:
             raise ValueError('stress NPT checkpoint requires its reference cell state')
@@ -249,9 +256,19 @@ def _validate_frame(frame):
     if frame.semiaxes is not None:
         from .core import State
         if (frame.radii is not None or frame.contact_history or any(v is not None for v in
-                (frame.settings.npt,frame.settings.thermostat,frame.settings.constraints,
+                (frame.settings.thermostat,frame.settings.constraints,
                  frame.settings.integrator_name))):
-            raise ValueError('ellipsoid checkpoints require fixed-cell native NVE/NVT')
+            raise ValueError('ellipsoid checkpoints require native NVE/NVT/NPT')
+        if frame.settings.npt is not None:
+            from .asphere_npt import _EllipsoidNPT
+            if frame.settings.nvt is not None or frame.chain_state is None or frame.npt_rates is None:
+                raise ValueError('ellipsoid NPT checkpoint requires exclusive NPT and its ensemble state')
+            if frame.settings.cell is None or frame.integration_virial_lower is None:
+                raise ValueError('ellipsoid NPT checkpoint requires the complete cell and lower shear virial')
+            state = State(range(n),np.broadcast_to(mass,(n,)),frame.positions,frame.velocities,
+                frame.settings.cell,step=frame.step,semiaxes=frame.semiaxes,
+                quaternions=frame.quaternions,angular_momenta=frame.angular_momenta)
+            _EllipsoidNPT(frame.settings.npt,state,frame.settings.dt,frame.npt_rates,frame.chain_state)
         if frame.settings.nvt is not None:
             from .nhchains import _NVTIntegrator
             if frame.chain_state is None:
@@ -269,6 +286,10 @@ def _validate_frame(frame):
                 or frame.integration_virial is None or len(frame.integration_virial) != 6
                 or not all(map(isfinite,frame.integration_virial))):
             raise ValueError('checkpoint ellipsoid rotation energy or integration virial is invalid')
+        if frame.integration_virial_lower is not None:
+            values = np.asarray(frame.integration_virial_lower)
+            if values.shape != (3,) or values.dtype.kind not in 'fiu' or not np.isfinite(values).all():
+                raise ValueError('checkpoint lower shear virial requires three finite components')
 
 
 def restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, integrator=None,
@@ -358,9 +379,17 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
             raise ValueError('checkpoint potentials must be a list')
         # Versions 17/18 describe spheres; later versions can describe points.
         spheres = version in (17,18)
-        ellipsoids = version == 21
+        ellipsoids = version in (21,22)
         finite = spheres or ellipsoids
         if ellipsoids:
+            if version == 22 and (not isinstance(cell,Cell) or
+                    not np.array_equal(archive['box'],cell.lengths) or 'chain_state' not in metadata):
+                raise ValueError('ellipsoid NPT checkpoint requires a matching complete cell and ensemble state')
+            lower = archive['integration_virial_lower'] if 'integration_virial_lower' in archive else None
+            if version == 22 and lower is None:
+                raise ValueError('ellipsoid NPT checkpoint requires the lower shear virial')
+            if lower is not None and (lower.shape != (3,) or lower.dtype.kind not in 'fiu' or not np.isfinite(lower).all()):
+                raise ValueError('checkpoint lower shear virial requires three finite components')
             orientations = archive['quaternions']
             if (orientations.shape != (len(archive['positions']),4) or orientations.dtype.kind not in 'fiu'
                     or not np.isfinite(orientations).all()
@@ -381,6 +410,7 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
                              angular_velocities=archive['angular_velocities'] if spheres else None,
                              _restart_torques=archive['torques'] if finite else None,
                              _restart_virial=archive['integration_virial'] if finite else None,
+                             _restart_virial_lower=lower if ellipsoids else None,
                              _restart_energy=(metadata['sphere_energy'] if spheres else
                                               metadata['ellipsoid_energy'] if ellipsoids else None),
                              semiaxes=archive['semiaxes'] if ellipsoids else None,

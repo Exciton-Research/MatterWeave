@@ -24,8 +24,11 @@ class IsotropicNPT:
     pchain: int = 1
     tloop: int = 1
     ploop: int = 1
+    mtk: bool = True
 
     def __post_init__(self):
+        if type(self.mtk) is not bool:
+            raise ValueError('NPT mtk must be true or false')
         for name in ("tchain", "pchain", "tloop", "ploop"):
             _integer(getattr(self, name), name)
         for name in ("temperature", "pressure", "tdamp", "pdamp", "final_temperature", "final_pressure"):
@@ -140,18 +143,21 @@ class _TriclinicRates(NamedTuple):
 class _IsotropicIntegrator:
     """Thermostats for particle velocities and the isotropic piston."""
 
-    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None):
+    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, dof=None):
         self.settings = settings
         self.count = count
+        self.dof = 3*count if dof is None else dof
+        if type(self.dof) is not int or self.dof < 1:
+            raise ValueError('NPT particle degrees of freedom must be a positive integer')
         self.dt = dt
-        self.target_mvv = 3*count*settings.temperature
+        self.target_mvv = self.dof*settings.temperature
         self.particle_mass = self.target_mvv * settings.tdamp**2
         self.piston_mass = (count+1)*settings.temperature * settings.pdamp**2
         self.bath_mass = settings.temperature * settings.pdamp**2
         if not all(isfinite(m) and m > 0 for m in (self.particle_mass, self.piston_mass, self.bath_mass)):
             raise ValueError("NPT damping parameters give an unrepresentable extended mass")
         if settings.final_temperature is not None:
-            final_mass = 3*count*settings.final_temperature * settings.tdamp**2
+            final_mass = self.dof*settings.final_temperature * settings.tdamp**2
             if not isfinite(final_mass) or final_mass <= 0:
                 raise ValueError("NPT final temperature gives an unrepresentable extended mass")
         self._set_targets(start_step)
@@ -175,7 +181,7 @@ class _IsotropicIntegrator:
             if state is not None and (not isinstance(state, dict) or set(state) != {"particle", "piston"}):
                 raise ValueError("invalid NPT chain state")
             self.particle_chain = _Chain(settings.tchain, self.temperature,
-                                         _masses(settings.tchain, self.temperature, settings.tdamp, 3*count),
+                                         _masses(settings.tchain, self.temperature, settings.tdamp, self.dof),
                                          state["particle"] if state else None)
             self.piston_chain = _Chain(settings.pchain, self.temperature,
                                        _masses(settings.pchain, settings.temperature, settings.pdamp, 1),
@@ -198,13 +204,13 @@ class _IsotropicIntegrator:
             self.particle_coordinate += increment
             return rate, scale
         scale = self.particle_chain.advance(mvv, self.target_mvv, self.temperature,
-                    _masses(self.settings.tchain, self.temperature, self.settings.tdamp, 3*self.count),
+                    _masses(self.settings.tchain, self.temperature, self.settings.tdamp, self.dof),
                     self.dt, self.settings.tloop)
         return self.particle_chain.rates[0], scale
 
     def _set_targets(self, step):
         self.temperature, self.pressure = self.settings.targets(step)
-        self.target_mvv = 3*self.count*self.temperature
+        self.target_mvv = self.dof*self.temperature
         # LAMMPS updates the particle thermostat mass with its target, while
         # the piston and piston-thermostat masses retain their reference values.
         self.particle_mass = self.target_mvv * self.settings.tdamp**2
@@ -234,22 +240,23 @@ class _IsotropicIntegrator:
         temperature = self.temperature
         if self.chained:
             bath = self.particle_chain.energy(temperature,
-                _masses(self.settings.tchain, temperature, self.settings.tdamp, 3*self.count), 3*self.count)
+                _masses(self.settings.tchain, temperature, self.settings.tdamp, self.dof), self.dof)
             bath += self.piston_chain.energy(temperature,
                 _masses(self.settings.pchain, temperature, self.settings.pdamp, 1), 1)
         else:
             bath = (.5*self.particle_mass*self.rates.particle_bath**2 +
-                    3*self.count*temperature*self.particle_coordinate +
+                    self.dof*temperature*self.particle_coordinate +
                     .5*self.bath_mass*self.rates.piston_bath**2 + temperature*self.piston_coordinate)
         return physical + self.pressure*prod(map(float, box)) + 1.5*self.piston_mass*self.rates.piston**2 + bath
 
     def _piston_kick(self, piston, mvv, virial, box):
         # V(P-Ptarget), plus the isotropic MTK kinetic correction.
-        drive = (mvv + sum(virial[:3]) + mvv/self.count)/3 - self.pressure*prod(map(float, box))
+        correction = mvv/self.count if self.settings.mtk else 0.
+        drive = (mvv + sum(virial[:3]) + correction)/3 - self.pressure*prod(map(float, box))
         return piston + self.dt/2 * drive/self.piston_mass
 
     def _velocity_scale(self, piston):
-        return exp(-self.dt/2 * piston * (1 + 1/self.count))
+        return exp(-self.dt/2 * piston * (1 + (1/self.count if self.settings.mtk else 0.)))
 
     def advance(self, x, v, box, forces, mass, kinetic, virial, step):
         bath, piston, piston_bath = self.rates
@@ -281,8 +288,8 @@ class _IsotropicIntegrator:
 class _AnisotropicIntegrator(_IsotropicIntegrator):
     """Three independent piston rates, coupled through the MTK trace term."""
 
-    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None):
-        super().__init__(settings,count,dt,None,start_step,chain_state)
+    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, dof=None):
+        super().__init__(settings,count,dt,None,start_step,chain_state,dof=dof)
         if rates is None:
             self.rates = _AnisotropicRates()
         else:
@@ -306,13 +313,13 @@ class _AnisotropicIntegrator(_IsotropicIntegrator):
         return rate,tuple(p*scale for p in piston)
 
     def _piston_kick(self, piston, diagonal, virial, box):
-        correction = sum(diagonal)/(3*self.count)
+        correction = sum(diagonal)/(3*self.count) if self.settings.mtk else 0.
         target = self.pressure*prod(map(float,box))
         return tuple(p+self.dt/2*(k+w+correction-target)/self.piston_mass
                      for p,k,w in zip(piston,diagonal,virial[:3]))
 
     def _velocity_scale(self, piston):
-        correction = sum(piston)/(3*self.count)
+        correction = sum(piston)/(3*self.count) if self.settings.mtk else 0.
         return tuple(exp(-self.dt/2*(p+correction)) for p in piston)
 
     def advance(self, x, v, box, forces, mass, kinetic, virial, step):
@@ -348,12 +355,12 @@ class _AnisotropicIntegrator(_IsotropicIntegrator):
         temperature = self.temperature
         if self.chained:
             bath = self.particle_chain.energy(temperature,
-                _masses(self.settings.tchain,temperature,self.settings.tdamp,3*self.count),3*self.count)
+                _masses(self.settings.tchain,temperature,self.settings.tdamp,self.dof),self.dof)
             bath += self.piston_chain.energy(temperature,
                 _masses(self.settings.pchain,temperature,self.settings.pdamp,1),3)
         else:
             bath = (.5*self.particle_mass*self.rates.particle_bath**2+
-                    3*self.count*temperature*self.particle_coordinate+
+                    self.dof*temperature*self.particle_coordinate+
                     .5*self.bath_mass*self.rates.piston_bath**2+3*temperature*self.piston_coordinate)
         kinetic = .5*self.piston_mass*sum(p*p for p in self.rates[1:4])
         return physical+self.pressure*prod(map(float,box))+kinetic+bath
@@ -362,8 +369,8 @@ class _AnisotropicIntegrator(_IsotropicIntegrator):
 class _TriclinicIntegrator(_IsotropicIntegrator):
     """Six cell rates in xx,yy,zz,xy,xz,yz order (the native virial order)."""
 
-    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, cell):
-        super().__init__(settings,count,dt,None,start_step,chain_state)
+    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, cell, dof=None):
+        super().__init__(settings,count,dt,None,start_step,chain_state,dof=dof)
         self.cell = cell
         if rates is None:
             self.rates = _TriclinicRates()
@@ -392,14 +399,14 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
         return _outer_sum(v,mass*v)
 
     def _piston_kick(self, piston, moments, virial, box):
-        correction = sum(moments[:3])/(3*self.count)
+        correction = sum(moments[:3])/(3*self.count) if self.settings.mtk else 0.
         target = self.pressure*prod(map(float,box))
         return tuple(p+self.dt/2*(k+w+(correction-target if a < 3 else 0.))/self.piston_mass
                      for a,(p,k,w) in enumerate(zip(piston,moments,virial)))
 
     def _pressure_velocity(self, v, piston):
         px,py,pz,pxy,pxz,pyz = piston
-        correction = (px+py+pz)/(3*self.count)
+        correction = (px+py+pz)/(3*self.count) if self.settings.mtk else 0.
         factors = tuple(exp(-self.dt/4*(p+correction)) for p in (px,py,pz))
         v = v*factors
         # Symmetric xy/yz shear splitting includes their cross term. Omitting
@@ -469,12 +476,12 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
         temperature = self.temperature
         if self.chained:
             bath = self.particle_chain.energy(temperature,
-                _masses(self.settings.tchain,temperature,self.settings.tdamp,3*self.count),3*self.count)
+                _masses(self.settings.tchain,temperature,self.settings.tdamp,self.dof),self.dof)
             bath += self.piston_chain.energy(temperature,
                 _masses(self.settings.pchain,temperature,self.settings.pdamp,1),6)
         else:
             bath = (.5*self.particle_mass*self.rates.particle_bath**2+
-                    3*self.count*temperature*self.particle_coordinate+
+                    self.dof*temperature*self.particle_coordinate+
                     .5*self.bath_mass*self.rates.piston_bath**2+6*temperature*self.piston_coordinate)
         kinetic = .5*self.piston_mass*sum(p*p for p in self.rates[1:7])
         return physical+self.pressure*prod(map(float,box))+kinetic+bath
@@ -483,7 +490,7 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
 class _StressIntegrator(_TriclinicIntegrator):
     """Reference-cell strain potential, with the same six symmetric cell rates."""
 
-    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, cell):
+    def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, cell, dof=None):
         from .core import Cell
 
         self._stress_ready = False
@@ -499,7 +506,7 @@ class _StressIntegrator(_TriclinicIntegrator):
             if not all(reference.periodic) or not 0 < reference.volume < float('inf'):
                 raise ValueError('stress NPT reference cell must be fully periodic with finite volume')
             chain_state = json.dumps(saved,allow_nan=False)
-        super().__init__(settings,count,dt,rates,start_step,chain_state,cell=cell)
+        super().__init__(settings,count,dt,rates,start_step,chain_state,cell=cell,dof=dof)
         self._reference(reference)
         self._stress_ready = True
 
