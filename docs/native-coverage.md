@@ -28,6 +28,7 @@ files are not yet supported.
 | Multi-state MEAM | `MSMEAM` / `meam_ms`: 25-column libraries, primary and secondary angular-density channels, screened analytic forces and embedded restart; [conventions](ms-meam.md) |
 | Spline MEAM | `SplineMEAM` / `meam_spline`: single/multicomponent spline-based angular density, native analytic forces and embedded file coefficients; [conventions](spline-meam.md) |
 | Covalent materials | `StillingerWeber` / `stillinger_weber`, `Tersoff` / `tersoff`, plus `StillingerWeberMixture` / `stillinger_weber_mixture` and `TersoffMixture` / `tersoff_mixture` |
+| Reactive hydrocarbons | `REBO` / `rebo`: second-generation C/H bond order, geometry-driven bond formation/breaking, angular/conjugation/dihedral corrections and analytic forces; [conventions](rebo.md) |
 | Geometry and constraints | Restricted triclinic cells, independently periodic lattice directions; `Rattle` fixed-distance constraints |
 | Rotating spheres and contacts | `State.radii`, `angular_velocities`; `GranularContact` / `granular`: Hooke/Hertz, damping, friction and persistent shear memory; full-body NVT, NPT in all four pressure modes and Langevin `omega` baths; [conventions and validation](sphere-contacts.md) |
 | Ellipsoids and liquid crystals | `State.semiaxes`, `quaternions`, `angular_momenta`; `GayBerne` / `gayberne`: analytic forces/torques, reversible rotation, NVE/NVT/NPT in all four pressure modes, rotational Langevin baths and exact restart; [scope and reference differences](ellipsoids.md) |
@@ -210,7 +211,7 @@ gradients and diagonal/shear virials. Execution tests cover serial/NumPy
 agreement, mixed species, constrained NVT, and exact checkpoint continuation.
 
 LAMMPS coverage is not complete. Major remaining families include
-reactive models, long-range dipolar solvers, further charge-equilibration methods and long-range coupling,
+AIREBO and ReaxFF reactive models, long-range dipolar solvers, further charge-equilibration methods and long-range coupling,
 machine-learned
 potentials, additional aspherical particle models, rolling/cohesive contact models, selected-axis and coupled pressure control,
 additional force-field cross terms and constraints, further system formats,

@@ -15,6 +15,7 @@ from .adp import ADP
 from .meam_spline import SplineMEAM
 from .meam import MEAM
 from .meam_multistate import MSMEAM
+from .rebo import REBO
 from .granular import GranularContact, GranularPlane
 from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
@@ -29,6 +30,7 @@ from .special_bonds import SpecialBonds
 
 
 STYLES = {
+    'rebo': REBO,
     'dipole_cut': DipoleCut,'dipole_field': DipoleField,
     'gayberne': GayBerne,
     'class2_lj': Class2LennardJones,
@@ -84,6 +86,8 @@ def potential_from_spec(spec, *, base_directory=None):
                 params['special_bonds'] = SpecialBonds(**params['special_bonds'])
             return ChargeEquilibration.from_file(path,**params)
         mapping = params.pop('type_elements', ())
+        if style == 'rebo':
+            return REBO.from_file(path,type_elements=mapping,**params)
         if style in ('meam','meam_ms'):
             parameter_file = params.pop('parameter_file',None)
             if parameter_file is not None:
