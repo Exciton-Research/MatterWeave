@@ -102,13 +102,13 @@ def configuration(term):
 
 def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj',
               data_file=None,special='special_bonds lj/coul 1 1 1',pre_commands=(),charges=False,record_boxes=False,
-              record_cells=False,independent_thermo=False):
+              record_cells=False,independent_thermo=False,atom_style='full'):
     if data_file is None:
         write_data(directory/'system.data',state,topology)
     else:
         shutil.copyfile(data_file,directory/'system.data')
     boundary = ' '.join('p' if p else 'f' for p in state.cell.periodic)
-    lines = [f'units {units}','atom_style full',f'boundary {boundary}',*pre_commands,'read_data system.data']+commands
+    lines = [f'units {units}',f'atom_style {atom_style}',f'boundary {boundary}',*pre_commands,'read_data system.data']+commands
     lines += [special,'neighbor .3 bin','neigh_modify every 1 delay 0 check yes',
               'compute full all temp','compute_modify full extra/dof 0','compute tensor all pressure full',
               'fix integrate all nve',*fixes]

@@ -26,6 +26,8 @@ forces, torques and pressure work, including mixed charge-dipole interactions.
 These models run within MatterWeave, with no LAMMPS runtime dependency.
 Pressure control supports [selected and coupled box lengths](docs/axis-pressure.md),
 including partly periodic point, sphere and ellipsoid simulations.
+[Analytic planar walls](docs/planar-walls.md) provide LJ, harmonic, Morse
+and integrated colloid confinement with explicit force/work conventions.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

@@ -378,7 +378,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     lengths and returns (total potential energy, N by 3 Cartesian forces).
     IsotropicNPT rescales lengths together; AnisotropicNPT controls each
     length independently. Both rescale positions about the origin. With NPT or
-    pressure=True, each callback must also return its six virial components.
+    pressure=True, each callback must also return six virial components,
+    or nine when the lower tensor differs from the upper components.
     CustomIntegrator supplies fixed-cell initial/final integration hooks and
     JSON state, preserved in each frame for checkpointing.
     Close a partially consumed generator to release its worker pool immediately.
@@ -594,7 +595,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         for step in range(steps + 1):
             previous_positions = x
             if step and ensemble is not None:
-                x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, tally, start_step + step)
+                x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, cell_tally, start_step + step)
                 if not 0 < prod(map(float, box)) < float("inf") or not np.isfinite(x).all():
                     raise ValueError("integration produced invalid coordinates or box lengths")
                 if triclinic_npt:
@@ -643,6 +644,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                                   for owners, pairs in zip(blocks, candidates)]
                 reference, reference_box = x, box
             tally = np.zeros(6) if measure_virial else None
+            lower = None
             if not fast_model:
                 forces, energy = np.zeros_like(x), 0.
             elif workers == 1:
@@ -687,6 +689,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 forces += np.asarray(result.forces)
                 energy += result.energy
                 if measure_virial:
+                    if result.virial_lower is not None:
+                        lower = tally[3:]+np.asarray(result.virial_lower)
                     tally += np.asarray(result.virial)
             x.flags.writeable = False
             for name, potential in extra_terms:
@@ -695,12 +699,16 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     raise ValueError(f"{name}: expected energy, forces, and optionally virial")
                 if measure_virial:
                     if len(values) != 3:
-                        raise ValueError(f"{name}: pressure requires six virial components")
+                        raise ValueError(f"{name}: pressure requires six virial components, or nine for nonsymmetric work")
                     contribution = np.asarray(values[2])
-                    if (contribution.shape != (6,) or contribution.dtype.kind not in "fiu"
+                    if (contribution.shape not in ((6,),(9,)) or contribution.dtype.kind not in "fiu"
                             or not np.isfinite(contribution).all()):
-                        raise ValueError(f"{name}: expected six finite virial components")
-                    tally += contribution
+                        raise ValueError(f"{name}: expected six finite virial components, or nine for nonsymmetric work")
+                    if len(contribution) == 9:
+                        lower = (tally[3:]+contribution[6:] if lower is None else lower+contribution[6:])
+                    elif lower is not None:
+                        lower += contribution[3:]
+                    tally += contribution[:6]
                 term_energy, term_forces = values[:2]
                 term_forces = np.asarray(term_forces)
                 if (np.ndim(term_energy) != 0 or np.asarray(term_energy).dtype.kind not in "fiu" or
@@ -719,15 +727,23 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     update_bath(forces, v, start_step + step)
             if not np.isfinite(forces).all() or not isfinite(energy):
                 raise ValueError("force or potential energy exceeds the finite range")
+            # Cell evolution is h_dot=G*h, so upper-triangular G_ab does
+            # coordinate work against W_ba. Keep the pressure observable's
+            # upper tensor and the integration tensor distinct when an
+            # external/noncentral force supplies the lower components.
+            cell_tally = tally
+            if triclinic_npt and lower is not None and not np.array_equal(lower,tally[3:]):
+                cell_tally = tally.copy()
+                cell_tally[3:] = lower
             if step and ensemble is not None:
                 if constraints is not None:
                     # Thermostat kinetic energy must use tangent velocities,
                     # after the RATTLE velocity projection, not the unconstrained kick.
                     def project_velocity(values):
                         return constraint_solver.velocities(x,values)
-                    v = ensemble.finish(v, box, forces, mass, tally, project_velocity=project_velocity)
+                    v = ensemble.finish(v, box, forces, mass, cell_tally, project_velocity=project_velocity)
                 else:
-                    v = ensemble.finish(v, box, forces, mass, tally)
+                    v = ensemble.finish(v, box, forces, mass, cell_tally)
             elif step and integrator is not None:
                 next_v, state = integrator.final_integrate(
                     context(start_step + step), json.loads(integration_state))
@@ -754,4 +770,6 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                         bool(rebuild), types, tensor, ensemble.rates if npt is not None else None,
                         integration_state, ensemble.chain_state if ensemble is not None else None,
                         extended_energy=extended, charges=charge, removed_dof=removed_dof,
-                        constraint_forces=constraint_forces)
+                        constraint_forces=constraint_forces,
+                        integration_virial=tuple(map(float,tally)) if lower is not None else None,
+                        integration_virial_lower=tuple(map(float,lower)) if lower is not None else None)

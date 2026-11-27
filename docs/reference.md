@@ -32,6 +32,7 @@ All names below are available directly from `matterweave`.
 | `DipoleShiftedForce(cutoff, dipoles, dielectric=1, include_charge_charge=True, special_bonds=None, coefficients=(), mix="geometric")` | Smooth electrostatic energy, forces and torques; optional typed cutoff/scale rows; [quadratic LJ composition](dipole-shifted.md). |
 | `AnisotropicNPT(temperature, pressure, tdamp, pdamp, ...)` | Independent x/y/z box lengths under a common pressure, with chains and ramps. [Equations and scope](anisotropic-pressure.md) |
 | `AxisNPT(temperature, pressure, tdamp, pdamp, ..., axes=("x","y","z"), couple="none")` | Selected/coupled orthorhombic lengths, partly periodic cells, point/sphere/ellipsoid dynamics and exact restart. [Work and MTK conventions](axis-pressure.md) |
+| `PlanarWall(face="zlo", position=0, method="lj93", epsilon=1, sigma=1, cutoff=2.5, alpha=1, length=1, cutoff_mode="energy_shift", particles=None, virial_mode="wall", allow_periodic=False)` | Six analytic confinement laws, reaction forces, stable shifts and explicit wall/coordinate-work moments. [Equations and conventions](planar-walls.md) |
 | `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
 | `VerletList(cutoff, skin, method="auto")` | Keep the instance across frames and iterate over `pairs(state)` for current neighbors in the same format as `neighbor_pairs`. |
 | `evaluate(state, potentials)` | Evaluate and sum a sequence of terms at fixed positions. An empty sequence yields zero energy and forces. |
@@ -145,6 +146,10 @@ preserving their ratios. Each frame records its current lengths in
 `frame.settings.box`. The shortest length must stay at least twice the
 pair cutoff throughout the run. A custom force callback must supply the
 six conservative virial components even when pressure output is disabled.
+NumPy callbacks may instead return nine components in xx, yy, zz, xy, xz,
+yz, yx, zx, zy order for nonsymmetric force work. Triclinic/stress cell
+integration uses the supplied lower triangle; six-component callbacks
+retain the symmetric-tensor contract.
 
 The deterministic Nose-Hoover equations include the Martyna-Tobias-Klein
 correction and one thermostat each for the particles and the isotropic

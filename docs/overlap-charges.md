@@ -83,6 +83,12 @@ field already appears in the effective charge energy. The field is held
 fixed in the laboratory frame during cell derivatives, so its cell-work
 tensor can be nonsymmetric. `Evaluation.virial_lower` carries yx, zx, zy;
 `virial` retains xx, yy, zz, xy, xz, yz.
+Point-particle triclinic/stress pressure integration retains that lower
+tensor for cell work, just as rigid-body integration does. Frame
+`integration_virial` and `integration_virial_lower` expose the complete
+force-work tensor when a point model supplies nonsymmetric components.
+Older point trajectories that discarded those components continue with
+the corrected work law; current checkpoints continue exactly.
 
 ReaxFF retains its base thirteen energy components and adds
 `overlap_electronegativity = 23.02*sum(q_i*(chi_eff_i-chi_i))`.

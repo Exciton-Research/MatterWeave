@@ -13,6 +13,7 @@ from .acks2 import ACKS2
 from .overlap_qeq import QTPIE,RelativeQEq
 from .streitz import StreitzMintmire,SlaterQEq
 from .ctip import CTIP
+from .walls import PlanarWall
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
@@ -56,6 +57,7 @@ STYLES = {
     'streitz': StreitzMintmire,
     'slater_qeq': SlaterQEq,
     'ctip': CTIP,
+    'planar_wall': PlanarWall,
     'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
     'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,
     'dihedrals': FourierDihedrals, 'morse': Morse, 'buckingham': Buckingham,

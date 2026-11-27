@@ -399,6 +399,17 @@ friction and tangential history. Sphere runs support fixed-cell NVE,
 rotation output, imported LAMMPS sphere data, protocols and exact restart.
 [Complete input and contact conventions](sphere-contacts.md)
 
+## Planar confinement
+
+For nonperiodic confinement, potential style `planar_wall` accepts `face`,
+fixed `position`, `method` (`lj93`, `lj126`, `lj1043`, `harmonic`, `morse`
+or `colloid`) and the corresponding strength/length parameters. Add
+separate walls for different faces. `particles` selects rows; colloid
+walls additionally require positive radii. `allow_periodic` explicitly
+permits a periodic normal direction. Choose `virial_mode` for reference
+wall traction or fixed-wall coordinate work.
+[Complete input, cutoff and pressure conventions](planar-walls.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style
