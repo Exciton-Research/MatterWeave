@@ -406,6 +406,15 @@ kinetic parameters from its own force field when
 compose them with charge-independent interactions. Each disconnected
 kinetic component is neutral.
 
+Styles `qtpie` and `qeq_relative` provide [Gaussian-overlap charges](overlap-charges.md).
+Use inline `[type,chi,eta,gamma,alpha]` coefficients, or `file` together
+with `gaussian_file`. ReaxFF accepts those charge methods with
+`gaussian_exponents=[[type,alpha],...]` or a relative `gaussian_file`.
+`field` and `field_scale` control uniform relative electric fields.
+The native conservative energy includes effective electronegativity and
+its derivatives; the linked conventions explain differences from the
+reference charge-fix/pair-energy combination.
+
 ## Staged simulation protocols
 
 A run file can contain a nonempty `stages` array instead of top-level `steps`,

@@ -12,6 +12,7 @@ from .qeq import ChargeEquilibration,ChargeSolution
 from .reaxff_energy import COULOMB,POLARIZATION,Environment,taper
 from .reaxff_parameters import Parameters,number,read_force_field,read_control_file
 from .acks2 import ACKS2System
+from .overlap_qeq import QTPIE,RelativeQEq,OverlapElectronegativity,read_gaussian_exponents
 
 
 def _numeric_rows(rows):
@@ -48,13 +49,16 @@ class ReaxFF(_VirialPotential):
     lgvdw: bool = False
     energy_scale: float = 1.
     charge_method: str = 'qeq'
+    gaussian_exponents: tuple = ()
+    field: tuple = (0.,0.,0.)
+    field_scale: float = 1.
 
     equilibrates_charges = True
     uses_charges = True
 
     def __post_init__(self):
-        if self.charge_method not in ('qeq','acks2'):
-            raise ValueError('ReaxFF charge_method must be qeq or acks2')
+        if self.charge_method not in ('qeq','acks2','qtpie','qeq_relative'):
+            raise ValueError('ReaxFF charge_method must be qeq, acks2, qtpie or qeq_relative')
         for flag in ('equilibrate_charges','enobonds','lgvdw'):
             if type(getattr(self,flag)) is not bool:
                 raise ValueError('ReaxFF '+flag+' must be true or false')
@@ -102,12 +106,38 @@ class ReaxFF(_VirialPotential):
         solver = ChargeEquilibration(coefficients,cutoff=self.cutoff,method='shielded',coupling=COULOMB/POLARIZATION,
             total_charge=self.total_charge,tolerance=self.tolerance,max_iterations=self.max_iterations)
         object.__setattr__(self,'_solver',solver)
+        if self.charge_method in ('qtpie','qeq_relative'):
+            exponents = tuple(self.gaussian_exponents)
+            for label,exponent in exponents:
+                particle_type(label)
+            lookup = dict(exponents)
+            included = {label for label,a in labels.items() if a is not None}
+            if len(lookup) != len(exponents) or set(lookup) != included:
+                raise ValueError('ReaxFF Gaussian exponents must name every included type exactly once')
+            cls = QTPIE if self.charge_method == 'qtpie' else RelativeQEq
+            overlap = cls(tuple(row+(lookup[row[0]],) for row in coefficients),cutoff=self.cutoff,
+                coupling=COULOMB/POLARIZATION,total_charge=self.total_charge,tolerance=self.tolerance,
+                max_iterations=self.max_iterations,field=self.field,field_scale=self.field_scale)
+            object.__setattr__(self,'gaussian_exponents',tuple((row[0],row[4]) for row in overlap.coefficients))
+            object.__setattr__(self,'field',overlap.field)
+            object.__setattr__(self,'field_scale',overlap.field_scale)
+            object.__setattr__(self,'_overlap_model',overlap)
+        else:
+            from .core import vector
+            if self.gaussian_exponents or any(vector(self.field)) or self.field_scale != 1.:
+                raise ValueError('ReaxFF Gaussian exponents and relative-field options require qtpie or qeq_relative')
+            object.__setattr__(self,'field',(0.,0.,0.))
+            object.__setattr__(self,'gaussian_exponents',())
 
     @classmethod
-    def from_file(cls,path,*,type_elements=(),lgvdw=False,control_file=None,**options):
+    def from_file(cls,path,*,type_elements=(),lgvdw=False,control_file=None,gaussian_file=None,**options):
         rows = read_force_field(path,lgvdw)
         controls = read_control_file(control_file) if control_file is not None else {}
         controls.update(options)
+        if gaussian_file is not None:
+            if 'gaussian_exponents' in controls:
+                raise ValueError('choose Gaussian exponent records or a Gaussian file')
+            controls['gaussian_exponents'] = read_gaussian_exponents(gaussian_file)
         return cls(*rows,type_elements=type_elements,lgvdw=lgvdw,**controls)
 
     def _types(self,state):
@@ -129,6 +159,9 @@ class ReaxFF(_VirialPotential):
             return self._acks_system(state).solve(self.tolerance,self.max_iterations)
         p = self._parameters
         rows = [(p.atoms[a]['chi'],p.atoms[a]['eta'],p.atoms[a]['gamma']) if a is not None else (0.,1.,1.) for a in labels]
+        overlap = self._overlap(state)
+        if overlap is not None:
+            rows = [(chi,)+row[1:] for chi,row in zip(overlap.effective,rows)]
         pairs = []
         for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
             if labels[i] is None or labels[j] is None:
@@ -145,6 +178,22 @@ class ReaxFF(_VirialPotential):
         rows = [tuple(p.atoms[a][key] for key in ('chi','eta','gamma','bcut_acks2')) if a is not None else None
                 for a in self._types(state)]
         return ACKS2System(state,rows,p.g[34],self.cutoff,p.g[11],COULOMB/POLARIZATION)
+
+    def _overlap(self,state):
+        model = getattr(self,'_overlap_model',None)
+        if model is None:
+            return None
+        lookup = {row[0]:row[1:] for row in model.coefficients}
+        # NULL types neither contribute overlaps nor receive response energy.
+        self._types(state)
+        return OverlapElectronegativity(state,[lookup.get(t) for t in state.types],model.overlap_cutoff,
+                                       model.relative,model.field,model.field_scale)
+
+    def effective_electronegativities(self,state):
+        overlap = self._overlap(state)
+        if overlap is not None:
+            return overlap.effective
+        return tuple(self._parameters.atoms[a]['chi'] if a is not None else 0. for a in self._types(state))
 
     def _effective_potentials(self,state):
         if self.charge_method == 'acks2':
@@ -170,7 +219,12 @@ class ReaxFF(_VirialPotential):
         environment = Environment(state,self._types(state),self._parameters,self._effective_potentials(state))
         try:
             environment.energy()
-            return dict(environment.components)
+            components = dict(environment.components)
+            overlap = self._overlap(state)
+            if overlap is not None:
+                components['overlap_electronegativity'] = overlap.contribution(state.charges,
+                    correction=True,energy_scale=POLARIZATION*self.energy_scale).energy
+            return components
         finally:
             environment.tape.clear()
 
@@ -198,9 +252,20 @@ class ReaxFF(_VirialPotential):
                     forces[j][axis] -= force[axis]
                 if tally is not None:
                     _add_outer(tally,delta,force)
-            if not isfinite(value(energy)) or not all(isfinite(x) for row in forces for x in row):
+            total = value(energy)
+            lower = None
+            overlap = self._overlap(state)
+            if overlap is not None:
+                result = overlap.contribution(state.charges,correction=True,virial=tally is not None,
+                                              energy_scale=POLARIZATION*self.energy_scale)
+                total = fsum((total,result.energy))
+                forces = [[a+b for a,b in zip(first,second)] for first,second in zip(forces,result.forces)]
+                if tally is not None:
+                    lower = tuple(a+b for a,b in zip(tally[3:],result.virial_lower))
+                    tally[:] = [a+b for a,b in zip(tally,result.virial)]
+            if not isfinite(total) or not all(isfinite(x) for row in forces for x in row):
                 raise ValueError('ReaxFF energy or force exceeds the finite range')
-            return Evaluation(value(energy),tuple(map(tuple,forces)),charges=state.charges)
+            return Evaluation(total,tuple(map(tuple,forces)),charges=state.charges,virial_lower=lower)
         finally:
             # Nodes retain their tape. Break that reference cycle after the
             # force has been consumed instead of retaining whole dense graphs

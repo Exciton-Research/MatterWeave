@@ -65,7 +65,8 @@ At thresholds and exactly singular geometries these branch conventions
 can limit differentiability, as they do in the reference model.
 
 `material.energy_components(state)` reports the thirteen energy families
-for QEq, or fifteen with ACKS2 (adding kinetic and charge-potential coupling).
+for QEq, fifteen with ACKS2 (adding kinetic and charge-potential coupling),
+or fourteen with QTPIE/relative-potential QEq (adding effective electronegativity).
 `material.bond_orders(state)` reports `(id_i,id_j,total,sigma,pi,pi_pi)` for
 corrected bonds above `bond_graph_cutoff` (default 0.3); an explicit
 `cutoff=` changes reporting only. Reporting uses the original particle IDs.
@@ -111,6 +112,15 @@ ACKS2 also minimizes the reported energy, using `332.06371/23.02` in
 its charge equations. The ACKS2 benchmark documents this distinction from
 the reference's separately rounded solver constant and checks both conventions.
 
+Set `charge_method="qtpie"` or `"qeq_relative"`, with
+`gaussian_exponents=((type,alpha),...)` or `gaussian_file` in `from_file`,
+for [Gaussian-overlap charge response](overlap-charges.md). Optional
+`field=(Ex,Ey,Ez)` and `field_scale` set a uniform relative electric field.
+Native energy includes effective electronegativity and its complete geometry
+derivatives. These conservative energies/forces intentionally differ from
+the reference pair model's absolute-chi energy plus charge-fix behavior;
+see the linked equations and comparison conventions.
+
 Set `equilibrate_charges=False` to use supplied charges without updating
 them. This model already contains the complete charge energy; combining
 it with another charge-dependent model is rejected. `solve(state)` returns
@@ -146,8 +156,8 @@ longer periodic cutoff.
 
 This is a single-process reference implementation. Close coordination and
 four-body interactions determine derivative-graph memory and runtime.
-It does not provide QTPIE, relative-potential QEq, extended charge
-dynamics, external electric-field charge coupling, ReaxFF species-analysis
+It does not provide extended charge dynamics, spatially varying fields,
+external-field charge coupling for the QEq/ACKS2 modes, ReaxFF species-analysis
 fixes, MPI force decomposition or accelerator kernels. COMB and
 machine-learned reactive models remain separate unimplemented families.
 

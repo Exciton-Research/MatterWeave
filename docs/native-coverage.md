@@ -17,7 +17,7 @@ files are not yet supported.
 | Pair interactions | `LennardJones`, `LennardJonesMixture`, `TabulatedPair`; `Morse` / `morse`, `Buckingham` / `buckingham`, `Yukawa` / `yukawa`, `SoftPair` / `soft` |
 | Charges | `Coulomb` / `coulomb`, with `method` equal to `cut`, `debye`, or `dsf`; `Ewald` / `ewald`; FFT `PPPM` / `pppm` |
 | Polar rigid particles | `DipoleCut` / `dipole_cut`: bare charge-charge, charge-dipole and dipole-dipole forces/torques; `DipoleField` / `dipole_field`: uniform external fields; [body moments](dipoles.md); `DipoleEwald` / `dipole_ewald`: periodic long-range forces, torques, background and full cell-work tensor; [conventions](dipole-ewald.md); `DipoleShiftedForce` / `dipole_sf`: smooth electrostatic cutoffs, pair scales and typed cutoffs; [quadratic-shift LJ composition](dipole-shifted.md) |
-| Variable charges | `ChargeEquilibration` / `qeq`: native point or shielded charge equilibration, atomic self energy and consistent pair forces; [QEq conventions](charge-equilibration.md); `ACKS2` / `acks2`: finite-range kinetic response, neutral dissociation, auxiliary energies and analytic forces; [ACKS2 conventions](acks2.md) |
+| Variable charges | `ChargeEquilibration` / `qeq`: native point or shielded charge equilibration; [QEq conventions](charge-equilibration.md); `ACKS2` / `acks2`: finite-range kinetic response and neutral dissociation; [ACKS2 conventions](acks2.md); `QTPIE` / `qtpie`, `RelativeQEq` / `qeq_relative`: Gaussian overlaps, relative uniform fields and complete energy derivatives; [conservative force conventions](overlap-charges.md) |
 | Bonds | `HarmonicBonds` / `bonds`, `TypedBonds` / `typed_bonds`, `FENEBonds` / `fene_bonds`, `MorseBonds` / `morse_bonds` |
 | Angles | `HarmonicAngles` / `angles`, `TypedAngles` / `typed_angles`, `CosineAngles` / `cosine_angles` |
 | Torsions | `FourierDihedrals` / `dihedrals`, `TypedDihedrals` / `typed_dihedrals`, `OPLSDihedrals` / `opls_dihedrals`, `HarmonicImpropers` / `harmonic_impropers` |
@@ -30,7 +30,7 @@ files are not yet supported.
 | Covalent materials | `StillingerWeber` / `stillinger_weber`, `Tersoff` / `tersoff`, plus `StillingerWeberMixture` / `stillinger_weber_mixture` and `TersoffMixture` / `tersoff_mixture` |
 | Reactive hydrocarbons | `REBO` / `rebo`: second-generation C/H bond order, geometry-driven bond formation/breaking, angular/conjugation/dihedral corrections and analytic forces; [conventions](rebo.md) |
 | Adaptive reactive hydrocarbons | `AIREBO` / `airebo`, `AIREBOMorse` / `airebo_morse`, `AIREBOBC` / `airebo_bc`: screened intermolecular terms, explicit torsion, Morse and bond-centric fits; [conventions](airebo.md) |
-| Reactive variable-charge systems | `ReaxFF` / `reaxff`: conventional/low-gradient force fields, corrected bond orders, coordination, angles, torsion/conjugation, hydrogen bonds, shielded nonbonded interactions and variational QEq or ACKS2 charges; [conventions and charge differences](reaxff.md) |
+| Reactive variable-charge systems | `ReaxFF` / `reaxff`: conventional/low-gradient force fields, corrected bond orders, coordination, angles, torsion/conjugation, hydrogen bonds, shielded nonbonded interactions and variational QEq, ACKS2, QTPIE or relative-potential QEq charges; [conventions and charge/force differences](reaxff.md) |
 | Geometry and constraints | Restricted triclinic cells, independently periodic lattice directions; `Rattle` fixed-distance constraints |
 | Rotating spheres and contacts | `State.radii`, `angular_velocities`; `GranularContact` / `granular`: Hooke/Hertz, damping, friction and persistent shear memory; full-body NVT, NPT in all four pressure modes and Langevin `omega` baths; [conventions and validation](sphere-contacts.md) |
 | Ellipsoids and liquid crystals | `State.semiaxes`, `quaternions`, `angular_momenta`; `GayBerne` / `gayberne`: analytic forces/torques, reversible rotation, NVE/NVT/NPT in all four pressure modes, rotational Langevin baths and exact restart; [scope and reference differences](ellipsoids.md) |
@@ -213,7 +213,8 @@ gradients and diagonal/shear virials. Execution tests cover serial/NumPy
 agreement, mixed species, constrained NVT, and exact checkpoint continuation.
 
 LAMMPS coverage is not complete. Major remaining families include
-COMB reactive models, FFT dipolar solvers, further charge-equilibration methods and long-range coupling,
+COMB reactive models, FFT dipolar solvers, Slater/CTIP charge kernels,
+extended charge dynamics and long-range charge-equilibration coupling,
 machine-learned
 potentials, additional aspherical particle models, rolling/cohesive contact models, selected-axis and coupled pressure control,
 additional force-field cross terms and constraints, further system formats,
