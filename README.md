@@ -30,6 +30,8 @@ including partly periodic point, sphere and ellipsoid simulations.
 and integrated colloid confinement with explicit force/work conventions.
 [Tabulated walls](docs/tabulated-walls.md) accept custom energy/force
 tables, with conservative cubic interpolation and embedded restart data.
+[Expression and outside-only walls](docs/expression-walls.md) support
+custom formulas with analytic derivatives and harmonic exterior restraints.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

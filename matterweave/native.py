@@ -15,6 +15,8 @@ from .streitz import StreitzMintmire,SlaterQEq
 from .ctip import CTIP
 from .walls import PlanarWall
 from .wall_table import TabulatedWall
+from .wall_expression import ExpressionWall
+from .wall_outside import OutsideHarmonicWall
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
@@ -60,6 +62,8 @@ STYLES = {
     'ctip': CTIP,
     'planar_wall': PlanarWall,
     'tabulated_wall': TabulatedWall,
+    'expression_wall': ExpressionWall,
+    'outside_harmonic_wall': OutsideHarmonicWall,
     'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
     'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,
     'dihedrals': FourierDihedrals, 'morse': Morse, 'buckingham': Buckingham,

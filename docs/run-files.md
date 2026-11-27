@@ -418,6 +418,13 @@ selection and virial options apply. File samples are embedded before
 running; checkpoints do not need the source files.
 [Table and cutoff conventions](tabulated-walls.md).
 
+`expression_wall` takes an `expression` string and optional `parameters`
+name/value pairs. `outside_harmonic_wall` takes `epsilon` and optional
+`cutoff` (null means an unbounded exterior restraint). Both use the same
+face, position, selection and virial options. Outside restraints allow
+signed inward distances and exert no force on the interior side.
+[Formula syntax, outside bands and reference differences](expression-walls.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

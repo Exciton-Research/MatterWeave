@@ -95,6 +95,10 @@ def _shifted_colloid(radius,epsilon,sigma,r,cutoff,mode):
 
 class _PlanarGeometry(_VirialPotential):
     _needs_radius = False
+    _allow_exterior = False
+
+    def _traction_distance(self,distance):
+        return distance
 
     def _validate_geometry(self):
         if self.face not in FACES:
@@ -144,14 +148,14 @@ class _PlanarGeometry(_VirialPotential):
                     if any(images):
                         point = cell.cartesian(tuple(a-n for a,n in zip(fractional,images)))
                 distance = normal*(point[axis]-self.position)
-                if distance <= 0.:
+                if distance <= 0. and not self._allow_exterior:
                     raise ValueError('particle is on or behind the wall')
                 radius = float(state.radii[i]) if self._needs_radius else None
                 energy,radial = self.energy_force(distance,radius=radius)
                 energies.append(energy)
                 force[axis] = normal*radial
                 if tally is not None and self.virial_mode != 'none':
-                    branch = point if self.virial_mode == 'position' else tuple(normal*distance if a == axis else 0. for a in range(3))
+                    branch = point if self.virial_mode == 'position' else tuple(normal*self._traction_distance(distance) if a == axis else 0. for a in range(3))
                     _add_outer(tally,branch,force)
                     if lower is not None:
                         for k,(a,b) in enumerate(((1,0),(2,0),(2,1))):

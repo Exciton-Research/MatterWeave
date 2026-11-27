@@ -140,7 +140,8 @@ two wall faces and a nonperiodic normal direction. Colloid sphere dynamics
 also preserve rotation state and checkpoint continuation.
 
 User-supplied [tabulated walls](tabulated-walls.md) use the same geometry,
-selection and work conventions. Moving/variable walls, expression walls, harmonic outside bands,
+selection and work conventions. [Expression and outside-only walls](expression-walls.md)
+add user formulas and exterior harmonic restraints. Moving/variable walls,
 reflective/stochastic boundaries and curved regions are not included in
 this class. Fixed walls and their captured edge coordinates remain fixed
 through protocol stage changes unless the model itself is replaced.
