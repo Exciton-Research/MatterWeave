@@ -303,6 +303,7 @@ class OverlapArrays(TestCase):
                 source = root/'run.json'
                 source.write_text(json.dumps(data))
                 run = read_run(source)
+                self.assertIn(gauss.resolve(),run.source_paths)
                 frames = list(run_protocol(run))
                 checkpoint = root/(style+'.npz')
                 save_checkpoint(checkpoint,frames[2])

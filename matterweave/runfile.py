@@ -58,7 +58,7 @@ def _resolve_files(data, directory=None):
     if isinstance(specs,dict):
         result = {}
         for style,params in specs.items():
-            if isinstance(params,dict) and 'file' in params:
+            if isinstance(params,dict) and ('file' in params or style == 'region_wall'):
                 spec = potential_spec(potential_from_spec(dict(params,style=style),base_directory=directory))
                 spec.pop('style')
                 result[style] = spec
@@ -66,7 +66,7 @@ def _resolve_files(data, directory=None):
                 result[style] = params
     elif isinstance(specs,list):
         result = [potential_spec(potential_from_spec(spec,base_directory=directory))
-                  if isinstance(spec,dict) and 'file' in spec else spec for spec in specs]
+                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') == 'region_wall') else spec for spec in specs]
     else:
         return data
     return dict(data,potentials=result)
@@ -238,7 +238,7 @@ def _parse(data):
         for field, value in params.items():
             if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff') and value is None:
                 continue
-            if field not in ('style', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
+            if field not in ('style', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
                              'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'charge_method', 'summation', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'face', 'allow_periodic', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
@@ -314,13 +314,12 @@ def read_run(path):
             specs = data.get('potentials',())
             entries = list(specs.values()) if isinstance(specs,dict) else specs if isinstance(specs,list) else []
             entries = [data.get('system')]+list(entries)
+            entries += [entry['wall'] for entry in entries if isinstance(entry,dict) and isinstance(entry.get('wall'),dict)]
             for entry in entries:
-                if isinstance(entry,dict) and isinstance(entry.get('file'),str):
-                    sources.append((directory/entry['file']).resolve())
-                    if isinstance(entry.get('parameter_file'),str):
-                        sources.append((directory/entry['parameter_file']).resolve())
-                    if isinstance(entry.get('control_file'),str):
-                        sources.append((directory/entry['control_file']).resolve())
+                if isinstance(entry,dict):
+                    for name in ('file','parameter_file','control_file','gaussian_file'):
+                        if isinstance(entry.get(name),str):
+                            sources.append((directory/entry[name]).resolve())
         from dataclasses import replace
         return replace(_parse(_resolve_files(data,directory)),source_paths=tuple(sources))
     except (TypeError, ValueError, OverflowError) as exc:

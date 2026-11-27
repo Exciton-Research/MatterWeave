@@ -425,6 +425,13 @@ face, position, selection and virial options. Outside restraints allow
 signed inward distances and exert no force on the interior side.
 [Formula syntax, outside bands and reference differences](expression-walls.md).
 
+`region_wall` combines a `region` object (`shape` sphere/plane/block/cylinder)
+and a nested radial `wall` specification (planar/table/expression style).
+Set `particles` and `virial_mode` on the outer object. Regions are fixed;
+interior multiface contacts and exterior edges/corners are supported.
+Nested wall-table paths are relative to the run file and are embedded
+before checkpointing. [Complete geometry and work conventions](region-walls.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

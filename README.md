@@ -32,6 +32,8 @@ and integrated colloid confinement with explicit force/work conventions.
 tables, with conservative cubic interpolation and embedded restart data.
 [Expression and outside-only walls](docs/expression-walls.md) support
 custom formulas with analytic derivatives and harmonic exterior restraints.
+[Geometric region walls](docs/region-walls.md) provide spherical cavities,
+cylinders, blocks and arbitrary planes with native analytic or user wall laws.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

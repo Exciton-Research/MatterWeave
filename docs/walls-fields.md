@@ -85,9 +85,12 @@ extra contact-radius factor in classic tangential wall forces in LAMMPS
 contact energy is a diagnostic under friction/history, not a conserved
 Hamiltonian.
 
-Moving normal boundaries, oscillating walls, curved regions, thermal walls,
-rolling/twisting resistance, cohesive contacts and sphere thermostats or
-barostats remain separate extensions.
+[Analytic walls](planar-walls.md), [user wall laws](expression-walls.md)
+and [fixed region walls](region-walls.md) provide additional conservative
+confinement. Sphere thermostats and pressure control are described in
+[sphere dynamics](sphere-contacts.md). Moving normal boundaries,
+oscillating/thermal walls, curved frictional contacts, rolling/twisting
+resistance and cohesive contacts remain separate extensions.
 
 Both manuals and source were consulted at LAMMPS revision
 `06428256f980b63d014d81b9ad973a6141976a1b`:

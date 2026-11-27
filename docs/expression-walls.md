@@ -103,7 +103,9 @@ Use the work convention appropriate to the intended cell deformation.
 
 Both styles embed all formula/coefficient/geometry settings into checkpoints.
 Point, sphere and ellipsoid runs use the same center forces without wall
-torque. Moving walls, reflection and curved regions remain separate work.
+torque. [RegionWall](region-walls.md) applies analytic/table/formula laws
+to fixed sphere, cylinder, block and plane surfaces. Moving walls and
+reflection remain separate work.
 
 ## Reference conventions and validation
 

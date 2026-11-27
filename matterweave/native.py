@@ -17,6 +17,8 @@ from .walls import PlanarWall
 from .wall_table import TabulatedWall
 from .wall_expression import ExpressionWall
 from .wall_outside import OutsideHarmonicWall
+from .wall_region import RegionWall
+from .regions import region_spec
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
@@ -64,6 +66,7 @@ STYLES = {
     'tabulated_wall': TabulatedWall,
     'expression_wall': ExpressionWall,
     'outside_harmonic_wall': OutsideHarmonicWall,
+    'region_wall': RegionWall,
     'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
     'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,
     'dihedrals': FourierDihedrals, 'morse': Morse, 'buckingham': Buckingham,
@@ -89,6 +92,11 @@ def potential_spec(potential):
         if not f.init:
             continue
         value = getattr(potential, f.name)
+        if type(potential) is RegionWall:
+            if f.name == 'region':
+                value = region_spec(value)
+            elif f.name == 'wall':
+                value = potential_spec(value)
         if isinstance(value, SpecialBonds):
             value = dict(bonds=value.bonds, lj=value.lj, coul=value.coul)
         result[f.name] = value
@@ -100,6 +108,10 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
+    if style == 'region_wall' and isinstance(params.get('wall'),dict):
+        if params['wall'].get('style') not in ('planar_wall','tabulated_wall','expression_wall'):
+            raise ValueError('region radial law must be a planar, tabulated or expression wall')
+        params['wall'] = potential_from_spec(params['wall'],base_directory=base_directory)
     if 'file' in params:
         from pathlib import Path
         filename = params.pop('file')
