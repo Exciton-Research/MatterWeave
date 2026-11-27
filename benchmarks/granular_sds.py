@@ -16,7 +16,7 @@ from matterweave.checkpoint import save_checkpoint,restart
 from benchmarks.sphere_contacts import reference,compare,modular_law
 
 
-def plane_case(args,face,method,tangential,*,material=None,damping='viscoelastic'):
+def plane_case(args,face,method,tangential,*,material=None,damping='viscoelastic',jkr=False):
     axis = 'xyz'.index(face[0])
     sign = 1. if face.endswith('lo') else -1.
     position = 1. if sign == 1. else 7.
@@ -34,8 +34,8 @@ def plane_case(args,face,method,tangential,*,material=None,damping='viscoelastic
     if material is None:
         p = GranularSDSPlane(normal_stiffness=1000.,method=method,**options)
     else:
-        from matterweave import MaterialPlane
-        p = MaterialPlane(**material,**options)
+        from matterweave import MaterialPlane,JKRPlane
+        p = (JKRPlane if jkr else MaterialPlane)(**material,**options)
     s = State((0,),(1.,),(tuple(x),),(velocity,),Cell((8.,)*3,periodic=periodic),
               radii=(.5,),angular_velocities=((.3,-.2,.4),))
     limits = f'{position:.17g} NULL' if sign == 1. else f'NULL {position:.17g}'
@@ -58,7 +58,7 @@ def plane_case(args,face,method,tangential,*,material=None,damping='viscoelastic
         raise AssertionError((face,method,tangential,errors))
     name = f'plane-{face}-{method}-{tangential}'
     if material is not None:
-        name += '-'+('dmt' if p.surface_energy else 'material')+'-'+damping
+        name += '-'+('jkr' if jkr else 'dmt' if p.surface_energy else 'material')+'-'+damping
     path = args.out/(name+'.npz')
     save_checkpoint(path,frames[40])
     for a,b in zip(restart(path,steps=60,pressure=True),frames[40:]):

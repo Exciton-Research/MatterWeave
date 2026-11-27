@@ -1,0 +1,2658 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "jkr-0.05-linear_history-none-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 1.1102230246251565e-16,
+      "max_force": 1.9539925233402755e-14,
+      "max_angular_velocity": 4.163336342344337e-16,
+      "max_torque": 1.7763568394002505e-15,
+      "max_total_kinetic_energy": 4.163336342344337e-17,
+      "max_pressure_tensor": 3.642919299551295e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-linear_history-none-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 2.220446049250313e-16,
+      "max_force": 1.545430450278218e-13,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 1.1324274851176597e-14,
+      "max_total_kinetic_energy": 8.881784197001252e-16,
+      "max_pressure_tensor": 1.687538997430238e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-linear_history-velocity-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 1.1102230246251565e-16,
+      "max_force": 7.993605777301127e-15,
+      "max_angular_velocity": 2.7755575615628914e-16,
+      "max_torque": 1.1657341758564144e-15,
+      "max_total_kinetic_energy": 6.938893903907228e-17,
+      "max_pressure_tensor": 1.5612511283791264e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-linear_history-velocity-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 0.0,
+      "max_velocity": 2.42861286636753e-16,
+      "max_force": 1.8329782136561334e-13,
+      "max_angular_velocity": 3.3306690738754696e-16,
+      "max_torque": 1.3100631690576847e-14,
+      "max_total_kinetic_energy": 4.440892098500626e-16,
+      "max_pressure_tensor": 1.2434497875801753e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-linear_history-mass_velocity-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 2.220446049250313e-16,
+      "max_force": 9.769962616701378e-15,
+      "max_angular_velocity": 2.7755575615628914e-16,
+      "max_torque": 1.2212453270876722e-15,
+      "max_total_kinetic_energy": 6.245004513516506e-17,
+      "max_pressure_tensor": 1.734723475976807e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-linear_history-mass_velocity-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 2.7755575615628914e-17,
+      "max_velocity": 3.3306690738754696e-16,
+      "max_force": 1.8118839761882555e-13,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 1.3766765505351941e-14,
+      "max_total_kinetic_energy": 6.661338147750939e-16,
+      "max_pressure_tensor": 1.4210854715202004e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-linear_history-viscoelastic-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 2.7755575615628914e-16,
+      "max_force": 1.3322676295501878e-14,
+      "max_angular_velocity": 1.1102230246251565e-16,
+      "max_torque": 7.771561172376096e-16,
+      "max_total_kinetic_energy": 5.551115123125783e-17,
+      "max_pressure_tensor": 2.42861286636753e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-linear_history-viscoelastic-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 0.0,
+      "max_velocity": 3.608224830031759e-16,
+      "max_force": 1.794120407794253e-13,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 1.2878587085651816e-14,
+      "max_total_kinetic_energy": 8.881784197001252e-16,
+      "max_pressure_tensor": 2.042810365310288e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-mindlin-none-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 5.551115123125783e-17,
+      "max_force": 2.842170943040401e-14,
+      "max_angular_velocity": 2.5673907444456745e-16,
+      "max_torque": 6.106226635438361e-16,
+      "max_total_kinetic_energy": 5.551115123125783e-17,
+      "max_pressure_tensor": 5.204170427930421e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-mindlin-none-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 0.0,
+      "max_velocity": 2.7755575615628914e-16,
+      "max_force": 1.4921397450962104e-13,
+      "max_angular_velocity": 1.1102230246251565e-16,
+      "max_torque": 1.8665624601510444e-15,
+      "max_total_kinetic_energy": 4.440892098500626e-16,
+      "max_pressure_tensor": 1.509903313490213e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-mindlin-velocity-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 1.1102230246251565e-16,
+      "max_force": 7.993605777301127e-15,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 7.771561172376096e-16,
+      "max_total_kinetic_energy": 5.551115123125783e-17,
+      "max_pressure_tensor": 1.5612511283791264e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-mindlin-velocity-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 0.0,
+      "max_velocity": 3.3306690738754696e-16,
+      "max_force": 1.7408297026122455e-13,
+      "max_angular_velocity": 4.718447854656915e-16,
+      "max_torque": 1.2812667593564697e-14,
+      "max_total_kinetic_energy": 6.661338147750939e-16,
+      "max_pressure_tensor": 1.509903313490213e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-mindlin-mass_velocity-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-17,
+      "max_force": 1.1546319456101628e-14,
+      "max_angular_velocity": 2.7755575615628914e-16,
+      "max_torque": 2.7755575615628914e-16,
+      "max_total_kinetic_energy": 5.551115123125783e-17,
+      "max_pressure_tensor": 2.2551405187698492e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-mindlin-mass_velocity-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 2.7755575615628914e-17,
+      "max_velocity": 3.608224830031759e-16,
+      "max_force": 1.7363888105137448e-13,
+      "max_angular_velocity": 2.6645352591003757e-15,
+      "max_torque": 1.421779360910591e-14,
+      "max_total_kinetic_energy": 6.661338147750939e-16,
+      "max_pressure_tensor": 1.687538997430238e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-mindlin-viscoelastic-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 1.3322676295501878e-14,
+      "max_angular_velocity": 1.1102230246251565e-16,
+      "max_torque": 3.885780586188048e-16,
+      "max_total_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure_tensor": 2.6020852139652106e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.05-mindlin-viscoelastic-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 0.0,
+      "max_velocity": 3.3306690738754696e-16,
+      "max_force": 1.7053025658242404e-13,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 2.2967738821932926e-15,
+      "max_total_kinetic_energy": 1.3322676295501878e-15,
+      "max_pressure_tensor": 1.5987211554602254e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-linear_history-none-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-16,
+      "max_force": 1.865174681370263e-14,
+      "max_angular_velocity": 2.7755575615628914e-16,
+      "max_torque": 1.5265566588595902e-15,
+      "max_total_kinetic_energy": 2.498001805406602e-16,
+      "max_pressure_tensor": 3.469446951953614e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-linear_history-none-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 2.7755575615628914e-17,
+      "max_velocity": 3.3306690738754696e-16,
+      "max_force": 1.5987211554602254e-13,
+      "max_angular_velocity": 4.440892098500626e-16,
+      "max_torque": 1.199040866595169e-14,
+      "max_total_kinetic_energy": 4.440892098500626e-16,
+      "max_pressure_tensor": 1.687538997430238e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-linear_history-velocity-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 2.914335439641036e-16,
+      "max_force": 9.769962616701378e-15,
+      "max_angular_velocity": 3.885780586188048e-16,
+      "max_torque": 1.7763568394002505e-15,
+      "max_total_kinetic_energy": 1.1102230246251565e-16,
+      "max_pressure_tensor": 1.9081958235744878e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-linear_history-velocity-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 2.7755575615628914e-17,
+      "max_velocity": 3.0531133177191805e-16,
+      "max_force": 1.474376176702208e-13,
+      "max_angular_velocity": 3.3306690738754696e-16,
+      "max_torque": 1.4210854715202004e-14,
+      "max_total_kinetic_energy": 6.661338147750939e-16,
+      "max_pressure_tensor": 1.5987211554602254e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-linear_history-mass_velocity-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 3.0531133177191805e-16,
+      "max_force": 1.0658141036401503e-14,
+      "max_angular_velocity": 4.766152750246277e-16,
+      "max_torque": 1.609823385706477e-15,
+      "max_total_kinetic_energy": 9.71445146547012e-17,
+      "max_pressure_tensor": 1.734723475976807e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-linear_history-mass_velocity-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 2.7755575615628914e-17,
+      "max_velocity": 3.885780586188048e-16,
+      "max_force": 1.6342482922482304e-13,
+      "max_angular_velocity": 6.661338147750939e-16,
+      "max_torque": 1.2878587085651816e-14,
+      "max_total_kinetic_energy": 8.881784197001252e-16,
+      "max_pressure_tensor": 1.3322676295501878e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-linear_history-viscoelastic-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 1.1102230246251565e-16,
+      "max_force": 1.9539925233402755e-14,
+      "max_angular_velocity": 3.95516952522712e-16,
+      "max_torque": 1.970645868709653e-15,
+      "max_total_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure_tensor": 3.642919299551295e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-linear_history-viscoelastic-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 5.551115123125783e-17,
+      "max_velocity": 2.914335439641036e-16,
+      "max_force": 1.3855583347321954e-13,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 1.3322676295501878e-14,
+      "max_total_kinetic_energy": 8.881784197001252e-16,
+      "max_pressure_tensor": 1.687538997430238e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-mindlin-none-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.7486012637846216e-15,
+      "max_force": 7.638334409421077e-14,
+      "max_angular_velocity": 2.3592239273284576e-16,
+      "max_torque": 1.7208456881689926e-15,
+      "max_total_kinetic_energy": 3.3306690738754696e-16,
+      "max_pressure_tensor": 1.3357370765021415e-16,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-mindlin-none-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 0.0,
+      "max_velocity": 3.3306690738754696e-16,
+      "max_force": 1.4210854715202004e-13,
+      "max_angular_velocity": 1.1102230246251565e-16,
+      "max_torque": 8.187894806610529e-16,
+      "max_total_kinetic_energy": 8.881784197001252e-16,
+      "max_pressure_tensor": 1.687538997430238e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-mindlin-velocity-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 2.8449465006019636e-16,
+      "max_force": 7.993605777301127e-15,
+      "max_angular_velocity": 6.973588373426765e-16,
+      "max_torque": 8.049116928532385e-16,
+      "max_total_kinetic_energy": 9.71445146547012e-17,
+      "max_pressure_tensor": 1.5612511283791264e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-mindlin-velocity-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 2.7755575615628914e-17,
+      "max_velocity": 3.191891195797325e-16,
+      "max_force": 1.412203687323199e-13,
+      "max_angular_velocity": 1.1102230246251565e-15,
+      "max_torque": 1.1504686092678185e-14,
+      "max_total_kinetic_energy": 8.881784197001252e-16,
+      "max_pressure_tensor": 1.509903313490213e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-mindlin-mass_velocity-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 2.0816681711721685e-16,
+      "max_force": 1.5987211554602254e-14,
+      "max_angular_velocity": 8.604228440844963e-16,
+      "max_torque": 6.661338147750939e-16,
+      "max_total_kinetic_energy": 1.3877787807814457e-16,
+      "max_pressure_tensor": 2.949029909160572e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-mindlin-mass_velocity-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 0.0,
+      "max_velocity": 2.7755575615628914e-16,
+      "max_force": 1.545430450278218e-13,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 2.3037127760972e-15,
+      "max_total_kinetic_energy": 6.661338147750939e-16,
+      "max_pressure_tensor": 1.5987211554602254e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-mindlin-viscoelastic-impact",
+      "particles": 2,
+      "frames": 201,
+      "max_position": 0.0,
+      "max_velocity": 3.885780586188048e-16,
+      "max_force": 1.7763568394002505e-14,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 4.440892098500626e-16,
+      "max_total_kinetic_energy": 1.3877787807814457e-16,
+      "max_pressure_tensor": 3.122502256758253e-17,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-mindlin-viscoelastic-dense",
+      "particles": 64,
+      "frames": 61,
+      "max_position": 5.551115123125783e-17,
+      "max_velocity": 3.885780586188048e-16,
+      "max_force": 1.2789769243681803e-13,
+      "max_angular_velocity": 2.220446049250313e-16,
+      "max_torque": 1.0824674490095276e-15,
+      "max_total_kinetic_energy": 6.661338147750939e-16,
+      "max_pressure_tensor": 1.4210854715202004e-14,
+      "peak_remembered_contacts": 161,
+      "exact_restart": true
+    },
+    {
+      "case": "plane-xlo-hertz-linear_history-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 1.1102230246251565e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 2.220446049250313e-16,
+      "max_total_kinetic_energy": 6.938893903907228e-18,
+      "max_pressure_tensor": 1.6940658945086007e-21
+    },
+    {
+      "case": "plane-xlo-hertz-mindlin-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 1.1102230246251565e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 8.326672684688674e-17,
+      "max_total_kinetic_energy": 6.938893903907228e-18,
+      "max_pressure_tensor": 1.6940658945086007e-21
+    },
+    {
+      "case": "plane-xhi-hertz-linear_history-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.5543122344752192e-15,
+      "max_angular_velocity": 1.1102230246251565e-16,
+      "max_torque": 2.498001805406602e-16,
+      "max_total_kinetic_energy": 8.673617379884035e-18,
+      "max_pressure_tensor": 3.3881317890172014e-21
+    },
+    {
+      "case": "plane-xhi-hertz-mindlin-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.5543122344752192e-15,
+      "max_angular_velocity": 5.551115123125783e-17,
+      "max_torque": 2.498001805406602e-16,
+      "max_total_kinetic_energy": 6.938893903907228e-18,
+      "max_pressure_tensor": 3.3881317890172014e-21
+    },
+    {
+      "case": "plane-ylo-hertz-linear_history-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 5.551115123125783e-17,
+      "max_force": 1.1102230246251565e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 2.220446049250313e-16,
+      "max_total_kinetic_energy": 1.734723475976807e-17,
+      "max_pressure_tensor": 3.3881317890172014e-20
+    },
+    {
+      "case": "plane-ylo-hertz-mindlin-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 1.1102230246251565e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 1.942890293094024e-16,
+      "max_total_kinetic_energy": 6.938893903907228e-18,
+      "max_pressure_tensor": 1.6940658945086007e-21
+    },
+    {
+      "case": "plane-yhi-hertz-linear_history-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.5543122344752192e-15,
+      "max_angular_velocity": 1.1102230246251565e-16,
+      "max_torque": 2.498001805406602e-16,
+      "max_total_kinetic_energy": 8.673617379884035e-18,
+      "max_pressure_tensor": 3.3881317890172014e-21
+    },
+    {
+      "case": "plane-yhi-hertz-mindlin-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.5543122344752192e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 8.326672684688674e-17,
+      "max_total_kinetic_energy": 6.938893903907228e-18,
+      "max_pressure_tensor": 3.3881317890172014e-21
+    },
+    {
+      "case": "plane-zlo-hertz-linear_history-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 1.1102230246251565e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 2.498001805406602e-16,
+      "max_total_kinetic_energy": 6.938893903907228e-18,
+      "max_pressure_tensor": 1.6940658945086007e-21
+    },
+    {
+      "case": "plane-zlo-hertz-mindlin-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 1.1102230246251565e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 1.942890293094024e-16,
+      "max_total_kinetic_energy": 6.938893903907228e-18,
+      "max_pressure_tensor": 1.6940658945086007e-21
+    },
+    {
+      "case": "plane-zhi-hertz-linear_history-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.5543122344752192e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 5.551115123125783e-17,
+      "max_total_kinetic_energy": 6.938893903907228e-18,
+      "max_pressure_tensor": 3.3881317890172014e-21
+    },
+    {
+      "case": "plane-zhi-hertz-mindlin-jkr-viscoelastic",
+      "particles": 1,
+      "frames": 101,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.5543122344752192e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 4.5102810375396984e-17,
+      "max_total_kinetic_energy": 1.0408340855860843e-17,
+      "max_pressure_tensor": 3.3881317890172014e-21
+    },
+    {
+      "case": "jkr-0.05-complete-pull-off",
+      "particles": 2,
+      "frames": 101,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.3306690738754696e-16,
+      "max_angular_velocity": 0.0,
+      "max_torque": 0.0,
+      "max_total_kinetic_energy": 1.734723475976807e-18,
+      "max_pressure_tensor": 6.505213034913027e-19,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    },
+    {
+      "case": "jkr-0.2-complete-pull-off",
+      "particles": 2,
+      "frames": 101,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 1.2212453270876722e-15,
+      "max_angular_velocity": 0.0,
+      "max_torque": 0.0,
+      "max_total_kinetic_energy": 1.734723475976807e-18,
+      "max_pressure_tensor": 2.3852447794681098e-18,
+      "peak_remembered_contacts": 1,
+      "exact_restart": true
+    }
+  ],
+  "cycles": [
+    {
+      "young_modulus": 100.0,
+      "poisson_ratio": -0.2,
+      "surface_energy": 0.01,
+      "radii": [
+        0.3,
+        0.6
+      ],
+      "pull_off_gap": 0.002389522679376408,
+      "max_force_error": 4.163336342344337e-17,
+      "max_implicit_overlap_error": 8.673617379884035e-18,
+      "samples": [
+        {
+          "overlap": -0.001194761339688204,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0010520040062512877,
+          "active": true,
+          "native_normal_force": -0.014815489032794532,
+          "source_normal_force": -0.014815489032794523,
+          "native_branch_energy": -9.597053052760282e-05
+        },
+        {
+          "overlap": 0.005260020031256438,
+          "active": true,
+          "native_normal_force": -0.002778694248740804,
+          "source_normal_force": -0.0027786942487408456,
+          "native_branch_energy": -0.00013512887119058916
+        },
+        {
+          "overlap": 0.010520040062512876,
+          "active": true,
+          "native_normal_force": 0.019457093475394163,
+          "source_normal_force": 0.019457093475394177,
+          "native_branch_energy": -9.427195718420456e-05
+        },
+        {
+          "overlap": 0.005260020031256438,
+          "active": true,
+          "native_normal_force": -0.002778694248740804,
+          "source_normal_force": -0.0027786942487408456,
+          "native_branch_energy": -0.00013512887119058916
+        },
+        {
+          "overlap": 0.0010520040062512877,
+          "active": true,
+          "native_normal_force": -0.014815489032794532,
+          "source_normal_force": -0.014815489032794523,
+          "native_branch_energy": -9.597053052760282e-05
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.016755160819145555,
+          "source_normal_force": -0.016755160819145562,
+          "native_branch_energy": -7.931923338206587e-05
+        },
+        {
+          "overlap": -0.000597380669844102,
+          "active": true,
+          "native_normal_force": -0.01761327648628997,
+          "source_normal_force": -0.01761327648628998,
+          "native_branch_energy": -6.904425143008287e-05
+        },
+        {
+          "overlap": -0.001792142009532306,
+          "active": true,
+          "native_normal_force": -0.01869535839324569,
+          "source_normal_force": -0.018695358393245695,
+          "native_branch_energy": -4.726227737055294e-05
+        },
+        {
+          "overlap": -0.0023656274525826436,
+          "active": true,
+          "native_normal_force": -0.018849291673694733,
+          "source_normal_force": -0.01884929167369474,
+          "native_branch_energy": -3.6483565403872263e-05
+        },
+        {
+          "overlap": -0.002413417906170172,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0021505704114387673,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.00023895226793764078,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0010520040062512877,
+          "active": true,
+          "native_normal_force": -0.014815489032794532,
+          "source_normal_force": -0.014815489032794523,
+          "native_branch_energy": -9.597053052760282e-05
+        }
+      ]
+    },
+    {
+      "young_modulus": 100.0,
+      "poisson_ratio": -0.2,
+      "surface_energy": 0.01,
+      "radii": [
+        0.5,
+        0.5
+      ],
+      "pull_off_gap": 0.002574035276533229,
+      "max_force_error": 1.3877787807814457e-16,
+      "max_implicit_overlap_error": 1.3877787807814457e-17,
+      "samples": [
+        {
+          "overlap": -0.0012870176382666146,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0011332369625601446,
+          "active": true,
+          "native_normal_force": -0.018519361290993623,
+          "source_normal_force": -0.018519361290993606,
+          "native_branch_energy": -0.00012922640011839108
+        },
+        {
+          "overlap": 0.005666184812800723,
+          "active": true,
+          "native_normal_force": -0.0034733678109259702,
+          "source_normal_force": -0.0034733678109259564,
+          "native_branch_energy": -0.0001819539548236596
+        },
+        {
+          "overlap": 0.011332369625601446,
+          "active": true,
+          "native_normal_force": 0.024321366844242798,
+          "source_normal_force": 0.024321366844242936,
+          "native_branch_energy": -0.00012693923428428155
+        },
+        {
+          "overlap": 0.005666184812800723,
+          "active": true,
+          "native_normal_force": -0.0034733678109259702,
+          "source_normal_force": -0.0034733678109259564,
+          "native_branch_energy": -0.0001819539548236596
+        },
+        {
+          "overlap": 0.0011332369625601446,
+          "active": true,
+          "native_normal_force": -0.018519361290993623,
+          "source_normal_force": -0.018519361290993606,
+          "native_branch_energy": -0.00012922640011839108
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.02094395102393197,
+          "source_normal_force": -0.020943951023931956,
+          "native_branch_energy": -0.00010680506749066076
+        },
+        {
+          "overlap": -0.0006435088191333073,
+          "active": true,
+          "native_normal_force": -0.02201659560786244,
+          "source_normal_force": -0.022016595607862434,
+          "native_branch_energy": -9.296958151765912e-05
+        },
+        {
+          "overlap": -0.0019305264573999219,
+          "active": true,
+          "native_normal_force": -0.023369197991557327,
+          "source_normal_force": -0.02336919799155732,
+          "native_branch_energy": -6.363968118563423e-05
+        },
+        {
+          "overlap": -0.002548294923767897,
+          "active": true,
+          "native_normal_force": -0.02356161459211843,
+          "source_normal_force": -0.02356161459211843,
+          "native_branch_energy": -4.912591182633579e-05
+        },
+        {
+          "overlap": -0.0025997756292985615,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0023166317488799064,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0002574035276533229,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0011332369625601446,
+          "active": true,
+          "native_normal_force": -0.018519361290993623,
+          "source_normal_force": -0.018519361290993606,
+          "native_branch_energy": -0.00012922640011839108
+        }
+      ]
+    },
+    {
+      "young_modulus": 100.0,
+      "poisson_ratio": -0.2,
+      "surface_energy": 0.2,
+      "radii": [
+        0.3,
+        0.6
+      ],
+      "pull_off_gap": 0.017606153635076515,
+      "max_force_error": 2.220446049250313e-15,
+      "max_implicit_overlap_error": 6.938893903907228e-17,
+      "samples": [
+        {
+          "overlap": -0.008803076817538258,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.007751231791451242,
+          "active": true,
+          "native_normal_force": -0.2963097806558955,
+          "source_normal_force": -0.2963097806558951,
+          "native_branch_energy": -0.014142338296196464
+        },
+        {
+          "overlap": 0.03875615895725621,
+          "active": true,
+          "native_normal_force": -0.05557388497482174,
+          "source_normal_force": -0.05557388497482107,
+          "native_branch_energy": -0.01991276071367399
+        },
+        {
+          "overlap": 0.07751231791451242,
+          "active": true,
+          "native_normal_force": 0.3891418695078763,
+          "source_normal_force": 0.38914186950787855,
+          "native_branch_energy": -0.01389203438820371
+        },
+        {
+          "overlap": 0.03875615895725621,
+          "active": true,
+          "native_normal_force": -0.05557388497482174,
+          "source_normal_force": -0.05557388497482107,
+          "native_branch_energy": -0.01991276071367399
+        },
+        {
+          "overlap": 0.007751231791451242,
+          "active": true,
+          "native_normal_force": -0.2963097806558955,
+          "source_normal_force": -0.2963097806558951,
+          "native_branch_energy": -0.014142338296196464
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.3351032163829115,
+          "source_normal_force": -0.3351032163829112,
+          "native_branch_energy": -0.011688582169101527
+        },
+        {
+          "overlap": -0.004401538408769129,
+          "active": true,
+          "native_normal_force": -0.3522655297258015,
+          "source_normal_force": -0.35226552972580116,
+          "native_branch_energy": -0.010174447882738687
+        },
+        {
+          "overlap": -0.013204615226307385,
+          "active": true,
+          "native_normal_force": -0.37390716786491524,
+          "source_normal_force": -0.3739071678649152,
+          "native_branch_energy": -0.006964628741223441
+        },
+        {
+          "overlap": -0.01743009209872575,
+          "active": true,
+          "native_normal_force": -0.37698583347389464,
+          "source_normal_force": -0.37698583347389475,
+          "native_branch_energy": -0.005376264165222544
+        },
+        {
+          "overlap": -0.01778221517142728,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.015845538271568864,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0017606153635076516,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.007751231791451242,
+          "active": true,
+          "native_normal_force": -0.2963097806558955,
+          "source_normal_force": -0.2963097806558951,
+          "native_branch_energy": -0.014142338296196464
+        }
+      ]
+    },
+    {
+      "young_modulus": 100.0,
+      "poisson_ratio": -0.2,
+      "surface_energy": 0.2,
+      "radii": [
+        0.5,
+        0.5
+      ],
+      "pull_off_gap": 0.018965654074719878,
+      "max_force_error": 1.3322676295501878e-15,
+      "max_implicit_overlap_error": 2.7755575615628914e-17,
+      "samples": [
+        {
+          "overlap": -0.009482827037359939,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.008349761330990262,
+          "active": true,
+          "native_normal_force": -0.37038722581986905,
+          "source_normal_force": -0.37038722581986905,
+          "native_branch_energy": -0.01904296513968254
+        },
+        {
+          "overlap": 0.04174880665495131,
+          "active": true,
+          "native_normal_force": -0.06946735621852396,
+          "source_normal_force": -0.06946735621852396,
+          "native_branch_energy": -0.026812964034902083
+        },
+        {
+          "overlap": 0.08349761330990262,
+          "active": true,
+          "native_normal_force": 0.48642733688484574,
+          "source_normal_force": 0.4864273368848471,
+          "native_branch_energy": -0.018705925500663703
+        },
+        {
+          "overlap": 0.04174880665495131,
+          "active": true,
+          "native_normal_force": -0.06946735621852396,
+          "source_normal_force": -0.06946735621852396,
+          "native_branch_energy": -0.026812964034902083
+        },
+        {
+          "overlap": 0.008349761330990262,
+          "active": true,
+          "native_normal_force": -0.37038722581986905,
+          "source_normal_force": -0.37038722581986905,
+          "native_branch_energy": -0.01904296513968254
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.41887902047863923,
+          "source_normal_force": -0.41887902047863923,
+          "native_branch_energy": -0.015738929314000286
+        },
+        {
+          "overlap": -0.0047414135186799695,
+          "active": true,
+          "native_normal_force": -0.44033191215725087,
+          "source_normal_force": -0.44033191215725087,
+          "native_branch_energy": -0.013700114669058634
+        },
+        {
+          "overlap": -0.014224240556039908,
+          "active": true,
+          "native_normal_force": -0.46738395983114434,
+          "source_normal_force": -0.4673839598311442,
+          "native_branch_energy": -0.009378023602052924
+        },
+        {
+          "overlap": -0.018775997533972678,
+          "active": true,
+          "native_normal_force": -0.47123229184236826,
+          "source_normal_force": -0.4712322918423684,
+          "native_branch_energy": -0.007239256262706717
+        },
+        {
+          "overlap": -0.01915531061546708,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.017069088667247892,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0018965654074719878,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.008349761330990262,
+          "active": true,
+          "native_normal_force": -0.37038722581986905,
+          "source_normal_force": -0.37038722581986905,
+          "native_branch_energy": -0.01904296513968254
+        }
+      ]
+    },
+    {
+      "young_modulus": 100.0,
+      "poisson_ratio": 0.25,
+      "surface_energy": 0.01,
+      "radii": [
+        0.3,
+        0.6
+      ],
+      "pull_off_gap": 0.002352039002302758,
+      "max_force_error": 2.7755575615628914e-17,
+      "max_implicit_overlap_error": 8.673617379884035e-18,
+      "samples": [
+        {
+          "overlap": -0.001176019501151379,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0010355015562888543,
+          "active": true,
+          "native_normal_force": -0.014815489032794782,
+          "source_normal_force": -0.014815489032794754,
+          "native_branch_energy": -9.446507154789303e-05
+        },
+        {
+          "overlap": 0.005177507781444271,
+          "active": true,
+          "native_normal_force": -0.0027786942487412064,
+          "source_normal_force": -0.0027786942487411787,
+          "native_branch_energy": -0.0001330091478605903
+        },
+        {
+          "overlap": 0.010355015562888542,
+          "active": true,
+          "native_normal_force": 0.019457093475393164,
+          "source_normal_force": 0.019457093475393178,
+          "native_branch_energy": -9.279314318060342e-05
+        },
+        {
+          "overlap": 0.005177507781444271,
+          "active": true,
+          "native_normal_force": -0.0027786942487412064,
+          "source_normal_force": -0.0027786942487411787,
+          "native_branch_energy": -0.0001330091478605903
+        },
+        {
+          "overlap": 0.0010355015562888543,
+          "active": true,
+          "native_normal_force": -0.014815489032794782,
+          "source_normal_force": -0.014815489032794754,
+          "native_branch_energy": -9.446507154789303e-05
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.016755160819145562,
+          "source_normal_force": -0.016755160819145555,
+          "native_branch_energy": -7.807497796842857e-05
+        },
+        {
+          "overlap": -0.0005880097505756895,
+          "active": true,
+          "native_normal_force": -0.0176132764862898,
+          "source_normal_force": -0.017613276486289783,
+          "native_branch_energy": -6.796117636796778e-05
+        },
+        {
+          "overlap": -0.0017640292517270685,
+          "active": true,
+          "native_normal_force": -0.01869535839324568,
+          "source_normal_force": -0.018695358393245688,
+          "native_branch_energy": -4.6520889160257475e-05
+        },
+        {
+          "overlap": -0.0023285186122797303,
+          "active": true,
+          "native_normal_force": -0.018849291673694726,
+          "source_normal_force": -0.018849291673694726,
+          "native_branch_energy": -3.5911259396525786e-05
+        },
+        {
+          "overlap": -0.0023755593923257858,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0021168351020724825,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0002352039002302758,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0010355015562888543,
+          "active": true,
+          "native_normal_force": -0.014815489032794782,
+          "source_normal_force": -0.014815489032794754,
+          "native_branch_energy": -9.446507154789303e-05
+        }
+      ]
+    },
+    {
+      "young_modulus": 100.0,
+      "poisson_ratio": 0.25,
+      "surface_energy": 0.01,
+      "radii": [
+        0.5,
+        0.5
+      ],
+      "pull_off_gap": 0.0025336572094345217,
+      "max_force_error": 5.594483210025203e-17,
+      "max_implicit_overlap_error": 8.673617379884035e-18,
+      "samples": [
+        {
+          "overlap": -0.0012668286047172609,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0011154602372253557,
+          "active": true,
+          "native_normal_force": -0.018519361290993824,
+          "source_normal_force": -0.018519361290993817,
+          "native_branch_energy": -0.00012719926696195006
+        },
+        {
+          "overlap": 0.005577301186126778,
+          "active": true,
+          "native_normal_force": -0.003473367810925873,
+          "source_normal_force": -0.003473367810925817,
+          "native_branch_energy": -0.00017909970140152318
+        },
+        {
+          "overlap": 0.011154602372253556,
+          "active": true,
+          "native_normal_force": 0.0243213668442432,
+          "source_normal_force": 0.024321366844243252,
+          "native_branch_energy": -0.00012494797916585976
+        },
+        {
+          "overlap": 0.005577301186126778,
+          "active": true,
+          "native_normal_force": -0.003473367810925873,
+          "source_normal_force": -0.003473367810925817,
+          "native_branch_energy": -0.00017909970140152318
+        },
+        {
+          "overlap": 0.0011154602372253557,
+          "active": true,
+          "native_normal_force": -0.018519361290993824,
+          "source_normal_force": -0.018519361290993817,
+          "native_branch_energy": -0.00012719926696195006
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.020943951023931956,
+          "source_normal_force": -0.020943951023931956,
+          "native_branch_energy": -0.00010512965059916108
+        },
+        {
+          "overlap": -0.0006334143023586304,
+          "active": true,
+          "native_normal_force": -0.02201659560786274,
+          "source_normal_force": -0.022016595607862725,
+          "native_branch_energy": -9.151119746407058e-05
+        },
+        {
+          "overlap": -0.0019002429070758913,
+          "active": true,
+          "native_normal_force": -0.023369197991557154,
+          "source_normal_force": -0.023369197991557157,
+          "native_branch_energy": -6.264138588624012e-05
+        },
+        {
+          "overlap": -0.0025083206373401764,
+          "active": true,
+          "native_normal_force": -0.023561614592118408,
+          "source_normal_force": -0.023561614592118415,
+          "native_branch_energy": -4.835528937913385e-05
+        },
+        {
+          "overlap": -0.002558993781528867,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0022802914884910695,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0002533657209434522,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0011154602372253557,
+          "active": true,
+          "native_normal_force": -0.018519361290993824,
+          "source_normal_force": -0.018519361290993817,
+          "native_branch_energy": -0.00012719926696195006
+        }
+      ]
+    },
+    {
+      "young_modulus": 100.0,
+      "poisson_ratio": 0.25,
+      "surface_energy": 0.2,
+      "radii": [
+        0.3,
+        0.6
+      ],
+      "pull_off_gap": 0.01732997154102815,
+      "max_force_error": 8.951173136040325e-16,
+      "max_implicit_overlap_error": 4.163336342344337e-17,
+      "samples": [
+        {
+          "overlap": -0.008664985770514074,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.007629640700518567,
+          "active": true,
+          "native_normal_force": -0.2963097806558953,
+          "source_normal_force": -0.2963097806558947,
+          "native_branch_energy": -0.013920491964150222
+        },
+        {
+          "overlap": 0.038148203502592834,
+          "active": true,
+          "native_normal_force": -0.05557388497482196,
+          "source_normal_force": -0.05557388497482107,
+          "native_branch_energy": -0.0196003956130293
+        },
+        {
+          "overlap": 0.07629640700518567,
+          "active": true,
+          "native_normal_force": 0.3891418695078761,
+          "source_normal_force": 0.389141869507877,
+          "native_branch_energy": -0.013674114493407247
+        },
+        {
+          "overlap": 0.038148203502592834,
+          "active": true,
+          "native_normal_force": -0.05557388497482196,
+          "source_normal_force": -0.05557388497482107,
+          "native_branch_energy": -0.0196003956130293
+        },
+        {
+          "overlap": 0.007629640700518567,
+          "active": true,
+          "native_normal_force": -0.2963097806558953,
+          "source_normal_force": -0.2963097806558947,
+          "native_branch_energy": -0.013920491964150222
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.33510321638291163,
+          "source_normal_force": -0.3351032163829113,
+          "native_branch_energy": -0.01150522712365382
+        },
+        {
+          "overlap": -0.004332492885257037,
+          "active": true,
+          "native_normal_force": -0.3522655297258004,
+          "source_normal_force": -0.35226552972580005,
+          "native_branch_energy": -0.01001484457696946
+        },
+        {
+          "overlap": -0.01299747865577111,
+          "active": true,
+          "native_normal_force": -0.37390716786491524,
+          "source_normal_force": -0.3739071678649152,
+          "native_branch_energy": -0.006855376840445496
+        },
+        {
+          "overlap": -0.017156671825617868,
+          "active": true,
+          "native_normal_force": -0.37698583347389464,
+          "source_normal_force": -0.3769858334738948,
+          "native_branch_energy": -0.005291928430905736
+        },
+        {
+          "overlap": -0.01750327125643843,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.015596974386925335,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.001732997154102815,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.007629640700518567,
+          "active": true,
+          "native_normal_force": -0.2963097806558953,
+          "source_normal_force": -0.2963097806558947,
+          "native_branch_energy": -0.013920491964150222
+        }
+      ]
+    },
+    {
+      "young_modulus": 100.0,
+      "poisson_ratio": 0.25,
+      "surface_energy": 0.2,
+      "radii": [
+        0.5,
+        0.5
+      ],
+      "pull_off_gap": 0.01866814593262817,
+      "max_force_error": 1.3322676295501878e-15,
+      "max_implicit_overlap_error": 2.7755575615628914e-17,
+      "samples": [
+        {
+          "overlap": -0.009334072966314085,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.008218781298838181,
+          "active": true,
+          "native_normal_force": -0.3703872258198677,
+          "source_normal_force": -0.3703872258198675,
+          "native_branch_energy": -0.018744244243672183
+        },
+        {
+          "overlap": 0.0410939064941909,
+          "active": true,
+          "native_normal_force": -0.06946735621852507,
+          "source_normal_force": -0.06946735621852483,
+          "native_branch_energy": -0.02639235765441194
+        },
+        {
+          "overlap": 0.0821878129883818,
+          "active": true,
+          "native_normal_force": 0.48642733688484263,
+          "source_normal_force": 0.48642733688484396,
+          "native_branch_energy": -0.018412491637540364
+        },
+        {
+          "overlap": 0.0410939064941909,
+          "active": true,
+          "native_normal_force": -0.06946735621852507,
+          "source_normal_force": -0.06946735621852483,
+          "native_branch_energy": -0.02639235765441194
+        },
+        {
+          "overlap": 0.008218781298838181,
+          "active": true,
+          "native_normal_force": -0.3703872258198677,
+          "source_normal_force": -0.3703872258198675,
+          "native_branch_energy": -0.018744244243672183
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.418879020478639,
+          "source_normal_force": -0.418879020478639,
+          "native_branch_energy": -0.015492037769934727
+        },
+        {
+          "overlap": -0.004667036483157042,
+          "active": true,
+          "native_normal_force": -0.44033191215725076,
+          "source_normal_force": -0.44033191215725076,
+          "native_branch_energy": -0.01348520535743793
+        },
+        {
+          "overlap": -0.014001109449471128,
+          "active": true,
+          "native_normal_force": -0.46738395983114445,
+          "source_normal_force": -0.46738395983114445,
+          "native_branch_energy": -0.009230913548935526
+        },
+        {
+          "overlap": -0.018481464473301887,
+          "active": true,
+          "native_normal_force": -0.4712322918423686,
+          "source_normal_force": -0.4712322918423685,
+          "native_branch_energy": -0.007125696367943243
+        },
+        {
+          "overlap": -0.018854827391954453,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.016801331339365354,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.001866814593262817,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.008218781298838181,
+          "active": true,
+          "native_normal_force": -0.3703872258198677,
+          "source_normal_force": -0.3703872258198675,
+          "native_branch_energy": -0.018744244243672183
+        }
+      ]
+    },
+    {
+      "young_modulus": 1000.0,
+      "poisson_ratio": -0.2,
+      "surface_energy": 0.01,
+      "radii": [
+        0.3,
+        0.6
+      ],
+      "pull_off_gap": 0.0005148070553066462,
+      "max_force_error": 2.0816681711721685e-17,
+      "max_implicit_overlap_error": 8.673617379884035e-19,
+      "samples": [
+        {
+          "overlap": -0.0002574035276533231,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.00022664739251202905,
+          "active": true,
+          "native_normal_force": -0.014815489032794046,
+          "source_normal_force": -0.014815489032794026,
+          "native_branch_energy": -2.0676224018943895e-05
+        },
+        {
+          "overlap": 0.0011332369625601452,
+          "active": true,
+          "native_normal_force": -0.0027786942487422195,
+          "source_normal_force": -0.0027786942487422195,
+          "native_branch_energy": -2.911263277178531e-05
+        },
+        {
+          "overlap": 0.0022664739251202905,
+          "active": true,
+          "native_normal_force": 0.019457093475390333,
+          "source_normal_force": 0.019457093475390333,
+          "native_branch_energy": -2.0310277485488404e-05
+        },
+        {
+          "overlap": 0.0011332369625601452,
+          "active": true,
+          "native_normal_force": -0.0027786942487422195,
+          "source_normal_force": -0.0027786942487422195,
+          "native_branch_energy": -2.911263277178531e-05
+        },
+        {
+          "overlap": 0.00022664739251202905,
+          "active": true,
+          "native_normal_force": -0.014815489032794046,
+          "source_normal_force": -0.014815489032794026,
+          "native_branch_energy": -2.0676224018943895e-05
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.01675516081914557,
+          "source_normal_force": -0.016755160819145555,
+          "native_branch_energy": -1.7088810798505744e-05
+        },
+        {
+          "overlap": -0.00012870176382666156,
+          "active": true,
+          "native_normal_force": -0.017613276486290474,
+          "source_normal_force": -0.01761327648629047,
+          "native_branch_energy": -1.4875133042823932e-05
+        },
+        {
+          "overlap": -0.00038610529147998466,
+          "active": true,
+          "native_normal_force": -0.018695358393246264,
+          "source_normal_force": -0.018695358393246264,
+          "native_branch_energy": -1.0182348989698178e-05
+        },
+        {
+          "overlap": -0.0005096589847535798,
+          "active": true,
+          "native_normal_force": -0.018849291673694733,
+          "source_normal_force": -0.018849291673694733,
+          "native_branch_energy": -7.860145892215429e-06
+        },
+        {
+          "overlap": -0.0005199551258597127,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.00046332634977598163,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -5.148070553066463e-05,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.00022664739251202905,
+          "active": true,
+          "native_normal_force": -0.014815489032794046,
+          "source_normal_force": -0.014815489032794026,
+          "native_branch_energy": -2.0676224018943895e-05
+        }
+      ]
+    },
+    {
+      "young_modulus": 1000.0,
+      "poisson_ratio": -0.2,
+      "surface_energy": 0.01,
+      "radii": [
+        0.5,
+        0.5
+      ],
+      "pull_off_gap": 0.0005545590893129006,
+      "max_force_error": 4.163336342344337e-17,
+      "max_implicit_overlap_error": 1.734723475976807e-18,
+      "samples": [
+        {
+          "overlap": -0.0002772795446564503,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.000244148502416594,
+          "active": true,
+          "native_normal_force": -0.01851936129099454,
+          "source_normal_force": -0.01851936129099452,
+          "native_branch_energy": -2.7840983928298752e-05
+        },
+        {
+          "overlap": 0.0012207425120829701,
+          "active": true,
+          "native_normal_force": -0.0034733678109270527,
+          "source_normal_force": -0.003473367810927011,
+          "native_branch_energy": -3.92007912260585e-05
+        },
+        {
+          "overlap": 0.0024414850241659403,
+          "active": true,
+          "native_normal_force": 0.024321366844240022,
+          "source_normal_force": 0.02432136684424002,
+          "native_branch_energy": -2.7348228986816633e-05
+        },
+        {
+          "overlap": 0.0012207425120829701,
+          "active": true,
+          "native_normal_force": -0.0034733678109270527,
+          "source_normal_force": -0.003473367810927011,
+          "native_branch_energy": -3.92007912260585e-05
+        },
+        {
+          "overlap": 0.000244148502416594,
+          "active": true,
+          "native_normal_force": -0.01851936129099454,
+          "source_normal_force": -0.01851936129099452,
+          "native_branch_energy": -2.7840983928298752e-05
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.02094395102393197,
+          "source_normal_force": -0.02094395102393195,
+          "native_branch_energy": -2.3010454247307668e-05
+        },
+        {
+          "overlap": -0.00013863977232822516,
+          "active": true,
+          "native_normal_force": -0.02201659560786238,
+          "source_normal_force": -0.02201659560786237,
+          "native_branch_energy": -2.0029689153939435e-05
+        },
+        {
+          "overlap": -0.0004159193169846755,
+          "active": true,
+          "native_normal_force": -0.023369197991556994,
+          "source_normal_force": -0.02336919799155698,
+          "native_branch_energy": -1.3710753680892878e-05
+        },
+        {
+          "overlap": -0.0005490134984197716,
+          "active": true,
+          "native_normal_force": -0.02356161459211841,
+          "source_normal_force": -0.023561614592118398,
+          "native_branch_energy": -1.058385686181485e-05
+        },
+        {
+          "overlap": -0.0005601046802060297,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0004991031803816106,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -5.5455908931290066e-05,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.000244148502416594,
+          "active": true,
+          "native_normal_force": -0.01851936129099454,
+          "source_normal_force": -0.01851936129099452,
+          "native_branch_energy": -2.7840983928298752e-05
+        }
+      ]
+    },
+    {
+      "young_modulus": 1000.0,
+      "poisson_ratio": -0.2,
+      "surface_energy": 0.2,
+      "radii": [
+        0.3,
+        0.6
+      ],
+      "pull_off_gap": 0.0037931308149439756,
+      "max_force_error": 1.0547118733938987e-15,
+      "max_implicit_overlap_error": 1.734723475976807e-17,
+      "samples": [
+        {
+          "overlap": -0.0018965654074719878,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.001669952266198052,
+          "active": true,
+          "native_normal_force": -0.2963097806558954,
+          "source_normal_force": -0.2963097806558953,
+          "native_branch_energy": -0.0030468744223492057
+        },
+        {
+          "overlap": 0.00834976133099026,
+          "active": true,
+          "native_normal_force": -0.05557388497482307,
+          "source_normal_force": -0.05557388497482307,
+          "native_branch_energy": -0.004290074245584324
+        },
+        {
+          "overlap": 0.01669952266198052,
+          "active": true,
+          "native_normal_force": 0.3891418695078652,
+          "source_normal_force": 0.3891418695078663,
+          "native_branch_energy": -0.0029929480801062606
+        },
+        {
+          "overlap": 0.00834976133099026,
+          "active": true,
+          "native_normal_force": -0.05557388497482307,
+          "source_normal_force": -0.05557388497482307,
+          "native_branch_energy": -0.004290074245584324
+        },
+        {
+          "overlap": 0.001669952266198052,
+          "active": true,
+          "native_normal_force": -0.2963097806558954,
+          "source_normal_force": -0.2963097806558953,
+          "native_branch_energy": -0.0030468744223492057
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.3351032163829115,
+          "source_normal_force": -0.3351032163829112,
+          "native_branch_energy": -0.0025182286902400448
+        },
+        {
+          "overlap": -0.0009482827037359939,
+          "active": true,
+          "native_normal_force": -0.3522655297258036,
+          "source_normal_force": -0.3522655297258035,
+          "native_branch_energy": -0.002192018347049322
+        },
+        {
+          "overlap": -0.0028448481112079817,
+          "active": true,
+          "native_normal_force": -0.37390716786491557,
+          "source_normal_force": -0.37390716786491535,
+          "native_branch_energy": -0.0015004837763284693
+        },
+        {
+          "overlap": -0.003755199506794536,
+          "active": true,
+          "native_normal_force": -0.3769858334738948,
+          "source_normal_force": -0.37698583347389475,
+          "native_branch_energy": -0.0011582810020330432
+        },
+        {
+          "overlap": -0.0038310621230934153,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.003413817733449578,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0003793130814943976,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.001669952266198052,
+          "active": true,
+          "native_normal_force": -0.2963097806558954,
+          "source_normal_force": -0.2963097806558953,
+          "native_branch_energy": -0.0030468744223492057
+        }
+      ]
+    },
+    {
+      "young_modulus": 1000.0,
+      "poisson_ratio": -0.2,
+      "surface_energy": 0.2,
+      "radii": [
+        0.5,
+        0.5
+      ],
+      "pull_off_gap": 0.004086026305772104,
+      "max_force_error": 6.661338147750939e-16,
+      "max_implicit_overlap_error": 1.0408340855860843e-17,
+      "samples": [
+        {
+          "overlap": -0.002043013152886052,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0017989015464972215,
+          "active": true,
+          "native_normal_force": -0.37038722581986305,
+          "source_normal_force": -0.3703872258198624,
+          "native_branch_energy": -0.004102682469800075
+        },
+        {
+          "overlap": 0.008994507732486107,
+          "active": true,
+          "native_normal_force": -0.0694673562185193,
+          "source_normal_force": -0.06946735621851863,
+          "native_branch_energy": -0.005776677985937034
+        },
+        {
+          "overlap": 0.017989015464972214,
+          "active": true,
+          "native_normal_force": 0.48642733688482886,
+          "source_normal_force": 0.4864273368848284,
+          "native_branch_energy": -0.004030069480778307
+        },
+        {
+          "overlap": 0.008994507732486107,
+          "active": true,
+          "native_normal_force": -0.0694673562185193,
+          "source_normal_force": -0.06946735621851863,
+          "native_branch_energy": -0.005776677985937034
+        },
+        {
+          "overlap": 0.0017989015464972215,
+          "active": true,
+          "native_normal_force": -0.37038722581986305,
+          "source_normal_force": -0.3703872258198624,
+          "native_branch_energy": -0.004102682469800075
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.4188790204786391,
+          "source_normal_force": -0.4188790204786388,
+          "native_branch_energy": -0.0033908495298041923
+        },
+        {
+          "overlap": -0.001021506576443026,
+          "active": true,
+          "native_normal_force": -0.4403319121572543,
+          "source_normal_force": -0.44033191215725387,
+          "native_branch_energy": -0.002951600230043386
+        },
+        {
+          "overlap": -0.003064519729329078,
+          "active": true,
+          "native_normal_force": -0.4673839598311442,
+          "source_normal_force": -0.4673839598311442,
+          "native_branch_energy": -0.0020204339372200666
+        },
+        {
+          "overlap": -0.0040451660427143835,
+          "active": true,
+          "native_normal_force": -0.47123229184236853,
+          "source_normal_force": -0.4712322918423684,
+          "native_branch_energy": -0.0015596504822406104
+        },
+        {
+          "overlap": -0.004126886568829825,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.003677423675194894,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.00040860263057721044,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0017989015464972215,
+          "active": true,
+          "native_normal_force": -0.37038722581986305,
+          "source_normal_force": -0.3703872258198624,
+          "native_branch_energy": -0.004102682469800075
+        }
+      ]
+    },
+    {
+      "young_modulus": 1000.0,
+      "poisson_ratio": 0.25,
+      "surface_energy": 0.01,
+      "radii": [
+        0.3,
+        0.6
+      ],
+      "pull_off_gap": 0.0005067314418869043,
+      "max_force_error": 9.71445146547012e-17,
+      "max_implicit_overlap_error": 3.469446951953614e-18,
+      "samples": [
+        {
+          "overlap": -0.00025336572094345215,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.00022309204744507113,
+          "active": true,
+          "native_normal_force": -0.014815489032796808,
+          "source_normal_force": -0.014815489032796808,
+          "native_branch_energy": -2.0351882713909402e-05
+        },
+        {
+          "overlap": 0.0011154602372253557,
+          "active": true,
+          "native_normal_force": -0.002778694248743621,
+          "source_normal_force": -0.002778694248743635,
+          "native_branch_energy": -2.8655952224243225e-05
+        },
+        {
+          "overlap": 0.0022309204744507113,
+          "active": true,
+          "native_normal_force": 0.01945709347539655,
+          "source_normal_force": 0.019457093475396647,
+          "native_branch_energy": -1.9991676666535865e-05
+        },
+        {
+          "overlap": 0.0011154602372253557,
+          "active": true,
+          "native_normal_force": -0.002778694248743621,
+          "source_normal_force": -0.002778694248743635,
+          "native_branch_energy": -2.8655952224243225e-05
+        },
+        {
+          "overlap": 0.00022309204744507113,
+          "active": true,
+          "native_normal_force": -0.014815489032796808,
+          "source_normal_force": -0.014815489032796808,
+          "native_branch_energy": -2.0351882713909402e-05
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.01675516081914557,
+          "source_normal_force": -0.016755160819145555,
+          "native_branch_energy": -1.6820744095865786e-05
+        },
+        {
+          "overlap": -0.00012668286047172608,
+          "active": true,
+          "native_normal_force": -0.01761327648628912,
+          "source_normal_force": -0.017613276486289124,
+          "native_branch_energy": -1.4641791594254441e-05
+        },
+        {
+          "overlap": -0.00038004858141517823,
+          "active": true,
+          "native_normal_force": -0.018695358393245726,
+          "source_normal_force": -0.018695358393245723,
+          "native_branch_energy": -1.002262174179843e-05
+        },
+        {
+          "overlap": -0.0005016641274680352,
+          "active": true,
+          "native_normal_force": -0.018849291673694726,
+          "source_normal_force": -0.01884929167369473,
+          "native_branch_energy": -7.736846300661425e-06
+        },
+        {
+          "overlap": -0.0005117987563057734,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.00045605829769821386,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -5.0673144188690434e-05,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.00022309204744507113,
+          "active": true,
+          "native_normal_force": -0.014815489032796808,
+          "source_normal_force": -0.014815489032796808,
+          "native_branch_energy": -2.0351882713909402e-05
+        }
+      ]
+    },
+    {
+      "young_modulus": 1000.0,
+      "poisson_ratio": 0.25,
+      "surface_energy": 0.01,
+      "radii": [
+        0.5,
+        0.5
+      ],
+      "pull_off_gap": 0.0005458598984655116,
+      "max_force_error": 4.163336342344337e-17,
+      "max_implicit_overlap_error": 3.469446951953614e-18,
+      "samples": [
+        {
+          "overlap": -0.0002729299492327558,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.00024031862304295027,
+          "active": true,
+          "native_normal_force": -0.018519361290994484,
+          "source_normal_force": -0.018519361290994497,
+          "native_branch_energy": -2.7404251328944158e-05
+        },
+        {
+          "overlap": 0.0012015931152147513,
+          "active": true,
+          "native_normal_force": -0.003473367810926678,
+          "source_normal_force": -0.0034733678109267058,
+          "native_branch_energy": -3.858586096737928e-05
+        },
+        {
+          "overlap": 0.0024031862304295026,
+          "active": true,
+          "native_normal_force": 0.024321366844241035,
+          "source_normal_force": 0.024321366844240994,
+          "native_branch_energy": -2.6919226076432956e-05
+        },
+        {
+          "overlap": 0.0012015931152147513,
+          "active": true,
+          "native_normal_force": -0.003473367810926678,
+          "source_normal_force": -0.0034733678109267058,
+          "native_branch_energy": -3.858586096737928e-05
+        },
+        {
+          "overlap": 0.00024031862304295027,
+          "active": true,
+          "native_normal_force": -0.018519361290994484,
+          "source_normal_force": -0.018519361290994497,
+          "native_branch_energy": -2.7404251328944158e-05
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.02094395102393195,
+          "source_normal_force": -0.020943951023931956,
+          "native_branch_energy": -2.2649496620176426e-05
+        },
+        {
+          "overlap": -0.0001364649746163779,
+          "active": true,
+          "native_normal_force": -0.022016595607863412,
+          "source_normal_force": -0.022016595607863405,
+          "native_branch_energy": -1.9715489834293024e-05
+        },
+        {
+          "overlap": -0.0004093949238491337,
+          "active": true,
+          "native_normal_force": -0.023369197991557,
+          "source_normal_force": -0.023369197991557015,
+          "native_branch_energy": -1.3495677478500226e-05
+        },
+        {
+          "overlap": -0.0005404012994808565,
+          "active": true,
+          "native_normal_force": -0.023561614592118404,
+          "source_normal_force": -0.02356161459211841,
+          "native_branch_energy": -1.0417831288495304e-05
+        },
+        {
+          "overlap": -0.0005513184974501667,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0004912739086189604,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -5.458598984655117e-05,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.00024031862304295027,
+          "active": true,
+          "native_normal_force": -0.018519361290994484,
+          "source_normal_force": -0.018519361290994497,
+          "native_branch_energy": -2.7404251328944158e-05
+        }
+      ]
+    },
+    {
+      "young_modulus": 1000.0,
+      "poisson_ratio": 0.25,
+      "surface_energy": 0.2,
+      "radii": [
+        0.3,
+        0.6
+      ],
+      "pull_off_gap": 0.0037336291865256335,
+      "max_force_error": 3.1086244689504383e-15,
+      "max_implicit_overlap_error": 6.938893903907228e-18,
+      "samples": [
+        {
+          "overlap": -0.0018668145932628168,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0016437562597676353,
+          "active": true,
+          "native_normal_force": -0.2963097806558921,
+          "source_normal_force": -0.296309780655892,
+          "native_branch_energy": -0.0029990790789875734
+        },
+        {
+          "overlap": 0.008218781298838176,
+          "active": true,
+          "native_normal_force": -0.055573884974812415,
+          "source_normal_force": -0.05557388497481153,
+          "native_branch_energy": -0.0042227772247059175
+        },
+        {
+          "overlap": 0.016437562597676352,
+          "active": true,
+          "native_normal_force": 0.38914186950786744,
+          "source_normal_force": 0.38914186950787055,
+          "native_branch_energy": -0.0029459986620064896
+        },
+        {
+          "overlap": 0.008218781298838176,
+          "active": true,
+          "native_normal_force": -0.055573884974812415,
+          "source_normal_force": -0.05557388497481153,
+          "native_branch_energy": -0.0042227772247059175
+        },
+        {
+          "overlap": 0.0016437562597676353,
+          "active": true,
+          "native_normal_force": -0.2963097806558921,
+          "source_normal_force": -0.296309780655892,
+          "native_branch_energy": -0.0029990790789875734
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.3351032163829115,
+          "source_normal_force": -0.3351032163829112,
+          "native_branch_energy": -0.002478726043189549
+        },
+        {
+          "overlap": -0.0009334072966314084,
+          "active": true,
+          "native_normal_force": -0.35226552972580083,
+          "source_normal_force": -0.3522655297258007,
+          "native_branch_energy": -0.0021576328571900625
+        },
+        {
+          "overlap": -0.002800221889894225,
+          "active": true,
+          "native_normal_force": -0.373907167864915,
+          "source_normal_force": -0.3739071678649149,
+          "native_branch_energy": -0.0014769461678297113
+        },
+        {
+          "overlap": -0.003696292894660377,
+          "active": true,
+          "native_normal_force": -0.37698583347389464,
+          "source_normal_force": -0.3769858334738947,
+          "native_branch_energy": -0.0011401114188709792
+        },
+        {
+          "overlap": -0.00377096547839089,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0033602662678730703,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0003733629186525634,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0016437562597676353,
+          "active": true,
+          "native_normal_force": -0.2963097806558921,
+          "source_normal_force": -0.296309780655892,
+          "native_branch_energy": -0.0029990790789875734
+        }
+      ]
+    },
+    {
+      "young_modulus": 1000.0,
+      "poisson_ratio": 0.25,
+      "surface_energy": 0.2,
+      "radii": [
+        0.5,
+        0.5
+      ],
+      "pull_off_gap": 0.004021930119583174,
+      "max_force_error": 8.881784197001252e-16,
+      "max_implicit_overlap_error": 3.469446951953614e-18,
+      "samples": [
+        {
+          "overlap": -0.002010965059791587,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0017706827540002275,
+          "active": true,
+          "native_normal_force": -0.37038722581987416,
+          "source_normal_force": -0.37038722581987393,
+          "native_branch_energy": -0.0040383250036997035
+        },
+        {
+          "overlap": 0.008853413770001137,
+          "active": true,
+          "native_normal_force": -0.06946735621852396,
+          "source_normal_force": -0.06946735621852373,
+          "native_branch_energy": -0.005686061088239361
+        },
+        {
+          "overlap": 0.017706827540002273,
+          "active": true,
+          "native_normal_force": 0.4864273368848453,
+          "source_normal_force": 0.4864273368848462,
+          "native_branch_energy": -0.003966851071383866
+        },
+        {
+          "overlap": 0.008853413770001137,
+          "active": true,
+          "native_normal_force": -0.06946735621852396,
+          "source_normal_force": -0.06946735621852373,
+          "native_branch_energy": -0.005686061088239361
+        },
+        {
+          "overlap": 0.0017706827540002275,
+          "active": true,
+          "native_normal_force": -0.37038722581987416,
+          "source_normal_force": -0.37038722581987393,
+          "native_branch_energy": -0.0040383250036997035
+        },
+        {
+          "overlap": 0.0,
+          "active": true,
+          "native_normal_force": -0.4188790204786389,
+          "source_normal_force": -0.41887902047863923,
+          "native_branch_energy": -0.0033376583590831515
+        },
+        {
+          "overlap": -0.0010054825298957935,
+          "active": true,
+          "native_normal_force": -0.4403319121572504,
+          "source_normal_force": -0.4403319121572502,
+          "native_branch_energy": -0.0029052994224268176
+        },
+        {
+          "overlap": -0.0030164475896873807,
+          "active": true,
+          "native_normal_force": -0.4673839598311431,
+          "source_normal_force": -0.4673839598311431,
+          "native_branch_energy": -0.0019887400370512806
+        },
+        {
+          "overlap": -0.0039817108183873426,
+          "active": true,
+          "native_normal_force": -0.4712322918423684,
+          "source_normal_force": -0.4712322918423685,
+          "native_branch_energy": -0.001535184744573155
+        },
+        {
+          "overlap": -0.0040621494207790055,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.0036197371076248566,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": -0.00040219301195831744,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0,
+          "active": false,
+          "native_normal_force": 0.0,
+          "source_normal_force": 0.0,
+          "native_branch_energy": 0.0
+        },
+        {
+          "overlap": 0.0017706827540002275,
+          "active": true,
+          "native_normal_force": -0.37038722581987416,
+          "source_normal_force": -0.37038722581987393,
+          "native_branch_energy": -0.0040383250036997035
+        }
+      ]
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial GRANULAR",
+  "conventions": "Native monotone dimensionless high-radius root solve versus the source closed radical. New contacts require strict positive geometric overlap; existing contacts persist to the source maximum-tensile-force gap, then all spring/contact memory is cleared. The contact flag is the presence of an owning model history row, even when every spring value is zero. The retained branch has an analytic stored energy whose derivative is the elastic force; formation and detachment jump between branches and do not define globally conservative dynamics. Source reports zero contact energy. Material compliance, damping and adhesive friction limits follow the source without force/torque corrections."
+}

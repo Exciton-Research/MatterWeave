@@ -127,5 +127,6 @@ The local manuals `doc/src/granular_normal_models.rst`,
 `gran_sub_mod_damping.cpp`, `gran_sub_mod_tangential.cpp`,
 `granular_model.cpp` and `fix_wall_gran.cpp`, at revision
 `06428256f980b63d014d81b9ad973a6141976a1b` (13 Nov 2026).
-JKR tensile bridges, plastic contacts, per-type material mixing,
-additional tangential histories and synchronized Verlet remain separate work.
+[JKR tensile bridges](jkr-contacts.md) are available through `JKRContact`
+and `JKRPlane`. Plastic contacts, per-type material mixing, additional
+tangential histories and synchronized Verlet remain separate work.

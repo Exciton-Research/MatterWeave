@@ -473,6 +473,12 @@ apply. Modular `damping` also accepts tsuji/coeff_restitution, interpreting
 `normal_damping` as restitution in [0,1], without adhesion.
 [Material compliance, adhesion and collision conventions](material-contacts.md).
 
+`jkr_contact` and `jkr_plane` use the same elastic parameters and modular
+options, with strictly positive `surface_energy` and retained tensile
+contact after separation. Active contact rows, even with zero spring values,
+survive checkpoints and protocol stages through future pull-off.
+[JKR branch, detachment and energy conventions](jkr-contacts.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

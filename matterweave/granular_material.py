@@ -21,6 +21,7 @@ class _MaterialLaw:
         if not 0. < compliance < float('inf'):
             raise ValueError('material compliance lies outside the finite range')
         effective = 1./compliance
+        object.__setattr__(self,'_effective_modulus',effective)
         stiffness = (4./3)*effective
         if not isfinite(stiffness):
             raise ValueError('material contact stiffness exceeds the finite range')
@@ -31,7 +32,7 @@ class _MaterialLaw:
                 raise ValueError('material shear compliance lies outside the finite range')
             object.__setattr__(self,'tangential_stiffness',8./compliance)
         if self.surface_energy and (self.limit_damping or self.damping in ('tsuji','coeff_restitution')):
-            raise ValueError('DMT adhesion is incompatible with damping limits or restitution-derived damping')
+            raise ValueError('adhesive contacts are incompatible with damping limits or restitution-derived damping')
         super().__post_init__()
 
     def _normal_response(self,overlap,reff,meff,normal_speed):
@@ -57,6 +58,7 @@ class MaterialContact(_MaterialLaw,GranularSDS):
     young_modulus: float = 1e4
     poisson_ratio: float = .3
     surface_energy: float = 0.
+    _effective_modulus: float = field(init=False,repr=False,compare=False)
 
 
 @dataclass(frozen=True)
@@ -69,3 +71,4 @@ class MaterialPlane(_MaterialLaw,GranularSDSPlane):
     young_modulus: float = 1e4
     poisson_ratio: float = .3
     surface_energy: float = 0.
+    _effective_modulus: float = field(init=False,repr=False,compare=False)

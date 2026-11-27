@@ -48,6 +48,8 @@ velocity distributions, tangential conveyors and exact random continuation.
 sliding, rolling and twisting springs, friction and embedded contact memory.
 [Material and adhesive contacts](docs/material-contacts.md) derive Hertz/DMT
 forces from elastic properties and support restitution-controlled damping.
+[JKR adhesion](docs/jkr-contacts.md) retains tensile bridges through geometric
+separation, with native pull-off, contact memory and exact continuation.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

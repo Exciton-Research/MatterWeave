@@ -94,6 +94,7 @@ separate extensions. [Modular rolling/twisting resistance](granular-resistance.m
 is available through `GranularSDSPlane`; [thermal center scattering](thermal-walls.md)
 is available through `ThermalWalls`.
 [Material-derived Hertz/DMT planes](material-contacts.md) provide adhesive loading.
+[JKR planes](jkr-contacts.md) additionally retain tensile contacts after separation.
 
 Both manuals and source were consulted at LAMMPS revision
 `06428256f980b63d014d81b9ad973a6141976a1b`:

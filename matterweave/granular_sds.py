@@ -82,8 +82,7 @@ class GranularSDS(GranularContact):
         if self.twisting is not None and self.twisting != 'marshall':
             object.__setattr__(self,'twisting',_triple(self.twisting,'twisting SDS'))
 
-    def _normal_response(self,overlap,reff,meff,normal_speed):
-        a = sqrt(overlap*reff)
+    def _damping_prefactor(self,a,meff):
         factor = a if self.method == 'hertz' else 1.
         prefactor = self.normal_damping
         if self.damping == 'none':
@@ -100,22 +99,36 @@ class GranularSDS(GranularContact):
                 scale = 2. if self.method == 'hooke' else sqrt(5.)
                 alpha = -scale*log(e)/hypot(pi,log(e)) if e else scale
             prefactor = alpha*sqrt(meff*self.normal_stiffness*factor)
+        return prefactor
+
+    def _normal_response(self,overlap,reff,meff,normal_speed):
+        a = sqrt(overlap*reff)
+        factor = a if self.method == 'hertz' else 1.
+        prefactor = self._damping_prefactor(a,meff)
         fn = factor*self.normal_stiffness*overlap-prefactor*normal_speed
         if self.limit_damping:
             fn = max(0.,fn)
         energy = self.normal_stiffness*overlap*overlap*factor*(.4 if self.method == 'hertz' else .5)
         return a,fn,energy,abs(fn),prefactor
 
-    def _geometry(self,state):
+    def _contact_extension(self,reff):
+        return 0.
+
+    def _touches(self,overlap,reff,remembered):
+        return overlap > 0.
+
+    def _geometry(self,state,*,remembered=()):
         radii = state.radii
         special = self.special_bonds
         if special is not None:
             special._validate_ids(state.ids)
-        cutoff = sum(sorted(radii,reverse=True)[:2])
+        largest = sorted(radii,reverse=True)[:2]
+        cutoff = sum(largest)
+        if len(largest) == 2:
+            reff = largest[1]/(1.+largest[1]/largest[0])
+            cutoff += self._contact_extension(reff)
         for i,j,delta,squared in neighbor_pairs(state,cutoff) if len(radii) > 1 else ():
             distance_sum = radii[i]+radii[j]
-            if squared >= distance_sum*distance_sum:
-                continue
             weight = special._weights.get((state.ids[i],state.ids[j]),1.) if special else 1.
             if not weight:
                 continue
@@ -125,6 +138,9 @@ class GranularSDS(GranularContact):
             normal = tuple(d/r for d in delta)
             overlap = distance_sum-r
             reff = min(radii[i],radii[j])/(1.+min(radii[i],radii[j])/max(radii[i],radii[j]))
+            ids = tuple(sorted((state.ids[i],state.ids[j])))
+            if not self._touches(overlap,reff,ids in remembered):
+                continue
             low,high = sorted((state.masses[i],state.masses[j]))
             meff = low/(1.+low/high)
             relative = tuple(a-b for a,b in zip(state.velocities[i],state.velocities[j]))
@@ -139,7 +155,7 @@ class GranularSDS(GranularContact):
         forces,torques = ([[0.,0.,0.] for _ in state.ids] for _ in range(2))
         updated,energy = [],0.
         lower = [0.,0.,0.] if tally is not None else None
-        for i,j,delta,n,overlap,reff,meff,relative,spin,relrot,arms,weight in self._geometry(state):
+        for i,j,delta,n,overlap,reff,meff,relative,spin,relrot,arms,weight in self._geometry(state,remembered=previous):
             pid,qid = state.ids[i],state.ids[i] if j is None else state.ids[j]
             first,second = sorted((pid,qid))
             sign = 1. if pid == first else -1.
@@ -223,7 +239,7 @@ class GranularSDSPlane(GranularSDS):
                 raise ValueError('wall particles must be distinct integer IDs')
             object.__setattr__(self,'particles',ids)
 
-    def _geometry(self,state):
+    def _geometry(self,state,*,remembered=()):
         axis = 'xyz'.index(self.axis)
         if state.cell is not None and any(p and vector[axis] != 0. for p,vector in zip(state.cell.periodic,state.cell.vectors)):
             raise ValueError('periodic lattice translations must be tangent to the fixed wall plane')
@@ -237,7 +253,7 @@ class GranularSDSPlane(GranularSDS):
             radius = state.radii[i]
             distance = (state.positions[i][axis]-self.position)*normal[axis]
             overlap = radius-distance
-            if overlap <= 0.:
+            if not self._touches(overlap,radius,(pid,pid) in remembered):
                 continue
             relative = tuple(v-u for v,u in zip(state.velocities[i],self.wall_velocity))
             spin = tuple(radius*v for v in state.angular_velocities[i])

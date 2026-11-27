@@ -206,6 +206,7 @@ dissipative contact laws. RATTLE, general aspherical
 particles and additional cohesive/plastic laws are separate extensions.
 [Material Hertz/DMT and restitution-derived damping](material-contacts.md)
 are available through the modular engine.
+[JKR contacts](jkr-contacts.md) add tensile bridges and history-dependent pull-off.
 [Modular rolling/twisting resistance](granular-resistance.md) is available
 through `GranularSDS` and `GranularSDSPlane`. Velocity-dependent contact
 models reject energy minimization.

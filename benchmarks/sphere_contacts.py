@@ -41,7 +41,7 @@ def modular_law(term):
         f'damping {damping}'
     if hasattr(term,'young_modulus'):
         normal = f'{term.young_modulus:.17g} {normal_damping:.17g} {term.poisson_ratio:.17g}'
-        material = 'dmt' if term.surface_energy else 'hertz/material'
+        material = 'jkr' if getattr(term,'jkr',False) else 'dmt' if term.surface_energy else 'hertz/material'
         if term.surface_energy:
             normal += f' {term.surface_energy:.17g}'
         law = material+' '+normal+law[law.index(' tangential'):]
