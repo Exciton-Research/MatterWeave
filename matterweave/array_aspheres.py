@@ -52,8 +52,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
     state = State(range(n),np.broadcast_to(mass,(n,)),positions,velocities,cell,
         step=start_step,types=types,charges=charges,semiaxes=semiaxes,quaternions=quaternions,
         # Rotation contains scalar sums. Keep the same NumPy momentum
-        # arithmetic for Python-list input and checkpoint-loaded arrays.
-        angular_momenta=None if angular_momenta is None else np.asarray(angular_momenta,dtype=float))
+        # arithmetic for default zeros, Python-list input and loaded arrays.
+        angular_momenta=np.zeros((n,3),dtype=float) if angular_momenta is None else np.asarray(angular_momenta,dtype=float))
     potentials = tuple(potentials)
     terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
     for term in terms:

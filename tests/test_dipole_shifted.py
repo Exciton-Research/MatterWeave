@@ -160,6 +160,26 @@ class QuadraticLennardJones(TestCase):
 
 @skipUnless(np is not None,'requires arrays extra')
 class SmoothRuns(TestCase):
+    def test_default_zero_spin_matches_explicit_zeros_and_restart(self):
+        from matterweave.array_md import periodic_md
+        from matterweave.checkpoint import restart,save_checkpoint
+        s = State([0,1],[1.,2.],[(.2,.3,.4),(.8,.9,1.)],[(.01,.02,.03),(-.01,-.02,-.03)],
+            Cell((8.,)*3),charges=(.2,-.2),semiaxes=[(.1,.1,.1)]*2)
+        p = DipoleShiftedForce(3.5,[(1,.02,-.03,.04)])
+        options = dict(masses=s.masses,charges=s.charges,semiaxes=s.semiaxes,potentials=[p],
+                       dt=.0001,steps=6,pressure=True)
+        implicit = list(periodic_md(s.positions,s.velocities,s.cell,**options))
+        explicit = list(periodic_md(s.positions,s.velocities,s.cell,angular_momenta=np.zeros((2,3)),**options))
+        for a,b in zip(implicit,explicit):
+            np.testing.assert_array_equal(a.quaternions,b.quaternions)
+            np.testing.assert_array_equal(a.angular_momenta,b.angular_momenta)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'zero-spin.npz'
+            save_checkpoint(path,implicit[2])
+            for a,b in zip(restart(path,steps=4,pressure=True),implicit[2:]):
+                for key in ('positions','velocities','forces','quaternions','angular_momenta','torques'):
+                    np.testing.assert_array_equal(getattr(a,key),getattr(b,key))
+
     def test_rigid_momentum_lists_and_arrays_have_identical_continuation(self):
         from matterweave import DipoleCut,DipoleEwald
         from matterweave.array_md import periodic_md
