@@ -92,13 +92,15 @@ def _function(op,args,active):
 class RadialExpression:
     """Compile an acyclic scalar formula into a fixed arithmetic sequence."""
 
-    def __init__(self,expression,parameters=()):
+    def __init__(self,expression,parameters=(),*,coordinate='r'):
         if not isinstance(expression,str) or not expression.strip() or not expression.isascii():
             raise ValueError('expression must be a nonempty ASCII mathematical formula')
         if len(expression) > 32768:
             raise ValueError('expression exceeds 32768 characters')
         constants = dict(pi=math.pi,e=math.e)
-        reserved = set(constants)|{'r','rc'}|set(_ARITY)
+        if not isinstance(coordinate,str) or not coordinate.isidentifier() or coordinate in _ARITY or coordinate in constants or coordinate == 'rc':
+            raise ValueError('invalid expression coordinate name')
+        reserved = set(constants)|{coordinate,'rc'}|set(_ARITY)
         normalized = []
         for row in parameters:
             if len(row) != 2:
@@ -145,8 +147,8 @@ class RadialExpression:
                 name = node.id
                 if name in defined:
                     return defined[name]
-                if name in ('r','rc'):
-                    result = append(name,None)
+                if name in (coordinate,'rc'):
+                    result = append('r' if name == coordinate else 'rc',None)
                 elif name in constants:
                     result = append('constant',constants[name])
                 elif name in definitions and name not in visiting:

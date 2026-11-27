@@ -437,6 +437,12 @@ array. `mode` is `reference` for source contact selection or `sum` for
 additive bounded-face energies. Remaining surfaces act on both sides.
 [Face numbers, passage and energy conventions](open-regions.md).
 
+Region shape `moving` wraps a primitive or open `region`, with numeric
+or formula-valued `displacement` and `angle`, a rotation `origin`/`axis`,
+optional numeric `parameters` and `start_step`. Formulas use
+`s=global_step-start_step`; rates are per step. The full pose and phase
+are embedded in checkpoints. [Motion and physical-work units](moving-regions.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

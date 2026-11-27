@@ -62,7 +62,7 @@ class RegionWall(_VirialPotential):
                     images = tuple(floor(a) if p else 0 for a,p in zip(fractional,cell.periodic))
                     if any(images):
                         point = cell.cartesian(tuple(a-n for a,n in zip(fractional,images)))
-                for distance,normal in self.region.contacts(point):
+                for distance,normal in self.region.contacts(point,step=state.step):
                     if not isfinite(distance):
                         raise ValueError('region distance exceeds the finite range')
                     radius = float(state.radii[i]) if colloid else None
@@ -95,3 +95,31 @@ class RegionWall(_VirialPotential):
 
     def reaction_force(self,state):
         return tuple(-fsum(f[a] for f in self.evaluate(state).forces) for a in range(3))
+
+    def driving_derivative(self,state):
+        """Explicit dU/dstep, equal to force dotted with wall velocity/step."""
+        from .region_motion import MovingRegion
+        if type(self.region) is not MovingRegion:
+            return 0.
+        result = self.evaluate(state)
+        terms = []
+        cell = (Cell(tuple(map(float,state.cell.lengths)),tuple(map(float,state.cell.tilts)),state.cell.periodic)
+                if state.cell is not None else None)
+        for point,force in zip(state.positions,result.forces):
+            if not any(force):
+                continue
+            point = tuple(map(float,point))
+            if cell is not None and any(cell.periodic):
+                fractional = cell.fractional(point)
+                images = tuple(floor(x) if p else 0 for x,p in zip(fractional,cell.periodic))
+                if any(images):
+                    point = cell.cartesian(tuple(x-i for x,i in zip(fractional,images)))
+            velocity = self.region.velocity_per_step(point,state.step)
+            terms.extend(f*v for f,v in zip(force,velocity))
+        try:
+            value = fsum(terms)
+        except ArithmeticError as exc:
+            raise ValueError('region driving work exceeds the finite range') from exc
+        if not isfinite(value):
+            raise ValueError('region driving work exceeds the finite range')
+        return value

@@ -19,7 +19,7 @@ class SphereRegion:
         _number(self.radius,'sphere radius',positive=True)
         object.__setattr__(self,'radius',float(self.radius))
 
-    def contacts(self,point):
+    def contacts(self,point,*,step=0):
         point = _vector(point,'region contact point')
         delta = tuple(a-b for a,b in zip(point,self.center))
         rho,normal = _direction(delta)
@@ -49,7 +49,7 @@ class PlaneRegion:
         norm = hypot(*scaled)
         object.__setattr__(self,'_unit',tuple(v/norm for v in scaled))
 
-    def contacts(self,point):
+    def contacts(self,point,*,step=0):
         point = _vector(point,'region contact point')
         normal = self._unit if self.side == 'in' else tuple(-a for a in self._unit)
         distance = fsum((a-b)*n for a,b,n in zip(point,self.origin,normal))
@@ -67,7 +67,7 @@ class BlockRegion:
         _side(self.side)
         object.__setattr__(self,'bounds',_bounds(self.bounds))
 
-    def contacts(self,point):
+    def contacts(self,point,*,step=0):
         point = _vector(point,'region contact point')
         bounds = self.bounds
         if self.side == 'in':
@@ -109,7 +109,7 @@ class CylinderRegion:
         if self.lower is not None and self.upper is not None and self.lower >= self.upper:
             raise ValueError('cylinder lower end must be below its upper end')
 
-    def contacts(self,point):
+    def contacts(self,point,*,step=0):
         point = _vector(point,'region contact point')
         axis = 'xyz'.index(self.axis)
         delta = tuple(a-b if i != axis else 0. for i,(a,b) in enumerate(zip(point,self.center)))
@@ -135,9 +135,10 @@ class CylinderRegion:
 
 from .region_shapes import ConeRegion,PrismRegion,EllipsoidRegion
 from .region_open import OpenRegion
+from .region_motion import MovingRegion
 
 REGIONS = dict(sphere=SphereRegion,plane=PlaneRegion,block=BlockRegion,cylinder=CylinderRegion,
-               cone=ConeRegion,prism=PrismRegion,ellipsoid=EllipsoidRegion,open=OpenRegion)
+               cone=ConeRegion,prism=PrismRegion,ellipsoid=EllipsoidRegion,open=OpenRegion,moving=MovingRegion)
 
 
 def region_spec(region):

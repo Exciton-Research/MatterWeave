@@ -103,5 +103,5 @@ Definitions were checked against `doc/src/region.rst`,
 `doc/src/fix_wall_region.rst`, `src/region.cpp` and the block/prism/cylinder/
 cone region sources at revision
 `06428256f980b63d014d81b9ad973a6141976a1b` (13 Nov 2026).
-Boolean combinations, moving/rotating regions and reflective boundaries
-remain separate work.
+[MovingRegion](moving-regions.md) can translate and rotate these containers.
+Boolean combinations and reflective boundaries remain separate work.

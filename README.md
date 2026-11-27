@@ -38,6 +38,8 @@ cylinders, blocks and arbitrary planes with native analytic or user wall laws.
 closest-point geometry, cap/apex contacts and complete force/work derivatives.
 [Open containers](docs/open-regions.md) remove selected faces, permit
 passage and offer reference or additive bounded-face contact laws.
+[Moving regions](docs/moving-regions.md) add rigid translation, rotation,
+step-driven expressions and an explicit actuator-work derivative.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

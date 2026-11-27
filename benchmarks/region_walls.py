@@ -6,13 +6,14 @@ import json
 from math import fsum,log
 from pathlib import Path
 import platform
+import re
 from tempfile import TemporaryDirectory
 
 import numpy as np
 
 from matterweave import (RegionWall,SphereRegion,CylinderRegion,PlaneRegion,BlockRegion,
                         PlanarWall,State,Cell,NoseHoover,AxisNPT,LennardJones,
-                        ConeRegion,PrismRegion,EllipsoidRegion,OpenRegion)
+                        ConeRegion,PrismRegion,EllipsoidRegion,OpenRegion,MovingRegion)
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import save_checkpoint,restart
 from benchmarks.native_physics import reference
@@ -41,6 +42,17 @@ def geometries():
 
 
 def source_region(region):
+    if type(region) is MovingRegion:
+        variables = [f'variable mw_s equal step-{region.start_step}']
+        variables += [f'variable mw_{name} equal {value:.17g}' for name,value in region.parameters]
+        names = {'s':'v_mw_s',**{name:'v_mw_'+name for name,value in region.parameters},'pi':'PI','e':'exp(1)'}
+        for name,value in zip(('x','y','z','angle'),(*region.displacement,region.angle)):
+            expression = (re.sub(r'\b[A-Za-z_][A-Za-z_0-9]*\b',lambda m:names.get(m[0],m[0]),value).replace('**','^')
+                          if isinstance(value,str) else f'{value:.17g}')
+            variables.append(f'variable mw_{name} equal "{expression}"')
+        command = source_region(region.region)+' move v_mw_x v_mw_y v_mw_z rotate v_mw_angle '+\
+                  ' '.join(map(str,(*region.origin,*region.axis)))
+        return '\n'.join(variables+[command])
     if type(region) is OpenRegion:
         return source_region(region.region)+' '+' '.join('open '+str(i) for i in region.open_faces)
     if type(region) is SphereRegion:

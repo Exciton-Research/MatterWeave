@@ -49,7 +49,7 @@ class ConeRegion:
         if self.lower >= self.upper or not isfinite(self.upper-self.lower):
             raise ValueError('cone bounds must increase within the finite range')
 
-    def contacts(self,point):
+    def contacts(self,point,*,step=0):
         point = _vector(point,'region contact point')
         axis = 'xyz'.index(self.axis)
         rho,radial = _direction(tuple(x-c if i != axis else 0. for i,(x,c) in enumerate(zip(point,self.center))))
@@ -125,7 +125,7 @@ class PrismRegion:
         object.__setattr__(self,'_normals',tuple(tuple(v/n for v in row) for row,n in zip(rows,norms)))
         object.__setattr__(self,'_widths',tuple(1./n for n in norms))
 
-    def contacts(self,point):
+    def contacts(self,point,*,step=0):
         point = _vector(point,'region contact point')
         delta = tuple(x-lo for x,lo in zip(point,self.bounds[::2]))
         if not all(map(isfinite,delta)):
@@ -178,7 +178,7 @@ class EllipsoidRegion:
             raise ValueError('ellipsoid semiaxes must be positive with resolvable squared ratios')
         object.__setattr__(self,'semiaxes',semiaxes)
 
-    def contacts(self,point):
+    def contacts(self,point,*,step=0):
         point = _vector(point,'region contact point')
         scale = max(self.semiaxes)
         axes = tuple(a/scale for a in self.semiaxes)

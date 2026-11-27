@@ -108,7 +108,7 @@ class OpenRegion:
                 result.append((distance,normal))
         return tuple(result)
 
-    def contacts(self,point):
+    def contacts(self,point,*,step=0):
         point = _vector(point,'region contact point')
         if self.mode == 'reference' and self._interior(point):
             return tuple(contact for face,contact in zip(self._indices,self._inside.contacts(point)) if face not in self.open_faces)

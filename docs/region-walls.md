@@ -106,8 +106,8 @@ Gaussian charge exponent files now join the CLI's protected input paths,
 so a checkpoint output cannot overwrite these potential inputs.
 
 [OpenRegion](open-regions.md) permits selected faces to be removed.
-Boolean unions/intersections,
-moving/rotating regions and reflective boundaries are not yet implemented
+[MovingRegion](moving-regions.md) adds rigid motion and arbitrary orientation.
+Boolean unions/intersections and reflective boundaries remain unimplemented
 by these classes.
 
 ## Reference differences and validation
