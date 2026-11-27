@@ -50,6 +50,8 @@ sliding, rolling and twisting springs, friction and embedded contact memory.
 forces from elastic properties and support restitution-controlled damping.
 [JKR adhesion](docs/jkr-contacts.md) retains tensile bridges through geometric
 separation, with native pull-off, contact memory and exact continuation.
+[Multiple periodic images](docs/periodic-images.md) support small repeating
+cells and self-image pressure for the supported finite-cutoff pair models.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

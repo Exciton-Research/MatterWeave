@@ -34,6 +34,7 @@ from .granular import GranularContact, GranularPlane
 from .granular_sds import GranularSDS,GranularSDSPlane
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
+from .periodic_images import PeriodicImages
 from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
 from .gayberne import GayBerne
@@ -62,6 +63,7 @@ STYLES = {
     'granular_sds': GranularSDS, 'granular_sds_plane': GranularSDSPlane,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
+    'periodic_images': PeriodicImages,
     'granular_plane': GranularPlane, 'uniform_field': UniformField,
     'qeq': ChargeEquilibration,
     'acks2': ACKS2,
@@ -102,6 +104,8 @@ def potential_spec(potential):
         if not f.init:
             continue
         value = getattr(potential, f.name)
+        if type(potential) is PeriodicImages and f.name == 'pair':
+            value = potential_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
                 value = region_spec(value)
@@ -118,6 +122,8 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
+    if style == 'periodic_images' and isinstance(params.get('pair'),dict):
+        params['pair'] = potential_from_spec(params['pair'],base_directory=base_directory)
     if style == 'region_wall' and isinstance(params.get('wall'),dict):
         if params['wall'].get('style') not in ('planar_wall','tabulated_wall','expression_wall'):
             raise ValueError('region radial law must be a planar, tabulated or expression wall')

@@ -111,8 +111,9 @@ class Class2LennardJones(_VirialPotential):
                     radial -= edge_force
             addition = tuple(weight*radial*d/radius for d in delta)
             energy += weight*value
-            _add(forces,i,addition)
-            _add(forces,j,addition,-1.)
+            if i != j:
+                _add(forces,i,addition)
+                _add(forces,j,addition,-1.)
             if tally is not None:
                 _add_outer(tally,delta,addition)
         return Evaluation(energy,tuple(map(tuple,forces)))

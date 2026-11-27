@@ -17,9 +17,10 @@ def _add_pair(forces, tally, i, j, delta, radial):
     if distance == 0:
         raise ValueError('charged particles overlap')
     addition = tuple(radial*d/distance for d in delta)
-    for axis in range(3):
-        forces[i][axis] += addition[axis]
-        forces[j][axis] -= addition[axis]
+    if i != j:
+        for axis in range(3):
+            forces[i][axis] += addition[axis]
+            forces[j][axis] -= addition[axis]
     if tally is not None:
         _add_outer(tally, delta, addition)
 

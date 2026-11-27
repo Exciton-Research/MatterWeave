@@ -58,7 +58,7 @@ def _resolve_files(data, directory=None):
     if isinstance(specs,dict):
         result = {}
         for style,params in specs.items():
-            if isinstance(params,dict) and ('file' in params or style == 'region_wall'):
+            if isinstance(params,dict) and ('file' in params or style in ('region_wall','periodic_images')):
                 spec = potential_spec(potential_from_spec(dict(params,style=style),base_directory=directory))
                 spec.pop('style')
                 result[style] = spec
@@ -66,7 +66,7 @@ def _resolve_files(data, directory=None):
                 result[style] = params
     elif isinstance(specs,list):
         result = [potential_spec(potential_from_spec(spec,base_directory=directory))
-                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') == 'region_wall') else spec for spec in specs]
+                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') in ('region_wall','periodic_images')) else spec for spec in specs]
     else:
         return data
     return dict(data,potentials=result)
@@ -217,6 +217,8 @@ def _parse(data):
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'dipole_cut', 'dipole_ewald', 'dipole_sf'}
     if 'special_bonds' in data:
+        if any(entry['style'] == 'periodic_images' for entry in entries):
+            raise ValueError('periodic images do not support top-level molecular exclusions')
         spec = data['special_bonds']
         if (not isinstance(spec, dict) or not {'lj', 'coul'} & set(spec)
                 or spec.keys() - {'lj', 'coul', 'bonds'}):
@@ -240,7 +242,7 @@ def _parse(data):
                 continue
             if field == 'twisting' and value == 'marshall':
                 continue
-            if field not in ('style', 'walls', 'mode', 'damping', 'tangential', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
+            if field not in ('style', 'pair', 'walls', 'mode', 'damping', 'tangential', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
                              'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'charge_method', 'summation', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'face', 'allow_periodic', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:

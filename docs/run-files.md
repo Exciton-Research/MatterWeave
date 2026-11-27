@@ -479,6 +479,14 @@ contact after separation. Active contact rows, even with zero spring values,
 survive checkpoints and protocol stages through future pull-off.
 [JKR branch, detachment and energy conventions](jkr-contacts.md).
 
+`periodic_images` wraps a nested `pair` specification for a supported
+finite-cutoff central model. It sums every periodic image, including
+self-image energy and pressure, beyond the minimum-image cell-size limit.
+Optional `max_images` bounds candidate translations per particle pair.
+Image-resolved molecular exclusions are not yet supported; inner and
+top-level `special_bonds` are rejected with this wrapper.
+[Supported pairs, counting, geometry and cost](periodic-images.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

@@ -47,6 +47,8 @@ def _pair_sum(state, pairs, interaction, tally, special_bonds=None):
         energy += term
         if tally is not None:
             _add_outer(tally, delta, tuple(scale*d for d in direction))
+        if i == j:
+            continue
         for axis, d in enumerate(direction):
             component = scale * d
             forces[i][axis] += component

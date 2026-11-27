@@ -49,9 +49,10 @@ class _RadialPair(_VirialPotential):
                 raise ValueError('radial force is undefined at overlapping particles')
             addition = tuple(weight*radial*d/radius if radius else 0. for d in delta)
             energy += weight*value
-            for axis in range(3):
-                forces[i][axis] += addition[axis]
-                forces[j][axis] -= addition[axis]
+            if i != j:
+                for axis in range(3):
+                    forces[i][axis] += addition[axis]
+                    forces[j][axis] -= addition[axis]
             if tally is not None:
                 _add_outer(tally, delta, addition)
         return Evaluation(energy, tuple(map(tuple, forces)))

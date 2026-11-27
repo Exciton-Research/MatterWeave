@@ -30,6 +30,7 @@ from .thermal_walls import ThermalWalls
 from .granular_sds import GranularSDS,GranularSDSPlane
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
+from .periodic_images import PeriodicImages
 from .datafile import LammpsData,read_lammps_data
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .constraints import Rattle
@@ -90,6 +91,7 @@ __all__ += ['ThermalWalls']
 __all__ += ['GranularSDS','GranularSDSPlane']
 __all__ += ['MaterialContact','MaterialPlane']
 __all__ += ['JKRContact','JKRPlane']
+__all__ += ['PeriodicImages']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']
