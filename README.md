@@ -44,6 +44,8 @@ step-driven expressions and an explicit actuator-work derivative.
 faces and multiple paired-wall crossings across scalar and array dynamics.
 [Thermal scattering](docs/thermal-walls.md) adds diffuse, Maxwell and CLL
 velocity distributions, tangential conveyors and exact random continuation.
+[Rotational contact resistance](docs/granular-resistance.md) adds modular
+sliding, rolling and twisting springs, friction and embedded contact memory.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

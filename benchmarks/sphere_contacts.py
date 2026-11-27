@@ -12,7 +12,7 @@ from time import perf_counter
 
 import numpy as np
 
-from matterweave import Cell, GranularContact,LennardJones, State, evaluate, velocity_verlet
+from matterweave import Cell, GranularContact,GranularSDS,LennardJones, State, evaluate, velocity_verlet
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import restart,save_checkpoint
 
@@ -32,12 +32,30 @@ def write_data(path,state):
             stream.write(str(i)+' '+' '.join(format(x,'.17g') for x in (*v,*w))+'\n')
 
 
+def modular_law(term):
+    # This source requires a named damping model even for zero damping.
+    damping = 'velocity' if term.damping == 'none' else term.damping
+    normal_damping = 0. if term.damping == 'none' else term.normal_damping
+    law = f'{term.method} {term.normal_stiffness:.17g} {normal_damping:.17g} '+\
+        f'tangential {term.tangential} {term.tangential_stiffness:.17g} {term.tangential_damping:.17g} {term.friction:.17g} '+\
+        f'damping {damping}'
+    if term.rolling is not None:
+        law += ' rolling sds '+' '.join(f'{v:.17g}' for v in term.rolling)
+    if term.twisting is not None:
+        law += ' twisting '+('marshall' if term.twisting == 'marshall' else 'sds '+' '.join(f'{v:.17g}' for v in term.twisting))
+    if term.limit_damping:
+        law += ' limit_damping'
+    return law
+
+
 def reference(root,lmp,state,term,dt,steps,extra_fixes=(),return_cells=False):
     write_data(root/'spheres.data',state)
     if isinstance(term,LennardJones):
         pair = [f'pair_style lj/cut {term.cutoff:.17g}',
                 f'pair_coeff * * {term.epsilon:.17g} {term.sigma:.17g}',
                 'pair_modify shift '+('yes' if term.cutoff_mode == 'energy_shift' else 'no')]
+    elif isinstance(term,GranularSDS):
+        pair = ['pair_style granular','pair_coeff * * '+modular_law(term)]
     else:
         style = ('gran/hertz/history' if term.method == 'hertz' else
                  'gran/hooke/history' if term.history else 'gran/hooke')

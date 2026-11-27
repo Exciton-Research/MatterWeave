@@ -456,6 +456,15 @@ Only single-pass collision backtracking is supported. Parameters and
 the absolute step preserve future random collisions after restart.
 [Conditional laws, coefficient ranges and source differences](thermal-walls.md).
 
+`granular_sds` and `granular_sds_plane` add modular sphere contact
+resistance. Choose normal `method` hooke/hertz, `damping` none/velocity/
+mass_velocity/viscoelastic, sliding `tangential` linear_history/mindlin,
+optional `rolling` triple and `twisting` triple or `"marshall"`.
+Triples are stiffness/damping/friction. Sliding damping is a ratio of
+normal damping; history is always enabled for these styles. Plane axis,
+position, side, conveyor velocity and selection follow `granular_plane`.
+[Full equations, contact memory and restart](granular-resistance.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

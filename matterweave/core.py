@@ -179,12 +179,14 @@ class State:
         history,seen = [],set()
         for row in self.contact_history:
             row = tuple(row)
-            if (self.radii is None or len(row) != 6 or any(type(v) is not int for v in row[:3])
+            if (self.radii is None or len(row) not in (6,10) or any(type(v) is not int for v in row[:3])
                     or row[0] < 0 or row[1] > row[2] or row[1] not in id_set or row[2] not in id_set
                     or row[:3] in seen):
-                raise ValueError('contact history needs distinct model index, ordered particle IDs and a finite shear vector')
+                raise ValueError('contact history needs distinct model index, ordered particle IDs and finite spring values')
             seen.add(row[:3])
-            history.append(row[:3]+vector(row[3:]))
+            if any(isinstance(v,bool) or not isfinite(v) for v in row[3:]):
+                raise ValueError('contact spring values must be finite numbers')
+            history.append(row[:3]+tuple(map(float,row[3:])))
         object.__setattr__(self,'contact_history',tuple(sorted(history)))
         if type(self.removed_dof) is not int or not 0 <= self.removed_dof <= 3*n:
             raise ValueError('removed_dof must be an integer between zero and 3N')
@@ -283,6 +285,8 @@ def _history_models(state,potentials):
             raise ValueError('contact history requires the original ordered history contact models')
         if (row[1] == row[2]) != bool(getattr(models[row[0]],'wall_contact',False)):
             raise ValueError('wall contact history and particle-pair contact history must use their original model')
+        if len(row)-3 != getattr(models[row[0]],'contact_history_size',3):
+            raise ValueError('contact spring memory must match its original contact model')
     return models
 
 
