@@ -383,6 +383,9 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     if not isfinite(dt) or dt <= 0 or not isinstance(steps, int) or steps < 0:
         raise ValueError("expected a positive finite timestep and nonnegative integer steps")
     potentials = tuple(potentials)
+    reflecting = any(getattr(p,'reflects_particles',False) for p in potentials)
+    if constraints is not None and reflecting:
+        raise ValueError('hard reflections do not support RATTLE constraints')
     if state.radii is not None and constraints is not None:
         raise ValueError('sphere dynamics does not support RATTLE')
     if state.semiaxes is not None and constraints is not None:
@@ -456,6 +459,9 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         state = replace(state, positions=_advance(state.positions, half, dt),
                         velocities=half, step=state.step + 1,
                         angular_velocities=_spin_kick(state,result.torques,dt/2),**rotation)
+        if reflecting:
+            from .reflection import reflect_state
+            state = reflect_state(state,potentials)
         if constraints is not None:
             x,v = constraints.positions(previous,state.positions,state.velocities,state.masses,state.cell,dt,state.ids)
             state = replace(state, positions=x, velocities=v)

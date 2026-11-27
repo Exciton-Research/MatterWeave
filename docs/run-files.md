@@ -443,6 +443,12 @@ optional numeric `parameters` and `start_step`. Formulas use
 `s=global_step-start_step`; rates are per step. The full pose and phase
 are embedded in checkpoints. [Motion and physical-work units](moving-regions.md).
 
+`reflecting_walls` takes `walls` face/position pairs, optional `particles`
+and `mode` single/fold. It acts after drift before new force evaluation,
+with zero continuous wall energy/force/virial. Controlled normals must
+be nonperiodic. Hard reflection requires dynamics without RATTLE.
+[Face order, repeated crossings and pressure conventions](reflection.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

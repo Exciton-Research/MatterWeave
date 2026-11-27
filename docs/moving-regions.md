@@ -118,5 +118,6 @@ The local manual `doc/src/region.rst`, shared transforms and dynamic
 dispatch in `src/region.cpp`, primitive region sources and
 `src/fix_wall_region.cpp` were consulted at revision
 `06428256f980b63d014d81b9ad973a6141976a1b` (13 Nov 2026).
-Boolean region combinations, deforming primitive parameters and reflective
-boundaries remain separate work.
+[Hard Cartesian reflection](reflection.md) is available as a separate
+integration operator. Boolean region combinations and deforming primitive
+parameters remain separate work.

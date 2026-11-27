@@ -40,6 +40,8 @@ closest-point geometry, cap/apex contacts and complete force/work derivatives.
 passage and offer reference or additive bounded-face contact laws.
 [Moving regions](docs/moving-regions.md) add rigid translation, rotation,
 step-driven expressions and an explicit actuator-work derivative.
+[Hard reflection](docs/reflection.md) supports selected centers, all Cartesian
+faces and multiple paired-wall crossings across scalar and array dynamics.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

@@ -107,8 +107,8 @@ so a checkpoint output cannot overwrite these potential inputs.
 
 [OpenRegion](open-regions.md) permits selected faces to be removed.
 [MovingRegion](moving-regions.md) adds rigid motion and arbitrary orientation.
-Boolean unions/intersections and reflective boundaries remain unimplemented
-by these classes.
+[Hard Cartesian reflection](reflection.md) is available separately.
+Boolean unions/intersections remain unimplemented by these classes.
 
 ## Reference differences and validation
 

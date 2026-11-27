@@ -517,6 +517,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         v = constraint_solver.velocities(x,v)
     from .native import potential_spec
     potentials = tuple(potentials)
+    reflectors = tuple(p for p in potentials if getattr(p,'reflects_particles',False))
+    if constraints is not None and reflectors:
+        raise ValueError('hard reflections do not support RATTLE constraints')
     for term in potentials:
         potential_spec(term)
     if integrator is not None:
@@ -618,6 +621,10 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             elif step:
                 v = v + 0.5 * dt * forces / mass
                 x = x + dt * v
+            if step and reflectors:
+                reflection_cell = cell if general_cell else Cell(tuple(map(float,box)))
+                for reflector in reflectors:
+                    x,v = reflector.reflect_arrays(x,v,reflection_cell)
             if step and constraints is not None:
                 x,v = constraint_solver.positions(previous_positions,x,v)
             if not np.isfinite(x).all() or not np.isfinite(v).all():

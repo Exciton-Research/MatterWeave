@@ -104,4 +104,5 @@ Definitions were checked against `doc/src/region.rst`,
 cone region sources at revision
 `06428256f980b63d014d81b9ad973a6141976a1b` (13 Nov 2026).
 [MovingRegion](moving-regions.md) can translate and rotate these containers.
-Boolean combinations and reflective boundaries remain separate work.
+[Hard Cartesian reflection](reflection.md) is available separately.
+Boolean combinations remain separate work.

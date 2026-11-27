@@ -113,6 +113,9 @@ class _FiniteParticleNPT:
         if not 0 < cell.volume < float('inf'):
             raise ValueError('rigid-particle NPT box exceeds the finite positive range')
         state = replace(state,positions=x,velocities=v,cell=cell,step=state.step+1,**rotation)
+        if any(getattr(p,'reflects_particles',False) for p in terms):
+            from .reflection import reflect_state
+            state = reflect_state(state,terms)
         result = evaluate(state,terms,virial=True,contact_dt=self.dt)
         if result.charges is not None:
             state = replace(state,charges=result.charges)

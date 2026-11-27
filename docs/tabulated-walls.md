@@ -134,5 +134,5 @@ revision `06428256f980b63d014d81b9ad973a6141976a1b`. The source independently
 interpolates energy/force and uses a linear cutoff offset; conservative
 Hermite and force-shift behavior are native additions.
 [Expression walls](expression-walls.md) and [fixed region walls](region-walls.md)
-provide user formulas and curved/multiface surfaces. Moving walls remain
-separate work.
+provide user formulas and curved/multiface surfaces. [MovingRegion](moving-regions.md)
+supplies prescribed rigid translation and rotation.

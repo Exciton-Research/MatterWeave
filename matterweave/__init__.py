@@ -25,6 +25,7 @@ from .regions import SphereRegion,PlaneRegion,BlockRegion,CylinderRegion
 from .regions import ConeRegion,PrismRegion,EllipsoidRegion
 from .regions import OpenRegion
 from .regions import MovingRegion
+from .reflection import ReflectingWalls
 from .datafile import LammpsData,read_lammps_data
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .constraints import Rattle
@@ -80,6 +81,7 @@ __all__ += ['RegionWall','SphereRegion','PlaneRegion','BlockRegion','CylinderReg
 __all__ += ['ConeRegion','PrismRegion','EllipsoidRegion']
 __all__ += ['OpenRegion']
 __all__ += ['MovingRegion']
+__all__ += ['ReflectingWalls']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']

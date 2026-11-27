@@ -125,5 +125,5 @@ Manual/source references at revision
 `src/region.cpp` and `src/fix_wall_region.cpp`.
 [OpenRegion](open-regions.md) adds selected open faces and two-sided
 remaining surfaces. [MovingRegion](moving-regions.md) adds translation and
-rotation. Boolean union/intersection and reflective boundaries remain
-unimplemented.
+rotation. [Hard Cartesian reflection](reflection.md) is available separately.
+Boolean union/intersection remains unimplemented.

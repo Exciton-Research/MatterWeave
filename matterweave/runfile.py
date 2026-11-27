@@ -238,7 +238,7 @@ def _parse(data):
         for field, value in params.items():
             if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff') and value is None:
                 continue
-            if field not in ('style', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
+            if field not in ('style', 'walls', 'mode', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
                              'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'charge_method', 'summation', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'face', 'allow_periodic', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
@@ -294,6 +294,8 @@ def _parse(data):
             raise ValueError('constraints currently support fixed-cell NVE/NVT without minimization')
     if state.radii is not None and constraints is not None:
         raise ValueError('sphere dynamics does not support RATTLE')
+    if any(getattr(p,'reflects_particles',False) for p in terms) and (constraints is not None or minimization is not None):
+        raise ValueError('hard reflecting boundaries require unconstrained dynamics')
     if state.semiaxes is not None and any(term is not None for term in (constraints,minimization)):
         raise ValueError('ellipsoid dynamics supports NVE/NVT/NPT without RATTLE or minimization')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
