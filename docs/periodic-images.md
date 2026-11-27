@@ -85,9 +85,11 @@ on each evaluation. Inner `skin` caches are bypassed and left untouched;
 this is a correctness-oriented native sum, rather than a distributed image
 neighbor list. Large particle/image counts require corresponding runtime.
 
-Molecular exclusions require image-resolved topology and are currently
-rejected on the inner pair and as top-level `special_bonds` in a run that
-contains this wrapper. Many-body, reactive and charge-equilibration image
+Wrapped Ewald, PPPM and DipoleEwald support [nearest-image molecular
+exclusions](image-exclusions.md), subtracting one bare pair while retaining
+its periodic replicas. Finite image pairs still reject inner and top-level
+`special_bonds`; those require image-resolved topology. Many-body,
+reactive and charge-equilibration image
 sums, and noncentral models beyond the supported dipole families, remain
 outside this wrapper.
 Their existing cutoff/minimum-image restrictions remain applicable.

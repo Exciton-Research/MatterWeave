@@ -24,7 +24,9 @@ polar = PeriodicImages(DipoleEwald(4.5, [(1,.02,-.03,.04)],
 the finite central pairs. Ewald/PPPM/DipoleEwald still require fully
 periodic cells and either neutrality or an explicit neutralizing background.
 Finite DipoleCut/ShiftedForce also support partly periodic cells.
-Image-resolved molecular exclusions remain unsupported.
+[Molecular exclusions](image-exclusions.md) are supported for wrapped Ewald,
+PPPM and DipoleEwald through one nearest-image bare correction; topology
+that selects a particular periodic copy remains unsupported.
 
 ## Real sums and primary-cell terms
 

@@ -54,6 +54,8 @@ separation, with native pull-off, contact memory and exact continuation.
 cells and self-image pressure for the supported finite-cutoff pair models.
 [Charge and dipole image sums](docs/longrange-images.md) extend native Ewald,
 PPPM and polar interactions to primitive cells, including self-image torque.
+[Molecular image exclusions](docs/image-exclusions.md) subtract one bare
+intramolecular pair while retaining interactions with periodic copies.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

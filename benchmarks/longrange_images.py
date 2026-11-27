@@ -58,6 +58,27 @@ def correction(state,inner):
             forces[i] += force
             forces[j] -= force
         virial += np.array([delta[a]*force[b] for a,b in ((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))])
+    if multipoles and inner.special_bonds is not None:
+        indices = {pid:i for i,pid in enumerate(state.ids)}
+        for (first,second),weight in inner.special_bonds._coul_weights.items():
+            i,j = indices[first],indices[second]
+            if i >= j or weight != 0.:
+                continue
+            delta = tuple(map(float,state.displacement(i,j)))
+            squared = sum(v*v for v in delta)
+            r = sqrt(squared)
+            if r >= inner.cutoff:
+                continue
+            # Source dipole/long retains (screened-bare) force/torque
+            # for weight zero, but its energy guard omits that term.
+            gaussian = exp(-(inner.alpha*r)**2)/sqrt(pi)
+            d0 = (erfc(inner.alpha*r)-erfc_difference(inner.alpha*r)-1.)/r
+            d1 = (d0+2.*inner.alpha*gaussian)/squared
+            d2 = (3.*d1+4.*inner.alpha**3*gaussian)/squared
+            d3 = (5.*d2+8.*inner.alpha**5*gaussian)/squared
+            missing = _pair(delta,state.charges[i],state.charges[j],moments[i],moments[j],
+                            (d0,d1,d2,d3),inner.include_charge_charge)[0]
+            energy += missing/inner.dielectric
     if not multipoles:
         # Standard source Ewald includes the background energy but omits
         # its diagonal virial. Native retains the energy derivative.
@@ -96,7 +117,8 @@ def resume(args,name,frames):
         for key in ('positions','velocities','forces','quaternions','angular_momenta','torques','npt_rates'):
             if getattr(a,key) is not None:
                 np.testing.assert_array_equal(getattr(a,key),getattr(b,key))
-    fresh = name in ('mesh-32-analytic-orthogonal-nve','DipoleEwald-self-nve')
+    fresh = name in ('mesh-32-analytic-orthogonal-nve','DipoleEwald-self-nve',
+                    'molecular-ewald-zero-tilt-nve','molecular-dipole-zero-tilt-nve')
     if fresh:
         source = ('from matterweave.checkpoint import restart\n'
                   'from benchmarks.longrange_images import digest\nimport sys\n'
@@ -120,9 +142,16 @@ def point_case(args,name,s,inner,bath='nve',steps=6):
     commands = [f'pair_style coul/long {inner.cutoff:.17g}','pair_coeff * *','pair_modify table 0',
         'kspace_style ewald 1e-13',f'kspace_modify gewald {inner.alpha:.17g} kmax/ewald 7 7 7',
         f'dielectric {inner.dielectric:.17g}']
+    topology,extra = {},{}
+    if inner.special_bonds is not None:
+        indices = {pid:i for i,pid in enumerate(s.ids)}
+        topology = dict(bonds=[(indices[a],indices[b],1) for a,b in inner.special_bonds.bonds])
+        commands += ['bond_style harmonic','bond_coeff * 0 1']
+        extra = dict(special='special_bonds lj '+' '.join(map(str,inner.special_bonds.lj))+
+                     ' coul '+' '.join(map(str,inner.special_bonds.coul)))
     with TemporaryDirectory() as tmp:
-        thermo,atoms,cells = reference(Path(tmp),args.lmp,s,{},commands,.0001,steps,fixes=fixes,
-                                      record_cells=True,independent_thermo=True)
+        thermo,atoms,cells = reference(Path(tmp),args.lmp,s,topology,commands,.0001,steps,fixes=fixes,
+                                      record_cells=True,independent_thermo=True,**extra)
     frames = list(periodic_md(s.positions,s.velocities,s.cell,masses=s.masses,types=s.types,charges=s.charges,
         potentials=[p],dt=.0001,steps=steps,pressure=True,**options))
     raw,matched = np.zeros(7),np.zeros(3)
@@ -145,6 +174,8 @@ def point_case(args,name,s,inner,bath='nve',steps=6):
         corrected_same_state_pressure=float(matched[2]))
     if fresh:
         result['fresh_process_restart'] = True
+    if inner.special_bonds is not None:
+        result.update(coul_weights=inner.special_bonds.coul,topology_bonds=len(inner.special_bonds.bonds))
     print(json.dumps(result),flush=True)
     return result
 
@@ -180,6 +211,9 @@ def polar_case(args,name,s,inner,bath='nve'):
         **dict(zip(('corrected_same_state_energy','corrected_same_state_force','corrected_same_state_torque','corrected_same_state_pressure'),map(float,matched))))
     if fresh:
         result['fresh_process_restart'] = True
+    if inner.special_bonds is not None:
+        result.update(coul_weights=inner.special_bonds.coul,topology_bonds=len(inner.special_bonds.bonds),
+                      source_zero_weight_energy_omission=any(w == 0. for w in inner.special_bonds._coul_weights.values()))
     print(json.dumps(result),flush=True)
     return result
 

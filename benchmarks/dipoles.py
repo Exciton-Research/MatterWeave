@@ -31,26 +31,44 @@ def system():
 
 def write_data(path,state,pair):
     moments = pair.space_dipoles(state)
+    edges = pair.special_bonds.bonds if pair.special_bonds is not None else ()
     with path.open('w') as stream:
         print(f'Native dipole benchmark\n\n{len(state.ids)} atoms\n{max(state.types)} atom types\n',file=stream)
+        if edges:
+            print(f'{len(edges)} bonds\n1 bond types\n',file=stream)
         for axis,length in zip('xyz',state.cell.lengths):
             print(f'0 {length:.17g} {axis}lo {axis}hi',file=stream)
         if any(state.cell.tilts): print(*state.cell.tilts,'xy xz yz',file=stream)
         print('\nAtoms # hybrid\n',file=stream)
         for i,(label,x,shape,q,mu) in enumerate(zip(state.types,state.positions,state.semiaxes,state.charges,moments),1):
-            print(i,label,*(f'{v:.17g}' for v in (*x,2*shape[0],1.,q,*mu)),file=stream)
+            values = [i,label]+[f'{v:.17g}' for v in (*x,2*shape[0],1.,q,*mu)]
+            if edges:
+                values.append(1)
+            print(*values,file=stream)
         print('\nVelocities\n',file=stream)
         for i,(v,omega) in enumerate(zip(state.velocities,state.spin_angular_velocities),1):
             print(i,*(f'{a:.17g}' for a in (*v,*omega)),file=stream)
+        if edges:
+            indices = {pid:i+1 for i,pid in enumerate(state.ids)}
+            print('\nBonds\n',file=stream)
+            for i,(a,b) in enumerate(edges,1):
+                print(i,1,indices[a],indices[b],file=stream)
 
 
 def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None,ewald=False,shifted=False,lj=None):
-    if pair.special_bonds is not None or (field is not None and field.dipoles != pair.dipoles):
-        raise ValueError('reference helper requires one consistent moment set and no special topology')
+    if (pair.special_bonds is not None and not ewald) or (field is not None and field.dipoles != pair.dipoles):
+        raise ValueError('reference helper needs consistent moments; special topology requires Ewald')
     write_data(directory/'system.data',state,pair)
-    lines = ['units lj','atom_style hybrid sphere dipole',
+    molecular = pair.special_bonds is not None and bool(pair.special_bonds.bonds)
+    lines = ['units lj','atom_style hybrid sphere dipole'+(' molecular' if molecular else ''),
              'boundary '+' '.join('p' if p else 'f' for p in state.cell.periodic),'read_data system.data']
+    if molecular:
+        lines += ['mass * 1']
     lines += [f'set atom {i} mass {m:.17g}' for i,m in enumerate(state.masses,1)]
+    if molecular:
+        special = pair.special_bonds
+        lines += ['bond_style harmonic','bond_coeff * 0 1',
+                  'special_bonds lj '+' '.join(map(str,special.lj))+' coul '+' '.join(map(str,special.coul))]
     if shifted:
         if ewald or not pair.include_charge_charge:
             raise ValueError('the shifted-force reference helper includes all charge terms without Ewald')

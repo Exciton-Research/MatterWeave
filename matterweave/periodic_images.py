@@ -14,6 +14,7 @@ from .dipole_ewald import DipoleEwald
 
 IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,Coulomb,Ewald,PPPM,DipoleCut,DipoleShiftedForce,DipoleEwald)
+EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald)
 
 
 class _ImageState:
@@ -36,7 +37,8 @@ class PeriodicImages(_VirialPotential):
     Self images add energy, cell virial and possible dipole torque,
     with zero center force. Long-range reciprocal/self/background terms
     remain primary-cell contributions.
-    Molecular exclusions are rejected until image-resolved topology exists.
+    Split long-range models retain their single nearest-image bare
+    exclusion; finite pair exclusions require image-resolved topology.
     """
 
     pair: object = field(default_factory=LennardJones)
@@ -45,8 +47,8 @@ class PeriodicImages(_VirialPotential):
     def __post_init__(self):
         if type(self.pair) not in IMAGE_PAIR_TYPES:
             raise ValueError('periodic images require a supported pair or electrostatic model')
-        if self.pair.special_bonds is not None:
-            raise ValueError('periodic images require image-resolved molecular exclusions; special_bonds is not supported')
+        if self.pair.special_bonds is not None and type(self.pair) not in EXCLUSION_TYPES:
+            raise ValueError('finite periodic image pairs require image-resolved molecular exclusions; special_bonds is not supported')
         if type(self.max_images) is not int or self.max_images <= 0:
             raise ValueError('max_images must be a positive integer')
 

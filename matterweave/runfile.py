@@ -215,10 +215,11 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'dipole_cut', 'dipole_ewald', 'dipole_sf'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'dipole_cut', 'dipole_ewald', 'dipole_sf', 'periodic_images'}
     if 'special_bonds' in data:
-        if any(entry['style'] == 'periodic_images' for entry in entries):
-            raise ValueError('periodic images do not support top-level molecular exclusions')
+        if any(entry['style'] == 'periodic_images' and
+               entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald') for entry in entries):
+            raise ValueError('finite periodic images do not support top-level molecular exclusions')
         spec = data['special_bonds']
         if (not isinstance(spec, dict) or not {'lj', 'coul'} & set(spec)
                 or spec.keys() - {'lj', 'coul', 'bonds'}):
@@ -246,9 +247,12 @@ def _parse(data):
                              'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'charge_method', 'summation', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'face', 'allow_periodic', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
-            if params.get('special_bonds') is not None:
+            target = dict(params['pair']) if name == 'periodic_images' else params
+            if target.get('special_bonds') is not None:
                 raise ValueError('choose top-level or per-interaction special_bonds')
-            params['special_bonds'] = dict(bonds=special.bonds, lj=special.lj, coul=special.coul)
+            target['special_bonds'] = dict(bonds=special.bonds, lj=special.lj, coul=special.coul)
+            if name == 'periodic_images':
+                params['pair'] = target
         term = potential_from_spec(params)
         validate_topology(term, n)
         terms.append(term)

@@ -483,8 +483,11 @@ survive checkpoints and protocol stages through future pull-off.
 finite pair or Ewald/PPPM/dipolar model. It sums every periodic real image, including
 self-image energy and pressure, beyond the minimum-image cell-size limit.
 Optional `max_images` bounds candidate translations per particle pair.
-Image-resolved molecular exclusions are not yet supported; inner and
-top-level `special_bonds` are rejected with this wrapper.
+Wrapped Ewald/PPPM/DipoleEwald accept inner or inherited top-level
+`special_bonds`, subtracting one nearest bare pair while retaining periodic
+replicas. Finite image pairs still reject these selections; topology that
+selects a periodic copy remains unsupported.
+[Molecular correction and source conventions](image-exclusions.md).
 [Supported pairs, counting, geometry and cost](periodic-images.md).
 [Long-range corrections and self-dipole torque](longrange-images.md).
 

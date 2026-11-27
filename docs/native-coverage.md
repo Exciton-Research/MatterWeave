@@ -120,6 +120,8 @@ Direct use has nearest-image real interactions, with cutoff limited to
 half the shortest periodic face spacing. [PeriodicImages](longrange-images.md)
 includes every real image for Ewald/PPPM and the dipolar families, retaining
 primary-cell reciprocal/self/background terms and self-dipole torque.
+[Molecular weights](image-exclusions.md) subtract one nearest bare pair for
+wrapped Ewald/PPPM/DipoleEwald, retaining interactions with periodic copies.
 Nonneutral cells require
 `neutralizing_background=True`; its background energy and virial are included.
 The native [PPPM solver](mesh-electrostatics.md) provides an FFT alternative.
