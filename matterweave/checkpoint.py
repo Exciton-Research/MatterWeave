@@ -11,7 +11,7 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .nhchains import NoseHoover
-from .npt import AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT, npt_from_spec
+from .npt import AxisNPT,AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT, npt_from_spec
 from .integrators import CustomIntegrator, _encode_state
 from .array_md import Frame, periodic_md
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -126,6 +126,8 @@ def save_checkpoint(path, frame: Frame):
     if isinstance(settings.npt, AnisotropicNPT):
         metadata['version'] = 16
         metadata['npt']['mode'] = 'aniso'
+    if isinstance(settings.npt,AxisNPT):
+        metadata['npt']['mode'] = 'axes'
     if frame.radii is not None:
         metadata['version'] = 17
         metadata['sphere_energy'] = float(frame.potential_energy)
@@ -249,6 +251,11 @@ def _validate_frame(frame):
         raise ValueError('checkpoint cell lengths must match the box')
     if isinstance(frame.settings.npt,TriclinicNPT) and frame.settings.cell is None:
         raise ValueError('triclinic NPT checkpoint requires the complete cell')
+    if isinstance(frame.settings.npt,AxisNPT):
+        from .core import Cell
+        from .npt import _AxisIntegrator
+        frame.settings.npt.validate_cell(frame.settings.cell or Cell(box))
+        _AxisIntegrator(frame.settings.npt,n,frame.settings.dt,frame.npt_rates,frame.step,frame.chain_state)
     if isinstance(frame.settings.npt,StressNPT) and frame.semiaxes is None and frame.radii is None:
         from .npt import _StressIntegrator
         if frame.chain_state is None:

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from math import isfinite
 
 from .nhchains import NoseHoover
-from .npt import IsotropicNPT, TriclinicNPT, npt_from_spec
+from .npt import AxisNPT,IsotropicNPT, TriclinicNPT, npt_from_spec
 from .core import Cell, State
 from .minimization import MinimizationSettings
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -270,9 +270,13 @@ def _parse(data):
         minimization = MinimizationSettings(**data["minimize"])
     npt = None
     if "npt" in data:
-        if not isinstance(data["npt"], dict) or cell is None or not all(cell.periodic) or thermostat is not None:
+        if not isinstance(data["npt"], dict) or cell is None or thermostat is not None:
             raise ValueError("npt requires a settings object, a periodic box, and its own thermostat")
         npt = npt_from_spec(data["npt"])
+        if isinstance(npt,AxisNPT):
+            npt.validate_cell(cell)
+        elif not all(cell.periodic):
+            raise ValueError('npt requires a fully periodic box')
         if any(cell.tilts) and not isinstance(npt,TriclinicNPT):
             raise ValueError('tilted-cell NPT requires mode tri')
     nvt = None

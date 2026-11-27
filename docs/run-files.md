@@ -231,7 +231,8 @@ matterweave --resume liquid.npz --steps 100 --temperature --pressure > continued
 ```
 
 NPT output includes instantaneous `volume` and `density` (total mass divided
-by volume). NPT requires a fully periodic cell without RATTLE constraints;
+by volume). NPT requires a fully periodic cell without RATTLE constraints,
+except `axes` mode permits nonperiodic inactive directions;
 `iso` and `aniso` require orthorhombic cells. Dump bounds follow the box at each saved step. The final row of
 the first CSV and the initial row of the continuation describe the same state.
 
@@ -242,6 +243,14 @@ with scalar normal pressure and zero external shear stress. All modes
 support chains, ramps, protocols and exact restart.
 [Independent-axis equations, limits and validation](anisotropic-pressure.md)
 and [six-component cell dynamics](triclinic-pressure.md).
+
+Use `"mode":"axes"`, `"axes":["x","y"]` and optional
+`"couple":"xy"` to select lengths and preserve coupled length ratios.
+Valid coupling choices are none, xy, xz, yz and xyz; coupled directions
+must all be selected and periodic. Other lengths stay fixed. Inactive
+directions can be open. This mode supports point particles, spheres and
+ellipsoids, chains, ramps, protocols and exact restart.
+[Selected-axis equations and the partial-axis MTK work convention](axis-pressure.md).
 
 For nonhydrostatic loading, select `"mode":"stress"` and provide six
 `deviatoric` components in xx,yy,zz,xy,xz,yz order, with zero diagonal

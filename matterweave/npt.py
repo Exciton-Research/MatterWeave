@@ -75,6 +75,43 @@ class AnisotropicNPT(IsotropicNPT):
     """
 
 
+@dataclass(frozen=True)
+class AxisNPT(AnisotropicNPT):
+    """Selected orthorhombic lengths under a shared scalar pressure target.
+
+    Coupled axes retain their length ratios. MTK uses all translational
+    kinetic work, with the same 3*N denominator as the full-axis modes.
+    """
+
+    axes: tuple = ('x','y','z')
+    couple: str = 'none'
+
+    def __post_init__(self):
+        super().__post_init__()
+        try:
+            axes = tuple(self.axes)
+        except TypeError as exc:
+            raise ValueError('NPT axes must select x, y or z') from exc
+        if not axes or any(a not in ('x','y','z') for a in axes) or len(set(axes)) != len(axes):
+            raise ValueError('NPT axes must be distinct selections from x, y and z')
+        axes = tuple(a for a in 'xyz' if a in axes)
+        if self.couple not in ('none','xy','xz','yz','xyz'):
+            raise ValueError('NPT couple must be none, xy, xz, yz or xyz')
+        coupled = () if self.couple == 'none' else tuple('xyz'.index(a) for a in self.couple)
+        if any('xyz'[i] not in axes for i in coupled):
+            raise ValueError('coupled NPT axes must all be selected')
+        selected = tuple('xyz'.index(a) for a in axes)
+        groups = ([coupled] if coupled else [])+[(i,) for i in selected if i not in coupled]
+        object.__setattr__(self,'axes',axes)
+        object.__setattr__(self,'_groups',tuple(sorted(groups,key=lambda g:g[0])))
+
+    def validate_cell(self,cell):
+        if any(cell.tilts):
+            raise ValueError('selected-axis NPT requires an orthorhombic cell')
+        if any(not cell.periodic['xyz'.index(a)] for a in self.axes):
+            raise ValueError('each controlled NPT axis must be periodic')
+
+
 class TriclinicNPT(AnisotropicNPT):
     """Independent lengths and tilts under scalar normal pressure and zero shear.
 
@@ -112,9 +149,9 @@ class StressNPT(TriclinicNPT):
 def npt_from_spec(spec):
     params = dict(spec)
     mode = params.pop('mode','iso')
-    modes = dict(iso=IsotropicNPT,aniso=AnisotropicNPT,tri=TriclinicNPT,stress=StressNPT)
+    modes = dict(iso=IsotropicNPT,aniso=AnisotropicNPT,tri=TriclinicNPT,stress=StressNPT,axes=AxisNPT)
     if not isinstance(mode,str) or mode not in modes:
-        raise ValueError('NPT mode must be iso, aniso, tri or stress')
+        raise ValueError('NPT mode must be iso, aniso, tri, stress or axes')
     try:
         return modes[mode](**params)
     except TypeError as exc:
@@ -362,6 +399,61 @@ class _AnisotropicIntegrator(_IsotropicIntegrator):
             bath = (.5*self.particle_mass*float(self.rates.particle_bath)**2+
                     self.dof*temperature*float(self.particle_coordinate)+
                     .5*self.bath_mass*float(self.rates.piston_bath)**2+3*temperature*float(self.piston_coordinate))
+        kinetic = .5*self.piston_mass*sum(float(p)*float(p) for p in self.rates[1:4])
+        return physical+self.pressure*prod(map(float,box))+kinetic+bath
+
+
+class _AxisIntegrator(_AnisotropicIntegrator):
+    """Selected/coupled diagonal pistons, with conservative MTK work."""
+
+    def __init__(self,settings,count,dt,rates,start_step=0,chain_state=None,*,dof=None):
+        super().__init__(settings,count,dt,rates,start_step,chain_state,dof=dof)
+        self.groups = settings._groups
+        self.active = tuple(i for group in self.groups for i in group)
+        self.piston_dof = 1 if settings.couple == 'xyz' else len(self.active)
+        piston = self.rates[1:4]
+        if any(piston[i] != 0. for i in range(3) if i not in self.active):
+            raise ValueError('inactive NPT axes must have zero piston rates')
+        if any(any(piston[i] != piston[group[0]] for i in group) for group in self.groups):
+            raise ValueError('coupled NPT axes must have identical piston rates')
+
+    def _piston_bath(self,rate,piston):
+        mvv = self.piston_mass*sum(p*p for p in piston)
+        target = self.piston_dof*self.temperature
+        if self.chained:
+            scale = self.piston_chain.advance(mvv,target,self.temperature,
+                _masses(self.settings.pchain,self.settings.temperature,self.settings.pdamp,1),self.dt,self.settings.ploop)
+            rate = self.piston_chain.rates[0]
+        else:
+            rate,scale,increment = self._thermostat(rate,mvv,target,self.bath_mass)
+            self.piston_coordinate += increment
+        return rate,tuple(p*scale for p in piston)
+
+    def _piston_kick(self,piston,diagonal,virial,box):
+        correction = sum(diagonal)/(3*self.count) if self.settings.mtk else 0.
+        target = self.pressure*prod(map(float,box))
+        result = [0.,0.,0.]
+        for group in self.groups:
+            driving = sum(diagonal[i]+virial[i] for i in group)/len(group)
+            rate = piston[group[0]]+self.dt/2*(driving+correction-target)/self.piston_mass
+            for i in group:
+                result[i] = rate
+        return tuple(result)
+
+    def energy(self,physical,box):
+        if self.settings.final_temperature is not None or self.settings.final_pressure is not None:
+            return None
+        temperature = self.temperature
+        if self.chained:
+            bath = self.particle_chain.energy(temperature,
+                _masses(self.settings.tchain,temperature,self.settings.tdamp,self.dof),self.dof)
+            bath += self.piston_chain.energy(temperature,
+                _masses(self.settings.pchain,temperature,self.settings.pdamp,1),self.piston_dof)
+        else:
+            bath = (.5*self.particle_mass*float(self.rates.particle_bath)**2+
+                    self.dof*temperature*float(self.particle_coordinate)+
+                    .5*self.bath_mass*float(self.rates.piston_bath)**2+
+                    self.piston_dof*temperature*float(self.piston_coordinate))
         kinetic = .5*self.piston_mass*sum(float(p)*float(p) for p in self.rates[1:4])
         return physical+self.pressure*prod(map(float,box))+kinetic+bath
 

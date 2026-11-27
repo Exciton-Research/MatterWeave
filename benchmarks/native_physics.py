@@ -102,7 +102,7 @@ def configuration(term):
 
 def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj',
               data_file=None,special='special_bonds lj/coul 1 1 1',pre_commands=(),charges=False,record_boxes=False,
-              record_cells=False):
+              record_cells=False,independent_thermo=False):
     if data_file is None:
         write_data(directory/'system.data',state,topology)
     else:
@@ -111,9 +111,17 @@ def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj'
     lines = [f'units {units}','atom_style full',f'boundary {boundary}',*pre_commands,'read_data system.data']+commands
     lines += [special,'neighbor .3 bin','neigh_modify every 1 delay 0 check yes',
               'compute full all temp','compute_modify full extra/dof 0','compute tensor all pressure full',
-              'fix integrate all nve',*fixes,f'timestep {dt}',
+              'fix integrate all nve',*fixes]
+    if independent_thermo:
+        # A pressure compute also used by the piston can cache a kinetic
+        # tensor before the final thermostat half-step. Measure completed
+        # thermo with separate computes rather than comparing that cache.
+        lines += ['compute completed_temp all temp','compute_modify completed_temp extra/dof 0',
+                  'compute completed_pressure all pressure completed_temp']
+    temp,press = ('completed_temp','completed_pressure') if independent_thermo else ('full','tensor')
+    lines += [f'timestep {dt}',
               'thermo_style custom step pe ke etotal press pxx pyy pzz pxy pxz pyz',
-              'thermo_modify temp full press tensor norm no format float %.17g','thermo 1',
+              f'thermo_modify temp {temp} press {press} norm no format float %.17g','thermo 1',
               'dump frames all custom 1 dump id xu yu zu vx vy vz fx fy fz'+(' q' if charges else ''),
               'dump_modify frames sort id format float %.17g',f'run {steps}']
     (directory/'in.run').write_text('\n'.join(lines)+'\n')

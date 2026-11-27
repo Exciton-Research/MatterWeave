@@ -2,7 +2,7 @@ from .integrators import CustomIntegrator, IntegrationContext
 from .core import Cell, Evaluation, Potential, State, evaluate, kinetic_temperature, velocity_verlet
 from .minimization import MinimizationResult, MinimizationSettings, minimize
 from .nhchains import NoseHoover
-from .npt import AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT
+from .npt import AxisNPT,AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT
 from .pressure import PressureTensor, pressure_tensor
 from .neighbors import VerletList, neighbor_pairs
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -55,6 +55,7 @@ __all__ += ['ReaxFF']
 __all__ += ['GranularContact']
 __all__ += ['GranularPlane','UniformField']
 __all__ += ['AnisotropicNPT','TriclinicNPT']
+__all__ += ['AxisNPT']
 __all__ += ['StressNPT']
 __all__ += ['StillingerWeber', 'Tersoff']
 __all__ += ['StillingerWeberMixture', 'TersoffMixture']

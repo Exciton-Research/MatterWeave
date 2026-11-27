@@ -13,7 +13,7 @@ import numpy as np
 from .core import Cell, State, evaluate, particle_type
 from .integrators import CustomIntegrator, IntegrationContext, _encode_state
 from .nhchains import NoseHoover, _NVTIntegrator
-from .npt import (AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT, _AnisotropicIntegrator,
+from .npt import (AxisNPT,AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT, _AnisotropicIntegrator,_AxisIntegrator,
                   _IsotropicIntegrator, _StressIntegrator, _TriclinicIntegrator, _Rates)
 from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -383,6 +383,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     JSON state, preserved in each frame for checkpointing.
     Close a partially consumed generator to release its worker pool immediately.
     """
+    if isinstance(npt,AxisNPT) and isinstance(box,Cell):
+        box = Cell(tuple(map(float,box.lengths)),tuple(map(float,box.tilts)),box.periodic)
     if semiaxes is not None or quaternions is not None or angular_momenta is not None:
         if (any(p is not None for p in (radii,angular_velocities,integrator,constraints))
                 or extra_potentials or contact_history):
@@ -414,6 +416,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     v = np.array(velocities, dtype=np.float64, copy=True)
     cell = box if isinstance(box, Cell) else None
     triclinic_npt = isinstance(npt,TriclinicNPT)
+    axis_npt = isinstance(npt,AxisNPT)
     if triclinic_npt and cell is None:
         cell = Cell(box)
     general_cell = triclinic_npt or (cell is not None and (any(cell.tilts) or not all(cell.periodic)))
@@ -495,7 +498,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         raise ValueError("NPT requires a positive finite box volume")
     if triclinic_npt and not all(cell.periodic):
         raise ValueError('triclinic NPT requires a fully periodic cell')
-    if npt is not None and general_cell and not triclinic_npt:
+    if axis_npt:
+        npt.validate_cell(cell or Cell(box))
+    if npt is not None and general_cell and not (triclinic_npt or axis_npt):
         raise ValueError('NPT currently requires a fully periodic orthorhombic cell')
     removed_dof = 0
     if constraints is not None:
@@ -519,7 +524,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         integration_state = integrator._initial_json if _integrator_state is None else _integrator_state
     else:
         integration_state = None
-    npt_integrator = _AnisotropicIntegrator if isinstance(npt, AnisotropicNPT) else _IsotropicIntegrator
+    npt_integrator = (_AxisIntegrator if axis_npt else
+                      _AnisotropicIntegrator if isinstance(npt, AnisotropicNPT) else _IsotropicIntegrator)
     flexible_integrator = _StressIntegrator if isinstance(npt,StressNPT) else _TriclinicIntegrator
     ensemble = (flexible_integrator(npt,len(x),dt,_npt_rates,start_step,_chain_state,cell=cell)
                 if triclinic_npt else
@@ -593,12 +599,16 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     raise ValueError("integration produced invalid coordinates or box lengths")
                 if triclinic_npt:
                     cell = ensemble.cell
+                elif axis_npt and general_cell:
+                    cell = Cell(tuple(map(float,box)),periodic=cell.periodic)
                 widths = cell.face_heights if triclinic_npt else box
+                if axis_npt and cell is not None:
+                    widths = tuple(w for w,p in zip(widths,cell.periodic) if p)
                 if model is not None and min(widths) < 2 * model.cutoff:
                     raise ValueError("NPT box contracted below twice the pair cutoff")
                 box.flags.writeable = False
                 if npt is not None:
-                    settings = replace(settings, box=box,cell=cell if triclinic_npt else settings.cell)
+                    settings = replace(settings, box=box,cell=cell if triclinic_npt or (axis_npt and general_cell) else settings.cell)
             elif step and integrator is not None:
                 next_x, next_v, state = integrator.initial_integrate(
                     context(start_step + step), json.loads(integration_state))

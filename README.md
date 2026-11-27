@@ -24,6 +24,8 @@ second-derivative cutoffs and self-consistent soft charge-bound penalties.
 Permanent body dipoles support truncated and [periodic Ewald](docs/dipole-ewald.md)
 forces, torques and pressure work, including mixed charge-dipole interactions.
 These models run within MatterWeave, with no LAMMPS runtime dependency.
+Pressure control supports [selected and coupled box lengths](docs/axis-pressure.md),
+including partly periodic point, sphere and ellipsoid simulations.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

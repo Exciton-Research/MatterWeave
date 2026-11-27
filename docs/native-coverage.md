@@ -37,7 +37,7 @@ files are not yet supported.
 | Rotating spheres and contacts | `State.radii`, `angular_velocities`; `GranularContact` / `granular`: Hooke/Hertz, damping, friction and persistent shear memory; full-body NVT, NPT in all four pressure modes and Langevin `omega` baths; [conventions and validation](sphere-contacts.md) |
 | Ellipsoids and liquid crystals | `State.semiaxes`, `quaternions`, `angular_momenta`; `GayBerne` / `gayberne`: analytic forces/torques, reversible rotation, NVE/NVT/NPT in all four pressure modes, rotational Langevin baths and exact restart; [scope and reference differences](ellipsoids.md) |
 | Confinement and loading | `GranularPlane` / `granular_plane`: frictional walls with history and tangential motion; `UniformField` / `uniform_field`: selected gravity/force loading; [conventions](walls-fields.md) |
-| Pressure control | `IsotropicNPT`; `AnisotropicNPT` / `npt.mode="aniso"`; `TriclinicNPT` / `npt.mode="tri"`: independent lengths and tilts, chains, ramps and exact restart; [axis scope](anisotropic-pressure.md), [shear scope](triclinic-pressure.md) |
+| Pressure control | `IsotropicNPT`; `AnisotropicNPT` / `npt.mode="aniso"`; `TriclinicNPT` / `npt.mode="tri"`; `AxisNPT` / `npt.mode="axes"`: selected/coupled normal lengths, partly periodic cells, chains, ramps and exact restart; [independent axes](anisotropic-pressure.md), [selected/coupled axes](axis-pressure.md), [shear](triclinic-pressure.md) |
 | Nonhydrostatic loading | `StressNPT` / `npt.mode="stress"`: unequal normal and nonzero shear components, reference-cell work and resets; [scope](stress-control.md) |
 
 Each conservative model supplies analytic Cartesian forces and all six global
@@ -223,7 +223,8 @@ LAMMPS coverage is not complete. Major remaining families include
 COMB reactive models, FFT dipolar solvers,
 extended charge dynamics and long-range charge-equilibration coupling,
 machine-learned
-potentials, additional aspherical particle models, rolling/cohesive contact models, selected-axis and coupled pressure control,
+potentials, additional aspherical particle models, rolling/cohesive contact models,
+axis-specific targets/damping with partial pressure control, selective tilt pistons and dilation groups,
 additional force-field cross terms and constraints, further system formats,
 and distributed/accelerated kernels for the new physics. This page tracks
 implemented behavior; it is not a claim of compatibility with arbitrary

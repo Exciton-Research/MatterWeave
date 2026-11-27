@@ -6,16 +6,19 @@ from math import exp,isfinite
 import numpy as np
 
 from .core import Cell,evaluate
-from .npt import (AnisotropicNPT,IsotropicNPT,StressNPT,TriclinicNPT,
-                  _AnisotropicIntegrator,_IsotropicIntegrator,_StressIntegrator,_TriclinicIntegrator)
+from .npt import (AxisNPT,AnisotropicNPT,IsotropicNPT,StressNPT,TriclinicNPT,
+                  _AxisIntegrator,_AnisotropicIntegrator,_IsotropicIntegrator,_StressIntegrator,_TriclinicIntegrator)
 from .rotation import drift
 
 
 class _FiniteParticleNPT:
     def __init__(self,settings,state,dt,rates=None,chain_state=None):
         cell = state.cell
-        if not isinstance(settings,IsotropicNPT) or cell is None or not all(cell.periodic):
+        if (not isinstance(settings,IsotropicNPT) or cell is None or
+                (not isinstance(settings,AxisNPT) and not all(cell.periodic))):
             raise ValueError('rigid-particle NPT requires NPT settings and a fully periodic cell')
+        if isinstance(settings,AxisNPT):
+            settings.validate_cell(cell)
         if not 0 < cell.volume < float('inf'):
             raise ValueError('rigid-particle NPT requires a finite positive volume')
         if state.radii is None and state.semiaxes is None:
@@ -28,6 +31,7 @@ class _FiniteParticleNPT:
             raise ValueError('tilted rigid-particle NPT requires tri or stress mode')
         constructor = (_StressIntegrator if isinstance(settings,StressNPT) else
                        _TriclinicIntegrator if self.flexible else
+                       _AxisIntegrator if isinstance(settings,AxisNPT) else
                        _AnisotropicIntegrator if self.independent else _IsotropicIntegrator)
         extra = dict(cell=cell) if self.flexible else {}
         self.mechanics = constructor(settings,len(state.ids),dt,rates,state.step,chain_state,
@@ -105,7 +109,7 @@ class _FiniteParticleNPT:
             dilation = np.exp(self.dt/2*np.array(piston)) if self.independent else exp(self.dt/2*piston)
             x = (x*dilation+self.dt*v)*dilation
             box = (box*dilation)*dilation
-            cell = Cell(box)
+            cell = Cell(tuple(map(float,box)),periodic=state.cell.periodic) if isinstance(mechanism.settings,AxisNPT) else Cell(box)
         if not 0 < cell.volume < float('inf'):
             raise ValueError('rigid-particle NPT box exceeds the finite positive range')
         state = replace(state,positions=x,velocities=v,cell=cell,step=state.step+1,**rotation)

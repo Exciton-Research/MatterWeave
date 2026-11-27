@@ -5,6 +5,10 @@ under a common external scalar pressure. Each responds to its diagonal
 pressure component. It implements LAMMPS `fix npt aniso` with `couple none`,
 MTK corrections, thermostat chains and optional target ramps.
 
+Use [AxisNPT](axis-pressure.md) to select lengths, couple their fractional
+changes or leave inactive directions nonperiodic. Its partial-axis MTK
+work convention and reference differences are documented separately.
+
 ```python
 from matterweave import AnisotropicNPT
 from matterweave.array_md import periodic_md
