@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase,skipUnless
 
-from matterweave import Cell,EAM,State,evaluate
+from matterweave import ADP,Cell,EAM,State,evaluate
 from matterweave.native import potential_from_spec,potential_spec
 
 try:
@@ -22,6 +22,35 @@ def model():
 
 
 class Embedding(TestCase):
+    def test_optional_lattice_metadata_does_not_consume_table_values(self):
+        embedding = ([0.,1.,4.,9.,16.],[0.,2.,8.,18.,32.])
+        density = ([4.,3.,2.,1.,0.],[8.,6.,4.,2.,0.])
+        pair = ([0.]*5,)*3
+        fs_density = (density[0],density[1],tuple(3*x for x in density[0]),tuple(4*x for x in density[0]))
+        expected = EAM(('X','Y'),embedding,density,pair,1.,.5,2.,masses=(1.,2.))
+        expected_fs = replace(expected,density=fs_density)
+        expected_adp = ADP(('X','Y'),embedding,density,pair,pair,pair,1.,.5,2.,masses=(1.,2.))
+        state = State([1,2],[1.,2.],[(0.,0.,0.),(1.3,0.,0.)],[(0.,0.,0.)]*2,types=[1,2])
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'tables'
+            for suffix in ('',' 1.0',' 1.0 FCC',' ignored lattice fields # comment'):
+                for reader,target in ((EAM.from_setfl,expected),(EAM.from_fs,expected_fs),(ADP.from_file,expected_adp)):
+                    lines = ['first','second','third','2 X Y','5 1. 5 .5 2.']
+                    for i in range(2):
+                        lines += [f'{i+1} {i+1}D0'+suffix,' '.join(map(str,embedding[i]))]
+                        values = fs_density[2*i:2*i+2] if reader == EAM.from_fs else (density[i],)
+                        lines += [' '.join(map(str,row)) for row in values]
+                    values = pair*3 if reader == ADP.from_file else pair
+                    lines += [' '.join(map(str,row)) for row in values]
+                    path.write_text('\n'.join(lines)+'\n')
+                    actual = reader(path)
+                    self.assertEqual(actual,target)
+                    self.assertEqual(evaluate(state,[actual],virial=True),evaluate(state,[target],virial=True))
+            for suffix in ('',' 1.0',' 1.0 FCC',' ignored lattice fields # comment'):
+                path.write_text('funcfl\n1 1D0'+suffix+'\n5 1. 5 .5 2.\n'+' '.join(map(str,embedding[0]+[0.]*5+density[0]))+'\n')
+                actual = EAM.from_funcfl(path,element='X')
+                self.assertEqual(actual,EAM(('X',),(embedding[0],),(density[0],),([0.]*5,),1.,.5,2.))
+
     def test_truncated_tables_are_input_errors_in_every_format(self):
         values = '0 1 2 3 4 0 0 0 0 0 4 3 2 1 0'.split()
         funcfl = 'synthetic\n1 1. 1. FCC\n5 1. 5 .5 2.\n'

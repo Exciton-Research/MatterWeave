@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import fsum, isfinite, sqrt
 
 from .core import Evaluation, State, particle_type
-from .eam import EAM, _Table, _floats
+from .eam import EAM, _Table, _floats, _DynamoTokens
 from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
 from .pressure import _add_outer
@@ -86,16 +86,10 @@ class ADP(_VirialPotential):
             drho,dr,cutoff = (float(grid[k].replace('D','e').replace('d','e')) for k in (1,3,4))
             if nrho < 5 or nr < 5:
                 raise ValueError('ADP grids require at least five samples')
-            tokens = iter(token for line in stream for token in line.split('#',1)[0].split())
+            tokens = _DynamoTokens(stream)
             embedding,density,masses = [],[],[]
             for _ in elements:
-                try:
-                    next(tokens)  # Atomic number, lattice constant and lattice name are descriptive.
-                    masses.append(float(next(tokens).replace('D','e').replace('d','e')))
-                    next(tokens)
-                    next(tokens)
-                except (StopIteration,ValueError) as exc:
-                    raise ValueError('incomplete ADP element metadata') from exc
+                masses.append(tokens.mass('ADP'))
                 embedding.append(_floats(tokens,nrho))
                 density.append(_floats(tokens,nr))
             count = len(elements)*(len(elements)+1)//2

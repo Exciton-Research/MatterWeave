@@ -1,0 +1,215 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "fixed-interior",
+      "particles": 4,
+      "frames": 1,
+      "corrected_energy_error": 8.659739592076221e-15,
+      "corrected_force_error": 5.10702591327572e-15,
+      "corrected_pressure_error": 4.336808689942018e-19,
+      "raw_reference_energy_difference": 2.5398607195192824e-07,
+      "raw_reference_force_difference": 1.1694385304572563e-07,
+      "raw_reference_pressure_difference": 1.1272330860618088e-11,
+      "energy_derivative_error": 8.043821164704923e-11,
+      "native_trajectory_seconds": 0.00041587906889617443,
+      "exact_restart": null
+    },
+    {
+      "case": "fixed-outside-bounds",
+      "particles": 4,
+      "frames": 1,
+      "corrected_energy_error": 1.5631940186722204e-13,
+      "corrected_force_error": 6.927791673660977e-14,
+      "corrected_pressure_error": 3.2526065174565133e-18,
+      "raw_reference_energy_difference": 5.333164764920184e-06,
+      "raw_reference_force_difference": 3.203933410134141e-06,
+      "raw_reference_pressure_difference": 3.5242937756509163e-10,
+      "energy_derivative_error": 1.4960264138608181e-09,
+      "native_trajectory_seconds": 0.00029153504874557257,
+      "exact_restart": null
+    },
+    {
+      "case": "fixed-boundaries",
+      "particles": 4,
+      "frames": 1,
+      "corrected_energy_error": 6.750155989720952e-14,
+      "corrected_force_error": 2.042810365310288e-14,
+      "corrected_pressure_error": 2.710505431213761e-18,
+      "raw_reference_energy_difference": 7.89449991600577e-07,
+      "raw_reference_force_difference": 1.3868617454448895e-07,
+      "raw_reference_pressure_difference": 1.814850938801349e-11,
+      "energy_derivative_error": 1.5017170840181393e-10,
+      "native_trajectory_seconds": 0.0004298760322853923,
+      "exact_restart": null
+    },
+    {
+      "case": "damping-0.0",
+      "particles": 4,
+      "frames": 1,
+      "corrected_energy_error": 3.1086244689504383e-15,
+      "corrected_force_error": 2.6645352591003757e-15,
+      "corrected_pressure_error": 1.6263032587282567e-19,
+      "raw_reference_energy_difference": 1.980673847157277e-09,
+      "raw_reference_force_difference": 7.608700336447782e-10,
+      "raw_reference_pressure_difference": 1.070288606005998e-13,
+      "energy_derivative_error": 3.3666597287762556e-11,
+      "native_trajectory_seconds": 0.00048804900143295527,
+      "exact_restart": null
+    },
+    {
+      "case": "damping-0.1",
+      "particles": 4,
+      "frames": 1,
+      "corrected_energy_error": 3.9968028886505635e-15,
+      "corrected_force_error": 2.55351295663786e-15,
+      "corrected_pressure_error": 1.3552527156068805e-19,
+      "raw_reference_energy_difference": 1.5541499109872348e-07,
+      "raw_reference_force_difference": 9.673456757841592e-08,
+      "raw_reference_pressure_difference": 1.2021300635164413e-11,
+      "energy_derivative_error": 4.711142587154882e-11,
+      "native_trajectory_seconds": 0.0005795750766992569,
+      "exact_restart": null
+    },
+    {
+      "case": "damping-0.3",
+      "particles": 4,
+      "frames": 1,
+      "corrected_energy_error": 2.6645352591003757e-15,
+      "corrected_force_error": 2.220446049250313e-15,
+      "corrected_pressure_error": 1.3552527156068805e-19,
+      "raw_reference_energy_difference": 3.89495635744197e-08,
+      "raw_reference_force_difference": 6.389361112413283e-08,
+      "raw_reference_pressure_difference": 6.109134343692223e-12,
+      "energy_derivative_error": 4.1040518206081344e-11,
+      "native_trajectory_seconds": 0.00034904899075627327,
+      "exact_restart": null
+    },
+    {
+      "case": "damping-0.8",
+      "particles": 4,
+      "frames": 1,
+      "corrected_energy_error": 3.197442310920451e-14,
+      "corrected_force_error": 1.049160758270773e-14,
+      "corrected_pressure_error": 1.802486111757151e-18,
+      "raw_reference_energy_difference": 4.4291969558685196e-07,
+      "raw_reference_force_difference": 9.695450375601933e-07,
+      "raw_reference_pressure_difference": 6.294122345781622e-11,
+      "energy_derivative_error": 2.477047473387062e-10,
+      "native_trajectory_seconds": 0.00039689592085778713,
+      "exact_restart": null
+    },
+    {
+      "case": "ni-o-nve",
+      "particles": 4,
+      "frames": 7,
+      "corrected_energy_error": 1.2434497875801753e-14,
+      "corrected_force_error": 3.086420008457935e-14,
+      "corrected_pressure_error": 4.553649124439119e-18,
+      "raw_reference_energy_difference": 3.89496221941954e-08,
+      "raw_reference_force_difference": 6.389411089102737e-08,
+      "raw_reference_pressure_difference": 6.109196536239342e-12,
+      "energy_derivative_error": 4.1040518206081344e-11,
+      "native_trajectory_seconds": 0.0029058579821139574,
+      "exact_restart": true
+    },
+    {
+      "case": "ni-o-nvt",
+      "particles": 4,
+      "frames": 7,
+      "corrected_energy_error": 1.509903313490213e-14,
+      "corrected_force_error": 4.374278717023117e-14,
+      "corrected_pressure_error": 5.637851296924623e-18,
+      "raw_reference_energy_difference": 3.89496221941954e-08,
+      "raw_reference_force_difference": 6.3894112223295e-08,
+      "raw_reference_pressure_difference": 6.109195235196735e-12,
+      "energy_derivative_error": 4.1040518206081344e-11,
+      "native_trajectory_seconds": 0.0031612180173397064,
+      "exact_restart": true
+    },
+    {
+      "case": "ni-o-npt",
+      "particles": 4,
+      "frames": 7,
+      "corrected_energy_error": 1.5987211554602254e-14,
+      "corrected_force_error": 3.730349362740526e-14,
+      "corrected_pressure_error": 4.607859233063394e-18,
+      "raw_reference_energy_difference": 3.89495546926355e-08,
+      "raw_reference_force_difference": 6.417706810424306e-08,
+      "raw_reference_pressure_difference": 6.166562648967505e-12,
+      "energy_derivative_error": 4.1040518206081344e-11,
+      "native_trajectory_seconds": 0.003873622976243496,
+      "exact_restart": true
+    },
+    {
+      "case": "synthetic-active-penalties",
+      "particles": 4,
+      "frames": 5,
+      "corrected_energy_error": 2.220446049250313e-16,
+      "corrected_force_error": 1.8041124150158794e-16,
+      "corrected_pressure_error": 1.5246593050577406e-20,
+      "raw_reference_energy_difference": 4.345756532408984e-09,
+      "raw_reference_force_difference": 4.921534325907917e-09,
+      "raw_reference_pressure_difference": 4.727228121955188e-13,
+      "energy_derivative_error": 1.459399961989405e-11,
+      "native_trajectory_seconds": 0.0018281000666320324,
+      "exact_restart": true
+    },
+    {
+      "case": "full-nio-1728",
+      "particles": 1728,
+      "frames": 1,
+      "corrected_energy_error": 3.052264219149947e-09,
+      "corrected_force_error": 2.5866597522061554e-14,
+      "corrected_pressure_error": 1.2439860339746867e-12,
+      "raw_reference_energy_difference": 0.01175025231714244,
+      "raw_reference_force_difference": 3.467365283782442e-14,
+      "raw_reference_pressure_difference": 2.5931523132114755e-07,
+      "energy_derivative_error": null,
+      "native_trajectory_seconds": 12.699870461015962,
+      "exact_restart": null
+    }
+  ],
+  "reference_energy_minimum": {
+    "particles": 4,
+    "charge_error": 7.205347429817266e-14,
+    "expected_charges": [
+      0.35057418414596514,
+      -0.3769197574799422,
+      0.33465931552038597,
+      -0.3083137421864089
+    ],
+    "native_charges": [
+      0.35057418414594227,
+      -0.3769197574799981,
+      0.334659315520458,
+      -0.3083137421864022
+    ]
+  },
+  "source_charge_fix_diagnostic": [
+    {
+      "particles": 4,
+      "raw_charge_difference": 0.0595816787505794,
+      "native_residual": 4.440892098500626e-16,
+      "native_cycles": 1,
+      "source_charges_in_native_energy": -2.108184049724563,
+      "native_minimum_energy": -2.139599917032758
+    },
+    {
+      "particles": 4,
+      "raw_charge_difference": 0.00011840918597805228,
+      "native_residual": 0.0,
+      "native_cycles": 1,
+      "source_charges_in_native_energy": -2.000881675687508,
+      "native_minimum_energy": -2.0008818190258895
+    }
+  ],
+  "input_sha256": {
+    "potentials/NiO.ctip": "ef8503f01f681a48219ddebfb48b28f3c430da57c37fe730560ebb3335a3b7a9",
+    "potentials/NiO.eam.fs": "90d976094cdb4aeb5b8150afc3dafac79008f50efc71d287ce8a15898c082a62",
+    "examples/streitz/data.ctip": "e1de69ba1c6247a4d573093ee7de7506939db12cfdf15c10dee639ce38c5998f"
+  },
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial EXTRA-PAIR/QEQ/MANYBODY",
+  "conventions": "Unmodified reference. Native CTIP uses math.erf/erfc and the exact second-derivative shifted reported pair energy. Source energies use the five-coefficient Ewald erfc approximation and source forces use the exact-erfc derivative formula with that approximation substituted. Record raw errors and the separately computed polynomial-erfc energy/force/work offsets. Reconstruct the native charge minimum independently from offset-corrected reference energies sampled within unpenalized charge intervals. Source qeq/ctip divides its cutoff erfc by cutoff once before assembling pair shifts, unlike pair coul/ctip: preserve raw source charge-fix differences and native energy decrease as diagnostics. The full supplied 1728-atom NiO crystal uses native variable charges plus EAM/FS in a static comparison. Synthetic narrow bounds are numerical solver tests, not a material fit."
+}

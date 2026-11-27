@@ -1,6 +1,7 @@
 """Native embedded-atom metals and alloy tables in DYNAMO formats."""
 
 from dataclasses import dataclass
+from collections import deque
 from math import floor, isfinite, sqrt
 
 from .core import Evaluation, particle_type
@@ -47,6 +48,40 @@ def _floats(tokens,count):
         return tuple(values)
     except (StopIteration,ValueError) as exc:
         raise ValueError('EAM file contains an incomplete or invalid numeric table') from exc
+
+
+class _DynamoTokens:
+    """Keep metadata records separate from the numeric table stream."""
+
+    def __init__(self,stream):
+        self.stream,self.pending = stream,deque()
+
+    def record(self):
+        if self.pending:
+            raise ValueError('DYNAMO element metadata must start on a separate line')
+        for line in self.stream:
+            words = line.split('#',1)[0].split()
+            if words:
+                return words
+        raise StopIteration
+
+    def mass(self,name):
+        try:
+            words = self.record()
+            if len(words) < 2:
+                raise ValueError
+            int(words[0])
+            return float(words[1].replace('D','e').replace('d','e'))
+        except (StopIteration,ValueError) as exc:
+            raise ValueError('incomplete '+name+' element metadata') from exc
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if not self.pending:
+            self.pending.extend(self.record())
+        return self.pending.popleft()
 
 
 @dataclass(frozen=True)
@@ -119,16 +154,10 @@ class EAM(_VirialPotential):
             nrho,drho,nr,dr,cutoff = int(grid[0]),float(grid[1]),int(grid[2]),float(grid[3]),float(grid[4])
             if nrho < 5 or nr < 5:
                 raise ValueError('setfl grids require at least five samples')
-            tokens = iter(token for line in stream for token in line.split('#')[0].split())
+            tokens = _DynamoTokens(stream)
             embedding,density,masses = [],[],[]
             for _ in elements:
-                try:
-                    next(tokens)
-                    masses.append(float(next(tokens)))
-                    next(tokens)
-                    next(tokens)
-                except (StopIteration,ValueError) as exc:
-                    raise ValueError('incomplete setfl element metadata') from exc
+                masses.append(tokens.mass('setfl'))
                 embedding.append(_floats(tokens,nrho))
                 density.extend(_floats(tokens,nr) for _ in range(len(elements) if fs else 1))
             pair = [_floats(tokens,nr) for _ in range(len(elements)*(len(elements)+1)//2)]
@@ -145,7 +174,7 @@ class EAM(_VirialPotential):
         with open(path,encoding='ascii') as stream:
             stream.readline()
             metadata,grid = stream.readline().split(),stream.readline().split()
-            if len(metadata) != 4 or len(grid) != 5:
+            if len(metadata) < 2 or len(grid) != 5:
                 raise ValueError('invalid funcfl header')
             nrho,drho,nr,dr,cutoff = int(grid[0]),float(grid[1]),int(grid[2]),float(grid[3]),float(grid[4])
             if nrho < 5 or nr < 5:
@@ -157,7 +186,8 @@ class EAM(_VirialPotential):
             if next(tokens,None) is not None:
                 raise ValueError('unexpected data after funcfl tables')
         pair = tuple(27.2*.529*q*q for q in charge)
-        return cls((element,),(embedding,),(density,),(pair,),drho,dr,cutoff,type_elements,(float(metadata[1]),))
+        return cls((element,),(embedding,),(density,),(pair,),drho,dr,cutoff,type_elements,
+                   (float(metadata[1].replace('D','e').replace('d','e')),))
 
     def _evaluate(self,state,tally):
         if any(t not in self._labels for t in state.types):

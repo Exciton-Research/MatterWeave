@@ -19,6 +19,8 @@ angles, conjugation, torsion, hydrogen bonds and self-consistent QEq or
 overlaps, uniform relative fields and complete conservative energy derivatives.
 [Streitz-Mintmire and Slater charge models](docs/streitz.md) add ionic
 Slater-density electrostatics and composition with fitted EAM potentials.
+Native [CTIP](docs/ctip.md) adds shielded ionic electrostatics, smooth
+second-derivative cutoffs and self-consistent soft charge-bound penalties.
 Permanent body dipoles support truncated and [periodic Ewald](docs/dipole-ewald.md)
 forces, torques and pressure work, including mixed charge-dipole interactions.
 These models run within MatterWeave, with no LAMMPS runtime dependency.

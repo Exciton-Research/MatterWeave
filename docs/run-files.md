@@ -423,6 +423,13 @@ charges remain fixed. `streitz` supplies the complete electrostatic part;
 add the separately fitted short-range EAM/material model explicitly.
 [Equations, units and charge-fix distinctions](streitz.md).
 
+Style `ctip` reads `[type,chi,eta,gamma,qmin,qmax,omega]` coefficients or
+a relative CTIP parameter `file`. Charge bounds are soft quadratic
+penalties; `max_cycles` controls the nonlinear charge solve, and
+`max_iterations` each inner quadratic solve. Compose with the fitted
+short-range EAM/FS potential explicitly.
+[Complete model and reference conventions](ctip.md).
+
 ## Staged simulation protocols
 
 A run file can contain a nonempty `stages` array instead of top-level `steps`,
