@@ -92,8 +92,9 @@ class DipoleEwald(_VirialPotential):
             terms.append(weight*energy)
             force = tuple(weight*f for f in force)
             for axis in range(3):
-                forces[i][axis] += force[axis]
-                forces[j][axis] -= force[axis]
+                if i != j:
+                    forces[i][axis] += force[axis]
+                    forces[j][axis] -= force[axis]
                 torques[i][axis] += weight*first[axis]
                 torques[j][axis] += weight*second[axis]
             if tally is not None:

@@ -134,7 +134,7 @@ class PPPM(_VirialPotential):
 
     def _real(self,state,forces,tally):
         np = _numpy()
-        if any(state.cell.tilts):
+        if any(state.cell.tilts) or getattr(state,'_sum_periodic_images',False):
             return _ewald_real(state,self.cutoff,self.alpha,self.dielectric,forces,tally)
         from .array_md import _Bins
         _check_box(state,self.cutoff)

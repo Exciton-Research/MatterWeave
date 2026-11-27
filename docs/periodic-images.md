@@ -1,7 +1,7 @@
-# Multiple periodic images for finite-cutoff pairs
+# Multiple periodic images for pair models
 
 `PeriodicImages` (`periodic_images`) sums every periodic image inside a
-supported central pair model's cutoff. This allows small repeating cells
+supported pair model's finite or real-space cutoff. This allows small repeating cells
 whose interaction cutoff exceeds half the cell width, including one-atom
 primitive cells. The ordinary models retain their minimum-image behavior.
 
@@ -30,6 +30,10 @@ inner model's definitions. Fixed charges retain their ordinary Coulomb
 energy/force convention, including DSF's charge-square self term once per
 primary cell. Charge providers still reject additional charge-dependent
 companions, including a wrapped Coulomb model.
+
+`Ewald`, `PPPM`, `DipoleCut`, `DipoleShiftedForce` and `DipoleEwald` are
+also supported. [Long-range and dipole conventions](longrange-images.md)
+describe primary-cell corrections, FFT settings and self torque.
 
 ## Counting pairs, forces and cell work
 
@@ -61,7 +65,8 @@ native kernels. Pressure control re-enumerates images at the current cell,
 including the images' lattice contribution to box work. Point/sphere/
 ellipsoid centers, their existing ensembles, protocols and checkpoint
 continuation use the same wrapper. Central interactions add no intrinsic
-particle torque.
+particle torque. Dipole models retain both endpoint torques for a self pair;
+the primary particle can experience a nonzero image torque.
 
 ## Geometry, cost and current scope
 
@@ -82,8 +87,9 @@ neighbor list. Large particle/image counts require corresponding runtime.
 
 Molecular exclusions require image-resolved topology and are currently
 rejected on the inner pair and as top-level `special_bonds` in a run that
-contains this wrapper. Noncentral, many-body, reactive, charge-equilibration
-and Ewald/PPPM image sums are outside this wrapper's supported models.
+contains this wrapper. Many-body, reactive and charge-equilibration image
+sums, and noncentral models beyond the supported dipole families, remain
+outside this wrapper.
 Their existing cutoff/minimum-image restrictions remain applicable.
 
 Checkpoints embed the nested pair's complete native specification and

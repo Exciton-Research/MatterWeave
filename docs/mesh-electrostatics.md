@@ -36,6 +36,11 @@ Other pair models such as LJ can be added normally.
 | `special_bonds` | Separate molecular Coulomb weights, using the same conventions as direct Ewald. |
 | `neutralizing_background` | Explicitly permit net charge and include uniform-background energy and pressure. Default false. |
 
+Wrapping PPPM with [PeriodicImages](longrange-images.md) includes every
+real-space image and permits cutoffs beyond half the cell width. Reciprocal,
+self and background terms remain primary-cell contributions. Wrapped real
+sums bypass the pair-only neighbor cache while preserving FFT spectrum caching.
+
 Mesh and splitting are explicit controls; they do not constitute a requested
 error tolerance. Check convergence by enlarging the mesh and assignment
 order, and by changing alpha/cutoff together. Increasing alpha suppresses

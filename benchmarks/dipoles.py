@@ -48,7 +48,8 @@ def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None,ewa
     if pair.special_bonds is not None or (field is not None and field.dipoles != pair.dipoles):
         raise ValueError('reference helper requires one consistent moment set and no special topology')
     write_data(directory/'system.data',state,pair)
-    lines = ['units lj','atom_style hybrid sphere dipole','read_data system.data']
+    lines = ['units lj','atom_style hybrid sphere dipole',
+             'boundary '+' '.join('p' if p else 'f' for p in state.cell.periodic),'read_data system.data']
     lines += [f'set atom {i} mass {m:.17g}' for i,m in enumerate(state.masses,1)]
     if shifted:
         if ewald or not pair.include_charge_charge:
@@ -124,7 +125,7 @@ def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None,ewa
         xy,xz,yz = (row[2] for row in bounds) if 'xy' in header.split() else (0.,0.,0.)
         lengths = (bounds[0][1]-bounds[0][0]-max(0.,xy,xz,xy+xz)+min(0.,xy,xz,xy+xz),
                    bounds[1][1]-bounds[1][0]-max(0.,yz)+min(0.,yz),bounds[2][1]-bounds[2][0])
-        cells.append(Cell(lengths,(xy,xz,yz)))
+        cells.append(Cell(lengths,(xy,xz,yz),state.cell.periodic))
         assert next(lines).startswith('ITEM: ATOMS')
         frames.append(np.array([list(map(float,next(lines).split())) for _ in state.ids]))
     return thermo,frames,cells

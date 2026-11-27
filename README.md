@@ -52,6 +52,8 @@ forces from elastic properties and support restitution-controlled damping.
 separation, with native pull-off, contact memory and exact continuation.
 [Multiple periodic images](docs/periodic-images.md) support small repeating
 cells and self-image pressure for the supported finite-cutoff pair models.
+[Charge and dipole image sums](docs/longrange-images.md) extend native Ewald,
+PPPM and polar interactions to primitive cells, including self-image torque.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

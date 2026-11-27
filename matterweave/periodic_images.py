@@ -1,15 +1,19 @@
-"""Finite-cutoff lattice-image sums around registered central pair kernels."""
+"""Lattice-image sums around registered pair and split electrostatic kernels."""
 
 from dataclasses import dataclass,field
 
 from .potentials import _VirialPotential,LennardJones,LennardJonesMixture,TabulatedPair
 from .interactions import Morse,Buckingham,Yukawa,SoftPair
 from .class2 import Class2LennardJones
-from .electrostatics import Coulomb
+from .electrostatics import Coulomb,Ewald
+from .mesh import PPPM
+from .dipoles import DipoleCut
+from .dipole_shifted import DipoleShiftedForce
+from .dipole_ewald import DipoleEwald
 
 
 IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
-                    SoftPair,Class2LennardJones,Coulomb)
+                    SoftPair,Class2LennardJones,Coulomb,Ewald,PPPM,DipoleCut,DipoleShiftedForce,DipoleEwald)
 
 
 class _ImageState:
@@ -27,9 +31,11 @@ class _ImageState:
 
 @dataclass(frozen=True)
 class PeriodicImages(_VirialPotential):
-    """Sum every image inside a central pair model's finite cutoff.
+    """Sum every image inside a pair model's finite or real-space cutoff.
 
-    Self images add energy and cell virial, with zero center force.
+    Self images add energy, cell virial and possible dipole torque,
+    with zero center force. Long-range reciprocal/self/background terms
+    remain primary-cell contributions.
     Molecular exclusions are rejected until image-resolved topology exists.
     """
 
@@ -38,7 +44,7 @@ class PeriodicImages(_VirialPotential):
 
     def __post_init__(self):
         if type(self.pair) not in IMAGE_PAIR_TYPES:
-            raise ValueError('periodic images require a supported finite-cutoff central pair model')
+            raise ValueError('periodic images require a supported pair or electrostatic model')
         if self.pair.special_bonds is not None:
             raise ValueError('periodic images require image-resolved molecular exclusions; special_bonds is not supported')
         if type(self.max_images) is not int or self.max_images <= 0:

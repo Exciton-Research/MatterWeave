@@ -16,7 +16,7 @@ files are not yet supported.
 | --- | --- |
 | Pair interactions | `LennardJones`, `LennardJonesMixture`, `TabulatedPair`; `Morse` / `morse`, `Buckingham` / `buckingham`, `Yukawa` / `yukawa`, `SoftPair` / `soft` |
 | Charges | `Coulomb` / `coulomb`, with `method` equal to `cut`, `debye`, or `dsf`; `Ewald` / `ewald`; FFT `PPPM` / `pppm` |
-| Polar rigid particles | `DipoleCut` / `dipole_cut`: bare charge-charge, charge-dipole and dipole-dipole forces/torques; `DipoleField` / `dipole_field`: uniform external fields; [body moments](dipoles.md); `DipoleEwald` / `dipole_ewald`: periodic long-range forces, torques, background and full cell-work tensor; [conventions](dipole-ewald.md); `DipoleShiftedForce` / `dipole_sf`: smooth electrostatic cutoffs, pair scales and typed cutoffs; [quadratic-shift LJ composition](dipole-shifted.md) |
+| Polar rigid particles | `DipoleCut` / `dipole_cut`: bare charge-charge, charge-dipole and dipole-dipole forces/torques; `DipoleField` / `dipole_field`: uniform external fields; [body moments](dipoles.md); `DipoleEwald` / `dipole_ewald`: periodic long-range forces, torques, background and full cell-work tensor; [conventions](dipole-ewald.md); `DipoleShiftedForce` / `dipole_sf`: smooth electrostatic cutoffs, pair scales and typed cutoffs; [quadratic-shift LJ composition](dipole-shifted.md); [all-image primitive cells](longrange-images.md) |
 | Variable charges | `ChargeEquilibration` / `qeq`: native point or shielded charge equilibration; [QEq conventions](charge-equilibration.md); `ACKS2` / `acks2`: finite-range kinetic response and neutral dissociation; [ACKS2 conventions](acks2.md); `QTPIE` / `qtpie`, `RelativeQEq` / `qeq_relative`: Gaussian overlaps, relative uniform fields and complete energy derivatives; [conservative force conventions](overlap-charges.md) |
 | Slater densities and ionic materials | `StreitzMintmire` / `streitz`: Wolf/DSF electrostatics, Slater/core integrals and variational charges, composable with EAM; `SlaterQEq` / `slater_qeq`: charge-fix kernels and conservative derivatives; [cutoff and reference conventions](streitz.md) |
 | CTIP ionic materials | `CTIP` / `ctip`: shielded second-derivative shifted Coulomb energy, soft charge-bound penalties and variational response, composable with fitted EAM/FS; [solver and reference conventions](ctip.md) |
@@ -116,8 +116,11 @@ external boundaries and self energy. It supports fully periodic triclinic
 cells. `alpha` sets the splitting and `kmax` sets the integer reciprocal cube
 `[-kmax,kmax]^3`; these are explicit convergence parameters, not an accuracy
 request. Increase both convergence ranges as needed for the chosen alpha.
-Real-space interactions use the nearest image, so the cutoff cannot exceed
-half the shortest periodic face spacing. Nonneutral cells require
+Direct use has nearest-image real interactions, with cutoff limited to
+half the shortest periodic face spacing. [PeriodicImages](longrange-images.md)
+includes every real image for Ewald/PPPM and the dipolar families, retaining
+primary-cell reciprocal/self/background terms and self-dipole torque.
+Nonneutral cells require
 `neutralizing_background=True`; its background energy and virial are included.
 The native [PPPM solver](mesh-electrostatics.md) provides an FFT alternative.
 Neither solver yet implements a slab correction.
@@ -234,7 +237,8 @@ extended charge dynamics and long-range charge-equilibration coupling,
 machine-learned
 potentials, additional aspherical particle models, plastic contact models,
 axis-specific targets/damping with partial pressure control, selective tilt pistons and dilation groups,
-additional force-field cross terms and constraints, further system formats,
+additional force-field cross terms and constraints, image-resolved exclusions,
+many-body/reactive image graphs, further system formats,
 and distributed/accelerated kernels for the new physics. This page tracks
 implemented behavior; it is not a claim of compatibility with arbitrary
 LAMMPS systems.

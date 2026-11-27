@@ -135,8 +135,9 @@ class DipoleCut(_VirialPotential):
                            for c,v in zip(cross,_cross(pj,delta)))
             energy += scale*value
             for axis in range(3):
-                forces[i][axis] += force[axis]
-                forces[j][axis] -= force[axis]
+                if i != j:
+                    forces[i][axis] += force[axis]
+                    forces[j][axis] -= force[axis]
                 torques[i][axis] += first[axis]
                 torques[j][axis] += second[axis]
             if tally is not None:

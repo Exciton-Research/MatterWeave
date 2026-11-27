@@ -65,12 +65,16 @@ kmax 11 on a 12-Angstrom/reduced-length cell. The direct reciprocal cost
 scales with particle count times the number of retained reciprocal vectors.
 
 Cells must be fully periodic and orthorhombic or restricted triclinic.
-The real cutoff must fit within half every periodic face spacing, so one
+In ordinary use the real cutoff fits within half every periodic face spacing, so one
 nearest image is sufficient for the retained real sum. Real-space self
 images lie outside that cutoff. The reciprocal sum includes the periodic
 images and the dipolar self correction. This model does not implement
 partially periodic Ewald, slab corrections, a finite external dielectric,
 FFT dipolar PPPM, induced moments or polarizable response.
+
+[PeriodicImages](longrange-images.md) extends the real sum beyond that
+cell-size limit, including self-image energy, torque and cell work while
+retaining primary-cell reciprocal/self/background corrections.
 
 ## Charges, exclusions and mechanical work
 

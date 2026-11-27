@@ -480,12 +480,13 @@ survive checkpoints and protocol stages through future pull-off.
 [JKR branch, detachment and energy conventions](jkr-contacts.md).
 
 `periodic_images` wraps a nested `pair` specification for a supported
-finite-cutoff central model. It sums every periodic image, including
+finite pair or Ewald/PPPM/dipolar model. It sums every periodic real image, including
 self-image energy and pressure, beyond the minimum-image cell-size limit.
 Optional `max_images` bounds candidate translations per particle pair.
 Image-resolved molecular exclusions are not yet supported; inner and
 top-level `special_bonds` are rejected with this wrapper.
 [Supported pairs, counting, geometry and cost](periodic-images.md).
+[Long-range corrections and self-dipole torque](longrange-images.md).
 
 ## Charge equilibration
 

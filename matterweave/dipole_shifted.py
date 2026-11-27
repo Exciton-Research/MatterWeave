@@ -108,8 +108,9 @@ class DipoleShiftedForce(DipoleCut):
                              for c,v in zip(cross,_cross(second,delta)))
             terms.append(weight*energy)
             for axis in range(3):
-                forces[i][axis] += force[axis]
-                forces[j][axis] -= force[axis]
+                if i != j:
+                    forces[i][axis] += force[axis]
+                    forces[j][axis] -= force[axis]
                 torques[i][axis] += torque_i[axis]
                 torques[j][axis] += torque_j[axis]
             if tally is not None:
