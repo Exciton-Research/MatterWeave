@@ -89,10 +89,11 @@ Hamiltonian.
 and [fixed region walls](region-walls.md) provide additional conservative
 confinement. Sphere thermostats and pressure control are described in
 [sphere dynamics](sphere-contacts.md). Moving normal boundaries,
-oscillating walls, curved frictional contacts and cohesive contacts remain
+oscillating walls, curved frictional contacts and additional cohesive/plastic laws remain
 separate extensions. [Modular rolling/twisting resistance](granular-resistance.md)
 is available through `GranularSDSPlane`; [thermal center scattering](thermal-walls.md)
 is available through `ThermalWalls`.
+[Material-derived Hertz/DMT planes](material-contacts.md) provide adhesive loading.
 
 Both manuals and source were consulted at LAMMPS revision
 `06428256f980b63d014d81b9ad973a6141976a1b`:

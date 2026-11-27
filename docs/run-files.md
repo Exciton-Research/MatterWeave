@@ -465,6 +465,14 @@ normal damping; history is always enabled for these styles. Plane axis,
 position, side, conveyor velocity and selection follow `granular_plane`.
 [Full equations, contact memory and restart](granular-resistance.md).
 
+`material_contact` and `material_plane` replace the explicit normal spring
+coefficient with `young_modulus`, `poisson_ratio` and optional positive
+`surface_energy` for DMT adhesion. They default to Mindlin sliding with
+material-derived tangential stiffness; all modular rolling/twisting options
+apply. Modular `damping` also accepts tsuji/coeff_restitution, interpreting
+`normal_damping` as restitution in [0,1], without adhesion.
+[Material compliance, adhesion and collision conventions](material-contacts.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

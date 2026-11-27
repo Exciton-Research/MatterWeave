@@ -203,7 +203,9 @@ stage can refresh the force evaluation without advancing history twice.
 
 Sphere dynamics supports NVE, NVT, NPT and fixed-cell Langevin, including
 dissipative contact laws. RATTLE, general aspherical
-particles and cohesive contacts are separate extensions.
+particles and additional cohesive/plastic laws are separate extensions.
+[Material Hertz/DMT and restitution-derived damping](material-contacts.md)
+are available through the modular engine.
 [Modular rolling/twisting resistance](granular-resistance.md) is available
 through `GranularSDS` and `GranularSDSPlane`. Velocity-dependent contact
 models reject energy minimization.

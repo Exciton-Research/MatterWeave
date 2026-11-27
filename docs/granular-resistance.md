@@ -39,7 +39,8 @@ enabled; `history` is not an input switch. Optional `rolling` and
 With overlap delta>0, effective radius R and normal from j to i, the elastic
 normal force is Kn delta for Hooke and Kn sqrt(R delta) delta for Hertz.
 Pairs use R=Ri Rj/(Ri+Rj) and reduced mass m=mi mj/(mi+mj); a plane uses
-the sphere radius and mass. There is no cohesion or force outside contact.
+the sphere radius and mass. These two models have no cohesion or force
+outside contact; [material models](material-contacts.md) add DMT adhesion.
 
 Normal damping subtracts eta times the separating normal speed. `damping`
 selects eta=0 (`none`), gamma (`velocity`), gamma m (`mass_velocity`,
@@ -47,6 +48,11 @@ default), or gamma m sqrt(R delta) (`viscoelastic`), where gamma is
 `normal_damping`. `limit_damping=True` prevents an attractive total normal
 force. Sliding damping is **a ratio**, `tangential_damping * eta`, unlike
 the separate classic tangential coefficient.
+
+`tsuji` and `coeff_restitution` additionally derive eta from a requested
+restitution supplied as `normal_damping`.
+[Equations, endpoint limits and source conventions](material-contacts.md)
+describe these options.
 
 `tangential="linear_history"` uses sliding stiffness Kt;
 `"mindlin"` uses Kt sqrt(R delta). If omitted, Kt=2 Kn/7. Sliding
@@ -146,5 +152,6 @@ The local manuals `doc/src/pair_granular.rst`,
 `gran_sub_mod_twisting.cpp` and `fix_wall_gran.cpp`, at revision
 `06428256f980b63d014d81b9ad973a6141976a1b` (13 Nov 2026).
 The implemented source signs are authoritative where manual pseudo-force
-signs differ. Cohesion, material mixing, additional tangential histories,
-restitution-derived damping and synchronized Verlet remain separate work.
+signs differ. [Material Hertz/DMT and restitution-derived damping](material-contacts.md)
+are available. Additional cohesive laws, per-type material mixing,
+additional tangential histories and synchronized Verlet remain separate work.

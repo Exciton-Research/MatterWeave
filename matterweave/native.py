@@ -32,6 +32,7 @@ from .airebo import AIREBO,AIREBOMorse,AIREBOBC
 from .reaxff import ReaxFF
 from .granular import GranularContact, GranularPlane
 from .granular_sds import GranularSDS,GranularSDSPlane
+from .granular_material import MaterialContact,MaterialPlane
 from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
 from .gayberne import GayBerne
@@ -58,6 +59,7 @@ STYLES = {
     'class2_dihedrals': Class2Dihedrals,'class2_impropers': Class2Impropers,
     'granular': GranularContact,
     'granular_sds': GranularSDS, 'granular_sds_plane': GranularSDSPlane,
+    'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'granular_plane': GranularPlane, 'uniform_field': UniformField,
     'qeq': ChargeEquilibration,
     'acks2': ACKS2,

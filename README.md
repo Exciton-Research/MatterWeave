@@ -46,6 +46,8 @@ faces and multiple paired-wall crossings across scalar and array dynamics.
 velocity distributions, tangential conveyors and exact random continuation.
 [Rotational contact resistance](docs/granular-resistance.md) adds modular
 sliding, rolling and twisting springs, friction and embedded contact memory.
+[Material and adhesive contacts](docs/material-contacts.md) derive Hertz/DMT
+forces from elastic properties and support restitution-controlled damping.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

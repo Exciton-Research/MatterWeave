@@ -1,7 +1,7 @@
 """Modular sphere contacts with sliding, rolling and twisting memory."""
 
 from dataclasses import dataclass,field
-from math import hypot,isfinite,sqrt
+from math import hypot,isfinite,log,pi,sqrt
 
 from .core import Evaluation
 from .granular import GranularContact,_cross
@@ -71,14 +71,40 @@ class GranularSDS(GranularContact):
         super().__post_init__()
         if self.lever_arm != 'radius':
             raise ValueError('modular contacts use their own overlap-dependent torque arms')
-        if self.damping not in ('none','velocity','mass_velocity','viscoelastic'):
-            raise ValueError('modular damping must be none, velocity, mass_velocity or viscoelastic')
+        if self.damping not in ('none','velocity','mass_velocity','viscoelastic','tsuji','coeff_restitution'):
+            raise ValueError('unknown modular normal damping law')
+        if self.damping in ('tsuji','coeff_restitution') and self.normal_damping > 1.:
+            raise ValueError('restitution-derived damping needs a coefficient between zero and one')
         if self.tangential not in ('linear_history','mindlin'):
             raise ValueError('modular tangential law must be linear_history or mindlin')
         if self.rolling is not None:
             object.__setattr__(self,'rolling',_triple(self.rolling,'rolling SDS'))
         if self.twisting is not None and self.twisting != 'marshall':
             object.__setattr__(self,'twisting',_triple(self.twisting,'twisting SDS'))
+
+    def _normal_response(self,overlap,reff,meff,normal_speed):
+        a = sqrt(overlap*reff)
+        factor = a if self.method == 'hertz' else 1.
+        prefactor = self.normal_damping
+        if self.damping == 'none':
+            prefactor = 0.
+        elif self.damping in ('mass_velocity','viscoelastic'):
+            prefactor *= meff
+            if self.damping == 'viscoelastic':
+                prefactor *= a
+        elif self.damping in ('tsuji','coeff_restitution'):
+            e = self.normal_damping
+            if self.damping == 'tsuji':
+                alpha = sqrt(2.)*(1.2728-4.2783*e+11.087*e**2-22.348*e**3+27.467*e**4-18.022*e**5+4.8218*e**6)
+            else:
+                scale = 2. if self.method == 'hooke' else sqrt(5.)
+                alpha = -scale*log(e)/hypot(pi,log(e)) if e else scale
+            prefactor = alpha*sqrt(meff*self.normal_stiffness*factor)
+        fn = factor*self.normal_stiffness*overlap-prefactor*normal_speed
+        if self.limit_damping:
+            fn = max(0.,fn)
+        energy = self.normal_stiffness*overlap*overlap*factor*(.4 if self.method == 'hertz' else .5)
+        return a,fn,energy,abs(fn),prefactor
 
     def _geometry(self,state):
         radii = state.radii
@@ -121,28 +147,17 @@ class GranularSDS(GranularContact):
             if len(saved) != 7:
                 raise ValueError('modular contacts require their original seven spring values')
             shear,roll,twist = tuple(sign*v for v in saved[:3]),saved[3:6],saved[6]
-            a = sqrt(overlap*reff)
-            factor = a if self.method == 'hertz' else 1.
-            prefactor = self.normal_damping
-            if self.damping == 'none':
-                prefactor = 0.
-            elif self.damping in ('mass_velocity','viscoelastic'):
-                prefactor *= meff
-                if self.damping == 'viscoelastic':
-                    prefactor *= a
             normal_speed = sum(v*b for v,b in zip(relative,n))
-            fn = factor*self.normal_stiffness*overlap-prefactor*normal_speed
-            if self.limit_damping:
-                fn = max(0.,fn)
+            a,fn,normal_energy,critical,prefactor = self._normal_response(overlap,reff,meff,normal_speed)
             slip = tuple(v-normal_speed*b+s for v,b,s in zip(relative,n,_cross(n,spin)))
             kt = self.tangential_stiffness*(a if self.tangential == 'mindlin' else 1.)
             tdamp = self.tangential_damping*prefactor
-            tangent,shear,spring_energy = _spring(n,slip,shear,dt,kt,tdamp,self.friction*abs(fn))
+            tangent,shear,spring_energy = _spring(n,slip,shear,dt,kt,tdamp,self.friction*critical)
             rotation,roll_energy,twist_energy = (0.,)*3,0.,0.
             if self.rolling is not None:
                 k,damping,mu = self.rolling
                 velocity = tuple(reff*v for v in _cross(relrot,n))
-                pseudo,roll,roll_energy = _spring(n,velocity,roll,dt,k,damping,mu*abs(fn))
+                pseudo,roll,roll_energy = _spring(n,velocity,roll,dt,k,damping,mu*critical)
                 rotation = tuple(reff*v for v in _cross(n,pseudo))
             if self.twisting is not None:
                 if self.twisting == 'marshall':
@@ -152,7 +167,7 @@ class GranularSDS(GranularContact):
                 speed = sum(v*b for v,b in zip(relrot,n))
                 twist += dt*speed
                 torque = -k*twist-damping*speed
-                limit = mu*abs(fn)
+                limit = mu*critical
                 if abs(torque) > limit:
                     direction = int(speed > 0.)-int(speed < 0.)
                     torque = -limit*direction
@@ -167,8 +182,7 @@ class GranularSDS(GranularContact):
                 if j is not None:
                     forces[j][axis] -= addition[axis]
                     torques[j][axis] += weight*(-arms[1]*couple[axis]-rotation[axis])
-            energy += weight*(self.normal_stiffness*overlap*overlap*factor*(.4 if self.method == 'hertz' else .5)
-                              +spring_energy+roll_energy+twist_energy)
+            energy += weight*(normal_energy+spring_energy+roll_energy+twist_energy)
             updated.append((index,first,second)+tuple(sign*v for v in shear)+tuple(roll)+(twist,))
             if tally is not None and j is not None:
                 _add_outer(tally,delta,addition)
