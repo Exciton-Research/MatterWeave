@@ -105,7 +105,8 @@ Continuation does not need the original files. Nested table files and
 Gaussian charge exponent files now join the CLI's protected input paths,
 so a checkpoint output cannot overwrite these potential inputs.
 
-Open faces and Boolean unions/intersections,
+[OpenRegion](open-regions.md) permits selected faces to be removed.
+Boolean unions/intersections,
 moving/rotating regions and reflective boundaries are not yet implemented
 by these classes.
 

@@ -432,6 +432,11 @@ interior multiface contacts and exterior edges/corners are supported.
 Nested wall-table paths are relative to the run file and are embedded
 before checkpointing. [Complete geometry and work conventions](region-walls.md).
 
+Region shape `open` wraps a primitive `region` object and an `open_faces`
+array. `mode` is `reference` for source contact selection or `sum` for
+additive bounded-face energies. Remaining surfaces act on both sides.
+[Face numbers, passage and energy conventions](open-regions.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

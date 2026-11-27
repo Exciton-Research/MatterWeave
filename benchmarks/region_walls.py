@@ -12,7 +12,7 @@ import numpy as np
 
 from matterweave import (RegionWall,SphereRegion,CylinderRegion,PlaneRegion,BlockRegion,
                         PlanarWall,State,Cell,NoseHoover,AxisNPT,LennardJones,
-                        ConeRegion,PrismRegion,EllipsoidRegion)
+                        ConeRegion,PrismRegion,EllipsoidRegion,OpenRegion)
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import save_checkpoint,restart
 from benchmarks.native_physics import reference
@@ -41,6 +41,8 @@ def geometries():
 
 
 def source_region(region):
+    if type(region) is OpenRegion:
+        return source_region(region.region)+' '+' '.join('open '+str(i) for i in region.open_faces)
     if type(region) is SphereRegion:
         shape = 'sphere '+' '.join(map(str,(*region.center,region.radius)))
     elif type(region) is PlaneRegion:

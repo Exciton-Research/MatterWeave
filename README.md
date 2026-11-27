@@ -36,6 +36,8 @@ custom formulas with analytic derivatives and harmonic exterior restraints.
 cylinders, blocks and arbitrary planes with native analytic or user wall laws.
 [Cones, tilted prisms and ellipsoids](docs/region-shapes.md) add exact
 closest-point geometry, cap/apex contacts and complete force/work derivatives.
+[Open containers](docs/open-regions.md) remove selected faces, permit
+passage and offer reference or additive bounded-face contact laws.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

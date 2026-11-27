@@ -134,16 +134,18 @@ class CylinderRegion:
 
 
 from .region_shapes import ConeRegion,PrismRegion,EllipsoidRegion
+from .region_open import OpenRegion
 
 REGIONS = dict(sphere=SphereRegion,plane=PlaneRegion,block=BlockRegion,cylinder=CylinderRegion,
-               cone=ConeRegion,prism=PrismRegion,ellipsoid=EllipsoidRegion)
+               cone=ConeRegion,prism=PrismRegion,ellipsoid=EllipsoidRegion,open=OpenRegion)
 
 
 def region_spec(region):
     styles = {cls:style for style,cls in REGIONS.items()}
     if type(region) not in styles:
         raise ValueError('expected a supported fixed region')
-    return dict(shape=styles[type(region)],**{f.name:getattr(region,f.name) for f in fields(region) if f.init})
+    return dict(shape=styles[type(region)],**{f.name:(region_spec(getattr(region,f.name)) if f.name == 'region' else getattr(region,f.name))
+                for f in fields(region) if f.init})
 
 
 def region_from_spec(spec):

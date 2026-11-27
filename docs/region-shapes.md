@@ -123,5 +123,6 @@ Manual/source references at revision
 `doc/src/region.rst`, `doc/src/fix_wall_region.rst`,
 `src/region_{cone,prism,ellipsoid}.cpp`, the shared projection in
 `src/region.cpp` and `src/fix_wall_region.cpp`.
-Open faces, Boolean union/intersection, moving/rotating regions and
+[OpenRegion](open-regions.md) adds selected open faces and two-sided
+remaining surfaces. Boolean union/intersection, moving/rotating regions and
 reflective boundaries remain unimplemented.
