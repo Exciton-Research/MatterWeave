@@ -14,6 +14,7 @@ from .mesh import PPPM
 from .qeq import ChargeEquilibration, ChargeSolution
 from .acks2 import ACKS2,ACKS2Solution
 from .overlap_qeq import QTPIE,RelativeQEq
+from .streitz import StreitzMintmire,SlaterQEq
 from .datafile import LammpsData,read_lammps_data
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .constraints import Rattle
@@ -60,6 +61,7 @@ __all__ += ['PPPM']
 __all__ += ['ChargeEquilibration','ChargeSolution']
 __all__ += ['ACKS2','ACKS2Solution']
 __all__ += ['QTPIE','RelativeQEq']
+__all__ += ['StreitzMintmire','SlaterQEq']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']

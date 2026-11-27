@@ -415,6 +415,14 @@ The native conservative energy includes effective electronegativity and
 its derivatives; the linked conventions explain differences from the
 reference charge-fix/pair-energy combination.
 
+Styles `streitz` and `slater_qeq` accept `[type,chi,eta,zeta,qcore]`
+coefficients or a relative Streitz parameter `file`, with optional
+`type_elements`. `summation`, `alpha` and `taper_width` select the Slater
+cutoff law. `particles` can select equilibrated row indices while other
+charges remain fixed. `streitz` supplies the complete electrostatic part;
+add the separately fitted short-range EAM/material model explicitly.
+[Equations, units and charge-fix distinctions](streitz.md).
+
 ## Staged simulation protocols
 
 A run file can contain a nonempty `stages` array instead of top-level `steps`,

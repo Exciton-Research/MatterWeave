@@ -11,6 +11,7 @@ from .mesh import PPPM
 from .qeq import ChargeEquilibration
 from .acks2 import ACKS2
 from .overlap_qeq import QTPIE,RelativeQEq
+from .streitz import StreitzMintmire,SlaterQEq
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
@@ -51,6 +52,8 @@ STYLES = {
     'acks2': ACKS2,
     'qtpie': QTPIE,
     'qeq_relative': RelativeQEq,
+    'streitz': StreitzMintmire,
+    'slater_qeq': SlaterQEq,
     'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
     'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,
     'dihedrals': FourierDihedrals, 'morse': Morse, 'buckingham': Buckingham,
@@ -99,6 +102,8 @@ def potential_from_spec(spec, *, base_directory=None):
             return ChargeEquilibration.from_file(path,**params)
         if style == 'acks2':
             return ACKS2.from_file(path,**params)
+        if style in ('streitz','slater_qeq'):
+            return STYLES[style].from_file(path,**params)
         if style in ('qtpie','qeq_relative'):
             gaussian_file = params.pop('gaussian_file',None)
             if not isinstance(gaussian_file,str) or not gaussian_file:

@@ -1,0 +1,298 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "slater_charge_fixes": [
+    {
+      "case": "qeq-slater-cut-0.0",
+      "particles": 4,
+      "charge_error": 1.5543122344752192e-15,
+      "energy_derivative_error": 1.4797052472204086e-10
+    },
+    {
+      "case": "qeq-slater-wolf-0.0",
+      "particles": 4,
+      "charge_error": 1.9984014443252818e-15,
+      "energy_derivative_error": 7.140998903309992e-11
+    },
+    {
+      "case": "qeq-slater-wolf-2.0",
+      "particles": 4,
+      "charge_error": 1.9984014443252818e-15,
+      "energy_derivative_error": 7.140998903309992e-11
+    },
+    {
+      "case": "qeq-slater-wolf-7.0",
+      "particles": 4,
+      "charge_error": 1.5543122344752192e-15,
+      "energy_derivative_error": 1.1268763699945339e-10
+    },
+    {
+      "case": "qeq-slater-dsf-0.0",
+      "particles": 4,
+      "charge_error": 1.9984014443252818e-15,
+      "energy_derivative_error": 1.4512813173439554e-10
+    },
+    {
+      "case": "qeq-slater-dsf-2.0",
+      "particles": 4,
+      "charge_error": 1.9984014443252818e-15,
+      "energy_derivative_error": 1.4512813173439554e-10
+    },
+    {
+      "case": "qeq-slater-dsf-7.0",
+      "particles": 4,
+      "charge_error": 1.5543122344752192e-15,
+      "energy_derivative_error": 1.2094703016884978e-10
+    },
+    {
+      "case": "gan-qeq-slater-wolf",
+      "particles": 4,
+      "charge_error": 5.995204332975845e-15,
+      "energy_derivative_error": 1.2297629581325964e-10
+    },
+    {
+      "case": "gan-qeq-slater-dsf",
+      "particles": 4,
+      "charge_error": 4.6629367034256575e-15,
+      "energy_derivative_error": 5.327649432729231e-11
+    }
+  ],
+  "reference_energy_minima": [
+    {
+      "particles": 4,
+      "charge_error": 1.7763568394002505e-15,
+      "expected_charges": [
+        0.48766655676230536,
+        -0.5462232278129885,
+        0.442301044592402,
+        -0.3837443735417189
+      ],
+      "native_charges": [
+        0.48766655676230686,
+        -0.5462232278129903,
+        0.44230104459240205,
+        -0.38374437354171864
+      ]
+    },
+    {
+      "particles": 4,
+      "charge_error": 1.7763568394002505e-15,
+      "expected_charges": [
+        0.48766655676230536,
+        -0.5462232278129885,
+        0.442301044592402,
+        -0.3837443735417189
+      ],
+      "native_charges": [
+        0.48766655676230686,
+        -0.5462232278129903,
+        0.44230104459240205,
+        -0.38374437354171864
+      ]
+    },
+    {
+      "particles": 4,
+      "charge_error": 1.6653345369377348e-15,
+      "expected_charges": [
+        0.48780683025189586,
+        -0.5465919672437523,
+        0.44303631080631517,
+        -0.38425117381445884
+      ],
+      "native_charges": [
+        0.48780683025189725,
+        -0.5465919672437539,
+        0.44303631080631567,
+        -0.384251173814459
+      ]
+    },
+    {
+      "particles": 4,
+      "charge_error": 2.1094237467877974e-15,
+      "expected_charges": [
+        0.48668081455816997,
+        -0.5450377626659227,
+        0.4416104301407461,
+        -0.3832534820329933
+      ],
+      "native_charges": [
+        0.4866808145581717,
+        -0.5450377626659249,
+        0.44161043014074636,
+        -0.3832534820329932
+      ]
+    },
+    {
+      "particles": 4,
+      "charge_error": 2.1094237467877974e-15,
+      "expected_charges": [
+        0.48668081455816997,
+        -0.5450377626659227,
+        0.4416104301407461,
+        -0.3832534820329933
+      ],
+      "native_charges": [
+        0.4866808145581717,
+        -0.5450377626659249,
+        0.44161043014074636,
+        -0.3832534820329932
+      ]
+    },
+    {
+      "particles": 4,
+      "charge_error": 1.887379141862766e-15,
+      "expected_charges": [
+        0.4868196452064958,
+        -0.5454043769656919,
+        0.4423436518518278,
+        -0.38375892009263146
+      ],
+      "native_charges": [
+        0.4868196452064972,
+        -0.5454043769656938,
+        0.44234365185182795,
+        -0.38375892009263135
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "wolf-taper-0.0",
+      "particles": 4,
+      "frames": 1,
+      "max_energy": 6.217248937900877e-15,
+      "corrected_force_error": 8.43769498715119e-15,
+      "corrected_pressure_error": 4.87890977618477e-19,
+      "raw_reference_force_difference": 0.0009901040561346441,
+      "raw_reference_pressure_difference": 1.6907884391444768e-07,
+      "energy_derivative_error": 7.903250276442009e-11,
+      "native_trajectory_seconds": 0.0008884279523044825,
+      "exact_restart": null
+    },
+    {
+      "case": "wolf-taper-2.0",
+      "particles": 4,
+      "frames": 1,
+      "max_energy": 6.217248937900877e-15,
+      "corrected_force_error": 8.43769498715119e-15,
+      "corrected_pressure_error": 4.87890977618477e-19,
+      "raw_reference_force_difference": 0.0009901040561346441,
+      "raw_reference_pressure_difference": 1.6907884391444768e-07,
+      "energy_derivative_error": 7.903250276442009e-11,
+      "native_trajectory_seconds": 0.0008148020133376122,
+      "exact_restart": null
+    },
+    {
+      "case": "wolf-taper-7.0",
+      "particles": 4,
+      "frames": 1,
+      "max_energy": 5.773159728050814e-15,
+      "corrected_force_error": 8.43769498715119e-15,
+      "corrected_pressure_error": 5.149960319306146e-19,
+      "raw_reference_force_difference": 0.000991617754192875,
+      "raw_reference_pressure_difference": 1.6939318337014404e-07,
+      "energy_derivative_error": 1.1848322323260163e-10,
+      "native_trajectory_seconds": 0.0008021020330488682,
+      "exact_restart": null
+    },
+    {
+      "case": "dsf-taper-0.0",
+      "particles": 4,
+      "frames": 1,
+      "max_energy": 5.773159728050814e-15,
+      "corrected_force_error": 8.659739592076221e-15,
+      "corrected_pressure_error": 6.505213034913027e-19,
+      "raw_reference_force_difference": 0.0009861990936219645,
+      "raw_reference_pressure_difference": 1.6847856952357122e-07,
+      "energy_derivative_error": 9.363021469255273e-11,
+      "native_trajectory_seconds": 0.0007974830223247409,
+      "exact_restart": null
+    },
+    {
+      "case": "dsf-taper-2.0",
+      "particles": 4,
+      "frames": 1,
+      "max_energy": 5.773159728050814e-15,
+      "corrected_force_error": 8.659739592076221e-15,
+      "corrected_pressure_error": 6.505213034913027e-19,
+      "raw_reference_force_difference": 0.0009861990936219645,
+      "raw_reference_pressure_difference": 1.6847856952357122e-07,
+      "energy_derivative_error": 9.363021469255273e-11,
+      "native_trajectory_seconds": 0.000812726910226047,
+      "exact_restart": null
+    },
+    {
+      "case": "dsf-taper-7.0",
+      "particles": 4,
+      "frames": 1,
+      "max_energy": 6.661338147750939e-15,
+      "corrected_force_error": 8.43769498715119e-15,
+      "corrected_pressure_error": 5.421010862427522e-19,
+      "raw_reference_force_difference": 0.0009877024097668663,
+      "raw_reference_pressure_difference": 1.6879111939787218e-07,
+      "energy_derivative_error": 7.96489540988432e-11,
+      "native_trajectory_seconds": 0.0006719849770888686,
+      "exact_restart": null
+    },
+    {
+      "case": "al-o-nve",
+      "particles": 4,
+      "frames": 7,
+      "max_energy": 2.842170943040401e-14,
+      "corrected_force_error": 4.3076653355456074e-14,
+      "corrected_pressure_error": 5.082197683525802e-18,
+      "raw_reference_force_difference": 0.0009862075937592252,
+      "raw_reference_pressure_difference": 1.684790954196297e-07,
+      "energy_derivative_error": 9.363021469255273e-11,
+      "native_trajectory_seconds": 0.002675927011296153,
+      "exact_restart": true
+    },
+    {
+      "case": "al-o-nvt",
+      "particles": 4,
+      "frames": 7,
+      "max_energy": 3.375077994860476e-14,
+      "corrected_force_error": 4.0967229608668276e-14,
+      "corrected_pressure_error": 4.662069341687669e-18,
+      "raw_reference_force_difference": 0.0009862075987401298,
+      "raw_reference_pressure_difference": 1.6847909573047045e-07,
+      "energy_derivative_error": 9.363021469255273e-11,
+      "native_trajectory_seconds": 0.0028231999604031444,
+      "exact_restart": true
+    },
+    {
+      "case": "al-o-npt",
+      "particles": 4,
+      "frames": 7,
+      "max_energy": 2.842170943040401e-14,
+      "corrected_force_error": 2.353672812205332e-14,
+      "corrected_pressure_error": 3.4287893704854078e-18,
+      "raw_reference_force_difference": 0.000990580855702916,
+      "raw_reference_pressure_difference": 1.692367099288437e-07,
+      "energy_derivative_error": 9.363021469255273e-11,
+      "native_trajectory_seconds": 0.0034633289324119687,
+      "exact_restart": true
+    },
+    {
+      "case": "full-alumina-2160",
+      "particles": 2160,
+      "frames": 1,
+      "max_energy": 8.476490620523691e-10,
+      "corrected_force_error": 8.648413067505537e-14,
+      "corrected_pressure_error": 1.1928999454902112e-13,
+      "raw_reference_force_difference": 5.1637185427999555e-05,
+      "raw_reference_pressure_difference": 2.194735095844072e-05,
+      "energy_derivative_error": null,
+      "native_trajectory_seconds": 30.896461548050866,
+      "exact_restart": null
+    }
+  ],
+  "input_sha256": {
+    "potentials/AlO.streitz": "6e502e02bb7ebf1e69a1e70fab6bed6f5c5def67ca41e0ced0c3e74f367714e2",
+    "potentials/AlO.eam.alloy": "78e3fd6412227049eabad9daa8a5f77514c4125cc4ebbc0a335b8a1d43fea6b0",
+    "examples/streitz/data.streitz": "acb194530b968148f726d757312f8c277111e9b42e927fd7f2d74835a2e442e6",
+    "potentials/GaN.streitz": "45f1b486aa215b10fe3139658b84f199bf88b8bae9b320ad26230be616c8039a"
+  },
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial QEQ/KSPACE/MANYBODY",
+  "conventions": "Unmodified reference. SlaterQEq reproduces fix qeq/slater charge equations; StreitzMintmire minimizes the actual coul/streitz pair energy, whose cutoff corrections differ from that fix. Independent reference-energy sampling recovers the complete quadratic minimum. Source wolf_sum and fennell_sum subtract dwoself from their point-Coulomb derivative beyond the derivative of reported energy. Record raw differences and correct the known extra pair force k*q_i*q_j*point_derivative(cutoff)*delta/r for conservative force comparisons. EAM composition uses the supplied AlO.eam.alloy. Full supplied 2160-atom alumina is a static energy/force/pressure check, not a long trajectory."
+}

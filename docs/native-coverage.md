@@ -18,6 +18,7 @@ files are not yet supported.
 | Charges | `Coulomb` / `coulomb`, with `method` equal to `cut`, `debye`, or `dsf`; `Ewald` / `ewald`; FFT `PPPM` / `pppm` |
 | Polar rigid particles | `DipoleCut` / `dipole_cut`: bare charge-charge, charge-dipole and dipole-dipole forces/torques; `DipoleField` / `dipole_field`: uniform external fields; [body moments](dipoles.md); `DipoleEwald` / `dipole_ewald`: periodic long-range forces, torques, background and full cell-work tensor; [conventions](dipole-ewald.md); `DipoleShiftedForce` / `dipole_sf`: smooth electrostatic cutoffs, pair scales and typed cutoffs; [quadratic-shift LJ composition](dipole-shifted.md) |
 | Variable charges | `ChargeEquilibration` / `qeq`: native point or shielded charge equilibration; [QEq conventions](charge-equilibration.md); `ACKS2` / `acks2`: finite-range kinetic response and neutral dissociation; [ACKS2 conventions](acks2.md); `QTPIE` / `qtpie`, `RelativeQEq` / `qeq_relative`: Gaussian overlaps, relative uniform fields and complete energy derivatives; [conservative force conventions](overlap-charges.md) |
+| Slater densities and ionic materials | `StreitzMintmire` / `streitz`: Wolf/DSF electrostatics, Slater/core integrals and variational charges, composable with EAM; `SlaterQEq` / `slater_qeq`: charge-fix kernels and conservative derivatives; [cutoff and reference conventions](streitz.md) |
 | Bonds | `HarmonicBonds` / `bonds`, `TypedBonds` / `typed_bonds`, `FENEBonds` / `fene_bonds`, `MorseBonds` / `morse_bonds` |
 | Angles | `HarmonicAngles` / `angles`, `TypedAngles` / `typed_angles`, `CosineAngles` / `cosine_angles` |
 | Torsions | `FourierDihedrals` / `dihedrals`, `TypedDihedrals` / `typed_dihedrals`, `OPLSDihedrals` / `opls_dihedrals`, `HarmonicImpropers` / `harmonic_impropers` |
@@ -213,7 +214,7 @@ gradients and diagonal/shear virials. Execution tests cover serial/NumPy
 agreement, mixed species, constrained NVT, and exact checkpoint continuation.
 
 LAMMPS coverage is not complete. Major remaining families include
-COMB reactive models, FFT dipolar solvers, Slater/CTIP charge kernels,
+COMB reactive models, FFT dipolar solvers, CTIP charge kernels,
 extended charge dynamics and long-range charge-equilibration coupling,
 machine-learned
 potentials, additional aspherical particle models, rolling/cohesive contact models, selected-axis and coupled pressure control,

@@ -17,6 +17,8 @@ angles, conjugation, torsion, hydrogen bonds and self-consistent QEq or
 [ACKS2 charges](docs/acks2.md), including neutral fragment dissociation.
 [QTPIE and relative-potential QEq](docs/overlap-charges.md) add Gaussian
 overlaps, uniform relative fields and complete conservative energy derivatives.
+[Streitz-Mintmire and Slater charge models](docs/streitz.md) add ionic
+Slater-density electrostatics and composition with fitted EAM potentials.
 Permanent body dipoles support truncated and [periodic Ewald](docs/dipole-ewald.md)
 forces, torques and pressure work, including mixed charge-dipole interactions.
 These models run within MatterWeave, with no LAMMPS runtime dependency.
