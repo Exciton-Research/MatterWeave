@@ -34,6 +34,8 @@ tables, with conservative cubic interpolation and embedded restart data.
 custom formulas with analytic derivatives and harmonic exterior restraints.
 [Geometric region walls](docs/region-walls.md) provide spherical cavities,
 cylinders, blocks and arbitrary planes with native analytic or user wall laws.
+[Cones, tilted prisms and ellipsoids](docs/region-shapes.md) add exact
+closest-point geometry, cap/apex contacts and complete force/work derivatives.
 [Implemented coverage, numerical conventions, validation, and remaining gaps](docs/native-coverage.md)
 
 Import existing point-particle LAMMPS data files, including charges, masses,

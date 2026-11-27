@@ -9,7 +9,8 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase,skipUnless
 
 from matterweave import (RegionWall,SphereRegion,PlaneRegion,BlockRegion,CylinderRegion,
-                        PlanarWall,ExpressionWall,TabulatedWall,State,Cell,evaluate)
+                        PlanarWall,ExpressionWall,TabulatedWall,State,Cell,evaluate,
+                        ConeRegion,PrismRegion,EllipsoidRegion)
 from matterweave.native import potential_from_spec,potential_spec
 
 try:
@@ -27,7 +28,13 @@ def cases():
         (BlockRegion((3.,6.,3.,6.,3.,6.)),(3.8,5.2,3.7)),
         (BlockRegion((3.,6.,3.,6.,3.,6.),'out'),(6.5,6.4,5.1)),
         (PlaneRegion((3.,3.,3.),(.2,.4,1.)),(4.,4.,3.5)),
-        (PlaneRegion((3.,3.,3.),(.2,.4,1.),'out'),(3.,3.,2.)))
+        (PlaneRegion((3.,3.,3.),(.2,.4,1.),'out'),(3.,3.,2.)),
+        (ConeRegion(center=(4.,4.,4.),radii=(2.,1.),lower=2.,upper=6.),(4.8,4.3,2.7)),
+        (ConeRegion(center=(4.,4.,4.),radii=(2.,1.),lower=2.,upper=6.,side='out'),(5.5,4.2,6.3)),
+        (PrismRegion((3.,6.,3.,6.,3.,6.),(.5,.3,-.2)),(4.,5.,4.)),
+        (PrismRegion((3.,6.,3.,6.,3.,6.),(.5,.3,-.2),'out'),(7.,6.4,5.1)),
+        (EllipsoidRegion((4.,4.,4.),(3.,2.5,2.)),(5.8,4.9,4.7)),
+        (EllipsoidRegion((4.,4.,4.),(3.,2.5,2.),'out'),(7.,5.2,4.8)))
 
 
 class RegionWalls(TestCase):

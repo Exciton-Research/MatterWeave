@@ -3,6 +3,8 @@
 `RegionWall` (`region_wall`) combines a fixed geometric region with a
 native radial wall law. Supported regions are spheres, arbitrary planes,
 axis-aligned blocks and axis-aligned cylinders with optional finite caps.
+[Cones, tilted prisms and ellipsoids](region-shapes.md) add the other
+primitive shapes using the same radial laws and work conventions.
 Each can confine particles on its inside or outside. Analytic,
 [tabulated](tabulated-walls.md) and [expression](expression-walls.md) wall
 energies are evaluated at the surface distance, with analytic Cartesian
@@ -103,7 +105,7 @@ Continuation does not need the original files. Nested table files and
 Gaussian charge exponent files now join the CLI's protected input paths,
 so a checkpoint output cannot overwrite these potential inputs.
 
-Open faces, cones, prisms, ellipsoidal regions, Boolean unions/intersections,
+Open faces and Boolean unions/intersections,
 moving/rotating regions and reflective boundaries are not yet implemented
 by these classes.
 

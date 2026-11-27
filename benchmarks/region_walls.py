@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from matterweave import (RegionWall,SphereRegion,CylinderRegion,PlaneRegion,BlockRegion,
-                        PlanarWall,State,Cell,NoseHoover,AxisNPT,LennardJones)
+                        PlanarWall,State,Cell,NoseHoover,AxisNPT,LennardJones,
+                        ConeRegion,PrismRegion,EllipsoidRegion)
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import save_checkpoint,restart
 from benchmarks.native_physics import reference
@@ -46,6 +47,13 @@ def source_region(region):
         shape = 'plane '+' '.join(map(str,(*region.origin,*region.normal)))
     elif type(region) is BlockRegion:
         shape = 'block '+' '.join(map(str,region.bounds))
+    elif type(region) is PrismRegion:
+        shape = 'prism '+' '.join(map(str,(*region.bounds,*region.tilts)))
+    elif type(region) is EllipsoidRegion:
+        shape = 'ellipsoid '+' '.join(map(str,(*region.center,*region.semiaxes)))
+    elif type(region) is ConeRegion:
+        center = [a for i,a in enumerate(region.center) if i != 'xyz'.index(region.axis)]
+        shape = 'cone '+region.axis+' '+' '.join(map(str,(*center,*region.radii,region.lower,region.upper)))
     else:
         center = [a for i,a in enumerate(region.center) if i != 'xyz'.index(region.axis)]
         shape = 'cylinder '+region.axis+' '+' '.join(map(str,(*center,region.radius)))+' '+\
@@ -60,7 +68,7 @@ def bare_colloid(r,radius,epsilon,sigma):
     return repulsion-attraction,attraction
 
 
-def compare(name,region,point,method,lmp,out,steps=0,bath='nve',selected=False,translated=False):
+def compare(name,region,point,method,lmp,out,steps=0,bath='nve',selected=False,translated=False,diagnostic=False):
     colloid = method == 'colloid'
     x = np.array(point)+np.random.default_rng(843).uniform(-.025,.025,(5,3))
     if translated:
@@ -100,7 +108,7 @@ def compare(name,region,point,method,lmp,out,steps=0,bath='nve',selected=False,t
         raw_energy = max(raw_energy,abs(f.potential_energy-energy))
         raw_force = max(raw_force,float(np.max(abs(f.forces-force))))
         raw_pressure = max(raw_pressure,float(np.max(abs(np.array(f.pressure_tensor)-pressure))))
-        if colloid:
+        if colloid and not diagnostic:
             # Source region/colloid uses the opposite force, a positive
             # attractive energy term and a radius-independent cutoff offset.
             # Static-only comparison: zero kinetic tensor, so pressure flips.
@@ -117,10 +125,27 @@ def compare(name,region,point,method,lmp,out,steps=0,bath='nve',selected=False,t
                         _,attraction = bare_colloid(distance,float(radii[i]),wall.epsilon,wall.sigma)
                         correction.append(offset-cutoff_energy-2*attraction)
             energy += fsum(correction)
+        if type(region) is ConeRegion and region.axis == 'y' and region.side == 'in':
+            # Source interior y-cone caps put their force/displacement on z.
+            # Use static cap comparisons; midpoint trajectories have no cap
+            # inside cutoff. Preserve raw results before this correction.
+            force = np.array(force,copy=True)
+            for i,position in enumerate(f.positions):
+                if selected and i not in (0,2,4):
+                    continue
+                coordinate = float(position[1])%float(box[1])
+                for end,sign in ((region.lower,1.),(region.upper,-1.)):
+                    distance = sign*(coordinate-end)
+                    if distance < wall.cutoff:
+                        _,radial = wall.energy_force(distance,radius=float(radii[i]) if colloid else None)
+                        force[i,1] += sign*radial
+                        force[i,2] -= sign*radial
+                        pressure[1] += distance*radial/np.prod(box)
+                        pressure[2] -= distance*radial/np.prod(box)
         maximum = np.maximum(maximum,[np.max(abs(f.positions-snapshot[:,1:4])),np.max(abs(f.velocities-snapshot[:,4:7])),
             np.max(abs(f.forces-force)),abs(f.potential_energy-energy),abs(f.kinetic_energy-row[2]),
             np.max(abs(np.array(f.pressure_tensor)-pressure)),np.max(abs(f.settings.box-box))])
-    if max(maximum) > 1e-10:
+    if max(maximum) > 1e-10 and not diagnostic:
         raise AssertionError((name,maximum))
     exact = None
     if steps:
@@ -137,6 +162,8 @@ def compare(name,region,point,method,lmp,out,steps=0,bath='nve',selected=False,t
         raw_energy_difference=raw_energy,raw_force_difference=raw_force,raw_pressure_difference=raw_pressure,
         **{key:float(value) for key,value in zip(('max_position','max_velocity','max_force_corrected','max_energy_corrected',
                     'max_kinetic_energy','max_pressure_corrected','max_cell'),maximum)})
+    if diagnostic:
+        result['reference_diagnostic'] = 'The source zero-radius cone cap divides by zero in point_on_line_segment, then drops the NaN contact. No corrections are applied to this omitted-contact comparison.'
     print(json.dumps(result),flush=True)
     return result
 

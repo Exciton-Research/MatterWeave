@@ -4,29 +4,7 @@ from dataclasses import dataclass,field,fields
 from math import fsum,hypot
 
 from .interactions import _number
-
-
-def _vector(value,name):
-    result = tuple(value)
-    if len(result) != 3:
-        raise ValueError(name+' needs three Cartesian components')
-    for v in result:
-        _number(v,name)
-    return tuple(map(float,result))
-
-
-def _side(side):
-    if side not in ('in','out'):
-        raise ValueError('region side must be in or out')
-
-
-def _outside():
-    raise ValueError('particle is on or outside the allowed region surface')
-
-
-def _direction(delta):
-    distance = hypot(*delta)
-    return distance,tuple(v/distance for v in delta) if distance else None
+from .region_geometry import _vector,_side,_outside,_direction,_bounds
 
 
 @dataclass(frozen=True)
@@ -87,14 +65,7 @@ class BlockRegion:
 
     def __post_init__(self):
         _side(self.side)
-        bounds = tuple(self.bounds)
-        if len(bounds) != 6:
-            raise ValueError('block bounds need xlo,xhi,ylo,yhi,zlo,zhi')
-        for v in bounds:
-            _number(v,'block bound')
-        if any(a >= b for a,b in zip(bounds[::2],bounds[1::2])):
-            raise ValueError('block lower bounds must be below upper bounds')
-        object.__setattr__(self,'bounds',tuple(map(float,bounds)))
+        object.__setattr__(self,'bounds',_bounds(self.bounds))
 
     def contacts(self,point):
         point = _vector(point,'region contact point')
@@ -162,7 +133,10 @@ class CylinderRegion:
         return ((distance,normal),)
 
 
-REGIONS = dict(sphere=SphereRegion,plane=PlaneRegion,block=BlockRegion,cylinder=CylinderRegion)
+from .region_shapes import ConeRegion,PrismRegion,EllipsoidRegion
+
+REGIONS = dict(sphere=SphereRegion,plane=PlaneRegion,block=BlockRegion,cylinder=CylinderRegion,
+               cone=ConeRegion,prism=PrismRegion,ellipsoid=EllipsoidRegion)
 
 
 def region_spec(region):
@@ -174,7 +148,7 @@ def region_spec(region):
 
 def region_from_spec(spec):
     if not isinstance(spec,dict) or spec.get('shape') not in REGIONS:
-        raise ValueError('region needs shape sphere, plane, block or cylinder')
+        raise ValueError('region needs shape '+', '.join(REGIONS))
     options = dict(spec)
     shape = options.pop('shape')
     try:

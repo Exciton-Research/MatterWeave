@@ -425,7 +425,7 @@ face, position, selection and virial options. Outside restraints allow
 signed inward distances and exert no force on the interior side.
 [Formula syntax, outside bands and reference differences](expression-walls.md).
 
-`region_wall` combines a `region` object (`shape` sphere/plane/block/cylinder)
+`region_wall` combines a `region` object (`shape` sphere/plane/block/cylinder/cone/prism/ellipsoid)
 and a nested radial `wall` specification (planar/table/expression style).
 Set `particles` and `virial_mode` on the outer object. Regions are fixed;
 interior multiface contacts and exterior edges/corners are supported.

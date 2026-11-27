@@ -73,7 +73,7 @@ class RegionWall(_VirialPotential):
                     energy,radial = self.wall.energy_force(distance,radius=radius)
                     if normal is None:
                         if radial != 0.:
-                            raise ValueError('active region surface normal is undefined at sphere center or cylinder axis')
+                            raise ValueError('active region surface normal is undefined at a symmetry or medial point')
                         normal = (0.,0.,0.)
                     force = tuple(radial*a for a in normal)
                     contributions.append(force)
