@@ -449,6 +449,13 @@ with zero continuous wall energy/force/virial. Controlled normals must
 be nonperiodic. Hard reflection requires dynamics without RATTLE.
 [Face order, repeated crossings and pressure conventions](reflection.md).
 
+`thermal_walls` uses the same face/position pairs, with `temperature`, a
+positive integer `seed`, `method` diffusive/maxwell/cll, tangential
+`velocity` and `accommodation` (scalar, or three Cartesian CLL values).
+Only single-pass collision backtracking is supported. Parameters and
+the absolute step preserve future random collisions after restart.
+[Conditional laws, coefficient ranges and source differences](thermal-walls.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

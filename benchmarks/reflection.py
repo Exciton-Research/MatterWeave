@@ -9,10 +9,22 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from matterweave import ReflectingWalls,State,Cell,Morse,LennardJones,NoseHoover,AxisNPT,UniformField
+from matterweave import ReflectingWalls,ThermalWalls,State,Cell,Morse,LennardJones,NoseHoover,AxisNPT,UniformField
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import save_checkpoint,restart
 from benchmarks.native_physics import reference
+
+
+def source_boundary(p,group='all'):
+    if type(p) is not ThermalWalls:
+        return f'fix reflection {group} wall/reflect '+' '.join(f'{face} {position:.17g}' for face,position in p.walls)+' units box'
+    method = 'ccl' if p.method == 'cll' else p.method
+    params = f'{p.temperature:.17g} '+' '.join(f'{v:.17g}' for v in p.velocity)
+    if p.method != 'diffusive':
+        accom = p.accommodation if p.method == 'cll' else (p.accommodation,)
+        params += ' '+' '.join(f'{v:.17g}' for v in accom)
+    return f'fix reflection {group} wall/reflect/stochastic {method} {p.seed} '+\
+           ' '.join(f'{face} {position:.17g} {params}' for face,position in p.walls)+' units box'
 
 
 def configuration(face,mode='single',selected=False):
@@ -49,7 +61,7 @@ def compare(name,state,p,lmp,out,bath='nve',steps=6,fluid=False):
     if p.particles is not None:
         group = 'selected'
         commands += ['group selected id '+' '.join(str(i+1) for i in p.particles)]
-    commands += [f'fix reflection {group} wall/reflect '+' '.join(f'{face} {position:.17g}' for face,position in p.walls)+' units box']
+    commands += [source_boundary(p,group)]
     fixes = []
     if bath == 'nvt':
         fixes = ['unfix integrate','fix integrate all nvt temp .2 .2 .2 tchain 1','fix_modify integrate temp full']

@@ -106,6 +106,7 @@ primitive splitting energy behavior.
 The local manual `doc/src/fix_wall_reflect.rst` and implementation
 `src/fix_wall_reflect.cpp` were consulted at revision
 `06428256f980b63d014d81b9ad973a6141976a1b` (13 Nov 2026).
-Moving hard planes, stochastic/thermal reflection and curved hard
+Diffuse, Maxwell and CLL reflection are available through
+[ThermalWalls](thermal-walls.md). Moving hard planes and curved hard
 reflection remain separate work; moving soft region walls are already
 available through [MovingRegion](moving-regions.md).

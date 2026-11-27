@@ -1,0 +1,1746 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "distributions": [
+    {
+      "method": "diffusive",
+      "face": "zlo",
+      "temperature": 1.4,
+      "velocity": [
+        0.25,
+        -0.15,
+        0.0
+      ],
+      "accommodation": 1.0,
+      "particles": 30000,
+      "max_standard_errors": 1.9370451532013881,
+      "groups": [
+        {
+          "type": 1,
+          "mass": 1.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.25,
+            -0.15,
+            null
+          ],
+          "expected_second_moment": [
+            1.4625,
+            1.4224999999999999,
+            2.8
+          ],
+          "native": {
+            "mean": [
+              0.2498014524051477,
+              -0.13555863884600952,
+              1.4764704423532586
+            ],
+            "second_moment": [
+              1.4773361110479144,
+              1.4225446543824891,
+              2.7874243360285518
+            ],
+            "max_standard_errors": 1.220517782336617
+          },
+          "source": {
+            "mean": [
+              0.25158727278089843,
+              -0.15656094008079174,
+              1.486522731512621
+            ],
+            "second_moment": [
+              1.4609584026979519,
+              1.4178730511700728,
+              2.8077722597827304
+            ],
+            "max_standard_errors": 0.5545006424300004
+          }
+        },
+        {
+          "type": 2,
+          "mass": 2.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.25,
+            -0.15,
+            null
+          ],
+          "expected_second_moment": [
+            0.7625,
+            0.7224999999999999,
+            1.4
+          ],
+          "native": {
+            "mean": [
+              0.24971655863533557,
+              -0.15793785764134605,
+              1.0443546693783547
+            ],
+            "second_moment": [
+              0.7679110174300074,
+              0.7422825329883188,
+              1.3872602988596276
+            ],
+            "max_standard_errors": 1.9370451532013881
+          },
+          "source": {
+            "mean": [
+              0.24288271906764922,
+              -0.15329244098233116,
+              1.0429102696983592
+            ],
+            "second_moment": [
+              0.7653418278112204,
+              0.7230599067578016,
+              1.3891135821225558
+            ],
+            "max_standard_errors": 0.8506777791015825
+          }
+        },
+        {
+          "type": 3,
+          "mass": 4.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.25,
+            -0.15,
+            null
+          ],
+          "expected_second_moment": [
+            0.4125,
+            0.3725,
+            0.7
+          ],
+          "native": {
+            "mean": [
+              0.24426197358278842,
+              -0.14845364257467644,
+              0.7393783999730993
+            ],
+            "second_moment": [
+              0.41457901425034815,
+              0.3725133564892052,
+              0.6968756132726945
+            ],
+            "max_standard_errors": 0.9699034880501983
+          },
+          "source": {
+            "mean": [
+              0.2421063494309952,
+              -0.14828773748857169,
+              0.74465723009221
+            ],
+            "second_moment": [
+              0.41023795145786024,
+              0.36721116726099234,
+              0.7077454023313344
+            ],
+            "max_standard_errors": 1.3342704727469148
+          }
+        }
+      ],
+      "convention": "Independent random streams: compare conditional moments with analytic standard errors, not seed-matched trajectories."
+    },
+    {
+      "method": "maxwell",
+      "face": "zlo",
+      "temperature": 1.4,
+      "velocity": [
+        0.25,
+        -0.15,
+        0.0
+      ],
+      "accommodation": 0.35,
+      "particles": 30000,
+      "max_standard_errors": 2.360711567440233,
+      "groups": [
+        {
+          "type": 1,
+          "mass": 1.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.44500000000000006,
+            -0.27999999999999997,
+            null
+          ],
+          "expected_second_moment": [
+            0.7085,
+            0.5774999999999999,
+            1.916
+          ],
+          "native": {
+            "mean": [
+              0.44567013231947966,
+              -0.27720793030328766,
+              1.2998490024455802
+            ],
+            "second_moment": [
+              0.7073808208315149,
+              0.574986106466745,
+              1.9083721898269916
+            ],
+            "max_standard_errors": 0.4287734043748869
+          },
+          "source": {
+            "mean": [
+              0.4557721243824897,
+              -0.2818766400054304,
+              1.2960435051157477
+            ],
+            "second_moment": [
+              0.6939150700704537,
+              0.5758806922005925,
+              1.9035037877251892
+            ],
+            "max_standard_errors": 1.5076971730739708
+          }
+        },
+        {
+          "type": 2,
+          "mass": 2.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.44500000000000006,
+            -0.27999999999999997,
+            null
+          ],
+          "expected_second_moment": [
+            0.4635,
+            0.33249999999999996,
+            1.426
+          ],
+          "native": {
+            "mean": [
+              0.44012690225237566,
+              -0.2732627010102995,
+              1.1450652004789175
+            ],
+            "second_moment": [
+              0.4606533727080923,
+              0.33545988005133526,
+              1.4252198748168294
+            ],
+            "max_standard_errors": 1.3365447012922946
+          },
+          "source": {
+            "mean": [
+              0.44060957314993493,
+              -0.27737624272090106,
+              1.1409999889644684
+            ],
+            "second_moment": [
+              0.4631860186752836,
+              0.3403160161903839,
+              1.413287265896241
+            ],
+            "max_standard_errors": 1.53448170617317
+          }
+        },
+        {
+          "type": 3,
+          "mass": 4.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.44500000000000006,
+            -0.27999999999999997,
+            null
+          ],
+          "expected_second_moment": [
+            0.341,
+            0.20999999999999996,
+            1.1809999999999998
+          ],
+          "native": {
+            "mean": [
+              0.44691317892303467,
+              -0.2773764274374174,
+              1.0421955299060228
+            ],
+            "second_moment": [
+              0.3445593857608629,
+              0.20742690466101377,
+              1.1843881522177944
+            ],
+            "max_standard_errors": 1.0312609884117843
+          },
+          "source": {
+            "mean": [
+              0.443566584086705,
+              -0.28361603380512895,
+              1.0473823641358735
+            ],
+            "second_moment": [
+              0.34017436825689784,
+              0.20995602246952694,
+              1.193845373325616
+            ],
+            "max_standard_errors": 2.360711567440233
+          }
+        }
+      ],
+      "convention": "Independent random streams: compare conditional moments with analytic standard errors, not seed-matched trajectories."
+    },
+    {
+      "method": "cll",
+      "face": "zlo",
+      "temperature": 1.4,
+      "velocity": [
+        0.25,
+        -0.15,
+        0.0
+      ],
+      "accommodation": [
+        0.2,
+        0.6,
+        0.8
+      ],
+      "particles": 30000,
+      "max_standard_errors": 1.9887111259132135,
+      "groups": [
+        {
+          "type": 1,
+          "mass": 1.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.49000000000000005,
+            -0.22999999999999998,
+            null
+          ],
+          "expected_second_moment": [
+            0.7441,
+            1.2288999999999999,
+            2.5279999999999996
+          ],
+          "native": {
+            "mean": [
+              0.4898808714430861,
+              -0.2167642738747292,
+              1.4075001394456086
+            ],
+            "second_moment": [
+              0.7493599925585515,
+              1.2264882986744738,
+              2.523014518024545
+            ],
+            "max_standard_errors": 1.2205177823365743
+          },
+          "source": {
+            "mean": [
+              0.49232921563008814,
+              -0.23192650715323113,
+              1.4024137673392754
+            ],
+            "second_moment": [
+              0.7542627127171876,
+              1.2418934874742953,
+              2.504091925581006
+            ],
+            "max_standard_errors": 1.0203230610738818
+          }
+        },
+        {
+          "type": 2,
+          "mass": 2.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.49000000000000005,
+            -0.22999999999999998,
+            null
+          ],
+          "expected_second_moment": [
+            0.49210000000000004,
+            0.6408999999999999,
+            1.408
+          ],
+          "native": {
+            "mean": [
+              0.4898299351812004,
+              -0.23727516669945112,
+              1.0460508335277998
+            ],
+            "second_moment": [
+              0.4939323221980233,
+              0.6588635642663168,
+              1.388872977396403
+            ],
+            "max_standard_errors": 1.9887111259132135
+          },
+          "source": {
+            "mean": [
+              0.4873664840907637,
+              -0.22501263620301243,
+              1.058005711272137
+            ],
+            "second_moment": [
+              0.4879214304195358,
+              0.6547039235485455,
+              1.4134173392272693
+            ],
+            "max_standard_errors": 1.5282054237823337
+          }
+        },
+        {
+          "type": 3,
+          "mass": 4.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.49000000000000005,
+            -0.22999999999999998,
+            null
+          ],
+          "expected_second_moment": [
+            0.36610000000000004,
+            0.3469,
+            0.8479999999999999
+          ],
+          "native": {
+            "mean": [
+              0.48655718414967286,
+              -0.2285827400093989,
+              0.8185311140485697
+            ],
+            "second_moment": [
+              0.3645073303519026,
+              0.34664896192643535,
+              0.836529849566514
+            ],
+            "max_standard_errors": 1.4380895637673927
+          },
+          "source": {
+            "mean": [
+              0.48913581526867284,
+              -0.22846499000725048,
+              0.8214975715179211
+            ],
+            "second_moment": [
+              0.3660550784998765,
+              0.3439306493214893,
+              0.8445526201138267
+            ],
+            "max_standard_errors": 0.6124229154277647
+          }
+        }
+      ],
+      "convention": "Independent random streams: compare conditional moments with analytic standard errors, not seed-matched trajectories."
+    },
+    {
+      "method": "cll",
+      "face": "zlo",
+      "temperature": 1.4,
+      "velocity": [
+        0.25,
+        -0.15,
+        0.0
+      ],
+      "accommodation": [
+        1.5,
+        1.7,
+        0.8
+      ],
+      "particles": 30000,
+      "max_standard_errors": 1.9199663852903557,
+      "groups": [
+        {
+          "type": 1,
+          "mass": 1.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.09999999999999998,
+            -0.010000000000000037,
+            null
+          ],
+          "expected_second_moment": [
+            1.0599999999999998,
+            0.7141,
+            2.5279999999999996
+          ],
+          "native": {
+            "mean": [
+              0.09982805273899642,
+              0.0003131947091960316,
+              1.4075001394456086
+            ],
+            "second_moment": [
+              1.0711671491818078,
+              0.7161260380974445,
+              2.523014518024545
+            ],
+            "max_standard_errors": 1.2205177823366018
+          },
+          "source": {
+            "mean": [
+              0.10336193317757736,
+              -0.011501122280099616,
+              1.4024137673392754
+            ],
+            "second_moment": [
+              1.0770892228848952,
+              0.7214808796286271,
+              2.504091925581006
+            ],
+            "max_standard_errors": 1.140041807042711
+          }
+        },
+        {
+          "type": 2,
+          "mass": 2.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.09999999999999998,
+            -0.010000000000000037,
+            null
+          ],
+          "expected_second_moment": [
+            0.5349999999999999,
+            0.3571,
+            1.408
+          ],
+          "native": {
+            "mean": [
+              0.09975453257771671,
+              -0.015668764222163928,
+              1.0460508335277998
+            ],
+            "second_moment": [
+              0.5391154600997928,
+              0.3660879748893582,
+              1.388872977396403
+            ],
+            "max_standard_errors": 1.7797418769513775
+          },
+          "source": {
+            "mean": [
+              0.0961988472022157,
+              -0.006113877437693402,
+              1.058005711272137
+            ],
+            "second_moment": [
+              0.530911177795839,
+              0.3667961305922415,
+              1.4134173392272693
+            ],
+            "max_standard_errors": 1.9199663852903557
+          }
+        },
+        {
+          "type": 3,
+          "mass": 4.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.09999999999999998,
+            -0.010000000000000037,
+            null
+          ],
+          "expected_second_moment": [
+            0.27249999999999996,
+            0.17859999999999998,
+            0.8479999999999999
+          ],
+          "native": {
+            "mean": [
+              0.09503072335510879,
+              -0.008895679912210654,
+              0.8185311140485697
+            ],
+            "second_moment": [
+              0.2752171652652357,
+              0.17882131809381255,
+              0.836529849566514
+            ],
+            "max_standard_errors": 1.4380895637673927
+          },
+          "source": {
+            "mean": [
+              0.09875265678184832,
+              -0.008803929849715158,
+              0.8214975715179211
+            ],
+            "second_moment": [
+              0.2739213220575726,
+              0.1772019649044451,
+              0.8445526201138267
+            ],
+            "max_standard_errors": 0.5535051799329869
+          }
+        }
+      ],
+      "convention": "Independent random streams: compare conditional moments with analytic standard errors, not seed-matched trajectories."
+    },
+    {
+      "method": "diffusive",
+      "face": "zhi",
+      "temperature": 1.4,
+      "velocity": [
+        0.25,
+        -0.15,
+        0.0
+      ],
+      "accommodation": 1.0,
+      "particles": 30000,
+      "max_standard_errors": 1.3342704727469148,
+      "groups": [
+        {
+          "type": 1,
+          "mass": 1.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.25,
+            -0.15,
+            null
+          ],
+          "expected_second_moment": [
+            1.4625,
+            1.4224999999999999,
+            2.8
+          ],
+          "native": {
+            "mean": [
+              0.251153977645511,
+              -0.16226402050967795,
+              -1.4915505246637681
+            ],
+            "second_moment": [
+              1.4557550206018857,
+              1.4157822816965866,
+              2.821393786277434
+            ],
+            "max_standard_errors": 1.0364989113832113
+          },
+          "source": {
+            "mean": [
+              0.25158727278089843,
+              -0.15656094008079174,
+              -1.486522731512621
+            ],
+            "second_moment": [
+              1.4609584026979519,
+              1.4178730511700728,
+              2.8077722597827304
+            ],
+            "max_standard_errors": 0.5545006424300004
+          }
+        },
+        {
+          "type": 2,
+          "mass": 2.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.25,
+            -0.15,
+            null
+          ],
+          "expected_second_moment": [
+            0.7625,
+            0.7224999999999999,
+            1.4
+          ],
+          "native": {
+            "mean": [
+              0.2459483025109218,
+              -0.16046268618804269,
+              -1.0522755098650431
+            ],
+            "second_moment": [
+              0.7656143021518352,
+              0.7253586050246449,
+              1.4071624919269414
+            ],
+            "max_standard_errors": 1.2505301862436435
+          },
+          "source": {
+            "mean": [
+              0.24288271906764922,
+              -0.15329244098233116,
+              -1.0429102696983592
+            ],
+            "second_moment": [
+              0.7653418278112204,
+              0.7230599067578016,
+              1.3891135821225558
+            ],
+            "max_standard_errors": 0.8506777791015825
+          }
+        },
+        {
+          "type": 3,
+          "mass": 4.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.25,
+            -0.15,
+            null
+          ],
+          "expected_second_moment": [
+            0.4125,
+            0.3725,
+            0.7
+          ],
+          "native": {
+            "mean": [
+              0.2535400563540717,
+              -0.1516395014639927,
+              -0.748048073364065
+            ],
+            "second_moment": [
+              0.40589841650507846,
+              0.37675042385453106,
+              0.7090026121939879
+            ],
+            "max_standard_errors": 1.2860874562839861
+          },
+          "source": {
+            "mean": [
+              0.2421063494309952,
+              -0.14828773748857169,
+              -0.74465723009221
+            ],
+            "second_moment": [
+              0.41023795145786024,
+              0.36721116726099234,
+              0.7077454023313344
+            ],
+            "max_standard_errors": 1.3342704727469148
+          }
+        }
+      ],
+      "convention": "Independent random streams: compare conditional moments with analytic standard errors, not seed-matched trajectories."
+    },
+    {
+      "method": "maxwell",
+      "face": "zhi",
+      "temperature": 1.4,
+      "velocity": [
+        0.25,
+        -0.15,
+        0.0
+      ],
+      "accommodation": 0.35,
+      "particles": 30000,
+      "max_standard_errors": 2.360711567440233,
+      "groups": [
+        {
+          "type": 1,
+          "mass": 1.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.44500000000000006,
+            -0.27999999999999997,
+            null
+          ],
+          "expected_second_moment": [
+            0.7085,
+            0.5774999999999999,
+            1.916
+          ],
+          "native": {
+            "mean": [
+              0.4325921860328991,
+              -0.27142445929902065,
+              -1.3028734981550507
+            ],
+            "second_moment": [
+              0.7030395665639824,
+              0.5617538638819864,
+              1.930226778331443
+            ],
+            "max_standard_errors": 1.7366329405400185
+          },
+          "source": {
+            "mean": [
+              0.4557721243824897,
+              -0.2818766400054304,
+              -1.2960435051157477
+            ],
+            "second_moment": [
+              0.6939150700704537,
+              0.5758806922005925,
+              1.9035037877251892
+            ],
+            "max_standard_errors": 1.5076971730739708
+          }
+        },
+        {
+          "type": 2,
+          "mass": 2.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.44500000000000006,
+            -0.27999999999999997,
+            null
+          ],
+          "expected_second_moment": [
+            0.4635,
+            0.33249999999999996,
+            1.426
+          ],
+          "native": {
+            "mean": [
+              0.44656940105247567,
+              -0.2841636513926121,
+              -1.144854640981685
+            ],
+            "second_moment": [
+              0.4640278281639072,
+              0.3287745314592235,
+              1.4229309896779407
+            ],
+            "max_standard_errors": 0.8259847477945238
+          },
+          "source": {
+            "mean": [
+              0.44060957314993493,
+              -0.27737624272090106,
+              -1.1409999889644684
+            ],
+            "second_moment": [
+              0.4631860186752836,
+              0.3403160161903839,
+              1.413287265896241
+            ],
+            "max_standard_errors": 1.53448170617317
+          }
+        },
+        {
+          "type": 3,
+          "mass": 4.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.44500000000000006,
+            -0.27999999999999997,
+            null
+          ],
+          "expected_second_moment": [
+            0.341,
+            0.20999999999999996,
+            1.1809999999999998
+          ],
+          "native": {
+            "mean": [
+              0.43973982274163065,
+              -0.27708942551666765,
+              -1.0369386918574612
+            ],
+            "second_moment": [
+              0.3350010712932531,
+              0.21086901823063225,
+              1.1769483957934268
+            ],
+            "max_standard_errors": 1.738069870244088
+          },
+          "source": {
+            "mean": [
+              0.443566584086705,
+              -0.28361603380512895,
+              -1.0473823641358735
+            ],
+            "second_moment": [
+              0.34017436825689784,
+              0.20995602246952694,
+              1.193845373325616
+            ],
+            "max_standard_errors": 2.360711567440233
+          }
+        }
+      ],
+      "convention": "Independent random streams: compare conditional moments with analytic standard errors, not seed-matched trajectories."
+    },
+    {
+      "method": "cll",
+      "face": "zhi",
+      "temperature": 1.4,
+      "velocity": [
+        0.25,
+        -0.15,
+        0.0
+      ],
+      "accommodation": [
+        0.2,
+        0.6,
+        0.8
+      ],
+      "particles": 30000,
+      "max_standard_errors": 1.8563681008774713,
+      "groups": [
+        {
+          "type": 1,
+          "mass": 1.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.49000000000000005,
+            -0.22999999999999998,
+            null
+          ],
+          "expected_second_moment": [
+            0.7441,
+            1.2288999999999999,
+            2.5279999999999996
+          ],
+          "native": {
+            "mean": [
+              0.49069238658730663,
+              -0.24124016046201863,
+              -1.4136534807788073
+            ],
+            "second_moment": [
+              0.742142630296044,
+              1.2253370572692155,
+              2.5337638686643946
+            ],
+            "max_standard_errors": 1.0364989113832686
+          },
+          "source": {
+            "mean": [
+              0.49232921563008814,
+              -0.23192650715323113,
+              -1.4024137673392754
+            ],
+            "second_moment": [
+              0.7542627127171876,
+              1.2418934874742953,
+              2.504091925581006
+            ],
+            "max_standard_errors": 1.0203230610738818
+          }
+        },
+        {
+          "type": 2,
+          "mass": 2.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.49000000000000005,
+            -0.22999999999999998,
+            null
+          ],
+          "expected_second_moment": [
+            0.49210000000000004,
+            0.6408999999999999,
+            1.408
+          ],
+          "native": {
+            "mean": [
+              0.4875689815065544,
+              -0.23958921028585295,
+              -1.0600881127398538
+            ],
+            "second_moment": [
+              0.4915680561991212,
+              0.6450756680328078,
+              1.4265513868242097
+            ],
+            "max_standard_errors": 1.3460290902237442
+          },
+          "source": {
+            "mean": [
+              0.4873664840907637,
+              -0.22501263620301243,
+              -1.058005711272137
+            ],
+            "second_moment": [
+              0.4879214304195358,
+              0.6547039235485455,
+              1.4134173392272693
+            ],
+            "max_standard_errors": 1.5282054237823337
+          }
+        },
+        {
+          "type": 3,
+          "mass": 4.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.49000000000000005,
+            -0.22999999999999998,
+            null
+          ],
+          "expected_second_moment": [
+            0.36610000000000004,
+            0.3469,
+            0.8479999999999999
+          ],
+          "native": {
+            "mean": [
+              0.49212403381244485,
+              -0.23150262791214976,
+              -0.8302895717631824
+            ],
+            "second_moment": [
+              0.36516777293429065,
+              0.35074841050846645,
+              0.8628063249421042
+            ],
+            "max_standard_errors": 1.8563681008774713
+          },
+          "source": {
+            "mean": [
+              0.48913581526867284,
+              -0.22846499000725048,
+              -0.8214975715179211
+            ],
+            "second_moment": [
+              0.3660550784998765,
+              0.3439306493214893,
+              0.8445526201138267
+            ],
+            "max_standard_errors": 0.6124229154277647
+          }
+        }
+      ],
+      "convention": "Independent random streams: compare conditional moments with analytic standard errors, not seed-matched trajectories."
+    },
+    {
+      "method": "cll",
+      "face": "zhi",
+      "temperature": 1.4,
+      "velocity": [
+        0.25,
+        -0.15,
+        0.0
+      ],
+      "accommodation": [
+        1.5,
+        1.7,
+        0.8
+      ],
+      "particles": 30000,
+      "max_standard_errors": 1.9199663852903557,
+      "groups": [
+        {
+          "type": 1,
+          "mass": 1.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.09999999999999998,
+            -0.010000000000000037,
+            null
+          ],
+          "expected_second_moment": [
+            1.0599999999999998,
+            0.7141,
+            2.5279999999999996
+          ],
+          "native": {
+            "mean": [
+              0.10099937395641122,
+              -0.018758262471605062,
+              -1.4136534807788073
+            ],
+            "second_moment": [
+              1.0547083986256307,
+              0.7089727337767088,
+              2.5337638686643946
+            ],
+            "max_standard_errors": 1.0364989113832532
+          },
+          "source": {
+            "mean": [
+              0.10336193317757736,
+              -0.011501122280099616,
+              -1.4024137673392754
+            ],
+            "second_moment": [
+              1.0770892228848952,
+              0.7214808796286271,
+              2.504091925581006
+            ],
+            "max_standard_errors": 1.140041807042711
+          }
+        },
+        {
+          "type": 2,
+          "mass": 2.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.09999999999999998,
+            -0.010000000000000037,
+            null
+          ],
+          "expected_second_moment": [
+            0.5349999999999999,
+            0.3571,
+            1.408
+          ],
+          "native": {
+            "mean": [
+              0.09649112704600916,
+              -0.017471852458220992,
+              -1.0600881127398538
+            ],
+            "second_moment": [
+              0.5381533385814823,
+              0.3571065346249635,
+              1.4265513868242097
+            ],
+            "max_standard_errors": 1.3460290902237442
+          },
+          "source": {
+            "mean": [
+              0.0961988472022157,
+              -0.006113877437693402,
+              -1.058005711272137
+            ],
+            "second_moment": [
+              0.530911177795839,
+              0.3667961305922415,
+              1.4134173392272693
+            ],
+            "max_standard_errors": 1.9199663852903557
+          }
+        },
+        {
+          "type": 3,
+          "mass": 4.0,
+          "count": 10000,
+          "expected_tangential_mean": [
+            0.09999999999999998,
+            -0.010000000000000037,
+            null
+          ],
+          "expected_second_moment": [
+            0.27249999999999996,
+            0.17859999999999998,
+            0.8479999999999999
+          ],
+          "native": {
+            "mean": [
+              0.10306577873345447,
+              -0.011170838236359656,
+              -0.8302895717631824
+            ],
+            "second_moment": [
+              0.26683444699272174,
+              0.18054028920654647,
+              0.8628063249421042
+            ],
+            "max_standard_errors": 1.8563681008774713
+          },
+          "source": {
+            "mean": [
+              0.09875265678184832,
+              -0.008803929849715158,
+              -0.8214975715179211
+            ],
+            "second_moment": [
+              0.2739213220575726,
+              0.1772019649044451,
+              0.8445526201138267
+            ],
+            "max_standard_errors": 0.5535051799329869
+          }
+        }
+      ],
+      "convention": "Independent random streams: compare conditional moments with analytic standard errors, not seed-matched trajectories."
+    }
+  ],
+  "deterministic_trajectories": [
+    {
+      "case": "xlo-maxwell-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.326672684688674e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 4.70950318673391e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xlo-maxwell-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.1335377081422848e-12,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 1.6653345369377348e-16,
+      "max_kinetic_energy": 1.2334716581463567e-12,
+      "max_pressure": 2.5091148776745786e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xlo-cll-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.326672684688674e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 4.70950318673391e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xlo-cll-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.1335377081422848e-12,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 1.6653345369377348e-16,
+      "max_kinetic_energy": 1.2334716581463567e-12,
+      "max_pressure": 2.5091148776745786e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xlo-cll-retro-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 9.020562075079397e-17,
+      "max_energy": 1.6653345369377348e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 4.70950318673391e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xlo-cll-retro-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.1336487304447473e-12,
+      "max_force": 1.5008343858338453e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.2330275689365067e-12,
+      "max_pressure": 2.5094401383263243e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xhi-maxwell-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.326672684688674e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 6.369687763352339e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xhi-maxwell-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.1335377081422848e-12,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 1.6653345369377348e-16,
+      "max_kinetic_energy": 1.2334716581463567e-12,
+      "max_pressure": 2.5091148776745786e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xhi-cll-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.326672684688674e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 6.369687763352339e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xhi-cll-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.1335377081422848e-12,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 1.6653345369377348e-16,
+      "max_kinetic_energy": 1.2334716581463567e-12,
+      "max_pressure": 2.5091148776745786e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xhi-cll-retro-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 1.1102230246251565e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 6.369687763352339e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "xhi-cll-retro-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.1336487304447473e-12,
+      "max_force": 3.9912870100980435e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.2330275689365067e-12,
+      "max_pressure": 2.5094401383263243e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "ylo-maxwell-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 6.938893903907228e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "ylo-maxwell-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.1391443344166419e-12,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.155062157032205e-12,
+      "max_pressure": 2.5215289925495377e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "ylo-cll-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 6.938893903907228e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "ylo-cll-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.1391443344166419e-12,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.155062157032205e-12,
+      "max_pressure": 2.5215289925495377e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "ylo-cll-retro-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.326672684688674e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 4.336808689942018e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "ylo-cll-retro-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 1.1389222898117168e-12,
+      "max_force": 6.938893903907228e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.1552286904858988e-12,
+      "max_pressure": 2.52117662684348e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "yhi-maxwell-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 6.938893903907228e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "yhi-maxwell-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.1391443344166419e-12,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.155062157032205e-12,
+      "max_pressure": 2.5215289925495377e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "yhi-cll-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 6.938893903907228e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "yhi-cll-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.1391443344166419e-12,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.155062157032205e-12,
+      "max_pressure": 2.5215289925495377e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "yhi-cll-retro-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 1.0842021724855044e-19,
+      "max_force": 6.938893903907228e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "yhi-cll-retro-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 1.1389222898117168e-12,
+      "max_force": 6.938893903907228e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.1552286904858988e-12,
+      "max_pressure": 2.52117662684348e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-maxwell-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.469446951953614e-17,
+      "max_energy": 5.551115123125783e-17,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-maxwell-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.129929483312253e-12,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 5.551115123125783e-17,
+      "max_kinetic_energy": 1.2870676746601362e-12,
+      "max_pressure": 2.5012273068697466e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-maxwell-specular-npt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 6.522560269672795e-16,
+      "max_energy": 5.551115123125783e-16,
+      "max_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure": 2.222614453595284e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-cll-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.469446951953614e-17,
+      "max_energy": 5.551115123125783e-17,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-cll-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.129929483312253e-12,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 5.551115123125783e-17,
+      "max_kinetic_energy": 1.2870676746601362e-12,
+      "max_pressure": 2.5012273068697466e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-cll-specular-npt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 6.522560269672795e-16,
+      "max_energy": 5.551115123125783e-16,
+      "max_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure": 2.222614453595284e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-cll-retro-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.163336342344337e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 2.7755575615628914e-17,
+      "max_pressure": 2.710505431213761e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-cll-retro-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.1298462165854062e-12,
+      "max_force": 1.214306433183765e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.287303597052869e-12,
+      "max_pressure": 2.501091781598186e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zlo-cll-retro-npt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 1.3877787807814457e-16,
+      "max_force": 6.661338147750939e-16,
+      "max_energy": 4.996003610813204e-16,
+      "max_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure": 2.0057740190981832e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-maxwell-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.469446951953614e-17,
+      "max_energy": 5.551115123125783e-17,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-maxwell-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.129929483312253e-12,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 5.551115123125783e-17,
+      "max_kinetic_energy": 1.2870676746601362e-12,
+      "max_pressure": 2.5012273068697466e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-maxwell-specular-npt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 6.522560269672795e-16,
+      "max_energy": 5.551115123125783e-16,
+      "max_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure": 2.222614453595284e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-cll-specular-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.469446951953614e-17,
+      "max_energy": 5.551115123125783e-17,
+      "max_kinetic_energy": 1.3877787807814457e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-cll-specular-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 1.129929483312253e-12,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 5.551115123125783e-17,
+      "max_kinetic_energy": 1.2870676746601362e-12,
+      "max_pressure": 2.5012273068697466e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-cll-specular-npt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 6.522560269672795e-16,
+      "max_energy": 5.551115123125783e-16,
+      "max_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure": 2.222614453595284e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-cll-retro-nve",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.469446951953614e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 2.7755575615628914e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-cll-retro-nvt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.1298462165854062e-12,
+      "max_force": 7.979727989493313e-17,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic_energy": 1.287303597052869e-12,
+      "max_pressure": 2.501091781598186e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "zhi-cll-retro-npt",
+      "mode": "single",
+      "particles": 5,
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 1.3877787807814457e-16,
+      "max_force": 6.522560269672795e-16,
+      "max_energy": 4.996003610813204e-16,
+      "max_kinetic_energy": 8.326672684688674e-17,
+      "max_pressure": 1.951563910473908e-18,
+      "max_cell": 0.0
+    }
+  ],
+  "native_continuations": [
+    {
+      "method": "diffusive",
+      "particles": 32,
+      "frames": 101,
+      "exact_restart": true
+    },
+    {
+      "method": "maxwell",
+      "particles": 32,
+      "frames": 101,
+      "exact_restart": true
+    },
+    {
+      "method": "cll",
+      "particles": 32,
+      "frames": 101,
+      "exact_restart": true
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial EXTRA-FIX",
+  "conventions": "Native scattering uses independent per-step/face/particle-ID streams with the same conditional distributions as the source. Source uses a stateful per-rank RANMAR stream. Compare analytic moments for random events; compare trajectories only at deterministic accommodation endpoints. Canonical native cll maps to source spelling ccl. Tangential CLL coefficients up to two follow the implemented formula, including retroreflection; the manual lists only zero to one. Wall temperature is energy units with kB=1. Separate models supply separate face temperatures/velocities. Collision positions rewind incident flight and advance the outgoing velocity over the remaining time. Zero-temperature native limits are independently tested; source diffuse Rayleigh rejects zero temperature."
+}

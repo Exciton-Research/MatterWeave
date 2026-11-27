@@ -20,6 +20,7 @@ from .wall_outside import OutsideHarmonicWall
 from .wall_region import RegionWall
 from .regions import region_spec
 from .reflection import ReflectingWalls
+from .thermal_walls import ThermalWalls
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
@@ -69,6 +70,7 @@ STYLES = {
     'outside_harmonic_wall': OutsideHarmonicWall,
     'region_wall': RegionWall,
     'reflecting_walls': ReflectingWalls,
+    'thermal_walls': ThermalWalls,
     'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
     'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,
     'dihedrals': FourierDihedrals, 'morse': Morse, 'buckingham': Buckingham,

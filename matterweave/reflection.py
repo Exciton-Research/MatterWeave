@@ -120,7 +120,7 @@ class ReflectingWalls(_VirialPotential):
             raise ValueError('reflected coordinates exceed the finite range')
         return replace(state,positions=x,velocities=v)
 
-    def reflect_arrays(self,positions,velocities,cell):
+    def reflect_arrays(self,positions,velocities,cell,*,masses=None,step=0):
         import numpy as np
         self.validate_cell(cell)
         selected = self._selection(range(len(positions)))

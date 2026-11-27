@@ -624,7 +624,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             if step and reflectors:
                 reflection_cell = cell if general_cell else Cell(tuple(map(float,box)))
                 for reflector in reflectors:
-                    x,v = reflector.reflect_arrays(x,v,reflection_cell)
+                    x,v = reflector.reflect_arrays(x,v,reflection_cell,masses=mass,step=start_step+step)
             if step and constraints is not None:
                 x,v = constraint_solver.positions(previous_positions,x,v)
             if not np.isfinite(x).all() or not np.isfinite(v).all():
