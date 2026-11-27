@@ -17,6 +17,7 @@ from .overlap_qeq import QTPIE,RelativeQEq
 from .streitz import StreitzMintmire,SlaterQEq
 from .ctip import CTIP,CTIPSolution
 from .walls import PlanarWall
+from .wall_table import TabulatedWall
 from .datafile import LammpsData,read_lammps_data
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .constraints import Rattle
@@ -66,7 +67,7 @@ __all__ += ['ACKS2','ACKS2Solution']
 __all__ += ['QTPIE','RelativeQEq']
 __all__ += ['StreitzMintmire','SlaterQEq']
 __all__ += ['CTIP','CTIPSolution']
-__all__ += ['PlanarWall']
+__all__ += ['PlanarWall','TabulatedWall']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']

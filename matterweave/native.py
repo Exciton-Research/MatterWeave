@@ -14,6 +14,7 @@ from .overlap_qeq import QTPIE,RelativeQEq
 from .streitz import StreitzMintmire,SlaterQEq
 from .ctip import CTIP
 from .walls import PlanarWall
+from .wall_table import TabulatedWall
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .eam import EAM
 from .adp import ADP
@@ -58,6 +59,7 @@ STYLES = {
     'slater_qeq': SlaterQEq,
     'ctip': CTIP,
     'planar_wall': PlanarWall,
+    'tabulated_wall': TabulatedWall,
     'lennard_jones': LennardJones, 'lennard_jones_mixture': LennardJonesMixture,
     'tabulated_pair': TabulatedPair, 'bonds': HarmonicBonds, 'angles': HarmonicAngles,
     'dihedrals': FourierDihedrals, 'morse': Morse, 'buckingham': Buckingham,
@@ -100,6 +102,8 @@ def potential_from_spec(spec, *, base_directory=None):
         if not isinstance(filename,str) or not filename:
             raise ValueError('potential file must be a nonempty local path')
         path = Path(base_directory or Path.cwd())/filename
+        if style == 'tabulated_wall':
+            return TabulatedWall.from_file(path,**params)
         if style == 'qeq':
             if params.get('special_bonds') is not None:
                 params['special_bonds'] = SpecialBonds(**params['special_bonds'])

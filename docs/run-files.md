@@ -410,6 +410,14 @@ permits a periodic normal direction. Choose `virial_mode` for reference
 wall traction or fixed-wall coordinate work.
 [Complete input, cutoff and pressure conventions](planar-walls.md).
 
+`tabulated_wall` accepts inline `distances`, `energies`, `forces` arrays,
+or `file` and `section`. Interpolation defaults to conservative `hermite`;
+`linear`/`spline` reproduce LAMMPS table interpolation with optional
+`resolution` and endpoint `force_derivatives`. The same face, position,
+selection and virial options apply. File samples are embedded before
+running; checkpoints do not need the source files.
+[Table and cutoff conventions](tabulated-walls.md).
+
 ## Charge equilibration
 
 Native [charge equilibration](charge-equilibration.md) uses potential style

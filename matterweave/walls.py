@@ -93,8 +93,85 @@ def _shifted_colloid(radius,epsilon,sigma,r,cutoff,mode):
         return float(energy-shift),float(derivative)
 
 
+class _PlanarGeometry(_VirialPotential):
+    _needs_radius = False
+
+    def _validate_geometry(self):
+        if self.face not in FACES:
+            raise ValueError('wall face must be xlo, xhi, ylo, yhi, zlo or zhi')
+        _number(self.position,'wall position')
+        object.__setattr__(self,'position',float(self.position))
+        if self.virial_mode not in ('wall','position','none'):
+            raise ValueError('wall virial_mode must be wall, position or none')
+        if self.cutoff_mode not in ('none','energy_shift','force_shift'):
+            raise ValueError('wall cutoff_mode must be none, energy_shift or force_shift')
+        if type(self.allow_periodic) is not bool:
+            raise ValueError('wall allow_periodic must be true or false')
+        if self.particles is not None:
+            ids = tuple(self.particles)
+            if not ids or any(type(i) is not int for i in ids) or len(set(ids)) != len(ids):
+                raise ValueError('wall particles must be distinct integer IDs')
+            object.__setattr__(self,'particles',ids)
+
+    @classmethod
+    def at_edge(cls,cell,face,**options):
+        if not isinstance(cell,Cell) or face not in FACES:
+            raise ValueError('edge walls need a cell and a Cartesian wall face')
+        return cls(face=face,position=0. if face.endswith('lo') else float(cell.lengths['xyz'.index(face[0])]),**options)
+
+    def _evaluate(self,state,tally):
+        selected = set(state.ids if self.particles is None else self.particles)
+        if not selected.issubset(state.ids):
+            raise ValueError('wall selection contains unknown particle IDs')
+        axis = 'xyz'.index(self.face[0])
+        normal = 1. if self.face.endswith('lo') else -1.
+        if state.cell is not None and state.cell.periodic[axis] and not self.allow_periodic:
+            raise ValueError('wall-normal periodicity requires allow_periodic true')
+        if self._needs_radius and (state.radii is None or
+                any(state.radii[i] <= 0. for i,pid in enumerate(state.ids) if pid in selected)):
+            raise ValueError('colloid walls require a positive radius for every selected particle')
+        cell = (Cell(tuple(map(float,state.cell.lengths)),tuple(map(float,state.cell.tilts)),state.cell.periodic)
+                if state.cell is not None else None)
+        energies,forces = [],[]
+        lower = [0.]*3 if tally is not None and self.virial_mode == 'position' else None
+        for i,(pid,x) in enumerate(zip(state.ids,state.positions)):
+            force = [0.,0.,0.]
+            if pid in selected:
+                point = tuple(map(float,x))
+                if cell is not None and any(cell.periodic):
+                    fractional = cell.fractional(point)
+                    images = tuple(floor(a) if periodic else 0 for a,periodic in zip(fractional,cell.periodic))
+                    if any(images):
+                        point = cell.cartesian(tuple(a-n for a,n in zip(fractional,images)))
+                distance = normal*(point[axis]-self.position)
+                if distance <= 0.:
+                    raise ValueError('particle is on or behind the wall')
+                radius = float(state.radii[i]) if self._needs_radius else None
+                energy,radial = self.energy_force(distance,radius=radius)
+                energies.append(energy)
+                force[axis] = normal*radial
+                if tally is not None and self.virial_mode != 'none':
+                    branch = point if self.virial_mode == 'position' else tuple(normal*distance if a == axis else 0. for a in range(3))
+                    _add_outer(tally,branch,force)
+                    if lower is not None:
+                        for k,(a,b) in enumerate(((1,0),(2,0),(2,1))):
+                            lower[k] += branch[a]*force[b]
+            forces.append(tuple(force))
+        try:
+            energy = fsum(energies)
+        except ArithmeticError as exc:
+            raise ValueError('wall energy exceeds the finite range') from exc
+        if not isfinite(energy):
+            raise ValueError('wall energy exceeds the finite range')
+        return Evaluation(energy,tuple(forces),virial_lower=tuple(lower) if lower is not None else None)
+
+    def reaction_force(self,state):
+        result = self.evaluate(state)
+        return tuple(-fsum(row[a] for row in result.forces) for a in range(3))
+
+
 @dataclass(frozen=True)
-class PlanarWall(_VirialPotential):
+class PlanarWall(_PlanarGeometry):
     """One fixed Cartesian wall, with LJ, harmonic, Morse or colloid energy.
 
     Position is a laboratory coordinate. Wall traction virial is the
@@ -115,16 +192,9 @@ class PlanarWall(_VirialPotential):
     allow_periodic: bool = False
 
     def __post_init__(self):
-        if self.face not in FACES:
-            raise ValueError('wall face must be xlo, xhi, ylo, yhi, zlo or zhi')
+        self._validate_geometry()
         if self.method not in ('lj93','lj126','lj1043','harmonic','morse','colloid'):
             raise ValueError('wall method must be lj93, lj126, lj1043, harmonic, morse or colloid')
-        if self.cutoff_mode not in ('none','energy_shift','force_shift'):
-            raise ValueError('wall cutoff_mode must be none, energy_shift or force_shift')
-        if self.virial_mode not in ('wall','position','none'):
-            raise ValueError('wall virial_mode must be wall, position or none')
-        if type(self.allow_periodic) is not bool:
-            raise ValueError('wall allow_periodic must be true or false')
         for name in ('position','epsilon','sigma','cutoff','alpha','length'):
             _number(getattr(self,name),name,positive=name == 'cutoff' or
                 (name == 'sigma' and self.method in ('lj93','lj126','lj1043','colloid')) or
@@ -132,17 +202,10 @@ class PlanarWall(_VirialPotential):
             object.__setattr__(self,name,float(getattr(self,name)))
         if any(getattr(self,name) < 0. for name in ('epsilon','sigma','alpha','length')):
             raise ValueError('wall strengths and length parameters must be nonnegative')
-        if self.particles is not None:
-            ids = tuple(self.particles)
-            if not ids or any(type(i) is not int for i in ids) or len(set(ids)) != len(ids):
-                raise ValueError('wall particles must be distinct integer IDs')
-            object.__setattr__(self,'particles',ids)
 
-    @classmethod
-    def at_edge(cls,cell,face,**options):
-        if not isinstance(cell,Cell) or face not in FACES:
-            raise ValueError('edge walls need a cell and a Cartesian wall face')
-        return cls(face=face,position=0. if face.endswith('lo') else float(cell.lengths['xyz'.index(face[0])]),**options)
+    @property
+    def _needs_radius(self):
+        return self.method == 'colloid'
 
     def energy_force(self,distance,*,radius=None):
         _number(distance,'distance to wall',positive=True)
@@ -194,53 +257,3 @@ class PlanarWall(_VirialPotential):
         if not isfinite(energy) or not isfinite(derivative):
             raise ValueError('wall energy or force exceeds the finite range')
         return energy,-derivative
-
-    def _evaluate(self,state,tally):
-        selected = set(state.ids if self.particles is None else self.particles)
-        if not selected.issubset(state.ids):
-            raise ValueError('wall selection contains unknown particle IDs')
-        axis = 'xyz'.index(self.face[0])
-        normal = 1. if self.face.endswith('lo') else -1.
-        if state.cell is not None and state.cell.periodic[axis] and not self.allow_periodic:
-            raise ValueError('wall-normal periodicity requires allow_periodic true')
-        if self.method == 'colloid' and (state.radii is None or
-                any(state.radii[i] <= 0. for i,pid in enumerate(state.ids) if pid in selected)):
-            raise ValueError('colloid walls require a positive radius for every selected particle')
-        cell = (Cell(tuple(map(float,state.cell.lengths)),tuple(map(float,state.cell.tilts)),state.cell.periodic)
-                if state.cell is not None else None)
-        energies,forces = [],[]
-        lower = [0.]*3 if tally is not None and self.virial_mode == 'position' else None
-        for i,(pid,x) in enumerate(zip(state.ids,state.positions)):
-            force = [0.,0.,0.]
-            if pid in selected:
-                point = tuple(map(float,x))
-                if cell is not None and any(cell.periodic):
-                    fractional = cell.fractional(point)
-                    images = tuple(floor(a) if periodic else 0 for a,periodic in zip(fractional,cell.periodic))
-                    if any(images):
-                        point = cell.cartesian(tuple(a-n for a,n in zip(fractional,images)))
-                distance = normal*(point[axis]-self.position)
-                if distance <= 0.:
-                    raise ValueError('particle is on or behind the wall')
-                radius = float(state.radii[i]) if self.method == 'colloid' else None
-                energy,radial = self.energy_force(distance,radius=radius)
-                energies.append(energy)
-                force[axis] = normal*radial
-                if tally is not None and self.virial_mode != 'none':
-                    branch = point if self.virial_mode == 'position' else tuple(normal*distance if a == axis else 0. for a in range(3))
-                    _add_outer(tally,branch,force)
-                    if lower is not None:
-                        for k,(a,b) in enumerate(((1,0),(2,0),(2,1))):
-                            lower[k] += branch[a]*force[b]
-            forces.append(tuple(force))
-        try:
-            energy = fsum(energies)
-        except ArithmeticError as exc:
-            raise ValueError('wall energy exceeds the finite range') from exc
-        if not isfinite(energy):
-            raise ValueError('wall energy exceeds the finite range')
-        return Evaluation(energy,tuple(forces),virial_lower=tuple(lower) if lower is not None else None)
-
-    def reaction_force(self,state):
-        result = self.evaluate(state)
-        return tuple(-fsum(row[a] for row in result.forces) for a in range(3))
