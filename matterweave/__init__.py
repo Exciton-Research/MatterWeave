@@ -323,3 +323,6 @@ __all__ += ["inertia_tensor","angular_momentum"]
 
 from .group_rotation import GroupRotation,group_rotation,group_angular_velocity,group_rotation_energy
 __all__ += ["GroupRotation","group_rotation","group_angular_velocity","group_rotation_energy"]
+
+from .angular_distribution import AngularDistribution,angular_distribution
+__all__ += ["AngularDistribution","angular_distribution"]
