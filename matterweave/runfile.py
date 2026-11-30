@@ -483,6 +483,7 @@ def _parse(data):
             if name in ('sphere_rotational_drag','cundall_damping') and field=='scale':continue
             if name=='attraction_field' and field in ('point','images'):continue
             if name=='group_spring' and (field=='point' or (field=='second_particles' and value is None)):continue
+            if name=='group_pull' and (field=='axes' or (field in ('second_particles','direction') and value is None)):continue
             if name=='particle_springs' and field=='direction':continue
             if name=='chunk_springs' and field=='reference':continue
             if name=='eim' and field=='pairs':continue

@@ -136,6 +136,7 @@ from .canonical_rescale import CanonicalVelocityRescale
 from .csld import CSLDTemperature
 from .particle_springs import ParticleSprings
 from .group_spring import GroupSpring
+from .group_pull import GroupPull
 from .attraction_field import AttractionField
 from .cosine_acceleration import CosineAcceleration
 from .intrinsic_torque import IntrinsicTorque
@@ -309,6 +310,7 @@ STYLES = {
     'csld_temperature': CSLDTemperature,
     'particle_springs': ParticleSprings,
     'group_spring': GroupSpring,
+    'group_pull': GroupPull,
     'attraction_field': AttractionField,
     'cosine_acceleration': CosineAcceleration,
     'intrinsic_torque': IntrinsicTorque,
