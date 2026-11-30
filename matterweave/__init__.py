@@ -287,3 +287,6 @@ __all__ += ['EIM','EmbeddedIon']
 __all__ += ['BondValence','BondValenceVector']
 
 __all__ += ['NMPair','SplitNMPair']
+
+from .structure import coordination_numbers,centrosymmetry,radial_distribution,RadialDistribution
+__all__ += ['coordination_numbers','centrosymmetry','radial_distribution','RadialDistribution']
