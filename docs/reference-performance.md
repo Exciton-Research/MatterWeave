@@ -9,10 +9,14 @@ model and requested observations.
 
 The supported-scope audit exposed excessive denominator growth in exact
 rational pressure sums. The corrected evaluator caches cutoff values and
-accumulates an enclosing binary interval for cell work. It accepts that sum
+accumulates an enclosing binary interval for cell work and Cartesian forces. It accepts a sum
 only when both endpoints round to the same double; otherwise it repeats with
 the exact rational sum. This preserves the original correctly rounded result
 without routinely growing one denominator across all interacting pairs.
+Force rounding preserves the sign of an underflowed zero. Ambiguous force
+or work rounding repeats the full evaluation before updating the incoming
+virial tally. Neighbor searches compute each observed type-pair cutoff once
+per search; pair ordering and arithmetic remain unchanged.
 
 Radial forces that underflow as floats are recovered before dimensional
 contractions. A force can round to zero while its product with a very large

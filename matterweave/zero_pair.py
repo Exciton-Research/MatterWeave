@@ -75,12 +75,14 @@ class ZeroPair(_VirialPotential):
         self._validate_state(state);return Evaluation(0.,((0.,0.,0.),)*len(state.ids))
 
     def neighbors(self,state):
-        self._validate_state(state);present=set(state.types);radius=max((self.cutoff,*(r for a,b,r in self.coefficients if a in present and b in present)));_check_box(state,radius);rows=[]
+        self._validate_state(state);present=set(state.types);radius=max((self.cutoff,*(r for a,b,r in self.coefficients if a in present and b in present)));_check_box(state,radius);rows=[];cutoffs={}
         if state.cell and any(not isfinite(length/radius) for length in state.cell.lengths):candidates=combinations(range(len(state.ids)),2)
         elif not state.cell and any(not isfinite(x/radius) for row in state.positions for x in row):candidates=combinations(range(len(state.ids)),2)
         else:candidates=_candidates(state,radius,self.search)
         for i,j in candidates:
-            delta=state.displacement(i,j);distance=hypot(*delta);cutoff=self.cutoff_for(state.types[i],state.types[j])
+            delta=state.displacement(i,j);distance=hypot(*delta);key=(state.types[i],state.types[j])
+            if key not in cutoffs:cutoffs[key]=self.cutoff_for(*key)
+            cutoff=cutoffs[key]
             if not distance<cutoff:continue
             lj=_pair_weight(state,self.special_bonds,i,j,delta);coul=_pair_weight(state,self.special_bonds,i,j,delta,coul=True)
             if not lj and not coul:continue
