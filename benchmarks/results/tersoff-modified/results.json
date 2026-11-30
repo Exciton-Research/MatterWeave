@@ -1,0 +1,343 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "Si.tersoff.mod-cluster-static",
+      "particles": 4,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 5.684341886080802e-14,
+      "max_energy": 2.842170943040401e-14,
+      "max_kinetic": 8.470329472543003e-22,
+      "max_pressure": 5.551115123125783e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.mod-cluster-nve",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 0.0,
+      "max_force": 8.526512829121202e-14,
+      "max_energy": 2.842170943040401e-14,
+      "max_kinetic": 2.710505431213761e-20,
+      "max_pressure": 8.881784197001252e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.mod-cluster-nvt",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 0.0,
+      "max_force": 8.526512829121202e-14,
+      "max_energy": 2.842170943040401e-14,
+      "max_kinetic": 1.0842021724855044e-19,
+      "max_pressure": 7.771561172376096e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.mod-cluster-npt",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 1.3322676295501878e-15,
+      "max_force": 6.252776074688882e-13,
+      "max_energy": 2.5579538487363607e-13,
+      "max_kinetic": 1.5178830414797062e-18,
+      "max_pressure": 1.1102230246251565e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.mod-dimer-2.7-static",
+      "particles": 2,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 4.235164736271502e-22,
+      "max_pressure": 1.734723475976807e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.mod-dimer-3.0-static",
+      "particles": 2,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 4.235164736271502e-22,
+      "max_pressure": 6.938893903907228e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.mod-dimer-3.29-static",
+      "particles": 2,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 1.0842021724855044e-19,
+      "max_energy": 0.0,
+      "max_kinetic": 4.235164736271502e-22,
+      "max_pressure": 8.271806125530277e-25,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.mod-dimer-3.4-static",
+      "particles": 2,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 4.235164736271502e-22,
+      "max_pressure": 8.271806125530277e-25,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.modc-cluster-static",
+      "particles": 4,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 4.263256414560601e-14,
+      "max_energy": 0.0,
+      "max_kinetic": 8.470329472543003e-22,
+      "max_pressure": 3.3306690738754696e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.modc-cluster-nve",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 0.0,
+      "max_force": 8.526512829121202e-14,
+      "max_energy": 5.684341886080802e-14,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 4.440892098500626e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.modc-cluster-nvt",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 0.0,
+      "max_force": 8.526512829121202e-14,
+      "max_energy": 2.842170943040401e-14,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 5.551115123125783e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.modc-cluster-npt",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 2.220446049250313e-15,
+      "max_force": 1.5916157281026244e-12,
+      "max_energy": 8.242295734817162e-13,
+      "max_kinetic": 7.806255641895632e-18,
+      "max_pressure": 3.774758283725532e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.modc-dimer-2.7-static",
+      "particles": 2,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 8.881784197001252e-16,
+      "max_energy": 0.0,
+      "max_kinetic": 4.235164736271502e-22,
+      "max_pressure": 3.469446951953614e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.modc-dimer-3.0-static",
+      "particles": 2,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 4.440892098500626e-16,
+      "max_energy": 0.0,
+      "max_kinetic": 4.235164736271502e-22,
+      "max_pressure": 3.469446951953614e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.modc-dimer-3.29-static",
+      "particles": 2,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 4.235164736271502e-22,
+      "max_pressure": 8.271806125530277e-25,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.tersoff.modc-dimer-3.4-static",
+      "particles": 2,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 4.235164736271502e-22,
+      "max_pressure": 8.271806125530277e-25,
+      "max_cell": 0.0
+    },
+    {
+      "case": "GaN.streitz+tersoff.mod-cluster-static",
+      "particles": 4,
+      "frames": 1,
+      "exact_restart": true,
+      "continuation_steps": 0,
+      "checkpoint_only": true,
+      "max_position": 0.0,
+      "max_force": 8.526512829121202e-14,
+      "max_energy": 2.842170943040401e-14,
+      "max_kinetic": 0.0,
+      "max_pressure": 6.661338147750939e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "GaN.streitz+tersoff.mod-cluster-nve",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 0.0,
+      "max_force": 1.4210854715202004e-13,
+      "max_energy": 2.842170943040401e-14,
+      "max_kinetic": 6.505213034913027e-19,
+      "max_pressure": 1.4432899320127035e-15,
+      "max_cell": 0.0
+    },
+    {
+      "case": "GaN.streitz+tersoff.mod-cluster-nvt",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 0.0,
+      "max_force": 1.4210854715202004e-13,
+      "max_energy": 2.842170943040401e-14,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 8.881784197001252e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "GaN.streitz+tersoff.mod-cluster-npt",
+      "particles": 4,
+      "frames": 7,
+      "exact_restart": true,
+      "continuation_steps": 3,
+      "checkpoint_only": false,
+      "max_position": 1.3322676295501878e-15,
+      "max_force": 5.968558980384842e-13,
+      "max_energy": 2.7000623958883807e-13,
+      "max_kinetic": 1.0842021724855044e-18,
+      "max_pressure": 1.5543122344752192e-15,
+      "max_cell": 0.0
+    }
+  ],
+  "potential_files": {
+    "Si.tersoff.mod": {
+      "sha256": "529288c9b422c16ea4521aee40153c1e055c5c57fed83e430669a62bacec73d9"
+    },
+    "Si.tersoff.modc": {
+      "sha256": "ceb76294acb819e0cf02befa7195ebfda63f03f520a2a2df5366f5dd7aba59b8"
+    },
+    "GaN.streitz+tersoff.mod": {
+      "sha256": "0605b419a20e59fef4d7bedd6f8027a5b6c9c03bb58305e4447aab35f90eeb3f"
+    }
+  },
+  "independent_energies": [
+    {
+      "c0": 0.0,
+      "expected": -2.3629221368112177,
+      "actual": -2.362922136811217,
+      "error": 4.440892098500626e-16
+    },
+    {
+      "c0": 0.4,
+      "expected": 0.03707786318878284,
+      "actual": 0.03707786318878262,
+      "error": 2.220446049250313e-16
+    }
+  ],
+  "energy_refinement": [
+    {
+      "mode": "nve",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "energy_drift": [
+        5.772840226542231e-07,
+        1.4431957180705002e-07,
+        3.6079803554522893e-08
+      ]
+    },
+    {
+      "mode": "npt",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "energy_drift": [
+        2.9527028736486827e-06,
+        7.381545720219762e-07,
+        1.8453732775203235e-07
+      ]
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, MANYBODY, serial",
+  "conventions": "Identical published MOD/MOD-C triplet coefficients; explicit metal-unit conversions as in the Tersoff/ZBL runner. GaN controls validate the short-range component in isolation, without claiming that it is the complete fitted ionic-covalent force field. Native analytic bond order is evaluated without source asymptotic truncation; exponential environment weights are not clipped. All test configurations stay inside the common finite range. Optional source bond-length shift and NULL mappings require separate support."
+}
