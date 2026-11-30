@@ -1,0 +1,1273 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_ensemble_controls": [
+    {
+      "case": "ensemble-0.3-0.0-0.02-0.1",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "temperature": 0.02,
+      "damping_time": 0.1,
+      "analytic_covariance": [
+        [
+          0.00029285252950443305,
+          0.0013863163859368602
+        ],
+        [
+          0.0013863163859368602,
+          0.018966309634140293
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0009552152792061935,
+          0.0004269249568445554
+        ],
+        "covariance": [
+          [
+            0.0002650937536670084,
+            0.0012671272049224178
+          ],
+          [
+            0.0012671272049224178,
+            0.01754017231979374
+          ]
+        ],
+        "whitened_mean_statistic": 1.3030685107573259,
+        "whitened_moment_eigenvalues": [
+          0.9033836432704506,
+          0.9276779899837722
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0004975655446949269,
+          0.0010809441928671844
+        ],
+        "covariance": [
+          [
+            0.00029250749473379935,
+            0.001162771021233311
+          ],
+          [
+            0.001162771021233311,
+            0.017973357232590113
+          ]
+        ],
+        "whitened_mean_statistic": 0.46013095980226065,
+        "whitened_moment_eigenvalues": [
+          0.9193553414782791,
+          1.1694210434103656
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.3-0.0-0.02-0.5",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "temperature": 0.02,
+      "damping_time": 0.5,
+      "analytic_covariance": [
+        [
+          0.00015251570631079738,
+          0.0010028909591337962
+        ],
+        [
+          0.0010028909591337965,
+          0.010266322002442053
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0005586474502904063,
+          -0.002952220147856502
+        ],
+        "covariance": [
+          [
+            0.000135183294091434,
+            0.000902835769655235
+          ],
+          [
+            0.000902835769655235,
+            0.009391428420514112
+          ]
+        ],
+        "whitened_mean_statistic": 0.5601134362479395,
+        "whitened_moment_eigenvalues": [
+          0.8773940876834343,
+          0.9249466308920242
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.00041672219307075867,
+          -0.0008448580614861853
+        ],
+        "covariance": [
+          [
+            0.0001554617948262027,
+            0.0009313708199124808
+          ],
+          [
+            0.0009313708199124808,
+            0.009428909717470351
+          ]
+        ],
+        "whitened_mean_statistic": 0.5419610656517909,
+        "whitened_moment_eigenvalues": [
+          0.9176633623110952,
+          1.1644473425710713
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.3-0.0-0.1-0.1",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "temperature": 0.1,
+      "damping_time": 0.1,
+      "analytic_covariance": [
+        [
+          0.0014642626475221635,
+          0.006931581929684301
+        ],
+        [
+          0.0069315819296843,
+          0.09483154817070147
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0021359262974491693,
+          0.000954633224795181
+        ],
+        "covariance": [
+          [
+            0.0013254687683349493,
+            0.006335636024611723
+          ],
+          [
+            0.006335636024611723,
+            0.087700861598969
+          ]
+        ],
+        "whitened_mean_statistic": 1.3030685107545545,
+        "whitened_moment_eigenvalues": [
+          0.9033836432703922,
+          0.9276779899837968
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0011125903811995666,
+          0.002417064695134664
+        ],
+        "covariance": [
+          [
+            0.0014625374736689976,
+            0.005813855106166559
+          ],
+          [
+            0.005813855106166559,
+            0.0898667861629506
+          ]
+        ],
+        "whitened_mean_statistic": 0.4601309598022621,
+        "whitened_moment_eigenvalues": [
+          0.9193553414782798,
+          1.1694210434103678
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.3-0.0-0.1-0.5",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "temperature": 0.1,
+      "damping_time": 0.5,
+      "analytic_covariance": [
+        [
+          0.0007625785315539882,
+          0.00501445479566898
+        ],
+        [
+          0.00501445479566898,
+          0.05133161001221027
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0012491736743059046,
+          -0.006601364935151499
+        ],
+        "covariance": [
+          [
+            0.0006759164704572477,
+            0.004514178848276286
+          ],
+          [
+            0.004514178848276286,
+            0.04695714210257039
+          ]
+        ],
+        "whitened_mean_statistic": 0.5601134362475135,
+        "whitened_moment_eigenvalues": [
+          0.8773940876836148,
+          0.924946630892033
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0009318191514390094,
+          -0.001889160056821781
+        ],
+        "covariance": [
+          [
+            0.0007773089741310142,
+            0.00465685409956241
+          ],
+          [
+            0.00465685409956241,
+            0.04714454858735175
+          ]
+        ],
+        "whitened_mean_statistic": 0.5419610656517875,
+        "whitened_moment_eigenvalues": [
+          0.9176633623110941,
+          1.1644473425710637
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.3-0.2-0.02-0.1",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "temperature": 0.02,
+      "damping_time": 0.1,
+      "analytic_covariance": [
+        [
+          0.00029285252950443305,
+          0.0013863163859368602
+        ],
+        [
+          0.0013863163859368602,
+          0.018966309634140293
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0009552152792061935,
+          0.0004269249568445554
+        ],
+        "covariance": [
+          [
+            0.0002650937536670084,
+            0.0012671272049224178
+          ],
+          [
+            0.0012671272049224178,
+            0.01754017231979374
+          ]
+        ],
+        "whitened_mean_statistic": 1.3030685107573259,
+        "whitened_moment_eigenvalues": [
+          0.9033836432704506,
+          0.9276779899837722
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.000497565544694928,
+          0.0010809441928671779
+        ],
+        "covariance": [
+          [
+            0.00029250749473379924,
+            0.001162771021233311
+          ],
+          [
+            0.001162771021233311,
+            0.017973357232590113
+          ]
+        ],
+        "whitened_mean_statistic": 0.4601309598022615,
+        "whitened_moment_eigenvalues": [
+          0.9193553414782794,
+          1.1694210434103658
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.3-0.2-0.02-0.5",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "temperature": 0.02,
+      "damping_time": 0.5,
+      "analytic_covariance": [
+        [
+          0.00015251570631079738,
+          0.0010028909591337962
+        ],
+        [
+          0.0010028909591337965,
+          0.010266322002442053
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0005586474502904063,
+          -0.002952220147856502
+        ],
+        "covariance": [
+          [
+            0.000135183294091434,
+            0.000902835769655235
+          ],
+          [
+            0.000902835769655235,
+            0.009391428420514112
+          ]
+        ],
+        "whitened_mean_statistic": 0.5601134362479395,
+        "whitened_moment_eigenvalues": [
+          0.8773940876834343,
+          0.9249466308920242
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0004167221930707584,
+          -0.0008448580614861942
+        ],
+        "covariance": [
+          [
+            0.00015546179482620284,
+            0.0009313708199124811
+          ],
+          [
+            0.0009313708199124811,
+            0.00942890971747035
+          ]
+        ],
+        "whitened_mean_statistic": 0.5419610656517897,
+        "whitened_moment_eigenvalues": [
+          0.9176633623110944,
+          1.1644473425710709
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.3-0.2-0.1-0.1",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "temperature": 0.1,
+      "damping_time": 0.1,
+      "analytic_covariance": [
+        [
+          0.0014642626475221635,
+          0.006931581929684301
+        ],
+        [
+          0.0069315819296843,
+          0.09483154817070147
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0021359262974491693,
+          0.000954633224795181
+        ],
+        "covariance": [
+          [
+            0.0013254687683349493,
+            0.006335636024611723
+          ],
+          [
+            0.006335636024611723,
+            0.087700861598969
+          ]
+        ],
+        "whitened_mean_statistic": 1.3030685107545545,
+        "whitened_moment_eigenvalues": [
+          0.9033836432703922,
+          0.9276779899837968
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.001112590381199571,
+          0.002417064695134665
+        ],
+        "covariance": [
+          [
+            0.0014625374736689978,
+            0.005813855106166554
+          ],
+          [
+            0.005813855106166554,
+            0.08986678616295059
+          ]
+        ],
+        "whitened_mean_statistic": 0.46013095980226376,
+        "whitened_moment_eigenvalues": [
+          0.9193553414782797,
+          1.1694210434103685
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.3-0.2-0.1-0.5",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "temperature": 0.1,
+      "damping_time": 0.5,
+      "analytic_covariance": [
+        [
+          0.0007625785315539882,
+          0.00501445479566898
+        ],
+        [
+          0.00501445479566898,
+          0.05133161001221027
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0012491736743059046,
+          -0.006601364935151499
+        ],
+        "covariance": [
+          [
+            0.0006759164704572477,
+            0.004514178848276286
+          ],
+          [
+            0.004514178848276286,
+            0.04695714210257039
+          ]
+        ],
+        "whitened_mean_statistic": 0.5601134362475135,
+        "whitened_moment_eigenvalues": [
+          0.8773940876836148,
+          0.924946630892033
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0009318191514390115,
+          -0.0018891600568217927
+        ],
+        "covariance": [
+          [
+            0.0007773089741310137,
+            0.00465685409956241
+          ],
+          [
+            0.00465685409956241,
+            0.04714454858735176
+          ]
+        ],
+        "whitened_mean_statistic": 0.541961065651791,
+        "whitened_moment_eigenvalues": [
+          0.9176633623110942,
+          1.1644473425710635
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.02-0.0-0.02-0.1",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "temperature": 0.02,
+      "damping_time": 0.1,
+      "analytic_covariance": [
+        [
+          0.0028361630042653637,
+          0.004919974908309446
+        ],
+        [
+          0.004919974908309446,
+          0.3021924638157717
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0038494013805588463,
+          0.01712133254092474
+        ],
+        "covariance": [
+          [
+            0.0026426713414386157,
+            0.004575942822973312
+          ],
+          [
+            0.004575942822973312,
+            0.27892253928840266
+          ]
+        ],
+        "whitened_mean_statistic": 1.8312645272776495,
+        "whitened_moment_eigenvalues": [
+          0.9228306931887784,
+          0.9317863765649685
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0004893718130580429,
+          0.021422227687210485
+        ],
+        "covariance": [
+          [
+            0.0027529954111897028,
+            0.002219134317407477
+          ],
+          [
+            0.002219134317407477,
+            0.3351886892506706
+          ]
+        ],
+        "whitened_mean_statistic": 0.4540150401323788,
+        "whitened_moment_eigenvalues": [
+          0.9333232738953718,
+          1.1807728328087777
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.02-0.0-0.02-0.5",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "temperature": 0.02,
+      "damping_time": 0.5,
+      "analytic_covariance": [
+        [
+          0.0012662234953736092,
+          0.0030234660076392016
+        ],
+        [
+          0.0030234660076392,
+          0.10575021171137716
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.00225941208511728,
+          -0.0034030990105361186
+        ],
+        "covariance": [
+          [
+            0.001171823072293883,
+            0.003020123370216434
+          ],
+          [
+            0.003020123370216434,
+            0.09730034972278855
+          ]
+        ],
+        "whitened_mean_statistic": 1.0424054656988413,
+        "whitened_moment_eigenvalues": [
+          0.8956680822403398,
+          0.9387201406823258
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0003964901976788352,
+          0.012952527879533314
+        ],
+        "covariance": [
+          [
+            0.0012454317336378332,
+            0.0018138037030302242
+          ],
+          [
+            0.0018138037030302242,
+            0.11180614953297703
+          ]
+        ],
+        "whitened_mean_statistic": 0.5337222445238191,
+        "whitened_moment_eigenvalues": [
+          0.9272876241595495,
+          1.1751808961346148
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.02-0.0-0.1-0.1",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "temperature": 0.1,
+      "damping_time": 0.1,
+      "analytic_covariance": [
+        [
+          0.014180815021326818,
+          0.024599874541547228
+        ],
+        [
+          0.024599874541547228,
+          1.5109623190788586
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.00860752315960997,
+          0.038284463426888696
+        ],
+        "covariance": [
+          [
+            0.01321335670719323,
+            0.02287971411486582
+          ],
+          [
+            0.02287971411486582,
+            1.3946126964420167
+          ]
+        ],
+        "whitened_mean_statistic": 1.8312645272772925,
+        "whitened_moment_eigenvalues": [
+          0.9228306931887815,
+          0.9317863765649811
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0010942686402700993,
+          0.047901557338080665
+        ],
+        "covariance": [
+          [
+            0.01376497705594851,
+            0.011095671587037392
+          ],
+          [
+            0.011095671587037392,
+            1.6759434462533522
+          ]
+        ],
+        "whitened_mean_statistic": 0.4540150401323777,
+        "whitened_moment_eigenvalues": [
+          0.9333232738953723,
+          1.1807728328087772
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.02-0.0-0.1-0.5",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "temperature": 0.1,
+      "damping_time": 0.5,
+      "analytic_covariance": [
+        [
+          0.006331117476868046,
+          0.01511733003819601
+        ],
+        [
+          0.01511733003819601,
+          0.5287510585568858
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.005052199011507422,
+          -0.0076095607217165195
+        ],
+        "covariance": [
+          [
+            0.005859115361469268,
+            0.015100616851082011
+          ],
+          [
+            0.015100616851082011,
+            0.4865017486139466
+          ]
+        ],
+        "whitened_mean_statistic": 1.0424054656991317,
+        "whitened_moment_eigenvalues": [
+          0.8956680822403342,
+          0.9387201406823149
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0008865790344222005,
+          0.02896273281909772
+        ],
+        "covariance": [
+          [
+            0.006227158668189153,
+            0.00906901851515112
+          ],
+          [
+            0.00906901851515112,
+            0.5590307476648853
+          ]
+        ],
+        "whitened_mean_statistic": 0.5337222445238182,
+        "whitened_moment_eigenvalues": [
+          0.9272876241595499,
+          1.1751808961346146
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.02-0.2-0.02-0.1",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "temperature": 0.02,
+      "damping_time": 0.1,
+      "analytic_covariance": [
+        [
+          0.0028361630042653637,
+          0.004919974908309446
+        ],
+        [
+          0.004919974908309446,
+          0.3021924638157717
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.0038494013805588463,
+          0.01712133254092474
+        ],
+        "covariance": [
+          [
+            0.0026426713414386157,
+            0.004575942822973312
+          ],
+          [
+            0.004575942822973312,
+            0.27892253928840266
+          ]
+        ],
+        "whitened_mean_statistic": 1.8312645272776495,
+        "whitened_moment_eigenvalues": [
+          0.9228306931887784,
+          0.9317863765649685
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0004893718130580466,
+          0.021422227687210443
+        ],
+        "covariance": [
+          [
+            0.0027529954111897023,
+            0.002219134317407476
+          ],
+          [
+            0.002219134317407476,
+            0.3351886892506704
+          ]
+        ],
+        "whitened_mean_statistic": 0.45401504013237826,
+        "whitened_moment_eigenvalues": [
+          0.9333232738953718,
+          1.1807728328087774
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.02-0.2-0.02-0.5",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "temperature": 0.02,
+      "damping_time": 0.5,
+      "analytic_covariance": [
+        [
+          0.0012662234953736092,
+          0.0030234660076392016
+        ],
+        [
+          0.0030234660076392,
+          0.10575021171137716
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.00225941208511728,
+          -0.0034030990105361186
+        ],
+        "covariance": [
+          [
+            0.001171823072293883,
+            0.003020123370216434
+          ],
+          [
+            0.003020123370216434,
+            0.09730034972278855
+          ]
+        ],
+        "whitened_mean_statistic": 1.0424054656988413,
+        "whitened_moment_eigenvalues": [
+          0.8956680822403398,
+          0.9387201406823258
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.000396490197678849,
+          0.012952527879533248
+        ],
+        "covariance": [
+          [
+            0.001245431733637832,
+            0.0018138037030302233
+          ],
+          [
+            0.0018138037030302233,
+            0.11180614953297703
+          ]
+        ],
+        "whitened_mean_statistic": 0.5337222445238186,
+        "whitened_moment_eigenvalues": [
+          0.9272876241595491,
+          1.1751808961346148
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.02-0.2-0.1-0.1",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "temperature": 0.1,
+      "damping_time": 0.1,
+      "analytic_covariance": [
+        [
+          0.014180815021326818,
+          0.024599874541547228
+        ],
+        [
+          0.024599874541547228,
+          1.5109623190788586
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.00860752315960997,
+          0.038284463426888696
+        ],
+        "covariance": [
+          [
+            0.01321335670719323,
+            0.02287971411486582
+          ],
+          [
+            0.02287971411486582,
+            1.3946126964420167
+          ]
+        ],
+        "whitened_mean_statistic": 1.8312645272772925,
+        "whitened_moment_eigenvalues": [
+          0.9228306931887815,
+          0.9317863765649811
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0010942686402701087,
+          0.0479015573380807
+        ],
+        "covariance": [
+          [
+            0.013764977055948506,
+            0.011095671587037394
+          ],
+          [
+            0.011095671587037394,
+            1.6759434462533525
+          ]
+        ],
+        "whitened_mean_statistic": 0.4540150401323783,
+        "whitened_moment_eigenvalues": [
+          0.9333232738953723,
+          1.1807728328087772
+        ]
+      }
+    },
+    {
+      "case": "ensemble-0.02-0.2-0.1-0.5",
+      "source_sampled_frames": 2,
+      "native_trajectories": 256,
+      "native_frames": 25856,
+      "duration": 0.2,
+      "dt": 0.002,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "temperature": 0.1,
+      "damping_time": 0.5,
+      "analytic_covariance": [
+        [
+          0.006331117476868046,
+          0.01511733003819601
+        ],
+        [
+          0.01511733003819601,
+          0.5287510585568858
+        ]
+      ],
+      "source": {
+        "mean": [
+          -0.005052199011507422,
+          -0.0076095607217165195
+        ],
+        "covariance": [
+          [
+            0.005859115361469268,
+            0.015100616851082011
+          ],
+          [
+            0.015100616851082011,
+            0.4865017486139466
+          ]
+        ],
+        "whitened_mean_statistic": 1.0424054656991317,
+        "whitened_moment_eigenvalues": [
+          0.8956680822403342,
+          0.9387201406823149
+        ]
+      },
+      "native": {
+        "mean": [
+          -0.0008865790344222098,
+          0.028962732819097625
+        ],
+        "covariance": [
+          [
+            0.006227158668189154,
+            0.009069018515151113
+          ],
+          [
+            0.009069018515151113,
+            0.5590307476648853
+          ]
+        ],
+        "whitened_mean_statistic": 0.5337222445238169,
+        "whitened_moment_eigenvalues": [
+          0.9272876241595497,
+          1.1751808961346146
+        ]
+      }
+    }
+  ],
+  "independent_scalar_paths": [
+    {
+      "case": "closed-stochastic-scalar-1",
+      "frames": 81,
+      "max_absolute_error": 1.6653345369377348e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-2",
+      "frames": 81,
+      "max_absolute_error": 4.5102810375396984e-17
+    },
+    {
+      "case": "closed-stochastic-scalar-3",
+      "frames": 81,
+      "max_absolute_error": 3.608224830031759e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-4",
+      "frames": 81,
+      "max_absolute_error": 3.885780586188048e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-5",
+      "frames": 81,
+      "max_absolute_error": 9.71445146547012e-17
+    },
+    {
+      "case": "closed-stochastic-scalar-6",
+      "frames": 81,
+      "max_absolute_error": 7.979727989493313e-17
+    },
+    {
+      "case": "closed-stochastic-scalar-7",
+      "frames": 81,
+      "max_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-8",
+      "frames": 81,
+      "max_absolute_error": 1.3964523981613297e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-9",
+      "frames": 81,
+      "max_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-10",
+      "frames": 81,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-11",
+      "frames": 81,
+      "max_absolute_error": 1.1102230246251565e-15
+    },
+    {
+      "case": "closed-stochastic-scalar-12",
+      "frames": 81,
+      "max_absolute_error": 7.771561172376096e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-13",
+      "frames": 81,
+      "max_absolute_error": 6.106226635438361e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-14",
+      "frames": 81,
+      "max_absolute_error": 2.498001805406602e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-15",
+      "frames": 81,
+      "max_absolute_error": 7.771561172376096e-16
+    },
+    {
+      "case": "closed-stochastic-scalar-16",
+      "frames": 81,
+      "max_absolute_error": 1.7763568394002505e-15
+    }
+  ],
+  "native_continuations": [
+    {
+      "case": "point-nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "point-nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "point-npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "point-aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "point-triclinic",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "point-axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "point-langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-triclinic",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "body-nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "body-nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "body-npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "body-aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "body-triclinic",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "body-axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "body-langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "case": "deleted-source-protocol",
+      "frames": 10,
+      "exact_restart": true
+    }
+  ]
+}
