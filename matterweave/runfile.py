@@ -275,6 +275,8 @@ def _parse(data):
         params = dict(entry)
         name = params['style']
         for field, value in params.items():
+            if name == 'comb' and field in ('coulomb_mode','reduced_elements'):
+                continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue
             if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff','rolling','twisting','slab_factor') and value is None:

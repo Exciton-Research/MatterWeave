@@ -59,6 +59,7 @@ from .expanded_fene import ExpandedFENEBonds
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
+from .comb import COMB
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -113,6 +114,7 @@ STYLES = {
     'colloid': Colloid,
     'yukawa_colloid': YukawaColloid,
     'born': BornMayerHuggins, 'radial_mixture': RadialMixture,
+    'comb': COMB,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
@@ -221,6 +223,8 @@ def potential_from_spec(spec, *, base_directory=None):
                 raise ValueError('overlap charge files require a Gaussian exponent file')
             return STYLES[style].from_files(path,Path(base_directory or Path.cwd())/gaussian_file,**params)
         mapping = params.pop('type_elements', ())
+        if style == 'comb':
+            return COMB.from_file(path,type_elements=mapping,**params)
         if style == 'reaxff':
             gaussian_file = params.pop('gaussian_file',None)
             if gaussian_file is not None:
