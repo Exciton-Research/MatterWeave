@@ -134,6 +134,17 @@ class LammpsData:
                 result.append((label,values[0],values[1]*pi/180))
             elif style == 'fourier' and kind == 'Angles' and len(values) == 4:
                 result.append((label,*values))
+            elif style=='cvff' and kind=='Impropers' and len(values)==3:
+                k,sign,n=values
+                if sign not in (-1.,1.) or n!=int(n) or not 0<=n<=6:
+                    raise ValueError('CVFF improper import requires sign -1/+1 and multiplicity 0 through 6')
+                result.append((label,k,int(sign),int(n)))
+            elif style=='umbrella' and kind=='Impropers' and len(values)==2:
+                result.append((label,values[0],values[1]*pi/180))
+            elif style=='fourier' and kind=='Impropers' and len(values) in (4,5):
+                if len(values)==5 and values[-1] not in (0.,1.):
+                    raise ValueError('Fourier improper all flag must be zero or one')
+                result.append((label,*values[:4],int(values[4]) if len(values)==5 else 1))
             elif style == 'fene/expand' and kind == 'Bonds' and len(values) == 5:
                 result.append((label,*values))
             elif style == 'harmonic' and kind == 'Dihedrals' and len(values) == 3:
