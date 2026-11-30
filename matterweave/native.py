@@ -107,6 +107,7 @@ from .gyration_spring import GyrationSpring
 from .particle_springs import ParticleSprings
 from .group_spring import GroupSpring
 from .attraction_field import AttractionField
+from .cosine_acceleration import CosineAcceleration
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -245,6 +246,7 @@ STYLES = {'snap': SNAP,
     'particle_springs': ParticleSprings,
     'group_spring': GroupSpring,
     'attraction_field': AttractionField,
+    'cosine_acceleration': CosineAcceleration,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,

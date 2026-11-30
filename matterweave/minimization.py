@@ -93,7 +93,7 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
         state = replace(state,positions=positions,removed_dof=len(constraints.bonds))
     potentials = tuple(potentials)
     if any(getattr(p,'dynamics_only',False) for p in potentials):
-        raise ValueError('this charge model requires dynamics rather than energy minimization')
+        raise ValueError('this force model requires dynamics rather than energy minimization')
     if any(getattr(p,'reflects_particles',False) for p in potentials):
         raise ValueError('hard reflecting boundaries require dynamics rather than minimization')
     if any(getattr(p,'velocity_dependent',False) for p in potentials):

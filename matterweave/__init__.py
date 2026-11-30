@@ -419,3 +419,6 @@ __all__ += ["ParticleHeatExchange","particle_heat_exchange","particle_heat_rate_
 
 from .cosine_flow import CosineFlowKinetics,cosine_flow_kinetics,cosine_viscosity
 __all__ += ["CosineFlowKinetics","cosine_flow_kinetics","cosine_viscosity"]
+
+from .cosine_acceleration import CosineAcceleration
+__all__ += ["CosineAcceleration"]

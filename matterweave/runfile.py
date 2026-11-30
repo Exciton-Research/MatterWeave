@@ -504,7 +504,7 @@ def _parse(data):
             raise ValueError("minimize must be an object containing convergence and search settings")
         minimization = MinimizationSettings(**data["minimize"])
         if any(getattr(p,'dynamics_only',False) for p in terms):
-            raise ValueError('this charge model requires dynamics rather than minimization')
+            raise ValueError('this force model requires dynamics rather than minimization')
     npt = None
     if "npt" in data:
         if not isinstance(data["npt"], dict) or cell is None or thermostat is not None:

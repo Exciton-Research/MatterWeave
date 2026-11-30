@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "positions": [[2,2,2],[3,2.5,2],[2.5,3.5,2.25],[4.25,3,2.75]],
+  "velocities": [[0.03,0.02,0.01],[-0.01,0.03,0.02],[0.02,-0.02,0.01],[-0.03,-0.01,-0.02]],
+  "masses": [1,2,3,4],
+  "box": [8,8,8],
+  "potentials": [
+    {"style": "nm", "epsilon": 0.03},
+    {"style": "cosine_acceleration", "amplitude": 0.01, "virial_mode": "none"}
+  ],
+  "dt": 0.001,
+  "steps": 10
+}
