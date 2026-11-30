@@ -468,6 +468,7 @@ def _parse(data):
             if name=='momentum_control' and field in ('linear','angular','rescale'):continue
             if name in ('temperature_rescale','berendsen_temperature','canonical_velocity_rescale','csld_temperature') and field in ('temperature','axes','remove_com'):continue
             if name in ('temperature_rescale','berendsen_temperature','canonical_velocity_rescale','csld_temperature') and field in ('final_temperature','ramp_steps') and value is None:continue
+            if name=='cell_oscillation' and field in ('axial','tilt','reference_lengths','reference_tilts','periodic','remap','particles','volume_axes'):continue
             if name=='cell_deformation' and field in ('axial_rates','tilt_rates','remap','particles','reference_lengths','volume_axes'):continue
             if name=='berendsen_pressure' and field in ('axes','axis_controls','couple','final_pressure','ramp_steps','dilate_particles'):continue
             if name=='heat_drive' and field in ('rate','particle'):continue
@@ -529,6 +530,10 @@ def _parse(data):
         if params.get('style')=='cell_deformation' and params.get('reference_lengths') is None and (params.get('volume_axes') or any(len(row)==3 and row[1]=='erate' for key in ('axial_rates','tilt_rates') for row in params.get(key,()))):
             if state.cell is None:raise ValueError('deformation references require an initial cell')
             params['reference_lengths']=state.cell.lengths
+        if params.get('style')=='cell_oscillation' and params.get('reference_lengths') is None:
+            if state.cell is None:raise ValueError('cell oscillation references require an initial cell')
+            params.update(reference_lengths=state.cell.lengths)
+            params.setdefault('reference_tilts',state.cell.tilts);params.setdefault('periodic',state.cell.periodic);params.setdefault('start_step',state.step)
         term = potential_from_spec(params)
         validate_topology(term, n)
         terms.append(term)

@@ -43,6 +43,18 @@ def _rates(rows,names,label):
     return tuple(sorted(result))
 
 
+def _remapped_state(state,changes,shears,remap,particles):
+    lengths=list(map(Fraction,state.cell.lengths));tilts=list(map(Fraction,state.cell.tilts))
+    new_lengths=tuple(_finite(a+b,'deformed cell length') for a,b in zip(lengths,changes));new_tilts=tuple(_finite(a+b,'deformed cell tilt') for a,b in zip(tilts,shears));cell=Cell(new_lengths,new_tilts,state.cell.periodic);selected=set(state.ids if particles is None else particles);positions=[];lx,ly,lz=lengths;xy,xz,yz=tilts;dx,dy,dz=changes;dxy,dxz,dyz=shears
+    for pid,row in zip(state.ids,state.positions):
+        x,y,z=map(Fraction,row)
+        if remap=='x' and pid in selected:
+            fz=z/lz;fy=(y-yz*fz)/ly;fx=(x-xy*fy-xz*fz)/lx;position=(x+fx*dx+fy*dxy+fz*dxz,y+fy*dy+fz*dyz,z+fz*dz)
+        else:position=(x+dx/2,y+dy/2,z+dz/2)
+        positions.append(tuple(_finite(v,'deformed position') for v in position))
+    return replace(state,positions=positions,cell=cell)
+
+
 class CellDeformationResponse(NamedTuple):
     state: object
     length_changes: tuple
@@ -154,14 +166,7 @@ class CellDeformation:
             changes=[new-old for new,old in zip(proposed,lengths)]
         for name,mode,rate in self.tilt_rates:
             i=('xy','xz','yz').index(name);shears[i]=Fraction(rate)*dt if mode=='vel' else Fraction(rate)*Fraction(self.reference_lengths[1 if name=='xy' else 2])*dt if mode=='erate' else tilts[i]*_increment(Fraction(rate)*dt)
-        new_lengths=tuple(_finite(a+b,'deformed cell length') for a,b in zip(lengths,changes));new_tilts=tuple(_finite(a+b,'deformed cell tilt') for a,b in zip(tilts,shears));cell=Cell(new_lengths,new_tilts,state.cell.periodic);selected=set(state.ids if self.particles is None else self.particles);positions=[];lx,ly,lz=lengths;xy,xz,yz=tilts;dx,dy,dz=changes;dxy,dxz,dyz=shears
-        for pid,row in zip(state.ids,state.positions):
-            x,y,z=map(Fraction,row)
-            if self.remap=='x' and pid in selected:
-                fz=z/lz;fy=(y-yz*fz)/ly;fx=(x-xy*fy-xz*fz)/lx;position=(x+fx*dx+fy*dxy+fz*dxz,y+fy*dy+fz*dyz,z+fz*dz)
-            else:position=(x+dx/2,y+dy/2,z+dz/2)
-            positions.append(tuple(_finite(v,'deformed position') for v in position))
-        current=replace(state,positions=positions,cell=cell);self._validate(current);return CellDeformationResponse(current,tuple(_finite(v,'cell length increment') for v in changes),tuple(_finite(v,'cell tilt increment') for v in shears))
+        current=_remapped_state(state,changes,shears,self.remap,self.particles);self._validate(current);return CellDeformationResponse(current,tuple(_finite(v,'cell length increment') for v in changes),tuple(_finite(v,'cell tilt increment') for v in shears))
 
     def apply(self,state,*,evaluation=None,dt):return self.response(state,dt).state
 
