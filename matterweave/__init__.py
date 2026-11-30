@@ -344,3 +344,6 @@ __all__ += ["ramp_velocity_bias","deformation_velocity_bias"]
 
 from .profile_kinetics import ProfileKinetics,profile_kinetics
 __all__ += ["ProfileKinetics","profile_kinetics"]
+
+from .force_moments import ForceMoments,group_force,group_torque,force_moments
+__all__ += ["ForceMoments","group_force","group_torque","force_moments"]
