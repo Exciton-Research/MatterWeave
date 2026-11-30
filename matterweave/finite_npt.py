@@ -135,7 +135,7 @@ class _FiniteParticleNPT:
             angular = np.array(state.angular_velocities)+self.dt/2*np.array(result.torques)/inertia
             rotation = dict(angular_velocities=angular)
         state = replace(state,velocities=v,**rotation)
-        if charge_motion is not None:state=charge_motion.kick(state,self.dt/2)
+        if charge_motion is not None:state=charge_motion.kick(state,self.dt/2,phase=1)
         piston = self._kick(piston,v,mass,result,state.cell.lengths)
         bath,scale = mechanism._particle_bath(bath,2*state.kinetic_energy)
         state = self._thermalize(state,scale)

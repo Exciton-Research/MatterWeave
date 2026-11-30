@@ -825,7 +825,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 v = v + 0.5 * dt * forces / mass
             constraint_forces = None
             if step and charge_motion is not None:
-                charge,charge_rate=charge_arrays(charge_motion.kick(charge_snapshot(start_step+step),dt/2))
+                charge,charge_rate=charge_arrays(charge_motion.kick(charge_snapshot(start_step+step),dt/2,phase=1))
             constraint_tally = np.zeros(6)
             if constraints is not None:
                 v = constraint_solver.velocities(x,v)

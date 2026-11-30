@@ -535,7 +535,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
                     if state.semiaxes is not None else {})
         state = replace(state, velocities=_kick(state, result.forces, dt / 2),
                         angular_velocities=_spin_kick(state,result.torques,dt/2),**rotation)
-        if charge_motion is not None:state=charge_motion.kick(state,dt/2)
+        if charge_motion is not None:state=charge_motion.kick(state,dt/2,phase=1)
         if constraints is not None:
             state = replace(state, velocities=constraints.velocities(state.positions,state.velocities,
                             state.masses,state.cell,dt,state.ids))

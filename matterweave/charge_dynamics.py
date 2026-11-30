@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass,replace
 from fractions import Fraction
-from math import exp,expm1,fsum,isfinite
+from math import exp,expm1,fsum,isfinite,ldexp,sqrt
+from random import Random
 
 from .comb import COMB
 from .comb3 import COMB3
@@ -47,6 +48,8 @@ class ChargeDynamics:
     total_charge: float = None
     particles: tuple = None
     damping_time: float = None
+    bath_temperature: float = 0.
+    bath_seed: int = None
     propagates_charges=True
     uses_charges=True
     dynamics_only=True
@@ -56,6 +59,10 @@ class ChargeDynamics:
             raise ValueError('charge dynamics requires a supported complete native charge energy')
         if type(self.model) is ReaxFF and self.model.charge_method=='acks2':
             raise ValueError('charge dynamics does not yet propagate ACKS2 kinetic-component constraints')
+        _number(self.bath_temperature,'charge bath temperature',nonnegative=True)
+        object.__setattr__(self,'bath_temperature',float(self.bath_temperature))
+        if self.bath_seed is not None and (type(self.bath_seed) is not int or self.bath_seed<=0):raise ValueError('charge bath seed must be a positive integer')
+        if self.bath_temperature and (self.bath_seed is None or self.damping_time is None):raise ValueError('finite charge temperature requires damping_time and bath_seed')
         if self.damping_time is not None:
             _number(self.damping_time,'charge damping time',positive=True)
             value=float(self.damping_time);_number(value,'charge damping time',positive=True)
@@ -117,6 +124,7 @@ class ChargeDynamics:
         return tuple(result)
 
     def initialize(self,state):
+        if self.bath_temperature and (type(state.step) is not int or state.step<0):raise ValueError('charge bath requires a nonnegative integer step')
         indices,masses=self._rows(state);selected=set(indices)
         velocity=state.charge_velocities or (0.,)*len(state.ids)
         if any(v and i not in selected for i,v in enumerate(velocity)):
@@ -134,7 +142,11 @@ class ChargeDynamics:
         self.kinetic_energy(result)
         return result
 
-    def kick(self,state,dt):
+    def kick(self,state,dt,*,phase=0):
+        if self.bath_temperature:
+            _number(dt,'thermal charge kick duration',nonnegative=True)
+            if type(phase) is not int or phase not in (0,1):raise ValueError('charge bath kick phase must be zero or one')
+            if type(state.step) is not int or state.step<0:raise ValueError('charge bath requires a nonnegative integer step')
         indices,masses=self._rows(state)
         if state.charge_velocities is None:raise ValueError('initialize charge velocities before propagation')
         gradient=self.model.charge_gradient(state)
@@ -153,6 +165,22 @@ class ChargeDynamics:
                 try:
                     for i,w in zip(indices,inverse):velocity[i]=float(Fraction(decay)*Fraction(velocity[i])+response*w*(multiplier-Fraction(float(gradient[i]))))
                 except OverflowError as exc:raise ValueError('damped charge velocity exceeds finite range') from exc
+            if self.bath_temperature and len(indices)>1:
+                ratio=dt/self.damping_time;alpha=Fraction(-expm1(-2*ratio)) if ratio else 2*Fraction(float(dt))/Fraction(self.damping_time)
+                noise=[]
+                for i,m in zip(indices,masses):
+                    variance=Fraction(self.bath_temperature)*alpha/Fraction(m)
+                    if variance:
+                        exponent=(variance.numerator.bit_length()-variance.denominator.bit_length())//2
+                        scaled=variance/Fraction(2)**(2*exponent)
+                        amplitude=ldexp(sqrt(float(scaled)),exponent)
+                        draw=Random(f'matterweave-charge-bath/{self.bath_seed}/{state.step}/{phase}/{state.ids[i]}').gauss(0.,1.)
+                        noise.append(Fraction(amplitude)*Fraction(draw))
+                    else:noise.append(Fraction(0))
+                inverse=tuple(1/Fraction(m) for m in masses);weight=sum(inverse);total=sum(noise)
+                try:
+                    for i,w,value in zip(indices,inverse,noise):velocity[i]=float(Fraction(velocity[i])+value-total*w/weight)
+                except OverflowError as exc:raise ValueError('thermal charge velocity exceeds finite range') from exc
             velocity=self._project(velocity,indices,masses,0.)
         return replace(state,charge_velocities=velocity)
 
@@ -174,6 +202,7 @@ class ChargeDynamics:
     def temperature(self,state,boltzmann=1.):
         """Selected fictitious-charge temperature, separate from nuclei."""
         _number(boltzmann,'charge Boltzmann factor',positive=True)
+        boltzmann=float(boltzmann);_number(boltzmann,'charge Boltzmann factor',positive=True)
         indices,masses=self._rows(_state(state));dof=max(0,len(indices)-1);rates=state.charge_velocities
         energy=sum((Fraction(m)*Fraction(float(rates[i]))**2 for i,m in zip(indices,masses)),Fraction(0)) if rates is not None else Fraction(0)
         if not dof:
@@ -188,6 +217,14 @@ class ChargeDynamics:
         indices,masses=self._rows(_state(state));rates=state.charge_velocities
         try:return float(sum(Fraction(m)*Fraction(float(rates[i]))**2 for i,m in zip(indices,masses))/Fraction(self.damping_time))
         except OverflowError as exc:raise ValueError('charge damping power exceeds finite range') from exc
+
+    def expected_bath_power(self,state):
+        """Mean instantaneous removed power, including thermal injection."""
+        if self.damping_time is None:return 0.
+        indices,masses=self._rows(_state(state));rates=state.charge_velocities
+        twice_kinetic=sum((Fraction(m)*Fraction(float(rates[i]))**2 for i,m in zip(indices,masses)),Fraction(0)) if rates is not None else Fraction(0)
+        try:return float((twice_kinetic-max(0,len(indices)-1)*Fraction(self.bath_temperature))/Fraction(self.damping_time))
+        except OverflowError as exc:raise ValueError('expected charge bath power exceeds finite range') from exc
 
     def evaluate(self,state):return self.model.evaluate_equilibrated(state)
 
