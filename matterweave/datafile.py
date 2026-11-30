@@ -64,7 +64,7 @@ class LammpsData:
     molecule_ids: tuple
     origin: tuple
     atom_style: str
-    type_labels: object = field(default_factory=lambda:MappingProxyType({}))
+    type_labels: object = field(default_factory=lambda:MappingProxyType({}),init=False)
     source_to_native: tuple = field(default=((1.,0.,0.),(0.,1.,0.),(0.,0.,1.)),init=False)
 
     def run_fields(self):
@@ -539,7 +539,8 @@ def _read(path,atom_style,periodic,mass_by_type):
                   quaternions=[orientations[i] for i in ids] if atom_style == 'ellipsoid' else None,
                   angular_momenta=[angular.get(i,(0.,0.,0.)) for i in ids] if atom_style == 'ellipsoid' else None)
     imported = LammpsData(state,MappingProxyType(topology),MappingProxyType(coefficients),
-                         tuple(atoms[i][3] for i in ids),origin,atom_style,MappingProxyType(labels))
+                         tuple(atoms[i][3] for i in ids),origin,atom_style)
+    object.__setattr__(imported,'type_labels',MappingProxyType(labels))
     if rotation is not None:
         object.__setattr__(imported,'source_to_native',rotation)
     return imported
