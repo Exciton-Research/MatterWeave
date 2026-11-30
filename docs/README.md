@@ -27,6 +27,7 @@ documentation by task.
 - [Electrostatics and mesh methods](mesh-electrostatics.md)
 - [Rotating spheres](sphere-contacts.md) and [ellipsoids](ellipsoids.md)
 - [Free-energy workflows](free-energy-workflows.md)
+- [Sampled harmonic free energy and replica uncertainty](scientific-example.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability
@@ -39,6 +40,7 @@ documentation by task.
 ## Validation and methods
 
 - [Development and documentation checks](development.md)
+- [Release preparation](releasing.md)
 - [Validation and reproducible results](validation.md)
 - [Reference comparisons](lammps-comparison.md)
 - [Reference-kernel costs](reference-performance.md)
