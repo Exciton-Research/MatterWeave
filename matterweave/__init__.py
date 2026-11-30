@@ -293,3 +293,6 @@ __all__ += ['coordination_numbers','centrosymmetry','radial_distribution','Radia
 
 from .orientation import BondOrientationalOrder,bond_orientational_order,orientational_coordination
 __all__ += ['BondOrientationalOrder','bond_orientational_order','orientational_coordination']
+
+from .common_neighbors import CommonNeighborAnalysis,common_neighbor_analysis
+__all__ += ['CommonNeighborAnalysis','common_neighbor_analysis']
