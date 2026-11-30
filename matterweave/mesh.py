@@ -9,9 +9,11 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from math import erfc, pi, prod
 from numbers import Integral
+from typing import Optional
 
 from .core import Evaluation
-from .electrostatics import _ewald_finish, _ewald_real, _ewald_state
+from .electrostatics import (_ewald_finish, _ewald_geometry, _ewald_real, _ewald_state,
+                             _slab_correction, _validate_slab_factor)
 from .interactions import _number
 from .neighbors import _check_box
 from .potentials import _VirialPotential
@@ -101,6 +103,7 @@ class PPPM(_VirialPotential):
     (default) gives forces equal to the mesh energy gradient. ik instead
     preserves total momentum to roundoff. Parameters must be converged for
     the system; this solver does not automatically select an accuracy.
+    slab_factor selects periodic-x/y, open-z slabs with vacuum extension.
     """
     uses_charges = True
     cutoff: float = 3.
@@ -112,6 +115,7 @@ class PPPM(_VirialPotential):
     special_bonds: object = None
     differentiation: str = 'analytic'
     skin: float = .3
+    slab_factor: Optional[float] = None
     _real_cache: object = field(default=None,init=False,repr=False,compare=False)
 
     def __post_init__(self):
@@ -131,10 +135,12 @@ class PPPM(_VirialPotential):
             raise ValueError('expected a SpecialBonds topology')
         if self.differentiation not in ('analytic','ik'):
             raise ValueError('PPPM differentiation must be analytic or ik')
+        _validate_slab_factor(self.slab_factor)
 
     def _real(self,state,forces,tally):
         np = _numpy()
-        if any(state.cell.tilts) or getattr(state,'_sum_periodic_images',False):
+        if (any(state.cell.tilts) or getattr(state,'_sum_periodic_images',False)
+                or getattr(state,'_slab',False)):
             return _ewald_real(state,self.cutoff,self.alpha,self.dielectric,forces,tally)
         from .array_md import _Bins
         _check_box(state,self.cutoff)
@@ -184,6 +190,7 @@ class PPPM(_VirialPotential):
 
     def _evaluate(self,state,tally):
         np = _numpy()
+        state = _ewald_geometry(state,self.slab_factor)
         qsum = _ewald_state(state,self.neutralizing_background)
         forces = [[0.,0.,0.] for _ in state.ids]
         energy = self._real(state,forces,tally)
@@ -230,4 +237,6 @@ class PPPM(_VirialPotential):
         # Corrections add into ordinary lists just as in the direct solver.
         forces = result.tolist()
         energy = _ewald_finish(state,self.alpha,self.dielectric,qsum,self.special_bonds,energy,forces,tally)
+        if self.slab_factor is not None:
+            energy += _slab_correction(state,qsum,self.dielectric,forces,tally)
         return Evaluation(energy,tuple(map(tuple,forces)))

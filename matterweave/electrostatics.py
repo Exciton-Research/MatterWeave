@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from itertools import product
 from math import cos, erfc, exp, fsum, isfinite, pi, sin, sqrt
+from typing import Optional
 
 from .core import Cell,Evaluation
 from .interactions import _number
@@ -42,9 +43,70 @@ def _ewald_cell(state):
     return Cell(tuple(map(float,state.cell.lengths)),tuple(map(float,state.cell.tilts)),state.cell.periodic)
 
 
+def _validate_slab_factor(factor):
+    if factor is not None:
+        _number(factor, 'slab_factor', positive=True)
+        if factor <= 1:
+            raise ValueError('slab_factor must exceed one')
+
+
+class _SlabState:
+    # Only the reciprocal calculation sees the vacuum-extended periodic cell.
+    # Real pairs and molecular corrections keep the physical open-z distance.
+    def __init__(self, state, factor):
+        self._original = state
+        cell = state.cell
+        lengths = tuple(map(float, cell.lengths))
+        self.cell = Cell((lengths[0], lengths[1], lengths[2]*factor),
+                         tuple(map(float, cell.tilts)))
+        self._slab = True
+
+    def __getattr__(self, name):
+        return getattr(self._original, name)
+
+
+def _ewald_geometry(state, factor):
+    if factor is None:
+        return state
+    cell = state.cell
+    if cell is None or cell.periodic != (True, True, False):
+        raise ValueError('slab electrostatics require periodic x/y and open z')
+    if cell.tilts[1] != 0 or cell.tilts[2] != 0:
+        raise ValueError('slab electrostatics allow only xy tilt')
+    if any(not 0 <= p[2] <= cell.lengths[2] for p in state.positions):
+        raise ValueError('slab particles must remain inside the physical z bounds')
+    if getattr(state, '_sum_periodic_images', False):
+        raise ValueError('slab electrostatics do not support PeriodicImages')
+    return _SlabState(state, factor)
+
+
+def _slab_correction(state, qsum, dielectric, forces, tally):
+    # Yeh-Berkowitz with the nonneutral Ballenegger extension. Centering z
+    # avoids cancellation under common translations; Q*M2 and Q^2*Lz^2/12
+    # make both energy and forces independent of that choice of origin.
+    center = float(state._original.cell.lengths[2])/2
+    z = [float(p[2])-center for p in state.positions]
+    moment = fsum(q*x for q, x in zip(state.charges, z))
+    second = fsum(q*x*x for q, x in zip(state.charges, z))
+    coefficient = 2*pi/(state.cell.volume*dielectric)
+    energy = coefficient*(moment*moment-qsum*second-qsum*qsum*state.cell.lengths[2]**2/12)
+    for row, q, x in zip(forces, state.charges, z):
+        row[2] -= 2*coefficient*q*(moment-qsum*x)
+    if tally is not None:
+        # Derivatives at fixed fractional coordinates and fixed slab_factor.
+        # All allowed xy shears leave the slab-normal moments unchanged.
+        tally[0] += energy
+        tally[1] += energy
+        tally[2] -= energy
+    if not isfinite(energy):
+        raise ValueError('slab electrostatic energy exceeds the finite range')
+    return energy
+
+
 def _ewald_real(state, cutoff, alpha, dielectric, forces, tally):
     energy = 0.
-    for i, j, delta, squared in neighbor_pairs(state, cutoff):
+    real_state = state._original if getattr(state, '_slab', False) else state
+    for i, j, delta, squared in neighbor_pairs(real_state, cutoff):
         charge = state.charges[i]*state.charges[j]/dielectric
         if charge == 0:
             continue
@@ -150,8 +212,9 @@ class Ewald(_VirialPotential):
     """Direct Ewald sum with explicit splitting and reciprocal cutoff.
 
     Cubic integer reciprocal range [-kmax,kmax]^3, fully periodic cells,
-    conducting external boundary. Nonneutral cells require an explicit
-    neutralizing background. This reference solver does not use an FFT.
+    conducting external boundary. slab_factor instead selects open-z slabs
+    with vacuum extension and a Yeh-Berkowitz correction. Nonneutral cells
+    require an explicit neutralizing background. This solver does not use an FFT.
     """
     uses_charges = True
     cutoff: float = 3.
@@ -160,6 +223,7 @@ class Ewald(_VirialPotential):
     dielectric: float = 1.
     neutralizing_background: bool = False
     special_bonds: SpecialBonds | None = None
+    slab_factor: Optional[float] = None
 
     def __post_init__(self):
         for name in ('cutoff', 'alpha', 'dielectric'):
@@ -170,8 +234,10 @@ class Ewald(_VirialPotential):
             raise ValueError('neutralizing_background must be a boolean')
         if self.special_bonds is not None and not isinstance(self.special_bonds, SpecialBonds):
             raise ValueError('expected a SpecialBonds topology')
+        _validate_slab_factor(self.slab_factor)
 
     def _evaluate(self, state, tally):
+        state = _ewald_geometry(state, self.slab_factor)
         qsum = _ewald_state(state,self.neutralizing_background)
         cell = _ewald_cell(state)
         forces, energy = [[0.,0.,0.] for _ in state.ids], 0.
@@ -200,4 +266,6 @@ class Ewald(_VirialPotential):
                     tally[index] += contribution*((1. if i == j else 0.)-
                         2*k[i]*k[j]*(1/squared+1/(4*a*a)))
         energy = _ewald_finish(state,a,self.dielectric,qsum,self.special_bonds,energy,forces,tally)
+        if self.slab_factor is not None:
+            energy += _slab_correction(state,qsum,self.dielectric,forces,tally)
         return Evaluation(energy, tuple(map(tuple, forces)))

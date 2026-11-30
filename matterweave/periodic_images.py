@@ -47,6 +47,8 @@ class PeriodicImages(_VirialPotential):
     def __post_init__(self):
         if type(self.pair) not in IMAGE_PAIR_TYPES:
             raise ValueError('periodic images require a supported pair or electrostatic model')
+        if getattr(self.pair,'slab_factor',None) is not None:
+            raise ValueError('slab electrostatics do not support PeriodicImages')
         if self.pair.special_bonds is not None and type(self.pair) not in EXCLUSION_TYPES:
             raise ValueError('finite periodic image pairs require image-resolved molecular exclusions; special_bonds is not supported')
         if type(self.max_images) is not int or self.max_images <= 0:
