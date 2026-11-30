@@ -110,18 +110,18 @@ def _boundary_contacts(region,point):
     return tuple(contacts)
 
 
-def contact_events(region,point,*,step=0):
-    """Distance, allowed-side normal and boundary velocity per step."""
+def _contact_sites(region,point,*,step=0,velocities=True):
+    """Contact events with stable child/face paths; optionally omit velocities."""
     from .region_open import OpenRegion
     from .region_motion import MovingRegion,_multiply
-    if isinstance(region,_BooleanRegion):return region._events(point,step)
+    if isinstance(region,_BooleanRegion):return region._events(point,step,_paths=True,_velocities=velocities)
     if type(region) is MovingRegion:
-        local,rotation=_local(region,point,step);velocity=region.velocity_per_step(point,step)
+        local,rotation=_local(region,point,step);velocity=region.velocity_per_step(point,step) if velocities else (0.,0.,0.)
         events=[]
-        for distance,normal,local_velocity in contact_events(region.region,local,step=step):
+        for distance,normal,local_velocity,path in _contact_sites(region.region,local,step=step,velocities=velocities):
             moved=_multiply(rotation,local_velocity)
             events.append((distance,_multiply(rotation,normal) if normal is not None else None,
-                tuple(a+b for a,b in zip(velocity,moved))))
+                tuple(a+b for a,b in zip(velocity,moved)),path))
         return tuple(events)
     if type(region) is OpenRegion:contacts=region.contacts(point,step=step)
     else:
@@ -129,8 +129,13 @@ def contact_events(region,point,*,step=0):
         except _OutsideRegion:
             closed,strict=_levels(region,point)
             contacts=_boundary_contacts(region,point) if closed and not strict else ()
-    return tuple((distance,normal,(0.,0.,0.)) for distance,normal in contacts)
+    return tuple((distance,normal,(0.,0.,0.),(face,)) for face,(distance,normal) in enumerate(contacts))
 
+
+
+def contact_events(region,point,*,step=0):
+    """Distance, allowed-side normal and boundary velocity per step."""
+    return tuple(event[:3] for event in _contact_sites(region,point,step=step))
 
 def has_motion(region):
     from .region_motion import MovingRegion
@@ -162,19 +167,20 @@ class _BooleanRegion:
 
     def contains(self,point,*,step=0):return region_contains(self,point,step=step)
 
-    def _events(self,point,step):
+    def _events(self,point,step,*,_paths=False,_velocities=True):
         point=_vector(point,'Boolean region contact point')
         if not self.contains(point,step=step):return ()
         events=[];children=self._query_regions
         for i,child in enumerate(children):
-            for distance,normal,velocity in contact_events(child,point,step=step):
+            for distance,normal,velocity,path in _contact_sites(child,point,step=step,velocities=_velocities):
                 near=point if normal is None else tuple(x-distance*n for x,n in zip(point,normal))
                 others=[other for j,other in enumerate(children) if j!=i]
                 if normal is not None or distance==0.:
                     if self._query_operation=='union':
                         if any(not _open(other) and region_contains(other,near,step=step) for other in others):continue
                     elif not all(region_contains(other,near,step=step) for other in others):continue
-                events.append((distance,normal,velocity))
+                event=(distance,normal,velocity)
+                events.append(event+((i,)+path,) if _paths else event)
         return tuple(events)
 
     def contacts(self,point,*,step=0):

@@ -174,17 +174,14 @@ class MDRContact:
         regions=[]
         for region,gamma in self.region_walls:
             if isinstance(region,dict):region=region_from_spec(region)
-            base=region.region if type(region) is MovingRegion else region
-            if type(base) not in (PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion):raise ValueError('MDR region walls require supported primitive surfaces')
-            if type(base) in (BlockRegion,PrismRegion) and base.side!='in':raise ValueError('MDR blocks and prisms require the inside region')
-            if type(base) is CylinderRegion and base.side=='out' and (base.lower is not None or base.upper is not None):raise ValueError('MDR outside cylinders must have no end caps')
+            self._region_leaves(region)
             gamma=self.surface_energy if gamma is None else gamma;_number(gamma,'MDR region surface energy',nonnegative=True)
             regions.append((region,float(gamma)))
         if len(set(regions))!=len(regions):raise ValueError('MDR region walls must be distinct')
         object.__setattr__(self,'region_walls',tuple(regions))
         if self.wall_dt is not None:
             _number(self.wall_dt,'MDR wall timestep',positive=True);value=float(self.wall_dt);_number(value,'MDR wall timestep',positive=True);object.__setattr__(self,'wall_dt',value)
-        if any(type(region) is MovingRegion for region,gamma in regions) and self.wall_dt is None:raise ValueError('moving MDR regions require wall_dt')
+        if any(type(leaf) is MovingRegion for region,gamma in regions for path,leaf in self._region_leaves(region)) and self.wall_dt is None:raise ValueError('moving MDR regions require wall_dt')
 
         if not all(isfinite(v) and v > 0. for v in (self.modulus,self.shear,self.bulk)):
             raise ValueError('MDR elastic moduli must remain finite and positive')
@@ -198,6 +195,18 @@ class MDRContact:
     @property
     def contact_history_size(self):return max(35,19+34*self.wall_count)
     @staticmethod
+    def _region_leaves(region,prefix=()):
+        from .regions import PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion,MovingRegion,UnionRegion,IntersectionRegion
+        if type(region) in (UnionRegion,IntersectionRegion):
+            if region.side!='in':raise ValueError('MDR Boolean regions require the inside operation')
+            return tuple(row for i,child in enumerate(region.regions) for row in MDRContact._region_leaves(child,prefix+(i,)))
+        base=region.region if type(region) is MovingRegion else region
+        if type(base) not in (PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion):raise ValueError('MDR leaves require supported primitives; move individual Boolean children')
+        if type(base) in (BlockRegion,PrismRegion) and base.side!='in':raise ValueError('MDR blocks and prisms require the inside region')
+        if type(base) is CylinderRegion and base.side=='out' and (base.lower is not None or base.upper is not None):raise ValueError('MDR outside cylinders must have no end caps')
+        return ((prefix,region),)
+
+    @staticmethod
     def _region_faces(region):
         from .regions import CylinderRegion,BlockRegion,PrismRegion,MovingRegion
         base=region.region if type(region) is MovingRegion else region
@@ -206,7 +215,7 @@ class MDRContact:
         return 1
 
     @property
-    def _region_facets(self):return tuple((region,gamma,face) for region,gamma in self.region_walls for face in range(self._region_faces(region)))
+    def _region_facets(self):return tuple((region,gamma,path+(face,) if path else face) for region,gamma in self.region_walls for path,leaf in self._region_leaves(region) for face in range(self._region_faces(leaf)))
 
     @property
     def wall_count(self):return len(self.walls)+len(self._region_facets)
@@ -280,6 +289,7 @@ class MDRContact:
         return pair,walls
 
     def _region_geometry(self,state,region,*,face=0):
+        if isinstance(face,tuple):return self._boolean_geometry(state,region,face)
         from .regions import PlaneRegion,SphereRegion,CylinderRegion,MovingRegion
         moving=type(region) is MovingRegion;base=region.region if moving else region
         from .region_motion import _multiply
@@ -327,6 +337,25 @@ class MDRContact:
             spin=tuple(radius*w for w in state.angular_velocities[i])
             rows.append((i,None,None,normal,overlap,reff,state.masses[i],relative,spin,state.angular_velocities[i],(radius,0.),1.))
         return rows
+
+    def _boolean_geometry(self,state,region,path):
+        from types import SimpleNamespace
+        from .region_boolean import _contact_sites,region_contains
+        from .region_geometry import _outside
+        if state.cell is not None and any(state.cell.periodic):raise ValueError('MDR Boolean walls require a nonperiodic cell')
+        leaf=region
+        for index in path[:-1]:leaf=leaf.regions[index]
+        result=[]
+        for i,point in enumerate(state.positions):
+            point=tuple(map(float,point))
+            if not region_contains(region,point,step=state.step):_outside()
+            sites=_contact_sites(region,point,step=state.step,velocities=False)
+            if any(distance<=0. for distance,normal,velocity,site in sites):_outside()
+            event=next((row for row in sites if row[3]==path),None)
+            if event is None or event[0]>=state.radii[i]:continue
+            single=SimpleNamespace(positions=(point,),velocities=(state.velocities[i],),masses=(state.masses[i],),radii=(state.radii[i],),angular_velocities=(state.angular_velocities[i],),cell=state.cell,step=state.step)
+            for row in self._region_geometry(single,leaf,face=path[-1]):result.append((i,)+row[1:])
+        return result
 
     def _penalties(self,state,geometry):
         edges = {tuple(sorted(row[:2])):row for row in geometry}
