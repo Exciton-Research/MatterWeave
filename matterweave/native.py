@@ -99,6 +99,7 @@ from .spica import SPICAAngles,SPICAPairs
 from .bonded_tables import TabulatedBonds,TabulatedAngles
 from .dipole_angles import DipoleAngles
 from .polynomial_bonds import GromosBonds,QuarticExponentialBonds
+from .cosine_impropers import CosineSquaredImpropers,RingImpropers
 from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
@@ -205,6 +206,7 @@ STYLES = {
     'tabulated_bonds': TabulatedBonds,'tabulated_angles': TabulatedAngles,
     'dipole_angles': DipoleAngles,
     'gromos_bonds': GromosBonds,'quartic_exp_bonds': QuarticExponentialBonds,
+    'cosine_squared_impropers': CosineSquaredImpropers,'ring_impropers': RingImpropers,
     'dreiding_hydrogen_bonds': DreidingHydrogenBonds,
     'charmm_coulomb': CharmmCoulomb,'charmm_implicit_dihedrals': CharmmImplicitDihedrals,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,

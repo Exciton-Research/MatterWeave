@@ -195,7 +195,7 @@ class LammpsData:
                 if sign not in (-1.,1.) or n!=int(n) or not 0<=n<=6:
                     raise ValueError('CVFF improper import requires sign -1/+1 and multiplicity 0 through 6')
                 result.append((label,k,int(sign),int(n)))
-            elif style=='umbrella' and kind=='Impropers' and len(values)==2:
+            elif style in ('umbrella','cossq','ring') and kind=='Impropers' and len(values)==2:
                 result.append((label,values[0],values[1]*pi/180))
             elif style in ('distance','sqdistharm') and kind=='Impropers' and len(values)==2:
                 result.append((label,*values))

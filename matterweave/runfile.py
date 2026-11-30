@@ -135,6 +135,7 @@ def _resolve_system(data,directory):
                'cosine_squared_restricted_dihedrals':'Dihedrals','cosine_shift_exp_dihedrals':'Dihedrals',
                'harmonic_impropers':'Impropers','typed_impropers':'Impropers',
                'cvff_impropers':'Impropers','umbrella_impropers':'Impropers','fourier_impropers':'Impropers',
+               'cosine_squared_impropers':'Impropers','ring_impropers':'Impropers',
                'distance_impropers':'Impropers','squared_distance_impropers':'Impropers',
                'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals','charmm_force_switch_dihedrals':'Dihedrals',
                'charmm_implicit_dihedrals':'Dihedrals',
@@ -222,7 +223,7 @@ def _resolve_system(data,directory):
                             'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
                             'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
                             'cosine_squared_restricted_angles':'cosine/squared/restricted','expression_angles':'lepton'}
-            improper_styles={'cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
+            improper_styles={'cosine_squared_impropers':'cossq','ring_impropers':'ring','cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
             dihedral_styles={'multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
                 'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
