@@ -136,6 +136,7 @@ class MDRContact:
     history = True
     particle_memory = True
     velocity_dependent = True
+    requires_spheres = True
 
     def __post_init__(self):
         _number(self.young,'MDR Young modulus',positive=True)

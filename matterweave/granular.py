@@ -35,6 +35,7 @@ class GranularContact(_VirialPotential):
     history: bool = False
     tangential_stiffness: float = None
     velocity_dependent = True
+    requires_spheres = True
 
     def __post_init__(self):
         _number(self.normal_stiffness,'normal_stiffness',positive=True)

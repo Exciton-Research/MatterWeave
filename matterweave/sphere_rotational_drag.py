@@ -33,6 +33,7 @@ class SphereRotationalDrag(_VirialPotential):
 
     dynamics_only = True
     velocity_dependent = True
+    requires_spheres = True
 
     def __post_init__(self):
         _number(self.gamma,'sphere rotational drag');limit=_positive_integer(self.max_atoms,'max_atoms');budget=_positive_integer(self.max_operations,'max_operations')

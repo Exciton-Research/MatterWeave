@@ -432,7 +432,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             npt=npt,npt_rates=_npt_rates,restart_virial_lower=_restart_virial_lower,constraints=constraints,
             charge_velocities=charge_velocities)
         return
-    if contact_history or any(v is not None for v in (_restart_torques,_restart_virial,_restart_energy)):
+    if contact_history or _restart_torques is not None:
         raise ValueError('saved sphere integration values require sphere radii')
     x = np.array(positions, dtype=np.float64, copy=True)
     v = np.array(velocities, dtype=np.float64, copy=True)
@@ -568,6 +568,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     native_terms = potentials
     if general_cell:
         native_terms = tuple(p for p in (model, bonds, angles, dihedrals) if p is not None)+potentials
+    conservative = not any(getattr(term,'velocity_dependent',False) for term in native_terms)
+    measure_virial = measure_virial or not conservative
     fast_model = model is not None and not general_cell
     mass = mass.reshape(-1, 1)
     from .charge_dynamics import charge_propagator
@@ -595,8 +597,21 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         update_bath = _langevin_update(thermostat, mass, len(x), dt)
     if _restart_forces is not None:
         _restart_forces = np.array(_restart_forces, dtype=np.float64, copy=True)
-        if thermostat is None or _restart_forces.shape != x.shape or not np.isfinite(_restart_forces).all():
-            raise ValueError("invalid integration forces in Langevin checkpoint")
+        if (thermostat is None and conservative) or _restart_forces.shape != x.shape or not np.isfinite(_restart_forces).all():
+            raise ValueError("invalid cached integration forces")
+
+
+    saved_point=None
+    if not conservative and _restart_forces is not None:
+        virial=np.asarray(_restart_virial);lower_virial=np.asarray(_restart_virial_lower)
+        if (virial.shape!=(6,) or lower_virial.shape!=(3,) or virial.dtype.kind not in 'fiu'
+                or lower_virial.dtype.kind not in 'fiu' or not np.isfinite(virial).all()
+                or not np.isfinite(lower_virial).all() or _restart_energy is None
+                or isinstance(_restart_energy,bool) or not isfinite(_restart_energy)):
+            raise ValueError('velocity-dependent point restart requires finite integration energy and virial')
+        saved_point=(float(_restart_energy),np.array(virial,dtype=float,copy=True),np.array(lower_virial,dtype=float,copy=True))
+    elif any(value is not None for value in (_restart_virial,_restart_virial_lower,_restart_energy)):
+        raise ValueError('cached point energy and virial require velocity-dependent models and saved forces')
 
     def context(destination_step):
         arrays = (x, v, forces, np.broadcast_to(mass, (len(x), 1)), box)
@@ -770,7 +785,11 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     raise ValueError(f"{name}: forces and potential energy must be finite")
                 forces += term_forces
                 energy += float(term_energy)
-            if thermostat is not None:
+            restored_point=step==0 and saved_point is not None
+            if restored_point:
+                forces=_restart_forces;_restart_forces=None
+                energy,tally,lower=saved_point;saved_point=None
+            if thermostat is not None and not restored_point:
                 if step == 0 and _restart_forces is not None:
                     # The saved drag used the velocity before the final half kick.
                     forces = _restart_forces
@@ -817,11 +836,11 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             for array in (x, v, forces):
                 array.flags.writeable = False
             tensor = _from_moments(tally + constraint_tally + _outer_sum(v, mass*v), box) if pressure else None
-            extended = ensemble.energy(float(energy+kinetic), box) if ensemble is not None else None
+            extended = ensemble.energy(float(energy+kinetic), box) if ensemble is not None and conservative else None
             charge_kinetic=charge_motion.kinetic_energy(charge_snapshot(start_step+step)) if charge_motion is not None else 0.
             if charge_motion is not None:
                 if extended is not None:extended+=charge_kinetic
-                elif ensemble is None and thermostat is None:extended=float(energy+kinetic)+charge_kinetic
+                elif ensemble is None and conservative and thermostat is None:extended=float(energy+kinetic)+charge_kinetic
             if extended is not None and not isfinite(extended):
                 raise ValueError("extended energy exceeds the finite range")
             yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings,
@@ -829,6 +848,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                         integration_state, ensemble.chain_state if ensemble is not None else None,
                         extended_energy=extended, charges=charge, removed_dof=removed_dof,
                         constraint_forces=constraint_forces,
-                        integration_virial=tuple(map(float,tally)) if lower is not None else None,
-                        integration_virial_lower=tuple(map(float,lower)) if lower is not None else None,
+                        integration_virial=tuple(map(float,tally)) if lower is not None or not conservative else None,
+                        integration_virial_lower=tuple(map(float,lower)) if lower is not None else
+                            (tuple(map(float,tally[3:])) if not conservative else None),
                         charge_velocities=charge_rate,charge_kinetic_energy=charge_kinetic)

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "positions": [[2,2,2],[3,2.5,2],[2.5,3.5,2.25],[4.25,3,2.75]],
+  "velocities": [[0.03,0.02,0.01],[-0.01,0.03,0.02],[0.02,-0.02,0.01],[-0.03,-0.01,-0.02]],
+  "masses": [1,2,3,4],
+  "box": [8,8,8],
+  "potentials": [
+    {"style": "uniform_field", "force": [0.001,-0.002,0]},
+    {"style": "viscous_drag", "gamma": 0.1, "virial_mode": "position"}
+  ],
+  "dt": 0.001,
+  "steps": 10
+}

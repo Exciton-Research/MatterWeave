@@ -428,3 +428,6 @@ __all__ += ["IntrinsicTorque"]
 
 from .sphere_rotational_drag import SphereRotationalDrag
 __all__ += ["SphereRotationalDrag"]
+
+from .viscous_drag import ViscousDrag
+__all__ += ["ViscousDrag"]

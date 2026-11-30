@@ -534,7 +534,7 @@ def _parse(data):
     if any(getattr(p,'reflects_particles',False) for p in terms) and (constraints is not None or minimization is not None):
         raise ValueError('hard reflecting boundaries require unconstrained dynamics')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
-        if state.radii is None:
+        if state.radii is None and any(getattr(term,'requires_spheres',False) for term in terms):
             raise ValueError('velocity-dependent sphere models require sphere radii')
         if minimization is not None:
             raise ValueError('velocity-dependent models require dynamics rather than minimization')

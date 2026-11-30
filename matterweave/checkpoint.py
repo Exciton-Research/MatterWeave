@@ -168,6 +168,13 @@ def save_checkpoint(path, frame: Frame):
         metadata.update(charge_dynamics_base_version=metadata['version'],version=26,
             charge_kinetic_energy=float(frame.charge_kinetic_energy))
         extra_arrays['charge_velocities']=frame.charge_velocities
+    if (frame.radii is None and frame.semiaxes is None and
+            any(getattr(p,'velocity_dependent',False) for p in settings.potentials)):
+        metadata.update(velocity_forces_base_version=metadata['version'],version=27,
+            point_energy=float(frame.potential_energy))
+        extra_arrays['integration_forces']=frame.forces
+        extra_arrays['integration_virial']=np.asarray(frame.integration_virial)
+        extra_arrays['integration_virial_lower']=np.asarray(frame.integration_virial_lower)
     path = Path(path)
     temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
     try:
@@ -189,6 +196,15 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
+    if type(version) is int and version==27:
+        base=metadata.get('velocity_forces_base_version');energy=metadata.get('point_energy')
+        if (type(base) is not int or not 14<=base<=26 or type(energy) not in (int,float)
+                or not isfinite(energy) or any(name not in archive for name in
+                    ('integration_forces','integration_virial','integration_virial_lower'))):
+            raise ValueError('velocity-dependent point checkpoint requires its base format and integration state')
+        metadata=dict(metadata,version=base);version=base
+    elif 'velocity_forces_base_version' in metadata or 'point_energy' in metadata:
+        raise ValueError('velocity-dependent point state requires checkpoint version 27')
     if type(version) is int and version==26:
         base=metadata.get('charge_dynamics_base_version')
         if type(base) is not int or not 14<=base<=25 or 'charge_velocities' not in archive:
@@ -276,6 +292,12 @@ def _validate_frame(frame):
     if (not all(isfinite(e) for e in (frame.potential_energy, frame.kinetic_energy))
             or not isfinite(frame.potential_energy+frame.kinetic_energy)):
         raise ValueError("checkpoint energies must be finite")
+    if (frame.radii is None and frame.semiaxes is None and
+            any(getattr(p,'velocity_dependent',False) for p in frame.settings.potentials)):
+        for name,width in (('integration_virial',6),('integration_virial_lower',3)):
+            values=np.asarray(getattr(frame,name))
+            if values.shape!=(width,) or values.dtype.kind not in 'fiu' or not np.isfinite(values).all():
+                raise ValueError('velocity-dependent point checkpoint requires its finite integration virial')
     box, mass = np.asarray(frame.settings.box), np.asarray(frame.settings.masses)
     if not isfinite(frame.settings.dt) or frame.settings.dt <= 0:
         raise ValueError("checkpoint timestep must be positive and finite")
@@ -515,6 +537,10 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
         spheres = version in (17,18,24,25)
         ellipsoids = version in (21,22,23)
         finite = spheres or ellipsoids
+        point_cache='velocity_forces_base_version' in metadata
+        if point_cache!=(not finite and any(getattr(p,'velocity_dependent',False) for p in native_models)):
+            raise ValueError('velocity-dependent point model requires saved integration state')
+        if point_cache:lower=archive['integration_virial_lower']
         if finite:
             if version in (22,25) and (not isinstance(cell,Cell) or
                     not np.array_equal(archive['box'],cell.lengths) or 'chain_state' not in metadata):
@@ -540,14 +566,14 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
                              _chain_state=json.dumps(metadata["chain_state"]) if "chain_state" in metadata else None,
                              _integrator_state=integration_state,
                              types=archive["types"] if version >= 6 else None, thermostat=thermostat,
-                             _restart_forces=archive["integration_forces"] if thermostat is not None or finite else None,
+                             _restart_forces=archive["integration_forces"] if thermostat is not None or finite or point_cache else None,
                              radii=archive['radii'] if spheres else None,
                              angular_velocities=archive['angular_velocities'] if spheres else None,
                              _restart_torques=archive['torques'] if finite else None,
-                             _restart_virial=archive['integration_virial'] if finite else None,
-                             _restart_virial_lower=lower if finite else None,
+                             _restart_virial=archive['integration_virial'] if finite or point_cache else None,
+                             _restart_virial_lower=lower if finite or point_cache else None,
                              _restart_energy=(metadata['sphere_energy'] if spheres else
-                                              metadata['ellipsoid_energy'] if ellipsoids else None),
+                                              metadata['ellipsoid_energy'] if ellipsoids else metadata['point_energy'] if point_cache else None),
                              semiaxes=archive['semiaxes'] if ellipsoids else None,
                              quaternions=archive['quaternions'] if ellipsoids else None,
                              angular_momenta=archive['angular_momenta'] if ellipsoids else None,

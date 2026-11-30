@@ -96,15 +96,16 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         frames = pressure_steps(state,terms,dt,steps,saved,ensemble)
     else:
         frames = _steps(state,terms,dt,steps,saved,ensemble,thermostat,constraints)
+    conservative = not any(getattr(term,'velocity_dependent',False) for term in terms)
     for state,result in frames:
         reported,constraint_forces = constrained_observables(state,result,constraints)
         if npt is not None:
             settings = replace(settings,box=_readonly(state.cell.lengths),cell=state.cell)
-        extended = ensemble.energy(result.energy+state.kinetic_energy,state.cell.lengths) if ensemble is not None else None
+        extended = ensemble.energy(result.energy+state.kinetic_energy,state.cell.lengths) if ensemble is not None and conservative else None
         charge_kinetic=charge_motion.kinetic_energy(state) if charge_motion is not None else 0.
         if charge_motion is not None:
             if extended is not None:extended+=charge_kinetic
-            elif ensemble is None and thermostat is None:extended=result.energy+state.kinetic_energy+charge_kinetic
+            elif ensemble is None and conservative and thermostat is None:extended=result.energy+state.kinetic_energy+charge_kinetic
         if (not isfinite(state.kinetic_energy) or not isfinite(result.energy+state.kinetic_energy)
                 or (extended is not None and not isfinite(extended))):
             raise ValueError('ellipsoid kinetic or extended energy exceeds the finite range')
