@@ -1,4 +1,4 @@
-"""Fixed-cell conjugate-gradient or steepest-descent energy minimization."""
+"""Fixed-cell conjugate-gradient, steepest-descent and damped energy minimization."""
 
 from dataclasses import dataclass, replace
 from fractions import Fraction

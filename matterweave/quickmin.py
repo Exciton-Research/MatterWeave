@@ -44,6 +44,7 @@ def relax(state,settings,constraints,projection,measure,current,norm,criterion,u
         if criterion<=settings.ftol:reason='force tolerance';break
         if iterations==settings.maxiter:reason='iteration limit';break
         if evaluations==settings.maxeval:reason='evaluation limit';break
+        previous_velocity=velocity;previous_gradient=gradient;previous_charges=state.charges
         dot=_directional_force(gradient,velocity)
         if dot<0:velocity=((0.,)*3,)*len(gradient);last_negative=iterations+1
         else:
@@ -67,14 +68,11 @@ def relax(state,settings,constraints,projection,measure,current,norm,criterion,u
             except (ValueError,OverflowError,ZeroDivisionError):dt*=.5;continue
             accepted=True;break
         if not accepted:reason='evaluation limit' if evaluations==settings.maxeval else 'damped motion stalled';break
-        stalled=False
-        if iterations and trial_state.positions==state.positions and trial_state.quaternions==state.quaternions:
-            try:
-                following=_move(trial_state,kicked,dt,settings,constraints,projection,origin);stalled=following.positions==trial_state.positions and following.quaternions==trial_state.quaternions
-            except (ValueError,OverflowError,ZeroDivisionError):pass
+        unchanged=trial_state.positions==state.positions and trial_state.quaternions==state.quaternions
         change=trial.energy-current.energy;average=.5*abs(current.energy)+.5*abs(trial.energy);state,current,norm,uncertainty=trial_state,trial,trial_norm,trial_uncertainty;velocity=kicked;iterations+=1
         if current.charges is not None:state=replace(state,charges=current.charges)
         gradient=_directions(state,current,settings,constraints);criterion=_convergence_norm(state,current,settings,constraints,norm)
         if settings.etol and iterations-last_negative>5 and abs(change)<=settings.etol*average:reason='energy tolerance';break
+        stalled=iterations>1 and unchanged and velocity==previous_velocity and gradient==previous_gradient and state.charges==previous_charges
         if stalled and criterion>settings.ftol:reason='damped motion stalled';break
     return MinimizationResult(state,current,criterion,iterations,evaluations,reason)
