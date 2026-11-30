@@ -418,7 +418,13 @@ def _parse(data):
             from .native import potential_spec
             arguments={key:value for key,value in params.items() if key not in ('style','target_radius')}
             params=potential_spec(GyrationSpring.from_state(state,**arguments))
+        if name=='particle_springs' and 'reference_positions' not in params:
+            from .particle_springs import ParticleSprings
+            from .native import potential_spec
+            arguments={key:value for key,value in params.items() if key!='style'}
+            params=potential_spec(ParticleSprings.from_state(state,**arguments))
         for field, value in params.items():
+            if name=='particle_springs' and field=='direction':continue
             if name=='chunk_springs' and field=='reference':continue
             if name=='eim' and field=='pairs':continue
             if name=='snap' and field in ('coefficients','elements','inner_parameters'):continue
