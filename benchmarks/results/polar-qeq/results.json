@@ -1,0 +1,177 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "direct-slab-False-molecular-False",
+      "exact_restart": true,
+      "native_charges": [
+        0.1122652919500875,
+        -0.1122652919500875
+      ],
+      "source_minimum_charge": 0.11226529416080912,
+      "source_erfc_corrected_charge": 0.1122652919500875,
+      "corrected_charge_error": 0.0,
+      "corrected_energy_force_torque": [
+        5.897122788123244e-17,
+        6.099140311479517e-17,
+        8.116172920459037e-17
+      ],
+      "max_charge": 2.210721619655409e-09,
+      "raw_energy": 9.760512217904527e-09,
+      "raw_force": 1.3412133792467529e-08,
+      "raw_torque": 4.420495955392845e-09,
+      "raw_pressure": 1.0059100297513113e-10
+    },
+    {
+      "case": "mesh-slab-False-molecular-False",
+      "exact_restart": true,
+      "native_charges": [
+        0.11226529195009488,
+        -0.11226529195009488
+      ],
+      "source_minimum_charge": 0.11226529416080912,
+      "source_erfc_corrected_charge": 0.1122652919500875,
+      "corrected_charge_error": 7.382983113757291e-15,
+      "corrected_energy_force_torque": [
+        8.613596851227339e-14,
+        3.4658193688969483e-12,
+        1.7723320371058872e-13
+      ],
+      "max_charge": 2.2107142366722954e-09,
+      "raw_energy": 9.760598412844601e-09,
+      "raw_force": 1.3412148253122425e-08,
+      "raw_torque": 4.4204202936937165e-09,
+      "raw_pressure": 1.005910845071345e-10
+    },
+    {
+      "case": "direct-slab-False-molecular-True",
+      "exact_restart": true,
+      "native_charges": [
+        0.09630203512486725,
+        -0.09630203512486725
+      ],
+      "source_minimum_charge": 0.0963020371200886,
+      "source_erfc_corrected_charge": 0.09630203512486725,
+      "corrected_charge_error": 0.0,
+      "corrected_energy_force_torque": [
+        3.9844866590205716e-17,
+        8.610668438960383e-17,
+        8.584205938548076e-17
+      ],
+      "max_charge": 1.995221349249121e-09,
+      "raw_energy": 9.058381766902102e-09,
+      "raw_force": 1.2831629481180329e-08,
+      "raw_torque": 4.309441543198789e-09,
+      "raw_pressure": 9.623722093754852e-11
+    },
+    {
+      "case": "mesh-slab-False-molecular-True",
+      "exact_restart": true,
+      "native_charges": [
+        0.09630203512487487,
+        -0.09630203512487487
+      ],
+      "source_minimum_charge": 0.0963020371200886,
+      "source_erfc_corrected_charge": 0.09630203512486725,
+      "corrected_charge_error": 7.618905506490137e-15,
+      "corrected_energy_force_torque": [
+        8.867391336730019e-14,
+        3.4471971976696215e-12,
+        1.8276751907981688e-13
+      ],
+      "max_charge": 1.9952137303436146e-09,
+      "raw_energy": 9.058470480660663e-09,
+      "raw_force": 1.2831643345090349e-08,
+      "raw_torque": 4.309371566188491e-09,
+      "raw_pressure": 9.623730431269559e-11
+    },
+    {
+      "case": "direct-slab-True-molecular-False",
+      "exact_restart": true,
+      "native_charges": [
+        0.11306618111279038,
+        -0.11306618111279038
+      ],
+      "source_minimum_charge": 0.11306618332177498,
+      "source_erfc_corrected_charge": 0.11306618111278254,
+      "corrected_charge_error": 7.840950111415168e-15,
+      "corrected_energy_force_torque": [
+        1.4669442636317566e-13,
+        1.6459291552349284e-13,
+        2.2754951713306193e-13
+      ],
+      "max_charge": 2.208984606344444e-09,
+      "raw_energy": 9.79654037058797e-09,
+      "raw_force": 1.3441869034513942e-08,
+      "raw_torque": 4.426056493533892e-09,
+      "raw_pressure": 2.6027450006943682e-05
+    },
+    {
+      "case": "mesh-slab-True-molecular-False",
+      "exact_restart": true,
+      "native_charges": [
+        0.11306618111311785,
+        -0.11306618111311785
+      ],
+      "source_minimum_charge": 0.11306618332177498,
+      "source_erfc_corrected_charge": 0.11306618111278254,
+      "corrected_charge_error": 3.353151090124129e-13,
+      "corrected_energy_force_torque": [
+        2.579020953033065e-11,
+        3.2017860351040355e-10,
+        4.1890485421743553e-11
+      ],
+      "max_charge": 2.208657132185543e-09,
+      "raw_energy": 9.770896855498812e-09,
+      "raw_force": 1.3363477990857575e-08,
+      "raw_torque": 4.428576935722184e-09,
+      "raw_pressure": 2.602745012059821e-05
+    },
+    {
+      "case": "direct-slab-True-molecular-True",
+      "exact_restart": true,
+      "native_charges": [
+        0.09711279292899842,
+        -0.09711279292899842
+      ],
+      "source_minimum_charge": 0.09711279492330621,
+      "source_erfc_corrected_charge": 0.09711279292899117,
+      "corrected_charge_error": 7.258083023486961e-15,
+      "corrected_energy_force_torque": [
+        1.4417018848977763e-13,
+        1.687391962089346e-13,
+        2.2585492055338672e-13
+      ],
+      "max_charge": 1.9943077883555205e-09,
+      "raw_energy": 9.093030398088509e-09,
+      "raw_force": 1.2860873185860378e-08,
+      "raw_torque": 4.315070837104806e-09,
+      "raw_pressure": 2.7729995216296572e-05
+    },
+    {
+      "case": "mesh-slab-True-molecular-True",
+      "exact_restart": true,
+      "native_charges": [
+        0.09711279292910166,
+        -0.09711279292910166
+      ],
+      "source_minimum_charge": 0.09711279492330621,
+      "source_erfc_corrected_charge": 0.09711279292899117,
+      "corrected_charge_error": 1.104949465258187e-13,
+      "corrected_energy_force_torque": [
+        2.571648529173476e-11,
+        3.143455504196524e-10,
+        4.238565400974908e-11
+      ],
+      "max_charge": 1.994204551492018e-09,
+      "raw_energy": 9.067458082989699e-09,
+      "raw_force": 1.2785986741592481e-08,
+      "raw_torque": 4.31765794471628e-09,
+      "raw_pressure": 2.772999531348036e-05
+    }
+  ],
+  "analytic_exclusion_charge_shift_error": 4.85722573273506e-17,
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026",
+  "conventions": "Source fixed-charge dipolar Ewald energy is sampled along the neutral dimer charge coordinate; its exact quadratic minimum includes the same atomic chi/eta energy. This independently reconstructs the variational solution and does not substitute a short-range source QEq fix. Source erfc approximation and slab cell-work differences remain in raw fields. Native derivatives, slab response, FFT convergence and rotating NVE/NVT/NPT persistence have separate tests."
+}

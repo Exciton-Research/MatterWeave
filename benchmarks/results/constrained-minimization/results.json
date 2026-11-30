@@ -1,0 +1,158 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "force": [
+        0.2,
+        0.4,
+        0.6
+      ],
+      "native_energy": -0.7483314773548102,
+      "analytic_energy_error": 2.1871393585115584e-14,
+      "projected_force_norm": 9.03166238104094e-11,
+      "iterations": 29,
+      "exact_restart": true,
+      "source_restraint_limit": [
+        {
+          "kbond": 10.0,
+          "source_length": 1.0374165738677399,
+          "source_energy": -0.7623314773547881,
+          "analytic_length_error": 4.440892098500626e-16,
+          "analytic_energy_error": 2.220446049250313e-16,
+          "direction_error": 1.1102230246251565e-16,
+          "distance_from_exact_native_energy": 0.013999999999977919
+        },
+        {
+          "kbond": 100.0,
+          "source_length": 1.003741657386774,
+          "source_energy": -0.7497314773547886,
+          "analytic_length_error": 0.0,
+          "analytic_energy_error": 3.3306690738754696e-16,
+          "direction_error": 4.440892098500626e-16,
+          "distance_from_exact_native_energy": 0.0013999999999784185
+        },
+        {
+          "kbond": 1000.0,
+          "source_length": 1.0003741657386773,
+          "source_energy": -0.7484714773547881,
+          "analytic_length_error": 0.0,
+          "analytic_energy_error": 2.220446049250313e-16,
+          "direction_error": 6.661338147750939e-16,
+          "distance_from_exact_native_energy": 0.00013999999997793555
+        },
+        {
+          "kbond": 10000.0,
+          "source_length": 1.000037416573868,
+          "source_energy": -0.7483454773547882,
+          "analytic_length_error": 2.220446049250313e-16,
+          "analytic_energy_error": 1.1102230246251565e-16,
+          "direction_error": 1.1102230246251565e-15,
+          "distance_from_exact_native_energy": 1.3999999977976074e-05
+        }
+      ]
+    },
+    {
+      "force": [
+        -0.3,
+        0.1,
+        0.4
+      ],
+      "native_energy": -0.5099019513592786,
+      "analytic_energy_error": 1.1102230246251565e-16,
+      "projected_force_norm": 9.720899383214679e-12,
+      "iterations": 13,
+      "exact_restart": true,
+      "source_restraint_limit": [
+        {
+          "kbond": 10.0,
+          "source_length": 1.025495097567904,
+          "source_energy": -0.5164019513592787,
+          "analytic_length_error": 5.995204332975845e-14,
+          "analytic_energy_error": 2.220446049250313e-16,
+          "direction_error": 6.217248937900877e-15,
+          "distance_from_exact_native_energy": 0.006500000000000061
+        },
+        {
+          "kbond": 100.0,
+          "source_length": 1.0025495097567958,
+          "source_energy": -0.5105519513592787,
+          "analytic_length_error": 6.661338147750939e-16,
+          "analytic_energy_error": 1.1102230246251565e-16,
+          "direction_error": 6.217248937900877e-15,
+          "distance_from_exact_native_energy": 0.0006500000000000394
+        },
+        {
+          "kbond": 1000.0,
+          "source_length": 1.00025495097568,
+          "source_energy": -0.5099669513592785,
+          "analytic_length_error": 2.220446049250313e-16,
+          "analytic_energy_error": 0.0,
+          "direction_error": 6.328271240363392e-15,
+          "distance_from_exact_native_energy": 6.499999999987072e-05
+        },
+        {
+          "kbond": 10000.0,
+          "source_length": 1.0000254950975678,
+          "source_energy": -0.5099084513592784,
+          "analytic_length_error": 2.220446049250313e-16,
+          "analytic_energy_error": 1.1102230246251565e-16,
+          "direction_error": 6.217248937900877e-15,
+          "distance_from_exact_native_energy": 6.499999999798334e-06
+        }
+      ]
+    },
+    {
+      "force": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "native_energy": -1.0,
+      "analytic_energy_error": 0.0,
+      "projected_force_norm": 1.7763568394002505e-15,
+      "iterations": 13,
+      "exact_restart": true,
+      "source_restraint_limit": [
+        {
+          "kbond": 10.0,
+          "source_length": 1.0499999999999998,
+          "source_energy": -1.025,
+          "analytic_length_error": 2.220446049250313e-16,
+          "analytic_energy_error": 0.0,
+          "direction_error": 4.2294210461910733e-16,
+          "distance_from_exact_native_energy": 0.02499999999999991
+        },
+        {
+          "kbond": 100.0,
+          "source_length": 1.005,
+          "source_energy": -1.0025,
+          "analytic_length_error": 0.0,
+          "analytic_energy_error": 0.0,
+          "direction_error": 4.4187981079608226e-16,
+          "distance_from_exact_native_energy": 0.0024999999999999467
+        },
+        {
+          "kbond": 1000.0,
+          "source_length": 1.0004999999999997,
+          "source_energy": -1.00025,
+          "analytic_length_error": 2.220446049250313e-16,
+          "analytic_energy_error": 0.0,
+          "direction_error": 4.4386727621195674e-16,
+          "distance_from_exact_native_energy": 0.0002500000000000835
+        },
+        {
+          "kbond": 10000.0,
+          "source_length": 1.0000499999999999,
+          "source_energy": -1.000025,
+          "analytic_length_error": 2.220446049250313e-16,
+          "analytic_energy_error": 0.0,
+          "direction_error": 4.4406700649973767e-16,
+          "distance_from_exact_native_energy": 2.4999999999941735e-05
+        }
+      ]
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, RIGID",
+  "conventions": "Native projects forces/search directions and retracts trial positions to exact distances. Source fix rattle replaces constraints by K*(r-d)^2 during minimization; successive source stiffness controls start from the preceding source minimum. Both have independent analytic dimer solutions; source r=d+|F|/(2K), E=-|F|d-|F|^2/(4K), approaching the native E=-|F|d as K grows. This is an explicit limit comparison, not a claim that finite-restraint source and exact-constraint native trajectories are identical."
+}
