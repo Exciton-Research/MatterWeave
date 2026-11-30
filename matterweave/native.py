@@ -73,6 +73,7 @@ from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
 from .mie import Mie,MieMixture
+from .zbl import ZBL,ZBLMixture
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -157,6 +158,7 @@ STYLES = {
     'yukawa_colloid': YukawaColloid,
     'born': BornMayerHuggins, 'radial_mixture': RadialMixture,
     'mie': Mie, 'mie_mixture': MieMixture,
+    'zbl': ZBL, 'zbl_mixture': ZBLMixture,
     'comb': COMB,
     'comb3': COMB3,
     'reactive_polarization': ReactivePolarization,

@@ -242,9 +242,9 @@ class LammpsData:
         return result
 
     def pair_coefficients(self,style,cutoff=None):
-        """Import LJ, CHARMM, Class II, colloid or Mie diagonal/PairIJ rows."""
-        if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut'):
-            raise ValueError('pair coefficient import supports lj/cut, lj/charmm, lj/class2, colloid, yukawa/colloid or mie/cut')
+        """Import LJ, CHARMM, Class II, colloid, Mie or ZBL coefficient rows."""
+        if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl'):
+            raise ValueError('unsupported source pair coefficient style')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal) == bool(pairs):
             raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
@@ -253,6 +253,9 @@ class LammpsData:
             offset = 1 if diagonal else 2
             labels = tuple(_integer(value) for value in row[:offset])
             values = _floats(row[offset:])
+            if style=='zbl':
+                if len(values)!=2:raise ValueError('ZBL coefficients require two nuclear charges')
+                result.append((*(labels*2 if diagonal else labels),*values));continue
             if style=='mie/cut':
                 if len(values) not in (4,5):raise ValueError('Mie coefficients require epsilon, sigma, two powers and optional cutoff')
                 radius=values[4] if len(values)==5 else cutoff

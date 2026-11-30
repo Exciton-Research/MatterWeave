@@ -53,6 +53,7 @@ from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
 from .mie import Mie,MieMixture
+from .zbl import ZBL,ZBLMixture
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -164,6 +165,7 @@ __all__ += ['Colloid']
 __all__ += ['YukawaColloid']
 __all__ += ['BornMayerHuggins','RadialMixture']
 __all__ += ['Mie','MieMixture']
+__all__ += ['ZBL','ZBLMixture']
 __all__ += ['MultiHarmonicDihedrals','NHarmonicDihedrals','QuadraticDihedrals','HelixDihedrals',
     'CosineSquaredRestrictedDihedrals','CosineShiftExpDihedrals']
 __all__ += ['COMB']

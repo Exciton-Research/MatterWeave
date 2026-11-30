@@ -142,15 +142,16 @@ def _resolve_system(data,directory):
                 raise ValueError('choose imported or explicit radial pair models')
             params['pairs']=imported.radial_pairs(params.pop('lammps_coefficients'),params.pop('cutoff',None),
                 cutoff_mode=params.pop('cutoff_mode','none'),kappa=params.pop('kappa',None),dielectric=params.pop('dielectric',None))
-        if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid','mie_mixture') and 'lammps_coefficients' in params:
+        if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid','mie_mixture','zbl_mixture') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
             coefficient_style = params.pop('lammps_coefficients')
             expected = {'class2_lj':'lj/class2','lennard_jones_mixture':'lj/cut','colloid':'colloid',
-                        'yukawa_colloid':'yukawa/colloid','mie_mixture':'mie/cut'}[style]
+                        'yukawa_colloid':'yukawa/colloid','mie_mixture':'mie/cut','zbl_mixture':'zbl'}[style]
             if coefficient_style != expected:
                 raise ValueError('pair coefficient style must match the selected potential')
-            params['coefficients'] = imported.pair_coefficients(coefficient_style,params.pop('cutoff',None))
+            radius=params.get('cutoff') if style=='zbl_mixture' else params.pop('cutoff',None)
+            params['coefficients'] = imported.pair_coefficients(coefficient_style,radius)
         if style in ('charmm_lj','charmm_force_switch') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
@@ -282,7 +283,7 @@ def _parse(data):
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
-        'expression_pair','charge_expression_pair','sphere_expression_pair'))
+        'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
