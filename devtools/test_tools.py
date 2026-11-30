@@ -33,6 +33,8 @@ class ToolChecks(unittest.TestCase):
                 self.assertEqual(check_docs.check_links()['local_links'], 2)
                 (root/'README.md').write_text('[bad](docs/a.md#missing)\n[bad](missing.md)', encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, 'missing anchor'): check_docs.check_links()
+                (root/'README.md').write_text('[parent](../)\n', encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'outside standalone checkout'): check_docs.check_links()
 
 
 if __name__ == '__main__': unittest.main()

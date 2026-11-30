@@ -28,6 +28,7 @@ def prose(text):
 
 
 def anchors(text):
+    text = re.sub(r'^```.*?^```[^\n]*', '', text, flags=re.M | re.S)
     seen = {}; result = set(re.findall(r'(?:id|name)=["\']([^"\']+)', text))
     for heading in re.findall(r'^#{1,6}\s+(.+?)\s*#*\s*$', text, re.M):
         heading = re.sub(r'\[([^]]+)\]\([^)]*\)', r'\1', heading)
@@ -50,7 +51,8 @@ def check_links():
             if parsed.scheme or parsed.netloc: continue
             checked += 1
             path = (document.parent/unquote(parsed.path)).resolve() if parsed.path else document
-            if not path.exists(): errors.append(f'{document.relative_to(ROOT)}: missing {target}')
+            if not path.is_relative_to(ROOT): errors.append(f'{document.relative_to(ROOT)}: target outside standalone checkout: {target}')
+            elif not path.exists(): errors.append(f'{document.relative_to(ROOT)}: missing {target}')
             elif parsed.fragment and path.suffix == '.md' and unquote(parsed.fragment) not in anchors(path.read_text(encoding='utf-8')):
                 errors.append(f'{document.relative_to(ROOT)}: missing anchor {target}')
     if errors: raise ValueError('\n'.join(errors))
