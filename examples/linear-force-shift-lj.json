@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "system": {"format": "lammps_data", "file": "linear-force-shift-lj.data"},
+  "potentials": {
+    "lennard_jones_mixture": {
+      "lammps_coefficients": "lj/smooth/linear",
+      "mix": "sixthpower"
+    }
+  },
+  "dt": 0.0005,
+  "steps": 20
+}

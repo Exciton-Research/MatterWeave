@@ -245,7 +245,7 @@ class LammpsData:
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
         if inner is not None and style!='lj/smooth':
             raise ValueError('an inner cutoff applies only to smooth LJ coefficient import')
-        if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
+        if style not in ('lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
                 'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','lj/smooth','cosine/squared',
                 'lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
             raise ValueError('unsupported source pair coefficient style')
@@ -333,9 +333,10 @@ class LammpsData:
             result.append((*(labels*2 if diagonal else labels),epsilon,sigma,radius))
         return tuple(result)
 
-    def radial_pairs(self,style,cutoff=None,*,cutoff_mode='none',kappa=None,dielectric=None):
+    def radial_pairs(self,style,cutoff=None,*,cutoff_mode=None,kappa=None,dielectric=None):
         """Explicit source radial coefficient rows as native mixture children."""
         names={'morse':('morse',('depth','alpha','length')),
+            'morse/smooth/linear':('morse',('depth','alpha','length')),
             'buck':('buckingham',('amplitude','rho','dispersion')),
             'yukawa':('yukawa',('amplitude',)),'soft':('soft',('amplitude',)),
             'born':('born',('amplitude','rho','sigma','dispersion','repulsion')),
@@ -344,6 +345,10 @@ class LammpsData:
             'lepton/sphere':('sphere_expression_pair',('expression',))}
         if style not in names:
             raise ValueError('radial pair import supports morse, buck, yukawa, soft, born or Lepton pair styles')
+        if cutoff_mode is None:
+            cutoff_mode='force_shift' if style=='morse/smooth/linear' else 'none'
+        if style=='morse/smooth/linear' and cutoff_mode!='force_shift':
+            raise ValueError('morse/smooth/linear import requires force_shift')
         if cutoff_mode not in ('none','energy_shift','force_shift'):
             raise ValueError('radial pair import requires a supported cutoff_mode')
         if style=='yukawa':

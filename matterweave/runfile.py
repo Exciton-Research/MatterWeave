@@ -154,7 +154,7 @@ def _resolve_system(data,directory):
             if 'pairs' in params:
                 raise ValueError('choose imported or explicit radial pair models')
             params['pairs']=imported.radial_pairs(params.pop('lammps_coefficients'),params.pop('cutoff',None),
-                cutoff_mode=params.pop('cutoff_mode','none'),kappa=params.pop('kappa',None),dielectric=params.pop('dielectric',None))
+                cutoff_mode=params.pop('cutoff_mode',None),kappa=params.pop('kappa',None),dielectric=params.pop('dielectric',None))
         if style=='gaussian_mixture' and 'lammps_coefficients' in params:
             if 'coefficients' in params:raise ValueError('choose imported or explicit Gaussian coefficients')
             source_style=params.pop('lammps_coefficients')
@@ -186,7 +186,11 @@ def _resolve_system(data,directory):
             expected = {'class2_lj':'lj/class2','lennard_jones_mixture':'lj/cut','colloid':'colloid',
                         'yukawa_colloid':'yukawa/colloid','mie_mixture':'mie/cut','zbl_mixture':'zbl','cubic_lj_mixture':'lj/cubic',
                         'cosine_squared_mixture':'cosine/squared'}[style]
-            if coefficient_style != expected:
+            if style=='lennard_jones_mixture' and coefficient_style=='lj/smooth/linear':
+                if params.get('cutoff_mode','force_shift')!='force_shift':
+                    raise ValueError('lj/smooth/linear import requires force_shift')
+                params['cutoff_mode']='force_shift'
+            elif coefficient_style != expected:
                 raise ValueError('pair coefficient style must match the selected potential')
             radius=params.get('cutoff') if style=='zbl_mixture' else params.pop('cutoff',None)
             params['coefficients'] = imported.pair_coefficients(coefficient_style,radius)

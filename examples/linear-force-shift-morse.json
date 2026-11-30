@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "system": {"format": "lammps_data", "file": "linear-force-shift-morse.data"},
+  "potentials": {
+    "radial_mixture": {"lammps_coefficients": "morse/smooth/linear"}
+  },
+  "dt": 0.0005,
+  "steps": 20
+}
