@@ -353,3 +353,6 @@ __all__ += ["MomentumCorrection","momentum_correction","remove_momentum"]
 
 from .temperature_scaling import TemperatureRescaling,temperature_rescaling,rescale_temperature
 __all__ += ["TemperatureRescaling","temperature_rescaling","rescale_temperature"]
+
+from .velocity_initialization import VelocityInitialization,velocity_initialization,initialize_velocities
+__all__ += ["VelocityInitialization","velocity_initialization","initialize_velocities"]
