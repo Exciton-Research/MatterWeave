@@ -111,6 +111,7 @@ from .one_way import OneWayGate
 from .momentum_control import MomentumControl
 from .recenter import Recenter
 from .self_propulsion import SelfPropulsion
+from .self_alignment import SelfAlignment
 from .temperature_rescale import TemperatureRescale
 from .heat_drive import HeatDrive
 from .berendsen import BerendsenTemperature
@@ -269,6 +270,7 @@ STYLES = {'snap': SNAP,
     'momentum_control': MomentumControl,
     'recenter': Recenter,
     'self_propulsion': SelfPropulsion,
+    'self_alignment': SelfAlignment,
     'temperature_rescale': TemperatureRescale,
     'heat_drive': HeatDrive,
     'berendsen_temperature': BerendsenTemperature,
@@ -347,7 +349,7 @@ def potential_spec(potential):
         if ((type(potential) is PolarizableQEq and f.name == 'polarization') or
                 (type(potential) is ReactivePolarization and f.name in ('reactive','polarization'))):
             value = potential_spec(value)
-        if type(potential) in (IntrinsicTorque,TorqueOverride,ForceOverride,AverageForce,MomentumControl,TemperatureRescale,HeatDrive,BerendsenTemperature,Recenter,SelfPropulsion) and f.name=='region' and value is not None:value=region_spec(value)
+        if type(potential) in (IntrinsicTorque,TorqueOverride,ForceOverride,AverageForce,MomentumControl,TemperatureRescale,HeatDrive,BerendsenTemperature,Recenter,SelfPropulsion,SelfAlignment) and f.name=='region' and value is not None:value=region_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
                 value = region_spec(value)
