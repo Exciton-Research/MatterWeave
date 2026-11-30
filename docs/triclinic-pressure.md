@@ -70,6 +70,9 @@ against the evolving perpendicular face heights. Dumps preserve tilts.
 Callback potentials still receive positions and the three diagonal
 lengths, so any shear dependence must be handled by the caller.
 
+`shear_axes` selects any subset of the shear generators while retaining
+all three normal pistons. [Selection, affine motion and validation](selective-shear.md).
+
 The mode keeps the unreduced cell (`flip no` in LAMMPS). Very large tilts
 can increase neighbor-search cost. Nonzero external shear/deviatoric loading
 is available in [StressNPT](stress-control.md). Selected fixed axes,

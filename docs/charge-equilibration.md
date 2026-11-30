@@ -1,5 +1,8 @@
 # Native charge equilibration
 
+The [periodic charge wrapper](charge-schedule.md) adds explicit solve
+intervals with complete fixed-charge forces between updates.
+
 `ChargeEquilibration` (`qeq` in run files) equilibrates point or shielded
 charges at every force evaluation, including trial positions during
 minimization. It runs inside MatterWeave with the standard library. NumPy is
@@ -139,8 +142,14 @@ charges. For reactive bond orders and chemical reactions use the separate
 [ReaxFF model](reaxff.md), which includes its own complete energy and charge
 conventions. This standalone electrostatic model does not implement COMB,
 Slater QEq, CTIP bounds, extended-Lagrangian charge dynamics, Drude dipoles,
-or charge equilibration against Ewald/PPPM. MPI does not yet distribute
-the QEq solver.
+or long-range coupling within this short-range model. The separate native
+[LongRangeQEq](longrange-qeq.md) minimizes complete Ewald/PPPM energies.
+MPI does not yet distribute the QEq solver.
+
+[ChargeDynamics](charge-dynamics.md) wraps this complete energy for
+constrained fictitious-mass charge propagation, with separate charge
+kinetic energy and exact continuation. Its Hamiltonian evolution differs
+from the inner damped/auxiliary source charge solvers.
 
 ## Validation and LAMMPS conventions
 

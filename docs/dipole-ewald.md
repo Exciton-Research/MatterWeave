@@ -69,8 +69,11 @@ In ordinary use the real cutoff fits within half every periodic face spacing, so
 nearest image is sufficient for the retained real sum. Real-space self
 images lie outside that cutoff. The reciprocal sum includes the periodic
 images and the dipolar self correction. This model does not implement
-partially periodic Ewald, slab corrections, a finite external dielectric,
-FFT dipolar PPPM, induced moments or polarizable response.
+arbitrary partially periodic Ewald, a finite external dielectric,
+induced moments or polarizable response. `slab_factor` additionally
+supports neutral periodic-x/y, open-z slabs with xy tilt, combined
+charge/moment fields and conservative normal work.
+[Slab equations and the native FFT alternative](polar-mesh.md).
 
 [PeriodicImages](longrange-images.md) extends the real sum beyond that
 cell-size limit, including self-image energy, torque and cell work while

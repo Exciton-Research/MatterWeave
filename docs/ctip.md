@@ -104,8 +104,10 @@ additional charge-dependent potentials are rejected.
 Open boundaries, independently periodic axes and restricted triclinic
 cells use one nearest image per pair. The cutoff must fit within half
 each periodic face spacing. Long-range charge solvers, multiple periodic
-images, external-field charge coupling, extended charge dynamics and
-distributed force kernels remain outside this implementation's scope.
+images, external-field charge coupling and distributed force kernels
+remain outside this implementation's scope. The
+[charge dynamics wrapper](dynamic-charge-families.md) advances this
+complete energy through soft-bound crossings without clipping charges.
 
 ## Reference conventions and validation
 

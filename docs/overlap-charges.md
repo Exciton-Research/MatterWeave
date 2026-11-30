@@ -135,9 +135,11 @@ NPT mode, protocols and exact restart. These models compose with
 charge-independent potentials. Additional charge-dependent potentials
 are rejected because they would change the charge equations.
 
-Selected charge subsets, spatially varying/time-dependent external fields,
-extended charge dynamics, long-range electrostatic coupling and distributed
-force kernels are outside this implementation's scope. The uniform-field
+The [charge dynamics wrapper](dynamic-charge-families.md) propagates
+finite-inertia charges, including selected subsets and the full effective
+chi energy. Selected subsets in the equilibrium solver, spatially
+varying/time-dependent fields, long-range electrostatic coupling and
+distributed force kernels remain outside this implementation's scope. The uniform-field
 energy defined here is the overlap-relative charge energy; it is not a
 complete dielectric/material model on its own.
 

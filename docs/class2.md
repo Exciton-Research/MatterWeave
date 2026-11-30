@@ -121,8 +121,9 @@ reusable neighbor list; exact cell geometry is respected after changes.
 LJ and Coulomb special weights remain independent. Pair Coeffs and
 PairIJ Coeffs import supports epsilon, sigma and optional LJ cutoff.
 The separate Coulomb term currently uses one global Coulomb cutoff;
-per-pair Coulomb cutoffs, dispersion tail corrections, rRESPA and the
-newer `class2xe`/`class2/p6` styles are not implemented by these classes.
+per-pair Coulomb cutoffs, dispersion tail corrections and rRESPA are not
+implemented by these classes. The newer `class2xe`/`class2/p6` bonded
+styles are available through the [Class II extensions](class2-extended.md).
 
 ## Validation and references
 

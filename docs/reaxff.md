@@ -158,8 +158,11 @@ This is a single-process reference implementation. Close coordination and
 four-body interactions determine derivative-graph memory and runtime.
 It does not provide extended charge dynamics, spatially varying fields,
 external-field charge coupling for the QEq/ACKS2 modes, ReaxFF species-analysis
-fixes, MPI force decomposition or accelerator kernels. COMB and
-machine-learned reactive models remain separate unimplemented families.
+fixes, MPI force decomposition or accelerator kernels.
+[COMB](comb.md) is available as a separate reactive model.
+[Reactive polarization](reactive-polarization.md) adds joint charge/dipole
+response and ordinary uniform fields to supported ReaxFF charge energies.
+Additional machine-learned reactive model formats remain separate work.
 
 The [reproducible benchmark](../benchmarks/reaxff_materials.py) reads all
 eleven supplied conventional/low-gradient force fields, compares fixed and

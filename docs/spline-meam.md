@@ -3,7 +3,8 @@
 `SplineMEAM` (`meam_spline`) implements the Lenosky spline-based MEAM
 family, including its multicomponent variant. It uses native analytic
 forces, not a LAMMPS runtime. This is a distinct family from conventional
-library/parameter-file MEAM and multi-state MEAM, which remain unimplemented.
+library/parameter-file [MEAM](meam.md) and [multi-state MEAM](ms-meam.md),
+which have separate native implementations.
 
 ```text
 E = sum_(i<j) phi_type_i,type_j(r_ij) + sum_i [U_type_i(n_i)-U_type_i(0)]
@@ -76,6 +77,8 @@ File units are preserved, normally eV and Angstrom. Spline files contain
 no masses; supply consistent particle masses, velocities and timestep.
 Open, orthorhombic, restricted triclinic and partly periodic cells work.
 Periodic cutoffs cannot exceed half the shortest periodic face height.
+[`MEAMImages`](meam-images.md) retains all radial images and distinct
+angular-density neighbors for smaller primitive cells.
 As with other many-body models, pair exclusions are not applied.
 
 The native model composes with other registered force terms and supports

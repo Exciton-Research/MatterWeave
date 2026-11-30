@@ -60,8 +60,9 @@ units consistently. The engine does not automatically convert metal units.
 ## Numerical and execution conventions
 
 Open, orthorhombic, restricted triclinic and partly periodic cells are
-supported. Periodic cutoffs cannot exceed half the shortest periodic face
-height. Pairs strictly inside the cutoff contribute. Included overlaps
+supported. The default periodic cutoff cannot exceed half the shortest
+periodic face height. [PeriodicImages](metal-images.md) sums complete
+EAM/ADP environments in smaller cells. Pairs strictly inside the cutoff contribute. Included overlaps
 are errors; excluded sites may overlap without contributing.
 
 The model supports minimization, scalar dynamics, NumPy NVE/NVT,
@@ -99,4 +100,6 @@ and exact NVE/NVT/NPT/protocol restarts.
 Both the [LAMMPS manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_adp.rst)
 and [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_adp.cpp)
 were consulted at revision `06428256f980b63d014d81b9ad973a6141976a1b`.
-MEAM and full reactive metal potentials remain separate unimplemented models.
+Separate native implementations provide [conventional MEAM](meam.md),
+[multi-state MEAM](ms-meam.md), [spline MEAM](spline-meam.md) and
+[second-generation COMB](comb.md), with their own parameter formats and scope.

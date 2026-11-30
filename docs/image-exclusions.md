@@ -41,13 +41,12 @@ parameter. It is still applied if the nearest excluded pair is outside
 the real cutoff. Native uses the exact nearest lattice displacement and
 does not store a selected bond translation. Winding molecules, bonds to a
 particular periodic copy, and topology changes that switch that copy
-require image-resolved topology and remain unsupported. At a nearest-image
+use [explicit image topology](lifted-image-exclusions.md). At a nearest-image
 tie the chosen bare correction need not be differentiable.
 
 Finite-cutoff image pairs, including bare/DSF Coulomb and finite dipoles,
-still reject molecular exclusions. They need an explicit decision about
-which image carries each bond; silently weighting all copies would remove
-intermolecular interactions. Ordinary finite pairs can still be composed
+accept `ImageSpecialBonds` to select which copy carries each bond. Ordinary
+`SpecialBonds` is still rejected for those wrappers. Ordinary finite pairs can be composed
 with the wrapped long-range model under their existing cell-size limits.
 Many-body/reactive periodic image graphs remain separate work.
 

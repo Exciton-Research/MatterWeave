@@ -1,7 +1,12 @@
-# Multiple periodic images for pair models
+# Multiple periodic images for pair and embedding models
+
+[Covalent image environments](covalent-images.md) separately provide
+complete SW/Tersoff angular and bond-order sums in primitive cells.
+
+[RE-squared finite ellipsoids](resquared.md) also support image sums, self torques and explicit translated molecular graphs.
 
 `PeriodicImages` (`periodic_images`) sums every periodic image inside a
-supported pair model's finite or real-space cutoff. This allows small repeating cells
+supported model's finite or real-space cutoff. This allows small repeating cells
 whose interaction cutoff exceeds half the cell width, including one-atom
 primitive cells. The ordinary models retain their minimum-image behavior.
 
@@ -24,7 +29,21 @@ summation for one model does not change another model's boundary convention.
 
 Supported nested models are `LennardJones`, `LennardJonesMixture`,
 `TabulatedPair`, `Morse`, `Buckingham`, `Yukawa`, `SoftPair`,
-`Class2LennardJones` and finite-cutoff `Coulomb` (cut, Debye or DSF).
+`Class2LennardJones` and finite-cutoff `Coulomb` (cut, Debye, DSF or Wolf).
+`ExpressionPair`, `ChargeExpressionPair`, `SphereExpressionPair` and
+`RadialMixture` retain current particle properties and per-pair shifts;
+[charge/radius inputs and image weights](particle-expressions.md).
+`ZBL` and `ZBLMixture` retain their smooth inner/outer switch and
+[explicit native weight conventions](zbl.md).
+`GaussianPair`, `GaussianBarrier` and `GaussianMixture` retain their
+[signed parameters and conservative shifts](gaussian-pairs.md).
+`ExpandedLennardJones` and its mixture use their actual center cutoffs,
+including [radial size shifts](expanded-lj.md).
+The sphere-expanded variants recompute image bounds from
+[current particle radii](sphere-expanded-lj.md).
+`GayBerne` and `CharmmLennardJones` also support image sums, including
+self-image orientation torque and switched molecular pairs.
+[Aspherical and CHARMM conventions](extended-images.md).
 Typed cutoffs, mixing, cutoff shifts and table interpolation retain the
 inner model's definitions. Fixed charges retain their ordinary Coulomb
 energy/force convention, including DSF's charge-square self term once per
@@ -35,7 +54,14 @@ companions, including a wrapped Coulomb model.
 also supported. [Long-range and dipole conventions](longrange-images.md)
 describe primary-cell corrections, FFT settings and self torque.
 
+[EwaldReal and DipoleEwaldReal](ewald-real-images.md) also support screened
+partial-energy image sums, self work/torques and translated exclusions.
+
 ## Counting pairs, forces and cell work
+
+`image_special_bonds=ImageSpecialBonds(...)` supplies exclusions for
+explicitly translated copies, including periodic chains and self images.
+[Labels, lifted shortest paths and validation](lifted-image-exclusions.md).
 
 For distinct primary particles i<j, every lattice translation of their
 relative displacement is tested. For i=j, the zero translation is omitted
@@ -87,11 +113,16 @@ neighbor list. Large particle/image counts require corresponding runtime.
 
 Wrapped Ewald, PPPM and DipoleEwald support [nearest-image molecular
 exclusions](image-exclusions.md), subtracting one bare pair while retaining
-its periodic replicas. Finite image pairs still reject inner and top-level
-`special_bonds`; those require image-resolved topology. Many-body,
-reactive and charge-equilibration image
-sums, and noncentral models beyond the supported dipole families, remain
-outside this wrapper.
+its periodic replicas. Finite image pairs use
+[explicit image topology](lifted-image-exclusions.md) for exclusions.
+`LongRangeQEq` can use a wrapped Ewald/analytic mesh kernel.
+[EAM and ADP](metal-images.md) include full image densities and angular
+moments, including self images and explicit excluded types. Their
+environment graphs do not support molecular exclusions.
+[Neural models](neural-images.md) include complete radial/angular image
+environments and primary-site descriptor and atomic-energy diagnostics.
+Further many-body/reactive image sums and noncentral models beyond the
+supported families remain outside this wrapper.
 Their existing cutoff/minimum-image restrictions remain applicable.
 
 Checkpoints embed the nested pair's complete native specification and

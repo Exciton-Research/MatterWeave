@@ -108,7 +108,8 @@ so a checkpoint output cannot overwrite these potential inputs.
 [OpenRegion](open-regions.md) permits selected faces to be removed.
 [MovingRegion](moving-regions.md) adds rigid motion and arbitrary orientation.
 [Hard Cartesian reflection](reflection.md) is available separately.
-Boolean unions/intersections remain unimplemented by these classes.
+Separate [Boolean region objects](boolean-regions.md) provide nested
+unions/intersections, complements and moving child surfaces.
 
 ## Reference differences and validation
 
@@ -134,3 +135,7 @@ side combinations with six analytic laws and user table/formula laws,
 Cartesian gradients, all nine work derivatives, edges/corners, selected
 IDs, periodic images and finite-body triclinic restart. Native colloid
 NVE energy error decreases fourfold when its timestep is halved.
+
+[BreathingRegion](breathing-regions.md) adds prescribed spherical and cylindrical
+radius changes, analytic shape work and current MDR curvature/shape velocity.
+It can be nested under rigid motion and used as a Boolean child.

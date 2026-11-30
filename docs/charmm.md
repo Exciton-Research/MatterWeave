@@ -6,8 +6,12 @@ Urey-Bradley angles, weighted 1-4 LJ/Coulomb terms and typed impropers,
 combined with harmonic bonds and Ewald/PPPM electrostatics.
 
 This implements the older `lj/charmm/coul/long` energy switch. The newer
-`charmmfsw` force switch, CMAP, polarizable CHARMM models and automatic
-force-field assignment are not implemented.
+[CHARMM force-switch models](charmm-force-switch.md) are available separately,
+with their conservative energy convention documented. Automatic force-field
+assignment is not implemented. [CMAP corrections](cmap.md) and
+[explicit Drude polarization](drude-thole.md) are available separately.
+[Switched and implicit CHARMM charges](charmm-coulomb.md) provide the
+finite-range electrostatic kernels and implicit 1-4 energy convention.
 
 ## Coefficients
 

@@ -124,8 +124,10 @@ modes and staged protocols carry charges and exact restart settings.
 Open boundaries, independently periodic axes and restricted triclinic
 cells use one nearest image per pair; the cutoff must fit within half
 each periodic face spacing. Long-range Ewald/PPPM Slater charge response,
-multiple periodic images, external-field coupling, extended charge
-dynamics and distributed force kernels remain outside these classes.
+multiple periodic images, external-field coupling and distributed force
+kernels remain outside these classes. The
+[charge dynamics wrapper](dynamic-charge-families.md) advances their
+complete finite-inertia charge Hamiltonians, including core and self terms.
 
 ## Reference force convention and validation
 

@@ -96,9 +96,10 @@ lengths in every frame. Lengths are normalized consistently on initial
 input and dilation so NumPy-backed inputs and JSON-restored cells follow
 the same arithmetic on restart.
 
-This mode controls orthorhombic normal lengths with one common pressure
-and damping time. It does not add independently targeted pressures or
-damping times, selective tilt pistons, dilation groups, arbitrary fixed
+This mode controls orthorhombic normal lengths with a common pressure
+and damping time by default. [Individual axis controls](axis-controls.md)
+add separate normal targets, ramps, damping and reference-cell work.
+It does not add selective tilt pistons, dilation groups, arbitrary fixed
 points or RATTLE under pressure control. Use the existing triclinic and
 stress modes for their documented full-cell controls. These remain
 three-dimensional particle simulations, including when one length is fixed.

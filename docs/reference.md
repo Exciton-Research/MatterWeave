@@ -1,5 +1,101 @@
 # Public API and numerical conventions
 
+[Chunk reductions and spreading](chunk-values.md): real scalar/vector
+statistics, label-based per-owner fields and explicit undefined defaults.
+
+[Chunk correlations](chunk-correlations.md): fixed COM displacements,
+velocity products, stable labeled references and explicit JSON restoration.
+
+[Chunk mechanics](chunk-mechanics.md): mass centers, shape, finite inertia,
+angular momentum, collective rotation and optional supplied force moments.
+
+[Chunk kinetic analysis](chunk-kinetics.md): arbitrary label assignments,
+per-chunk temperatures, COM/internal energies and global kinetic tensors.
+
+[Region-selected temperature](region-kinetics.md): current region/group
+intersections, kinetic diagnostics and spatial thermal rescaling.
+
+[Rotation-removed temperature](rotation-kinetics.md): selected collective
+drift/rotation removal, residual kinetic tensors and explicit DOF.
+
+[Finite-particle kinetic analysis](finite-kinetics.md): selected intrinsic
+spin temperatures, world tensors and separately retained source vectors.
+
+[Velocity assignment](velocity-assignment.md): selected constants,
+per-particle fields, preserved components, addition and clamped ramps.
+
+[Configuration displacement](displacement.md) transforms unwrapped
+positions and finite-body orientations with explicit group and unit controls.
+
+[Seeded velocity initialization](velocity-initialization.md) creates
+mass-scaled uniform/Gaussian fields with explicit stream conventions.
+
+[Temperature rescaling](temperature-scaling.md) adjusts selected thermal
+motion while retaining prescribed and COM velocity biases.
+
+[Snapshot momentum correction](momentum.md) removes selected COM components
+and orbital rotation while preserving particle spin and state metadata.
+
+[Group force moments](force-moments.md) measure selected force, torque
+decompositions and power from explicit samples or a native evaluation.
+
+[Spatial kinetic profiles](profile-kinetics.md) measure binned flow means,
+thermal tensors and per-bin temperatures with explicit degrees of freedom.
+
+[Streaming velocity fields](velocity-bias.md) supply ramp and cell-rate
+biases for temperature and kinetic tensor measurements.
+
+[Selected kinetic analysis](kinetic-analysis.md) measures translational
+temperatures and tensors with component, drift and streaming biases.
+
+[Group dipole measurement](dipole-analysis.md) combines unwrapped charge
+positions, permanent moments and charged-group center corrections.
+
+[Contact and force fabric](fabric.md) measures dimensionless contact,
+branch and force tensors from selected contacts or explicit samples.
+
+[Contacts and rattlers](contact-analysis.md) count sphere contacts and
+remove under-coordinated sites with explicit convergence diagnostics.
+
+[Angular distributions](angular-distribution.md) measure typed neighbor
+angles with inclusive shells, molecular exclusions and complete images.
+
+[Collective group rotation](group-rotation.md) supplies minimum-norm angular
+velocities, rotational energies and retained-mode diagnostics.
+
+[Group inertia and angular momentum](mass-rotation.md) include the
+parallel-axis and intrinsic finite-particle contributions.
+
+[Displacements and correlations](correlations.md) compare explicit snapshots
+by ID, including drift removal and saved running-average references.
+
+[Mass centers and gyration](gyration.md) measure unwrapped weighted positions,
+center velocities, Cartesian tensors and principal shape invariants.
+
+[Pair entropy](pair-entropy.md) returns local radial entropy with explicit
+density neighborhoods, Gaussian smoothing and optional neighbor averaging.
+
+[Ackland analysis](ackland.md) returns crystal classes, angular histograms
+and adaptive radial shells with both source algorithm variants.
+
+[SNAP](snap.md) supplies spectral bispectra, atomic energies, analytic
+forces and embedded model files for periodic runs and restart.
+
+[Hexatic order](hexatic.md) calculates projected complex phases using
+full 3D neighbor distances, selected centers and periodic images.
+
+[Connectivity functions](connectivity.md) label cutoff clusters, active-bond
+fragments and aggregates using exact minimum particle IDs.
+
+[Common-neighbor analysis](common-neighbors.md) returns geometric crystal
+classes, shell counts and physical-neighbor signatures.
+
+[Bond-orientational functions](orientation.md) calculate Q_l, W_l,
+normalized harmonics and connected coordination from snapshots.
+
+[Snapshot structure functions](structure.md) analyze native states without
+a potential: coordination_numbers, centrosymmetry and radial_distribution.
+
 All names below are available directly from `matterweave`.
 
 | API | Meaning |
@@ -10,6 +106,8 @@ All names below are available directly from `matterweave`.
 | `state.kinetic_energy` | Translational kinetic energy plus rotational energy for spheres or ellipsoids. Both components are available separately. |
 | `kinetic_temperature(frame, extra_dof=0)` | Translational temperature `2*K_trans/(3*N-removed_dof-extra_dof)` for a State or Frame, excluding spin. Constraints set `removed_dof` automatically. Returns zero for zero degrees of freedom. |
 | `Potential` | Protocol for a term implementing `evaluate(state)`. Conservative custom terms and native velocity-dependent contacts can satisfy it. |
+| `Ewald(..., slab_factor=None)`, `PPPM(..., slab_factor=None)` | Periodic charge solvers; a factor greater than one enables periodic-x/y, open-z vacuum-extended slabs with xy tilt and neutral/charged corrections. [Equations, pressure and scope](slab-electrostatics.md) |
+| `DipolePPPM(cutoff, dipoles, alpha=.8, dielectric=1., mesh=(32,32,32), order=6, differentiation="analytic", ...)` | FFT permanent charge/dipole forces, torques, full cell work, image sums and neutral/charged slabs. [Controls, equations and validation](polar-mesh.md) |
 | `Evaluation(energy, forces, virial=None, charges=None, torques=None, contact_history=None, virial_lower=None)` | Energy and forces, optional six-component virial, equilibrated charges, finite-particle torques and contact memory. `virial_lower` stores yx,zx,zy for noncentral conservative forces; omission assumes a symmetric virial. |
 | `State(..., radii=None, angular_velocities=None, contact_history=())` | Optional finite-size solid spheres with spin, inertia and separate translational/rotational energies. [Sphere conventions](sphere-contacts.md) |
 | `GranularContact(...)` | Hooke/Hertz normal contacts, mass-weighted damping, Coulomb friction and optional shear history. [Parameters](sphere-contacts.md) |
@@ -28,22 +126,101 @@ All names below are available directly from `matterweave`.
 | `QTPIE(coefficients, cutoff=10, coupling=14.4, total_charge=0, tolerance=1e-11, max_iterations=500, field=(0,0,0), field_scale=1, energy_scale=1)` | Gaussian-overlap charge model with complete effective-electronegativity energy derivatives; `RelativeQEq` implements the relative-potential field variant with the same arguments. [Conventions and ReaxFF integration](overlap-charges.md) |
 | `StreitzMintmire.from_file(path, type_elements=(), cutoff=12, alpha=.3, summation="dsf", taper_width=0, **options)` | Complete Slater-density/core electrostatics with variational charges; compose with a fitted EAM/material potential. `SlaterQEq` exposes the reference charge-fix kernel separately. [Units, derivatives and reference differences](streitz.md) |
 | `CTIP.from_file(path, type_elements=(), cutoff=12, alpha=.3, tolerance=1e-11, max_iterations=1000, max_cycles=50, **options)` | Shielded second-derivative shifted Coulomb energy and soft charge-bound penalties, with converged nonlinear charge response. [Equations, solver and EAM/FS composition](ctip.md) |
-| `DipoleEwald(cutoff, dipoles, alpha=.8, kmax=7, dielectric=1, neutralizing_background=False, include_charge_charge=True, special_bonds=None)` | Periodic long-range charge/dipole energy, forces, body torques and full cell-work tensor; [convergence and scope](dipole-ewald.md). |
+| `DipoleEwald(cutoff, dipoles, alpha=.8, kmax=7, dielectric=1, neutralizing_background=False, include_charge_charge=True, special_bonds=None, slab_factor=None)` | Periodic long-range charge/dipole energy, forces, body torques and full cell-work tensor; [convergence and scope](dipole-ewald.md), [neutral/charged slabs](charged-dipole-slabs.md). |
 | `DipoleShiftedForce(cutoff, dipoles, dielectric=1, include_charge_charge=True, special_bonds=None, coefficients=(), mix="geometric")` | Smooth electrostatic energy, forces and torques; optional typed cutoff/scale rows; [quadratic LJ composition](dipole-shifted.md). |
 | `AnisotropicNPT(temperature, pressure, tdamp, pdamp, ...)` | Independent x/y/z box lengths under a common pressure, with chains and ramps. [Equations and scope](anisotropic-pressure.md) |
-| `AxisNPT(temperature, pressure, tdamp, pdamp, ..., axes=("x","y","z"), couple="none")` | Selected/coupled orthorhombic lengths, partly periodic cells, point/sphere/ellipsoid dynamics and exact restart. [Work and MTK conventions](axis-pressure.md) |
+| `AxisNPT(..., axes=("x","y","z"), couple="none", axis_controls=())` | Selected/coupled orthorhombic lengths and individual targets/damping. [Work conventions](axis-pressure.md), [individual controls](axis-controls.md) |
+| `TriclinicNPT(..., shear_axes=("xy","xz","yz"))`, `StressNPT(...)` | Selected shear generators with all normal pistons. [Affine motion and pressure work](selective-shear.md) |
+| `IsotropicNPT(..., dilate_particles=None)` and all NPT subclasses | Select which centers follow affine cell remaps. [Selection and ensemble scope](dilation-groups.md) |
+| `LongRangeQEq(coefficients, electrostatics=Ewald(), ...)` | Variational atomic charges against complete Ewald/analytic PPPM energy, including image/slab corrections. [Conventions](longrange-qeq.md) |
+| `PDBWriter(path, ...)`, `write_pdb(path, frames, ...)` | Bounded PDB coordinate ensembles with explicit elements, residues, formal charges and bonds. [Fields and limits](pdb-export.md) |
+| `read_xyz(path, mass_by_element=..., ...)`, `read_pdb(path, mass_by_element=..., ...)` | Explicit coordinate import with model/frame selection, supplied masses and optional PDB topology/cell. [Formats and limits](coordinate-formats.md) |
+| `read_extxyz(path, frame=0, ...)`, `iter_extxyz(path, ...)` | Declared extended XYZ columns, written or supplied masses, cell/basis conversion, periodicity and typed reference metadata. [Conventions](extxyz-import.md) |
+| `CosineSquaredAngles(angles, coefficients)`, `CosineDeltaAngles(...)`, `FourierAngles(...)` | Typed molecular bending with native radians, source coefficient import and analytic forces/work. [Equations](molecular-angles.md) |
+| `ExpandedFENEBonds(bonds, coefficients)` | Typed shifted nonlinear polymer springs, repulsive WCA, molecular exclusions and source data coefficients. [Equations](expanded-fene.md) |
+| `Colloid(coefficients, ...)` | Integrated sphere/sphere, sphere/solvent and solvent/solvent forces with typed diameters, cutoffs, molecular/image weights and source PairIJ import. [Equations](colloid.md) |
+| `YukawaColloid(coefficients, kappa=..., ...)` | Surface-separation screening with mechanical radii, stable shifts, polydispersity and DLVO composition. [Equations](surface-screening.md) |
+| `BornMayerHuggins(...)`, `RadialMixture(pairs, ...)` | Born ionic radial forces and explicit typed tables of Morse/Buckingham/Born/Yukawa/soft children with individual cutoffs and source coefficient import. [Equations](radial-mixtures.md) |
+| `MinimizationSettings(..., amax=.1, rotation_scale=1.)` | Cartesian and quaternion relaxation with bounded rotation steps. [Orientation work](orientation-minimization.md) |
+| `minimize(..., constraints=Rattle(...))` | Projected fixed-distance center relaxation with independent body rotations. [Conventions](constrained-minimization.md), [finite particles](finite-constraints.md) |
+| `RESquared(coefficients, well_depths, special_bonds=None)` | Integrated finite ellipsoid Hamaker interaction with analytic forces, torques, full work and image sums. [Equations and scope](resquared.md) |
+| `NeuralNetworkPotential(symmetry_functions, networks, ...)` | Typed atomic neural energies with analytic forces/work, normalization, offsets and native JSON weights. `symmetry_values` and `atomic_energies` expose the decomposition. [Model format](neural-networks.md); [trained n2p2 reader](n2p2-import.md) |
+| `TersoffZBL.from_file(path, element=...)`, `TersoffZBLMixture.from_file(path, type_elements=())` | Covalent bond order blended with screened nuclear repulsion, analytic forces/work and embedded triplet coefficients. [Units and scope](tersoff-zbl.md) |
+| `TersoffModified.from_file(path, element=..., constant_term=False)`, `TersoffModifiedMixture.from_file(path, type_elements=(), constant_term=False)` | MOD/MOD-C cutoff, angular response, independent bond exponents and optional c0; [files and equations](tersoff-modified.md) |
+| `ShiftedTersoff(pair, shift)` | Shift all covalent radial functions while retaining actual bond angles and conservative work; [geometry and scope](shifted-tersoff.md) |
+| `InducedDipoles(polarizabilities, electrostatics, field=(0,0,0), tolerance=1e-11)` | Stable mutual point polarization with full self-energy and relaxed forces/torques/work, including [shifted-force](shifted-induced.md) and Ewald/FFT kernels. `solve`, `space_dipoles` and `induced_dipoles` expose the solution. [Equations and scope](induced-dipoles.md) |
+| `PolarizableQEq(coefficients, polarization, total_charge=0, particles=None, tolerance=1e-10)` | Joint constrained charge and induced-dipole minimum with complete cross response, atomic/self energies and exact continuation. [Equations and scope](polarizable-qeq.md) |
+| `TholeCorrection(cutoff, pairs, coefficients, damping=2.6, dielectric=1)` | Explicit core/Drude induced-charge screening overlay; compose with Coulomb and zero-rest-length springs. `DrudeSpecialBonds` supplies inherited molecular exclusions. [Equations and scope](drude-thole.md) |
+| `DrudeLangevin(temperature, damp, seed, pairs=..., drude_temperature=.001, drude_damp=.02, drude_seed=2)` | Independent hot center/cold internal force baths and exact continuation. `drude_kinetics` or `bath.kinetics` splits kinetic energy and temperature. [Equations and scope](drude-baths.md) |
+| `read_lammps_dump(path, frame=0, mass_by_type=(), orientation_frame="restricted")`, `iter_lammps_dump(...)` | Custom-dump input with cell/origin/image conversion, finite-particle columns and [general cells](general-dump.md). [Formats](dump-import.md) |
+| `read_lammps_data(path, ...)` | Native data styles, typed molecular topology, mixed point/body state and [general triclinic data](general-data.md). [Import conventions](system-import.md) |
 | `PlanarWall(face="zlo", position=0, method="lj93", epsilon=1, sigma=1, cutoff=2.5, alpha=1, length=1, cutoff_mode="energy_shift", particles=None, virial_mode="wall", allow_periodic=False)` | Six analytic confinement laws, reaction forces, stable shifts and explicit wall/coordinate-work moments. [Equations and conventions](planar-walls.md) |
 | `TabulatedWall(distances, energies, forces, interpolation="hermite", ...)` | User wall tables with conservative cubic energies/forces, LAMMPS linear/spline modes and embedded file input. [Parameters and conventions](tabulated-walls.md) |
 | `ExpressionWall(expression, parameters=(), ...)`, `OutsideHarmonicWall(epsilon=1, cutoff=None, ...)` | User formulas with analytic derivatives and exterior-only harmonic restraints, with optional source-compatible finite bands. [Equations and differences](expression-walls.md) |
 | `RegionWall(region, wall=PlanarWall(), particles=None, virial_mode="wall")` | Fixed sphere, plane, block, cylinder, cone, prism or ellipsoid confinement with analytic/table/formula laws and full coordinate work. [Region parameters](region-walls.md), [additional shapes](region-shapes.md) |
 | `OpenRegion(region, open_faces, mode="reference")` | Open block/prism/cylinder/cone containers, two-sided remaining surfaces and optional additive energy. [Passage and contact conventions](open-regions.md) |
+| `BinaryDumpWriter(path, ...)`, `write_lammps_binary_dump(path, frames, ...)` | Exclusive full-precision binary custom trajectories, both byte orders, direct cell vectors, metadata and current point/sphere/body fields. [Format and options](binary-export.md) |
+| `read_lammps_binary_dump(path, frame=0, ...)`, `iter_lammps_binary_dump(path, ...)` | Bounded binary custom imports with original header/numeric rows, cell/image conversion, finite-particle fields and explicit legacy metadata. [Layouts and options](binary-dump.md) |
+| `Recenter`, `RecenterResponse` | Ordered mass-center coordinate correction before new forces, with explicit reference/unit modes and finite-particle continuation. [Options](recenter.md) |
+| `XYZWriter`, `write_xyz`, `iter_xyz` | Plain coordinate trajectories, source-compatible labels and streaming strict-symbol input. [Options and limits](xyz-export.md) |
+| `ExtendedXYZWriter`, `write_extxyz` | Full-precision declared-column trajectories with native physical snapshot fields. [Options and conventions](extxyz-export.md) |
+| `MinimizationSettings(method="hftn", ...)` | Hessian-free truncated Newton trust-region relaxation with geometric bounds and retained physical phase. [Algorithm and differences](hftn.md) |
+| `FIRESettings(...)`, `MinimizationSettings(method="fire", fire=...)` | Adaptive FIRE/ABC-FIRE with four integrators, bounded geometry and preserved MD phase. [Options and algorithm](fire.md) |
+| `MinimizationSettings(method="quickmin", dt=.005, ...)` | Explicit-Euler damped minimization with mass preconditioning, bounded displacement/rotation, static/distance subspaces and preserved real MD phase. [Algorithm and options](quickmin.md) |
+| `read_gro`, `iter_gro`, `GROWriter`, `write_gro` | GRO centers/velocities with explicit masses, names, unit scales, cell conversion and bounded records. [Format and workflow](gro.md) |
+| `FlowTemperatureControl(control, flow, ...)` | Deterministic or CSVR/CSLD control of thermal motion relative to a current-cell flow field. [Conventions](flow-temperature-control.md) |
+| `flow_velocity_bias(state, flow)` | Current-cell streaming field with primary/unwrapped coordinates and explicit origin control. [Conventions](flow-thermal.md) |
+| `flow_kinetics(state, flow, ...)` | Translational thermal temperature and tensor after flow and optional COM removal. |
+| `flow_temperature_rescaling(state, flow, target, ...)` | Bias-preserving snapshot temperature change with before/after diagnostics; rescale_flow_temperature returns its State. |
+| `CellFlow(axial_rates=..., shear_rates=...)` | Exact constant lower-triangular velocity-gradient evolution, coupled shear and saved current geometry. [Conventions](cell-flow.md) |
+| `CellSchedule.from_state(state, times, axial=..., tilt=..., volume_axes=...)` | Piecewise linear cell and shear targets with held final geometry and an embedded absolute-step clock. [Conventions](cell-schedule.md) |
+| `CellPolynomial.from_state(state, axial=..., tilt=..., volume_axes=...)` | Polynomial cell and shear targets with bounded embedded coefficients and saved absolute-step clock. [Conventions](cell-polynomial.md) |
+| `CellOscillation.from_state(state, axial=..., tilt=..., volume_axes=...)` | Frozen-reference periodic cell and shear targets with saved absolute-step phase. [Conventions](cell-oscillation.md) |
+| `CellDeformation(..., volume_axes=('y','z'), reference_lengths=...)` | Frozen-volume axial deformation with one/two free lengths and retained reference aspect ratio. [Conventions](volume-deformation.md) |
+| `CellDeformation.from_state(state, ...)`, `.to_cell(state, cell, duration, ...)` | Captured engineering strain references and constant rates to a specified endpoint cell. [Conventions](engineering-deformation.md) |
+| `CellDeformation(axial_rates=..., tilt_rates=..., ...)`, `CellDeformationResponse` | Per-step length/tilt velocity or true rates, selected coordinate remapping and complete cached continuation. [Conventions](cell-deformation.md) |
+| `BerendsenPressure(pressure, damping_time, ...)`, `BerendsenPressureResponse` | End-step orthogonal cell relaxation with coupled/selected axes, ramps, partial dilation and complete cached continuation. [Conventions](berendsen-pressure.md) |
+| `read_yaml(path, ...)`, `iter_yaml(path, ...)`, `YAMLData` | Bounded source/native YAML trajectories with cell/image recovery, physical fields and immutable reference observations. [Conventions](yaml-import.md) |
+| `YAMLWriter(path, ...)`, `write_yaml(path, frames, ...)` | Full-precision source-schema YAML document streams with native physical fields and optional thermo observations. [Conventions](yaml-export.md) |
+| `read_cfg(path, ...)`, `CFGData` | Bounded extended CFG input with explicit periodicity, cell/display recovery, physical auxiliary fields and immutable reference properties. [Conventions](cfg-import.md) |
+| `CFGWriter(path, ...)`, `write_cfg(path, frames, ...)` | Separate AtomEye snapshots with explicit type labels, scaled cell geometry, auxiliary owner fields and unwrapped display expansion. [Conventions](cfg-export.md) |
+| `EwaldReal(cutoff, ...)`, `DipoleEwaldReal(cutoff, dipoles, ...)` | Screened real-space charge/multipole contributions, source molecular weights and stable cancellation limits. [Real-space conventions](ewald-real.md) and [primitive-cell images](ewald-real-images.md) |
+| `ReciprocalDipoleEwald(cutoff, dipoles, ...)`, `ReciprocalDipolePPPM(...)` | Partial charge/dipole Fourier/mesh contributions with body torques, self terms and all nine work components. [Reciprocal multipoles](reciprocal-dipoles.md) |
+| `ReciprocalEwald(...)`, `ReciprocalPPPM(...)` | Fourier/mesh, self, background and optional slab contributions without real-space Coulomb pairs. [Partial energy conventions](reciprocal-only.md) |
+| `ZeroPair(cutoff, ...)`, `ZeroPairNeighbor` | Identically zero pair forces, type-cutoff mixing, half/full neighbors and retained exclusion weights. [Cutoffs and observation](zero-pair.md) |
+| `ZeroBonds`, `ZeroAngles`, `ZeroDihedrals`, `ZeroImpropers` | Typed topology, optional bond/angle references and identically zero bonded energy, forces and virial. [Zero bonded styles](zero-bonded.md) |
+| `TFMCIntegrator(delta, temperature, seed, ...)`, `tfmc_attempts(frame)` | Force-biased Monte Carlo with mass scaling, geometric corrections and complete proposal state. [Sampling conventions](tfmc.md) |
+| `PronyLangevinIntegrator(temperature, terms, seed, ...)`, `prony_auxiliary(frame)`, `prony_force(frame)` | Source GLD memory forces, initialization, noise projection and complete auxiliary/RNG phase. [Prony coefficients, noise and restart](prony-langevin.md) |
+| `ForceFreeIntegrator(particles=...)`, `DisplacementLimitedIntegrator(max_displacement, ...)`, `displacement_limit_events(frame)` | Prescribed drift or capped point Verlet with preserved physical forces and portable reset counts. [Updates, limits and continuation](verlet-controls.md) |
+| `IsokineticIntegrator(max_atoms=...)`, `isokinetic_target(frame)` | Global Gaussian isokinetic point integration with a captured positive kinetic shell. [Force flow, limits and continuation](isokinetic.md) |
+| `GJFIntegrator(temperature, damping_time, seed, ...)`, `gjf_timestep(damping_time,c2)`, `gjf_onsite(frame)` | Eight GJ methods and saved on-site/half-step velocity phase. [Coefficients, timestep and diagnostics](gjf.md) |
+| `BAOABIntegrator(temperature, damping_time, seed, ...)`, `baoab_heat(frame)` | BAOAB point integration, mass-weighted noise projection and complete bath phase. [Split, target clock and heat](baoab.md) |
+| `GeneralizedLangevinIntegrator(drift, temperature, seed, ...)`, `gle_auxiliary(frame)`, `gle_heat(frame)`, `read_gle_matrix(path)` | Matrix OU/Verlet/OU point motion with auxiliary momenta, fixed covariance and saved bath phase. [Matrices, cadence and initialization](generalized-langevin.md) |
+| `FastForwardLangevinIntegrator(temperature, damping_time, seed, ...)`, `fast_forward_heat(frame)` | OU/Verlet/OU point motion, four flips and saved random/heat phase. [Ordering, target clock and limits](fast-forward-langevin.md) |
+| `CSLDTemperature(temperature, damping_time, seed, ...)` | Normalized Gaussian velocity mixing, zero-field heating and retained thermal biases. [Finite-step law and source audits](csld.md) |
+| `CanonicalVelocityRescale(temperature, damping_time, seed, ...)` | End-of-step CSVR kinetic transition, selected thermal biases and exact absolute-step random continuation. [Law and diagnostics](canonical-rescale.md) |
+| `BrownianSphereIntegrator(temperature, friction, rotational_friction, seed, ...)` | Geometric/projection spherical directors with laboratory noise and complete phase restoration. [Schemes and limits](brownian-sphere.md) |
+| `BrownianBodyIntegrator(temperature, friction, rotational_friction, seed, ...)` | Body-frame mobility, normalized quaternion Euler diffusion and complete mixed-body continuation. [Geometry and phase](brownian-body.md) |
+| `BrownianIntegrator(temperature, friction, seed, ...)` | Fixed-cell point Brownian drift, uniform/Gaussian noise and automatically restored random phase. [Law and limits](brownian.md) |
+| `SelfAlignment(magnitude, mode='quat', ...)` | Intrinsic orientation/velocity alignment torques, signed spin power and complete continuation. [Modes and phase](self-alignment.md) |
+| `SelfPropulsion(magnitude, mode='velocity', ...)` | Active velocity, explicit-vector or quaternion-directed forces, signed power and complete force moments. [Modes and phase](self-propulsion.md) |
+| `BerendsenTemperature(temperature, damping_time, ...)` | Completed-step weak temperature coupling, retained group/COM/component biases, active timesteps and per-action heat diagnostics. [Equations and options](berendsen.md) |
+| `HeatDrive(rate, every=1, particle=False, particles=None, region=None, ...)` | Scheduled signed HEX rates, optional particle expressions, current event timesteps, actual heat/momentum diagnostics and exact continuation. [Definitions and controls](heat-drive.md) |
+| `TemperatureRescale(temperature, every=1, window=0, fraction=1, remove_com=False, ...)` | Scheduled translational temperature scaling, component/group/region selection, explicit ramp clocks and per-action thermal energy diagnostics. [Definitions and controls](temperature-rescale.md) |
+| `MomentumControl(every=1, linear=(1,1,1), angular=False, rescale=False, particles=None, region=None)` | Scheduled mass-center/orbital velocity correction after the complete step, optional translational energy restoration and exact impulse-phase continuation. [Definitions and controls](momentum-control.md) |
+| `OneWayGate(region, direction="x", every=1, particles=None, max_atoms=1000000)` | Scheduled direction reversal in current region volumes after the complete step, with preserved kinetic energy and exact impulse-phase continuation. [Definitions and controls](one-way.md) |
+| `FlowMomentumConstraint(directions=(True,True,True), particles=None, max_atoms=1000000)` | Ordered mass-weighted force balance for constant group flow momentum, with measured correction work and exact continuation. [Definitions and controls](flow-momentum.md) |
+| `GroupTorqueDrive(torque, particles=None, eigen_tolerance=1e-12, virial_mode="none", parameters=())` | Collective center-force torque with rigid acceleration, singular-mode residuals and exact driven continuation. [Definitions and controls](group-torque.md) |
+| `DensityModeBias(wavevector, stiffness, target, particles=None, coordinates="wrapped", virial_mode="none")` | Conservative collective Fourier-amplitude umbrella, captured reciprocal modes, full optional cell work and exact continuation. [Definitions and controls](density-bias.md) |
+| `BreathingRegion(region, radius, parameters=(), start_step=0)` | Prescribed sphere/cylinder radius with analytic shape work, composed rigid motion and MDR contact velocity. [Radius and continuation](breathing-regions.md) |
 | `MovingRegion(region, displacement=(0,0,0), origin=(0,0,0), axis=(0,0,1), angle=0, parameters=(), start_step=0)` | Rigidly oriented or driven primitive/open regions with analytic step derivatives and exact phase restart. [Clock, pose and driving work](moving-regions.md) |
 | `ReflectingWalls(walls=(("zlo",0),), particles=None, mode="single")` | Hard specular center reflection after drift, optional multiple-crossing fold, ensembles and embedded restart. [Integration and energy conventions](reflection.md) |
 | `ThermalWalls(walls=(("zlo",0),), particles=None, temperature=1, seed=1, method="diffusive", velocity=(0,0,0), accommodation=1)` | Diffuse/Maxwell/CLL center scattering, tangential conveyors, conditional velocity kernels and exact random continuation. [Equations and conventions](thermal-walls.md) |
 | `GranularSDS(normal_stiffness=1e4, normal_damping=0, damping="mass_velocity", tangential="linear_history", rolling=None, twisting=None)` / `GranularSDSPlane(..., axis="z", position=0, side="lower", wall_velocity=(0,0,0), particles=None)` | Modular Hooke/Hertz, linear/Mindlin sliding and SDS rolling/SDS-or-Marshall twisting with persistent spring memory. [Parameters and equations](granular-resistance.md) |
 | `MaterialContact(young_modulus=1e4, poisson_ratio=.3, surface_energy=0, ...)` / `MaterialPlane(..., axis="z", position=0, side="lower")` | Material-derived Hertz/Mindlin or cohesive DMT with adhesion-adjusted friction and the modular rotational laws. Modular models also accept Tsuji/restitution damping. [Material and restitution conventions](material-contacts.md) |
 | `JKRContact(young_modulus=1e4, poisson_ratio=.3, surface_energy=.1, ...)` / `JKRPlane(..., axis="z", position=0, side="lower")` | History-retained tensile JKR bridges, bounded radius solve and source pull-off, with modular friction/rotation and exact bridge restart. [Branch equations and memory](jkr-contacts.md) |
-| `PeriodicImages(pair=LennardJones(), max_images=100000)` | All lattice images for supported finite pairs and Ewald/PPPM/dipolar real sums, including self energy, cell work and dipole torque. Split long-range models support one nearest bare molecular exclusion. [Counting and scope](periodic-images.md), [long-range conventions](longrange-images.md), [molecular corrections](image-exclusions.md) |
+| `PeriodicImages(pair=LennardJones(), max_images=100000, image_special_bonds=None)` | Lattice-image pairs and primary-cell long-range terms. [Counting](periodic-images.md), [nearest bare corrections](image-exclusions.md), [explicit image graphs](lifted-image-exclusions.md) |
+| `ImageSpecialBonds(bonds, lj=(0,0,0), coul=(1,1,1))` | Shortest paths on translated bond edges, including winding/self images. [Labels and relabeling](lifted-image-exclusions.md) |
 | `neighbor_pairs(state, cutoff, method="auto")` | Iterate over distinct pairs strictly within the cutoff. Each record contains two storage indices, their minimum-image displacement (open-space displacement for an open system), and squared distance. |
 | `VerletList(cutoff, skin, method="auto")` | Keep the instance across frames and iterate over `pairs(state)` for current neighbors in the same format as `neighbor_pairs`. |
 | `evaluate(state, potentials)` | Evaluate and sum a sequence of terms at fixed positions. An empty sequence yields zero energy and forces. |
@@ -313,8 +490,10 @@ MatterWeave checkout using a LAMMPS executable with harmonic bond support.
 
 **HarmonicBonds(bonds, stiffness, length).** Each bond is a pair of stable IDs
 that must exist in the state. Each contributes `0.5 * stiffness * (r - length)**2`.
-Supply each bond once. Repeated bonds, self-bonds, and nonpositive stiffness or
-rest length raise a `ValueError`.
+Supply each bond once. Repeated bonds, self-bonds, and negative or nonfinite
+stiffness/rest length raise a `ValueError`. Zero-rest-length springs and
+zero-stiffness topology bonds are supported, including their coincident limit;
+see [Drude springs](drude-thole.md).
 
 ### Lennard-Jones mixtures
 
@@ -561,3 +740,73 @@ enters subsequent stages at their step zero even if its dynamics budget is
 exhausted. Requesting more dynamics steps than remain reports an error.
 The current protocol interface supports periodic single-node run-file models;
 custom Python callbacks, open boundaries and MPI protocols are not supported.
+
+[Constant-force group pulling](group-pull.md) adds mass-center tether and
+equal-and-opposite coupled forces, optional fixed directions and complete
+conservative cell work, with run-file and checkpoint support.
+
+[Soft-core Lennard-Jones interactions](softcore-lj.md) provide Beutler
+activation, analytic activation derivatives, finite overlap limits, typed
+pairs, complete periodic images and exact continuation.
+
+[Soft-core Coulomb interactions](softcore-coulomb.md) add Beutler charged
+kernels, analytic activation derivatives, separate Coulomb weights, finite
+charge/core limits, typed images and complete continuation.
+
+[Soft-core class-2 Lennard-Jones interactions](softcore-class2.md) add Beutler
+9-6 activation, conservative forces and activation derivatives, stable
+stationary-point limits, typed images and complete continuation.
+
+[Charge-dependent Gapsys Coulomb smoothing](gapsys-coulomb.md) adds quadratic
+charged cores, smooth radial transitions, analytic activation derivatives,
+explicit cutoffs, typed images and complete continuation.
+
+[Gapsys Lennard-Jones smoothing](gapsys-lj.md) adds quadratic
+12-6 and class-2 9-6 cores, analytic activation derivatives, explicit
+cutoffs, typed images and complete continuation. Run-file styles are
+`gapsys_lj` and `gapsys_class2`.
+
+[Soft-core Morse interactions](softcore-morse.md) add two-branch
+activation, finite zero-force cores, analytic activation derivatives, typed
+images and complete continuation. Run-file style is `softcore_morse`.
+
+[Energy perturbations and free-energy averaging](free-energy.md) add
+immutable fixed-coordinate pair/charge comparisons, logarithmic Boltzmann
+factors and stable weighted exponential averages.
+
+[Free-energy analysis helpers](free-energy-estimators.md) add count-corrected
+Bennett estimation, staged exponential averages, explicit-grid thermodynamic
+integration and finite-difference integration.
+
+[Multistate energies and MBAR estimation](multistate.md) add immutable
+absolute or centered reduced-potential vectors, explicit physical charge
+grids and a bounded native self-consistent free-energy solver.
+
+[Test-area perturbations](test-area.md) add immutable volume-preserving
+lattice-face changes, fresh geometric energy evaluation, logarithmic
+observations and explicit interfacial-tension normalization.
+
+[MBAR vector files](mbar-files.md) add bounded source-compatible score
+streams, full-precision exclusive output and solver-ready pooling that retains
+unequal sample counts.
+
+[Screened soft-core Coulomb real-space interactions](softcore-ewald-real.md)
+add Beutler Ewald kernels, molecular corrections, activation derivatives,
+explicit reciprocal composition, typed images and complete continuation.
+
+[CHARMM energy-switched soft-core LJ](softcore-charmm.md) adds a
+smooth Beutler pair term, activation derivatives, explicit typed and image
+models, and complete continuation. Existing CHARMM dihedral 1-4 terms remain
+independent of pair activation.
+
+[Soft-core and reciprocal TIP4P charges](softcore-tip4p.md) extend
+implicit charge-site projection to Beutler/Gapsys kernels, screened real
+components, separate reciprocal sums and complete charge-only typed tables.
+
+[Absolute-step activation schedules](activation-schedule.md) add saved
+piecewise linear paths, held and delayed updates, explicit typed/image/TIP4P
+composition, and exact physical continuation across protocol stages.
+
+The [free-energy workflow guide](free-energy-workflows.md) connects
+the pair laws, activation paths, perturbation measurements, estimators and
+multistate files, with an exactly enumerable end-to-end example.

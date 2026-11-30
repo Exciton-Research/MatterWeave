@@ -26,6 +26,8 @@ parameter syntax, units and complete screening ellipses follow
 [conventional MEAM](meam.md). All coefficients, including secondary-channel
 parameters, are embedded in checkpoints. Both source files can be removed
 after saving a run.
+[`MEAMImages`](meam-images.md) extends these density and screening rules
+to primitive cells with distinct translated neighbors and screeners.
 
 ## Density and file conventions
 

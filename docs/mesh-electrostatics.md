@@ -5,8 +5,12 @@ inside MatterWeave. It requires the NumPy `arrays` extra, with no LAMMPS
 runtime dependency. It supports fully periodic orthorhombic and restricted
 triclinic cells, charges, dielectric scaling, molecular exclusions, explicit
 neutralizing backgrounds, pressure tensors, NVE/NVT/isotropic NPT and
-checkpoint continuation. MPI decomposition and slab corrections are not yet
-implemented for this solver.
+checkpoint continuation. `slab_factor` additionally supports periodic-x/y,
+open-z slabs, xy tilt and selected x/y pressure control.
+[Slab geometry, convergence and pressure](slab-electrostatics.md).
+MPI decomposition is not yet implemented for this solver.
+Permanent moments use the separate native [DipolePPPM solver](polar-mesh.md),
+which includes mixed charge/dipole fields, body torques and neutral slabs.
 
 ```json
 "potentials": [
@@ -35,6 +39,7 @@ Other pair models such as LJ can be added normally.
 | `dielectric` | Positive divisor of energy, force and virial. Default 1. |
 | `special_bonds` | Separate molecular Coulomb weights, using the same conventions as direct Ewald. |
 | `neutralizing_background` | Explicitly permit net charge and include uniform-background energy and pressure. Default false. |
+| `slab_factor` | Optional vacuum-extended z length divided by physical z length; greater than one, normally 3. Requires periodic x/y and open z. Default `None`. |
 
 Wrapping PPPM with [PeriodicImages](longrange-images.md) includes every
 real-space image and permits cutoffs beyond half the cell width. Reciprocal,
@@ -56,8 +61,9 @@ therefore a small total-force error; refine the mesh to reduce it. The `ik`
 scheme computes a reciprocal-space field and preserves total momentum to
 roundoff, while its force differs from the discretized energy gradient by
 mesh error. Neither method silently removes center-of-mass motion. All six
-reported virials are cell derivatives of the mesh energy, with real-space,
-self/background and exclusion contributions included.
+reported virials are cell derivatives of the fully periodic mesh energy,
+with real-space, self/background and exclusion contributions included.
+Slabs retain normal and in-plane xy cell work within their fixed-normal geometry.
 
 ## Implementation and differences from LAMMPS
 
@@ -77,7 +83,7 @@ analytic mode conservative. Mesh convergence tests cover both force modes.
 
 The real-space orthorhombic kernel uses NumPy cell bins and reusable half
 neighbor lists. Moving by more than half the skin or changing the cell/IDs
-rebuilds them. Triclinic real-space pairs currently use the scalar reference
+rebuilds them. Triclinic and slab real-space pairs currently use the scalar reference
 search. Mesh stencils are processed in blocks of 512 particles to bound
 temporary storage. A bounded cache holds spectra for two cell/settings
 combinations. Caches are reconstructed on restart; only physical parameters
@@ -125,3 +131,9 @@ Permanent tests independently check analytic energy gradients across orders,
 all six cell derivatives, odd/even meshes, neutralizing backgrounds,
 exclusions beyond the real cutoff, periodic images, zero charges, neighbor
 reuse, NVE timestep convergence and exact NVE/NVT/NPT restarts.
+
+The [reciprocal-only validation](reciprocal-only.md) also isolates an actual
+source analytic PPPM slab force discrepancy using zero/coul and finite
+differences of the source mesh energy. Native analytic slab forces retain
+the energy-gradient convention; the archived comparison distinguishes this
+source force issue from background/slab pressure work.

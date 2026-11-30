@@ -122,6 +122,8 @@ seven-element alloy file. Screening requires `Cmax > Cmin` and `Cmax > 0`.
 This screening radius must fit within half every periodic face spacing.
 Replicate smaller periodic systems before running them. As with the other
 native many-body models, multiple images of the same atom are not summed.
+[`MEAMImages`](meam-images.md) supplies complete image screening and density
+graphs for smaller primitive cells, including translated third atoms.
 LAMMPS screens with its full neighbor list, including its chosen skin.
 Extreme screening parameters or insufficient skin can therefore give a
 different third-atom set there; MatterWeave uses the geometric radius

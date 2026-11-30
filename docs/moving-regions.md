@@ -121,3 +121,7 @@ dispatch in `src/region.cpp`, primitive region sources and
 [Hard Cartesian reflection](reflection.md) is available as a separate
 integration operator. Boolean region combinations and deforming primitive
 parameters remain separate work.
+
+[BreathingRegion](breathing-regions.md) adds prescribed spherical and cylindrical
+radius changes, analytic shape work and current MDR curvature/shape velocity.
+It can be nested under rigid motion and used as a Boolean child.

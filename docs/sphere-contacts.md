@@ -202,8 +202,11 @@ preserved even when the old file lacks lower shear moments. A new pressure
 stage can refresh the force evaluation without advancing history twice.
 
 Sphere dynamics supports NVE, NVT, NPT and fixed-cell Langevin, including
-dissipative contact laws. RATTLE, general aspherical
-particles and additional cohesive/plastic laws are separate extensions.
+dissipative contact laws. [Center-distance RATTLE constraints](finite-constraints.md)
+support fixed-cell NVE/NVT/Langevin and preserve contact histories.
+General aspherical contacts and nonlocal plastic radius/volume evolution remain separate extensions.
+[Linear/nonlinear EPA plastic contacts](plastic-contacts.md) retain maximum
+overlap and provide adhesive unloading branches for spheres and planes.
 [Material Hertz/DMT and restitution-derived damping](material-contacts.md)
 are available through the modular engine.
 [JKR contacts](jkr-contacts.md) add tensile bridges and history-dependent pull-off.
@@ -240,3 +243,11 @@ Pressure control additionally follows the
 shear conventions described above.
 [Matched thermostat controls, analytic checks and equilibrium measurements](../benchmarks/results/sphere-thermostats/README.md)
 cover these additions separately from the original NVE contact benchmark.
+
+Typed molecular bonds, angles, torsions and impropers can be composed
+with contact-history forces. Bonded children retain the current particle
+geometry while the contact model owns its saved spring memory. This also
+supports Urey-Bradley, weighted CHARMM proper terms and
+[MDR particle memory](mdr.md). The [composition benchmark](../benchmarks/bonded_contacts.py)
+checks independent force/energy/virial sums for 24 bonded variants in
+four baths and retains [100 exact continuations](../benchmarks/results/bonded-contacts/README.md).

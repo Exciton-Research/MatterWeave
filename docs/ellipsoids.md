@@ -1,5 +1,7 @@
 # Native ellipsoids and Gay-Berne fluids
 
+[Integrated RE-squared](resquared.md) adds Hamaker interactions between finite ellipsoidal bodies with analytic forces, torques and full cell work.
+
 Regular ellipsoids now have native translation, orientation, angular
 momentum, torques, NVE and Nose-Hoover NVT dynamics. `GayBerne` implements
 anisotropic pair energy with analytic Cartesian forces and torques,
@@ -50,7 +52,8 @@ pair = GayBerne([(1, 1, .4, 1., 6.), (2, 2, .5, 1.2, 6.)],
 frames = velocity_verlet(state, [pair], .002, 100)
 ```
 
-`semiaxes` are positive body-frame `(a,b,c)` values. Quaternions have
+`semiaxes` are positive body-frame `(a,b,c)` values for bodies; three zeros
+select a [point particle in a mixture](mixed-aspheres.md). Quaternions have
 `(w,x,y,z)` order and rotate body coordinates into the laboratory frame.
 Input orientations are normalized to floating-point precision; zero
 quaternions are rejected. Default orientation is the identity and default
@@ -74,7 +77,8 @@ as the timestep decreases.
 
 NumPy `periodic_md` accepts the same three shape/orientation fields and
 returns read-only snapshots. `NoseHoover` settings in `nvt` thermostat
-both velocity and angular momentum, using all `6*N` degrees of freedom.
+both velocity and angular momentum, using `3*N+3*N_body` degrees of freedom
+(`6*N` when every particle is a body).
 Chains, substeps and absolute-step temperature ramps are supported.
 Constant-target NVT reports extended energy including the thermostat;
 ramps return `None`.
@@ -82,7 +86,7 @@ ramps return `None`.
 Native NPT supports `IsotropicNPT`, `AnisotropicNPT`, `TriclinicNPT` and
 `StressNPT` through the same `npt` argument or run-file object used for
 point particles. The thermostat scales both velocities and angular
-momenta with `6*N` degrees of freedom. Cell dilation and shear act on
+momenta with `3*N+3*N_body` degrees of freedom. Cell dilation and shear act on
 particle centers; inertia and rotational angular momentum do not receive
 a pressure scaling. All modes support thermostat chains/substeps,
 temperature/pressure ramps, staged protocols and exact restart. Isotropic
@@ -229,8 +233,9 @@ use fully anisotropic particles at mu=2, or mixed shapes at mu=1.
 The CPU OpenMP implementation calls the same analytic pair helper.
 
 Current support is NVE, Nose-Hoover NVT/NPT and fixed-cell Langevin
-translation/rotation. Constraints, orientation minimization, mixed point/
-ellipsoid data, lines, triangles, general bodies and superellipsoids
+translation/rotation and [position/orientation minimization](orientation-minimization.md).
+[Center-distance constraints](finite-constraints.md) support fixed-cell
+dynamics and minimization. Lines, triangles, general bodies and superellipsoids
 remain extensions. Gay-Berne force evaluation requires the arrays extra;
 the free rigid-rotor scalar integrator does not require NumPy.
 

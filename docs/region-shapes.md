@@ -126,4 +126,9 @@ Manual/source references at revision
 [OpenRegion](open-regions.md) adds selected open faces and two-sided
 remaining surfaces. [MovingRegion](moving-regions.md) adds translation and
 rotation. [Hard Cartesian reflection](reflection.md) is available separately.
-Boolean union/intersection remains unimplemented.
+[Boolean unions and intersections](boolean-regions.md) are available as
+separate composite regions, with explicit child-surface contact rules.
+
+[BreathingRegion](breathing-regions.md) adds prescribed spherical and cylindrical
+radius changes, analytic shape work and current MDR curvature/shape velocity.
+It can be nested under rigid motion and used as a Boolean child.

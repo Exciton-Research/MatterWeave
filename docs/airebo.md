@@ -91,7 +91,9 @@ cells are supported. The largest configured pair cutoff, including the
 intermolecular range when enabled, must fit within half every periodic
 face spacing. With all default C/H coefficients present that range is
 10.2 Angstrom. Multiple images of an interacting pair are not summed.
-Replicate smaller periodic systems before using a longer cutoff.
+[`AIREBOImages`](airebo-images.md) supplies complete image graphs for
+smaller periodic cells, retaining screened LJ/Morse terms, explicit
+torsion and bond-centric corrections.
 
 These are single-process reference implementations. Far pair forces avoid
 the derivative graph, but the number of close many-body interactions and

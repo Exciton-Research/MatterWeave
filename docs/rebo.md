@@ -77,6 +77,10 @@ multiple images of the same atom are not summed. Neighboring bond vectors
 supply the geometry of angle and dihedral interactions across cell faces.
 Included atom overlaps are rejected.
 
+For primitive cells with repeated neighbor images, use
+[`REBOImages`](rebo-images.md). It builds complete three-hop chemical
+environments and projects image forces and cell work onto the primary cell.
+
 The model works with scalar/array NVE, minimization, NVT and the existing
 native pressure controllers. Use NumPy for array dynamics, chain baths and
 checkpoint files. This is a single-process reference kernel; its derivative
