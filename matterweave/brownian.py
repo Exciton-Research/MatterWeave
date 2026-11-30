@@ -101,6 +101,9 @@ class BrownianIntegrator(CustomIntegrator):
 
 
 def brownian_from_spec(spec):
+    if isinstance(spec,dict) and spec.get('style')=='brownian_sphere':
+        from .brownian_sphere import sphere_from_spec
+        return sphere_from_spec(spec)
     if isinstance(spec,dict) and spec.get('style')=='brownian_body':
         from .brownian_body import body_from_spec
         return body_from_spec(spec)
@@ -110,6 +113,9 @@ def brownian_from_spec(spec):
 
 
 def brownian_from_phase(name,state):
+    if name=='matterweave.brownian-sphere-v1':
+        from .brownian_sphere import sphere_from_phase
+        return sphere_from_phase(name,state)
     if name=='matterweave.brownian-body-v1':
         from .brownian_body import body_from_phase
         return body_from_phase(name,state)

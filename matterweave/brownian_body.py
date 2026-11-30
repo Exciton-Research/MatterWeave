@@ -75,29 +75,40 @@ class BrownianBodyIntegrator(BrownianIntegrator):
         if previous.seed!=self.seed:return self._initial_json
         state['parameters']=self.to_dict();_rng(state,self.to_dict());return _encode_state(state)
 
+    def _rng_for(self,state):return _rng(state,self.to_dict())
+
+    def _mobility_rotation(self,state,index,finite):return matrix(state.quaternions[index]) if finite else ((1.,0.,0.),(0.,1.,0.),(0.,0.,1.))
+
+    def _torque_active(self,axis):return self.rotation_axes[axis]
+
+    def _rotate(self,quaternion,delta):
+        if not any(delta):return quaternion
+        w,x,y,z=map(Fraction,quaternion);a,b,c=delta;turn=(-x*a-y*b-z*c,w*a+y*c-z*b,w*b+z*a-x*c,w*c+x*b-y*a);return _unit_quaternion(tuple(old+increment/2 for old,increment in zip((w,x,y,z),turn)))
+
     def advance(self,state,result,dt,encoded):
         self.validate_state(state);_number(dt,'Brownian timestep',positive=True)
         try:phase=json.loads(encoded)
         except (TypeError,ValueError) as exc:raise ValueError('Brownian body integration phase requires JSON') from exc
-        rng=_rng(phase,self.to_dict());torques=result.torques if result.torques is not None else ((0.,)*3,)*len(state.ids);selected=range(len(state.ids)) if self.particles is None else self.particles;dt=Fraction(float(dt));positions=list(state.positions);velocities=list(state.velocities);quaternions=list(state.quaternions);noisy=self.distribution!='none';factor=24 if self.distribution=='uniform' else 2
+        rng=self._rng_for(phase);torques=result.torques if result.torques is not None else ((0.,)*3,)*len(state.ids);selected=range(len(state.ids)) if self.particles is None else self.particles;dt=Fraction(float(dt));positions=list(state.positions);velocities=list(state.velocities);quaternions=list(state.quaternions);noisy=self.distribution!='none';factor=24 if self.distribution=='uniform' else 2
         trans_noise=tuple(_sqrt_ratio(Fraction(factor)*Fraction(self.temperature)/(dt*Fraction(gamma))) for gamma in self.friction) if noisy and selected and any(self.axes) else (0.,)*3
         rot_noise=tuple(_sqrt_ratio(Fraction(factor)*Fraction(self.rotational_temperature)*dt/Fraction(gamma)) if active else 0. for gamma,active in zip(self.rotational_friction,self.rotation_axes)) if noisy and selected and any(self.rotation_axes) and any(any(state.semiaxes[i]) for i in selected) else (0.,)*3
         def draw():return rng.random()-.5 if self.distribution=='uniform' else rng.gauss(0.,1.) if self.distribution=='gaussian' else 0.
         for i in selected:
-            finite=any(state.semiaxes[i]);rotation=matrix(state.quaternions[i]) if finite else ((1.,0.,0.),(0.,1.,0.),(0.,0.,1.))
+            finite=any(state.semiaxes[i]);rotation=self._mobility_rotation(state,i,finite)
             if finite:
                 delta=[]
                 for axis,active in enumerate(self.rotation_axes):
-                    if not active:delta.append(Fraction(0));continue
-                    torque=sum((Fraction(rotation[k][axis])*Fraction(torques[i][k]) for k in range(3)),Fraction(0));delta.append(dt*torque/Fraction(self.rotational_friction[axis])+Fraction(rot_noise[axis])*Fraction(draw()))
-                w,x,y,z=map(Fraction,state.quaternions[i]);a,b,c=delta;turn=(-x*a-y*b-z*c,w*a+y*c-z*b,w*b+z*a-x*c,w*c+x*b-y*a);quaternions[i]=_unit_quaternion(tuple(old+increment/2 for old,increment in zip((w,x,y,z),turn))) if any(delta) else state.quaternions[i]
+                    torque_active=self._torque_active(axis)
+                    if not active and not torque_active:delta.append(Fraction(0));continue
+                    torque=sum((Fraction(rotation[k][axis])*Fraction(torques[i][k]) for k in range(3)),Fraction(0)) if torque_active else Fraction(0);delta.append(dt*torque/Fraction(self.rotational_friction[axis])+(Fraction(rot_noise[axis])*Fraction(draw()) if active else Fraction(0)))
+                quaternions[i]=self._rotate(state.quaternions[i],delta)
             if any(self.axes):
                 body_velocity=[]
                 for axis in range(3):
                     force=sum((Fraction(rotation[k][axis])*Fraction(result.forces[i][k]) for k in range(3)),Fraction(0));body_velocity.append(force/Fraction(self.friction[axis])+Fraction(trans_noise[axis])*Fraction(draw()))
                 world=tuple(sum((Fraction(rotation[k][axis])*body_velocity[axis] for axis in range(3)),Fraction(0)) if active else Fraction(0) for k,active in enumerate(self.axes));positions[i]=tuple(_finite(Fraction(old)+dt*v,'body coordinate') for old,v in zip(state.positions[i],world));velocities[i]=tuple(_finite(v,'body drift velocity') for v in world)
             else:velocities[i]=(0.,)*3
-        return replace(state,positions=positions,velocities=velocities,quaternions=quaternions,step=state.step+1),_encode_state(dict(algorithm=_NAME,parameters=self.to_dict(),rng=rng.getstate(),steps=phase['steps']+1))
+        return replace(state,positions=positions,velocities=velocities,quaternions=quaternions,step=state.step+1),_encode_state(dict(algorithm=self.name,parameters=self.to_dict(),rng=rng.getstate(),steps=phase['steps']+1))
 
 
 def body_from_spec(spec):
@@ -120,6 +131,7 @@ def body_frames(positions,velocities,box,*,integrator,masses,types,charges,semia
     from .core import State,Cell,Evaluation,evaluate
     from .native import potential_spec
     from .pressure import pressure_tensor
+    from .brownian import brownian_from_phase
     from .charge_dynamics import charge_propagator
     from .coordinate_steps import post_drift_state
     from .one_way import end_step_state
@@ -135,7 +147,7 @@ def body_frames(positions,velocities,box,*,integrator,masses,types,charges,semia
     rows=lambda values:tuple(tuple(map(float,row)) for row in values)
     state=State(range(n),tuple(map(float,np.broadcast_to(mass,(n,)))),rows(positions),rows(velocities),cell,step=start_step,types=types,charges=charges,semiaxes=rows(semiaxes) if semiaxes is not None else None,quaternions=rows(quaternions) if quaternions is not None else None,angular_momenta=rows(angular_momenta) if angular_momenta is not None else ((0.,)*3,)*n,charge_velocities=charge_velocities);integrator.validate_state(state)
     phase=integrator._initial_json if phase is None else phase
-    try:restored=body_from_phase(integrator.name,json.loads(phase))
+    try:restored=brownian_from_phase(integrator.name,json.loads(phase))
     except (TypeError,ValueError) as exc:raise ValueError('invalid Brownian body integration phase: '+str(exc)) from exc
     if restored.to_dict()!=integrator.to_dict():raise ValueError('Brownian body integration phase does not match its settings')
     terms=tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+tuple(potentials)
