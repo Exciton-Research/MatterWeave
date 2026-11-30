@@ -1,0 +1,1133 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "oscillator-0.3-0.0-under-0.002",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 1.0164768603909691e-07,
+      "source_analytic_error": 8.644367835508593e-05,
+      "max_source_native_difference": 8.654532604112503e-05,
+      "heat_balance_error": 1.1837371007017428e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-under-0.001",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 2.541188603294442e-08,
+      "source_analytic_error": 4.3303884780188096e-05,
+      "max_source_native_difference": 4.332929666622104e-05,
+      "heat_balance_error": 2.9593948680517457e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-under-0.0005",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 6.352968984213447e-09,
+      "source_analytic_error": 2.1672402697237025e-05,
+      "max_source_native_difference": 2.167875566622124e-05,
+      "heat_balance_error": 7.398521829904414e-10,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-critical-0.002",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "critical",
+      "damping_time": 0.20412414523193154,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 8.600907948005942e-08,
+      "source_analytic_error": 0.0001385713764230044,
+      "max_source_native_difference": 0.00013865179854585102,
+      "heat_balance_error": 2.8883614097696686e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-critical-0.001",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "critical",
+      "damping_time": 0.20412414523193154,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 2.1502277479379384e-08,
+      "source_analytic_error": 6.93486384270893e-05,
+      "max_source_native_difference": 6.936867637885244e-05,
+      "heat_balance_error": 7.22098980610042e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-critical-0.0005",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "critical",
+      "damping_time": 0.20412414523193154,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 5.375569683829795e-09,
+      "source_analytic_error": 3.468988695006642e-05,
+      "max_source_native_difference": 3.469489643832813e-05,
+      "heat_balance_error": 1.8052528499845621e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-over-0.002",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 2.1368257163700832e-07,
+      "source_analytic_error": 0.00047415481951437874,
+      "max_source_native_difference": 0.00047417501119767936,
+      "heat_balance_error": 8.248544561377524e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-over-0.001",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 5.343218917319703e-08,
+      "source_analytic_error": 0.00023816056685642363,
+      "max_source_native_difference": 0.0002381656158728573,
+      "heat_balance_error": 2.0634514233050516e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-over-0.0005",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 1.3358772671390184e-08,
+      "source_analytic_error": 0.0001193404571137196,
+      "max_source_native_difference": 0.00011934171943632629,
+      "heat_balance_error": 5.159472361501716e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-weak-0.002",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 1.1165622362807603e-07,
+      "source_analytic_error": 2.664454683369566e-05,
+      "max_source_native_difference": 2.6756203057323735e-05,
+      "heat_balance_error": 3.1867862446133266e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-weak-0.001",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 2.7914007737217528e-08,
+      "source_analytic_error": 1.337826829423544e-05,
+      "max_source_native_difference": 1.3406182301972658e-05,
+      "heat_balance_error": 7.966966704409106e-10,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.0-weak-0.0005",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 6.978498563736668e-09,
+      "source_analytic_error": 6.7031229503064504e-06,
+      "max_source_native_difference": 6.710101448870187e-06,
+      "heat_balance_error": 1.9917533941593568e-10,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-under-0.002",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 1.2901962026523606e-07,
+      "source_analytic_error": 8.423379624310223e-05,
+      "max_source_native_difference": 8.436281586336747e-05,
+      "heat_balance_error": 1.8786711234418385e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-under-0.001",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 3.2254858020608346e-08,
+      "source_analytic_error": 4.220364840917812e-05,
+      "max_source_native_difference": 4.223590326719873e-05,
+      "heat_balance_error": 4.69664766713368e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-under-0.0005",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 8.06371089345781e-09,
+      "source_analytic_error": 2.1123458378943805e-05,
+      "max_source_native_difference": 2.1131522089837262e-05,
+      "heat_balance_error": 1.1741599680384351e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-critical-0.002",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "critical",
+      "damping_time": 0.20412414523193154,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 9.240586139325213e-08,
+      "source_analytic_error": 9.672328612782277e-05,
+      "max_source_native_difference": 9.68038876150712e-05,
+      "heat_balance_error": 3.322431519400121e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-critical-0.001",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "critical",
+      "damping_time": 0.20412414523193154,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 2.3101471083308844e-08,
+      "source_analytic_error": 4.841987707536466e-05,
+      "max_source_native_difference": 4.8439942772531e-05,
+      "heat_balance_error": 8.306021512943795e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-critical-0.0005",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "critical",
+      "damping_time": 0.20412414523193154,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 5.775367781235552e-09,
+      "source_analytic_error": 2.422435381685406e-05,
+      "max_source_native_difference": 2.4229370241171666e-05,
+      "heat_balance_error": 2.07650178562363e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-over-0.002",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 9.573611370328194e-08,
+      "source_analytic_error": 0.00021918599163049668,
+      "max_source_native_difference": 0.00021918848905658553,
+      "heat_balance_error": 4.3718361158063407e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-over-0.001",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 2.39392408118988e-08,
+      "source_analytic_error": 0.00011009192317450352,
+      "max_source_native_difference": 0.00011009254766711392,
+      "heat_balance_error": 1.0933277341113046e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-over-0.0005",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 5.985135997921276e-09,
+      "source_analytic_error": 5.516579342631882e-05,
+      "max_source_native_difference": 5.516594955795942e-05,
+      "heat_balance_error": 2.7335499506314642e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-weak-0.002",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 1.5467321032303083e-07,
+      "source_analytic_error": 3.108242368039804e-05,
+      "max_source_native_difference": 3.123709689072107e-05,
+      "heat_balance_error": 2.056239228800244e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-weak-0.001",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 3.8668233878769165e-08,
+      "source_analytic_error": 1.5612502309095277e-05,
+      "max_source_native_difference": 1.5651170542974047e-05,
+      "heat_balance_error": 5.140581888114781e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.3-0.2-weak-0.0005",
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 9.667052658368647e-09,
+      "source_analytic_error": 7.824061154029782e-06,
+      "max_source_native_difference": 7.83372820668815e-06,
+      "heat_balance_error": 1.285144369395086e-09,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-under-0.002",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 3.3082597606703956e-05,
+      "source_analytic_error": 0.0006131937882107863,
+      "max_source_native_difference": 0.00063256660805866,
+      "heat_balance_error": 9.276735273774928e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-under-0.001",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 8.270477572847046e-06,
+      "source_analytic_error": 0.00031253373161899134,
+      "max_source_native_difference": 0.0003173524123626925,
+      "heat_balance_error": 2.3192883554651322e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-under-0.0005",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 2.067608652400743e-06,
+      "source_analytic_error": 0.00015773807231794779,
+      "max_source_native_difference": 0.00015894367039459567,
+      "heat_balance_error": 5.798229861866955e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-critical-0.002",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "critical",
+      "damping_time": 0.04564354645876384,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 1.0259517361471682e-05,
+      "source_analytic_error": 0.002167070720377584,
+      "max_source_native_difference": 0.0021734392919589007,
+      "heat_balance_error": 8.427198578027373e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-critical-0.001",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "critical",
+      "damping_time": 0.04564354645876384,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 2.5648988106474757e-06,
+      "source_analytic_error": 0.0010887172348537921,
+      "max_source_native_difference": 0.0010903356151896193,
+      "heat_balance_error": 2.10661874392587e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-critical-0.0005",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "critical",
+      "damping_time": 0.04564354645876384,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 6.412259200561099e-07,
+      "source_analytic_error": 0.0005456082173816434,
+      "max_source_native_difference": 0.0005460095532267839,
+      "heat_balance_error": 5.266433767900369e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-over-0.002",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 5.044546261989691e-06,
+      "source_analytic_error": 0.0025083835292441375,
+      "max_source_native_difference": 0.002511657656320762,
+      "heat_balance_error": 5.039751927310432e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-over-0.001",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 1.2613684121781654e-06,
+      "source_analytic_error": 0.0012607580364240173,
+      "max_source_native_difference": 0.0012615655541762666,
+      "heat_balance_error": 1.2586586915774856e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-over-0.0005",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 3.153558583712801e-07,
+      "source_analytic_error": 0.0006322949944344292,
+      "max_source_native_difference": 0.0006324966771828894,
+      "heat_balance_error": 3.1458461564881635e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-weak-0.002",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 3.807928913879266e-05,
+      "source_analytic_error": 0.00016189475394134956,
+      "max_source_native_difference": 0.0001837290991167917,
+      "heat_balance_error": 9.011711785723853e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-weak-0.001",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 9.519622520437476e-06,
+      "source_analytic_error": 8.67022580223753e-05,
+      "max_source_native_difference": 9.22002130604449e-05,
+      "heat_balance_error": 2.25313161336671e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.0-weak-0.0005",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 2.3798931410579094e-06,
+      "source_analytic_error": 4.480377039622896e-05,
+      "max_source_native_difference": 4.618351147239741e-05,
+      "heat_balance_error": 5.632829369606185e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-under-0.002",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 4.5226221989491666e-05,
+      "source_analytic_error": 0.0007751991989579654,
+      "max_source_native_difference": 0.000800858272388294,
+      "heat_balance_error": 1.6678281929737374e-06,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-under-0.001",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 1.130631788365255e-05,
+      "source_analytic_error": 0.00039544303674554637,
+      "max_source_native_difference": 0.00040184465540282766,
+      "heat_balance_error": 4.1698862976880663e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-under-0.0005",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "under",
+      "damping_time": 0.5,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 2.8265646149772117e-06,
+      "source_analytic_error": 0.00019967521659036702,
+      "max_source_native_difference": 0.00020127560800353717,
+      "heat_balance_error": 1.0424721030855011e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-critical-0.002",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "critical",
+      "damping_time": 0.04564354645876384,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 1.3300561569257185e-05,
+      "source_analytic_error": 0.0024981488694819087,
+      "max_source_native_difference": 0.0025062197089265603,
+      "heat_balance_error": 1.7118833069429407e-06,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-critical-0.001",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "critical",
+      "damping_time": 0.04564354645876384,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 3.325209372184723e-06,
+      "source_analytic_error": 0.0012550976964453286,
+      "max_source_native_difference": 0.0012571154180860966,
+      "heat_balance_error": 4.2794970751824923e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-critical-0.0005",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "critical",
+      "damping_time": 0.04564354645876384,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 8.313037544172008e-07,
+      "source_analytic_error": 0.0006290389329014767,
+      "max_source_native_difference": 0.0006295390582947702,
+      "heat_balance_error": 1.0698610653121776e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-over-0.002",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 6.004580087870526e-06,
+      "source_analytic_error": 0.0024829156108597122,
+      "max_source_native_difference": 0.002486719382513339,
+      "heat_balance_error": 1.39889378295531e-06,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-over-0.001",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 1.5014000584179232e-06,
+      "source_analytic_error": 0.001248979835920594,
+      "max_source_native_difference": 0.0012499024310022727,
+      "heat_balance_error": 3.496278779373252e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-over-0.0005",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "over",
+      "damping_time": 0.02,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 3.7536595748344226e-07,
+      "source_analytic_error": 0.000626312466753362,
+      "max_source_native_difference": 0.0006265431260121662,
+      "heat_balance_error": 8.740098647510436e-08,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-weak-0.002",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.002,
+      "frames": 101,
+      "native_analytic_error": 5.2281174705348654e-05,
+      "source_analytic_error": 0.00020490819238783153,
+      "max_source_native_difference": 0.00023398823241393973,
+      "heat_balance_error": 1.6067402862519203e-06,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-weak-0.001",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.001,
+      "frames": 201,
+      "native_analytic_error": 1.3070016332217271e-05,
+      "source_analytic_error": 0.00011010953880685737,
+      "max_source_native_difference": 0.00011745051119782524,
+      "heat_balance_error": 4.017234946831344e-07,
+      "exact_restart": true
+    },
+    {
+      "case": "oscillator-0.02-0.2-weak-0.0005",
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "regime": "weak",
+      "damping_time": 2.0,
+      "dt": 0.0005,
+      "frames": 401,
+      "native_analytic_error": 3.267486740066161e-06,
+      "source_analytic_error": 5.699294703154223e-05,
+      "max_source_native_difference": 5.8835180697713874e-05,
+      "heat_balance_error": 1.0043087722826777e-07,
+      "exact_restart": true
+    }
+  ],
+  "independent": [
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 0,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 2,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 3,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 4,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 5,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 6,
+      "absolute_error": 3.469446951953614e-18
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 8,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 9,
+      "absolute_error": 3.469446951953614e-18
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 10,
+      "absolute_error": 3.469446951953614e-18
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 11,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 12,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 13,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 14,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 15,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 16,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 17,
+      "absolute_error": 7.199780051661553e-21
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 18,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 19,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 20,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 21,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 22,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 23,
+      "absolute_error": 5.421010862427522e-20
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 24,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 25,
+      "absolute_error": 3.469446951953614e-18
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 26,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 27,
+      "absolute_error": 6.505213034913027e-19
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 28,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 29,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 30,
+      "absolute_error": 8.673617379884035e-19
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 32,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 33,
+      "absolute_error": 3.469446951953614e-18
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 34,
+      "absolute_error": 1.734723475976807e-18
+    },
+    {
+      "case": "100-digit-constant-force-kick",
+      "index": 35,
+      "absolute_error": 0.0
+    }
+  ],
+  "native_continuations": [
+    {
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "point",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "point",
+      "bath": "triclinic",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "point",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "sphere",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "sphere",
+      "bath": "triclinic",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "sphere",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "body",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "body",
+      "bath": "triclinic",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "body",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    }
+  ]
+}
