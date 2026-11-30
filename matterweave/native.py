@@ -42,6 +42,7 @@ from .charmm_force_switch import CharmmForceSwitch,CharmmForceSwitchDihedrals,Co
 from .charge_sites import ElectricField,TIP4PCharges
 from .dihedral_models import (_ProperDihedrals,MultiHarmonicDihedrals,NHarmonicDihedrals,
     QuadraticDihedrals,HelixDihedrals,CosineSquaredRestrictedDihedrals,CosineShiftExpDihedrals)
+from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -106,6 +107,8 @@ STYLES = {
     'quadratic_dihedrals': QuadraticDihedrals, 'helix_dihedrals': HelixDihedrals,
     'cosine_squared_restricted_dihedrals': CosineSquaredRestrictedDihedrals,
     'cosine_shift_exp_dihedrals': CosineShiftExpDihedrals,
+    'cosine_periodic_angles': CosinePeriodicAngles, 'cosine_shift_angles': CosineShiftAngles,
+    'cosine_shift_exp_angles': CosineShiftExpAngles, 'cosine_squared_restricted_angles': CosineSquaredRestrictedAngles,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
     'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,
@@ -406,7 +409,8 @@ def validate_topology(potential, count):
                                   Class2P6Angles,Class2XEAngles,Class2XEDihedrals,
                                   CosineSquaredAngles,CosineDeltaAngles,FourierAngles,ExpandedFENEBonds,
                                   CVFFImpropers,UmbrellaImpropers,FourierImpropers,
-                                  DistanceImpropers,SquaredDistanceImpropers,_ProperDihedrals))
+                                  DistanceImpropers,SquaredDistanceImpropers,_ProperDihedrals,
+                                  CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles))
     for name in ('bonds', 'angles', 'dihedrals', 'impropers'):
         for group in getattr(potential, name, ()):
             ids = group[:-1] if typed else group

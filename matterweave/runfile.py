@@ -107,6 +107,8 @@ def _resolve_system(data,directory):
                'expanded_fene_bonds':'Bonds',
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
+               'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
+               'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
                'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
                'multi_harmonic_dihedrals':'Dihedrals','nharmonic_dihedrals':'Dihedrals',
                'quadratic_dihedrals':'Dihedrals','helix_dihedrals':'Dihedrals',
@@ -165,7 +167,9 @@ def _resolve_system(data,directory):
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
             angle_styles = {'cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
-                            'fourier_angles':'fourier'}
+                            'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
+                            'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
+                            'cosine_squared_restricted_angles':'cosine/squared/restricted'}
             improper_styles={'cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
             dihedral_styles={'multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',

@@ -44,6 +44,7 @@ from .datafile import LammpsData,read_lammps_data
 from .coordinate_files import CoordinateData,read_pdb,read_xyz
 from .extended_xyz import ExtendedXYZData,iter_extxyz,read_extxyz
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
+from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
@@ -150,6 +151,7 @@ __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CoordinateData','read_pdb','read_xyz']
 __all__ += ['ExtendedXYZData','iter_extxyz','read_extxyz']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
+__all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']
 __all__ += ['Colloid']
 __all__ += ['YukawaColloid']

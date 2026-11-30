@@ -1,7 +1,7 @@
 """Polynomial, wrapped, helical and restricted proper torsion laws."""
 
 from dataclasses import dataclass
-from math import cos,exp,expm1,fsum,isfinite,pi,remainder,sin
+from math import cos,fsum,isfinite,pi,remainder,sin
 from numbers import Integral
 from types import MappingProxyType
 
@@ -9,6 +9,7 @@ from .core import Evaluation,particle_type
 from .interactions import _number
 from .potentials import _VirialPotential,_torsion
 from .pressure import _add_outer
+from .angular_kernels import restricted,cosine_exponential
 
 
 class _ProperDihedrals(_VirialPotential):
@@ -60,28 +61,10 @@ class _ProperDihedrals(_VirialPotential):
             a,b,d=values
             return a*(1-c)+b*(1+cos(3*phi))+d*(1+cos(phi+pi/4)), -a*s+3*b*sin(3*phi)+d*sin(phi+pi/4)
         if self.form=='restricted':
-            k,target=values
-            if phi==0. or abs(phi)==pi:
-                if (phi==0. and target==0.) or (abs(phi)==pi and abs(target)==pi):return 0.,0.
-                raise ValueError('restricted dihedral has a pole at zero or pi')
-            # Half angles preserve the removable equilibrium limits.
-            if target==0.:
-                t=sin(phi/2)/cos(phi/2)
-                return k*t*t,-k*t/(cos(phi/2)**2)
-            if abs(target)==pi:
-                t=cos(phi/2)/sin(phi/2)
-                return k*t*t,k*t/(sin(phi/2)**2)
-            difference=-2*sin((phi+target)/2)*sin((phi-target)/2)
-            ratio=difference/s
-            return k*ratio*ratio,2*k*ratio*(1+c*ratio/s)
+            return restricted(phi,*values)
         depth,target,shape=values;delta=remainder(phi-target,2*pi)
-        b=cos(delta/2)**2;gap=sin(delta/2)**2
-        if not shape:return -depth*b,-.5*depth*sin(delta)
-        if shape>0:
-            weight=exp(-shape*gap)/(-expm1(-shape))
-            return -depth*weight*(-expm1(-shape*b)),-.5*depth*shape*weight*sin(delta)
-        denominator=expm1(shape);weight=exp(shape*b)/denominator
-        return -depth*expm1(shape*b)/denominator,-.5*depth*shape*weight*sin(delta)
+        energy,amplitude=cosine_exponential(delta,depth,shape)
+        return energy,-amplitude*sin(delta)
 
     def _evaluate(self,state,tally):
         index={pid:i for i,pid in enumerate(state.ids)};energies=[];forces=[[0.,0.,0.] for _ in state.ids]

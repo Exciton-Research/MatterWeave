@@ -140,6 +140,14 @@ class LammpsData:
                 result.append((label,values[0],values[1]*pi/180))
             elif style == 'fourier' and kind == 'Angles' and len(values) == 4:
                 result.append((label,*values))
+            elif kind=='Angles' and style in ('cosine/periodic','cosine/shift','cosine/shift/exp','cosine/squared/restricted'):
+                count=3 if style in ('cosine/periodic','cosine/shift/exp') else 2
+                if len(values)!=count:raise ValueError('invalid '+style+' angle coefficient count')
+                if style=='cosine/periodic':
+                    strength,b,n=values
+                    if b not in (-1.,1.) or n!=int(n) or n<1:raise ValueError('periodic angles require integer sign and positive multiplicity')
+                    result.append((label,strength,int(b),int(n)))
+                else:result.append((label,values[0],values[1]*pi/180,*values[2:]))
             elif style=='cvff' and kind=='Impropers' and len(values)==3:
                 k,sign,n=values
                 if sign not in (-1.,1.) or n!=int(n) or not 0<=n<=6:
