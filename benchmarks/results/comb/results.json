@@ -1,0 +1,605 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial MANYBODY",
+  "potential_sha256": "45c08614b7b2f54ea1ac04209402d120e487b55910656ff17ad464b540f97d8b",
+  "comparisons": [
+    {
+      "case": "Si-dimer-neutral",
+      "atoms": 2,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.0,
+      "raw_source_work_difference": 1.3322676295501878e-15,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Si-dimer-charged",
+      "atoms": 2,
+      "raw_energy_difference": 1.321668910625462e-05,
+      "source_kernel_energy_difference": -1.3216689114538495e-05,
+      "corrected_energy_difference": 8.283875497995703e-15,
+      "raw_source_force_difference": 4.353724550598681e-05,
+      "raw_source_work_difference": 0.00010448938921348017,
+      "independent_force_difference": 5.778845180159919e-10,
+      "independent_work_difference": 7.106599753115006e-10,
+      "source_energy_probes": 48
+    },
+    {
+      "case": "Cu-dimer-neutral",
+      "atoms": 2,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.0,
+      "raw_source_work_difference": 2.220446049250313e-15,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Cu-dimer-charged",
+      "atoms": 2,
+      "raw_energy_difference": 3.6544560559903516e-05,
+      "source_kernel_energy_difference": -3.654456057264637e-05,
+      "corrected_energy_difference": 1.2742851749920209e-14,
+      "raw_source_force_difference": 4.359545762566697e-05,
+      "raw_source_work_difference": 0.00010898864406216902,
+      "independent_force_difference": 4.889770810478922e-10,
+      "independent_work_difference": 2.676512345090032e-10,
+      "source_energy_probes": 48
+    },
+    {
+      "case": "Ti-dimer-neutral",
+      "atoms": 2,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 6.661338147750939e-16,
+      "raw_source_work_difference": 1.3322676295501878e-15,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Ti-dimer-charged",
+      "atoms": 2,
+      "raw_energy_difference": 8.105832299154514e-06,
+      "source_kernel_energy_difference": 8.105832293775862e-06,
+      "corrected_energy_difference": 5.378652438801229e-15,
+      "raw_source_force_difference": 1.008953713388383e-05,
+      "raw_source_work_difference": 2.8250703974164182e-05,
+      "independent_force_difference": 3.2159108709350903e-10,
+      "independent_work_difference": 6.186628986881715e-11,
+      "source_energy_probes": 48
+    },
+    {
+      "case": "Hf-dimer-neutral",
+      "atoms": 2,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.0,
+      "raw_source_work_difference": 6.661338147750939e-16,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Hf-dimer-charged",
+      "atoms": 2,
+      "raw_energy_difference": 2.06172698402618e-06,
+      "source_kernel_energy_difference": 2.0617269778694963e-06,
+      "corrected_energy_difference": 6.156683541073352e-15,
+      "raw_source_force_difference": 3.994059889156354e-06,
+      "raw_source_work_difference": 1.2780991644367745e-05,
+      "independent_force_difference": 3.3793734477427506e-10,
+      "independent_work_difference": 1.6204970698652232e-10,
+      "source_energy_probes": 48
+    },
+    {
+      "case": "O-dimer-neutral",
+      "atoms": 2,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.0,
+      "raw_source_work_difference": 1.7763568394002505e-15,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "O-dimer-charged",
+      "atoms": 2,
+      "raw_energy_difference": 4.329540454683922e-05,
+      "source_kernel_energy_difference": 4.32954045449123e-05,
+      "corrected_energy_difference": 1.926925416104175e-15,
+      "raw_source_force_difference": 6.946531599094641e-05,
+      "raw_source_work_difference": 0.00010419797399308095,
+      "independent_force_difference": 2.8998687895409603e-09,
+      "independent_work_difference": 2.4373605356231565e-09,
+      "source_energy_probes": 48
+    },
+    {
+      "case": "Zr-dimer-neutral",
+      "atoms": 2,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.0,
+      "raw_source_work_difference": 0.0,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Zr-dimer-charged",
+      "atoms": 2,
+      "raw_energy_difference": 5.410152620344277e-07,
+      "source_kernel_energy_difference": 5.410152555562988e-07,
+      "corrected_energy_difference": 6.4781289446663335e-15,
+      "raw_source_force_difference": 7.1243175815971505e-06,
+      "raw_source_work_difference": 2.2085384503101047e-05,
+      "independent_force_difference": 2.8466673462901326e-11,
+      "independent_work_difference": 1.850371707708594e-12,
+      "source_energy_probes": 48
+    },
+    {
+      "case": "U-dimer-neutral",
+      "atoms": 2,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.0,
+      "raw_source_work_difference": 3.552713678800501e-15,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "U-dimer-charged",
+      "atoms": 2,
+      "raw_energy_difference": 2.061726982915957e-06,
+      "source_kernel_energy_difference": 2.0617269778694963e-06,
+      "corrected_energy_difference": 5.046460516448196e-15,
+      "raw_source_force_difference": 3.99405988993351e-06,
+      "raw_source_work_difference": 1.2780991653471574e-05,
+      "independent_force_difference": 2.437975155089589e-09,
+      "independent_work_difference": 1.8618564467942633e-09,
+      "source_energy_probes": 48
+    },
+    {
+      "case": "Si-tetrahedron-neutral",
+      "atoms": 4,
+      "raw_energy_difference": 1.7763568394002505e-15,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 1.7763568394002505e-15,
+      "raw_source_force_difference": 3.7192471324942744e-15,
+      "raw_source_work_difference": 3.11972669919669e-14,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Si-tetrahedron-charged",
+      "atoms": 4,
+      "raw_energy_difference": 1.1051116454829923e-05,
+      "source_kernel_energy_difference": -1.1051116457750247e-05,
+      "corrected_energy_difference": 2.920323962578124e-15,
+      "raw_source_force_difference": 1.0244313384144554e-05,
+      "raw_source_work_difference": 2.940388483185785e-05,
+      "independent_force_difference": 1.679204466448203e-08,
+      "independent_work_difference": 8.277198496053906e-09,
+      "source_energy_probes": 72
+    },
+    {
+      "case": "Si-oxide-neutral",
+      "atoms": 3,
+      "raw_energy_difference": 2.6645352591003757e-15,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 2.6645352591003757e-15,
+      "raw_source_force_difference": 6.661338147750939e-16,
+      "raw_source_work_difference": 7.993605777301127e-15,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Si-oxide-charged",
+      "atoms": 3,
+      "raw_energy_difference": 0.0015636358460096034,
+      "source_kernel_energy_difference": -0.0015636358462321918,
+      "corrected_energy_difference": 2.2258844073475004e-13,
+      "raw_source_force_difference": 0.0025540575631088913,
+      "raw_source_work_difference": 0.005403288727752531,
+      "independent_force_difference": 4.51257016476081e-09,
+      "independent_work_difference": 1.5507126138736282e-09,
+      "source_energy_probes": 60
+    },
+    {
+      "case": "Cu-oxide-neutral",
+      "atoms": 3,
+      "raw_energy_difference": 2.220446049250313e-16,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 2.220446049250313e-16,
+      "raw_source_force_difference": 4.440892098500626e-16,
+      "raw_source_work_difference": 1.1102230246251567e-14,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Cu-oxide-charged",
+      "atoms": 3,
+      "raw_energy_difference": 0.0016073912618517205,
+      "source_kernel_energy_difference": -0.001607391262150618,
+      "corrected_energy_difference": 2.988974085599283e-13,
+      "raw_source_force_difference": 0.0015709781129049638,
+      "raw_source_work_difference": 0.0040831162875942795,
+      "independent_force_difference": 1.5798629071639425e-09,
+      "independent_work_difference": 6.227911519829377e-10,
+      "source_energy_probes": 60
+    },
+    {
+      "case": "Ti-oxide-neutral",
+      "atoms": 3,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 6.698893234307249,
+      "raw_source_work_difference": 13.714464110778636,
+      "independent_force_difference": 2.2954345979542268e-08,
+      "independent_work_difference": 2.2566027269022015e-08,
+      "source_energy_probes": 60
+    },
+    {
+      "case": "Ti-oxide-charged",
+      "atoms": 3,
+      "raw_energy_difference": 0.0007970279210517406,
+      "source_kernel_energy_difference": -0.0007970279212356885,
+      "corrected_energy_difference": 1.8394790898823565e-13,
+      "raw_source_force_difference": 3.4867834879402473,
+      "raw_source_work_difference": 7.137914772844773,
+      "independent_force_difference": 1.1399254873367681e-08,
+      "independent_work_difference": 1.1163777458023105e-08,
+      "source_energy_probes": 60
+    },
+    {
+      "case": "Hf-oxide-neutral",
+      "atoms": 3,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.258576055248509,
+      "raw_source_work_difference": 0.6655010178348499,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Hf-oxide-charged",
+      "atoms": 3,
+      "raw_energy_difference": 0.0003053164373003625,
+      "source_kernel_energy_difference": -0.0003053164374832737,
+      "corrected_energy_difference": 1.8291119487090501e-13,
+      "raw_source_force_difference": 0.24119382019937108,
+      "raw_source_work_difference": 0.6202420054306925,
+      "independent_force_difference": 1.3508425489305864e-09,
+      "independent_work_difference": 1.554312234475219e-09,
+      "source_energy_probes": 60
+    },
+    {
+      "case": "Hf-overcoordination-neutral",
+      "atoms": 9,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.03143700736705195,
+      "raw_source_work_difference": 0.3294598372067151,
+      "independent_force_difference": 2.0452714522001259e-10,
+      "independent_work_difference": 1.7553869469111305e-10,
+      "source_energy_probes": 132
+    },
+    {
+      "case": "Hf-overcoordination-charged",
+      "atoms": 9,
+      "raw_energy_difference": 0.0009414749908902564,
+      "source_kernel_energy_difference": -0.0009414749913308539,
+      "corrected_energy_difference": 4.405974283333558e-13,
+      "raw_source_force_difference": 0.04538019708830748,
+      "raw_source_work_difference": 0.4755844654854786,
+      "independent_force_difference": 6.431221666325371e-10,
+      "independent_work_difference": 6.513308411134251e-10,
+      "source_energy_probes": 132
+    },
+    {
+      "case": "Si-Cu-oxide-neutral",
+      "atoms": 4,
+      "raw_energy_difference": 4.440892098500626e-16,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 4.440892098500626e-16,
+      "raw_source_force_difference": 8.881784197001252e-16,
+      "raw_source_work_difference": 8.881784197001252e-15,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Si-Cu-oxide-charged",
+      "atoms": 4,
+      "raw_energy_difference": 0.00029415643381014434,
+      "source_kernel_energy_difference": -0.00029415643399756625,
+      "corrected_energy_difference": 1.874219095893137e-13,
+      "raw_source_force_difference": 0.0009958047589982977,
+      "raw_source_work_difference": 0.0030055735140983586,
+      "independent_force_difference": 2.9872100903993726e-09,
+      "independent_work_difference": 2.6291573362868803e-09,
+      "source_energy_probes": 72
+    },
+    {
+      "case": "Si-Hf-oxide-neutral",
+      "atoms": 4,
+      "raw_energy_difference": 0.0,
+      "source_kernel_energy_difference": 0.0,
+      "corrected_energy_difference": 0.0,
+      "raw_source_force_difference": 0.3968952700226034,
+      "raw_source_work_difference": 0.8478258006559978,
+      "independent_force_difference": 0.0,
+      "independent_work_difference": 0.0,
+      "source_energy_probes": 0
+    },
+    {
+      "case": "Si-Hf-oxide-charged",
+      "atoms": 4,
+      "raw_energy_difference": 0.00010835835002609429,
+      "source_kernel_energy_difference": -0.00010835835018766776,
+      "corrected_energy_difference": 1.615734727001411e-13,
+      "raw_source_force_difference": 0.3868665655581113,
+      "raw_source_work_difference": 0.828878524912966,
+      "independent_force_difference": 2.9258337974624737e-09,
+      "independent_work_difference": 2.4879286408818757e-09,
+      "source_energy_probes": 72
+    }
+  ],
+  "charge_minima": [
+    {
+      "case": "Si-oxide",
+      "source_energy_samples": 67,
+      "source_energy_minimum_charge": -1.2221581913432251,
+      "native_charges": [
+        -1.222158207815636,
+        2.4443164156312718,
+        -1.2221582078156357
+      ],
+      "max_charge_difference": 3.2944821537483904e-08,
+      "energy_difference": 1.3375967000683886e-12,
+      "native_residual": 1.7763568394002505e-15,
+      "native_iterations": 12,
+      "source_qeq": {
+        "charges": [
+          -1.2227316496228946,
+          2.4454632992457896,
+          -1.2227316496228948
+        ],
+        "native_charge_difference": 0.0011468836145178685,
+        "native_gradient_residual": 0.0050595965834272505
+      }
+    },
+    {
+      "case": "Cu-oxide",
+      "source_energy_samples": 67,
+      "source_energy_minimum_charge": -0.28010292129135067,
+      "native_charges": [
+        -0.28010291730435866,
+        0.5602058346082955,
+        -0.2801029173039369
+      ],
+      "max_charge_difference": 7.974405802357865e-09,
+      "energy_difference": 9.547918011776346e-14,
+      "native_residual": 1.2674306049120787e-12,
+      "native_iterations": 8,
+      "source_qeq": {
+        "charges": [
+          -0.2801909843775232,
+          0.5603819687550464,
+          -0.2801909843775232
+        ],
+        "native_charge_difference": 0.00017613414675088368,
+        "native_gradient_residual": 0.001071997376255407
+      }
+    },
+    {
+      "case": "Ti-oxide",
+      "source_energy_samples": 67,
+      "source_energy_minimum_charge": -1.4643201933284944,
+      "native_charges": [
+        -1.4643201986120147,
+        2.9286403972240307,
+        -1.464320198612016
+      ],
+      "max_charge_difference": 1.056704190816049e-08,
+      "energy_difference": 1.573852159708622e-12,
+      "native_residual": 5.329070518200751e-15,
+      "native_iterations": 12,
+      "source_qeq": {
+        "charges": [
+          -1.4437739105207004,
+          2.8875478210414,
+          -1.4437739105207004
+        ],
+        "native_charge_difference": 0.04109257618263085,
+        "native_gradient_residual": 0.42664344835528034
+      }
+    },
+    {
+      "case": "Hf-oxide",
+      "source_energy_samples": 67,
+      "source_energy_minimum_charge": -1.583296527254772,
+      "native_charges": [
+        -1.5832965259562144,
+        3.1665930519122063,
+        -1.583296525955992
+      ],
+      "max_charge_difference": 2.5973379003119135e-09,
+      "energy_difference": 1.829647544582258e-12,
+      "native_residual": 2.433164780768493e-12,
+      "native_iterations": 13,
+      "source_qeq": {
+        "charges": [
+          -1.5834477901962667,
+          3.166895580392535,
+          -1.5834477901962667
+        ],
+        "native_charge_difference": 0.0003025284803288564,
+        "native_gradient_residual": 0.001784043921259748
+      }
+    }
+  ],
+  "energy_refinement": [
+    {
+      "case": "Si-oxide",
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "max_energy_drifts": [
+        1.0014851170581096e-09,
+        2.502584806052255e-10,
+        6.23874285565762e-11
+      ],
+      "refinement_ratios": [
+        4.001802914475132,
+        4.011360724352952
+      ],
+      "nve_exact_restart": true,
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "case": "Cu-oxide",
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "max_energy_drifts": [
+        1.6910117750512654e-10,
+        4.227551642088656e-11,
+        1.0539569217371536e-11
+      ],
+      "refinement_ratios": [
+        3.9999789907138954,
+        4.011123751738086
+      ],
+      "nve_exact_restart": true,
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "case": "Ti-oxide",
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "max_energy_drifts": [
+        8.792753192210512e-10,
+        2.198170534484234e-10,
+        5.504574573933496e-11
+      ],
+      "refinement_ratios": [
+        4.000032324277148,
+        3.9933522653930553
+      ],
+      "nve_exact_restart": true,
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "case": "Hf-oxide",
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "max_energy_drifts": [
+        8.168363763161324e-10,
+        2.0410872991760698e-10,
+        5.114308976317261e-11
+      ],
+      "refinement_ratios": [
+        4.001966876408797,
+        3.990934667083464
+      ],
+      "nve_exact_restart": true,
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "case": "Hf-overcoordination",
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "max_energy_drifts": [
+        1.6123102852816373e-10,
+        4.0312642113349284e-11,
+        1.006661420888122e-11
+      ],
+      "refinement_ratios": [
+        3.9995152903851237,
+        4.0045879654137995
+      ],
+      "nve_exact_restart": true,
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    }
+  ],
+  "source_dynamics": [
+    {
+      "case": "Si-dimer",
+      "frames": 11,
+      "source_mass_conversion": 9648.533823273016,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 1.7763568394002505e-15,
+      "max_energy": 0.0,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "Hf-dimer",
+      "frames": 11,
+      "source_mass_conversion": 9648.533823273016,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.3306690738754696e-16,
+      "max_energy": 0.0,
+      "max_pressure": 3.3881317890172014e-20
+    },
+    {
+      "case": "Si-tetrahedron",
+      "frames": 11,
+      "source_mass_conversion": 9648.533823273016,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.163336342344337e-15,
+      "max_energy": 1.7763568394002505e-15,
+      "max_pressure": 4.955142741437657e-19
+    }
+  ],
+  "conventions": "Published COMB triplets are unchanged. Native differentiates the complete energy with analytic Slater kernels; source tabulation and point-force-shift inconsistencies remain in raw force/work comparisons. An independent table-energy difference relates source and native energies. Four-point numerical derivatives of unchanged source energies after that known kernel adjustment test all Cartesian forces and affine work components. Symmetric oxide charge minima use source energy-only golden searches; source qeq/comb values are reported separately. Type mappings follow the source file self-record order to avoid its implicit Slater table order assumption. Source metal pressure is divided by 1.6021765e6 to give eV/A^3, and neutral trajectories convert metal inertial masses explicitly. Native NVE/NVT/NPT continuations embed all triplets and charge choices. The source Cu/O one-time adaptive cutoff is not invoked by the published parameter set; native reduced_elements selects an explicit fixed variant."
+}
