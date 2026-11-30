@@ -580,3 +580,6 @@ __all__ += ["bennett_free_energy","thermodynamic_integration","finite_difference
 
 from .multistate import MultistateObservation,MultistateFreeEnergy,multistate_energies,multistate_free_energy
 __all__ += ["MultistateObservation","MultistateFreeEnergy","multistate_energies","multistate_free_energy"]
+
+from .test_area import TestAreaObservation,test_area_perturbation,test_area_tension
+__all__ += ["TestAreaObservation","test_area_perturbation","test_area_tension"]
