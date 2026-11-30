@@ -499,10 +499,11 @@ from .csld import CSLDTemperature,CSLDResponse
 __all__ += ['CSLDTemperature','CSLDResponse']
 from .fast_forward_langevin import FastForwardLangevinIntegrator,fast_forward_heat
 __all__ += ['FastForwardLangevinIntegrator','fast_forward_heat']
+from .prony_langevin import PronyLangevinIntegrator,prony_auxiliary,prony_force
 from .verlet_integrators import ForceFreeIntegrator,DisplacementLimitedIntegrator,displacement_limit_events
 from .isokinetic import IsokineticIntegrator,isokinetic_target
 from .gjf import GJFIntegrator,gjf_timestep,gjf_onsite
 from .baoab import BAOABIntegrator,baoab_heat
 from .generalized_langevin import GeneralizedLangevinIntegrator,gle_heat,gle_auxiliary
 from .gle_matrices import read_gle_matrix
-__all__ += ['ForceFreeIntegrator','DisplacementLimitedIntegrator','displacement_limit_events','IsokineticIntegrator','isokinetic_target','GJFIntegrator','gjf_timestep','gjf_onsite','BAOABIntegrator','baoab_heat','GeneralizedLangevinIntegrator','gle_heat','gle_auxiliary','read_gle_matrix']
+__all__ += ['PronyLangevinIntegrator','prony_auxiliary','prony_force','ForceFreeIntegrator','DisplacementLimitedIntegrator','displacement_limit_events','IsokineticIntegrator','isokinetic_target','GJFIntegrator','gjf_timestep','gjf_onsite','BAOABIntegrator','baoab_heat','GeneralizedLangevinIntegrator','gle_heat','gle_auxiliary','read_gle_matrix']

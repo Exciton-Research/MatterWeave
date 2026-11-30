@@ -8,6 +8,9 @@ class RegisteredIntegrator(CustomIntegrator):
 
 
 def builtin_from_spec(spec):
+    if isinstance(spec,dict) and spec.get('style')=='prony_langevin':
+        from .prony_langevin import prony_from_spec
+        return prony_from_spec(spec)
     if isinstance(spec,dict) and spec.get('style') in ('force_free','displacement_limited'):
         from .verlet_integrators import verlet_from_spec
         return verlet_from_spec(spec)
@@ -31,6 +34,9 @@ def builtin_from_spec(spec):
 
 
 def builtin_from_phase(name,state):
+    if name=='matterweave.prony-langevin-v1':
+        from .prony_langevin import prony_from_phase
+        return prony_from_phase(name,state)
     if name in ('matterweave.force-free-v1','matterweave.displacement-limit-v1'):
         from .verlet_integrators import verlet_from_phase
         return verlet_from_phase(name,state)
