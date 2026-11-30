@@ -57,7 +57,11 @@ class CosineAccelerationPhysics(TestCase):
         with self.assertRaises(ValueError):minimize(s,(p,),MinimizationSettings())
 
     def test_position_force_moment_order_phase_periods_and_permutation(self):
-        s=fixture();p=CosineAcceleration(.1,virial_mode='position');actual=evaluate(s,(p,),virial=True);moment=tuple(sum(row[k]*force[0] for row,force in zip(s.positions,actual.forces)) for k in range(3));self.assertEqual(actual.virial,(moment[0],0.,0.,0.,0.,0.));self.assertEqual(actual.virial_lower,(moment[1],moment[2],0.));order=(2,0,3,1);other=evaluate(permuted(s,order),(p,),virial=True);self.assertEqual(other.forces,tuple(actual.forces[i] for i in order));self.assertEqual(other.virial,actual.virial)
+        s=fixture();p=CosineAcceleration(.1,virial_mode='position');actual=evaluate(s,(p,),virial=True)
+        # Sum the rounded physical products accurately on every interpreter;
+        # builtin sum has different rounding across supported Python versions.
+        moment=tuple(fsum(row[k]*force[0] for row,force in zip(s.positions,actual.forces)) for k in range(3))
+        self.assertEqual(actual.virial,(moment[0],0.,0.,0.,0.,0.));self.assertEqual(actual.virial_lower,(moment[1],moment[2],0.));order=(2,0,3,1);other=evaluate(permuted(s,order),(p,),virial=True);self.assertEqual(other.forces,tuple(actual.forces[i] for i in order));self.assertEqual(other.virial,actual.virial)
         s=State((0,1),(1.,)*2,((1.,1.,0.),(1.,1.,4.)),((0.,)*3,)*2,Cell((8.,)*3));wound=replace(s,positions=((1.,1.,8*2**40),(1.,1.,8*2**40+4.)));self.assertEqual(evaluate(s,(p,)).forces,evaluate(wound,(p,)).forces)
 
     def test_json_spec_both_forms_validation_and_minimum_guard(self):

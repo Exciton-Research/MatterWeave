@@ -32,7 +32,7 @@ class LiftedGraph(TestCase):
         self.assertEqual(graph._weights[7,9,-1,0,0],.3)
         self.assertNotIn((7,7,0,0,0),graph._weights)
         for (a,b,*shift),w in graph._weights.items():
-            self.assertEqual(graph._weights[b,a,*(-n for n in shift)],w)
+            self.assertEqual(graph._weights[(b,a,*(-n for n in shift))],w)
         for rows in (((1,1,0,0,0),),((1,2,0,0,0),(2,1,0,0,0)),((1,2,0.,0,0),)):
             with self.assertRaises(ValueError):
                 ImageSpecialBonds(rows)

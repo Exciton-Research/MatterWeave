@@ -4,7 +4,7 @@ from dataclasses import replace
 from decimal import Decimal,localcontext
 from itertools import product
 import json
-from math import nextafter
+from math import ulp,nextafter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase,skipUnless
@@ -112,10 +112,12 @@ class CollisionPairPhysics(TestCase):
     def test_primitive_self_images_and_resolved_exclusions(self):
         s=State((0,),(1.,),((.2,.3,.4),),((0.,)*3,),Cell((2.,)*3));p=ZBL(6,8,1,2.8)
         actual=evaluate(s,(PeriodicImages(p),),virial=True);energy,force=decimal_reference(p,2.)
-        self.assertAlmostEqual(actual.energy,3*energy,delta=5e-17);self.assertEqual(actual.forces,((0.,)*3,))
-        for value in actual.virial[:3]:self.assertAlmostEqual(value,2*force,delta=1e-16)
+        # Exponentials and the cutoff polynomial accumulate several float
+        # rounding steps before the independently computed 100-digit target.
+        self.assertAlmostEqual(actual.energy,3*energy,delta=8*ulp(3*energy));self.assertEqual(actual.forces,((0.,)*3,))
+        for value in actual.virial[:3]:self.assertAlmostEqual(value,2*force,delta=8*ulp(2*force))
         excluded=PeriodicImages(p,image_special_bonds=ImageSpecialBonds(((0,0,1,0,0),),lj=(0.,)*3))
-        self.assertAlmostEqual(evaluate(s,(excluded,)).energy,2*energy,delta=5e-17)
+        self.assertAlmostEqual(evaluate(s,(excluded,)).energy,2*energy,delta=8*ulp(2*energy))
 
     def test_diagonal_and_explicit_pairij_source_import(self):
         with TemporaryDirectory() as tmp:

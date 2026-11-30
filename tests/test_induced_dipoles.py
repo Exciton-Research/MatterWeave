@@ -3,7 +3,7 @@
 from dataclasses import replace
 from itertools import product
 import json
-from math import cos,sin
+from math import cos,sin,ulp
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase,skipUnless
@@ -63,8 +63,10 @@ class MutualPolarization(TestCase):
         field_body = to_body(q,p.field)
         expected = tuple(a*e for a,e in zip((.1,0.,.3),field_body))
         solution = p.solve(s)
+        # Rotation and Cholesky introduce a few representable rounding steps;
+        # retain the analytic solution and exact zero components.
         for a,b in zip(solution.induced_body[0],expected):
-            self.assertAlmostEqual(a,b,delta=1e-18)
+            self.assertAlmostEqual(a,b,delta=4*ulp(b) if b else 0.)
         energy = -sum(a*b for a,b in zip((.01,.02,.03),field_body))-.5*sum(a*e for a,e in zip(expected,field_body))
         actual = evaluate(s,[p])
         self.assertAlmostEqual(actual.energy,energy,delta=1e-18)
