@@ -320,3 +320,6 @@ __all__ += ["Displacements","DisplacementTracker","displacements","mean_squared_
 
 from .mass_rotation import inertia_tensor,angular_momentum
 __all__ += ["inertia_tensor","angular_momentum"]
+
+from .group_rotation import GroupRotation,group_rotation,group_angular_velocity,group_rotation_energy
+__all__ += ["GroupRotation","group_rotation","group_angular_velocity","group_rotation_energy"]
