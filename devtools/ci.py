@@ -80,6 +80,8 @@ def installed(distributions,logs):
     if len(wheels)!=1 or len(archives)!=1:raise ValueError('validation requires exactly one wheel and source archive')
     with zipfile.ZipFile(wheels[0]) as wheel:
         modules={p.name:p.read_bytes() for p in (ROOT/'matterweave').glob('*.py')}
+        packaged={name.split('/')[-1] for name in wheel.namelist() if name.startswith('matterweave/') and name.endswith('.py')}
+        if packaged!=set(modules):raise ValueError('wheel runtime module inventory differs from source')
         for name,data in modules.items():
             if wheel.read('matterweave/'+name)!=data:raise ValueError('wheel runtime differs from source: '+name)
     run(['-m','pip','install','--force-reinstall','--no-deps',wheels[0]])

@@ -2,6 +2,7 @@
 """Verify distribution contents and record release readiness without publishing."""
 
 import argparse
+from email.parser import Parser
 import hashlib
 import json
 from pathlib import Path
@@ -32,6 +33,14 @@ def verify(distributions,final=False):
     modules={p.name:p.read_bytes() for p in sorted((ROOT/'matterweave').glob('*.py'))}
     with zipfile.ZipFile(wheels[0]) as wheel,tarfile.open(archives[0]) as archive:
         root=archive.getnames()[0].split('/')[0]
+        wheel_metadata=[name for name in wheel.namelist() if name.endswith('.dist-info/METADATA')]
+        if len(wheel_metadata)!=1:raise ValueError('wheel requires exactly one package metadata record')
+        for text in (wheel.read(wheel_metadata[0]).decode(),archive.extractfile(root+'/PKG-INFO').read().decode()):
+            package=Parser().parsestr(text)
+            if package['Name']!='matterweave' or package['Version']!=version:raise ValueError('artifact package name or version differs')
+        wheel_modules={name.split('/')[-1] for name in wheel.namelist() if name.startswith('matterweave/') and name.endswith('.py')}
+        archive_modules={name.split('/')[-1] for name in archive.getnames() if name.startswith(root+'/matterweave/') and name.endswith('.py')}
+        if wheel_modules!=set(modules) or archive_modules!=set(modules):raise ValueError('artifact runtime module inventory differs')
         for name,data in modules.items():
             if wheel.read('matterweave/'+name)!=data:raise ValueError('wheel differs: '+name)
             if archive.extractfile(root+'/matterweave/'+name).read()!=data:raise ValueError('archive differs: '+name)
