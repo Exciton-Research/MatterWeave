@@ -561,3 +561,6 @@ __all__ += ["SoftCoreLennardJones"]
 
 from .softcore_coulomb import SoftCoreCoulomb
 __all__ += ["SoftCoreCoulomb"]
+
+from .softcore_class2 import SoftCoreClass2LennardJones
+__all__ += ["SoftCoreClass2LennardJones"]

@@ -13,6 +13,7 @@ from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
 from .momb import MOMB
 from .softcore_lj import SoftCoreLennardJones
 from .softcore_coulomb import SoftCoreCoulomb
+from .softcore_class2 import SoftCoreClass2LennardJones
 from .zero_pair import ZeroPair
 from .slater_coulomb import SlaterCoulomb
 from .gromacs import GromacsLennardJones,GromacsCoulomb
@@ -64,9 +65,10 @@ class BornMayerHuggins(_RadialPair):
             exponential/self.rho-6*self.dispersion*sixth*inverse+8*self.repulsion*eighth*inverse)
 
 
-_SOFTCORE_TYPES=(SoftCoreLennardJones,SoftCoreCoulomb)
+_SOFTCORE_LJ_TYPES=(SoftCoreLennardJones,SoftCoreClass2LennardJones)
+_SOFTCORE_TYPES=(*_SOFTCORE_LJ_TYPES,SoftCoreCoulomb)
 
-_RADIAL_TYPES=(SoftCoreCoulomb,SoftCoreLennardJones,NMPair,SplitNMPair,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,SlaterCoulomb,MOMB,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,DampedBuckingham,Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,CubicLennardJones,CosineSquaredPair,SmoothLennardJones,CharmmCoulomb,
+_RADIAL_TYPES=(SoftCoreClass2LennardJones,SoftCoreCoulomb,SoftCoreLennardJones,NMPair,SplitNMPair,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,SlaterCoulomb,MOMB,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,DampedBuckingham,Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,CubicLennardJones,CosineSquaredPair,SmoothLennardJones,CharmmCoulomb,
     ExpressionPair,ChargeExpressionPair,SphereExpressionPair)
 
 
@@ -94,7 +96,7 @@ class RadialMixture(_VirialPotential):
             key=tuple(sorted(map(particle_type,row[:2])))
             pair=row[2]
             if isinstance(pair,dict):
-                if pair.get('style') not in ('softcore_coulomb','softcore_lj','nm','nm_split','gromacs_lj','gromacs_coulomb','relres_lj','slater_coulomb','momb','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','damped_buckingham','morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
+                if pair.get('style') not in ('softcore_class2','softcore_coulomb','softcore_lj','nm','nm_split','gromacs_lj','gromacs_coulomb','relres_lj','slater_coulomb','momb','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','damped_buckingham','morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
                         'expanded_lj','cubic_lj','cosine_squared_pair','smooth_lj','charmm_coulomb','expression_pair',
                         'charge_expression_pair','sphere_expression_pair'):
                     raise ValueError('radial mixture requires a supported radial pair or expression')
@@ -142,10 +144,10 @@ class RadialMixture(_VirialPotential):
             if not weight or (r>=pair.cutoff if softcore else squared>=pair.cutoff*pair.cutoff):
                 continue
             if type(pair) is SoftCoreCoulomb:val,radial=pair._weighted(state,i,j,r,weight);weight=1.
-            elif type(pair) is SoftCoreLennardJones:val,radial=pair._values(r,False,weight);weight=1.
+            elif type(pair) in _SOFTCORE_LJ_TYPES:val,radial=pair._values(r,False,weight);weight=1.
             else:val,radial=pair._particle_radial(state,i,j,r)
             if pair.cutoff_mode!='none':
-                edge,edge_force=(pair._weighted(state,i,j,pair.cutoff,_pair_weight(state,self.special_bonds,i,j,delta,coul=True)) if type(pair) is SoftCoreCoulomb else pair._values(pair.cutoff,False,_pair_weight(state,self.special_bonds,i,j,delta)) if type(pair) is SoftCoreLennardJones else pair._particle_cutoff(state,i,j) if getattr(pair,'variable_inputs',False)
+                edge,edge_force=(pair._weighted(state,i,j,pair.cutoff,_pair_weight(state,self.special_bonds,i,j,delta,coul=True)) if type(pair) is SoftCoreCoulomb else pair._values(pair.cutoff,False,_pair_weight(state,self.special_bonds,i,j,delta)) if type(pair) in _SOFTCORE_LJ_TYPES else pair._particle_cutoff(state,i,j) if getattr(pair,'variable_inputs',False)
                     else self._edges[state.types[i],state.types[j]])
                 val-=edge
                 if pair.cutoff_mode=='force_shift':
