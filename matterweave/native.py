@@ -102,6 +102,7 @@ from .polynomial_bonds import GromosBonds,QuarticExponentialBonds
 from .cosine_impropers import CosineSquaredImpropers,RingImpropers
 from .initial_bonds import InitialLengthBonds
 from .spherical_dihedrals import SphericalDihedrals
+from .dihedral_tables import TabulatedDihedrals
 from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
@@ -211,6 +212,7 @@ STYLES = {
     'cosine_squared_impropers': CosineSquaredImpropers,'ring_impropers': RingImpropers,
     'initial_length_bonds': InitialLengthBonds,
     'spherical_dihedrals': SphericalDihedrals,
+    'tabulated_dihedrals': TabulatedDihedrals,
     'dreiding_hydrogen_bonds': DreidingHydrogenBonds,
     'charmm_coulomb': CharmmCoulomb,'charmm_implicit_dihedrals': CharmmImplicitDihedrals,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
@@ -276,7 +278,7 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
-    if style in ('tabulated_bonds','tabulated_angles') and 'files' in params:
+    if style in ('tabulated_bonds','tabulated_angles','tabulated_dihedrals') and 'files' in params:
         files=params.pop('files')
         if not isinstance(files,(tuple,list)):raise ValueError('bonded table files require rows of type, local path and section')
         resolved=[]
@@ -322,7 +324,7 @@ def potential_from_spec(spec, *, base_directory=None):
         if not isinstance(filename,str) or not filename:
             raise ValueError('potential file must be a nonempty local path')
         path = Path(base_directory or Path.cwd())/filename
-        if style in ('tabulated_bonds','tabulated_angles'):
+        if style in ('tabulated_bonds','tabulated_angles','tabulated_dihedrals'):
             return STYLES[style].from_file(path,**params)
         if style == 'neural_network':
             format_ = params.pop('format','native')

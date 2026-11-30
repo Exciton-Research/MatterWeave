@@ -132,6 +132,7 @@ def _resolve_system(data,directory):
                'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
                'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
                'spherical_dihedrals':'Dihedrals',
+               'tabulated_dihedrals':'Dihedrals',
                'multi_harmonic_dihedrals':'Dihedrals','nharmonic_dihedrals':'Dihedrals',
                'quadratic_dihedrals':'Dihedrals','helix_dihedrals':'Dihedrals',
                'cosine_squared_restricted_dihedrals':'Dihedrals','cosine_shift_exp_dihedrals':'Dihedrals',
@@ -227,7 +228,7 @@ def _resolve_system(data,directory):
                             'cosine_squared_restricted_angles':'cosine/squared/restricted','expression_angles':'lepton'}
             improper_styles={'cosine_squared_impropers':'cossq','ring_impropers':'ring','cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
-            dihedral_styles={'spherical_dihedrals':'spherical','multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
+            dihedral_styles={'tabulated_dihedrals':'table','spherical_dihedrals':'spherical','multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
                 'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
                 'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp',
                 'expression_dihedrals':'lepton'}
@@ -262,7 +263,7 @@ def _resolve_system(data,directory):
                     if coefficient_style == 'class2':
                         raise ValueError('Class II coefficient import requires a class2 potential')
                     converted=imported.typed_coefficients(kind,coefficient_style)
-                    if style in ('tabulated_bonds','tabulated_angles'):
+                    if style in ('tabulated_bonds','tabulated_angles','tabulated_dihedrals'):
                         if 'file' in params or 'files' in params:raise ValueError('choose imported or explicit bonded table files')
                         params['files']=converted
                     else:params['coefficients']=converted
@@ -380,6 +381,7 @@ def _parse(data):
             if name == 'radial_mixture' and field == 'pairs':
                 continue
             if (name=='spica_angles' and field=='pairs') or (name=='spica_pairs' and field=='coefficients'):continue
+            if name=='tabulated_dihedrals' and field=='project_mean':continue
             if (name=='cosine_squared_pair' and field=='wca') or (name=='cosine_squared_mixture' and field=='coefficients'):
                 continue
             if name=='charmm_coulomb' and field=='implicit':continue
@@ -505,7 +507,7 @@ def read_run(path):
                         for row in entry.get('files',()):
                             if isinstance(row,(tuple,list)) and len(row)==2 and isinstance(row[1],str):
                                 sources.append((directory/row[1]).resolve())
-                    if entry.get('style') in ('tabulated_bonds','tabulated_angles'):
+                    if entry.get('style') in ('tabulated_bonds','tabulated_angles','tabulated_dihedrals'):
                         for row in entry.get('files',()):
                             if isinstance(row,(tuple,list)) and len(row)==3 and isinstance(row[1],str):
                                 sources.append((directory/row[1]).resolve())

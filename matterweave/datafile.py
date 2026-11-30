@@ -114,9 +114,11 @@ class LammpsData:
         result = []
         for row in rows:
             label = _integer(row[0])
-            if style=='table' and kind in ('Bonds','Angles'):
-                if len(row)!=3:raise ValueError('bonded table coefficients require a filename and section')
-                result.append((label,row[1],row[2]));continue
+            if style=='table' and kind in ('Bonds','Angles','Dihedrals'):
+                try:tokens=shlex.split(' '.join(row[1:]))
+                except ValueError as exc:raise ValueError('invalid quoted bonded table filename') from exc
+                if len(tokens)!=2:raise ValueError('bonded table coefficients require a filename and section')
+                result.append((label,*tokens));continue
             if style=='lepton' and kind in ('Bonds','Angles','Dihedrals'):
                 try:tokens=shlex.split(' '.join(row[1:]))
                 except ValueError as exc:raise ValueError('invalid quoted bonded expression') from exc

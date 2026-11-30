@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "system": {
+    "file": "tabulated-dihedrals.data"
+  },
+  "potentials": {
+    "tabulated_dihedrals": {
+      "topology": "system",
+      "lammps_coefficients": "table",
+      "interpolation": "spline",
+      "resolution": 11
+    }
+  },
+  "dt": 0.0001,
+  "steps": 20
+}
