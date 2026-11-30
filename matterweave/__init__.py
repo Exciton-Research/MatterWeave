@@ -365,6 +365,8 @@ from .region_kinetics import region_particle_ids,region_kinetics,rescale_region_
 from .chunk_kinetics import ChunkTemperature,ChunkKinetics,chunk_kinetics
 from .chunk_mechanics import ChunkMechanicalState,ChunkMechanics,chunk_mechanics
 from .chunk_correlations import ChunkReferenceEntry,ChunkReference,ChunkCorrelations,chunk_reference,chunk_correlations
+from .chunk_values import ChunkReduction,chunk_reduce,spread_chunk_values
+__all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
 __all__ += ["ChunkTemperature","ChunkKinetics","chunk_kinetics"]
