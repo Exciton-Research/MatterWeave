@@ -416,3 +416,6 @@ __all__ += ["MomentumSwap","momentum_swap"]
 
 from .particle_heat import ParticleHeatExchange,particle_heat_exchange,particle_heat_rate_exchange
 __all__ += ["ParticleHeatExchange","particle_heat_exchange","particle_heat_rate_exchange"]
+
+from .cosine_flow import CosineFlowKinetics,cosine_flow_kinetics,cosine_viscosity
+__all__ += ["CosineFlowKinetics","cosine_flow_kinetics","cosine_viscosity"]
