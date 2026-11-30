@@ -129,7 +129,7 @@ class LammpsData:
             elif style == 'charmm' and kind == 'Angles' and len(values) == 4:
                 k,target,kub,rub = values
                 result.append((label,2*k,target*pi/180,2*kub,rub))
-            elif style == 'charmm' and kind == 'Dihedrals' and len(values) == 4:
+            elif style in ('charmm','charmmfsw') and kind == 'Dihedrals' and len(values) == 4:
                 k,n,phase,weight = values
                 if n != int(n) or n < 0:
                     raise ValueError('CHARMM multiplicity must be a nonnegative integer')
@@ -204,7 +204,7 @@ class LammpsData:
 
     def pair_coefficients(self,style,cutoff=None):
         """Import explicit LJ, CHARMM, Class II or colloid diagonal/PairIJ rows."""
-        if style not in ('lj/cut','lj/charmm','lj/class2','colloid','yukawa/colloid'):
+        if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid'):
             raise ValueError('pair coefficient import supports lj/cut, lj/charmm, lj/class2, colloid or yukawa/colloid')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal) == bool(pairs):
@@ -230,7 +230,7 @@ class LammpsData:
                     raise ValueError('supply a positive cutoff for colloid coefficient import')
                 result.append((*(labels*2 if diagonal else labels),*values[:4],radius))
                 continue
-            if style == 'lj/charmm':
+            if style in ('lj/charmm','lj/charmmfsw'):
                 if len(values) not in (2,4):
                     raise ValueError('lj/charmm coefficients require epsilon, sigma and optional epsilon14, sigma14')
                 result.append((*(labels*2 if diagonal else labels),*(values*2 if len(values) == 2 else values)))

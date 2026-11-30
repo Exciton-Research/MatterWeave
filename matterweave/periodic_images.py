@@ -14,6 +14,7 @@ from .dipole_mesh import DipolePPPM
 from .special_bonds import ImageSpecialBonds
 from .gayberne import GayBerne
 from .charmm import CharmmLennardJones
+from .charmm_force_switch import CharmmForceSwitch,CoulombShiftedForce
 from .resquared import RESquared
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
@@ -26,7 +27,7 @@ from .neural_network import NeuralNetworkPotential
 IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
-                    BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential)
+                    BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce)
 EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)
 
 

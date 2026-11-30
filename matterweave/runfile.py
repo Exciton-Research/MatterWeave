@@ -111,7 +111,7 @@ def _resolve_system(data,directory):
                'harmonic_impropers':'Impropers','typed_impropers':'Impropers',
                'cvff_impropers':'Impropers','umbrella_impropers':'Impropers','fourier_impropers':'Impropers',
                'distance_impropers':'Impropers','squared_distance_impropers':'Impropers',
-               'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals',
+               'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals','charmm_force_switch_dihedrals':'Dihedrals',
                'class2_bonds':'Bonds','class2_angles':'Angles','class2_dihedrals':'Dihedrals',
                'class2_impropers':'Impropers','cmap':'CMAP','class2_p6_angles':'Angles',
                'class2xe_angles':'Angles','class2xe_dihedrals':'Dihedrals'}
@@ -143,7 +143,7 @@ def _resolve_system(data,directory):
             if coefficient_style != expected:
                 raise ValueError('pair coefficient style must match the selected potential')
             params['coefficients'] = imported.pair_coefficients(coefficient_style,params.pop('cutoff',None))
-        if style == 'charmm_lj' and 'lammps_coefficients' in params:
+        if style in ('charmm_lj','charmm_force_switch') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
             params['coefficients'] = imported.pair_coefficients(params.pop('lammps_coefficients'))
@@ -165,7 +165,7 @@ def _resolve_system(data,directory):
                             'fourier_angles':'fourier'}
             improper_styles={'cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
-            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles
+            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles
             params[field] = rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
@@ -189,7 +189,7 @@ def _resolve_system(data,directory):
                     if coefficient_style == 'class2':
                         raise ValueError('Class II coefficient import requires a class2 potential')
                     params['coefficients'] = imported.typed_coefficients(kind,coefficient_style)
-                if (style == 'charmm_dihedrals' and 'pair_coefficients' not in params
+                if (style in ('charmm_dihedrals','charmm_force_switch_dihedrals') and 'pair_coefficients' not in params
                         and any(row[-1] for row in params['coefficients'])):
                     params['pair_coefficients'] = imported.pair_coefficients('lj/charmm')
         resolved.append(params)
@@ -260,7 +260,7 @@ def _parse(data):
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
-    pair_styles.update(('linear_plastic','nonlinear_plastic'))
+    pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -291,7 +291,7 @@ def _parse(data):
                 continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue
-            if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff','rolling','twisting','slab_factor') and value is None:
+            if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff','rolling','twisting','slab_factor','coulomb_cutoff') and value is None:
                 continue
             if field == 'twisting' and value == 'marshall':
                 continue

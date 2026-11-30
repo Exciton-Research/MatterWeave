@@ -38,6 +38,7 @@ from .granular_sds import GranularSDS,GranularSDSPlane
 from .mdr import MDRContact
 from .cmap import CMAP
 from .class2_extended import Class2P6Angles,Class2XEAngles,Class2XEDihedrals
+from .charmm_force_switch import CharmmForceSwitch,CharmmForceSwitchDihedrals,CoulombShiftedForce
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -94,6 +95,8 @@ STYLES = {
     'cmap': CMAP,
     'class2_p6_angles': Class2P6Angles, 'class2xe_angles': Class2XEAngles,
     'class2xe_dihedrals': Class2XEDihedrals,
+    'charmm_force_switch': CharmmForceSwitch, 'charmm_force_switch_dihedrals': CharmmForceSwitchDihedrals,
+    'coulomb_shifted_force': CoulombShiftedForce,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
     'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,
@@ -383,7 +386,7 @@ def validate_topology(potential, count):
     if type(potential) is PeriodicImages and potential.image_special_bonds is not None:
         potential.image_special_bonds._validate_ids(range(count))
     typed = isinstance(potential, (TypedBonds, TypedAngles, TypedDihedrals,
-                                  CharmmDihedrals,TypedImpropers,UreyBradleyAngles,
+                                  CharmmDihedrals,CharmmForceSwitchDihedrals,TypedImpropers,UreyBradleyAngles,
                                   Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,
                                   Class2P6Angles,Class2XEAngles,Class2XEDihedrals,
                                   CosineSquaredAngles,CosineDeltaAngles,FourierAngles,ExpandedFENEBonds,
