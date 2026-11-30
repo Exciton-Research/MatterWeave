@@ -49,6 +49,7 @@ from .covalent import (StillingerWeber, Tersoff, StillingerWeberMixture, Tersoff
                        TersoffZBL, TersoffZBLMixture)
 from .tersoff_modified import TersoffModified,TersoffModifiedMixture
 from .shifted_tersoff import ShiftedTersoff
+from .induced_dipoles import InducedDipoles
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -106,6 +107,7 @@ STYLES = {
     'tersoff_zbl': TersoffZBL, 'tersoff_zbl_mixture': TersoffZBLMixture,
     'tersoff_modified': TersoffModified, 'tersoff_modified_mixture': TersoffModifiedMixture,
     'shifted_tersoff': ShiftedTersoff,
+    'induced_dipoles': InducedDipoles,
 }
 
 
@@ -120,7 +122,7 @@ def potential_spec(potential):
         value = getattr(potential, f.name)
         if type(potential) in (PeriodicImages,ShiftedTersoff) and f.name == 'pair':
             value = potential_spec(value)
-        if type(potential) is LongRangeQEq and f.name == 'electrostatics':
+        if type(potential) in (LongRangeQEq,InducedDipoles) and f.name == 'electrostatics':
             value = potential_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
@@ -146,7 +148,7 @@ def potential_from_spec(spec, *, base_directory=None):
         params['image_special_bonds'] = ImageSpecialBonds(**params['image_special_bonds'])
     if style in ('periodic_images','shifted_tersoff') and isinstance(params.get('pair'),dict):
         params['pair'] = potential_from_spec(params['pair'],base_directory=base_directory)
-    if style == 'qeq_long_range' and isinstance(params.get('electrostatics'),dict):
+    if style in ('qeq_long_range','induced_dipoles') and isinstance(params.get('electrostatics'),dict):
         params['electrostatics'] = potential_from_spec(params['electrostatics'],base_directory=base_directory)
     if style == 'region_wall' and isinstance(params.get('wall'),dict):
         if params['wall'].get('style') not in ('planar_wall','tabulated_wall','expression_wall'):
@@ -272,6 +274,9 @@ def split_potentials(potentials):
         raise ValueError('only one charge equilibration model may be used')
     for provider in providers:
         provider.validate_companions(potentials)
+    for provider in potentials:
+        if getattr(provider,'equilibrates_dipoles',False):
+            provider.validate_companions(potentials)
     for potential in potentials:
         potential_spec(potential)  # Validate serializability before a run starts.
         key = names.get(type(potential))

@@ -279,6 +279,9 @@ def _parse(data):
         raise ValueError('only one charge equilibration model may be used')
     for provider in providers:
         provider.validate_companions(terms)
+    for provider in terms:
+        if getattr(provider,'equilibrates_dipoles',False):
+            provider.validate_companions(terms)
     thermostat = None
     if "thermostat" in data:
         spec = data["thermostat"]

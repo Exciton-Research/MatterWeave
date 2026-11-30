@@ -307,6 +307,9 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
         provider.validate_companions(potentials)
         state = replace(state, charges=provider.equilibrate(state))
         charges = state.charges
+    for model in potentials:
+        if getattr(model,'equilibrates_dipoles',False):
+            model.validate_companions(potentials)
     forces = [[0., 0., 0.] for _ in state.ids]
     torques = [[0.,0.,0.] for _ in state.ids] if state.radii is not None or state.semiaxes is not None else None
     energy = 0.

@@ -59,6 +59,7 @@ from .covalent import (StillingerWeber, Tersoff, StillingerWeberMixture, Tersoff
                        TersoffZBL, TersoffZBLMixture)
 from .tersoff_modified import TersoffModified,TersoffModifiedMixture
 from .shifted_tersoff import ShiftedTersoff
+from .induced_dipoles import InducedDipoles,InducedDipoleSolution
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 
@@ -86,6 +87,7 @@ __all__ += ['StillingerWeberMixture', 'TersoffMixture']
 __all__ += ['TersoffZBL','TersoffZBLMixture']
 __all__ += ['TersoffModified','TersoffModifiedMixture']
 __all__ += ['ShiftedTersoff']
+__all__ += ['InducedDipoles','InducedDipoleSolution']
 __all__ += ['PPPM']
 __all__ += ['ChargeEquilibration','ChargeSolution']
 __all__ += ['LongRangeQEq']
