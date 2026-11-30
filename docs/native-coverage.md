@@ -845,4 +845,3 @@ spin and combined temperatures, bias removal and world/source tensors.
 
 [Velocity assignment](velocity-assignment.md) supports selected constants,
 per-particle fields and clamped ramps with preserved components and addition.
-
