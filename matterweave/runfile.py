@@ -107,6 +107,7 @@ def _resolve_system(data,directory):
                'expanded_fene_bonds':'Bonds',
                'fene_nm_bonds':'Bonds','nonlinear_bonds':'Bonds','shifted_harmonic_bonds':'Bonds',
                'cut_shifted_harmonic_bonds':'Bonds','gaussian_bonds':'Bonds',
+               'expression_bonds':'Bonds','expression_angles':'Angles','expression_dihedrals':'Dihedrals',
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
@@ -171,14 +172,16 @@ def _resolve_system(data,directory):
             angle_styles = {'cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
                             'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
-                            'cosine_squared_restricted_angles':'cosine/squared/restricted'}
+                            'cosine_squared_restricted_angles':'cosine/squared/restricted','expression_angles':'lepton'}
             improper_styles={'cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
             dihedral_styles={'multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
                 'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
-                'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp'}
+                'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp',
+                'expression_dihedrals':'lepton'}
             bond_styles={'fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
-                'shifted_harmonic_bonds':'harmonic/shift','cut_shifted_harmonic_bonds':'harmonic/shift/cut','gaussian_bonds':'gaussian'}
+                'shifted_harmonic_bonds':'harmonic/shift','cut_shifted_harmonic_bonds':'harmonic/shift/cut','gaussian_bonds':'gaussian',
+                'expression_bonds':'lepton'}
             typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles or style in bond_styles
             params[field] = tuple((row[1],row[0],row[2]) for row in rows) if style=='tip4p_charges' else rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
@@ -303,6 +306,8 @@ def _parse(data):
         params = dict(entry)
         name = params['style']
         for field, value in params.items():
+            if name in ('expression_bonds','expression_angles','expression_dihedrals') and field in ('coefficients','auto_offset'):
+                continue
             if ((name in ('comb','comb3') and field in ('coulomb_mode','reduced_elements')) or
                     (name == 'reactive_polarization' and field in ('reactive','total_charge')) or
                     (name in ('charge_dynamics','scheduled_charges','covalent_images') and field in ('model','total_charge'))):

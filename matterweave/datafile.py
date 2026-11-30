@@ -4,6 +4,7 @@ from dataclasses import dataclass,field
 from math import isfinite,pi
 from pathlib import Path
 import re
+import shlex
 from types import MappingProxyType
 
 from .core import Cell,State
@@ -113,6 +114,16 @@ class LammpsData:
         result = []
         for row in rows:
             label = _integer(row[0])
+            if style=='lepton' and kind in ('Bonds','Angles','Dihedrals'):
+                try:tokens=shlex.split(' '.join(row[1:]))
+                except ValueError as exc:raise ValueError('invalid quoted bonded expression') from exc
+                if len(tokens)!=(1 if kind=='Dihedrals' else 2):
+                    raise ValueError('Lepton coefficients require a quoted expression and reference coordinate for bonds/angles')
+                if kind=='Dihedrals':result.append((label,tokens[0]))
+                else:
+                    reference=_floats(tokens[:1])[0]
+                    result.append((label,reference*pi/180 if kind=='Angles' else reference,tokens[1]))
+                continue
             values = _floats(row[1:])
             if style in ('class2','class2xe','class2/p6'):
                 if (style=='class2xe' and kind not in ('Angles','Dihedrals')) or (style=='class2/p6' and kind!='Angles'):

@@ -217,5 +217,5 @@ class RadialExpression:
                 values.append(result)
                 activity.append(active)
         except (ArithmeticError,ValueError) as exc:
-            raise ValueError('cannot evaluate wall expression: '+str(exc)) from exc
+            raise ValueError('cannot evaluate mathematical expression: '+str(exc)) from exc
         return values[self.result]
