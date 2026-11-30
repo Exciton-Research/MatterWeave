@@ -35,6 +35,7 @@ from .airebo import AIREBO,AIREBOMorse,AIREBOBC
 from .reaxff import ReaxFF
 from .granular import GranularContact, GranularPlane
 from .granular_sds import GranularSDS,GranularSDSPlane
+from .mdr import MDRContact
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -87,6 +88,7 @@ STYLES = {
     'class2_dihedrals': Class2Dihedrals,'class2_impropers': Class2Impropers,
     'granular': GranularContact,
     'granular_sds': GranularSDS, 'granular_sds_plane': GranularSDSPlane,
+    'mdr': MDRContact,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
     'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,

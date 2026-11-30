@@ -124,11 +124,14 @@ class _FiniteParticleNPT:
             state = replace(state,charges=result.charges)
         if result.contact_history is not None:
             state = replace(state,contact_history=result.contact_history)
+        if result.updated_radii is not None:
+            state = replace(state,radii=result.updated_radii)
         v = self._pressure_velocity(np.array(state.velocities)+self.dt/2*np.array(result.forces)/mass,piston)
         if state.semiaxes is not None:
             angular = np.array(state.angular_momenta)+self.dt/2*np.array(result.torques)
             rotation = dict(angular_momenta=angular)
         else:
+            inertia = np.array(state.moments_of_inertia)[:,None]
             angular = np.array(state.angular_velocities)+self.dt/2*np.array(result.torques)/inertia
             rotation = dict(angular_velocities=angular)
         state = replace(state,velocities=v,**rotation)

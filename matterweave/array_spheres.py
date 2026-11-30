@@ -87,7 +87,6 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
     settings = RunSettings(lengths,mass,model,bonds,dt,angles=angles,dihedrals=dihedrals,
         potentials=potentials,cell=cell if npt is not None or any(cell.tilts) or not all(cell.periodic) else None,
         nvt=nvt,npt=npt,thermostat=thermostat,constraints=constraints)
-    radius = _readonly(state.radii)
     labels = np.array(state.types,dtype=np.int64)
     labels.flags.writeable = False
     dof = 6*n-(len(constraints.bonds) if constraints is not None else 0)
@@ -117,7 +116,7 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
             result.energy,state.kinetic_energy,settings=settings,types=labels,
             pressure_tensor=pressure_tensor(state,reported) if pressure else None,
             removed_dof=state.removed_dof,constraint_forces=(_readonly(constraint_forces) if constraint_forces is not None else None),
-            charges=_readonly(state.charges),radii=radius,angular_velocities=_readonly(state.angular_velocities),
+            charges=_readonly(state.charges),radii=_readonly(state.radii),angular_velocities=_readonly(state.angular_velocities),
             torques=_readonly(result.torques),rotational_kinetic_energy=rotation,integration_virial=result.virial,
             contact_history=state.contact_history,chain_state=ensemble.chain_state if ensemble is not None else None,
             extended_energy=extended,npt_rates=ensemble.rates if npt is not None else None,

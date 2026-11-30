@@ -8,6 +8,7 @@ from typing import Protocol, Sequence
 from .thermostat import Langevin
 
 Vector = tuple[float, float, float]
+_MDR_MEMORY = -3141592653589793.
 
 
 def vector(values):
@@ -187,7 +188,8 @@ class State:
         history,seen = [],set()
         for row in self.contact_history:
             row = tuple(row)
-            if (self.radii is None or len(row) not in (6,10,11) or any(type(v) is not int for v in row[:3])
+            mdr_memory = len(row) >= 38 and row[-1] == _MDR_MEMORY
+            if (self.radii is None or (len(row) not in (6,10,11) and not mdr_memory) or any(type(v) is not int for v in row[:3])
                     or row[0] < 0 or row[1] > row[2] or row[1] not in id_set or row[2] not in id_set
                     or row[:3] in seen):
                 raise ValueError('contact history needs distinct model index, ordered particle IDs and finite spring values')
@@ -261,6 +263,7 @@ class Evaluation:
     torques: tuple[Vector, ...] | None = None
     contact_history: tuple | None = None
     virial_lower: tuple[float, ...] | None = None
+    updated_radii: tuple = None
 
 
 def _rotational_dof(state):
@@ -299,10 +302,12 @@ def _history_models(state,potentials):
     for row in state.contact_history:
         if row[0] >= len(models):
             raise ValueError('contact history requires the original ordered history contact models')
-        if (row[1] == row[2]) != bool(getattr(models[row[0]],'wall_contact',False)):
+        if not getattr(models[row[0]],'particle_memory',False) and (row[1] == row[2]) != bool(getattr(models[row[0]],'wall_contact',False)):
             raise ValueError('wall contact history and particle-pair contact history must use their original model')
         if len(row)-3 != getattr(models[row[0]],'contact_history_size',3):
             raise ValueError('contact spring memory must match its original contact model')
+        if getattr(models[row[0]],'particle_memory',False) and row[-1] != _MDR_MEMORY:
+            raise ValueError('MDR particle and contact memory must retain its original format')
     return models
 
 
@@ -312,6 +317,14 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
     if isinstance(contact_dt,bool) or not isfinite(contact_dt) or contact_dt < 0:
         raise ValueError('contact history time increment must be finite and nonnegative')
     histories = _history_models(state,potentials)
+    updated_radii = None
+    for index,model in enumerate(histories):
+        if hasattr(model,'prepare_contact'):
+            from .granular import GranularContact
+            if len(histories) != 1 or any(isinstance(p,GranularContact) for p in potentials):
+                raise ValueError('MDR requires one homogeneous contact model including its walls')
+            state = model.prepare_contact(state,dt=contact_dt,index=index)
+            updated_radii = state.radii
     contact_history = [] if histories else None
     contact_index = 0
     providers = [p for p in potentials if getattr(p, 'equilibrates_charges', False)]
@@ -375,7 +388,7 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
     return Evaluation(energy, tuple(map(vector, forces)), tuple(tally) if virial else None, charges,
                       tuple(map(vector,torques)) if torques is not None else None,
                       tuple(sorted(contact_history)) if contact_history is not None else None,
-                      tuple(lower) if virial and has_lower else None)
+                      tuple(lower) if virial and has_lower else None,updated_radii)
 
 
 def _advance(values, rates, dt):
@@ -437,9 +450,11 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
             raise ValueError("kinetic energy exceeds the finite range")
         result = evaluate(current, potentials, virial=virial,contact_dt=contact_dt)
         if thermostat is not None:
+            if result.updated_radii is not None:
+                current = replace(current,radii=result.updated_radii)
             return Evaluation(result.energy, thermostat._forces(current, result.forces, dt, rows),
                               result.virial, result.charges,thermostat._torques(current,result.torques,dt,rows),
-                              result.contact_history,result.virial_lower)
+                              result.contact_history,result.virial_lower,result.updated_radii)
         return result
 
     result = evaluate_step(state) if _restart_evaluation is None else _restart_evaluation
@@ -459,6 +474,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         state = replace(state, charges=result.charges)
     if result.contact_history is not None:
         state = replace(state,contact_history=result.contact_history)
+    if result.updated_radii is not None:
+        state = replace(state,radii=result.updated_radii)
     def reported(current, result):
         if charge_motion is not None and not isfinite(result.energy+current.kinetic_energy+charge_motion.kinetic_energy(current)):
             raise ValueError('extended charge energy exceeds the finite range')
@@ -497,6 +514,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
             state = replace(state, charges=result.charges)
         if result.contact_history is not None:
             state = replace(state,contact_history=result.contact_history)
+        if result.updated_radii is not None:
+            state = replace(state,radii=result.updated_radii)
         rotation = (dict(angular_momenta=_advance(state.angular_momenta,result.torques,dt/2))
                     if state.semiaxes is not None else {})
         state = replace(state, velocities=_kick(state, result.forces, dt / 2),

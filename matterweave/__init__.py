@@ -29,6 +29,7 @@ from .regions import UnionRegion,IntersectionRegion,region_contains
 from .reflection import ReflectingWalls
 from .thermal_walls import ThermalWalls
 from .granular_sds import GranularSDS,GranularSDSPlane
+from .mdr import MDRContact
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -128,6 +129,7 @@ __all__ += ['UnionRegion','IntersectionRegion','region_contains']
 __all__ += ['ReflectingWalls']
 __all__ += ['ThermalWalls']
 __all__ += ['GranularSDS','GranularSDSPlane']
+__all__ += ['MDRContact']
 __all__ += ['MaterialContact','MaterialPlane']
 __all__ += ['JKRContact','JKRPlane']
 __all__ += ['LinearPlasticContact','LinearPlasticPlane','NonlinearPlasticContact','NonlinearPlasticPlane']
