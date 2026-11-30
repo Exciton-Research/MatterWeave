@@ -8,6 +8,9 @@ class RegisteredIntegrator(CustomIntegrator):
 
 
 def builtin_from_spec(spec):
+    if isinstance(spec,dict) and spec.get('style')=='isokinetic':
+        from .isokinetic import isokinetic_from_spec
+        return isokinetic_from_spec(spec)
     if isinstance(spec,dict) and spec.get('style')=='gjf':
         from .gjf import gjf_from_spec
         return gjf_from_spec(spec)
@@ -25,6 +28,9 @@ def builtin_from_spec(spec):
 
 
 def builtin_from_phase(name,state):
+    if name=='matterweave.isokinetic-v1':
+        from .isokinetic import isokinetic_from_phase
+        return isokinetic_from_phase(name,state)
     if name=='matterweave.gjf-v1':
         from .gjf import gjf_from_phase
         return gjf_from_phase(name,state)
