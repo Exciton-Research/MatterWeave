@@ -1,0 +1,1176 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "oscillators": [
+    {
+      "case": "oscillator-0.3-0.0",
+      "frames": 401,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.0,
+      "frequency": 2.449489742783178,
+      "equilibrium_charge": 0.09999999999999999,
+      "source_damped_minimum": 0.09999999999692442,
+      "analytic_charge_errors": [
+        5.154954324515515e-09,
+        1.2887326206190153e-09,
+        3.2218283596563424e-10
+      ],
+      "extended_energy_drifts": [
+        3.5954393698411913e-09,
+        8.988609752347276e-10,
+        2.247152984524714e-10
+      ],
+      "charge_refinement_ratios": [
+        4.000018500377093,
+        4.000003962832081
+      ],
+      "energy_refinement_ratios": [
+        3.9999949590672594,
+        3.9999990273240873
+      ],
+      "exact_restart": true,
+      "max_source_charge": 4.3298697960381105e-15,
+      "max_source_charge_velocity": 1.5404344466674047e-15,
+      "max_source_energy": 1.27675647831893e-15,
+      "max_source_charge_kinetic": 6.158268339717665e-17
+    },
+    {
+      "case": "oscillator-0.3-0.2",
+      "frames": 401,
+      "charge_masses": [
+        0.3,
+        0.7
+      ],
+      "total_charge": 0.2,
+      "frequency": 2.449489742783178,
+      "equilibrium_charge": 0.21666666666666667,
+      "source_damped_minimum": 0.2166666666653926,
+      "analytic_charge_errors": [
+        3.042300708577805e-08,
+        7.605729324122734e-09,
+        1.9014309016185393e-09
+      ],
+      "extended_energy_drifts": [
+        2.5582758836698027e-08,
+        6.395678437375041e-09,
+        1.5989188887829964e-09
+      ],
+      "charge_refinement_ratios": [
+        4.000011805480223,
+        4.000003007024117
+      ],
+      "energy_refinement_ratios": [
+        4.000007049634891,
+        4.00000180261993
+      ],
+      "exact_restart": true,
+      "max_source_charge": 5.828670879282072e-15,
+      "max_source_charge_velocity": 2.2898349882893854e-15,
+      "max_source_energy": 2.157996004115148e-15,
+      "max_source_charge_kinetic": 2.0990154059319366e-16
+    },
+    {
+      "case": "oscillator-0.02-0.0",
+      "frames": 401,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.0,
+      "frequency": 10.954451150103322,
+      "equilibrium_charge": 0.09999999999999999,
+      "source_damped_minimum": 0.09999999999692442,
+      "analytic_charge_errors": [
+        1.7575613887044206e-06,
+        4.393764894555785e-07,
+        1.0984325625462699e-07
+      ],
+      "extended_energy_drifts": [
+        8.999435395055932e-07,
+        2.2499794941066575e-07,
+        5.624965751863109e-08
+      ],
+      "charge_refinement_ratios": [
+        4.0001261580522325,
+        4.000031539824917
+      ],
+      "energy_refinement_ratios": [
+        3.999785517436065,
+        3.9999878992355042
+      ],
+      "exact_restart": true,
+      "max_source_charge": 4.621303340002214e-15,
+      "max_source_charge_velocity": 4.6074255521943996e-14,
+      "max_source_energy": 8.187894806610529e-16,
+      "max_source_charge_kinetic": 1.1466522176206695e-15
+    },
+    {
+      "case": "oscillator-0.02-0.2",
+      "frames": 401,
+      "charge_masses": [
+        0.02,
+        0.03
+      ],
+      "total_charge": 0.2,
+      "frequency": 10.954451150103322,
+      "equilibrium_charge": 0.21666666666666667,
+      "source_damped_minimum": 0.2166666666653926,
+      "analytic_charge_errors": [
+        2.494205730896315e-06,
+        6.235301668044979e-07,
+        1.5588121268783617e-07
+      ],
+      "extended_energy_drifts": [
+        1.5998474294856568e-06,
+        3.999994532474793e-07,
+        9.999986478118061e-08
+      ],
+      "charge_refinement_ratios": [
+        4.000136422715134,
+        4.000034103231952
+      ],
+      "energy_refinement_ratios": [
+        3.999624040725457,
+        3.999999941227489
+      ],
+      "exact_restart": true,
+      "max_source_charge": 8.465450562766819e-15,
+      "max_source_charge_velocity": 6.372680161348399e-14,
+      "max_source_energy": 1.7312540290248535e-15,
+      "max_source_charge_kinetic": 2.1337098754514727e-15
+    }
+  ],
+  "materials": [
+    {
+      "case": "qeq-point",
+      "frames": 9,
+      "source_phase_frames": 3,
+      "source_charge_energy_difference": 0.0,
+      "source_charge_gradient_difference": 2.8617108682738035e-12,
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "extended_energy_drifts": [
+        7.161623964951208e-08,
+        1.790388995739911e-08,
+        4.475961865903211e-09
+      ],
+      "refinement_ratios": [
+        4.000037970514635,
+        4.000009493777548
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "qeq-shielded",
+      "frames": 9,
+      "source_phase_frames": 3,
+      "source_charge_energy_difference": 4.336808689942018e-18,
+      "source_charge_gradient_difference": 3.135269821541442e-12,
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "extended_energy_drifts": [
+        7.288917759726982e-08,
+        1.822211903763915e-08,
+        4.555518817207782e-09
+      ],
+      "refinement_ratios": [
+        4.0000384942449205,
+        4.00000960786461
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "comb-Si-oxide",
+      "frames": 9,
+      "source_phase_frames": 3,
+      "source_charge_energy_difference": 1.3233858453531866e-12,
+      "source_charge_gradient_difference": 8.999379019769549e-10,
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "extended_energy_drifts": [
+        1.6179821926698423e-09,
+        4.044373724809702e-10,
+        1.0097167546518904e-10
+      ],
+      "refinement_ratios": [
+        4.000575373993096,
+        4.005453713803174
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "comb-Ti-oxide",
+      "frames": 9,
+      "source_phase_frames": 3,
+      "source_charge_energy_difference": 1.602273869139026e-12,
+      "source_charge_gradient_difference": 1.3329302106512841e-09,
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "extended_energy_drifts": [
+        8.734524215014972e-10,
+        2.183924152632244e-10,
+        5.4576787533733295e-11
+      ],
+      "refinement_ratios": [
+        3.9994631702238417,
+        4.001562296575966
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "reaxff-water",
+      "frames": 9,
+      "source_phase_frames": 3,
+      "source_charge_energy_difference": 1.4210854715202004e-13,
+      "source_charge_gradient_difference": 3.733660491889168e-09,
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "extended_energy_drifts": [
+        1.2647728340198228e-06,
+        3.1618503726349445e-07,
+        7.904580456852273e-08
+      ],
+      "refinement_ratios": [
+        4.00010337290508,
+        4.000023011839951
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "reactive-polar-water",
+      "frames": 9,
+      "source_phase_frames": 3,
+      "source_charge_energy_difference": 2.2737367544323206e-13,
+      "source_charge_gradient_difference": 8.374541948796832e-09,
+      "dt": [
+        0.0004,
+        0.0002,
+        0.0001
+      ],
+      "duration": 0.008,
+      "extended_energy_drifts": [
+        2.131763704937839e-05,
+        5.32927916196968e-06,
+        1.3323117116215144e-06
+      ],
+      "refinement_ratios": [
+        4.00009764951016,
+        4.000024255197444
+      ],
+      "exact_restart": true
+    }
+  ],
+  "ensemble_continuations": [
+    {
+      "model": "qeq-point",
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "point",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "point",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "point",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "sphere",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "sphere",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "sphere",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "body",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "body",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "body",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-point",
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "point",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "point",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "point",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "sphere",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "sphere",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "sphere",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "body",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "body",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "body",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "qeq-shielded",
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "point",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "point",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "point",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "sphere",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "sphere",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "sphere",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "body",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "body",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "body",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Si-oxide",
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "point",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "point",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "point",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "sphere",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "sphere",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "sphere",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "body",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "body",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "body",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "comb-Ti-oxide",
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "point",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "point",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "point",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "sphere",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "sphere",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "sphere",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "body",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "body",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "body",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reaxff-water",
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "point",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "point",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "point",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "sphere",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "sphere",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "sphere",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "body",
+      "bath": "aniso",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "body",
+      "bath": "tri",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "body",
+      "bath": "axes",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": "reactive-polar-water",
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial QEQ/LEPTON/MANYBODY/REAXFF/INTERLAYER",
+  "potential_sha256": {
+    "ffield.comb": "45c08614b7b2f54ea1ac04209402d120e487b55910656ff17ad464b540f97d8b",
+    "ffield.reax.cho": "c5240c07e664dde5626fcdb740be1bdbe5e7e34d919902603db0bf962fea9aee"
+  },
+  "conventions": "Physical finite-mass charge Hamiltonian with mass-weighted total-charge and charge-rate constraints. Source Lepton NVE encodes the same independent one-coordinate charge oscillator with an equivalent reduced mass. Native nuclei are held by large inertia in that control. Source qeq/dynamic instead damps an inner iteration to its minimum and is compared only at convergence, not as the same trajectory. Material source comparisons use instantaneous supplied charges, complete atomic self energies and independently accounted COMB lookup/shift conventions. Reactive polarization adds an independent dense Cartesian dipole energy. Nuclear temperatures and pressure exclude fictitious charge kinetic energy; complete NVE/ensemble energy includes it. Version 26 checkpoints retain all charge velocities and the underlying particle/ensemble format for exact phase continuation."
+}
