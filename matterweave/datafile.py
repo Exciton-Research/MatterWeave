@@ -147,6 +147,11 @@ class LammpsData:
                 result.append((label,k,int(n),phase*pi/180,weight))
             elif style == 'opls' and kind == 'Dihedrals' and len(values) == 4:
                 result.append((label,tuple((k/2,n,0. if n%2 else pi) for n,k in enumerate(values,1))))
+            elif style in ('quartic','mm3','fourier/simple') and kind=='Angles':
+                count={'quartic':4,'mm3':2,'fourier/simple':3}[style]
+                if len(values)!=count:raise ValueError('invalid '+style+' angle coefficient count')
+                target=0 if style=='quartic' else 1 if style=='mm3' else None
+                result.append((label,*(v*pi/180 if i==target else v for i,v in enumerate(values))))
             elif style=='mwlc' and kind=='Angles':
                 if len(values)!=4:raise ValueError('meltable angles require k1, k2, melting energy and temperature')
                 result.append((label,*values))

@@ -47,6 +47,7 @@ from .dcd import DCDHeader,DCDData,DCDWriter,read_dcd_header,iter_dcd,read_dcd,w
 from .smooth_lj import SmoothLennardJones,SmoothLennardJonesMixture
 from .gaussian_angles import GaussianAngles
 from .meltable_angles import MeltableWormlikeAngles
+from .bending_polynomials import QuarticAngles,MM3Angles,SimpleFourierAngles
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
@@ -172,6 +173,7 @@ __all__ += ['DCDHeader','DCDData','DCDWriter','read_dcd_header','iter_dcd','read
 __all__ += ['SmoothLennardJones','SmoothLennardJonesMixture']
 __all__ += ['GaussianAngles']
 __all__ += ['MeltableWormlikeAngles']
+__all__ += ['QuarticAngles','MM3Angles','SimpleFourierAngles']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']

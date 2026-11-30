@@ -93,6 +93,7 @@ from .cosine_pair import CosineSquaredPair,CosineSquaredMixture
 from .smooth_lj import SmoothLennardJones,SmoothLennardJonesMixture
 from .gaussian_angles import GaussianAngles
 from .meltable_angles import MeltableWormlikeAngles
+from .bending_polynomials import QuarticAngles,MM3Angles,SimpleFourierAngles
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -192,6 +193,7 @@ STYLES = {
     'smooth_lj': SmoothLennardJones,'smooth_lj_mixture': SmoothLennardJonesMixture,
     'gaussian_angles': GaussianAngles,
     'meltable_wormlike_angles': MeltableWormlikeAngles,
+    'quartic_angles': QuarticAngles,'mm3_angles': MM3Angles,'simple_fourier_angles': SimpleFourierAngles,
     'dreiding_hydrogen_bonds': DreidingHydrogenBonds,
     'charmm_coulomb': CharmmCoulomb,'charmm_implicit_dihedrals': CharmmImplicitDihedrals,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
