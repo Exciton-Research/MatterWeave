@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "system": {
+    "file": "sphere-lj.data"
+  },
+  "potentials": {
+    "sphere_lj_mixture": {
+      "lammps_coefficients": "lj/cut/sphere",
+      "cutoff_ratio": 2.5,
+      "mix": "geometric"
+    }
+  },
+  "dt": 0.0001,
+  "steps": 20
+}

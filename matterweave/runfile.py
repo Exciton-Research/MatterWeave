@@ -156,6 +156,9 @@ def _resolve_system(data,directory):
             raise ValueError('each potential must be an object')
         params = dict(entry)
         style = params.get('style')
+        if style=='sphere_lj_mixture' and 'lammps_coefficients' in params:
+            if params.pop('lammps_coefficients')!='lj/cut/sphere' or 'coefficients' in params:raise ValueError('choose sphere LJ source coefficients or explicit rows')
+            params['coefficients']=imported.pair_coefficients('lj/cut/sphere',params.get('cutoff_ratio'))
         if style in ('bond_valence','bond_valence_vector') and 'lammps_coefficients' in params:
             expected='bondval' if style=='bond_valence' else 'bondval/vec'
             if params.pop('lammps_coefficients')!=expected or 'coefficients' in params:raise ValueError('choose matching bond-valence source coefficients or explicit rows')
@@ -368,7 +371,7 @@ def _parse(data):
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
         'gaussian_pair','gaussian_barrier','gaussian_mixture','expanded_lj','expanded_lj_mixture',
-        'sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture','cosine_squared_pair','cosine_squared_mixture',
+        'sphere_lj','sphere_lj_mixture','sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture','cosine_squared_pair','cosine_squared_mixture',
         'dreiding_hydrogen_bonds','charmm_coulomb','smooth_lj','smooth_lj_mixture','spica_pairs'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and

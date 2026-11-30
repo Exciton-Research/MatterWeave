@@ -43,6 +43,7 @@ from .smooth_lj import SmoothLennardJones,SmoothLennardJonesMixture
 from .spica import SPICAPairs
 from .charmm_coulomb import CharmmCoulomb
 from .sphere_expanded_lj import SphereExpandedLennardJones,SphereExpandedLennardJonesMixture
+from .sphere_lj import SphereLennardJones,SphereLennardJonesMixture
 from .pair_expression import ExpressionPair,ChargeExpressionPair,SphereExpressionPair
 from .eam import EAM
 from .adp import ADP
@@ -54,7 +55,7 @@ IMAGE_PAIR_TYPES = (BondValence,BondValenceVector,E3B,CoulombExclusions,GromacsL
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
                     BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce,Mie,MieMixture,
                     ExpressionPair,ChargeExpressionPair,SphereExpressionPair,ZBL,ZBLMixture,GaussianPair,GaussianBarrier,GaussianMixture,
-                    ExpandedLennardJones,ExpandedLennardJonesMixture,SphereExpandedLennardJones,SphereExpandedLennardJonesMixture,
+                    ExpandedLennardJones,ExpandedLennardJonesMixture,SphereExpandedLennardJones,SphereExpandedLennardJonesMixture,SphereLennardJones,SphereLennardJonesMixture,
                     CubicLennardJones,CubicLennardJonesMixture,CosineSquaredPair,CosineSquaredMixture,
                     SmoothLennardJones,SmoothLennardJonesMixture,SPICAPairs,CharmmCoulomb)
 EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)

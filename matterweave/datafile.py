@@ -299,7 +299,7 @@ class LammpsData:
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
         if inner is not None and style not in ('lj/smooth','lj/mdf','lennard/mdf','buck/mdf'):
             raise ValueError('an inner cutoff applies only to smooth LJ or MDF coefficient import')
-        if style not in ('bondval','bondval/vec','lj/mdf','lennard/mdf','buck/mdf','lj/switch3/coulgauss/long','mm3/switch3/coulgauss/long','buck6d/coul/gauss/dsf','buck6d/coul/gauss/long','lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
+        if style not in ('lj/cut/sphere','bondval','bondval/vec','lj/mdf','lennard/mdf','buck/mdf','lj/switch3/coulgauss/long','mm3/switch3/coulgauss/long','buck6d/coul/gauss/dsf','buck6d/coul/gauss/long','lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
                 'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','lj/smooth','cosine/squared',
                 'lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
             raise ValueError('unsupported source pair coefficient style')
@@ -318,6 +318,11 @@ class LammpsData:
                     raise ValueError('supply a positive cosine-squared cutoff for coefficient import')
                 result.append((*(labels*2 if diagonal else labels),*values[:2],radius,wca));continue
             values = _floats(row[offset:])
+            if style=='lj/cut/sphere':
+                if len(values) not in (1,2):raise ValueError('sphere LJ coefficients require epsilon and optional cutoff ratio')
+                ratio=values[1] if len(values)==2 else cutoff
+                if ratio is None or isinstance(ratio,bool) or not isfinite(ratio) or ratio<=0:raise ValueError('supply a positive sphere LJ cutoff ratio')
+                result.append((*(labels*2 if diagonal else labels),values[0],ratio));continue
             if style in ('bondval','bondval/vec'):
                 if len(values) not in (4,5):raise ValueError('bond-valence coefficients require r0, alpha, penalty, target and optional cutoff')
                 radius=values[4] if len(values)==5 else cutoff

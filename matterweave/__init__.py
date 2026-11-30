@@ -88,6 +88,7 @@ from .zbl import ZBL,ZBLMixture
 from .gaussian_pairs import GaussianPair,GaussianBarrier,GaussianMixture
 from .expanded_lj import ExpandedLennardJones,ExpandedLennardJonesMixture
 from .sphere_expanded_lj import SphereExpandedLennardJones,SphereExpandedLennardJonesMixture
+from .sphere_lj import SphereLennardJones,SphereLennardJonesMixture
 from .rebo_images import REBOImages
 from .airebo_images import AIREBOImages
 from .meam_images import MEAMImages
@@ -231,6 +232,7 @@ __all__ += ['ZBL','ZBLMixture']
 __all__ += ['GaussianPair','GaussianBarrier','GaussianMixture']
 __all__ += ['ExpandedLennardJones','ExpandedLennardJonesMixture']
 __all__ += ['SphereExpandedLennardJones','SphereExpandedLennardJonesMixture']
+__all__ += ['SphereLennardJones','SphereLennardJonesMixture']
 __all__ += ['REBOImages']
 __all__ += ['AIREBOImages']
 __all__ += ['MEAMImages']
