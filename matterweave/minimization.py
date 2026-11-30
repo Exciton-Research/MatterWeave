@@ -6,6 +6,7 @@ from math import cos,fsum,hypot,isfinite,sin,ulp
 from numbers import Real
 
 from .core import Evaluation, State, _advance, evaluate
+from .fire import FIRESettings
 
 
 @dataclass(frozen=True)
@@ -21,9 +22,12 @@ class MinimizationSettings:
     norm: str = 'two'
     line_search: str = 'backtrack'
     dt: float = .005
+    fire: FIRESettings = FIRESettings()
 
     def __post_init__(self):
-        if self.method not in ('cg','sd','quickmin'):raise ValueError('minimization method must be cg, sd or quickmin')
+        if self.method not in ('cg','sd','quickmin','fire'):raise ValueError('minimization method must be cg, sd, quickmin or fire')
+        if isinstance(self.fire,dict):object.__setattr__(self,'fire',FIRESettings(**self.fire))
+        if not isinstance(self.fire,FIRESettings):raise ValueError('fire must contain FIRESettings or a FIRE controls object')
         if self.norm not in ('two','max','inf'):raise ValueError('minimization force norm must be two, max or inf')
         if self.line_search not in ('backtrack','quadratic'):raise ValueError('minimization line search must be backtrack or quadratic')
         for name in ("ftol", "etol", "dmax", "amax", "rotation_scale", "dt"):
@@ -186,8 +190,9 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
     if current.charges is not None:
         state = replace(state, charges=current.charges)
     criterion=_convergence_norm(state,current,settings,constraints,norm)
-    if settings.method=='quickmin':
-        from .quickmin import relax
+    if settings.method in ('quickmin','fire'):
+        if settings.method=='fire':from .fire import relax
+        else:from .quickmin import relax
         return relax(state,settings,constraints,projection,measure,current,norm,criterion,uncertainty,origin)
     iterations, evaluations = 0, 1
     direction = None

@@ -1,6 +1,7 @@
 from .integrators import CustomIntegrator, IntegrationContext
 from .core import Cell, Evaluation, Potential, State, evaluate, kinetic_temperature, velocity_verlet
 from .minimization import MinimizationResult, MinimizationSettings, minimize
+from .fire import FIRESettings
 from .nhchains import NoseHoover
 from .npt import AxisNPT,AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT
 from .pressure import PressureTensor, pressure_tensor
@@ -144,7 +145,7 @@ from .special_bonds import DrudeSpecialBonds
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 
-__all__ = ["NoseHoover", "CustomIntegrator", "IntegrationContext", "IsotropicNPT", "PressureTensor", "pressure_tensor", "minimize", "MinimizationSettings", "MinimizationResult", "Cell", "Evaluation", "Potential", "State", "evaluate",
+__all__ = ["NoseHoover", "CustomIntegrator", "IntegrationContext", "IsotropicNPT", "PressureTensor", "pressure_tensor", "minimize", "MinimizationSettings", "FIRESettings", "MinimizationResult", "Cell", "Evaluation", "Potential", "State", "evaluate",
            "velocity_verlet", "neighbor_pairs", "VerletList", "HarmonicBonds", "HarmonicAngles",
            "LennardJones", "LennardJonesMixture", "FourierDihedrals", "TabulatedPair", "SpecialBonds", "Langevin", "kinetic_temperature"]
 __all__ += ['Coulomb', 'Ewald', 'Buckingham', 'FENEBonds', 'Morse', 'SoftPair',
