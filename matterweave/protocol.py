@@ -71,7 +71,7 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
         name, run = stages[i]
         local_offset = offset if i == index else 0
         if run.minimize is not None and not (resumed is not None and i == index):
-            result = minimize(state, run.potentials, run.minimize)
+            result = minimize(state, run.potentials, run.minimize,constraints=run.constraints)
             if not result.converged:
                 raise ValueError(f"stage {name!r}: minimization stopped at {result.reason}")
             state = result.state

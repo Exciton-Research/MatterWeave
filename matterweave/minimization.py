@@ -54,21 +54,29 @@ def _dot(a, b):
     return fsum(x*y for v, w in zip(a, b) for x, y in zip(v, w))
 
 
-def _directions(state,result,settings):
+def _tangent(state,forces,constraints):
+    if constraints is None:
+        return forces
+    correction,_ = constraints.forces(state.positions,((0.,)*3,)*len(state.ids),forces,
+                                     (1.,)*len(state.ids),state.cell,state.ids)
+    return tuple(tuple(a+b for a,b in zip(row,extra)) for row,extra in zip(forces,correction))
+
+
+def _directions(state,result,settings,constraints=None):
     if state.semiaxes is None:
-        return result.forces
+        return _tangent(state,result.forces,constraints)
     return result.forces+tuple(tuple(t/settings.rotation_scale for t in row) for row in result.torques)
 
 
-def _measure(state, potentials,settings):
+def _measure(state, potentials,settings,constraints=None):
     result = evaluate(state, potentials)
-    norm = _norm(_directions(state,result,settings))
+    norm = _norm(_directions(state,result,settings,constraints))
     if not isfinite(result.energy) or not isfinite(norm):
         raise ValueError("total energy or force norm exceeds finite range")
     return result, norm
 
 
-def minimize(state: State, potentials, settings=MinimizationSettings()):
+def minimize(state: State, potentials, settings=MinimizationSettings(),*,constraints=None):
     """Relax coordinates at fixed cell, preserving velocities and the MD step.
 
     Return the last accepted state on convergence, a budget limit, or a stalled
@@ -76,12 +84,21 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
     """
     if not isinstance(settings, MinimizationSettings):
         raise ValueError("expected MinimizationSettings")
+    if constraints is not None:
+        from .constraints import Rattle
+        if not isinstance(constraints,Rattle):
+            raise ValueError('constrained minimization requires a Rattle distance topology')
+        if state.radii is not None or state.semiaxes is not None:
+            raise ValueError('constrained minimization currently requires point particles')
+        positions,_ = constraints.positions(state.positions,state.positions,((0.,)*3,)*len(state.ids),
+            (1.,)*len(state.ids),state.cell,1.,state.ids)
+        state = replace(state,positions=positions,removed_dof=len(constraints.bonds))
     potentials = tuple(potentials)
     if any(getattr(p,'reflects_particles',False) for p in potentials):
         raise ValueError('hard reflecting boundaries require dynamics rather than minimization')
     if any(getattr(p,'velocity_dependent',False) for p in potentials):
         raise ValueError('velocity-dependent contacts require dynamics rather than energy minimization')
-    current, norm = _measure(state, potentials,settings)
+    current, norm = _measure(state, potentials,settings,constraints)
     if current.charges is not None:
         state = replace(state, charges=current.charges)
     iterations, evaluations = 0, 1
@@ -100,7 +117,7 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
             reason = "evaluation limit"
             break
 
-        gradient = _directions(state,current,settings)
+        gradient = _directions(state,current,settings,constraints)
         unit = tuple(tuple(x/norm for x in row) for row in gradient)
         # Store h / ||F||. The scaled Polak-Ribiere update avoids squaring
         # the potentially large forces in a compressed starting structure.
@@ -111,6 +128,8 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
             direction = _advance(unit, direction, beta) if isfinite(beta) else unit
             if not all(isfinite(x) for row in direction for x in row):
                 direction = unit
+        if constraints is not None:
+            direction = _tangent(state,direction,constraints)
         slope = _dot(unit, direction)
         if slope <= 0:
             direction, slope = unit, 1.
@@ -143,8 +162,16 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
                 break
             evaluations += 1
             try:
+                if constraints is not None:
+                    positions,_ = constraints.positions(state.positions,positions,((0.,)*3,)*count,
+                        (1.,)*count,state.cell,1.,state.ids)
+                    if positions == state.positions:
+                        break
+                    if max(abs(a-b) for row,old in zip(positions,state.positions) for a,b in zip(row,old)) > settings.dmax:
+                        distance *= .5
+                        continue
                 trial_state = replace(state,positions=positions,quaternions=quaternions)
-                trial, trial_norm = _measure(trial_state,potentials,settings)
+                trial, trial_norm = _measure(trial_state,potentials,settings,constraints)
             except (ValueError, OverflowError, ZeroDivisionError):
                 # Shorten invalid trial moves, e.g. into a table's inner core.
                 distance *= .5

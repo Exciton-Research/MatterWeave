@@ -13,6 +13,8 @@ from .acks2 import ACKS2
 from .overlap_qeq import QTPIE,RelativeQEq
 from .streitz import StreitzMintmire,SlaterQEq
 from .ctip import CTIP
+from .resquared import RESquared
+from .neural_network import NeuralNetworkPotential
 from .walls import PlanarWall
 from .wall_table import TabulatedWall
 from .wall_expression import ExpressionWall
@@ -76,6 +78,8 @@ STYLES = {
     'streitz': StreitzMintmire,
     'slater_qeq': SlaterQEq,
     'ctip': CTIP,
+    'resquared': RESquared,
+    'neural_network': NeuralNetworkPotential,
     'planar_wall': PlanarWall,
     'tabulated_wall': TabulatedWall,
     'expression_wall': ExpressionWall,
@@ -148,6 +152,10 @@ def potential_from_spec(spec, *, base_directory=None):
         if not isinstance(filename,str) or not filename:
             raise ValueError('potential file must be a nonempty local path')
         path = Path(base_directory or Path.cwd())/filename
+        if style == 'neural_network':
+            if params:
+                raise ValueError('neural-network files contain all model parameters')
+            return NeuralNetworkPotential.from_file(path)
         if style == 'tabulated_wall':
             return TabulatedWall.from_file(path,**params)
         if style in ('qeq','qeq_long_range'):

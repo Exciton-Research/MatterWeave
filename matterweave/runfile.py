@@ -233,7 +233,7 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -316,8 +316,8 @@ def _parse(data):
             raise ValueError('constraints must be an object with distances and convergence settings')
         constraints = Rattle(**data['constraints'])
         constraints.rows(state.ids)
-        if any(term is not None for term in (npt,minimization)):
-            raise ValueError('constraints support fixed-cell NVE/NVT/Langevin without minimization')
+        if npt is not None:
+            raise ValueError('constraints support fixed-cell dynamics and minimization, without NPT')
     if state.radii is not None and constraints is not None:
         raise ValueError('sphere dynamics does not support RATTLE')
     if any(getattr(p,'reflects_particles',False) for p in terms) and (constraints is not None or minimization is not None):

@@ -163,7 +163,7 @@ def _run(args):
 
     if run and run.minimize is not None:
         from .minimization import minimize
-        result = minimize(run.state, run.potentials, run.minimize)
+        result = minimize(run.state, run.potentials, run.minimize,constraints=run.constraints)
         print(f"Minimization stopped at {result.reason}. Iterations={result.iterations} "
               f"evaluations={result.evaluations} energy={result.evaluation.energy:.15g} "
               f"force_norm={result.force_norm:.8g}", file=sys.stderr)

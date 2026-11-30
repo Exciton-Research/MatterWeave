@@ -14,10 +14,11 @@ from .dipole_mesh import DipolePPPM
 from .special_bonds import ImageSpecialBonds
 from .gayberne import GayBerne
 from .charmm import CharmmLennardJones
+from .resquared import RESquared
 
 
 IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
-                    SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,Coulomb,Ewald,PPPM,
+                    SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM)
 EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)
 
