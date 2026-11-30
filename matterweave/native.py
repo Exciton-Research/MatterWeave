@@ -45,7 +45,8 @@ from .dipoles import DipoleCut,DipoleField
 from .dipole_ewald import DipoleEwald
 from .dipole_mesh import DipolePPPM
 from .dipole_shifted import DipoleShiftedForce
-from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
+from .covalent import (StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture,
+                       TersoffZBL, TersoffZBLMixture)
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -100,6 +101,7 @@ STYLES = {
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
     'stillinger_weber_mixture': StillingerWeberMixture, 'tersoff_mixture': TersoffMixture,
+    'tersoff_zbl': TersoffZBL, 'tersoff_zbl_mixture': TersoffZBLMixture,
 }
 
 
@@ -216,6 +218,15 @@ def potential_from_spec(spec, *, base_directory=None):
             if format_ == 'funcfl':
                 return EAM.from_funcfl(path,element=element,type_elements=mapping)
             return EAM.from_setfl(path,type_elements=mapping,fs=format_ == 'fs')
+        if style == 'tersoff_zbl':
+            element = params.pop('element',None)
+            if mapping or not isinstance(element,str) or params.keys()-{'bohr_radius','coulomb_constant'}:
+                raise ValueError('single-element Tersoff/ZBL file requires element and optional unit constants')
+            return TersoffZBL.from_file(path,element=element,**params)
+        if style == 'tersoff_zbl_mixture':
+            if params.keys()-{'bohr_radius','coulomb_constant'}:
+                raise ValueError('Tersoff/ZBL mixture file accepts type_elements and optional unit constants')
+            return TersoffZBLMixture.from_file(path,type_elements=mapping,**params)
         if style in ('stillinger_weber','tersoff'):
             element = params.pop('element', None)
             if params or mapping or not isinstance(element,str):

@@ -210,9 +210,14 @@ class Tersoff(_VirialPotential):
                     db = -.5*bond*fraction/zeta
                 repulsion,attraction = pair.A*exp(-pair.lambda1*r),-pair.B*exp(-pair.lambda2*r)
                 value = .5*fc*(repulsion+bond*attraction)
-                energy += value
                 direct = .5*(dfc*(repulsion+bond*attraction)+fc*(-pair.lambda1*repulsion-pair.lambda2*bond*attraction))
                 coefficient = .5*fc*attraction*db
+                if hasattr(pair,'_blended_radial'):
+                    repulsive,attractive,drepulsive,dattractive = pair._blended_radial(r,fc,dfc)
+                    value = .5*(repulsive+bond*attractive)
+                    direct = .5*(drepulsive+bond*dattractive)
+                    coefficient = .5*attractive*db
+                energy += value
                 direct += coefficient*sum(row[4] for row in environments)
                 _apply(forces,tally,i,j,u,tuple(direct*x/r for x in u))
                 for k,v,s,cosine,_,ds,dc in environments:
@@ -275,7 +280,11 @@ def _initialize_mixture(potential,kind,size):
             if key[1] != key[2]:
                 # n is a pair parameter, absent from a pure angular record.
                 values[5] = 1.
-            params[key] = Tersoff(int(row[3]),*values)
+            if kind == 'tersoff_zbl':
+                params[key] = TersoffZBL(int(row[3]),*values,
+                    bohr_radius=potential.bohr_radius,coulomb_constant=potential.coulomb_constant)
+            else:
+                params[key] = Tersoff(int(row[3]),*values)
     from itertools import product
     if any(key not in params for key in product(active,repeat=3)):
         raise ValueError('covalent mixture requires coefficients for every active element triplet')
@@ -333,5 +342,76 @@ class TersoffMixture(_Mixture,_VirialPotential):
     @classmethod
     def from_file(cls,path,*,type_elements=()):
         return cls(_mixture_records(path,17),type_elements)
+
+    _evaluate = Tersoff._evaluate
+
+
+@dataclass(frozen=True)
+class TersoffZBL(Tersoff):
+    """Tersoff with Fermi blending to screened nuclear repulsion.
+
+    Default electrostatic constants reproduce LAMMPS metal units. All
+    coefficients use one explicit, consistent system of energy/length units.
+    """
+
+    z1: float = 14.
+    z2: float = 14.
+    switch_distance: float = .95
+    switch_rate: float = 14.
+    bohr_radius: float = .529
+    coulomb_constant: float = 1/(4*pi*.00552635)
+
+    def __post_init__(self):
+        super().__post_init__()
+        for name in ('z1','z2','bohr_radius','coulomb_constant'):
+            _number(getattr(self,name),name,positive=True)
+        if min(self.z1,self.z2) < 1:
+            raise ValueError('Tersoff/ZBL nuclear charges must be at least one')
+        for name in ('switch_distance','switch_rate'):
+            _number(getattr(self,name),name,nonnegative=True)
+
+    @classmethod
+    def from_file(cls,path,*,element,bohr_radius=.529,coulomb_constant=1/(4*pi*.00552635)):
+        values = _record(path,element,21)
+        if values[0] not in (1.,3.):
+            raise ValueError('Tersoff m must be 1 or 3')
+        return cls(int(values[0]),*values[1:],bohr_radius=bohr_radius,coulomb_constant=coulomb_constant)
+
+    def _blended_radial(self,r,fc,dfc):
+        x = self.switch_rate*(r-self.switch_distance)
+        fermi = 1/(1+exp(-x)) if x >= 0 else exp(x)/(1+exp(x))
+        df = self.switch_rate*fermi*(1-fermi)
+        screening = .8854*self.bohr_radius/(self.z1**.23+self.z2**.23)
+        terms = tuple((c*exp(-b*r/screening),b/screening)
+                      for c,b in ((.1818,3.2),(.5099,.9423),(.2802,.4029),(.02817,.2016)))
+        phi = sum(v for v,_ in terms)
+        dphi = -sum(v*b for v,b in terms)
+        factor = self.coulomb_constant*self.z1*self.z2
+        zbl,dzbl = factor*phi/r,factor*(dphi-phi/r)/r
+        repulsion,attraction = self.A*exp(-self.lambda1*r),-self.B*exp(-self.lambda2*r)
+        repulsive = (1-fermi)*zbl+fermi*fc*repulsion
+        attractive = fermi*fc*attraction
+        dr = (1-fermi)*dzbl-df*zbl+(df*fc+fermi*dfc-fermi*fc*self.lambda1)*repulsion
+        da = (df*fc+fermi*dfc-fermi*fc*self.lambda2)*attraction
+        return repulsive,attractive,dr,da
+
+
+@dataclass(frozen=True)
+class TersoffZBLMixture(_Mixture,_VirialPotential):
+    """Element-triplet 21-column Tersoff/ZBL records and explicit type mapping."""
+
+    records: tuple
+    type_elements: tuple = ()
+    bohr_radius: float = .529
+    coulomb_constant: float = 1/(4*pi*.00552635)
+
+    def __post_init__(self):
+        _number(self.bohr_radius,'Bohr radius',positive=True)
+        _number(self.coulomb_constant,'Coulomb constant',positive=True)
+        _initialize_mixture(self,'tersoff_zbl',21)
+
+    @classmethod
+    def from_file(cls,path,*,type_elements=(),bohr_radius=.529,coulomb_constant=1/(4*pi*.00552635)):
+        return cls(_mixture_records(path,21),type_elements,bohr_radius,coulomb_constant)
 
     _evaluate = Tersoff._evaluate
