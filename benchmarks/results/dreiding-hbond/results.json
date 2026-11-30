@@ -1,0 +1,1627 @@
+{
+  "python": "3.14.4",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "lj-offset-0.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.4094628242311558e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.734723475976807e-18,
+        "force": 7.771561172376096e-16,
+        "energy": 3.885780586188048e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 1.4094628242311558e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.3010426069826053e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-18,
+        "force": 7.216449660063518e-16,
+        "energy": 3.0531133177191805e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 2.168404344971009e-18,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 4.163336342344337e-17,
+        "force": 2.3522850334245504e-15,
+        "energy": 6.938893903907228e-16,
+        "kinetic": 9.540979117872439e-18,
+        "pressure": 2.168404344971009e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-weighted-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.0842021724855044e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-18,
+        "force": 7.216449660063518e-16,
+        "energy": 3.191891195797325e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.0842021724855044e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-weighted-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 9.215718466126788e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 5.828670879282072e-16,
+        "energy": 1.5265566588595902e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 9.215718466126788e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-weighted-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 2.3852447794681098e-18,
+      "max_errors": {
+        "position": 7.105427357601002e-15,
+        "velocity": 8.673617379884035e-17,
+        "force": 1.5265566588595902e-15,
+        "energy": 6.522560269672795e-16,
+        "kinetic": 1.8214596497756474e-17,
+        "pressure": 2.3852447794681098e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-radial-0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 6.938893903907228e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 7.105427357601002e-15,
+        "energy": 2.220446049250313e-15,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 6.938893903907228e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-radial-1-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.2526065174565133e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.942890293094024e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.2526065174565133e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-radial-2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.2526065174565133e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.163336342344337e-16,
+        "energy": 3.885780586188048e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.2526065174565133e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-radial-3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 9.75781955236954e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.661338147750939e-16,
+        "energy": 2.7755575615628914e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 9.75781955236954e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-radial-4-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.070494433796839e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.2034373859173342e-17,
+        "energy": 1.2298896199478857e-25,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.070494433796839e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-radial-5-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.0117032497289633e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 7.875138717715987e-18,
+        "energy": 1.5885050051874345e-33,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.0117032497289633e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-radial-6-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1763735522036263e-22,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1763735522036263e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-reverse-role-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1763735522036263e-22,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1763735522036263e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-hydrogen-0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.168404344971009e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "energy": 8.326672684688674e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.168404344971009e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-hydrogen-1-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 9.486769009248164e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.498001805406602e-16,
+        "energy": 6.245004513516506e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 9.486769009248164e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-odd-powers-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.2526065174565133e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.2526065174565133e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-sharp-cutoff-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.2526065174565133e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.2526065174565133e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.0-wound-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 0.0022185750348813014,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.3306690738754696e-16,
+        "energy": 4.163336342344337e-17,
+        "kinetic": 0.0,
+        "pressure": 6.505213034913027e-19,
+        "cell": 0.0
+      },
+      "periodic_work_audit": [
+        {
+          "raw_source_pressure": [
+            0.0012105727682530016,
+            -4.92290081245533e-06,
+            0.0,
+            -8.061416810104454e-05,
+            0.0,
+            0.0
+          ],
+          "independent_correction": [
+            -0.0022185750348813022,
+            0.0,
+            -0.0,
+            0.00014790500232542028,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "lj-offset-0.0-cutoff-crossing-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.3552527156068805e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3665023719376017e-21,
+        "force": 1.956154531693156e-18,
+        "energy": 8.997657113045559e-22,
+        "kinetic": 1.3877787807814457e-17,
+        "pressure": 1.3552527156068805e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.5178830414797062e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 1.6435203892273265e-14,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 1.5178830414797062e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.8431436932253575e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.8163916471489756e-17,
+        "force": 1.705710225841095e-14,
+        "energy": 3.0531133177191805e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.8431436932253575e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 2.2768245622195593e-18,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 7.632783294297951e-17,
+        "force": 1.018412784659084e-14,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 1.9949319973733282e-17,
+        "pressure": 2.2768245622195593e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-weighted-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 9.215718466126788e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 6.873191252254607e-15,
+        "energy": 1.942890293094024e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 9.215718466126788e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-weighted-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 9.75781955236954e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0408340855860843e-17,
+        "force": 8.091617653693817e-15,
+        "energy": 1.8041124150158794e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 9.75781955236954e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-weighted-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 2.5478751053409354e-18,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 8.673617379884035e-17,
+        "force": 1.0281055520811044e-14,
+        "energy": 7.632783294297951e-16,
+        "kinetic": 1.734723475976807e-17,
+        "pressure": 2.5478751053409354e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-radial-0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 6.938893903907228e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 7.716050021144838e-15,
+        "energy": 1.887379141862766e-15,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 6.938893903907228e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-radial-1-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 6.505213034913027e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.6074255521944e-15,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 6.505213034913027e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-radial-2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 6.505213034913027e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.2516710718178956e-15,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 6.505213034913027e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-radial-3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 8.673617379884035e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7139067942650854e-15,
+        "energy": 3.885780586188048e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 8.673617379884035e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-radial-4-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.494010907423989e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3714660501489852e-17,
+        "energy": 1.4016116409133053e-25,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.494010907423989e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-radial-5-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.286988957586611e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.97469646171736e-18,
+        "energy": 1.810298302099081e-33,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.286988957586611e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-radial-6-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1763735522036263e-22,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1763735522036263e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-reverse-role-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1763735522036263e-22,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1763735522036263e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-hydrogen-0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 4.336808689942018e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.13768108717305e-15,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-hydrogen-1-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 1.6263032587282567e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.6653345369377348e-16,
+        "energy": 6.245004513516506e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.6263032587282567e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-odd-powers-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 4.336808689942018e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.353369235597036e-15,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-sharp-cutoff-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.2526065174565133e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.2807957739411364e-15,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.2526065174565133e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-offset-0.15-wound-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 0.002200280151505339,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 9.037909309839165e-16,
+        "energy": 1.0408340855860843e-17,
+        "kinetic": 0.0,
+        "pressure": 4.1928130889087867e-20,
+        "cell": 0.0
+      },
+      "periodic_work_audit": [
+        {
+          "raw_source_pressure": [
+            0.0011995178833268286,
+            -3.810083821907137e-06,
+            0.0,
+            -8.009843967135219e-05,
+            0.0,
+            0.0
+          ],
+          "independent_correction": [
+            -0.002200280151505339,
+            0.0,
+            -0.0,
+            0.0001466853434336894,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "lj-offset-0.15-cutoff-crossing-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 2.710505431213761e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.032812289079062e-22,
+        "force": 2.3428931321053947e-18,
+        "energy": 1.8760456292702668e-21,
+        "kinetic": 1.3877787807814457e-17,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.3010426069826053e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 8.326672684688674e-16,
+        "energy": 6.106226635438361e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.4094628242311558e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 9.992007221626409e-16,
+        "energy": 3.885780586188048e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 1.4094628242311558e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 2.4936649967166602e-18,
+      "max_errors": {
+        "position": 4.440892098500626e-15,
+        "velocity": 8.326672684688674e-17,
+        "force": 7.105427357601002e-15,
+        "energy": 2.275957200481571e-15,
+        "kinetic": 1.8214596497756474e-17,
+        "pressure": 2.4936649967166602e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-weighted-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 4.87890977618477e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 3.608224830031759e-16,
+        "energy": 3.608224830031759e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 4.87890977618477e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-weighted-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 6.505213034913027e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.163336342344337e-16,
+        "energy": 3.0531133177191805e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 6.505213034913027e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-weighted-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 2.710505431213761e-18,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 7.28583859910259e-17,
+        "force": 4.6074255521944e-15,
+        "energy": 7.771561172376096e-16,
+        "kinetic": 1.6479873021779667e-17,
+        "pressure": 2.710505431213761e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-radial-0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 6.505213034913027e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 6.505213034913027e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-radial-1-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 4.87890977618477e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.3306690738754696e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.87890977618477e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-radial-2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.710505431213761e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.710505431213761e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-radial-3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 4.336808689942018e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.163336342344337e-16,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-radial-4-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 4.256340559952859e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.6698970170423935e-16,
+        "energy": 1.70660232444808e-24,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.256340559952859e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-radial-5-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.7846208140985124e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.0927590520888489e-16,
+        "energy": 2.2042192346428409e-32,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.7846208140985124e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-radial-6-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1763735522036263e-22,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1763735522036263e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-reverse-role-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1763735522036263e-22,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1763735522036263e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-hydrogen-0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.168404344971009e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.6653345369377348e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.168404344971009e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-hydrogen-1-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 8.470329472543003e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "energy": 4.163336342344337e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 8.470329472543003e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-odd-powers-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.168404344971009e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.168404344971009e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-sharp-cutoff-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 1.0842021724855044e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.6653345369377348e-16,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.0-wound-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 0.0037325833830126644,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.5370330836160804e-17,
+        "energy": 4.163336342344337e-17,
+        "kinetic": 0.0,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      },
+      "periodic_work_audit": [
+        {
+          "raw_source_pressure": [
+            0.002036824381921304,
+            -8.410381859876443e-06,
+            0.0,
+            -0.00013560940469287873,
+            0.0,
+            0.0
+          ],
+          "independent_correction": [
+            -0.003732583383012665,
+            0.0,
+            -0.0,
+            0.00024883889220084454,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "morse-offset-0.0-cutoff-crossing-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 5.421010862427522e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0164395367051604e-20,
+        "force": 2.2510747606230286e-17,
+        "energy": 1.8019302463855155e-20,
+        "kinetic": 1.3877787807814457e-17,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 2.8189256484623115e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-17,
+        "force": 3.7837788458006116e-14,
+        "energy": 2.7755575615628914e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 2.8189256484623115e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.8431436932253575e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.0816681711721685e-17,
+        "force": 3.0747973611688906e-14,
+        "energy": 3.885780586188048e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.8431436932253575e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 4.87890977618477e-18,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 4.163336342344337e-17,
+        "force": 3.7225431070986303e-14,
+        "energy": 1.0547118733938987e-15,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 4.87890977618477e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-weighted-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.5720931501039814e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.2959746043559335e-17,
+        "force": 2.4316920005373888e-14,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 2.6020852139652106e-18,
+        "pressure": 1.5720931501039814e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-weighted-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 1.4094628242311558e-18,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.7755575615628914e-17,
+        "force": 2.2750898387435825e-14,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 1.4094628242311558e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-weighted-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 3.686287386450715e-18,
+      "max_errors": {
+        "position": 3.1086244689504383e-15,
+        "velocity": 5.204170427930421e-17,
+        "force": 2.0006565848440516e-14,
+        "energy": 9.992007221626409e-16,
+        "kinetic": 8.673617379884035e-18,
+        "pressure": 3.686287386450715e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-radial-0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.168404344971009e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.566591466608315e-15,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.168404344971009e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-radial-1-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.2526065174565133e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.467049118441537e-15,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.2526065174565133e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-radial-2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.710505431213761e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.1259717037102064e-15,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.710505431213761e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-radial-3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.168404344971009e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.3939183968479938e-15,
+        "energy": 3.3306690738754696e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.168404344971009e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-radial-4-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 4.849263623030869e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.9030546189619655e-16,
+        "energy": 1.944884845210794e-24,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.849263623030869e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-radial-5-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1742559698354905e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.245334355346539e-16,
+        "energy": 2.5119809663157076e-32,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1742559698354905e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-radial-6-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1763735522036263e-22,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1763735522036263e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-reverse-role-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.1763735522036263e-22,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.1763735522036263e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-hydrogen-0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.6930636500287495e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.824402154492759e-15,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.6930636500287495e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-hydrogen-1-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 8.131516293641283e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 9.71445146547012e-17,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-odd-powers-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 2.168404344971009e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.118301615869569e-15,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.168404344971009e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-sharp-cutoff-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 3.5236570605778894e-19,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 7.134917656692608e-15,
+        "energy": 0.0,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.5236570605778894e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-offset-0.15-wound-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_raw_pressure_difference": 0.0037018036362790026,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7659484985443896e-15,
+        "energy": 2.0816681711721685e-17,
+        "kinetic": 0.0,
+        "pressure": 8.673617379884035e-19,
+        "cell": 0.0
+      },
+      "periodic_work_audit": [
+        {
+          "raw_source_pressure": [
+            0.002017913122150618,
+            -6.225893546473465e-06,
+            0.0,
+            -0.00013478513365501038,
+            0.0,
+            0.0
+          ],
+          "independent_correction": [
+            -0.0037018036362790017,
+            0.0,
+            -0.0,
+            0.000246786909085267,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "case": "morse-offset-0.15-cutoff-crossing-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_raw_pressure_difference": 9.486769009248164e-20,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.2679024429212808e-20,
+        "force": 3.096752455161722e-17,
+        "energy": 1.8581785280391214e-20,
+        "kinetic": 1.3877787807814457e-17,
+        "pressure": 9.486769009248164e-20,
+        "cell": 0.0
+      }
+    }
+  ],
+  "native_ensembles": [
+    {
+      "case": "lj-offset-0.0-ensemble-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.0-ensemble-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "lj-offset-0.15-ensemble-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.0-ensemble-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "morse-offset-0.15-ensemble-body-langevin",
+      "exact_restart": true
+    }
+  ],
+  "refinement": {
+    "lj-offset-0.0": {
+      "max_energy_drifts": [
+        5.680443670996738e-09,
+        1.4201119447054822e-09,
+        3.550282290376572e-10
+      ],
+      "ratios": [
+        3.999997107393395,
+        3.9999972637523804
+      ]
+    },
+    "lj-offset-0.15": {
+      "max_energy_drifts": [
+        6.389753753888172e-09,
+        1.5974397638007787e-09,
+        3.9935826867676383e-10
+      ],
+      "ratios": [
+        3.9999966813678594,
+        4.000016749606176
+      ]
+    },
+    "morse-offset-0.0": {
+      "max_energy_drifts": [
+        1.2342945832077845e-08,
+        3.085736610675127e-09,
+        7.714336391906329e-10
+      ],
+      "ratios": [
+        3.9999998021144574,
+        4.0000026624618
+      ]
+    },
+    "morse-offset-0.15": {
+      "max_energy_drifts": [
+        3.2414820827497692e-09,
+        8.103655524394071e-10,
+        2.0259482980122812e-10
+      ],
+      "ratios": [
+        4.000024523490764,
+        3.9999320477945126
+      ]
+    }
+  },
+  "independent": [
+    {
+      "method": "lj",
+      "equilibrium": 1.5707963267948966,
+      "expected_energy": -0.4,
+      "max_error": 4.986119234560893e-15
+    },
+    {
+      "method": "lj",
+      "equilibrium": 2.443460952792061,
+      "expected_energy": -0.4,
+      "max_error": 4.152862721778068e-15
+    },
+    {
+      "method": "lj",
+      "equilibrium": 2.8797932657906435,
+      "expected_energy": -0.4,
+      "max_error": 4.110819829358356e-15
+    },
+    {
+      "method": "lj",
+      "equilibrium": 3.141592653589793,
+      "expected_energy": -0.4,
+      "max_error": 4.099285014000588e-15
+    },
+    {
+      "method": "morse",
+      "equilibrium": 1.5707963267948966,
+      "expected_energy": -0.4,
+      "max_error": 5.574669087721969e-16
+    },
+    {
+      "method": "morse",
+      "equilibrium": 2.443460952792061,
+      "expected_energy": -0.4,
+      "max_error": 7.609779318242345e-16
+    },
+    {
+      "method": "morse",
+      "equilibrium": 2.8797932657906435,
+      "expected_energy": -0.4,
+      "max_error": 4.524897805665505e-16
+    },
+    {
+      "method": "morse",
+      "equilibrium": 3.141592653589793,
+      "expected_energy": -0.4,
+      "max_error": 4.2632564145606034e-16
+    }
+  ],
+  "source_force_audits": [
+    {
+      "case": "lj-angular-minimum-140",
+      "source_energy": -0.40000000000000024,
+      "native_energy": -0.39999999999999986,
+      "particle": 1,
+      "axis": 1,
+      "source_force": -0.0023660444431189798,
+      "native_force": -7.609779318242344e-16,
+      "negative_source_energy_derivative": -4.4408920985006255e-11,
+      "native_derivative_error": 4.440816000707443e-11,
+      "source_derivative_error": 0.0023660443987100588
+    },
+    {
+      "case": "lj-angular-minimum-165",
+      "source_energy": -0.4000000000000003,
+      "native_energy": -0.4000000000000002,
+      "particle": 1,
+      "axis": 1,
+      "source_force": -0.002565925826289071,
+      "native_force": 3.1423528500144363e-16,
+      "negative_source_energy_derivative": -2.498001805406602e-11,
+      "native_derivative_error": 2.498033228935102e-11,
+      "source_derivative_error": 0.002565925801309053
+    },
+    {
+      "case": "morse-angular-minimum-140",
+      "source_energy": -0.4,
+      "native_energy": -0.39999999999999997,
+      "particle": 1,
+      "axis": 1,
+      "source_force": -0.0023660444431189784,
+      "native_force": -7.609779318242345e-16,
+      "negative_source_energy_derivative": -4.4408920985006255e-11,
+      "native_derivative_error": 4.440816000707443e-11,
+      "source_derivative_error": 0.0023660443987100575
+    },
+    {
+      "case": "morse-angular-minimum-165",
+      "source_energy": -0.4,
+      "native_energy": -0.4,
+      "particle": 1,
+      "axis": 1,
+      "source_force": -0.002565925826289069,
+      "native_force": 3.1423528500144353e-16,
+      "negative_source_energy_derivative": -2.498001805406602e-11,
+      "native_derivative_error": 2.498033228935102e-11,
+      "source_derivative_error": 0.002565925801309051
+    }
+  ],
+  "exact_continuations": 76
+}
