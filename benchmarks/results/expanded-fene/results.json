@@ -1,0 +1,346 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial MOLECULE",
+  "comparisons": [
+    {
+      "case": "model1-orthogonal",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 0.0,
+      "raw_position": 0.0,
+      "raw_velocity": 0.0,
+      "raw_force": 1.7763568394002505e-15,
+      "raw_energy": 1.7763568394002505e-15,
+      "raw_pressure": 3.469446951953614e-18,
+      "same_energy": 1.7763568394002505e-15,
+      "same_force": 1.7763568394002505e-15,
+      "same_pressure": 3.469446951953614e-18,
+      "analytic_energy_error": 1.3322676295501878e-15,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model1-triclinic",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 0.0,
+      "raw_position": 4.440892098500626e-16,
+      "raw_velocity": 0.0,
+      "raw_force": 1.7763568394002505e-15,
+      "raw_energy": 1.7763568394002505e-15,
+      "raw_pressure": 3.469446951953614e-18,
+      "same_energy": 1.7763568394002505e-15,
+      "same_force": 1.7763568394002505e-15,
+      "same_pressure": 3.469446951953614e-18,
+      "analytic_energy_error": 1.3322676295501878e-15,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model1-partial",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 0.0,
+      "raw_position": 4.440892098500626e-16,
+      "raw_velocity": 0.0,
+      "raw_force": 1.7763568394002505e-15,
+      "raw_energy": 1.7763568394002505e-15,
+      "raw_pressure": 3.469446951953614e-18,
+      "same_energy": 1.7763568394002505e-15,
+      "same_force": 1.7763568394002505e-15,
+      "same_pressure": 3.469446951953614e-18,
+      "analytic_energy_error": 1.3322676295501878e-15,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model1-open",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 0.0,
+      "raw_position": 0.0,
+      "raw_velocity": 0.0,
+      "raw_force": 1.7763568394002505e-15,
+      "raw_energy": 1.7763568394002505e-15,
+      "raw_pressure": 3.469446951953614e-18,
+      "same_energy": 1.7763568394002505e-15,
+      "same_force": 1.7763568394002505e-15,
+      "same_pressure": 3.469446951953614e-18,
+      "analytic_energy_error": 1.3322676295501878e-15,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model2-orthogonal",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 0.25,
+      "raw_position": 0.0,
+      "raw_velocity": 0.0,
+      "raw_force": 3.1086244689504383e-15,
+      "raw_energy": 8.881784197001252e-16,
+      "raw_pressure": 3.469446951953614e-18,
+      "same_energy": 8.881784197001252e-16,
+      "same_force": 3.1086244689504383e-15,
+      "same_pressure": 3.469446951953614e-18,
+      "analytic_energy_error": 4.440892098500626e-16,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model2-triclinic",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 0.25,
+      "raw_position": 4.440892098500626e-16,
+      "raw_velocity": 0.0,
+      "raw_force": 1.1546319456101628e-14,
+      "raw_energy": 1.3322676295501878e-15,
+      "raw_pressure": 1.6479873021779667e-17,
+      "same_energy": 8.881784197001252e-16,
+      "same_force": 1.7763568394002505e-15,
+      "same_pressure": 3.469446951953614e-18,
+      "analytic_energy_error": 4.440892098500626e-16,
+      "analytic_force_error": 8.881784197001252e-16
+    },
+    {
+      "case": "model2-partial",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 0.25,
+      "raw_position": 4.440892098500626e-16,
+      "raw_velocity": 0.0,
+      "raw_force": 1.1546319456101628e-14,
+      "raw_energy": 1.3322676295501878e-15,
+      "raw_pressure": 1.6479873021779667e-17,
+      "same_energy": 8.881784197001252e-16,
+      "same_force": 1.7763568394002505e-15,
+      "same_pressure": 3.469446951953614e-18,
+      "analytic_energy_error": 4.440892098500626e-16,
+      "analytic_force_error": 8.881784197001252e-16
+    },
+    {
+      "case": "model2-open",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 0.25,
+      "raw_position": 0.0,
+      "raw_velocity": 0.0,
+      "raw_force": 3.1086244689504383e-15,
+      "raw_energy": 8.881784197001252e-16,
+      "raw_pressure": 3.469446951953614e-18,
+      "same_energy": 8.881784197001252e-16,
+      "same_force": 3.1086244689504383e-15,
+      "same_pressure": 3.469446951953614e-18,
+      "analytic_energy_error": 4.440892098500626e-16,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model3-orthogonal",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": -0.2,
+      "raw_position": 0.0,
+      "raw_velocity": 3.469446951953614e-18,
+      "raw_force": 2.6645352591003757e-15,
+      "raw_energy": 1.7763568394002505e-15,
+      "raw_pressure": 5.204170427930421e-18,
+      "same_energy": 1.7763568394002505e-15,
+      "same_force": 2.6645352591003757e-15,
+      "same_pressure": 5.204170427930421e-18,
+      "analytic_energy_error": 8.881784197001252e-16,
+      "analytic_force_error": 2.220446049250313e-15
+    },
+    {
+      "case": "model3-triclinic",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": -0.2,
+      "raw_position": 4.440892098500626e-16,
+      "raw_velocity": 3.469446951953614e-18,
+      "raw_force": 2.6645352591003757e-15,
+      "raw_energy": 1.7763568394002505e-15,
+      "raw_pressure": 5.204170427930421e-18,
+      "same_energy": 1.7763568394002505e-15,
+      "same_force": 2.6645352591003757e-15,
+      "same_pressure": 5.204170427930421e-18,
+      "analytic_energy_error": 8.881784197001252e-16,
+      "analytic_force_error": 2.220446049250313e-15
+    },
+    {
+      "case": "model3-partial",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": -0.2,
+      "raw_position": 4.440892098500626e-16,
+      "raw_velocity": 3.469446951953614e-18,
+      "raw_force": 2.6645352591003757e-15,
+      "raw_energy": 1.7763568394002505e-15,
+      "raw_pressure": 5.204170427930421e-18,
+      "same_energy": 1.7763568394002505e-15,
+      "same_force": 2.6645352591003757e-15,
+      "same_pressure": 5.204170427930421e-18,
+      "analytic_energy_error": 8.881784197001252e-16,
+      "analytic_force_error": 2.220446049250313e-15
+    },
+    {
+      "case": "model3-open",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": -0.2,
+      "raw_position": 0.0,
+      "raw_velocity": 3.469446951953614e-18,
+      "raw_force": 2.6645352591003757e-15,
+      "raw_energy": 1.7763568394002505e-15,
+      "raw_pressure": 5.204170427930421e-18,
+      "same_energy": 1.7763568394002505e-15,
+      "same_force": 2.6645352591003757e-15,
+      "same_pressure": 5.204170427930421e-18,
+      "analytic_energy_error": 8.881784197001252e-16,
+      "analytic_force_error": 2.220446049250313e-15
+    },
+    {
+      "case": "model4-orthogonal",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 1.6,
+      "raw_position": 0.0,
+      "raw_velocity": 2.7755575615628914e-17,
+      "raw_force": 2.2737367544323206e-13,
+      "raw_energy": 8.881784197001252e-15,
+      "raw_pressure": 3.0531133177191805e-16,
+      "same_energy": 8.881784197001252e-15,
+      "same_force": 2.2737367544323206e-13,
+      "same_pressure": 3.0531133177191805e-16,
+      "analytic_energy_error": 8.881784197001252e-16,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model4-triclinic",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 1.6,
+      "raw_position": 4.440892098500626e-16,
+      "raw_velocity": 3.608224830031759e-16,
+      "raw_force": 9.379164112033322e-13,
+      "raw_energy": 3.907985046680551e-14,
+      "raw_pressure": 1.3600232051658168e-15,
+      "same_energy": 1.2434497875801753e-14,
+      "same_force": 2.5579538487363607e-13,
+      "same_pressure": 3.885780586188048e-16,
+      "analytic_energy_error": 8.881784197001252e-16,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model4-partial",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 1.6,
+      "raw_position": 4.440892098500626e-16,
+      "raw_velocity": 3.608224830031759e-16,
+      "raw_force": 9.379164112033322e-13,
+      "raw_energy": 3.907985046680551e-14,
+      "raw_pressure": 1.3600232051658168e-15,
+      "same_energy": 1.2434497875801753e-14,
+      "same_force": 2.5579538487363607e-13,
+      "same_pressure": 3.885780586188048e-16,
+      "analytic_energy_error": 8.881784197001252e-16,
+      "analytic_force_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "model4-open",
+      "frames": 11,
+      "exact_restart": true,
+      "shift": 1.6,
+      "raw_position": 0.0,
+      "raw_velocity": 2.7755575615628914e-17,
+      "raw_force": 2.2737367544323206e-13,
+      "raw_energy": 8.881784197001252e-15,
+      "raw_pressure": 3.0531133177191805e-16,
+      "same_energy": 8.881784197001252e-15,
+      "same_force": 2.2737367544323206e-13,
+      "same_pressure": 3.0531133177191805e-16,
+      "analytic_energy_error": 8.881784197001252e-16,
+      "analytic_force_error": 1.3322676295501878e-15
+    }
+  ],
+  "energy_refinement": [
+    {
+      "model": 1,
+      "dt": [
+        0.0001,
+        5e-05,
+        2.5e-05
+      ],
+      "duration": 0.002,
+      "max_energy_drifts": [
+        3.213251886791113e-11,
+        8.037126519866433e-12,
+        2.008171406941983e-12
+      ],
+      "refinement_ratios": [
+        3.9980108299259585,
+        4.002211410880141
+      ],
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "model": 2,
+      "dt": [
+        0.0001,
+        5e-05,
+        2.5e-05
+      ],
+      "duration": 0.002,
+      "max_energy_drifts": [
+        6.59321486295994e-11,
+        1.6487700094103275e-11,
+        4.1238124026676815e-12
+      ],
+      "refinement_ratios": [
+        3.998868747811566,
+        3.9981692870988583
+      ],
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "model": 3,
+      "dt": [
+        0.0001,
+        5e-05,
+        2.5e-05
+      ],
+      "duration": 0.002,
+      "max_energy_drifts": [
+        1.170290531149476e-10,
+        2.9253932609663025e-11,
+        7.317701999909332e-12
+      ],
+      "refinement_ratios": [
+        4.000455414882959,
+        3.9976938948901566
+      ],
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "model": 4,
+      "dt": [
+        0.0001,
+        5e-05,
+        2.5e-05
+      ],
+      "duration": 0.002,
+      "max_energy_drifts": [
+        1.5294645034913401e-06,
+        3.823630860821936e-07,
+        9.55905683497349e-08
+      ],
+      "refinement_ratios": [
+        4.000031800042965,
+        4.0000085017096145
+      ],
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    }
+  ],
+  "conventions": "Two typed expanded FENE bonds and a shifted LJ nonbonded model use explicit special_bonds 0 1 1. Positive, negative, zero radial shifts and the formal r-shift<0 branch are compared in orthogonal/triclinic, partial and open cells. An independent signed radial FENE/WCA sum plus the surviving 1-3 LJ pair checks energies and forces. Native evaluation rejects abs(r-shift)>=R0 and differentiates the unclamped energy; source controls stay inside its rlogarg>=.1 conservative domain. Four energy refinements and 24 exact NVE/NVT/NPT continuations exercise the finished model."
+}
