@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, replace
 from math import ceil, floor, isfinite, pi, sqrt
-from numbers import Integral
+from numbers import Integral,Real
 from typing import Protocol, Sequence
 
 from .thermostat import Langevin
@@ -131,6 +131,7 @@ class State:
     semiaxes: tuple[Vector, ...] | None = None
     quaternions: tuple | None = None
     angular_momenta: tuple[Vector, ...] | None = None
+    charge_velocities: tuple = None
 
     def __post_init__(self):
         for name in ("ids", "masses"):
@@ -147,6 +148,11 @@ class State:
         if len(charges) != n or any(isinstance(q, bool) or not isfinite(q) for q in charges):
             raise ValueError("expected one finite charge per particle")
         object.__setattr__(self, "charges", tuple(map(float, charges)))
+        if self.charge_velocities is not None:
+            rates=tuple(self.charge_velocities)
+            if len(rates)!=n or any(isinstance(v,bool) or not isinstance(v,Real) or not isfinite(v) for v in rates):
+                raise ValueError('charge velocities require one finite number per particle')
+            object.__setattr__(self,'charge_velocities',tuple(map(float,rates)))
         if self.semiaxes is None:
             if self.quaternions is not None or self.angular_momenta is not None:
                 raise ValueError('quaternions and angular momenta require ellipsoid semiaxes')
@@ -318,7 +324,7 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
         state = replace(state, charges=provider.equilibrate(state))
         charges = state.charges
     for model in potentials:
-        if getattr(model,'equilibrates_dipoles',False):
+        if getattr(model,'equilibrates_dipoles',False) or getattr(model,'propagates_charges',False):
             model.validate_companions(potentials)
     forces = [[0., 0., 0.] for _ in state.ids]
     torques = [[0.,0.,0.] for _ in state.ids] if state.radii is not None or state.semiaxes is not None else None
@@ -403,6 +409,9 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         raise ValueError("expected a positive finite timestep and nonnegative integer steps")
     potentials = tuple(potentials)
     reflecting = any(getattr(p,'reflects_particles',False) for p in potentials)
+    from .charge_dynamics import charge_propagator
+    charge_motion=charge_propagator(potentials,state)
+    if charge_motion is not None:state=charge_motion.initialize(state)
     if constraints is not None and reflecting:
         raise ValueError('hard reflections do not support RATTLE constraints')
     if constraints is not None:
@@ -451,6 +460,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     if result.contact_history is not None:
         state = replace(state,contact_history=result.contact_history)
     def reported(current, result):
+        if charge_motion is not None and not isfinite(result.energy+current.kinetic_energy+charge_motion.kinetic_energy(current)):
+            raise ValueError('extended charge energy exceeds the finite range')
         if constraints is None or not _report_constraints:
             return result
         _, tally = constraints.forces(current.positions, current.velocities, result.forces,
@@ -464,6 +475,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     yield state, reported(state, result)
     for _ in range(steps):
         previous = state.positions
+        if charge_motion is not None:state=charge_motion.drift(charge_motion.kick(state,dt/2),dt)
         half = _kick(state, result.forces, dt / 2)
         rotation = {}
         if state.semiaxes is not None:
@@ -489,6 +501,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
                     if state.semiaxes is not None else {})
         state = replace(state, velocities=_kick(state, result.forces, dt / 2),
                         angular_velocities=_spin_kick(state,result.torques,dt/2),**rotation)
+        if charge_motion is not None:state=charge_motion.kick(state,dt/2)
         if constraints is not None:
             state = replace(state, velocities=constraints.velocities(state.positions,state.velocities,
                             state.masses,state.cell,dt,state.ids))

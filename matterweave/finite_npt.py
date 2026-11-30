@@ -81,6 +81,9 @@ class _FiniteParticleNPT:
                        **{name:tuple(tuple(l*scale for l in row) for row in getattr(state,name))})
 
     def advance(self,state,result,terms):
+        from .charge_dynamics import charge_propagator
+        charge_motion=charge_propagator(terms,state)
+        if charge_motion is not None:state=charge_motion.drift(charge_motion.kick(state,self.dt/2),self.dt)
         mechanism = self.mechanics
         bath,piston,piston_bath = self._split_rates()
         piston_bath,piston = mechanism._piston_bath(piston_bath,piston)
@@ -129,6 +132,7 @@ class _FiniteParticleNPT:
             angular = np.array(state.angular_velocities)+self.dt/2*np.array(result.torques)/inertia
             rotation = dict(angular_velocities=angular)
         state = replace(state,velocities=v,**rotation)
+        if charge_motion is not None:state=charge_motion.kick(state,self.dt/2)
         piston = self._kick(piston,v,mass,result,state.cell.lengths)
         bath,scale = mechanism._particle_bath(bath,2*state.kinetic_energy)
         state = self._thermalize(state,scale)

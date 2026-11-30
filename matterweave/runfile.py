@@ -59,7 +59,7 @@ def _resolve_files(data, directory=None):
     if isinstance(specs,dict):
         result = {}
         for style,params in specs.items():
-            if isinstance(params,dict) and ('file' in params or style in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization')):
+            if isinstance(params,dict) and ('file' in params or style in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics')):
                 spec = potential_spec(potential_from_spec(dict(params,style=style),base_directory=directory))
                 spec.pop('style')
                 result[style] = spec
@@ -67,7 +67,7 @@ def _resolve_files(data, directory=None):
                 result[style] = params
     elif isinstance(specs,list):
         result = [potential_spec(potential_from_spec(spec,base_directory=directory))
-                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization')) else spec for spec in specs]
+                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics')) else spec for spec in specs]
     else:
         return data
     return dict(data,potentials=result)
@@ -203,7 +203,7 @@ def _parse(data):
     if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("expected a run file with version 1")
     unknown = data.keys() - {"version", "positions", "velocities", "masses", "types", "box",
-                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages", "charges", "tilts", "periodic", "constraints", "radii", "angular_velocities", "semiaxes", "quaternions", "angular_momenta"}
+                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages", "charges", "charge_velocities", "tilts", "periodic", "constraints", "radii", "angular_velocities", "semiaxes", "quaternions", "angular_momenta"}
     if unknown:
         raise ValueError(f"unknown run field {min(unknown)!r}")
     data = _resolve_files(data)
@@ -213,7 +213,7 @@ def _parse(data):
         base = {k: v for k, v in data.items() if k != "stages"}
         from dataclasses import replace
         return replace(_parse(base), protocol=data)
-    for name in ("positions", "velocities", "masses", "types", "box", "dt", "charges", "tilts", "radii", "angular_velocities", "semiaxes", "quaternions", "angular_momenta"):
+    for name in ("positions", "velocities", "masses", "types", "box", "dt", "charges", "charge_velocities", "tilts", "radii", "angular_velocities", "semiaxes", "quaternions", "angular_momenta"):
         if name in data:
             _numbers(data[name], name)
     x = data.get("positions")
@@ -231,7 +231,8 @@ def _parse(data):
     state = State(range(n), masses, x, data.get("velocities", ((0., 0., 0.),) * n), cell,
                   types=data.get("types"), charges=data.get("charges"),radii=data.get('radii'),
                   angular_velocities=data.get('angular_velocities'),semiaxes=data.get('semiaxes'),
-                  quaternions=data.get('quaternions'),angular_momenta=data.get('angular_momenta'))
+                  quaternions=data.get('quaternions'),angular_momenta=data.get('angular_momenta'),
+                  charge_velocities=data.get('charge_velocities'))
     dt, steps = data.get("dt", .002), data.get("steps", 20)
     if type(dt) not in (float, int) or dt <= 0 or type(steps) is not int or steps < 0:
         raise ValueError("dt must be positive and steps must be a nonnegative integer")
@@ -277,7 +278,8 @@ def _parse(data):
         name = params['style']
         for field, value in params.items():
             if ((name == 'comb' and field in ('coulomb_mode','reduced_elements')) or
-                    (name == 'reactive_polarization' and field in ('reactive','total_charge'))):
+                    (name == 'reactive_polarization' and field in ('reactive','total_charge')) or
+                    (name == 'charge_dynamics' and field in ('model','total_charge'))):
                 continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue
@@ -308,6 +310,9 @@ def _parse(data):
     for provider in terms:
         if getattr(provider,'equilibrates_dipoles',False):
             provider.validate_companions(terms)
+    from .charge_dynamics import charge_propagator
+    charge_motion=charge_propagator(terms,state)
+    if charge_motion is not None:state=charge_motion.initialize(state)
     thermostat = None
     if "thermostat" in data:
         spec = data["thermostat"]
@@ -325,6 +330,7 @@ def _parse(data):
         if not isinstance(data["minimize"], dict):
             raise ValueError("minimize must be an object containing convergence and search settings")
         minimization = MinimizationSettings(**data["minimize"])
+        if charge_motion is not None:raise ValueError('extended charge propagation requires dynamics rather than minimization')
     npt = None
     if "npt" in data:
         if not isinstance(data["npt"], dict) or cell is None or thermostat is not None:
@@ -371,7 +377,7 @@ def read_run(path):
             entries = [data.get('system')]+list(entries)
             for entry in entries:
                 if isinstance(entry,dict):
-                    entries.extend(entry[name] for name in ('wall','pair','reactive','polarization','electrostatics')
+                    entries.extend(entry[name] for name in ('wall','pair','reactive','polarization','electrostatics','model')
                         if isinstance(entry.get(name),dict))
                     for name in ('file','parameter_file','control_file','gaussian_file'):
                         if isinstance(entry.get(name),str):

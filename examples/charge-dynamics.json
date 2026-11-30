@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "positions": [[2, 2, 2], [4, 2.1, 2]],
+  "velocities": [[0.01, 0.02, 0.03], [-0.02, 0.01, 0.01]],
+  "types": [1, 2],
+  "masses": [1, 2],
+  "charges": [0.15, -0.15],
+  "charge_velocities": [0.02, -0.02],
+  "box": [8, 9, 10],
+  "potentials": [{"style": "charge_dynamics",
+    "mass_by_type": [[1, 0.3], [2, 0.7]],
+    "model": {"style": "qeq", "coefficients": [[1, -0.4, 3], [2, 0.2, 4]], "cutoff": 3}}],
+  "dt": 0.001,
+  "steps": 100
+}

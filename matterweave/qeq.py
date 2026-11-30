@@ -244,6 +244,16 @@ class ChargeEquilibration:
     def equilibrate(self, state):
         return self.solve(state).charges
 
+    def charge_gradient(self,state,charges=None):
+        rows,_,pairs=self._system(state)
+        q=state.charges if charges is None else tuple(charges)
+        if len(q)!=len(state.ids):raise ValueError('QEq charges must match the particle count')
+        for value in q:_number(value,'QEq charge')
+        gradient=[chi+eta*v for (chi,eta,*_),v in zip(rows,q)]
+        for i,j,delta,value,scale in pairs:
+            gradient[i]+=value*q[j];gradient[j]+=value*q[i]
+        return tuple(gradient)
+
     def evaluate_equilibrated(self, state, *, virial=False):
         rows,_,pairs = self._system(state)
         q = state.charges

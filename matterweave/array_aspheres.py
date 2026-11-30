@@ -18,7 +18,8 @@ from .thermostat import Langevin
 def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers,bonds,angles,
                      dihedrals,start_step,charges,potentials,semiaxes,quaternions,angular_momenta,pressure,
                      restart_forces=None,restart_torques=None,restart_virial=None,restart_energy=None,
-                     nvt=None,npt=None,npt_rates=None,chain_state=None,restart_virial_lower=None,thermostat=None,constraints=None):
+                     nvt=None,npt=None,npt_rates=None,chain_state=None,restart_virial_lower=None,thermostat=None,constraints=None,
+                     charge_velocities=None):
     from .array_md import Frame,RunSettings
 
     if type(workers) is not int or workers < 1 or type(start_step) is not int or start_step < 0:
@@ -44,7 +45,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
     if semiaxes is None:
         raise ValueError('ellipsoid dynamics requires semiaxes')
     for name,values in (('masses',masses),('positions',positions),('velocities',velocities),
-                        ('semiaxes',semiaxes),('quaternions',quaternions),('angular_momenta',angular_momenta)):
+                        ('semiaxes',semiaxes),('quaternions',quaternions),('angular_momenta',angular_momenta),
+                        ('charge_velocities',charge_velocities)):
         if values is not None and np.asarray(values).dtype.kind not in 'fiu':
             raise ValueError(f'ellipsoid {name} requires finite numbers')
     mass = _readonly(masses)
@@ -56,11 +58,14 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         step=start_step,types=types,charges=charges,semiaxes=semiaxes,quaternions=quaternions,
         # Rotation contains scalar sums. Keep the same NumPy momentum
         # arithmetic for default zeros, Python-list input and loaded arrays.
-        angular_momenta=np.zeros((n,3),dtype=float) if angular_momenta is None else np.asarray(angular_momenta,dtype=float))
+        angular_momenta=np.zeros((n,3),dtype=float) if angular_momenta is None else np.asarray(angular_momenta,dtype=float),
+        charge_velocities=charge_velocities)
     if constraints is not None:
         constraints.rows(state.ids)
     potentials = tuple(potentials)
     terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
+    from .charge_dynamics import charge_propagator
+    charge_motion=charge_propagator(terms,state)
     for term in terms:
         potential_spec(term)
     cached = restart_forces,restart_torques,restart_virial,restart_energy
@@ -96,6 +101,10 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         if npt is not None:
             settings = replace(settings,box=_readonly(state.cell.lengths),cell=state.cell)
         extended = ensemble.energy(result.energy+state.kinetic_energy,state.cell.lengths) if ensemble is not None else None
+        charge_kinetic=charge_motion.kinetic_energy(state) if charge_motion is not None else 0.
+        if charge_motion is not None:
+            if extended is not None:extended+=charge_kinetic
+            elif ensemble is None and thermostat is None:extended=result.energy+state.kinetic_energy+charge_kinetic
         if (not isfinite(state.kinetic_energy) or not isfinite(result.energy+state.kinetic_energy)
                 or (extended is not None and not isfinite(extended))):
             raise ValueError('ellipsoid kinetic or extended energy exceeds the finite range')
@@ -107,4 +116,6 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
             torques=_readonly(result.torques),rotational_kinetic_energy=state.rotational_kinetic_energy,
             integration_virial=result.virial,chain_state=ensemble.chain_state if ensemble is not None else None,
             integration_virial_lower=result.virial_lower if result.virial_lower is not None else result.virial[3:],
-            npt_rates=ensemble.rates if npt is not None else None,extended_energy=extended)
+            npt_rates=ensemble.rates if npt is not None else None,extended_energy=extended,
+            charge_velocities=_readonly(state.charge_velocities) if state.charge_velocities is not None else None,
+            charge_kinetic_energy=charge_kinetic)

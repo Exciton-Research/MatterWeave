@@ -71,6 +71,8 @@ class Frame:
     quaternions: np.ndarray | None = None
     angular_momenta: np.ndarray | None = None
     integration_virial_lower: tuple | None = None
+    charge_velocities: object = None
+    charge_kinetic_energy: float = 0.
 
     @property
     def translational_kinetic_energy(self):
@@ -385,7 +387,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 _chain_state=None, charges=None, potentials=(), constraints=None,
                 radii=None, angular_velocities=None, _restart_torques=None,
                 _restart_virial=None, _restart_energy=None,contact_history=(),
-                semiaxes=None,quaternions=None,angular_momenta=None,_restart_virial_lower=None):
+                semiaxes=None,quaternions=None,angular_momenta=None,_restart_virial_lower=None,charge_velocities=None):
     """Yield independent float64 snapshots, including the initial configuration.
 
     Coordinates are unwrapped. Mass can be a scalar or a vector. The backend
@@ -414,7 +416,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             quaternions=quaternions,angular_momenta=angular_momenta,pressure=pressure,
             restart_forces=_restart_forces,restart_torques=_restart_torques,
             restart_virial=_restart_virial,restart_energy=_restart_energy,nvt=nvt,npt=npt,npt_rates=_npt_rates,
-            chain_state=_chain_state,restart_virial_lower=_restart_virial_lower,thermostat=thermostat,constraints=constraints)
+            chain_state=_chain_state,restart_virial_lower=_restart_virial_lower,thermostat=thermostat,constraints=constraints,
+            charge_velocities=charge_velocities)
         return
     if radii is not None or angular_velocities is not None:
         if integrator is not None or extra_potentials:
@@ -426,7 +429,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             angular_velocities=angular_velocities,pressure=pressure,restart_forces=_restart_forces,
             restart_torques=_restart_torques,restart_virial=_restart_virial,restart_energy=_restart_energy,
             contact_history=contact_history,nvt=nvt,thermostat=thermostat,chain_state=_chain_state,
-            npt=npt,npt_rates=_npt_rates,restart_virial_lower=_restart_virial_lower,constraints=constraints)
+            npt=npt,npt_rates=_npt_rates,restart_virial_lower=_restart_virial_lower,constraints=constraints,
+            charge_velocities=charge_velocities)
         return
     if contact_history or any(v is not None for v in (_restart_torques,_restart_virial,_restart_energy)):
         raise ValueError('saved sphere integration values require sphere radii')
@@ -566,6 +570,27 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         native_terms = tuple(p for p in (model, bonds, angles, dihedrals) if p is not None)+potentials
     fast_model = model is not None and not general_cell
     mass = mass.reshape(-1, 1)
+    from .charge_dynamics import charge_propagator
+    charge_motion=charge_propagator(native_terms)
+    charge_rate=None
+    if charge_velocities is not None:
+        values=np.asarray(charge_velocities)
+        if values.shape!=(len(x),) or values.dtype.kind not in 'fiu' or not np.isfinite(values).all():
+            raise ValueError('charge velocities require one finite number per particle')
+        charge_rate=np.array(values,dtype=float,copy=True)
+    if charge_motion is None and charge_rate is not None:
+        raise ValueError('charge velocities require their charge dynamics model')
+    if charge_motion is not None and integrator is not None:
+        raise ValueError('extended charge dynamics requires ordinary nuclear integration')
+    def charge_snapshot(step):
+        return State(range(len(x)),np.broadcast_to(mass[:,0],(len(x),)),x,v,cell if general_cell else Cell(box),step=step,
+            types=types,charges=charge,charge_velocities=charge_rate)
+    def charge_arrays(snapshot):
+        q,rates=np.array(snapshot.charges),np.array(snapshot.charge_velocities)
+        q.flags.writeable=rates.flags.writeable=False
+        return q,rates
+    if charge_motion is not None:
+        charge,charge_rate=charge_arrays(charge_motion.initialize(charge_snapshot(start_step)))
     if thermostat is not None:
         update_bath = _langevin_update(thermostat, mass, len(x), dt)
     if _restart_forces is not None:
@@ -614,6 +639,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         dispatch = executor.map if executor else map
         for step in range(steps + 1):
             previous_positions = x
+            if step and charge_motion is not None:
+                snapshot=charge_motion.drift(charge_motion.kick(charge_snapshot(start_step+step-1),dt/2),dt)
+                charge,charge_rate=charge_arrays(snapshot)
             if step and ensemble is not None:
                 x, v, box = ensemble.advance(x, v, box, forces, mass, kinetic, cell_tally, start_step + step)
                 if not 0 < prod(map(float, box)) < float("inf") or not np.isfinite(x).all():
@@ -776,6 +804,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             elif step:
                 v = v + 0.5 * dt * forces / mass
             constraint_forces = None
+            if step and charge_motion is not None:
+                charge,charge_rate=charge_arrays(charge_motion.kick(charge_snapshot(start_step+step),dt/2))
             constraint_tally = np.zeros(6)
             if constraints is not None:
                 v = constraint_solver.velocities(x,v)
@@ -788,6 +818,10 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 array.flags.writeable = False
             tensor = _from_moments(tally + constraint_tally + _outer_sum(v, mass*v), box) if pressure else None
             extended = ensemble.energy(float(energy+kinetic), box) if ensemble is not None else None
+            charge_kinetic=charge_motion.kinetic_energy(charge_snapshot(start_step+step)) if charge_motion is not None else 0.
+            if charge_motion is not None:
+                if extended is not None:extended+=charge_kinetic
+                elif ensemble is None and thermostat is None:extended=float(energy+kinetic)+charge_kinetic
             if extended is not None and not isfinite(extended):
                 raise ValueError("extended energy exceeds the finite range")
             yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings,
@@ -796,4 +830,5 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                         extended_energy=extended, charges=charge, removed_dof=removed_dof,
                         constraint_forces=constraint_forces,
                         integration_virial=tuple(map(float,tally)) if lower is not None else None,
-                        integration_virial_lower=tuple(map(float,lower)) if lower is not None else None)
+                        integration_virial_lower=tuple(map(float,lower)) if lower is not None else None,
+                        charge_velocities=charge_rate,charge_kinetic_energy=charge_kinetic)

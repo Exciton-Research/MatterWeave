@@ -164,6 +164,10 @@ def save_checkpoint(path, frame: Frame):
             extra_arrays['integration_virial_lower'] = np.asarray(frame.integration_virial_lower)
     if model is not None and model.special_bonds is not None and model.special_bonds.coul != (1.,1.,1.):
         metadata['special_coul'] = model.special_bonds.coul
+    if frame.charge_velocities is not None:
+        metadata.update(charge_dynamics_base_version=metadata['version'],version=26,
+            charge_kinetic_energy=float(frame.charge_kinetic_energy))
+        extra_arrays['charge_velocities']=frame.charge_velocities
     path = Path(path)
     temp = NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
     try:
@@ -185,6 +189,18 @@ def _metadata(archive):
     if not isinstance(metadata, dict):
         raise ValueError("checkpoint metadata must be an object")
     version = metadata.get("version")
+    if type(version) is int and version==26:
+        base=metadata.get('charge_dynamics_base_version')
+        if type(base) is not int or not 14<=base<=25 or 'charge_velocities' not in archive:
+            raise ValueError('extended charge checkpoint requires its base format and charge velocities')
+        kinetic=metadata.get('charge_kinetic_energy')
+        if type(kinetic) not in (int,float) or not isfinite(kinetic) or kinetic<0:
+            raise ValueError('extended charge checkpoint requires finite charge kinetic energy')
+        metadata=dict(metadata,version=base)
+        version=base
+    elif ('charge_dynamics_base_version' in metadata or 'charge_kinetic_energy' in metadata or
+            'charge_velocities' in archive):
+        raise ValueError('charge phase state requires checkpoint version 26')
     if type(version) is not int or not 1 <= version <= 25:
         raise ValueError("unsupported MatterWeave checkpoint version")
     if version in (21,22,23) and metadata.get('particle_kind') != 'ellipsoid':
@@ -234,6 +250,23 @@ def _metadata(archive):
 
 def _validate_frame(frame):
     n = len(frame.positions)
+    from .charge_dynamics import charge_propagator
+    motion=charge_propagator(frame.settings.potentials)
+    if (motion is None)!=(frame.charge_velocities is None):
+        raise ValueError('charge phase state requires its original charge dynamics model')
+    if motion is not None:
+        rates=np.asarray(frame.charge_velocities)
+        if rates.shape!=(n,) or rates.dtype.kind not in 'fiu' or not np.isfinite(rates).all():
+            raise ValueError('charge checkpoint velocities require one finite number per particle')
+        from .induced_dipoles import _state
+        snapshot=_state(frame);initial=motion.initialize(snapshot)
+        if initial.charges!=snapshot.charges or initial.charge_velocities!=snapshot.charge_velocities:
+            raise ValueError('charge phase state must satisfy its charge and velocity constraints')
+        expected=motion.kinetic_energy(snapshot)
+        if not isfinite(frame.charge_kinetic_energy) or frame.charge_kinetic_energy!=expected:
+            raise ValueError('charge kinetic energy must match its saved velocities and fictitious masses')
+    elif frame.charge_kinetic_energy!=0.:
+        raise ValueError('charge kinetic energy requires charge phase state')
     if type(frame.step) is not int or frame.step < 0 or n == 0:
         raise ValueError("checkpoint needs a completed nonnegative step and particles")
     for name in ("positions", "velocities", "forces"):
@@ -457,6 +490,27 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
         terms = metadata.get('potentials', [])
         if not isinstance(terms, list):
             raise ValueError('checkpoint potentials must be a list')
+        native_models=tuple(potential_from_spec(p) for p in terms)
+        from .charge_dynamics import charge_propagator
+        motion=charge_propagator(native_models)
+        has_phase='charge_dynamics_base_version' in metadata
+        if (motion is not None)!=has_phase:
+            raise ValueError('charge phase checkpoint requires its original charge dynamics model')
+        charge_velocity=archive['charge_velocities'] if has_phase else None
+        if has_phase:
+            if (charge_velocity.shape!=(len(archive['positions']),) or charge_velocity.dtype.kind not in 'fiu' or
+                    not np.isfinite(charge_velocity).all()):
+                raise ValueError('saved charge velocities require one finite number per particle')
+            from .core import State
+            phase_cell=cell if isinstance(cell,Cell) else Cell(cell)
+            snapshot=State(range(len(archive['positions'])),np.broadcast_to(archive['masses'],(len(archive['positions']),)),
+                archive['positions'],archive['velocities'],phase_cell,types=archive['types'],charges=archive['charges'],
+                charge_velocities=charge_velocity)
+            initial=motion.initialize(snapshot)
+            if initial.charges!=snapshot.charges or initial.charge_velocities!=snapshot.charge_velocities:
+                raise ValueError('saved charge phase violates its constraints')
+            if motion.kinetic_energy(snapshot)!=metadata['charge_kinetic_energy']:
+                raise ValueError('saved charge kinetic energy does not match its phase state')
         # Particle kind is explicit: later versions can also describe points.
         spheres = version in (17,18,24,25)
         ellipsoids = version in (21,22,23)
@@ -499,6 +553,6 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
                              angular_momenta=archive['angular_momenta'] if ellipsoids else None,
                              contact_history=metadata['contact_history'] if version in (18,24,25) else (),
                              charges=archive['charges'] if version >= 14 else None,
-                             potentials=tuple(potential_from_spec(p) for p in terms),
+                             charge_velocities=charge_velocity,potentials=native_models,
                              constraints=Rattle(**metadata['constraints']) if metadata.get('constraints') else None)
     return frames

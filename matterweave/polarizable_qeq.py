@@ -190,6 +190,14 @@ class PolarizableQEq:
     def space_dipoles(self,state):
         return self.dipole_solution(state).total_space
 
+    def charge_gradient(self,state,charges=None):
+        state=_state(state)
+        if charges is not None:state=replace(state,charges=charges)
+        lookup={row[0]:row[1:] for row in self.coefficients}
+        polar=_charge_potential(state,self.polarization)
+        try:return tuple(lookup[t][0]+lookup[t][1]*q+phi for t,q,phi in zip(state.types,state.charges,polar))
+        except KeyError as exc:raise ValueError('polarizable QEq is missing a particle type') from exc
+
     def evaluate_equilibrated(self,state,*,virial=False):
         lookup = {row[0]:row[1:] for row in self.coefficients}
         atomic = fsum(lookup[t][0]*q+.5*lookup[t][1]*q*q for t,q in zip(state.types,state.charges))

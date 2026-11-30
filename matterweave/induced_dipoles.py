@@ -33,9 +33,11 @@ def _state(value):
         return value
     settings = value.settings
     cell = settings.cell or (Cell(settings.box) if settings.box is not None else None)
-    return State(range(len(value.positions)),settings.masses,value.positions,value.velocities,cell,
+    try:masses=tuple(settings.masses)
+    except TypeError:masses=(float(settings.masses),)*len(value.positions)
+    return State(range(len(value.positions)),masses,value.positions,value.velocities,cell,
         types=value.types,charges=value.charges,semiaxes=value.semiaxes,quaternions=value.quaternions,
-        angular_momenta=value.angular_momenta)
+        angular_momenta=value.angular_momenta,charge_velocities=getattr(value,'charge_velocities',None))
 
 
 @dataclass(frozen=True)
@@ -116,7 +118,8 @@ class InducedDipoles(_VirialPotential):
                                       if state.semiaxes is not None else ((1.,1.,1.),)*len(state.ids)),
             quaternions=(tuple(q if any(axes) else (1.,0.,0.,0.) for q,axes in zip(state.quaternions,state.semiaxes))
                          if state.semiaxes is not None else ((1.,0.,0.,0.),)*len(state.ids)),
-            angular_momenta=(state.angular_momenta if state.semiaxes is not None else ((0.,0.,0.),)*len(state.ids)))
+            angular_momenta=(state.angular_momenta if state.semiaxes is not None else ((0.,0.,0.),)*len(state.ids)),
+            radii=None,angular_velocities=None,contact_history=())
 
     def solve(self,state):
         state = self._oriented(_state(state))

@@ -96,7 +96,8 @@ def _frames(args, run):
         if state.cell is None:
             raise ValueError('the NumPy backend requires a box')
         frames = periodic_md(state.positions, state.velocities, state.cell, **models,
-                             masses=state.masses, types=state.types, charges=state.charges, dt=args.dt, steps=args.steps, workers=args.workers,
+                             masses=state.masses, types=state.types, charges=state.charges,charge_velocities=state.charge_velocities,
+                             dt=args.dt, steps=args.steps, workers=args.workers,
                              radii=state.radii,angular_velocities=state.angular_velocities,
                              semiaxes=state.semiaxes,quaternions=state.quaternions,angular_momenta=state.angular_momenta,
                              thermostat=thermostat, pressure=args.pressure, npt=run.npt if run else None,
@@ -179,11 +180,18 @@ def _write_run(args, run):
     try:
         with ExitStack() as outputs, closing(_frames(args, run)) as frames:
             for offset, (state, forces, potential, box, tensor) in enumerate(frames):
+                extended=getattr(state,'extended_energy',None)
+                if (args.extended_energy and isinstance(state,State) and state.charge_velocities is not None and
+                        run is not None and run.thermostat is None and
+                        not any(getattr(p,'velocity_dependent',False) for p in run.potentials)):
+                    from .charge_dynamics import charge_propagator
+                    motion=charge_propagator(run.potentials,state)
+                    extended=potential+state.kinetic_energy+motion.kinetic_energy(state)
                 if offset == 0:
                     if args.extended_energy and getattr(state, "protocol_state", None) is not None:
                         raise ValueError("--extended-energy applies to a single constant-target NVT or NPT run")
-                    if args.extended_energy and getattr(state, "extended_energy", None) is None:
-                        raise ValueError("--extended-energy requires constant-target NVT or NPT")
+                    if args.extended_energy and extended is None:
+                        raise ValueError("--extended-energy requires constant-target NVT/NPT or extended charge dynamics")
                     if args.dump:
                         if box is None:
                             raise ValueError("--dump requires a periodic box")
@@ -222,7 +230,7 @@ def _write_run(args, run):
                     volume = prod(box)
                     row += f",{volume:.12g},{total_mass/volume:.12g}"
                 if args.extended_energy:
-                    row += f",{state.extended_energy:.12g}"
+                    row += f",{extended:.12g}"
                 if getattr(state, "protocol_state", None) is not None:
                     progress = json.loads(state.protocol_state)
                     name = progress["spec"]["stages"][progress["stage"]]["name"]
@@ -268,7 +276,7 @@ def main():
     parser.add_argument("--body-temperature", action="store_true",
                         help="also report kinetic temperature including extended-particle rotation")
     parser.add_argument("--extended-energy", action="store_true",
-                        help="report the extended energy for constant-target NVT or NPT")
+                        help="report extended energy for constant-target NVT/NPT or charge dynamics")
     parser.add_argument("--side", type=int, help="fluid lattice sites per axis")
     parser.add_argument("--backend", choices=("python", "numpy"))
     parser.add_argument("--workers", type=int, default=1, help="NumPy force worker threads")
