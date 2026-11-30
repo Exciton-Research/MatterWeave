@@ -136,11 +136,12 @@ class CylinderRegion:
 from .region_shapes import ConeRegion,PrismRegion,EllipsoidRegion
 from .region_open import OpenRegion
 from .region_motion import MovingRegion
+from .region_breathing import BreathingRegion
 from .region_boolean import UnionRegion,IntersectionRegion,region_contains
 
 REGIONS = dict(sphere=SphereRegion,plane=PlaneRegion,block=BlockRegion,cylinder=CylinderRegion,
                cone=ConeRegion,prism=PrismRegion,ellipsoid=EllipsoidRegion,open=OpenRegion,moving=MovingRegion,
-               union=UnionRegion,intersect=IntersectionRegion)
+               union=UnionRegion,intersect=IntersectionRegion,breathing=BreathingRegion)
 
 
 def region_spec(region):

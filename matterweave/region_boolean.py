@@ -48,9 +48,11 @@ def region_contains(region,point,*,step=0):
     """Source-style volume membership: side-in boundaries are included."""
     from .region_open import OpenRegion
     from .region_motion import MovingRegion
+    from .region_breathing import BreathingRegion
     point=_vector(point,'region membership point')
     if type(region) is OpenRegion:return region_contains(region.region,point,step=step)
     if type(region) is MovingRegion:return region_contains(region.region,_local(region,point,step)[0],step=step)
+    if type(region) is BreathingRegion:return region_contains(region.at_step(step),point,step=step)
     if isinstance(region,_BooleanRegion):
         values=(region_contains(child,point,step=step) for child in region.regions)
         inside=any(values) if region._operation=='union' else all(values)
@@ -61,7 +63,8 @@ def region_contains(region,point,*,step=0):
 def _complement(region):
     from .region_open import OpenRegion
     from .region_motion import MovingRegion
-    if type(region) in (OpenRegion,MovingRegion):return replace(region,region=_complement(region.region))
+    from .region_breathing import BreathingRegion
+    if type(region) in (OpenRegion,MovingRegion,BreathingRegion):return replace(region,region=_complement(region.region))
     return replace(region,side='out' if region.side=='in' else 'in')
 
 
@@ -114,7 +117,11 @@ def _contact_sites(region,point,*,step=0,velocities=True):
     """Contact events with stable child/face paths; optionally omit velocities."""
     from .region_open import OpenRegion
     from .region_motion import MovingRegion,_multiply
+    from .region_breathing import BreathingRegion
     if isinstance(region,_BooleanRegion):return region._events(point,step,_paths=True,_velocities=velocities)
+    if type(region) is BreathingRegion:
+        events=_contact_sites(region.at_step(step),point,step=step,velocities=False);rate=region.sample(step)[1] if velocities else 0.;sign=-1. if region.side=='in' else 1.
+        return tuple((distance,normal,tuple(sign*rate*n for n in normal) if normal is not None and path==(0,) else (0.,0.,0.),path) for distance,normal,velocity,path in events)
     if type(region) is MovingRegion:
         local,rotation=_local(region,point,step);velocity=region.velocity_per_step(point,step) if velocities else (0.,0.,0.)
         events=[]
@@ -139,7 +146,8 @@ def contact_events(region,point,*,step=0):
 
 def has_motion(region):
     from .region_motion import MovingRegion
-    return type(region) is MovingRegion or (isinstance(region,_BooleanRegion) and any(map(has_motion,region.regions)))
+    from .region_breathing import BreathingRegion
+    return type(region) in (MovingRegion,BreathingRegion) or (isinstance(region,_BooleanRegion) and any(map(has_motion,region.regions)))
 
 
 @dataclass(frozen=True)

@@ -170,7 +170,7 @@ class MDRContact:
         if len(set(walls)) != len(walls):
             raise ValueError('MDR walls must be distinct')
         object.__setattr__(self,'walls',tuple(walls))
-        from .regions import PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion,MovingRegion,region_from_spec
+        from .regions import MovingRegion,BreathingRegion,region_from_spec
         regions=[]
         for region,gamma in self.region_walls:
             if isinstance(region,dict):region=region_from_spec(region)
@@ -181,7 +181,7 @@ class MDRContact:
         object.__setattr__(self,'region_walls',tuple(regions))
         if self.wall_dt is not None:
             _number(self.wall_dt,'MDR wall timestep',positive=True);value=float(self.wall_dt);_number(value,'MDR wall timestep',positive=True);object.__setattr__(self,'wall_dt',value)
-        if any(type(leaf) is MovingRegion for region,gamma in regions for path,leaf in self._region_leaves(region)) and self.wall_dt is None:raise ValueError('moving MDR regions require wall_dt')
+        if any(type(leaf) in (MovingRegion,BreathingRegion) for region,gamma in regions for path,leaf in self._region_leaves(region)) and self.wall_dt is None:raise ValueError('moving MDR regions require wall_dt')
 
         if not all(isfinite(v) and v > 0. for v in (self.modulus,self.shear,self.bulk)):
             raise ValueError('MDR elastic moduli must remain finite and positive')
@@ -196,11 +196,12 @@ class MDRContact:
     def contact_history_size(self):return max(35,19+34*self.wall_count)
     @staticmethod
     def _region_leaves(region,prefix=()):
-        from .regions import PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion,MovingRegion,UnionRegion,IntersectionRegion
+        from .regions import PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion,MovingRegion,BreathingRegion,UnionRegion,IntersectionRegion
         if type(region) in (UnionRegion,IntersectionRegion):
             if region.side!='in':raise ValueError('MDR Boolean regions require the inside operation')
             return tuple(row for i,child in enumerate(region.regions) for row in MDRContact._region_leaves(child,prefix+(i,)))
         base=region.region if type(region) is MovingRegion else region
+        if type(base) is BreathingRegion:base=base.region
         if type(base) not in (PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion):raise ValueError('MDR leaves require supported primitives; move individual Boolean children')
         if type(base) in (BlockRegion,PrismRegion) and base.side!='in':raise ValueError('MDR blocks and prisms require the inside region')
         if type(base) is CylinderRegion and base.side=='out' and (base.lower is not None or base.upper is not None):raise ValueError('MDR outside cylinders must have no end caps')
@@ -208,8 +209,9 @@ class MDRContact:
 
     @staticmethod
     def _region_faces(region):
-        from .regions import CylinderRegion,BlockRegion,PrismRegion,MovingRegion
+        from .regions import CylinderRegion,BlockRegion,PrismRegion,MovingRegion,BreathingRegion
         base=region.region if type(region) is MovingRegion else region
+        if type(base) is BreathingRegion:base=base.region
         if type(base) in (BlockRegion,PrismRegion):return 6
         if type(base) is CylinderRegion and base.side=='in':return 1+int(base.lower is not None)+int(base.upper is not None)
         return 1
@@ -290,8 +292,10 @@ class MDRContact:
 
     def _region_geometry(self,state,region,*,face=0):
         if isinstance(face,tuple):return self._boolean_geometry(state,region,face)
-        from .regions import PlaneRegion,SphereRegion,CylinderRegion,MovingRegion
+        from .regions import PlaneRegion,SphereRegion,CylinderRegion,MovingRegion,BreathingRegion
         moving=type(region) is MovingRegion;base=region.region if moving else region
+        breathing=base if type(base) is BreathingRegion else None
+        if breathing is not None:base=breathing.at_step(state.step)
         from .region_motion import _multiply
         rotation,translation=(region.pose(state.step)[:2] if moving else (((1.,0.,0.),(0.,1.,0.),(0.,0.,1.)),(0.,)*3))
         if state.cell is not None:
@@ -311,6 +315,10 @@ class MDRContact:
             if not angular_speed:
                 try:wall_velocity=tuple(map(float,translation_velocity))
                 except OverflowError as exc:raise ValueError('MDR region velocity exceeds finite range') from exc
+        radial_speed=Fraction(0)
+        if breathing is not None and state.step>0 and face==0:
+            radial_speed=(Fraction(base.radius)-Fraction(breathing.sample(state.step-1)[0]))/Fraction(self.wall_dt)
+            if base.side=='in':radial_speed=-radial_speed
         rows=[]
         for i,point in enumerate(state.positions):
             point=tuple(map(float,point))
@@ -329,9 +337,11 @@ class MDRContact:
                 if denominator<=0.:raise ValueError('curved MDR contact requires a positive effective radius')
                 reff=radius/denominator
                 if not isfinite(reff):raise ValueError('MDR curved effective radius exceeds finite range')
-            if angular_speed:
-                arm=tuple(Fraction(float(x))-Fraction(float(distance))*Fraction(float(n))-Fraction(o)-Fraction(t) for x,n,o,t in zip(point,normal,region.origin,translation));cross=(omega[1]*arm[2]-omega[2]*arm[1],omega[2]*arm[0]-omega[0]*arm[2],omega[0]*arm[1]-omega[1]*arm[0])
-                try:relative=tuple(float(Fraction(float(v))-u-w) for v,u,w in zip(state.velocities[i],translation_velocity,cross))
+            if angular_speed or radial_speed:
+                cross=(Fraction(0),)*3
+                if angular_speed:
+                    arm=tuple(Fraction(float(x))-Fraction(float(distance))*Fraction(float(n))-Fraction(o)-Fraction(t) for x,n,o,t in zip(point,normal,region.origin,translation));cross=(omega[1]*arm[2]-omega[2]*arm[1],omega[2]*arm[0]-omega[0]*arm[2],omega[0]*arm[1]-omega[1]*arm[0])
+                try:relative=tuple(float(Fraction(float(v))-u-w-radial_speed*Fraction(float(n))) for v,u,w,n in zip(state.velocities[i],translation_velocity,cross,normal))
                 except OverflowError as exc:raise ValueError('rotating MDR surface velocity exceeds finite range') from exc
             else:relative=tuple(v-u for v,u in zip(state.velocities[i],wall_velocity))
             spin=tuple(radius*w for w in state.angular_velocities[i])
