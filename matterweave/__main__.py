@@ -129,6 +129,8 @@ def _run(args):
         raise ValueError("--dump-every requires a positive interval and --dump FILE")
     if args.dump_format != 'lammps' and not args.dump:
         raise ValueError('--dump-format requires --dump FILE')
+    if getattr(args,'dump_elements',None) and (not args.dump or args.dump_format not in ('xyz','extxyz')):
+        raise ValueError('--dump-elements requires an xyz or extxyz trajectory')
     if args.workers < 1 or (args.backend == "python" and args.workers != 1):
         raise ValueError("use a positive worker count and --backend numpy for multiple workers")
     if args.checkpoint:
@@ -177,6 +179,7 @@ def _run(args):
 def _write_run(args, run):
     from .trajectory import write_dump_frame
 
+    dump_labels=tuple(enumerate(getattr(args,'dump_elements',None) or (),1))
     last_step = saved_step = None
     dumped_state = None
     try:
@@ -201,9 +204,12 @@ def _write_run(args, run):
                             timestep = 0. if staged else getattr(getattr(state,'settings',None),'dt',args.dt)
                             dump = outputs.enter_context(DCDWriter(args.dump,dt=timestep,interval=args.dump_every or 1))
                             first_dump_step = state.step
+                        elif args.dump_format == 'xyz':
+                            from .xyz_writer import XYZWriter
+                            dump=outputs.enter_context(XYZWriter(args.dump,type_labels=dump_labels))
                         elif args.dump_format == 'extxyz':
                             from .extended_xyz_writer import ExtendedXYZWriter
-                            dump=outputs.enter_context(ExtendedXYZWriter(args.dump))
+                            dump=outputs.enter_context(ExtendedXYZWriter(args.dump,type_elements=dump_labels))
                         elif args.dump_format == 'binary':
                             from .binary_dump_writer import BinaryDumpWriter
                             dump=outputs.enter_context(BinaryDumpWriter(args.dump))
@@ -227,6 +233,8 @@ def _write_run(args, run):
                                   % (args.dump_every or 1) == 0 and
                                   (args.dump_format != 'dcd' or state.step != dumped_state.step))):
                     if args.dump_format == 'dcd':
+                        dump.write(state)
+                    elif args.dump_format == 'xyz':
                         dump.write(state)
                     elif args.dump_format == 'extxyz':
                         dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
@@ -266,9 +274,10 @@ def _write_run(args, run):
                 if args.stop_file and args.stop_file.exists():
                     break
             if last_step is not None:
-                if args.dump and args.dump_format in ('lammps','binary','extxyz') and dumped_state is not state:
+                if args.dump and args.dump_format in ('lammps','binary','extxyz','xyz') and dumped_state is not state:
                     if args.dump_format=='extxyz':dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
                     elif args.dump_format=='binary':dump.write(state,forces=forces,box=box)
+                    elif args.dump_format=='xyz':dump.write(state)
                     else:write_dump_frame(dump, state, forces, box)
                 if args.checkpoint:
                     from .checkpoint import save_checkpoint
@@ -293,7 +302,8 @@ def main():
     parser.add_argument("--stop-file", metavar="FILE", type=Path,
                         help="stop after a completed frame when this file exists")
     parser.add_argument("--dump", metavar="FILE", type=Path, help="create a trajectory")
-    parser.add_argument("--dump-format", choices=('lammps','dcd','binary','extxyz'), default='lammps', help="trajectory format (default lammps)")
+    parser.add_argument("--dump-format", choices=('lammps','dcd','binary','extxyz','xyz'), default='lammps', help="trajectory format (default lammps)")
+    parser.add_argument("--dump-elements", nargs="+", metavar="NAME", help="XYZ/extxyz labels for types 1,2,...")
     parser.add_argument("--dump-every", type=int, metavar="N", help="trajectory interval (default 1)")
     parser.add_argument("--steps", type=int, help="steps to advance (overrides the input file)")
     parser.add_argument("--dt", type=float, help="timestep in reduced units (overrides the input file)")

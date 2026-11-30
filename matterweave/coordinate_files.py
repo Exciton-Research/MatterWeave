@@ -73,46 +73,51 @@ def _assemble(records,mass_by_element,type_by_element,cell,kind,comment='',bonds
                           (0.,0.,0.),kind,symbols,comment,tuple(row[4] for row in records))
 
 
+def _iter_xyz_records(stream):
+    while True:
+        first=next((line for line in stream if line.strip()),None)
+        if first is None:return
+        if not re.fullmatch(r'\s*[0-9]+\s*',first) or int(first)<1:raise ValueError('XYZ frame must start with a positive atom count')
+        count=int(first);comment=next(stream,None)
+        if comment is None:raise ValueError('XYZ frame is missing its comment line')
+        records=[]
+        for i in range(count):
+            line=next(stream,None)
+            if line is None:raise ValueError('XYZ frame ends before its declared atom count')
+            words=line.split()
+            if len(words)!=4:raise ValueError('XYZ atom rows require element, x, y and z only')
+            try:position=tuple(map(float,words[1:]))
+            except ValueError as exc:raise ValueError('XYZ coordinates must be finite numbers') from exc
+            if not all(map(isfinite,position)):raise ValueError('XYZ coordinates must be finite numbers')
+            records.append((i+1,_element(words[0]),position,0.,()))
+        yield records,comment.rstrip('\r\n')
+
+
+def iter_xyz(path,*,mass_by_element,type_by_element=None,cell=None):
+    """Yield strict chemical-symbol XYZ frames with explicit masses and cell.
+
+    Comments remain uninterpreted; velocities and charges start at zero.
+    Numeric/custom source XYZ labels require chemical names before import.
+    """
+    if cell is not None and not isinstance(cell,Cell):raise ValueError('XYZ cell must be a Cell')
+    masses=tuple(_mapping(mass_by_element,'mass_by_element',_mass).items());types=None if type_by_element is None else tuple(_mapping(type_by_element,'type_by_element',particle_type).items())
+    with Path(path).open(encoding='ascii') as stream:
+        for records,comment in _iter_xyz_records(stream):yield _assemble(records,masses,types,cell,'xyz',comment)
+
+
 def read_xyz(path,*,mass_by_element,type_by_element=None,frame=0,cell=None):
-    """Read a zero-based frame of strict symbol/x/y/z XYZ coordinates.
+    """Read a zero-based strict chemical-symbol XYZ frame.
 
     The comment is retained without interpreting extended-XYZ attributes.
     A cell must be supplied explicitly; velocities/charges default to zero.
+    Mass mappings are required only for the selected frame, as before.
     """
-    if type(frame) is not int or frame < 0:
-        raise ValueError('XYZ frame must be a nonnegative integer')
-    if cell is not None and not isinstance(cell,Cell):
-        raise ValueError('XYZ cell must be a Cell')
+    if type(frame) is not int or frame<0:raise ValueError('XYZ frame must be a nonnegative integer')
+    if cell is not None and not isinstance(cell,Cell):raise ValueError('XYZ cell must be a Cell')
     with Path(path).open(encoding='ascii') as stream:
-        current = 0
-        while True:
-            first = next((line for line in stream if line.strip()),None)
-            if first is None:
-                raise ValueError('XYZ file does not contain the selected frame')
-            if not re.fullmatch(r'\s*[0-9]+\s*',first) or int(first) < 1:
-                raise ValueError('XYZ frame must start with a positive atom count')
-            count = int(first)
-            comment = next(stream,None)
-            if comment is None:
-                raise ValueError('XYZ frame is missing its comment line')
-            records = []
-            for i in range(count):
-                line = next(stream,None)
-                if line is None:
-                    raise ValueError('XYZ frame ends before its declared atom count')
-                words = line.split()
-                if len(words) != 4:
-                    raise ValueError('XYZ atom rows require element, x, y and z only')
-                try:
-                    position = tuple(map(float,words[1:]))
-                except ValueError as exc:
-                    raise ValueError('XYZ coordinates must be finite numbers') from exc
-                if not all(map(isfinite,position)):
-                    raise ValueError('XYZ coordinates must be finite numbers')
-                records.append((i+1,_element(words[0]),position,0.,()))
-            if current == frame:
-                return _assemble(records,mass_by_element,type_by_element,cell,'xyz',comment.rstrip('\r\n'))
-            current += 1
+        for index,(records,comment) in enumerate(_iter_xyz_records(stream)):
+            if index==frame:return _assemble(records,mass_by_element,type_by_element,cell,'xyz',comment)
+    raise ValueError('XYZ file does not contain the selected frame')
 
 
 def _crystal(line,periodic):
