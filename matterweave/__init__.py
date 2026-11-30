@@ -392,6 +392,8 @@ from .attraction_field import AttractionField
 __all__ += ["AttractionField"]
 from .core_shell_kinetics import CoreShellKinetics,core_shell_kinetics,core_shell_temperature_rescaling,rescale_core_shell_temperature
 __all__ += ["CoreShellKinetics","core_shell_kinetics","core_shell_temperature_rescaling","rescale_core_shell_temperature"]
+from .heat_flux import HeatFlux,heat_flux
+__all__ += ["HeatFlux","heat_flux"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
