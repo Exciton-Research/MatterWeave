@@ -1,8 +1,9 @@
 """Serial dynamics in consistent reduced units. Positions are unwrapped."""
 
 from dataclasses import dataclass, replace
-from math import ceil, floor, isfinite, pi, sqrt
+from math import ceil, floor, hypot, isfinite, pi, sqrt
 from numbers import Integral,Real
+from sys import float_info
 from typing import Protocol, Sequence
 
 from .thermostat import Langevin
@@ -73,8 +74,13 @@ class Cell:
     def face_heights(self):
         if not any(self.tilts):
             return self.lengths
-        return tuple(2*pi/sqrt(sum(v*v for v in self.reciprocal(axis)))
-                     for axis in ((1,0,0), (0,1,0), (0,0,1)))
+        heights = []
+        for axis in ((1,0,0), (0,1,0), (0,0,1)):
+            reciprocal = self.reciprocal(axis)
+            squared = sum(v*v for v in reciprocal)
+            norm = sqrt(squared) if float_info.min <= squared < float('inf') else hypot(*reciprocal)
+            heights.append(2*pi/norm)
+        return tuple(heights)
 
     def minimum_image(self, delta):
         if not any(self.tilts):
@@ -91,6 +97,11 @@ class Cell:
         nx = round((dx-xy*ny-xz*nz)/lx) if self.periodic[0] else 0
         best = (dx-lx*nx-xy*ny-xz*nz, dy-ly*ny-yz*nz, dz-lz*nz)
         norm = sum(v*v for v in best)
+        if not isfinite(norm) or norm < float_info.min and any(best):
+            scale = max((*self.lengths, *map(abs, self.tilts), *map(abs, delta)))
+            scaled = Cell(tuple(v/scale for v in self.lengths),
+                          tuple(v/scale for v in self.tilts), self.periodic)
+            return tuple(v*scale for v in scaled.minimum_image(tuple(v/scale for v in delta)))
         def candidates(center, length, bound, periodic):
             if not periodic:
                 return (0,)

@@ -308,3 +308,6 @@ __all__ += ['SNAP']
 
 from .ackland import AcklandAnalysis,ackland_analysis
 __all__ += ["AcklandAnalysis","ackland_analysis"]
+
+from .pair_entropy import PairEntropy,pair_entropy
+__all__ += ["PairEntropy","pair_entropy"]
