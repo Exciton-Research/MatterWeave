@@ -163,6 +163,15 @@ class LammpsData:
                 result.append((label,*values[:4],int(values[4]) if len(values)==5 else 1))
             elif style == 'fene/expand' and kind == 'Bonds' and len(values) == 5:
                 result.append((label,*values))
+            elif kind=='Bonds' and style in ('fene/nm','nonlinear','harmonic/shift','harmonic/shift/cut','gaussian'):
+                if style=='gaussian':
+                    if len(values)<2 or values[1]!=int(values[1]) or values[1]<1 or len(values)!=2+3*int(values[1]):
+                        raise ValueError('Gaussian bonds require thermal energy, a positive count and that many component triples')
+                    result.append((label,values[0],tuple(tuple(values[i:i+3]) for i in range(2,len(values),3))))
+                else:
+                    count=6 if style=='fene/nm' else 3
+                    if len(values)!=count:raise ValueError('invalid '+style+' bond coefficient count')
+                    result.append((label,*values))
             elif style == 'harmonic' and kind == 'Dihedrals' and len(values) == 3:
                 k,sign,n = values
                 if sign not in (-1.,1.) or n != int(n):

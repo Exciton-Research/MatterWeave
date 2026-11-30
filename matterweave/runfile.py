@@ -105,6 +105,8 @@ def _resolve_system(data,directory):
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
                'expanded_fene_bonds':'Bonds',
+               'fene_nm_bonds':'Bonds','nonlinear_bonds':'Bonds','shifted_harmonic_bonds':'Bonds',
+               'cut_shifted_harmonic_bonds':'Bonds','gaussian_bonds':'Bonds',
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
@@ -175,7 +177,9 @@ def _resolve_system(data,directory):
             dihedral_styles={'multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
                 'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
                 'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp'}
-            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles
+            bond_styles={'fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
+                'shifted_harmonic_bonds':'harmonic/shift','cut_shifted_harmonic_bonds':'harmonic/shift/cut','gaussian_bonds':'gaussian'}
+            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles or style in bond_styles
             params[field] = tuple((row[1],row[0],row[2]) for row in rows) if style=='tip4p_charges' else rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
@@ -187,6 +191,8 @@ def _resolve_system(data,directory):
                     raise ValueError('imported improper coefficient style must match the selected potential')
                 if style in dihedral_styles and coefficient_style!=dihedral_styles[style]:
                     raise ValueError('imported dihedral coefficient style must match the selected potential')
+                if style in bond_styles and coefficient_style!=bond_styles[style]:
+                    raise ValueError('imported bond coefficient style must match the selected potential')
                 if style == 'expanded_fene_bonds' and coefficient_style != 'fene/expand':
                     raise ValueError('expanded FENE import requires fene/expand coefficients')
                 if style.startswith(('class2_','class2xe_')):

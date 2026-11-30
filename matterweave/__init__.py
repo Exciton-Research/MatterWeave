@@ -46,6 +46,7 @@ from .extended_xyz import ExtendedXYZData,iter_extxyz,read_extxyz
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
+from .bond_extensions import GeneralizedFENEBonds,NonlinearBonds,ShiftedHarmonicBonds,CutShiftedHarmonicBonds,GaussianBonds
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
@@ -153,6 +154,7 @@ __all__ += ['ExtendedXYZData','iter_extxyz','read_extxyz']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']
+__all__ += ['GeneralizedFENEBonds','NonlinearBonds','ShiftedHarmonicBonds','CutShiftedHarmonicBonds','GaussianBonds']
 __all__ += ['Colloid']
 __all__ += ['YukawaColloid']
 __all__ += ['BornMayerHuggins','RadialMixture']
