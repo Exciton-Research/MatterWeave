@@ -1,0 +1,4471 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_shape_contact_initialization": "zero-angle rotation supplies source shape contact coordinates",
+  "source_controls": [
+    {
+      "case": "sphere-in-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.88418203051333e-15,
+        "force": 2.213784711102562e-12,
+        "angular_velocity": 0.0,
+        "torque": 1.124100812432971e-14,
+        "radius": 0.0,
+        "pressure": 2.7647155398380363e-18,
+        "particle_properties": 5.465246311064931e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1730365725770575e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.8833827526759706e-15,
+        "force": 2.212896532682862e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 9.041378756791119e-15,
+        "radius": 0.0,
+        "pressure": 3.2526065174565133e-18,
+        "particle_properties": 8.180955912706622e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1742528467695301e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-15,
+        "force": 2.225775119768514e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 8.534839501805891e-15,
+        "radius": 0.0,
+        "pressure": 2.8731357570865868e-18,
+        "particle_properties": 5.467848396278896e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1730370090612396e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.218048215738236e-15,
+        "force": 2.2104540420286867e-12,
+        "angular_velocity": 2.220446049250313e-16,
+        "torque": 1.3527373665667142e-14,
+        "radius": 0.0,
+        "pressure": 2.4665599424045226e-18,
+        "particle_properties": 8.132383655379272e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1742532631697777e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.996003610813204e-16,
+        "force": 3.324285291483875e-13,
+        "angular_velocity": 2.275957200481571e-15,
+        "torque": 6.501049698570682e-14,
+        "radius": 0.0,
+        "pressure": 2.439454888092385e-19,
+        "particle_properties": 8.182690636182599e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.202534695232682e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.43689570931383e-16,
+        "force": 3.29625216011209e-13,
+        "angular_velocity": 2.6645352591003757e-15,
+        "torque": 6.447620215510597e-14,
+        "radius": 0.0,
+        "pressure": 4.743384504624082e-19,
+        "particle_properties": 5.4539706084710815e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.2027374031831073e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 3.3084646133829665e-13,
+        "angular_velocity": 5.551115123125783e-17,
+        "torque": 1.0061396160665481e-16,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-19,
+        "particle_properties": 5.467848396278896e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.2025350749622632e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-16,
+        "force": 3.306799278846029e-13,
+        "angular_velocity": 2.7755575615628914e-17,
+        "torque": 1.6306400674181987e-16,
+        "radius": 0.0,
+        "pressure": 2.168404344971009e-19,
+        "particle_properties": 8.196568423990414e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.2027377698897723e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.8318679906315083e-15,
+        "force": 1.9886314817085804e-12,
+        "angular_velocity": 4.107825191113079e-15,
+        "torque": 1.573463581650003e-13,
+        "radius": 0.0,
+        "pressure": 8.673617379884035e-19,
+        "particle_properties": 7.741030039198904e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.7356076369101636e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.2281842209915794e-15,
+        "force": 1.9610979506978765e-12,
+        "angular_velocity": 4.6074255521944e-15,
+        "torque": 1.684099908139114e-13,
+        "radius": 0.0,
+        "pressure": 3.9302328752599536e-19,
+        "particle_properties": 4.0273340218277554e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.738631620551434e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.326672684688674e-16,
+        "force": 1.9615420399077266e-12,
+        "angular_velocity": 2.9976021664879227e-15,
+        "torque": 1.0557093393925854e-13,
+        "radius": 0.0,
+        "pressure": 3.7947076036992655e-19,
+        "particle_properties": 7.477352070850429e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.7356078003571973e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3808398868775384e-15,
+        "force": 1.942446203884174e-12,
+        "angular_velocity": 5.551115123125783e-15,
+        "torque": 2.1553939189011828e-13,
+        "radius": 0.0,
+        "pressure": 3.6591823321385775e-19,
+        "particle_properties": 7.718825578706401e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.7386317819667596e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-16,
+        "force": 3.2518432391270835e-13,
+        "angular_velocity": 3.3306690738754696e-16,
+        "torque": 3.087460842543521e-14,
+        "radius": 0.0,
+        "pressure": 2.0328790734103208e-19,
+        "particle_properties": 4.0120684552391594e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.808665103120166e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.771561172376096e-16,
+        "force": 3.252398350639396e-13,
+        "angular_velocity": 2.220446049250313e-16,
+        "torque": 4.434994038682305e-14,
+        "radius": 0.0,
+        "pressure": 3.9302328752599536e-19,
+        "particle_properties": 7.704947790898586e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.8106599014688918e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.220446049250313e-16,
+        "force": 3.3045788327967784e-13,
+        "angular_velocity": 5.551115123125783e-17,
+        "torque": 4.0502757397975486e-14,
+        "radius": 0.0,
+        "pressure": 1.2197274440461925e-19,
+        "particle_properties": 6.922240558537851e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.8086658360783048e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.7755575615628914e-16,
+        "force": 3.1941116418465754e-13,
+        "angular_velocity": 8.881784197001252e-16,
+        "torque": 3.059228217971999e-14,
+        "radius": 0.0,
+        "pressure": 1.3552527156068805e-19,
+        "particle_properties": 4.1272540940440194e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.81066061077928e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-15,
+        "force": 2.255085007618618e-12,
+        "angular_velocity": 0.0,
+        "torque": 3.2127078775090467e-15,
+        "radius": 0.0,
+        "pressure": 3.0086610286472748e-18,
+        "particle_properties": 5.4452969910911975e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.3554192457410075e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.88418203051333e-15,
+        "force": 2.2390977960640157e-12,
+        "angular_velocity": 5.551115123125783e-17,
+        "torque": 8.115036420619504e-15,
+        "radius": 0.0,
+        "pressure": 2.913793338554793e-18,
+        "particle_properties": 5.4713178432308496e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.3568139965447479e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.218048215738236e-15,
+        "force": 2.2506441155201173e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 7.181755190543981e-15,
+        "radius": 0.0,
+        "pressure": 2.574980159653073e-18,
+        "particle_properties": 8.186160083134553e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.355419869575325e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.995204332975845e-15,
+        "force": 2.2384316622492406e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 5.943162628696541e-15,
+        "radius": 0.0,
+        "pressure": 2.9680034471790684e-18,
+        "particle_properties": 5.469583119754873e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.356814595432354e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.43689570931383e-16,
+        "force": 3.3345548544616577e-13,
+        "angular_velocity": 1.4988010832439613e-15,
+        "torque": 5.0959236830294685e-14,
+        "radius": 0.0,
+        "pressure": 4.607859233063394e-19,
+        "particle_properties": 8.194833700514437e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.3896891091325081e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.992007221626409e-16,
+        "force": 3.331779296900095e-13,
+        "angular_velocity": 8.743006318923108e-16,
+        "torque": 5.0959236830294685e-14,
+        "radius": 0.0,
+        "pressure": 5.149960319306146e-19,
+        "particle_properties": 5.4713178432308496e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.3899166037667499e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3322676295501878e-15,
+        "force": 3.3029134982598407e-13,
+        "angular_velocity": 0.0,
+        "torque": 6.938893903907228e-17,
+        "radius": 0.0,
+        "pressure": 6.911788849595091e-19,
+        "particle_properties": 5.3915205633359164e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.3896897244847217e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0547118733938987e-15,
+        "force": 3.2804314820111813e-13,
+        "angular_velocity": 0.0,
+        "torque": 7.45931094670027e-17,
+        "radius": 0.0,
+        "pressure": 5.421010862427522e-19,
+        "particle_properties": 5.4626442258509655e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.3899171971476498e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1657341758564144e-15,
+        "force": 1.9908519277578307e-12,
+        "angular_velocity": 2.220446049250313e-15,
+        "torque": 1.3503087537003466e-13,
+        "radius": 0.0,
+        "pressure": 5.692061405548898e-19,
+        "particle_properties": 3.727573805178963e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.9541861437599728e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.078998002057574e-15,
+        "force": 1.956212969389526e-12,
+        "angular_velocity": 5.828670879282072e-15,
+        "torque": 1.5238244693849268e-13,
+        "radius": 0.0,
+        "pressure": 4.0657581468206416e-19,
+        "particle_properties": 4.4103609653234344e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.9573174954157224e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 8.881784197001252e-16,
+        "velocity": 1.7208456881689926e-15,
+        "force": 4.931111075023864e-12,
+        "angular_velocity": 1.6653345369377348e-15,
+        "torque": 5.040932948841004e-13,
+        "radius": 0.0,
+        "pressure": 8.673617379884035e-19,
+        "particle_properties": 5.3165805091737184e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.9541863966909823e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1275702593849246e-15,
+        "force": 1.9615420399077266e-12,
+        "angular_velocity": 5.384581669432009e-15,
+        "torque": 1.822981869625817e-13,
+        "radius": 0.0,
+        "pressure": 4.607859233063394e-19,
+        "particle_properties": 4.141131881851834e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.9573177456155832e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3306690738754696e-16,
+        "force": 3.1907809727727e-13,
+        "angular_velocity": 2.498001805406602e-16,
+        "torque": 4.054829388921988e-14,
+        "radius": 0.0,
+        "pressure": 1.8973538018496328e-19,
+        "particle_properties": 7.899236820207989e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.0181616410042125e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 3.218536548388329e-13,
+        "angular_velocity": 5.551115123125783e-16,
+        "torque": 2.469899285095778e-14,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-19,
+        "particle_properties": 4.3326453535996734e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.019790765028784e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.220446049250313e-16,
+        "force": 3.250177904590146e-13,
+        "angular_velocity": 1.6653345369377348e-16,
+        "torque": 3.2552953388442774e-14,
+        "radius": 0.0,
+        "pressure": 1.2197274440461925e-19,
+        "particle_properties": 4.1494585545365226e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.01816266313104e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3306690738754696e-16,
+        "force": 3.194666753358888e-13,
+        "angular_velocity": 2.220446049250313e-16,
+        "torque": 2.788741459980315e-14,
+        "radius": 0.0,
+        "pressure": 1.7618285302889447e-19,
+        "particle_properties": 7.840950111415168e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.019791755747402e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-15,
+        "force": 2.2815083156046967e-12,
+        "angular_velocity": 5.551115123125783e-17,
+        "torque": 2.1772514346984906e-14,
+        "radius": 0.0,
+        "pressure": 2.859583229930518e-18,
+        "particle_properties": 5.472185204968838e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.5504844787517236e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.5503158452884236e-15,
+        "force": 2.262412479581144e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 2.2374463393148858e-14,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-18,
+        "particle_properties": 5.4262150328554526e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.5520732743579124e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.440092820663267e-15,
+        "force": 2.275513111271721e-12,
+        "angular_velocity": 2.220446049250313e-16,
+        "torque": 2.1782922687840767e-14,
+        "radius": 0.0,
+        "pressure": 2.8053731213062427e-18,
+        "particle_properties": 8.049116928532385e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.550484723822354e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.440092820663267e-15,
+        "force": 2.2659651932599445e-12,
+        "angular_velocity": 1.6653345369377348e-16,
+        "torque": 2.1788126858268697e-14,
+        "radius": 0.0,
+        "pressure": 2.8189256484623115e-18,
+        "particle_properties": 8.204374679632309e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.5520735086149706e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3322676295501878e-15,
+        "force": 3.3517633113433476e-13,
+        "angular_velocity": 0.0,
+        "torque": 8.326672684688674e-17,
+        "radius": 0.0,
+        "pressure": 7.182839392716467e-19,
+        "particle_properties": 5.39499001028787e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.5896651999303124e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1102230246251565e-15,
+        "force": 3.306799278846029e-13,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 7.563394355258879e-16,
+        "radius": 0.0,
+        "pressure": 6.098637220230962e-19,
+        "particle_properties": 5.421010862427522e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.5899231723848217e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-15,
+        "force": 3.3045788327967784e-13,
+        "angular_velocity": 0.0,
+        "torque": 6.071532165918825e-17,
+        "radius": 0.0,
+        "pressure": 7.453889935837843e-19,
+        "particle_properties": 5.460909502374989e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.589665461498857e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0547118733938987e-15,
+        "force": 3.305133944309091e-13,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 2.8746265350737543e-16,
+        "radius": 0.0,
+        "pressure": 5.692061405548898e-19,
+        "particle_properties": 5.43315392675936e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.58992342207398e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.394717674685353e-15,
+        "force": 2.0112800314109336e-12,
+        "angular_velocity": 8.881784197001252e-15,
+        "torque": 2.563470269389967e-13,
+        "radius": 0.0,
+        "pressure": 4.87890977618477e-19,
+        "particle_properties": 7.963074644123935e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1940408083787055e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.700029006457271e-15,
+        "force": 1.98596694644948e-12,
+        "angular_velocity": 8.493206138382448e-15,
+        "torque": 1.9564471570587827e-13,
+        "radius": 0.0,
+        "pressure": 5.55653613398821e-19,
+        "particle_properties": 4.6313647361628796e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1973790036877716e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.2975731600306517e-15,
+        "force": 2.0015100687942322e-12,
+        "angular_velocity": 8.493206138382448e-15,
+        "torque": 2.468684978662594e-13,
+        "radius": 0.0,
+        "pressure": 5.55653613398821e-19,
+        "particle_properties": 4.05092626110104e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1940409148824003e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6445178552260131e-15,
+        "force": 1.9833024111903796e-12,
+        "angular_velocity": 8.215650382226158e-15,
+        "torque": 2.410138061348377e-13,
+        "radius": 0.0,
+        "pressure": 5.014435047745458e-19,
+        "particle_properties": 4.2243986086987206e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1973791096696615e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.43689570931383e-16,
+        "force": 3.247402347028583e-13,
+        "angular_velocity": 9.71445146547012e-16,
+        "torque": 4.008078591244413e-14,
+        "radius": 0.0,
+        "pressure": 5.014435047745458e-19,
+        "particle_properties": 4.2049697057677804e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.247242504427316e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-16,
+        "force": 3.191891195797325e-13,
+        "angular_velocity": 1.0824674490095276e-15,
+        "torque": 3.9196076939695956e-14,
+        "radius": 0.0,
+        "pressure": 2.303929616531697e-19,
+        "particle_properties": 7.782663402622347e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.248651413172542e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-16,
+        "force": 3.275157922644212e-13,
+        "angular_velocity": 4.996003610813204e-16,
+        "torque": 3.083124033853579e-14,
+        "radius": 0.0,
+        "pressure": 2.439454888092385e-19,
+        "particle_properties": 4.388156504830931e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.2472429164421825e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 3.1941116418465754e-13,
+        "angular_velocity": 3.608224830031759e-16,
+        "torque": 3.1303085124001484e-14,
+        "radius": 0.0,
+        "pressure": 3.5236570605778894e-19,
+        "particle_properties": 4.207745263329343e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.2486518164499536e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.329070518200751e-15,
+        "force": 2.2217783168798633e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 8.902600878712974e-15,
+        "radius": 0.0,
+        "pressure": 2.520770051028798e-18,
+        "particle_properties": 8.167078124898808e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.17284047503885e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.662137425588298e-15,
+        "force": 2.2095658636089865e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 2.192690473634684e-15,
+        "radius": 0.0,
+        "pressure": 2.6698478497455547e-18,
+        "particle_properties": 5.30825383648903e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1740566447815404e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.773159728050814e-15,
+        "force": 2.226663298188214e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 5.10702591327572e-15,
+        "radius": 0.0,
+        "pressure": 2.72405795836983e-18,
+        "particle_properties": 5.429684479807406e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1728411295486296e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.440092820663267e-15,
+        "force": 2.2095658636089865e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 5.738465258531278e-15,
+        "radius": 0.0,
+        "pressure": 2.588532686809142e-18,
+        "particle_properties": 5.464378949326942e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.174057269248685e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-16,
+        "force": 3.382849556032852e-13,
+        "angular_velocity": 1.9984014443252818e-15,
+        "torque": 6.619704784327496e-14,
+        "radius": 1.1102230246251565e-16,
+        "pressure": 2.846030702774449e-19,
+        "particle_properties": 7.466249840604178e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.2023349245326997e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.881784197001252e-16,
+        "force": 3.309019724895279e-13,
+        "angular_velocity": 1.1657341758564144e-15,
+        "torque": 6.485090242591696e-14,
+        "radius": 0.0,
+        "pressure": 4.472333961502706e-19,
+        "particle_properties": 5.415806691999592e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.2025376256774578e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 3.306799278846029e-13,
+        "angular_velocity": 0.0,
+        "torque": 1.0061396160665481e-16,
+        "radius": 0.0,
+        "pressure": 3.1170812458958252e-19,
+        "particle_properties": 5.4713178432308496e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.202335485672723e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.996003610813204e-16,
+        "force": 3.300415496454434e-13,
+        "angular_velocity": 0.0,
+        "torque": 1.249000902703301e-16,
+        "radius": 0.0,
+        "pressure": 2.439454888092385e-19,
+        "particle_properties": 5.398459457239824e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.2025381678215652e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.216449660063518e-16,
+        "force": 1.937117133365973e-12,
+        "angular_velocity": 3.6637359812630166e-15,
+        "torque": 1.5673573550145647e-13,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-19,
+        "particle_properties": 3.860800568133982e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.735485937581771e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1310397063368782e-15,
+        "force": 1.943334382303874e-12,
+        "angular_velocity": 5.218048215738236e-15,
+        "torque": 1.691194927155859e-13,
+        "radius": 0.0,
+        "pressure": 4.87890977618477e-19,
+        "particle_properties": 4.116151863797768e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.7385099859823505e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.43689570931383e-16,
+        "force": 1.9682033780554775e-12,
+        "angular_velocity": 3.219646771412954e-15,
+        "torque": 1.2995854392627848e-13,
+        "radius": 0.0,
+        "pressure": 4.607859233063394e-19,
+        "particle_properties": 4.0217829067046296e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.7354861814422584e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.519617764955683e-15,
+        "force": 1.9593215938584763e-12,
+        "angular_velocity": 6.5503158452884236e-15,
+        "torque": 2.3155435902033616e-13,
+        "radius": 0.0,
+        "pressure": 4.0657581468206416e-19,
+        "particle_properties": 4.032885136950881e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.7385102268341335e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-16,
+        "force": 3.2218672174622043e-13,
+        "angular_velocity": 3.3306690738754696e-16,
+        "torque": 3.76144428104741e-14,
+        "radius": 0.0,
+        "pressure": 2.981555974335137e-19,
+        "particle_properties": 4.2521541843143495e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.8082759561943718e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.7755575615628914e-16,
+        "force": 3.2490676815655206e-13,
+        "angular_velocity": 6.661338147750939e-16,
+        "torque": 3.956210359312706e-14,
+        "radius": 0.0,
+        "pressure": 1.4907779871675686e-19,
+        "particle_properties": 4.1300296516055823e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.8102712222356487e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-16,
+        "force": 3.251288127614771e-13,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 3.817649321669059e-14,
+        "radius": 0.0,
+        "pressure": 2.846030702774449e-19,
+        "particle_properties": 4.063416270128073e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.808277038584105e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.881784197001252e-16,
+        "force": 3.1941116418465754e-13,
+        "angular_velocity": 4.440892098500626e-16,
+        "torque": 3.0603557882313837e-14,
+        "radius": 0.0,
+        "pressure": 4.2012834183813297e-19,
+        "particle_properties": 4.113376306236205e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.8102722701640594e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.218048215738236e-15,
+        "force": 2.133626608724626e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 2.1115054149589696e-14,
+        "radius": 0.0,
+        "pressure": 2.2090619264392153e-18,
+        "particle_properties": 1.095824819774549e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.0495854482821585e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.773159728050814e-15,
+        "force": 2.104205698572059e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 1.2830014828324465e-14,
+        "radius": 0.0,
+        "pressure": 2.4530074152484538e-18,
+        "particle_properties": 1.0933094707343827e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.057132701993041e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.662137425588298e-15,
+        "force": 2.1331825195147758e-12,
+        "angular_velocity": 5.551115123125783e-17,
+        "torque": 1.116468029138673e-14,
+        "radius": 0.0,
+        "pressure": 2.3987973066241786e-18,
+        "particle_properties": 1.0916614834322047e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.0495835432504705e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.329070518200751e-15,
+        "force": 2.1062041000163845e-12,
+        "angular_velocity": 0.0,
+        "torque": 1.5890067039947553e-14,
+        "radius": 0.0,
+        "pressure": 2.2768245622195593e-18,
+        "particle_properties": 1.0933094707343827e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.0571308834477264e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.4988010832439613e-15,
+        "force": 3.304023721284466e-13,
+        "angular_velocity": 1.6653345369377348e-15,
+        "torque": 5.4414805994440485e-14,
+        "radius": 0.0,
+        "pressure": 6.369687763352339e-19,
+        "particle_properties": 1.0922686366487966e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.227153447031398e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-16,
+        "force": 3.310129947919904e-13,
+        "angular_velocity": 1.887379141862766e-15,
+        "torque": 5.460215612984598e-14,
+        "radius": 0.0,
+        "pressure": 2.0328790734103208e-19,
+        "particle_properties": 1.066507993030541e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.228468087094875e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-16,
+        "force": 3.2904234892328077e-13,
+        "angular_velocity": 0.0,
+        "torque": 1.3010426069826053e-16,
+        "radius": 0.0,
+        "pressure": 2.710505431213761e-19,
+        "particle_properties": 1.6432168126190305e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.227152084343658e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.2212453270876722e-15,
+        "force": 3.289590821964339e-13,
+        "angular_velocity": 2.7755575615628914e-17,
+        "torque": 1.214306433183765e-16,
+        "radius": 0.0,
+        "pressure": 5.285485590866834e-19,
+        "particle_properties": 1.6361911825413245e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.228466763153918e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-16,
+        "force": 1.704969498916853e-12,
+        "angular_velocity": 1.2490009027033011e-15,
+        "torque": 1.5322465518607942e-13,
+        "radius": 0.0,
+        "pressure": 2.574980159653073e-19,
+        "particle_properties": 6.092348847630547e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 3.9074207487388435e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-16,
+        "force": 1.7492673975993966e-12,
+        "angular_velocity": 7.494005416219807e-16,
+        "torque": 1.512956426807932e-13,
+        "radius": 0.0,
+        "pressure": 2.710505431213761e-19,
+        "particle_properties": 7.233536686301889e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 3.912332859790091e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.43689570931383e-16,
+        "force": 2.183808689437683e-12,
+        "angular_velocity": 4.440892098500626e-16,
+        "torque": 1.5338424974586928e-13,
+        "radius": 0.0,
+        "pressure": 4.0657581468206416e-19,
+        "particle_properties": 6.197820034969936e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 3.907420725757227e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.996003610813204e-16,
+        "force": 1.7456036616181336e-12,
+        "angular_velocity": 9.71445146547012e-16,
+        "torque": 1.523364767663793e-13,
+        "radius": 0.0,
+        "pressure": 2.168404344971009e-19,
+        "particle_properties": 7.116529587847253e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 3.912332838695853e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1102230246251565e-16,
+        "force": 2.9196089990080054e-13,
+        "angular_velocity": 2.7755575615628914e-16,
+        "torque": 3.7893299609237374e-14,
+        "radius": 0.0,
+        "pressure": 6.776263578034403e-20,
+        "particle_properties": 7.553679903793409e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 3.9503152485798054e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-16,
+        "force": 3.050025509931942e-13,
+        "angular_velocity": 2.220446049250313e-16,
+        "torque": 5.031934070809374e-14,
+        "radius": 0.0,
+        "pressure": 2.0328790734103208e-19,
+        "particle_properties": 1.3522516439934407e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 3.951232470988941e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.7755575615628914e-16,
+        "force": 3.745233290164407e-13,
+        "angular_velocity": 1.6375789613221059e-15,
+        "torque": 7.008889996162893e-14,
+        "radius": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "particle_properties": 1.31714084083967e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 3.95031522471001e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-16,
+        "force": 3.001765502830267e-13,
+        "angular_velocity": 9.43689570931383e-16,
+        "torque": 4.4152181910561694e-14,
+        "radius": 0.0,
+        "pressure": 2.574980159653073e-19,
+        "particle_properties": 7.155387393709134e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 3.951232449339592e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.773159728050814e-15,
+        "force": 2.1013191187080338e-12,
+        "angular_velocity": 2.220446049250313e-16,
+        "torque": 4.6237319528685816e-14,
+        "radius": 0.0,
+        "pressure": 2.3310346708438345e-18,
+        "particle_properties": 2.166669621495032e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 5.7545604530417904e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.6074255521944e-15,
+        "force": 2.065236870407716e-12,
+        "angular_velocity": 5.551115123125783e-16,
+        "torque": 4.706651735020273e-14,
+        "radius": 0.0,
+        "pressure": 1.870248747537495e-18,
+        "particle_properties": 2.366162821232365e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 5.760833724388625e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.10702591327572e-15,
+        "force": 2.0876633755051444e-12,
+        "angular_velocity": 6.661338147750939e-16,
+        "torque": 4.625119731649363e-14,
+        "radius": 0.0,
+        "pressure": 2.0599841277224584e-18,
+        "particle_properties": 1.8209487737119723e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 5.754560252202445e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.218048215738236e-15,
+        "force": 2.0584645099575027e-12,
+        "angular_velocity": 4.440892098500626e-16,
+        "torque": 4.618527782440651e-14,
+        "radius": 0.0,
+        "pressure": 2.1141942363467336e-18,
+        "particle_properties": 2.1760371282653068e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 5.76083353220902e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 2.0723284199775094e-12,
+        "angular_velocity": 2.0539125955565396e-15,
+        "torque": 6.762645998747985e-14,
+        "radius": 0.0,
+        "pressure": 2.981555974335137e-19,
+        "particle_properties": 1.8212738175232834e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 5.900090816024495e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.326672684688674e-16,
+        "force": 3.4852676300545227e-13,
+        "angular_velocity": 2.1649348980190553e-15,
+        "torque": 6.938893903907228e-14,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-19,
+        "particle_properties": 1.7569279364693102e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 5.901202274616324e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-16,
+        "force": 3.3256730702646564e-13,
+        "angular_velocity": 0.0,
+        "torque": 3.122502256758253e-16,
+        "radius": 0.0,
+        "pressure": 2.574980159653073e-19,
+        "particle_properties": 2.120525977034049e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 5.9000906610373605e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.992007221626409e-16,
+        "force": 3.4094949086238557e-13,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 4.524646716325131e-16,
+        "radius": 0.0,
+        "pressure": 4.2012834183813297e-19,
+        "particle_properties": 2.9433920578636474e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 5.901202124514171e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1102230246251565e-15,
+        "force": 1.6536771951791707e-12,
+        "angular_velocity": 1.1102230246251565e-15,
+        "torque": 1.8044593597110747e-13,
+        "radius": 0.0,
+        "pressure": 4.472333961502706e-19,
+        "particle_properties": 1.2136125437933742e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 2.970262913737365e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.326672684688674e-16,
+        "force": 1.8042234373183419e-12,
+        "angular_velocity": 1.2212453270876722e-15,
+        "torque": 1.8016144132104728e-13,
+        "radius": 0.0,
+        "pressure": 3.6591823321385775e-19,
+        "particle_properties": 8.003320228766597e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.9741253273485313e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.992007221626409e-16,
+        "force": 2.4769630790899555e-12,
+        "angular_velocity": 9.43689570931383e-16,
+        "torque": 1.800920523820082e-13,
+        "radius": 0.0,
+        "pressure": 4.0657581468206416e-19,
+        "particle_properties": 9.428569036629142e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.970262911627941e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1657341758564144e-15,
+        "force": 1.5869527913991988e-12,
+        "angular_velocity": 6.661338147750939e-16,
+        "torque": 1.827635265350125e-13,
+        "radius": 0.0,
+        "pressure": 4.743384504624082e-19,
+        "particle_properties": 1.39867284421058e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 2.974125325461152e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.457167719820518e-16,
+        "force": 2.7392671464454565e-13,
+        "angular_velocity": 6.661338147750939e-16,
+        "torque": 5.5850940192114784e-14,
+        "radius": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "particle_properties": 7.123468481751161e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 3.00152099919071e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.220446049250313e-16,
+        "force": 3.5341174431380296e-13,
+        "angular_velocity": 8.326672684688674e-16,
+        "torque": 5.760322774328586e-14,
+        "radius": 0.0,
+        "pressure": 9.486769009248164e-20,
+        "particle_properties": 1.2394599235854287e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 3.0022676562602157e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3306690738754696e-16,
+        "force": 2.959880604502807e-13,
+        "angular_velocity": 9.992007221626409e-16,
+        "torque": 7.158271371487945e-14,
+        "radius": 0.0,
+        "pressure": 1.3552527156068805e-19,
+        "particle_properties": 6.245004513516506e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 3.0015209971923085e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3306690738754696e-16,
+        "force": 3.78391762367869e-13,
+        "angular_velocity": 8.326672684688674e-16,
+        "torque": 6.219894391201741e-14,
+        "radius": 0.0,
+        "pressure": 1.4907779871675686e-19,
+        "particle_properties": 1.477290512141849e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 3.002267654483859e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.6629367034256575e-15,
+        "force": 2.0484725027358763e-12,
+        "angular_velocity": 8.326672684688674e-17,
+        "torque": 3.652113333973972e-14,
+        "radius": 0.0,
+        "pressure": 1.7889335846010823e-18,
+        "particle_properties": 2.4348578708810464e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 4.592483551668636e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.218048215738236e-15,
+        "force": 2.071232074740692e-12,
+        "angular_velocity": 3.3306690738754696e-16,
+        "torque": 3.782564539367428e-14,
+        "radius": 0.0,
+        "pressure": 1.9922214919421144e-18,
+        "particle_properties": 2.1527918336872176e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 4.597592508259751e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-15,
+        "force": 2.031153023551724e-12,
+        "angular_velocity": 4.440892098500626e-16,
+        "torque": 3.653848057449949e-14,
+        "radius": 0.0,
+        "pressure": 1.6940658945086007e-18,
+        "particle_properties": 1.8118915656034629e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 4.5924840199607075e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-15,
+        "force": 2.0335955142058992e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 3.6522868063215697e-14,
+        "radius": 0.0,
+        "pressure": 1.6940658945086007e-18,
+        "particle_properties": 1.9143540919142055e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 4.597592955457586e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.881784197001252e-16,
+        "force": 3.3936742305229473e-13,
+        "angular_velocity": 1.096345236817342e-15,
+        "torque": 5.0709436649754025e-14,
+        "radius": 0.0,
+        "pressure": 3.5236570605778894e-19,
+        "particle_properties": 1.9748092050519972e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 4.709487435916593e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.216449660063518e-16,
+        "force": 3.398392678377604e-13,
+        "angular_velocity": 1.0685896612017132e-15,
+        "torque": 5.064004771071495e-14,
+        "radius": 0.0,
+        "pressure": 2.846030702774449e-19,
+        "particle_properties": 2.288447209508604e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 4.710408137764688e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-16,
+        "force": 1.896663381906194e-12,
+        "angular_velocity": 0.0,
+        "torque": 1.231653667943533e-16,
+        "radius": 0.0,
+        "pressure": 2.303929616531697e-19,
+        "particle_properties": 1.813711507370197e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 4.709487893994613e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3306690738754696e-16,
+        "force": 3.3920088959860095e-13,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 8.866334316043334e-16,
+        "radius": 0.0,
+        "pressure": 1.3552527156068805e-19,
+        "particle_properties": 2.1094237467877974e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 4.710408576857894e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.106226635438361e-16,
+        "force": 1.901312440821812e-12,
+        "angular_velocity": 2.7200464103316335e-15,
+        "torque": 1.9752081914514719e-13,
+        "radius": 0.0,
+        "pressure": 2.439454888092385e-19,
+        "particle_properties": 1.3340717419652037e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 2.2955306474559123e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1657341758564144e-15,
+        "force": 1.7483792191796965e-12,
+        "angular_velocity": 1.6375789613221059e-15,
+        "torque": 1.322449094676159e-13,
+        "radius": 0.0,
+        "pressure": 4.607859233063394e-19,
+        "particle_properties": 7.411172370241914e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.2987189820522502e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.216449660063518e-16,
+        "force": 1.581623720880998e-12,
+        "angular_velocity": 1.915134717478395e-15,
+        "torque": 1.3320594627330706e-13,
+        "radius": 0.0,
+        "pressure": 2.846030702774449e-19,
+        "particle_properties": 8.826273045769994e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.295530651341693e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 1.7210677327739177e-12,
+        "angular_velocity": 2.1094237467877974e-15,
+        "torque": 1.3447923330467404e-13,
+        "radius": 0.0,
+        "pressure": 2.574980159653073e-19,
+        "particle_properties": 1.0672712713599708e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 2.298718985715986e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.942890293094024e-16,
+        "force": 3.545150284445242e-13,
+        "angular_velocity": 9.43689570931383e-16,
+        "torque": 4.8359320020674446e-14,
+        "radius": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "particle_properties": 1.3311574065255627e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 2.319892838387183e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-16,
+        "force": 3.011202398539581e-13,
+        "angular_velocity": 6.38378239159465e-16,
+        "torque": 4.486168381223621e-14,
+        "radius": 0.0,
+        "pressure": 2.303929616531697e-19,
+        "particle_properties": 1.2159717677207027e-13
+      },
+      "exact_restart": true,
+      "radius_growth": 2.3205273488313694e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1102230246251565e-16,
+        "force": 3.2558677975913497e-13,
+        "angular_velocity": 2.498001805406602e-16,
+        "torque": 4.241442266850193e-14,
+        "radius": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "particle_properties": 9.742207041085749e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.3198928421619414e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.220446049250313e-16,
+        "force": 2.651212582804874e-13,
+        "angular_velocity": 3.885780586188048e-16,
+        "torque": 3.746785867675406e-14,
+        "radius": 0.0,
+        "pressure": 9.486769009248164e-20,
+        "particle_properties": 7.711886684802494e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.3205273528281722e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.218847493575595e-15,
+        "force": 3.508443535693573e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 2.7831903448571893e-14,
+        "radius": 0.0,
+        "pressure": 1.7889335846010823e-18,
+        "particle_properties": 3.3302625793759505e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.050484724713257e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.907501934184097e-14,
+        "force": 3.487816833307525e-12,
+        "angular_velocity": 1.1057821325266559e-13,
+        "torque": 6.826136877968736e-13,
+        "radius": 0.0,
+        "pressure": 3.952255731888565e-18,
+        "particle_properties": 3.3302625793759505e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.05803332856636e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.718447854656915e-15,
+        "force": 3.508443535693573e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 2.7842311789427754e-14,
+        "radius": 0.0,
+        "pressure": 2.019326546254252e-18,
+        "particle_properties": 3.3302625793759505e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.050486461768202e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.107825191113079e-15,
+        "force": 3.487852286718565e-12,
+        "angular_velocity": 6.016021014687567e-14,
+        "torque": 3.487813777212651e-13,
+        "radius": 0.0,
+        "pressure": 1.748276003132876e-18,
+        "particle_properties": 3.3302625793759505e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.058034984130934e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.216449660063518e-16,
+        "force": 3.6727149099746725e-12,
+        "angular_velocity": 1.7208456881689926e-15,
+        "torque": 5.620504062164855e-14,
+        "radius": 0.0,
+        "pressure": 3.2526065174565133e-19,
+        "particle_properties": 3.3302625793759505e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.228081567833833e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.00454106039183e-15,
+        "force": 3.487816833307525e-12,
+        "angular_velocity": 6.021572129810693e-14,
+        "torque": 6.60854658214409e-13,
+        "radius": 0.0,
+        "pressure": 6.894848190650005e-19,
+        "particle_properties": 3.3302625793759505e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.229396480012973e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.326672684688674e-16,
+        "force": 3.6727149099746725e-12,
+        "angular_velocity": 0.0,
+        "torque": 1.8041124150158794e-16,
+        "radius": 0.0,
+        "pressure": 3.6591823321385775e-19,
+        "particle_properties": 3.3302625793759505e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.228082742227748e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.2212453270876722e-15,
+        "force": 3.487852286718565e-12,
+        "angular_velocity": 6.016021014687567e-14,
+        "torque": 3.487813777212651e-13,
+        "radius": 0.0,
+        "pressure": 5.55653613398821e-19,
+        "particle_properties": 3.3302625793759505e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.22939762121122e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.771561172376096e-16,
+        "force": 2.0631274466609284e-12,
+        "angular_velocity": 8.881784197001252e-16,
+        "torque": 1.522462711456285e-13,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-19,
+        "particle_properties": 1.8417622028171765e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 3.907898776911445e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.788636071533347e-15,
+        "force": 1.9291595231007985e-12,
+        "angular_velocity": 2.3314683517128287e-14,
+        "torque": 3.725769692763947e-13,
+        "radius": 0.0,
+        "pressure": 8.250100906256885e-19,
+        "particle_properties": 1.8417622028171765e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 3.9128113193953595e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.326672684688674e-16,
+        "force": 2.0631274466609284e-12,
+        "angular_velocity": 1.7208456881689926e-15,
+        "torque": 1.5173973189064327e-13,
+        "radius": 0.0,
+        "pressure": 3.5236570605778894e-19,
+        "particle_properties": 1.8417622028171765e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 3.9078987970064816e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.43689570931383e-16,
+        "force": 1.9292323814867895e-12,
+        "angular_velocity": 1.84297022087776e-14,
+        "torque": 2.0061036165586188e-13,
+        "radius": 0.0,
+        "pressure": 3.9302328752599536e-19,
+        "particle_properties": 1.8417622028171765e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 3.912811337603017e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 1.919242542669508e-12,
+        "angular_velocity": 6.661338147750939e-16,
+        "torque": 6.19231228793371e-14,
+        "radius": 0.0,
+        "pressure": 2.846030702774449e-19,
+        "particle_properties": 1.8417622028171765e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 3.950797863194744e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.566591466608315e-15,
+        "force": 1.9291595231007985e-12,
+        "angular_velocity": 2.173261570703744e-14,
+        "torque": 3.655919154649939e-13,
+        "radius": 0.0,
+        "pressure": 7.945169045245337e-19,
+        "particle_properties": 1.8417622028171765e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 3.9517151578793985e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.771561172376096e-16,
+        "force": 1.919187031518277e-12,
+        "angular_velocity": 1.4988010832439613e-15,
+        "torque": 7.455104242271027e-14,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-19,
+        "particle_properties": 1.8417622028171765e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 3.950797882845691e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.881784197001252e-16,
+        "force": 1.9292323814867895e-12,
+        "angular_velocity": 1.8263168755083825e-14,
+        "torque": 1.9291515542148308e-13,
+        "radius": 0.0,
+        "pressure": 3.7947076036992655e-19,
+        "particle_properties": 1.8417622028171765e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 3.9517151761980784e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-15,
+        "force": 2.247757535656092e-12,
+        "angular_velocity": 1.0103029524088925e-14,
+        "torque": 4.418687638008123e-13,
+        "radius": 0.0,
+        "pressure": 2.710505431213761e-18,
+        "particle_properties": 8.108097526715596e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1068213360009302e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.329070518200751e-15,
+        "force": 2.2368773500147654e-12,
+        "angular_velocity": 1.1546319456101628e-14,
+        "torque": 4.390932062392494e-13,
+        "radius": 0.0,
+        "pressure": 2.6020852139652106e-18,
+        "particle_properties": 5.472185204968838e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1098231926863775e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 4.440892098500626e-16,
+        "velocity": 1.9484414082171497e-14,
+        "force": 2.2086776851892864e-12,
+        "angular_velocity": 9.35918009759007e-14,
+        "torque": 7.593647932679914e-13,
+        "radius": 0.0,
+        "pressure": 8.253489038045903e-18,
+        "particle_properties": 9.992007221626409e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1160554947496912e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.662137425588298e-15,
+        "force": 2.235100993175365e-12,
+        "angular_velocity": 1.0158540675320182e-14,
+        "torque": 8.576472865229334e-14,
+        "radius": 0.0,
+        "pressure": 2.778268066994105e-18,
+        "particle_properties": 5.482593545824699e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1143372122889303e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-15,
+        "force": 3.33288951992472e-13,
+        "angular_velocity": 1.6653345369377348e-15,
+        "torque": 6.537131946871e-14,
+        "radius": 0.0,
+        "pressure": 6.911788849595091e-19,
+        "particle_properties": 8.163608677946854e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1795583980965816e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 3.338718190804002e-13,
+        "angular_velocity": 1.609823385706477e-15,
+        "torque": 6.523601103758381e-14,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-19,
+        "particle_properties": 5.470450481492861e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1800650096048813e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 4.440892098500626e-16,
+        "velocity": 3.1086244689504383e-15,
+        "force": 5.913464162787818e-13,
+        "angular_velocity": 1.7041923427996153e-14,
+        "torque": 2.9608260287972143e-13,
+        "radius": 0.0,
+        "pressure": 1.3688052427629493e-18,
+        "particle_properties": 9.992007221626409e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.18795566445662e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3322676295501878e-15,
+        "force": 3.305133944309091e-13,
+        "angular_velocity": 6.161737786669619e-15,
+        "torque": 4.962003030684059e-14,
+        "radius": 0.0,
+        "pressure": 6.776263578034403e-19,
+        "particle_properties": 5.384581669432009e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1858061948543117e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0547118733938987e-15,
+        "force": 2.000621890374532e-12,
+        "angular_velocity": 4.3298697960381105e-15,
+        "torque": 3.639311074721263e-13,
+        "radius": 1.1102230246251565e-16,
+        "pressure": 5.149960319306146e-19,
+        "particle_properties": 6.222800053024002e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.6210127753834023e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.5543122344752192e-15,
+        "force": 1.9619861291175766e-12,
+        "angular_velocity": 8.326672684688674e-15,
+        "torque": 3.6060043839825084e-13,
+        "radius": 0.0,
+        "pressure": 6.640738306473715e-19,
+        "particle_properties": 4.135580766728708e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.6259408794526706e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 1.9890755709184305e-12,
+        "angular_velocity": 3.83026943495679e-15,
+        "torque": 3.637090628672013e-13,
+        "radius": 0.0,
+        "pressure": 3.3881317890172014e-19,
+        "particle_properties": 4.1466829969749597e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.6244968739153052e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-15,
+        "force": 1.972644270153978e-12,
+        "angular_velocity": 7.771561172376096e-15,
+        "torque": 3.59989815734707e-13,
+        "radius": 0.0,
+        "pressure": 5.827586677109586e-19,
+        "particle_properties": 4.796163466380676e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.6290895330793873e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.7755575615628914e-16,
+        "force": 3.1907809727727e-13,
+        "angular_velocity": 3.885780586188048e-16,
+        "torque": 5.6316062924111066e-14,
+        "radius": 0.0,
+        "pressure": 1.4907779871675686e-19,
+        "particle_properties": 4.1744385725905886e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.7436209330211625e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1102230246251565e-15,
+        "force": 3.2518432391270835e-13,
+        "angular_velocity": 1.1102230246251565e-15,
+        "torque": 5.613565168260948e-14,
+        "radius": 0.0,
+        "pressure": 5.692061405548898e-19,
+        "particle_properties": 4.188316360398403e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.7457041949618954e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3306690738754696e-16,
+        "force": 3.2507330161024584e-13,
+        "angular_velocity": 1.0547118733938987e-15,
+        "torque": 3.891765382180168e-14,
+        "radius": 0.0,
+        "pressure": 1.8973538018496328e-19,
+        "particle_properties": 4.160560784782774e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.749506483179509e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.885780586188048e-16,
+        "force": 3.194666753358888e-13,
+        "angular_velocity": 1.5543122344752192e-15,
+        "torque": 3.107236690169657e-14,
+        "radius": 0.0,
+        "pressure": 1.8973538018496328e-19,
+        "particle_properties": 4.1772141301521515e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.75066120388745e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.995204332975845e-15,
+        "force": 2.277733557320971e-12,
+        "angular_velocity": 1.1254885912137524e-14,
+        "torque": 4.3884340605870875e-13,
+        "radius": 0.0,
+        "pressure": 3.076423664427619e-18,
+        "particle_properties": 5.4366233737113134e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.156418875465249e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.384581669432009e-15,
+        "force": 2.262412479581144e-12,
+        "angular_velocity": 1.1060596882828122e-14,
+        "torque": 4.3595682619468334e-13,
+        "radius": 0.0,
+        "pressure": 2.7511630126819675e-18,
+        "particle_properties": 5.464378949326942e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.159469288076643e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.1371793224034263e-14,
+        "force": 2.3374635560458046e-12,
+        "angular_velocity": 1.0583200982239305e-13,
+        "torque": 8.579248422790897e-13,
+        "radius": 0.0,
+        "pressure": 8.538092108323347e-18,
+        "particle_properties": 5.451368523257116e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1757426639568145e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.995204332975845e-15,
+        "force": 2.255307052223543e-12,
+        "angular_velocity": 1.0394463068053028e-14,
+        "torque": 1.301805885312035e-13,
+        "radius": 0.0,
+        "pressure": 3.076423664427619e-18,
+        "particle_properties": 5.429684479807406e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.164145398009243e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.326672684688674e-16,
+        "force": 3.3034686097721533e-13,
+        "angular_velocity": 1.8041124150158794e-15,
+        "torque": 6.341455138780816e-14,
+        "radius": 0.0,
+        "pressure": 4.472333961502706e-19,
+        "particle_properties": 5.459174778899012e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.230335745156964e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.771561172376096e-16,
+        "force": 3.3045788327967784e-13,
+        "angular_velocity": 1.6930901125533637e-15,
+        "torque": 6.336597913048081e-14,
+        "radius": 0.0,
+        "pressure": 4.336808689942018e-19,
+        "particle_properties": 5.398459457239824e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.2308522003133824e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 8.881784197001252e-16,
+        "velocity": 1.2101430968414206e-14,
+        "force": 1.0492162694220042e-12,
+        "angular_velocity": 6.27831120425526e-14,
+        "torque": 5.247052792256568e-13,
+        "radius": 0.0,
+        "pressure": 5.000882520589389e-18,
+        "particle_properties": 2.5229818234606682e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.241466642116663e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.827072323607354e-15,
+        "force": 7.061573548128308e-13,
+        "angular_velocity": 4.2243986086987206e-14,
+        "torque": 3.530509218307998e-13,
+        "radius": 0.0,
+        "pressure": 3.2255014631443757e-18,
+        "particle_properties": 7.951972413877684e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 2.238827648493036e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.2212453270876722e-15,
+        "force": 2.0126122990404838e-12,
+        "angular_velocity": 8.132383655379272e-15,
+        "torque": 3.5901837058816e-13,
+        "radius": 0.0,
+        "pressure": 5.014435047745458e-19,
+        "particle_properties": 4.1619485635635556e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.7075874214799178e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-15,
+        "force": 1.9895196601282805e-12,
+        "angular_velocity": 8.743006318923108e-15,
+        "torque": 3.54605234065275e-13,
+        "radius": 0.0,
+        "pressure": 5.963111948670274e-19,
+        "particle_properties": 8.086586955613484e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.7125958540152872e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6653345369377348e-15,
+        "force": 2.029043599804936e-12,
+        "angular_velocity": 6.661338147750939e-15,
+        "torque": 2.461225667715894e-13,
+        "radius": 0.0,
+        "pressure": 6.911788849595091e-19,
+        "particle_properties": 4.421463195569686e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.7194905023675275e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.7208456881689926e-15,
+        "force": 1.9833024111903796e-12,
+        "angular_velocity": 7.993605777301127e-15,
+        "torque": 2.3024637751944965e-13,
+        "radius": 0.0,
+        "pressure": 7.047314121155779e-19,
+        "particle_properties": 4.188316360398403e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.7166140307399722e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-16,
+        "force": 3.247402347028583e-13,
+        "angular_velocity": 8.743006318923108e-16,
+        "torque": 5.5289106626332796e-14,
+        "radius": 0.0,
+        "pressure": 3.1170812458958252e-19,
+        "particle_properties": 4.232725281383409e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.8091165832022646e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3306690738754696e-16,
+        "force": 3.194666753358888e-13,
+        "angular_velocity": 8.743006318923108e-16,
+        "torque": 5.530298441414061e-14,
+        "radius": 0.0,
+        "pressure": 1.8973538018496328e-19,
+        "particle_properties": 4.2271741662602835e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.810947218090387e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3306690738754696e-16,
+        "force": 3.2740476996195866e-13,
+        "angular_velocity": 2.400857290751901e-15,
+        "torque": 3.777533841287095e-14,
+        "radius": 0.0,
+        "pressure": 1.8973538018496328e-19,
+        "particle_properties": 4.3826053897078054e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.8258685876747514e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-16,
+        "force": 3.1941116418465754e-13,
+        "angular_velocity": 1.1934897514720433e-15,
+        "torque": 3.044786645034492e-14,
+        "radius": 0.0,
+        "pressure": 2.574980159653073e-19,
+        "particle_properties": 4.1772141301521515e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.8245388240311087e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-linear-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-15,
+        "force": 2.226441253583289e-12,
+        "angular_velocity": 1.0130785099704553e-14,
+        "torque": 4.1011638529653283e-13,
+        "radius": 0.0,
+        "pressure": 2.0735366548785272e-18,
+        "particle_properties": 5.452235884995105e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.662123270529392e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-linear-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.884981308350689e-15,
+        "force": 2.1960211427085596e-12,
+        "angular_velocity": 1.0824674490095276e-14,
+        "torque": 4.0398240308547884e-13,
+        "radius": 0.0,
+        "pressure": 2.290377089375628e-18,
+        "particle_properties": 5.4669810345409076e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.6645167091766666e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-linear-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.1038726316646716e-14,
+        "force": 2.184030734042608e-12,
+        "angular_velocity": 1.0730305533002138e-13,
+        "torque": 8.778186511015917e-13,
+        "radius": 0.0,
+        "pressure": 8.009543549236664e-18,
+        "particle_properties": 5.47652201365878e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.672424760623681e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-linear-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.715250743307479e-15,
+        "force": 2.1829205110179828e-12,
+        "angular_velocity": 4.6851411639181606e-14,
+        "torque": 3.854139229986231e-13,
+        "radius": 0.0,
+        "pressure": 3.279711571768651e-18,
+        "particle_properties": 5.424480309379476e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.6679678109143836e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-linear-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1657341758564144e-15,
+        "force": 3.297362383136715e-13,
+        "angular_velocity": 1.9984014443252818e-15,
+        "torque": 6.058348267501401e-14,
+        "radius": 0.0,
+        "pressure": 5.692061405548898e-19,
+        "particle_properties": 5.466113672802919e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.7192181116620908e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-linear-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.881784197001252e-16,
+        "force": 3.3179015090922803e-13,
+        "angular_velocity": 1.3877787807814457e-15,
+        "torque": 6.09512440519211e-14,
+        "radius": 0.0,
+        "pressure": 4.472333961502706e-19,
+        "particle_properties": 8.1601392309949e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.719632839247698e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-linear-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.0539125955565396e-15,
+        "force": 5.757061494193749e-13,
+        "angular_velocity": 8.715250743307479e-15,
+        "torque": 2.8766572457428197e-13,
+        "radius": 0.0,
+        "pressure": 7.995991022080595e-19,
+        "particle_properties": 5.412337245047638e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.729201604805386e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-linear-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6653345369377348e-15,
+        "force": 3.3045788327967784e-13,
+        "angular_velocity": 6.661338147750939e-15,
+        "torque": 5.489012022685813e-14,
+        "radius": 0.0,
+        "pressure": 6.369687763352339e-19,
+        "particle_properties": 5.469583119754873e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.72506571257669e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-oscillating-1-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6653345369377348e-15,
+        "force": 1.9557688801796758e-12,
+        "angular_velocity": 6.5503158452884236e-15,
+        "torque": 3.38076788786168e-13,
+        "radius": 0.0,
+        "pressure": 6.369687763352339e-19,
+        "particle_properties": 7.979727989493313e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1335882371298354e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-oscillating-1-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.992007221626409e-16,
+        "force": 1.964206575166827e-12,
+        "angular_velocity": 6.2727600891321345e-15,
+        "torque": 3.361755318564974e-13,
+        "radius": 0.0,
+        "pressure": 4.87890977618477e-19,
+        "particle_properties": 4.082845173059013e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.138000507334592e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-oscillating-1-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 1.9682033780554775e-12,
+        "angular_velocity": 2.609024107869118e-15,
+        "torque": 1.9118040484045196e-13,
+        "radius": 0.0,
+        "pressure": 2.574980159653073e-19,
+        "particle_properties": 4.085620730620576e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1376565583319795e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-oscillating-1-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.5543122344752192e-15,
+        "force": 1.9388934902053734e-12,
+        "angular_velocity": 8.021361352916756e-15,
+        "torque": 2.354783035229957e-13,
+        "radius": 0.0,
+        "pressure": 5.827586677109586e-19,
+        "particle_properties": 4.055089597443384e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.1405788697137496e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-oscillating-2-linear_history-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.220446049250313e-16,
+        "force": 3.222422328974517e-13,
+        "angular_velocity": 3.3306690738754696e-16,
+        "torque": 5.235395450498004e-14,
+        "radius": 0.0,
+        "pressure": 1.2197274440461925e-19,
+        "particle_properties": 4.3576253716537394e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.244936817874521e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-oscillating-2-linear_history-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.7755575615628914e-16,
+        "force": 3.252398350639396e-13,
+        "angular_velocity": 5.551115123125783e-16,
+        "torque": 5.269396030627149e-14,
+        "radius": 0.0,
+        "pressure": 1.4907779871675686e-19,
+        "particle_properties": 4.654610030740969e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.247258059051571e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-oscillating-2-mindlin-0.0",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.661338147750939e-16,
+        "force": 3.251288127614771e-13,
+        "angular_velocity": 5.828670879282072e-16,
+        "torque": 4.116151863797768e-14,
+        "radius": 0.0,
+        "pressure": 3.1170812458958252e-19,
+        "particle_properties": 7.738254481637341e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.256410677203835e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-oscillating-2-mindlin-0.01",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.440892098500626e-16,
+        "force": 3.1941116418465754e-13,
+        "angular_velocity": 6.661338147750939e-16,
+        "torque": 2.8238696103688454e-14,
+        "radius": 0.0,
+        "pressure": 2.303929616531697e-19,
+        "particle_properties": 4.1217029789208937e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.2537771745323454e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.217248937900877e-15,
+        "force": 2.2426505097428162e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 1.5591694602079542e-14,
+        "radius": 0.0,
+        "pressure": 2.927345865710862e-18,
+        "particle_properties": 2.5757174171303632e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1296064637011938e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-in-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.217248937900877e-15,
+        "force": 2.2781776465308212e-12,
+        "angular_velocity": 1.6653345369377348e-16,
+        "torque": 1.1187231696574429e-14,
+        "radius": 0.0,
+        "pressure": 2.927345865710862e-18,
+        "particle_properties": 3.594347042223944e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1296100946744936e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.384581669432009e-15,
+        "force": 3.1956104429298193e-12,
+        "angular_velocity": 4.440892098500626e-16,
+        "torque": 2.1402497829559053e-13,
+        "radius": 0.0,
+        "pressure": 2.656295322589486e-18,
+        "particle_properties": 2.5451862839531714e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.4513506498614603e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-in-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.218048215738236e-15,
+        "force": 2.3099300250351007e-12,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 8.527900607901984e-15,
+        "radius": 1.1102230246251565e-16,
+        "pressure": 2.574980159653073e-18,
+        "particle_properties": 2.6700863742235015e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.451355935022658e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 8.881784197001252e-16,
+        "velocity": 5.662137425588298e-15,
+        "force": 2.2364332608049153e-12,
+        "angular_velocity": 1.6653345369377348e-16,
+        "torque": 2.084096784038536e-14,
+        "radius": 0.0,
+        "pressure": 2.927345865710862e-18,
+        "particle_properties": 2.4480417692984702e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.550473891143156e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-in-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.440092820663267e-15,
+        "force": 2.2817303602096217e-12,
+        "angular_velocity": 0.0,
+        "torque": 5.658667978636345e-15,
+        "radius": 0.0,
+        "pressure": 2.8189256484623115e-18,
+        "particle_properties": 5.509481759702339e-15
+      },
+      "exact_restart": true,
+      "radius_growth": 1.5504752578499037e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-15,
+        "force": 2.2428725543477412e-12,
+        "angular_velocity": 4.440892098500626e-16,
+        "torque": 3.683164884193957e-14,
+        "radius": 0.0,
+        "pressure": 2.6291902682773483e-18,
+        "particle_properties": 2.185144426514185e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1294143172246862e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-in-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.5503158452884236e-15,
+        "force": 2.2661872378648695e-12,
+        "angular_velocity": 2.220446049250313e-16,
+        "torque": 8.000544671205034e-15,
+        "radius": 0.0,
+        "pressure": 3.0899761915836876e-18,
+        "particle_properties": 3.276719173772591e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.1294179478427147e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.9968028886505635e-15,
+        "force": 2.1438406605511773e-12,
+        "angular_velocity": 5.551115123125783e-16,
+        "torque": 4.373237882937531e-14,
+        "radius": 0.0,
+        "pressure": 1.7076184216646695e-18,
+        "particle_properties": 4.330216740733306e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.393596829219362e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "sphere-out-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.884981308350689e-15,
+        "force": 2.142286348316702e-12,
+        "angular_velocity": 7.771561172376096e-15,
+        "torque": 3.780309398848658e-13,
+        "radius": 0.0,
+        "pressure": 2.087089182034596e-18,
+        "particle_properties": 4.234113060164191e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.39358277668245e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.829470157119431e-15,
+        "force": 4.9022730319592256e-12,
+        "angular_velocity": 2.7755575615628914e-16,
+        "torque": 7.807296475981218e-14,
+        "radius": 0.0,
+        "pressure": 1.951563910473908e-18,
+        "particle_properties": 4.472982558347341e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 5.156212759649392e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-x-out-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.773959005888173e-15,
+        "force": 2.1272983374842624e-12,
+        "angular_velocity": 7.605027718682322e-15,
+        "torque": 3.211875210240578e-13,
+        "radius": 0.0,
+        "pressure": 1.9244588561617704e-18,
+        "particle_properties": 3.667899317605361e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 5.156199208489198e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.329070518200751e-15,
+        "force": 2.078781591308143e-12,
+        "angular_velocity": 5.551115123125783e-17,
+        "torque": 1.8731544093597563e-14,
+        "radius": 0.0,
+        "pressure": 2.032879073410321e-18,
+        "particle_properties": 2.0219936835985663e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 4.592519803114925e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-y-out-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.051514762044462e-15,
+        "force": 2.0459189897792385e-12,
+        "angular_velocity": 1.0325074129013956e-14,
+        "torque": 3.861078123890138e-13,
+        "radius": 0.0,
+        "pressure": 1.938011383317839e-18,
+        "particle_properties": 2.0733414984874798e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 4.592517615864544e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.662137425588298e-15,
+        "force": 2.1261881144596373e-12,
+        "angular_velocity": 2.220446049250313e-16,
+        "torque": 4.8943488151209635e-14,
+        "radius": 0.0,
+        "pressure": 2.3987973066241786e-18,
+        "particle_properties": 3.685246552365129e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 7.3945157806898365e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "cylinder-z-out-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.9968028886505635e-15,
+        "force": 2.1213031331512866e-12,
+        "angular_velocity": 7.771561172376096e-15,
+        "torque": 3.745614929329122e-13,
+        "radius": 0.0,
+        "pressure": 1.7076184216646695e-18,
+        "particle_properties": 1.781735132697082e-12
+      },
+      "exact_restart": true,
+      "radius_growth": 7.394506093105768e-06,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.217248937900877e-15,
+        "force": 2.317923630812402e-12,
+        "angular_velocity": 1.0325074129013956e-14,
+        "torque": 4.4989012515372906e-13,
+        "radius": 0.0,
+        "pressure": 3.0222135558033436e-18,
+        "particle_properties": 2.618738559334588e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.2374185819074022e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-x-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.217248937900877e-15,
+        "force": 3.1960545321396694e-12,
+        "angular_velocity": 1.2989609388114332e-14,
+        "torque": 6.3037769448826e-13,
+        "radius": 0.0,
+        "pressure": 3.0493186101154812e-18,
+        "particle_properties": 2.5979218776228663e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.2355944884866474e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 8.881784197001252e-16,
+        "velocity": 6.217248937900877e-15,
+        "force": 2.2317703241014897e-12,
+        "angular_velocity": 1.1005085731596864e-14,
+        "torque": 4.304612222227888e-13,
+        "radius": 0.0,
+        "pressure": 3.1712913545201005e-18,
+        "particle_properties": 1.9290125052862095e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.090344235872177e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-y-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.662137425588298e-15,
+        "force": 2.277289468111121e-12,
+        "angular_velocity": 1.1213252548714081e-14,
+        "torque": 4.461986335968504e-13,
+        "radius": 0.0,
+        "pressure": 2.9002408113987244e-18,
+        "particle_properties": 1.0927023175177908e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 2.089189458986951e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-translate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.662137425588298e-15,
+        "force": 2.2584156766924934e-12,
+        "angular_velocity": 1.0186296250935811e-14,
+        "torque": 4.109768081406173e-13,
+        "radius": 1.1102230246251565e-16,
+        "pressure": 2.642742795433417e-18,
+        "particle_properties": 2.833844270355712e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.620117163048107e-05,
+      "peak_pair_contacts": 0
+    },
+    {
+      "case": "capped-z-rotate",
+      "frames": 101,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.551914400963142e-15,
+        "force": 2.248423669470867e-12,
+        "angular_velocity": 1.149080830487037e-14,
+        "torque": 4.4922399133895397e-13,
+        "radius": 1.1102230246251565e-16,
+        "pressure": 2.1412992906588713e-18,
+        "particle_properties": 2.7727820040013285e-14
+      },
+      "exact_restart": true,
+      "radius_growth": 1.6188125991467572e-05,
+      "peak_pair_contacts": 0
+    }
+  ],
+  "conservative_source_controls": [
+    {
+      "case": "conservative-sphere-in-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "energy": 5.551115123125783e-17,
+        "pressure": 1.3552527156068805e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-sphere-in-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.885780586188048e-16,
+        "energy": 7.632783294297951e-17,
+        "pressure": 1.9651164376299768e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-sphere-in-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.3306690738754696e-16,
+        "energy": 1.0061396160665481e-16,
+        "pressure": 2.168404344971009e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-x-in-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "energy": 4.163336342344337e-17,
+        "pressure": 1.0842021724855044e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-x-in-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.996003610813204e-16,
+        "energy": 7.632783294297951e-17,
+        "pressure": 2.1006417091906648e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-x-in-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.996003610813204e-16,
+        "energy": 1.0755285551056204e-16,
+        "pressure": 1.8973538018496328e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-y-in-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.942890293094024e-16,
+        "energy": 5.551115123125783e-17,
+        "pressure": 1.0842021724855044e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-y-in-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.996003610813204e-16,
+        "energy": 8.326672684688674e-17,
+        "pressure": 1.8295911660692887e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-y-in-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.106226635438361e-16,
+        "energy": 1.249000902703301e-16,
+        "pressure": 2.168404344971009e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-z-in-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "energy": 5.551115123125783e-17,
+        "pressure": 1.3552527156068805e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-z-in-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 7.216449660063518e-16,
+        "energy": 9.020562075079397e-17,
+        "pressure": 2.439454888092385e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-z-in-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.106226635438361e-16,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.439454888092385e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-sphere-out-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-16,
+        "energy": 9.71445146547012e-17,
+        "pressure": 1.0842021724855044e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-sphere-out-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-15,
+        "energy": 1.457167719820518e-16,
+        "pressure": 3.057788939588024e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-sphere-out-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 1.1102230246251565e-15,
+        "energy": 1.734723475976807e-16,
+        "pressure": 3.2526065174565133e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-x-out-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 1.6653345369377348e-16,
+        "energy": 1.6653345369377348e-16,
+        "pressure": 5.421010862427522e-20
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-x-out-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3877787807814457e-15,
+        "energy": 2.3592239273284576e-16,
+        "pressure": 2.727446090158847e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-x-out-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.2212453270876722e-15,
+        "energy": 2.8449465006019636e-16,
+        "pressure": 1.8973538018496328e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-y-out-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "energy": 1.6653345369377348e-16,
+        "pressure": 5.421010862427522e-20
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-y-out-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.27675647831893e-15,
+        "energy": 1.734723475976807e-16,
+        "pressure": 2.727446090158847e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-y-out-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.2212453270876722e-15,
+        "energy": 2.6020852139652106e-16,
+        "pressure": 2.168404344971009e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-z-out-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.942890293094024e-16,
+        "energy": 1.5265566588595902e-16,
+        "pressure": 5.421010862427522e-20
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-z-out-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7763568394002505e-15,
+        "energy": 2.8449465006019636e-16,
+        "pressure": 3.6930636500287495e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-cylinder-z-out-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-15,
+        "energy": 2.498001805406602e-16,
+        "pressure": 1.8973538018496328e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-x-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.498001805406602e-16,
+        "energy": 5.551115123125783e-17,
+        "pressure": 1.3552527156068805e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-x-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-16,
+        "energy": 1.249000902703301e-16,
+        "pressure": 2.236166980751353e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-x-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "energy": 1.5265566588595902e-16,
+        "pressure": 1.8973538018496328e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-y-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.498001805406602e-16,
+        "energy": 5.551115123125783e-17,
+        "pressure": 1.3552527156068805e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-y-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.996003610813204e-16,
+        "energy": 8.326672684688674e-17,
+        "pressure": 2.1006417091906648e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-y-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 7.216449660063518e-16,
+        "energy": 1.5959455978986625e-16,
+        "pressure": 1.8973538018496328e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-z-harmonic",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.942890293094024e-16,
+        "energy": 5.551115123125783e-17,
+        "pressure": 1.3552527156068805e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-z-lj93",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 1.9312351197398048e-19
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "conservative-capped-z-morse",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.661338147750939e-16,
+        "energy": 1.3183898417423734e-16,
+        "pressure": 2.710505431213761e-19
+      },
+      "exact_restart": true
+    }
+  ],
+  "source_audits": [
+    {
+      "case": "audit-source-rotated-cylinder-shape-velocity",
+      "frames": 101,
+      "max_errors": {
+        "position": 4.164910194504046e-09,
+        "velocity": 7.025578153130319e-07,
+        "force": 8.11065689854118e-05,
+        "angular_velocity": 1.192131250271622e-06,
+        "torque": 1.4831852697551329e-05,
+        "radius": 1.7233436899743992e-11,
+        "pressure": 3.45547406335224e-10,
+        "particle_properties": 8.999071809956405e-08
+      },
+      "radius_growth": 1.4497152292514137e-05,
+      "peak_pair_contacts": 0,
+      "source_comparison": "observed arithmetic audit"
+    }
+  ],
+  "independent": [
+    {
+      "case": "sphere-in-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "sphere-in-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "sphere-in-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-x-in-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-x-in-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-x-in-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-y-in-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-y-in-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-y-in-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-z-in-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-z-in-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-z-in-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "sphere-out-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "sphere-out-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "sphere-out-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-x-out-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-x-out-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-x-out-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-y-out-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-y-out-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-y-out-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-z-out-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-z-out-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "cylinder-z-out-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-x-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-x-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-x-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-y-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-y-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-y-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-z-raw-radius-rate",
+      "step": 1,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-z-raw-radius-rate",
+      "step": 7,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "capped-z-raw-radius-rate",
+      "step": 31,
+      "absolute_error": 0.0
+    },
+    {
+      "case": "sphere-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "sphere-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "sphere-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "sphere-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "sphere-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "sphere-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "cylinder-x-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "cylinder-x-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "cylinder-x-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "cylinder-x-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "cylinder-x-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "cylinder-x-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "cylinder-y-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "cylinder-y-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "cylinder-y-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "cylinder-y-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "cylinder-y-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "cylinder-y-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "cylinder-z-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "cylinder-z-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "cylinder-z-in-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "cylinder-z-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "cylinder-z-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "cylinder-z-in-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "sphere-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "sphere-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "sphere-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "sphere-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "sphere-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "sphere-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "cylinder-x-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "cylinder-x-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "cylinder-x-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "cylinder-x-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "cylinder-x-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "cylinder-x-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "cylinder-y-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "cylinder-y-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "cylinder-y-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "cylinder-y-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "cylinder-y-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "cylinder-y-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "cylinder-z-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "cylinder-z-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "cylinder-z-out-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "cylinder-z-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "cylinder-z-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "cylinder-z-out-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "capped-x-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "capped-x-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "capped-x-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "capped-x-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "capped-x-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "capped-x-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "capped-y-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "capped-y-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "capped-y-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "capped-y-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "capped-y-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "capped-y-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    },
+    {
+      "case": "capped-z-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.001,
+      "absolute_error": 4.343747583845925e-15
+    },
+    {
+      "case": "capped-z-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.02,
+      "absolute_error": 5.0182080713057076e-14
+    },
+    {
+      "case": "capped-z-independent-elastic-foundation",
+      "step": 7,
+      "overlap": 0.12,
+      "absolute_error": 4.263256414560601e-14
+    },
+    {
+      "case": "capped-z-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.001,
+      "absolute_error": 1.7867651802561113e-14
+    },
+    {
+      "case": "capped-z-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.02,
+      "absolute_error": 3.863576125695545e-14
+    },
+    {
+      "case": "capped-z-independent-elastic-foundation",
+      "step": 31,
+      "overlap": 0.12,
+      "absolute_error": 2.8421709430404007e-13
+    }
+  ],
+  "native_continuations": [
+    {
+      "case": "sphere-in-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-in-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-x-in-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-x-in-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-y-in-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-y-in-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-z-in-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-z-in-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-out-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-out-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-x-out-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-x-out-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-y-out-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-y-out-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-z-out-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "cylinder-z-out-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "capped-x-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "capped-x-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "capped-y-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "capped-y-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "capped-z-nvt",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "capped-z-langevin",
+      "frames": 61,
+      "exact_restart": true
+    },
+    {
+      "case": "deleted-input-protocol",
+      "frames": 82,
+      "exact_restart": true
+    }
+  ]
+}
