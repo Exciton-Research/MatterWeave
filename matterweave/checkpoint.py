@@ -333,8 +333,8 @@ def _validate_frame(frame):
             raise ValueError('checkpoint charges must be finite with one entry per particle')
     builtin=None
     if frame.settings.integrator_name is not None:
-        from .brownian import brownian_from_phase
-        try:builtin=brownian_from_phase(frame.settings.integrator_name,json.loads(frame.integrator_state))
+        from .registered_integrators import builtin_from_phase
+        try:builtin=builtin_from_phase(frame.settings.integrator_name,json.loads(frame.integrator_state))
         except (TypeError,ValueError) as exc:raise ValueError('invalid built-in integration phase: '+str(exc)) from exc
         if builtin is not None:builtin.validate_rows(n)
     constraint_count = 0
@@ -457,12 +457,12 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
         integration_state = None
         if "integrator_name" in metadata:
             name = metadata["integrator_name"]
-            from .brownian import BrownianIntegrator,brownian_from_phase
-            builtin=brownian_from_phase(name,metadata["integrator_state"])
+            from .registered_integrators import RegisteredIntegrator,builtin_from_phase
+            builtin=builtin_from_phase(name,metadata["integrator_state"])
             if builtin is not None:
                 builtin.validate_rows(len(archive['positions']))
                 if integrator is None:integrator=builtin
-                elif not isinstance(integrator,BrownianIntegrator) or integrator.to_dict()!=builtin.to_dict():raise ValueError('checkpoint Brownian integrator settings do not match')
+                elif not isinstance(integrator,RegisteredIntegrator) or integrator.to_dict()!=builtin.to_dict():raise ValueError('checkpoint built-in integrator settings do not match')
             if not isinstance(integrator, CustomIntegrator) or integrator.name != name:
                 raise ValueError(f"checkpoint requires custom integrator {name!r}")
             integration_state = _encode_state(metadata["integrator_state"])

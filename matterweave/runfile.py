@@ -578,11 +578,11 @@ def _parse(data):
             _validate_models(terms,constraints)
     integrator=None
     if data.get('integrator') is not None:
-        from .brownian import brownian_from_spec
-        integrator=brownian_from_spec(data['integrator']);integrator.validate_rows(n)
+        from .registered_integrators import builtin_from_spec
+        integrator=builtin_from_spec(data['integrator']);integrator.validate_rows(n)
         body=getattr(integrator,'integrates_bodies',False)
         if state.cell is None or state.radii is not None or (state.semiaxes is None if body else state.semiaxes is not None) or any(control is not None for control in (thermostat,npt,nvt,constraints)):
-            raise ValueError('Brownian integration requires its declared point/body geometry, a fixed cell and exclusive integration control')
+            raise ValueError('built-in integration requires its declared point/body geometry, a fixed cell and exclusive integration control')
         if body:integrator.validate_state(state)
     return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt, constraints=constraints,integrator=integrator)
 

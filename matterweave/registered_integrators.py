@@ -1,0 +1,23 @@
+"""Registered native integration algorithms and their portable phase factories."""
+
+from .integrators import CustomIntegrator
+
+
+class RegisteredIntegrator(CustomIntegrator):
+    """Shared marker for native algorithms reconstructed from their parameters."""
+
+
+def builtin_from_spec(spec):
+    if isinstance(spec,dict) and spec.get('style')=='ffl':
+        from .fast_forward_langevin import ffl_from_spec
+        return ffl_from_spec(spec)
+    from .brownian import brownian_from_spec
+    return brownian_from_spec(spec)
+
+
+def builtin_from_phase(name,state):
+    if name=='matterweave.ffl-v1':
+        from .fast_forward_langevin import ffl_from_phase
+        return ffl_from_phase(name,state)
+    from .brownian import brownian_from_phase
+    return brownian_from_phase(name,state)

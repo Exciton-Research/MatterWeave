@@ -12,7 +12,7 @@ import numpy as np
 
 from .core import Cell, State, evaluate, particle_type
 from .integrators import CustomIntegrator, IntegrationContext, _encode_state
-from .brownian import BrownianIntegrator,brownian_from_phase
+from .registered_integrators import RegisteredIntegrator,builtin_from_phase
 from .nhchains import NoseHoover, _NVTIntegrator
 from .npt import (AxisNPT,AnisotropicNPT, IsotropicNPT, StressNPT, TriclinicNPT, _AnisotropicIntegrator,_AxisIntegrator,
                   _IsotropicIntegrator, _StressIntegrator, _TriclinicIntegrator, _Rates)
@@ -558,11 +558,11 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         if not isinstance(integrator, CustomIntegrator) or thermostat is not None or npt is not None or nvt is not None:
             raise ValueError("supply a CustomIntegrator with exclusive control of time integration")
         integration_state = integrator._initial_json if _integrator_state is None else _integrator_state
-        if isinstance(integrator,BrownianIntegrator):
+        if isinstance(integrator,RegisteredIntegrator):
             integrator.validate_rows(len(x))
-            try:phase=brownian_from_phase(integrator.name,json.loads(integration_state))
-            except (TypeError,ValueError) as exc:raise ValueError('invalid Brownian integration phase: '+str(exc)) from exc
-            if phase.to_dict()!=integrator.to_dict():raise ValueError('Brownian integration phase does not match its settings')
+            try:phase=builtin_from_phase(integrator.name,json.loads(integration_state))
+            except (TypeError,ValueError) as exc:raise ValueError('invalid built-in integration phase: '+str(exc)) from exc
+            if phase.to_dict()!=integrator.to_dict():raise ValueError('built-in integration phase does not match its settings')
     else:
         integration_state = None
     npt_integrator = (_AxisIntegrator if axis_npt else
@@ -599,7 +599,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         charge_rate=np.array(values,dtype=float,copy=True)
     if charge_motion is None and charge_rate is not None:
         raise ValueError('charge velocities require their charge dynamics model')
-    if charge_motion is not None and integrator is not None and not isinstance(integrator,BrownianIntegrator):
+    if charge_motion is not None and integrator is not None and not isinstance(integrator,RegisteredIntegrator):
         raise ValueError('extended charge dynamics requires ordinary nuclear integration')
     def charge_snapshot(step):
         return State(range(len(x)),np.broadcast_to(mass[:,0],(len(x),)),x,v,cell if general_cell else Cell(box),step=step,

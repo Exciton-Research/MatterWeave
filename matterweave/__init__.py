@@ -497,3 +497,5 @@ from .gro import GROData,GROWriter,read_gro,iter_gro,write_gro
 __all__ += ['GROData','GROWriter','read_gro','iter_gro','write_gro']
 from .csld import CSLDTemperature,CSLDResponse
 __all__ += ['CSLDTemperature','CSLDResponse']
+from .fast_forward_langevin import FastForwardLangevinIntegrator,fast_forward_heat
+__all__ += ['FastForwardLangevinIntegrator','fast_forward_heat']

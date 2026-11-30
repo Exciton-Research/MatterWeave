@@ -76,6 +76,8 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
         if any(type(p) is ScheduledCharges or getattr(p,'protocol_absolute_steps',False) for p in run.potentials):
             run=replace(run,potentials=tuple(replace(p,step_offset=p.step_offset+global_step-local_offset)
                 if type(p) is ScheduledCharges or getattr(p,'protocol_absolute_steps',False) else p for p in run.potentials))
+        if run.integrator is not None and getattr(run.integrator,'protocol_absolute_steps',False):
+            run=replace(run,integrator=replace(run.integrator,step_offset=run.integrator.step_offset+global_step-local_offset))
         if run.minimize is not None and not (resumed is not None and i == index):
             result = minimize(state, run.potentials, run.minimize,constraints=run.constraints)
             if not result.converged:
@@ -98,9 +100,9 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
                 sphere_cache = {}
             if sphere_cache:
                 sphere_cache['_restart_virial_lower'] = last.integration_virial_lower
-            from .brownian import BrownianIntegrator
+            from .registered_integrators import RegisteredIntegrator
             integration_phase={}
-            if isinstance(run.integrator,BrownianIntegrator) and last is not None and last.settings.integrator_name==run.integrator.name:
+            if isinstance(run.integrator,RegisteredIntegrator) and last is not None and last.settings.integrator_name==run.integrator.name:
                 integration_phase['_integrator_state']=run.integrator.continue_state(last.integrator_state)
             frames = periodic_md(state.positions, state.velocities, state.cell,
                                  masses=state.masses, types=state.types, charges=state.charges, dt=run.dt, steps=count,

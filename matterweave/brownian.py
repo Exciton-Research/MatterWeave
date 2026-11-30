@@ -9,6 +9,7 @@ from random import Random
 
 from .gyration_spring import _particles
 from .integrators import CustomIntegrator,_encode_state
+from .registered_integrators import RegisteredIntegrator
 from .interactions import _number
 from .structure import _positive_integer
 
@@ -45,7 +46,7 @@ def _phase(value,parameters):
 
 
 @dataclass(frozen=True,init=False)
-class BrownianIntegrator(CustomIntegrator):
+class BrownianIntegrator(RegisteredIntegrator):
     name: str = field(init=False,default=_NAME)
     initial_state: object = field(init=False,repr=False)
     temperature: float
