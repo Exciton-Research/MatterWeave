@@ -1,0 +1,714 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "lj-geometric-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 4.440892098500626e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 2.168404344971009e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-arithmetic-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 7.771561172376096e-16,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 1.734723475976807e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-sixthpower-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 4.440892098500626e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-geometric-nve-weighted",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 4.440892098500626e-16,
+        "energy": 8.326672684688674e-17,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 8.673617379884035e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-geometric-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 1.2212453270876722e-15,
+        "energy": 4.440892098500626e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.734723475976807e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-arithmetic-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 4.440892098500626e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-sixthpower-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.734723475976807e-18,
+        "force": 6.661338147750939e-16,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 1.5178830414797062e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-geometric-nvt-weighted",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.734723475976807e-18,
+        "force": 4.996003610813204e-16,
+        "energy": 8.326672684688674e-17,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 6.505213034913027e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-geometric-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 3.8163916471489756e-17,
+        "force": 5.551115123125783e-15,
+        "energy": 1.9984014443252818e-15,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 6.938893903907228e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-arithmetic-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 3.469446951953614e-17,
+        "force": 8.770761894538737e-15,
+        "energy": 1.1102230246251565e-15,
+        "kinetic": 8.673617379884035e-18,
+        "pressure": 6.071532165918825e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-sixthpower-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.220446049250313e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 3.9968028886505635e-15,
+        "energy": 2.6645352591003757e-15,
+        "kinetic": 6.071532165918825e-18,
+        "pressure": 6.938893903907228e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-geometric-npt-weighted",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 5.204170427930421e-17,
+        "force": 1.7763568394002505e-15,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 1.214306433183765e-17,
+        "pressure": 2.2768245622195593e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-geometric-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 1.6653345369377348e-16,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.2526065174565133e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-geometric-nve-weighted",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-18,
+        "force": 8.326672684688674e-17,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.6263032587282567e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-geometric-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.6653345369377348e-16,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-geometric-nvt-weighted",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.326672684688674e-17,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.6263032587282567e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-geometric-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.9968028886505635e-15,
+        "velocity": 5.551115123125783e-17,
+        "force": 7.605027718682322e-15,
+        "energy": 1.1102230246251565e-15,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 5.312590645178972e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "morse-geometric-npt-weighted",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.1086244689504383e-15,
+        "velocity": 3.469446951953614e-17,
+        "force": 3.608224830031759e-16,
+        "energy": 3.885780586188048e-16,
+        "kinetic": 6.071532165918825e-18,
+        "pressure": 6.505213034913027e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "lj-edge-0",
+      "frames": 1,
+      "radius": 0.9,
+      "max_errors": {
+        "energy": 1.734723475976807e-18,
+        "force": 5.329070518200751e-15
+      }
+    },
+    {
+      "case": "lj-edge-1",
+      "frames": 1,
+      "radius": 1.2,
+      "max_errors": {
+        "energy": 1.1102230246251565e-16,
+        "force": 2.220446049250313e-16
+      }
+    },
+    {
+      "case": "lj-edge-2",
+      "frames": 1,
+      "radius": 2.0,
+      "max_errors": {
+        "energy": 0.0,
+        "force": 0.0
+      }
+    },
+    {
+      "case": "lj-edge-3",
+      "frames": 1,
+      "radius": 2.79999999,
+      "max_errors": {
+        "energy": 1.0842021660231559e-18,
+        "force": 1.947031464780303e-18
+      }
+    },
+    {
+      "case": "lj-edge-4",
+      "frames": 1,
+      "radius": 2.7999999999999994,
+      "max_errors": {
+        "energy": 6.505213034913025e-19,
+        "force": 1.053224967557348e-18
+      }
+    },
+    {
+      "case": "lj-edge-5",
+      "frames": 1,
+      "radius": 2.8,
+      "max_errors": {
+        "energy": 0.0,
+        "force": 0.0
+      }
+    },
+    {
+      "case": "lj-self-images",
+      "frames": 1,
+      "source_particles": 125,
+      "max_errors": {
+        "energy": 1.9984014443252818e-15,
+        "force": 3.095440570533015e-17,
+        "pressure": 5.551115123125783e-16
+      }
+    },
+    {
+      "case": "morse-edge-0",
+      "frames": 1,
+      "radius": 0.9,
+      "max_errors": {
+        "energy": 0.0,
+        "force": 0.0
+      }
+    },
+    {
+      "case": "morse-edge-1",
+      "frames": 1,
+      "radius": 1.2,
+      "max_errors": {
+        "energy": 0.0,
+        "force": 5.551115123125783e-17
+      }
+    },
+    {
+      "case": "morse-edge-2",
+      "frames": 1,
+      "radius": 2.0,
+      "max_errors": {
+        "energy": 0.0,
+        "force": 0.0
+      }
+    },
+    {
+      "case": "morse-edge-3",
+      "frames": 1,
+      "radius": 2.6999999900000002,
+      "max_errors": {
+        "energy": 0.0,
+        "force": 1.08444569445784e-17
+      }
+    },
+    {
+      "case": "morse-edge-4",
+      "frames": 1,
+      "radius": 2.6999999999999997,
+      "max_errors": {
+        "energy": 0.0,
+        "force": 6.938893903907204e-19
+      }
+    },
+    {
+      "case": "morse-edge-5",
+      "frames": 1,
+      "radius": 2.7,
+      "max_errors": {
+        "energy": 0.0,
+        "force": 0.0
+      }
+    },
+    {
+      "case": "morse-self-images",
+      "frames": 1,
+      "source_particles": 125,
+      "max_errors": {
+        "energy": 6.772360450213455e-15,
+        "force": 9.853229343548264e-18,
+        "pressure": 2.7755575615628914e-16
+      }
+    }
+  ],
+  "independent": [
+    {
+      "family": "lj",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 0.9,
+      "max_scaled_error": 1.734723475976807e-18
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 1.2,
+      "max_scaled_error": 5.551115123125783e-17
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 2.0,
+      "max_scaled_error": 1.734723475976807e-18
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 2.7998999999999996,
+      "max_scaled_error": 1.8412378690940354e-19
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 2.7999999999999994,
+      "max_scaled_error": 7.756654863650064e-19
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 2.8,
+      "max_scaled_error": 0.0
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 0.9,
+      "max_scaled_error": 0.0
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 1.2,
+      "max_scaled_error": 1.1102230246251565e-16
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 2.0,
+      "max_scaled_error": 1.734723475976807e-18
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 2.9999,
+      "max_scaled_error": 8.561385514372841e-19
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 2.9999999999999996,
+      "max_scaled_error": 7.544322486628958e-20
+    },
+    {
+      "family": "lj",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 3.0,
+      "max_scaled_error": 0.0
+    },
+    {
+      "family": "lj",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 0.9,
+      "max_scaled_error": 0.0
+    },
+    {
+      "family": "lj",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 1.2,
+      "max_scaled_error": 1.5672862892199082e-15
+    },
+    {
+      "family": "lj",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 2.0,
+      "max_scaled_error": 6.938893903907228e-18
+    },
+    {
+      "family": "lj",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 3.1999,
+      "max_scaled_error": 2.4371255474874357e-18
+    },
+    {
+      "family": "lj",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 3.1999999999999997,
+      "max_scaled_error": 1.3947789757560078e-18
+    },
+    {
+      "family": "lj",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 3.2,
+      "max_scaled_error": 0.0
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 0.9,
+      "max_scaled_error": 1.6653345369377348e-16
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 1.2,
+      "max_scaled_error": 4.5102810375396984e-17
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 2.0,
+      "max_scaled_error": 0.0
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 2.6999,
+      "max_scaled_error": 1.717952223621172e-17
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 2.6999999999999997,
+      "max_scaled_error": 2.5002387382339277e-18
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        1
+      ],
+      "radius": 2.7,
+      "max_scaled_error": 0.0
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 0.9,
+      "max_scaled_error": 3.10432584313219e-16
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 1.2,
+      "max_scaled_error": 5.551115123125783e-17
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 2.0,
+      "max_scaled_error": 1.1102230246251565e-16
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 3.1999,
+      "max_scaled_error": 3.941583116753161e-17
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 3.1999999999999997,
+      "max_scaled_error": 2.8035581133146505e-17
+    },
+    {
+      "family": "morse",
+      "types": [
+        1,
+        2
+      ],
+      "radius": 3.2,
+      "max_scaled_error": 0.0
+    },
+    {
+      "family": "morse",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 0.9,
+      "max_scaled_error": 2.041942966012019e-16
+    },
+    {
+      "family": "morse",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 1.2,
+      "max_scaled_error": 1.6653345369377348e-16
+    },
+    {
+      "family": "morse",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 2.0,
+      "max_scaled_error": 2.7755575615628914e-17
+    },
+    {
+      "family": "morse",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 2.9999,
+      "max_scaled_error": 1.8640371484648624e-17
+    },
+    {
+      "family": "morse",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 2.9999999999999996,
+      "max_scaled_error": 1.9581441112044697e-17
+    },
+    {
+      "family": "morse",
+      "types": [
+        2,
+        2
+      ],
+      "radius": 3.0,
+      "max_scaled_error": 0.0
+    }
+  ],
+  "exact_continuations": 18
+}
