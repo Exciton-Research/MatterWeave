@@ -544,3 +544,8 @@ from .cell_polynomial import CellPolynomial,CellPolynomialResponse
 from .cell_schedule import CellSchedule,CellScheduleResponse
 
 from .cell_flow import CellFlow,CellFlowResponse
+
+__all__ += ['CellOscillation','CellOscillationResponse','CellPolynomial','CellPolynomialResponse','CellSchedule','CellScheduleResponse','CellFlow','CellFlowResponse']
+
+from .flow_thermal import flow_velocity_bias,flow_kinetics,flow_temperature_rescaling,rescale_flow_temperature
+__all__ += ['flow_velocity_bias','flow_kinetics','flow_temperature_rescaling','rescale_flow_temperature']
