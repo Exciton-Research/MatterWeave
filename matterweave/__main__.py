@@ -101,7 +101,8 @@ def _frames(args, run):
                              radii=state.radii,angular_velocities=state.angular_velocities,
                              semiaxes=state.semiaxes,quaternions=state.quaternions,angular_momenta=state.angular_momenta,
                              thermostat=thermostat, pressure=args.pressure, npt=run.npt if run else None,
-                             nvt=run.nvt if run else None, constraints=run.constraints if run else None)
+                             nvt=run.nvt if run else None, constraints=run.constraints if run else None,
+                             integrator=run.integrator if run else None)
     with closing(frames):
         for frame in frames:
             yield frame, frame.forces, frame.potential_energy, frame.settings.box, frame.pressure_tensor
@@ -118,9 +119,9 @@ def _run(args):
         raise ValueError("a restart uses the saved timestep")
     run = read_run(args.input) if args.input else None
     if args.backend is None:
-        args.backend = "numpy" if args.resume or (run and (run.npt or run.nvt or run.protocol)) else "python"
-    if run and (run.npt or run.nvt or run.protocol) and args.backend != "numpy":
-        raise ValueError("NPT, NVT and staged protocols require the NumPy backend")
+        args.backend = "numpy" if args.resume or (run and (run.npt or run.nvt or run.protocol or run.integrator)) else "python"
+    if run and (run.npt or run.nvt or run.protocol or run.integrator) and args.backend != "numpy":
+        raise ValueError("NPT, NVT, built-in integrators and staged protocols require the NumPy backend")
     if (args.resume or args.checkpoint) and args.backend != "numpy":
         raise ValueError("checkpoints require --backend numpy")
     if args.checkpoint_every is not None and (not args.checkpoint or args.checkpoint_every < 1):

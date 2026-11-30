@@ -17,7 +17,7 @@ def parse_stages(data):
         raise ValueError("staged protocols require a periodic box")
     base = {key: value for key, value in data.items() if key != "stages"}
     stages, names = [], set()
-    allowed = {"name", "steps", "dt", "thermostat", "nvt", "npt", "minimize", "constraints"}
+    allowed = {"name", "steps", "dt", "thermostat", "nvt", "npt", "minimize", "constraints", "integrator"}
     for spec in specs:
         if not isinstance(spec, dict) or spec.keys() - allowed:
             raise ValueError("each stage needs a name and simulation or minimization settings")
@@ -98,13 +98,18 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
                 sphere_cache = {}
             if sphere_cache:
                 sphere_cache['_restart_virial_lower'] = last.integration_virial_lower
+            from .brownian import BrownianIntegrator
+            integration_phase={}
+            if isinstance(run.integrator,BrownianIntegrator) and last is not None and last.settings.integrator_name==run.integrator.name:
+                integration_phase['_integrator_state']=run.integrator.continue_state(last.integrator_state)
             frames = periodic_md(state.positions, state.velocities, state.cell,
                                  masses=state.masses, types=state.types, charges=state.charges, dt=run.dt, steps=count,
                                  radii=state.radii,angular_velocities=state.angular_velocities,
                                  semiaxes=state.semiaxes,quaternions=state.quaternions,angular_momenta=state.angular_momenta,
                                  contact_history=state.contact_history,charge_velocities=state.charge_velocities,**sphere_cache,
                                  thermostat=run.thermostat, npt=run.npt, nvt=run.nvt,
-                                 constraints=run.constraints, workers=workers, pressure=pressure, **_models(run))
+                                 constraints=run.constraints, workers=workers, pressure=pressure,
+                                 integrator=run.integrator,**integration_phase, **_models(run))
         begin = global_step
         with closing(frames):
             for frame in frames:

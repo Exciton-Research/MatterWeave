@@ -30,6 +30,7 @@ class Run:
     protocol: dict | None = None
     constraints: Rattle | None = None
     source_paths: tuple = ()
+    integrator: object = None
 
 
 def _unique_fields(pairs):
@@ -324,7 +325,7 @@ def _parse(data):
     if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != 1:
         raise ValueError("expected a run file with version 1")
     unknown = data.keys() - {"version", "positions", "velocities", "masses", "types", "box",
-                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages", "charges", "charge_velocities", "tilts", "periodic", "constraints", "radii", "angular_velocities", "semiaxes", "quaternions", "angular_momenta"}
+                             "potentials", "dt", "steps", "thermostat", "special_bonds", "minimize", "npt", "nvt", "stages", "charges", "charge_velocities", "tilts", "periodic", "constraints", "radii", "angular_velocities", "semiaxes", "quaternions", "angular_momenta", "integrator"}
     if unknown:
         raise ValueError(f"unknown run field {min(unknown)!r}")
     data = _resolve_files(data)
@@ -570,7 +571,13 @@ def _parse(data):
             raise ValueError('velocity-dependent sphere models require sphere radii')
         if minimization is not None:
             _validate_models(terms,constraints)
-    return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt, constraints=constraints)
+    integrator=None
+    if data.get('integrator') is not None:
+        from .brownian import brownian_from_spec
+        integrator=brownian_from_spec(data['integrator']);integrator.validate_rows(n)
+        if state.cell is None or state.radii is not None or state.semiaxes is not None or any(control is not None for control in (thermostat,npt,nvt,constraints)):
+            raise ValueError('Brownian integration requires fixed-cell points and exclusive integration control')
+    return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt, constraints=constraints,integrator=integrator)
 
 
 def read_run(path):
