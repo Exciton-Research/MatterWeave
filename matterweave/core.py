@@ -438,7 +438,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     potentials = tuple(potentials)
     reflecting = any(getattr(p,'reflects_particles',False) for p in potentials)
     end_steps=tuple(p for p in potentials if getattr(p,'updates_velocities_at_end',False))
-    if constraints is not None and end_steps:raise ValueError('end-of-step velocity gates do not support RATTLE constraints')
+    if constraints is not None and end_steps:raise ValueError('end-of-step velocity operations do not support RATTLE constraints')
     from .charge_dynamics import charge_propagator
     charge_motion=charge_propagator(potentials,state)
     if charge_motion is not None:state=charge_motion.initialize(state)

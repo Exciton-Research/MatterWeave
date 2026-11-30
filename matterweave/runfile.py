@@ -434,6 +434,7 @@ def _parse(data):
             if name=='group_torque_drive' and field=='torque':continue
             if name=='flow_momentum_constraint' and field=='directions':continue
             if name=='one_way_gate' and field=='direction':continue
+            if name=='momentum_control' and field in ('linear','angular','rescale'):continue
             if name=='charge_dynamics' and field in ('damping_time','bath_seed'):continue
             if name=='mdr' and field in ('region_walls','wall_dt'):continue
             if name in ('intrinsic_torque','torque_override') and field=='torque':continue
@@ -547,7 +548,7 @@ def _parse(data):
     if any(getattr(p,'reflects_particles',False) for p in terms) and (constraints is not None or minimization is not None):
         raise ValueError('hard reflecting boundaries require unconstrained dynamics')
     if any(getattr(p,'updates_velocities_at_end',False) for p in terms) and (constraints is not None or minimization is not None):
-        raise ValueError('end-of-step velocity gates require unconstrained dynamics')
+        raise ValueError('end-of-step velocity operations require unconstrained dynamics')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
         if state.radii is None and any(getattr(term,'requires_spheres',False) for term in terms):
             raise ValueError('velocity-dependent sphere models require sphere radii')

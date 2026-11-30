@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "positions": [
+    [
+      1.0,
+      2.0,
+      3.0
+    ],
+    [
+      2.0,
+      2.5,
+      3.1
+    ],
+    [
+      2.7,
+      3.0,
+      2.0
+    ],
+    [
+      3.2,
+      2.1,
+      2.4
+    ]
+  ],
+  "velocities": [
+    [
+      -0.3,
+      0.2,
+      -0.1
+    ],
+    [
+      0.1,
+      -0.2,
+      0.3
+    ],
+    [
+      -0.2,
+      -0.1,
+      0.2
+    ],
+    [
+      0.2,
+      0.3,
+      -0.2
+    ]
+  ],
+  "masses": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "box": [
+    8.0,
+    8.0,
+    8.0
+  ],
+  "potentials": [
+    {
+      "style": "uniform_field",
+      "acceleration": [
+        0.01,
+        0.0,
+        0.0
+      ],
+      "force": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "particles": null,
+      "virial_mode": "none"
+    },
+    {
+      "style": "momentum_control",
+      "every": 3,
+      "linear": [
+        true,
+        true,
+        true
+      ],
+      "angular": true,
+      "rescale": true,
+      "region": null,
+      "particles": null,
+      "eigen_tolerance": 1e-12,
+      "max_atoms": 1000000
+    }
+  ],
+  "dt": 0.001,
+  "steps": 80
+}

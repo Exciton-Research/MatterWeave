@@ -53,7 +53,7 @@ class OneWayGate:
         for i in indices:velocities[i][axis]=-velocities[i][axis]
         return replace(state,velocities=velocities)
 
-    def apply_arrays(self,positions,velocities,cell,step):
+    def apply_arrays(self,positions,velocities,cell,step,*,masses=None):
         view=SimpleNamespace(ids=tuple(range(len(positions))),positions=positions,velocities=velocities,cell=cell,step=step);indices=self._indices(view)
         if not indices:return velocities
         result=velocities.copy();axis='xyz'.index(self.direction[-1])

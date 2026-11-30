@@ -393,6 +393,8 @@ from .flow_momentum import FlowMomentumConstraint,FlowMomentumResponse
 __all__ += ['FlowMomentumConstraint','FlowMomentumResponse']
 from .one_way import OneWayGate
 __all__ += ['OneWayGate']
+from .momentum_control import MomentumControl
+__all__ += ['MomentumControl']
 __all__ += ["GyrationSpring"]
 from .particle_springs import ParticleSprings
 __all__ += ["ParticleSprings"]
