@@ -1,0 +1,152 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "DipoleEwald-orthogonal-negative",
+      "solver": "DipoleEwald",
+      "total_charge": -0.4,
+      "corrected_energy": 4.386161572833558e-14,
+      "corrected_force": 2.6228955735277558e-14,
+      "corrected_torque": 3.638013284720798e-15,
+      "corrected_pressure": 3.4589166383533487e-15,
+      "native_energy": -0.00576006522658192,
+      "finite_charge_slab_energy": -0.006197909311954461
+    },
+    {
+      "case": "DipolePPPM-orthogonal-negative",
+      "solver": "DipolePPPM",
+      "total_charge": -0.4,
+      "corrected_energy": 7.317449597643577e-12,
+      "corrected_force": 1.9213372024937775e-10,
+      "corrected_torque": 1.7493618283439757e-12,
+      "corrected_pressure": 3.9069208683669386e-13,
+      "native_energy": -0.005760065233943231,
+      "finite_charge_slab_energy": -0.006197909311954461
+    },
+    {
+      "case": "DipoleEwald-orthogonal-positive",
+      "solver": "DipoleEwald",
+      "total_charge": 0.4,
+      "corrected_energy": 3.8214223452293083e-14,
+      "corrected_force": 1.1655069163841685e-14,
+      "corrected_torque": 2.8139383184688782e-15,
+      "corrected_pressure": 2.7814562990075703e-15,
+      "native_energy": -0.006712960609377742,
+      "finite_charge_slab_energy": -0.006706455374267957
+    },
+    {
+      "case": "DipolePPPM-orthogonal-positive",
+      "solver": "DipolePPPM",
+      "total_charge": 0.4,
+      "corrected_energy": 9.454991477253483e-12,
+      "corrected_force": 1.881351491431966e-10,
+      "corrected_torque": 4.948852377552925e-12,
+      "corrected_pressure": 4.286594340661802e-13,
+      "native_energy": -0.006712960618870948,
+      "finite_charge_slab_energy": -0.006706455374267957
+    },
+    {
+      "case": "DipoleEwald-tilted-negative",
+      "solver": "DipoleEwald",
+      "total_charge": -0.4,
+      "corrected_energy": 4.936589331760999e-14,
+      "corrected_force": 3.770848833755408e-14,
+      "corrected_torque": 4.57053557327558e-15,
+      "corrected_pressure": 3.965300039276282e-15,
+      "native_energy": -0.005766945730224983,
+      "finite_charge_slab_energy": -0.006197909311954461
+    },
+    {
+      "case": "DipolePPPM-tilted-negative",
+      "solver": "DipolePPPM",
+      "total_charge": -0.4,
+      "corrected_energy": 9.608524045856548e-12,
+      "corrected_force": 1.8333438398974273e-10,
+      "corrected_torque": 1.9237446414922647e-12,
+      "corrected_pressure": 3.864093391775774e-13,
+      "native_energy": -0.005766945739882873,
+      "finite_charge_slab_energy": -0.006197909311954461
+    },
+    {
+      "case": "DipoleEwald-tilted-positive",
+      "solver": "DipoleEwald",
+      "total_charge": 0.4,
+      "corrected_energy": 4.368207184857198e-14,
+      "corrected_force": 2.3663076903955786e-14,
+      "corrected_torque": 2.7663418430967646e-15,
+      "corrected_pressure": 3.1775627864615713e-15,
+      "native_energy": -0.006717045309591095,
+      "finite_charge_slab_energy": -0.006706455374267957
+    },
+    {
+      "case": "DipolePPPM-tilted-positive",
+      "solver": "DipolePPPM",
+      "total_charge": 0.4,
+      "corrected_energy": 1.1020240275882998e-11,
+      "corrected_force": 1.7705467146197204e-10,
+      "corrected_torque": 4.502742236876206e-12,
+      "corrected_pressure": 4.157353646993926e-13,
+      "native_energy": -0.006717045320655018,
+      "finite_charge_slab_energy": -0.006706455374267957
+    }
+  ],
+  "dynamics": [
+    {
+      "solver": "DipoleEwald",
+      "ensemble": "nve",
+      "energy_drifts": [
+        1.5305985645586162e-13,
+        3.826973460352434e-14
+      ],
+      "exact_restart": true
+    },
+    {
+      "solver": "DipoleEwald",
+      "ensemble": "nvt",
+      "energy_drifts": [
+        3.50551723083542e-08,
+        8.763717897208867e-09
+      ],
+      "exact_restart": true
+    },
+    {
+      "solver": "DipoleEwald",
+      "ensemble": "xy-pressure",
+      "energy_drifts": [
+        2.0098897546283467e-09,
+        5.024715643564548e-10
+      ],
+      "exact_restart": true
+    },
+    {
+      "solver": "DipolePPPM",
+      "ensemble": "nve",
+      "energy_drifts": [
+        1.5309975509580909e-13,
+        3.827146932700032e-14
+      ],
+      "exact_restart": true
+    },
+    {
+      "solver": "DipolePPPM",
+      "ensemble": "nvt",
+      "energy_drifts": [
+        3.5055172301415305e-08,
+        8.763717878126909e-09
+      ],
+      "exact_restart": true
+    },
+    {
+      "solver": "DipolePPPM",
+      "ensemble": "xy-pressure",
+      "energy_drifts": [
+        2.0098896991171955e-09,
+        5.024713423118499e-10
+      ],
+      "exact_restart": true
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial KSPACE/DIPOLE",
+  "conventions": "Source charged dipolar Ewald/disp slabs are rejected by that implementation. The reference here is explicitly source fully periodic Ewald in the same vacuum-extended cell plus an independent slab correction from a finite three-charge representation of each charged dipole. This correction includes the intrinsic-dipole second density moment. Source real erfc and reversed background-virial differences are accounted for separately. Pressure converts source extended volume to physical volume and includes the correction derivative. No claim of direct source charged-dipolar-slab compatibility is made."
+}
