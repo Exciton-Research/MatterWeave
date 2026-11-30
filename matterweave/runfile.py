@@ -459,7 +459,9 @@ def _parse(data):
             from .native import potential_spec
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(ParticleSprings.from_state(state,**arguments))
+        if name=='activation_schedule' and special is not None:raise ValueError('activation schedules require molecular exclusions inside the nested model')
         for field, value in params.items():
+            if name=='activation_schedule' and field in ('model','after'):continue
             if name=='zero_pair' and field=='full':continue
             if name=='density_mode_bias' and field=='coordinates':continue
             if name=='group_torque_drive' and field=='torque':continue

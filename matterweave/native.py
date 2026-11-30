@@ -59,6 +59,7 @@ from .cmap import CMAP
 from .class2_extended import Class2P6Angles,Class2XEAngles,Class2XEDihedrals
 from .charmm_force_switch import CharmmForceSwitch,CharmmForceSwitchDihedrals,CoulombShiftedForce
 from .charge_sites import ElectricField,TIP4PCharges
+from .activation_schedule import ActivationSchedule
 from .dihedral_models import (_ProperDihedrals,MultiHarmonicDihedrals,NHarmonicDihedrals,
     QuadraticDihedrals,HelixDihedrals,CosineSquaredRestrictedDihedrals,CosineShiftExpDihedrals)
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
@@ -320,6 +321,7 @@ STYLES = {
     'particle_springs': ParticleSprings,
     'group_spring': GroupSpring,
     'group_pull': GroupPull,
+    'activation_schedule': ActivationSchedule,
     'softcore_lj': SoftCoreLennardJones,
     'softcore_coulomb': SoftCoreCoulomb,
     'softcore_class2': SoftCoreClass2LennardJones,
@@ -395,7 +397,7 @@ def potential_spec(potential):
         if type(potential) is OneWayGate and f.name=='region':value=region_spec(value)
         if type(potential) is RadialMixture and f.name == 'pairs':
             value = tuple((a,b,potential_spec(pair)) for a,b,pair in value)
-        if type(potential) in (ChargeDynamics,ScheduledCharges,CovalentImages,REBOImages,AIREBOImages,MEAMImages) and f.name=='model':value=potential_spec(value)
+        if type(potential) in (ActivationSchedule,ChargeDynamics,ScheduledCharges,CovalentImages,REBOImages,AIREBOImages,MEAMImages) and f.name=='model':value=potential_spec(value)
         if type(potential) in (PeriodicImages,ShiftedTersoff) and f.name == 'pair':
             value = potential_spec(value)
         if type(potential) in (LongRangeQEq,InducedDipoles,TIP4PCharges) and f.name == 'electrostatics':
@@ -465,7 +467,7 @@ def potential_from_spec(spec, *, base_directory=None):
                 raise ValueError('funcfl alloy files require element and local path rows')
             resolved.append((row[0],Path(base_directory or Path.cwd())/row[1]))
         return EAM.from_funcfl_alloy(resolved,type_elements=mapping)
-    if style in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images','meam_images') and isinstance(params.get('model'),dict):
+    if style in ('activation_schedule','charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images','meam_images') and isinstance(params.get('model'),dict):
         params['model']=potential_from_spec(params['model'],base_directory=base_directory)
     if style == 'periodic_images' and params.get('image_special_bonds') is not None:
         if not isinstance(params['image_special_bonds'],dict):
@@ -636,6 +638,7 @@ def split_potentials(potentials):
 
 
 def validate_topology(potential, count):
+    if type(potential) is ActivationSchedule:validate_topology(potential.model,count)
     if type(potential) is E3B:
         if any(not 0<=i<count for water in potential.waters for i in water):
             raise ValueError('E3B water IDs must refer to the imported system')

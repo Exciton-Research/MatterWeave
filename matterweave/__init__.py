@@ -592,3 +592,6 @@ __all__ += ["SoftCoreEwaldReal"]
 
 from .softcore_charmm import SoftCoreCharmmLennardJones
 __all__ += ["SoftCoreCharmmLennardJones"]
+
+from .activation_schedule import ActivationSchedule
+__all__ += ['ActivationSchedule']
