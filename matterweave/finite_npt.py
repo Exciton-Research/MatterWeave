@@ -150,4 +150,7 @@ def pressure_steps(state,terms,dt,steps,saved,ensemble):
     yield state,result
     for _ in range(steps):
         state,result = ensemble.advance(state,result,terms)
+        if any(getattr(p,'updates_velocities_at_end',False) for p in terms):
+            from .one_way import end_step_state
+            state=end_step_state(state,terms)
         yield state,result

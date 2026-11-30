@@ -23,6 +23,7 @@ def steps(state,terms,dt,count,saved,ensemble,thermostat,constraints=None):
         return
     state,result = next(velocity_verlet(state,terms,dt,0,virial=True,_restart_evaluation=saved,**control))
     yield state,result
+    control['_apply_end_steps']=False
 
     def thermalize(state):
         temperature = ensemble.settings.target(ensemble.step)
@@ -41,4 +42,7 @@ def steps(state,terms,dt,count,saved,ensemble,thermostat,constraints=None):
         state,result = next(integration)
         integration.close()
         state = thermalize(state)
+        if any(getattr(p,'updates_velocities_at_end',False) for p in terms):
+            from .one_way import end_step_state
+            state=end_step_state(state,terms)
         yield state,result

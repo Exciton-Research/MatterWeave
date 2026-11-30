@@ -427,7 +427,7 @@ def _spin_kick(state, torques, dt):
 
 def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, steps: int, *,
                     thermostat: Langevin | None = None, virial=False, constraints=None,
-                    _restart_evaluation=None,_report_constraints=True):
+                    _restart_evaluation=None,_report_constraints=True,_apply_end_steps=True):
     """Yield (state, evaluation) at step zero and each complete timestep.
 
     Potentials supply conservative forces. With a Langevin bath the evaluation
@@ -437,6 +437,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         raise ValueError("expected a positive finite timestep and nonnegative integer steps")
     potentials = tuple(potentials)
     reflecting = any(getattr(p,'reflects_particles',False) for p in potentials)
+    end_steps=tuple(p for p in potentials if getattr(p,'updates_velocities_at_end',False))
+    if constraints is not None and end_steps:raise ValueError('end-of-step velocity gates do not support RATTLE constraints')
     from .charge_dynamics import charge_propagator
     charge_motion=charge_propagator(potentials,state)
     if charge_motion is not None:state=charge_motion.initialize(state)
@@ -539,6 +541,9 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         if constraints is not None:
             state = replace(state, velocities=constraints.velocities(state.positions,state.velocities,
                             state.masses,state.cell,dt,state.ids))
+        if end_steps and _apply_end_steps:
+            from .one_way import end_step_state
+            state=end_step_state(state,end_steps)
         if not isfinite(state.kinetic_energy) or not isfinite(result.energy+state.kinetic_energy):
             raise ValueError("kinetic or total energy exceeds the finite range")
         yield state, reported(state, result)

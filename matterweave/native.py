@@ -107,6 +107,7 @@ from .gyration_spring import GyrationSpring
 from .density_bias import DensityModeBias
 from .group_torque_drive import GroupTorqueDrive
 from .flow_momentum import FlowMomentumConstraint
+from .one_way import OneWayGate
 from .particle_springs import ParticleSprings
 from .group_spring import GroupSpring
 from .attraction_field import AttractionField
@@ -258,6 +259,7 @@ STYLES = {'snap': SNAP,
     'density_mode_bias': DensityModeBias,
     'group_torque_drive': GroupTorqueDrive,
     'flow_momentum_constraint': FlowMomentumConstraint,
+    'one_way_gate': OneWayGate,
     'particle_springs': ParticleSprings,
     'group_spring': GroupSpring,
     'attraction_field': AttractionField,
@@ -322,6 +324,7 @@ def potential_spec(potential):
         if type(potential) is ChunkSprings and f.name=='reference':value=value.to_dict()
         if type(potential) is MDRContact and f.name=='region_walls':
             value=tuple((region_spec(region),gamma) for region,gamma in value)
+        if type(potential) is OneWayGate and f.name=='region':value=region_spec(value)
         if type(potential) is RadialMixture and f.name == 'pairs':
             value = tuple((a,b,potential_spec(pair)) for a,b,pair in value)
         if type(potential) in (ChargeDynamics,ScheduledCharges,CovalentImages,REBOImages,AIREBOImages,MEAMImages) and f.name=='model':value=potential_spec(value)

@@ -391,6 +391,8 @@ from .group_torque_drive import GroupTorqueDrive,GroupTorqueResponse
 __all__ += ['GroupTorqueDrive','GroupTorqueResponse']
 from .flow_momentum import FlowMomentumConstraint,FlowMomentumResponse
 __all__ += ['FlowMomentumConstraint','FlowMomentumResponse']
+from .one_way import OneWayGate
+__all__ += ['OneWayGate']
 __all__ += ["GyrationSpring"]
 from .particle_springs import ParticleSprings
 __all__ += ["ParticleSprings"]

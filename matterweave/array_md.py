@@ -539,6 +539,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     from .native import potential_spec
     potentials = tuple(potentials)
     reflectors = tuple(p for p in potentials if getattr(p,'reflects_particles',False))
+    end_steps=tuple(p for p in potentials if getattr(p,'updates_velocities_at_end',False))
+    if constraints is not None and end_steps:raise ValueError('end-of-step velocity gates do not support RATTLE constraints')
     if constraints is not None and reflectors:
         raise ValueError('hard reflections do not support RATTLE constraints')
     for term in potentials:
@@ -826,6 +828,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             constraint_forces = None
             if step and charge_motion is not None:
                 charge,charge_rate=charge_arrays(charge_motion.kick(charge_snapshot(start_step+step),dt/2,phase=1))
+            if step and end_steps:
+                end_cell=cell if general_cell else Cell(tuple(map(float,box)))
+                for gate in end_steps:v=gate.apply_arrays(x,v,end_cell,start_step+step)
             constraint_tally = np.zeros(6)
             if constraints is not None:
                 v = constraint_solver.velocities(x,v)
