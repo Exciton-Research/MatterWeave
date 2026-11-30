@@ -160,6 +160,9 @@ class LammpsData:
                 result.append((label,k,int(n),phase*pi/180,weight))
             elif style == 'opls' and kind == 'Dihedrals' and len(values) == 4:
                 result.append((label,tuple((k/2,n,0. if n%2 else pi) for n,k in enumerate(values,1))))
+            elif style=='harmonic/restrain' and kind=='Bonds':
+                if len(values)!=1:raise ValueError('initial bond restraints require a single stiffness')
+                result.append((label,*values))
             elif style in ('gromos','quartic/exp') and kind=='Bonds':
                 if len(values)!=(2 if style=='gromos' else 6):raise ValueError('invalid polynomial bond coefficient count')
                 result.append((label,*values))

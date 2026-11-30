@@ -54,6 +54,7 @@ from .bonded_tables import TabulatedBonds,TabulatedAngles,read_bonded_table
 from .dipole_angles import DipoleAngles
 from .polynomial_bonds import GromosBonds,QuarticExponentialBonds
 from .cosine_impropers import CosineSquaredImpropers,RingImpropers
+from .initial_bonds import InitialLengthBonds
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
@@ -186,6 +187,7 @@ __all__ += ['TabulatedBonds','TabulatedAngles','read_bonded_table']
 __all__ += ['DipoleAngles']
 __all__ += ['GromosBonds','QuarticExponentialBonds']
 __all__ += ['CosineSquaredImpropers','RingImpropers']
+__all__ += ['InitialLengthBonds']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']
