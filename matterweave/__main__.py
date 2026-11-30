@@ -201,6 +201,9 @@ def _write_run(args, run):
                             timestep = 0. if staged else getattr(getattr(state,'settings',None),'dt',args.dt)
                             dump = outputs.enter_context(DCDWriter(args.dump,dt=timestep,interval=args.dump_every or 1))
                             first_dump_step = state.step
+                        elif args.dump_format == 'binary':
+                            from .binary_dump_writer import BinaryDumpWriter
+                            dump=outputs.enter_context(BinaryDumpWriter(args.dump))
                         else:
                             if box is None:
                                 raise ValueError("--dump requires a periodic box")
@@ -222,6 +225,8 @@ def _write_run(args, run):
                                   (args.dump_format != 'dcd' or state.step != dumped_state.step))):
                     if args.dump_format == 'dcd':
                         dump.write(state)
+                    elif args.dump_format == 'binary':
+                        dump.write(state,forces=forces,box=box)
                     else:
                         write_dump_frame(dump, state, forces, box)
                     dumped_state = state
@@ -256,8 +261,9 @@ def _write_run(args, run):
                 if args.stop_file and args.stop_file.exists():
                     break
             if last_step is not None:
-                if args.dump and args.dump_format == 'lammps' and dumped_state is not state:
-                    write_dump_frame(dump, state, forces, box)
+                if args.dump and args.dump_format in ('lammps','binary') and dumped_state is not state:
+                    if args.dump_format=='binary':dump.write(state,forces=forces,box=box)
+                    else:write_dump_frame(dump, state, forces, box)
                 if args.checkpoint:
                     from .checkpoint import save_checkpoint
                     save_checkpoint(args.checkpoint, state)
@@ -281,7 +287,7 @@ def main():
     parser.add_argument("--stop-file", metavar="FILE", type=Path,
                         help="stop after a completed frame when this file exists")
     parser.add_argument("--dump", metavar="FILE", type=Path, help="create a trajectory")
-    parser.add_argument("--dump-format", choices=('lammps','dcd'), default='lammps', help="trajectory format (default lammps)")
+    parser.add_argument("--dump-format", choices=('lammps','dcd','binary'), default='lammps', help="trajectory format (default lammps)")
     parser.add_argument("--dump-every", type=int, metavar="N", help="trajectory interval (default 1)")
     parser.add_argument("--steps", type=int, help="steps to advance (overrides the input file)")
     parser.add_argument("--dt", type=float, help="timestep in reduced units (overrides the input file)")
