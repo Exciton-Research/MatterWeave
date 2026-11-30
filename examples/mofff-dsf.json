@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "system": {
+    "file": "mofff-dsf.data"
+  },
+  "potentials": {
+    "mofff_pairs": {
+      "lammps_coefficients": "buck6d/coul/gauss/dsf",
+      "method": "dsf",
+      "cutoff": 3.0,
+      "smooth": 0.7,
+      "coulomb_cutoff": 3.4
+    },
+    "cosine_buckingham_angles": {
+      "topology": "system",
+      "lammps_coefficients": "cosine/buck6d",
+      "pairs": [
+        [
+          1,
+          1,
+          1.2,
+          2.0,
+          0.12,
+          0.4,
+          0.7,
+          3.0
+        ],
+        [
+          1,
+          2,
+          1.4,
+          1.8,
+          0.2,
+          0.6,
+          0.9,
+          3.2
+        ],
+        [
+          2,
+          2,
+          1.1,
+          2.2,
+          0.15,
+          0.5,
+          0.8,
+          2.8
+        ]
+      ],
+      "cutoff": 3.0,
+      "smooth": 0.7
+    }
+  },
+  "special_bonds": {
+    "lj": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "coul": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "dt": 0.0001,
+  "steps": 20
+}

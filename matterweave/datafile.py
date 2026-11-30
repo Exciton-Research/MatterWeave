@@ -134,6 +134,10 @@ class LammpsData:
                     reference=_floats(tokens[:1])[0]
                     result.append((label,reference*pi/180 if kind=='Angles' else reference,tokens[1]))
                 continue
+            if style=='cosine/buck6d' and kind=='Angles':
+                values=_floats(row[1:])
+                if len(values)!=3 or values[1]<=0 or not values[1].is_integer():raise ValueError('cosine/buck6d requires strength, positive integer multiplicity and phase')
+                result.append((label,values[0],int(values[1]),values[2]*pi/180));continue
             if style in ('spica','sdk') and kind=='Angles':
                 raw=row[1:]
                 if len(raw) not in (2,3,5):raise ValueError('SPICA angles require strength, target and optional repulsive scale or legacy parameters')
@@ -295,7 +299,7 @@ class LammpsData:
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
         if inner is not None and style!='lj/smooth':
             raise ValueError('an inner cutoff applies only to smooth LJ coefficient import')
-        if style not in ('lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
+        if style not in ('buck6d/coul/gauss/dsf','buck6d/coul/gauss/long','lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
                 'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','lj/smooth','cosine/squared',
                 'lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
             raise ValueError('unsupported source pair coefficient style')
@@ -314,6 +318,11 @@ class LammpsData:
                     raise ValueError('supply a positive cosine-squared cutoff for coefficient import')
                 result.append((*(labels*2 if diagonal else labels),*values[:2],radius,wca));continue
             values = _floats(row[offset:])
+            if style in ('buck6d/coul/gauss/dsf','buck6d/coul/gauss/long'):
+                if len(values) not in (5,6):raise ValueError('MOF-FF source rows require A, decay, C, D, Gaussian width and optional cutoff')
+                radius=values[5] if len(values)==6 else cutoff
+                if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:raise ValueError('supply a positive MOF-FF pair cutoff')
+                result.append((*(labels*2 if diagonal else labels),*values[:5],radius));continue
             if style=='lj/smooth':
                 if len(values) not in (2,4):
                     raise ValueError('smooth LJ coefficients require epsilon, sigma and optional inner/outer cutoffs')

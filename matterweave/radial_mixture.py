@@ -5,6 +5,7 @@ from math import exp,isfinite,sqrt
 from types import MappingProxyType
 
 from .core import Evaluation,particle_type
+from .mofff import DampedBuckingham,MOFFFPairs
 from .interactions import Buckingham,Morse,SoftPair,Yukawa,_number,_RadialPair
 from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
@@ -52,7 +53,7 @@ class BornMayerHuggins(_RadialPair):
             exponential/self.rho-6*self.dispersion*sixth*inverse+8*self.repulsion*eighth*inverse)
 
 
-_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,CubicLennardJones,CosineSquaredPair,SmoothLennardJones,CharmmCoulomb,
+_RADIAL_TYPES=(DampedBuckingham,Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,CubicLennardJones,CosineSquaredPair,SmoothLennardJones,CharmmCoulomb,
     ExpressionPair,ChargeExpressionPair,SphereExpressionPair)
 
 
@@ -80,7 +81,7 @@ class RadialMixture(_VirialPotential):
             key=tuple(sorted(map(particle_type,row[:2])))
             pair=row[2]
             if isinstance(pair,dict):
-                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
+                if pair.get('style') not in ('damped_buckingham','morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
                         'expanded_lj','cubic_lj','cosine_squared_pair','smooth_lj','charmm_coulomb','expression_pair',
                         'charge_expression_pair','sphere_expression_pair'):
                     raise ValueError('radial mixture requires a supported radial pair or expression')

@@ -126,7 +126,7 @@ def _resolve_system(data,directory):
                'meltable_wormlike_angles':'Angles',
                'quartic_angles':'Angles','mm3_angles':'Angles','simple_fourier_angles':'Angles',
                'cross_angles':'Angles',
-               'spica_angles':'Angles','tabulated_angles':'Angles','tabulated_bonds':'Bonds','dipole_angles':'Angles',
+               'cosine_buckingham_angles':'Angles','spica_angles':'Angles','tabulated_angles':'Angles','tabulated_bonds':'Bonds','dipole_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
                'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
@@ -204,6 +204,10 @@ def _resolve_system(data,directory):
                 raise ValueError('pair coefficient style must match the selected potential')
             radius=params.get('cutoff') if style=='zbl_mixture' else params.pop('cutoff',None)
             params['coefficients'] = imported.pair_coefficients(coefficient_style,radius)
+        if style=='mofff_pairs' and 'lammps_coefficients' in params:
+            expected='buck6d/coul/gauss/'+params.get('method','dsf')
+            if 'coefficients' in params or params.pop('lammps_coefficients')!=expected:raise ValueError('MOF-FF pair import must match its charge method without explicit coefficients')
+            params['coefficients']=imported.pair_coefficients(expected,params.get('cutoff',3.))
         if style in ('charmm_lj','charmm_force_switch') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
@@ -222,7 +226,7 @@ def _resolve_system(data,directory):
             field = 'waters' if style=='tip4p_charges' else 'crossterms' if kind=='CMAP' else kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
-            angle_styles = {'dipole_angles':'dipole','tabulated_angles':'table','spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
+            angle_styles = {'cosine_buckingham_angles':'cosine/buck6d','dipole_angles':'dipole','tabulated_angles':'table','spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
                             'meltable_wormlike_angles':'mwlc','gaussian_angles':'gaussian','cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
                             'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
@@ -341,7 +345,7 @@ def _parse(data):
            or entry['style'] not in STYLES for entry in entries):
         raise ValueError('expected parameters for a supported potential')
     special = None
-    pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+    pair_styles = {'damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
