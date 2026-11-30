@@ -56,6 +56,7 @@ from .mie import Mie,MieMixture
 from .zbl import ZBL,ZBLMixture
 from .gaussian_pairs import GaussianPair,GaussianBarrier,GaussianMixture
 from .expanded_lj import ExpandedLennardJones,ExpandedLennardJonesMixture
+from .sphere_expanded_lj import SphereExpandedLennardJones,SphereExpandedLennardJonesMixture
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -170,6 +171,7 @@ __all__ += ['Mie','MieMixture']
 __all__ += ['ZBL','ZBLMixture']
 __all__ += ['GaussianPair','GaussianBarrier','GaussianMixture']
 __all__ += ['ExpandedLennardJones','ExpandedLennardJonesMixture']
+__all__ += ['SphereExpandedLennardJones','SphereExpandedLennardJonesMixture']
 __all__ += ['MultiHarmonicDihedrals','NHarmonicDihedrals','QuadraticDihedrals','HelixDihedrals',
     'CosineSquaredRestrictedDihedrals','CosineShiftExpDihedrals']
 __all__ += ['COMB']
