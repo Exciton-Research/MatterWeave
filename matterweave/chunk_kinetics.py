@@ -25,6 +25,19 @@ def _labels(values,count=None,limit=None):
     return tuple(result)
 
 
+def _partition(state,assignments,chunks,ids,max_atoms,max_chunks):
+    selected=_group(state,ids);limit=_positive_integer(max_atoms,'max_atoms');chunk_limit=_positive_integer(max_chunks,'max_chunks')
+    if len(selected)>limit:raise ValueError('chunk group exceeds max_atoms')
+    labels=_labels(assignments,len(state.ids));chunk_labels=tuple(sorted(set(labels)-{0})) if chunks is None else _labels(chunks,limit=chunk_limit)
+    if len(chunk_labels)>chunk_limit:raise ValueError('chunk count exceeds max_chunks')
+    if 0 in chunk_labels or len(set(chunk_labels))!=len(chunk_labels):raise ValueError('explicit chunk labels must be distinct and positive')
+    if set(labels)-{0}-set(chunk_labels):raise ValueError('particle assignment has an undefined chunk label')
+    members={label:[] for label in chunk_labels};chosen=[]
+    for i,(pid,label) in enumerate(zip(state.ids,labels)):
+        if pid in selected and label:members[label].append(i);chosen.append(pid)
+    return labels,chunk_labels,members,tuple(chosen)
+
+
 @dataclass(frozen=True)
 class ChunkTemperature:
     label: int
@@ -69,15 +82,8 @@ def chunk_kinetics(state,assignments,*,chunks=None,ids=None,remove_com=False,bia
     if len(axes)!=3 or any(not isinstance(v,(bool,Integral)) or v not in (0,1) for v in axes) or dimension==2 and axes[2]:raise ValueError('chunk kinetic axes require valid dimensional zero/one flags')
     atom_dof=dimension if atom_dof is None else atom_dof
     for value,name in ((atom_dof,'chunk degrees per atom'),(chunk_dof,'chunk degrees per chunk')):_number(value,name)
-    _number(boltzmann,'Boltzmann constant',positive=True);selected=_group(state,ids);limit=_positive_integer(max_atoms,'max_atoms');chunk_limit=_positive_integer(max_chunks,'max_chunks')
-    if len(selected)>limit:raise ValueError('chunk kinetic group exceeds max_atoms')
-    labels=_labels(assignments,len(state.ids));chunk_labels=tuple(sorted(set(labels)-{0})) if chunks is None else _labels(chunks,limit=chunk_limit)
-    if len(chunk_labels)>chunk_limit:raise ValueError('chunk count exceeds max_chunks')
-    if 0 in chunk_labels or len(set(chunk_labels))!=len(chunk_labels):raise ValueError('explicit chunk labels must be distinct and positive')
-    if set(labels)-{0}-set(chunk_labels):raise ValueError('particle assignment has an undefined chunk label')
-    offsets=((0.,)*3,)*len(state.ids) if bias is None else _rows(bias,len(state.ids),'chunk kinetic bias');members={label:[] for label in chunk_labels};thermal=[(0.,)*3]*len(state.ids);chosen=[]
-    for i,(pid,label) in enumerate(zip(state.ids,labels)):
-        if pid in selected and label:members[label].append(i);chosen.append(pid)
+    _number(boltzmann,'Boltzmann constant',positive=True);labels,chunk_labels,members,chosen=_partition(state,assignments,chunks,ids,max_atoms,max_chunks)
+    offsets=((0.,)*3,)*len(state.ids) if bias is None else _rows(bias,len(state.ids),'chunk kinetic bias');thermal=[(0.,)*3]*len(state.ids)
     records=[]
     for label in chunk_labels:
         indices=members[label];masses=tuple(state.masses[i] for i in indices);mass=_sum(masses);velocities=tuple(tuple(v-b if active else 0. for v,b,active in zip(state.velocities[i],offsets[i],axes)) for i in indices)

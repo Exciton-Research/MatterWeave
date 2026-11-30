@@ -363,6 +363,8 @@ from .finite_kinetics import FiniteKinetics,finite_kinetics
 from .rotation_kinetics import RotationKinetics,rotation_kinetics
 from .region_kinetics import region_particle_ids,region_kinetics,rescale_region_temperature
 from .chunk_kinetics import ChunkTemperature,ChunkKinetics,chunk_kinetics
+from .chunk_mechanics import ChunkMechanicalState,ChunkMechanics,chunk_mechanics
+__all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
 __all__ += ["ChunkTemperature","ChunkKinetics","chunk_kinetics"]
 __all__ += ["region_particle_ids","region_kinetics","rescale_region_temperature"]
 __all__ += ["RotationKinetics","rotation_kinetics"]
