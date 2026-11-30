@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from decimal import Decimal,localcontext
 from fractions import Fraction
 
+from .softcore_accumulation import _pair_result
 from .interactions import _number
 from .softcore_lj import SoftCoreLennardJones,_finite
 
@@ -16,7 +17,7 @@ class SoftCoreClass2LennardJones(SoftCoreLennardJones):
     minimum-energy separation of the fully activated 9-6 potential.
     """
 
-    def _values(self,r,derivative,weight=1.):
+    def _values(self,r,derivative,weight=1.,_raw=False):
         _number(r,'soft-core class-2 distance',nonnegative=True);r=float(r)
         if not self.epsilon or not self.activation and not derivative:return 0. if derivative else (0.,0.)
         with localcontext() as ctx:
@@ -34,4 +35,4 @@ class SoftCoreClass2LennardJones(SoftCoreLennardJones):
                     return _finite(base) if self.exponent==1 else 0.
                 common=6*alpha*lam*(1-lam);a=2*Fraction(self.exponent)*den+common;b=3*Fraction(self.exponent)*den+common;value=self._scale*decimal(epsilon*(a*a-b*b*den)/(lam*den*den))/(root*(decimal(a)+decimal(b)*root));return _finite(value)
             force=self._scale*decimal(18*epsilon*sixth*(1-den)/(radius*den*den))/(root*(1+root)) if radius else D(0)
-            return _finite(self._scale*base),_finite(force)
+            return _pair_result(self._scale*base,force,_raw)

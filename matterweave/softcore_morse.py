@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from decimal import Decimal,localcontext
 from fractions import Fraction
 
+from .softcore_accumulation import _pair_result
 from .interactions import _RadialPair,_number
 from .softcore_lj import SoftCoreLennardJones,_finite
 from .structure import _positive_integer
@@ -48,7 +49,7 @@ class SoftCoreMorse(_RadialPair):
         if not 0<self.transition_activation<1:raise ValueError('soft-core Morse transition_activation must be between zero and one, excluding endpoints')
         for name in ('exponent','max_atoms','max_pairs'):object.__setattr__(self,name,_positive_integer(getattr(self,name),name))
 
-    def _values(self,r,derivative,weight=1.):
+    def _values(self,r,derivative,weight=1.,_raw=False):
         _number(r,'soft-core Morse distance',nonnegative=True);r=float(r)
         if not self.depth or not weight or not self.activation and (not derivative or self.exponent>1):return 0. if derivative else (0.,0.)
         with localcontext() as ctx:
@@ -68,9 +69,9 @@ class SoftCoreMorse(_RadialPair):
             if derivative:return _finite(base+b)
             # Factor out 1-exp(-alpha*r), preserving the exact zero-force core.
             soft_force=2*a*depth*(-_expm1(decimal(-u)))*(difference(first,second)-_exp(scale+decimal(v-2*u))) if u and alpha else Decimal(0)
-            if low:return _finite(base+b),_finite(soft_force)
+            if low:return _pair_result(base+b,soft_force,_raw)
             blend=decimal((1-lam)/(1-join));force=soft_force-3*a*b*decimal((lam-join)/(1-join))
-            return _finite(base+blend*b),_finite(force)
+            return _pair_result(base+blend*b,force,_raw)
 
     radial=SoftCoreLennardJones.radial
     activation_derivative=SoftCoreLennardJones.activation_derivative

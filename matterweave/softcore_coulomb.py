@@ -5,11 +5,10 @@ from decimal import Decimal,localcontext
 from fractions import Fraction
 from math import hypot
 
-from .core import Evaluation
+from .softcore_accumulation import _pair_result
 from .interactions import _RadialPair,_number
 from .neighbors import image_pairs
 from .softcore_lj import _finite
-from .special_bonds import _pair_weight
 from .structure import _positive_integer
 from .zero_pair import ZeroPair,ZeroPairNeighbor
 
@@ -52,7 +51,7 @@ class SoftCoreCoulomb(_RadialPair):
                 power=activation.ln()*Decimal(self.exponent);scale=Decimal(0) if power < -50000 else power.exp()
         object.__setattr__(self,'_scale',scale)
 
-    def _values(self,r,derivative,weight=1.,charge_product=1.):
+    def _values(self,r,derivative,weight=1.,charge_product=1.,_raw=False):
         _number(r,'soft-core Coulomb distance',nonnegative=True);r=float(r)
         if not self.coupling or not charge_product or not self.activation and not derivative:return 0. if derivative else (0.,0.)
         with localcontext() as ctx:
@@ -65,7 +64,7 @@ class SoftCoreCoulomb(_RadialPair):
                     if self.exponent<1:raise ValueError('soft-core Coulomb activation derivative diverges at zero activation')
                     return _finite(decimal(prefactor)/root) if self.exponent==1 else 0.
                 return _finite(self._scale*decimal(prefactor*(Fraction(self.exponent)*den+alpha*lam*(1-lam))/(lam*den))/root)
-            return _finite(self._scale*decimal(prefactor)/root),_finite(self._scale*decimal(prefactor*radius/den)/root)
+            return _pair_result(self._scale*decimal(prefactor)/root,self._scale*decimal(prefactor*radius/den)/root,_raw)
 
     def radial(self,r):return self._values(r,False)
 
@@ -96,20 +95,5 @@ class SoftCoreCoulomb(_RadialPair):
         return ZeroPair(self.cutoff,search=self.search,max_atoms=self.max_atoms,max_pairs=self.max_pairs).neighbors(state)
 
     def _evaluate(self,state,tally):
-        lookup={pid:i for i,pid in enumerate(state.ids)};forces=[[Fraction(0)]*3 for _ in state.ids];energy=Fraction(0);work=[Fraction(0)]*6
-        for row in self._neighbors(state):
-            i,j=lookup[row.first],lookup[row.second];delta=row.displacement;r=row.distance;weight=_pair_weight(state,self.special_bonds,i,j,delta,coul=True)
-            if not weight:continue
-            value,radial=self._weighted(state,i,j,r,weight)
-            if self.cutoff_mode!='none':
-                edge,edge_force=self._weighted(state,i,j,self.cutoff,weight);value=Fraction(value)-Fraction(edge)
-                if self.cutoff_mode=='force_shift':value+=(Fraction(r)-Fraction(self.cutoff))*Fraction(edge_force);radial=Fraction(radial)-Fraction(edge_force)
-            if not r and radial:raise ValueError('soft-core Coulomb force is undefined at overlapping centers')
-            energy+=Fraction(value);addition=tuple(Fraction(radial)*Fraction(float(v))/Fraction(r) if r else Fraction(0) for v in delta)
-            if i!=j:
-                for k,v in enumerate(addition):forces[i][k]+=v;forces[j][k]-=v
-            if tally is not None:
-                for k,(a,b) in enumerate(((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))):work[k]+=Fraction(float(delta[a]))*addition[b]
-        if tally is not None:
-            for k,v in enumerate(work):tally[k]+=_finite(v)
-        return Evaluation(_finite(energy),tuple(tuple(_finite(v) for v in row) for row in forces))
+        from .softcore_accumulation import _evaluate_softcore
+        return _evaluate_softcore(self,state,tally,error='soft-core Coulomb force is undefined at overlapping centers')

@@ -11,6 +11,9 @@ from .nm_pairs import NMPair,SplitNMPair
 from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
 from .momb import MOMB
+from .softcore_accumulation import _range_radial
+from fractions import Fraction
+from sys import float_info
 from .softcore_lj import SoftCoreLennardJones
 from .softcore_coulomb import SoftCoreCoulomb
 from .gapsys_coulomb import GapsysCoulomb
@@ -149,29 +152,36 @@ class RadialMixture(_VirialPotential):
             r=hypot(*delta) if softcore else sqrt(squared)
             if (not weight and not getattr(pair,'screened_molecular_correction',False)) or (r>=pair.cutoff if softcore else squared>=pair.cutoff*pair.cutoff):
                 continue
-            if type(pair) in _SOFTCORE_COULOMB_TYPES:val,radial=pair._weighted(state,i,j,r,weight);weight=1.
-            elif type(pair) in _SOFTCORE_LJ_TYPES:val,radial=pair._values(r,False,weight);weight=1.
+            if type(pair) in _SOFTCORE_COULOMB_TYPES:val,radial=_range_radial(pair,r,weight,Fraction(float(state.charges[i]))*Fraction(float(state.charges[j])));weight=1.
+            elif type(pair) in _SOFTCORE_LJ_TYPES:val,radial=_range_radial(pair,r,weight);weight=1.
             else:val,radial=pair._particle_radial(state,i,j,r)
             if pair.cutoff_mode!='none':
-                edge,edge_force=(pair._weighted(state,i,j,pair.cutoff,_pair_weight(state,self.special_bonds,i,j,delta,coul=True)) if type(pair) in _SOFTCORE_COULOMB_TYPES else pair._values(pair.cutoff,False,_pair_weight(state,self.special_bonds,i,j,delta)) if type(pair) in _SOFTCORE_LJ_TYPES else pair._particle_cutoff(state,i,j) if getattr(pair,'variable_inputs',False)
+                edge,edge_force=(_range_radial(pair,pair.cutoff,_pair_weight(state,self.special_bonds,i,j,delta,coul=True),Fraction(float(state.charges[i]))*Fraction(float(state.charges[j]))) if type(pair) in _SOFTCORE_COULOMB_TYPES else _range_radial(pair,pair.cutoff,_pair_weight(state,self.special_bonds,i,j,delta)) if type(pair) in _SOFTCORE_LJ_TYPES else pair._particle_cutoff(state,i,j) if getattr(pair,'variable_inputs',False)
                     else self._edges[state.types[i],state.types[j]])
-                val-=edge
-                if pair.cutoff_mode=='force_shift':
+                if isinstance(radial,Fraction) or isinstance(edge_force,Fraction):
+                    val=Fraction(val)-Fraction(edge)
+                    if pair.cutoff_mode=='force_shift':val+=(Fraction(r)-Fraction(pair.cutoff))*Fraction(edge_force);radial=Fraction(radial)-Fraction(edge_force)
+                    from .softcore_lj import _finite
+                    val=_finite(val)
+                else:
+                    val-=edge
+                if pair.cutoff_mode=='force_shift' and not (isinstance(radial,Fraction) or isinstance(edge_force,Fraction)):
                     val+=(r-pair.cutoff)*edge_force
                     radial-=edge_force
             if not r and radial:
                 raise ValueError('radial mixture force is undefined at overlapping centers')
             energy+=weight*val
             if type(pair) in _SOFTCORE_TYPES:
-                from fractions import Fraction
                 from .softcore_lj import _finite
-                addition=tuple(_finite(Fraction(radial)*Fraction(float(x))/Fraction(r)) if r else 0. for x in delta)
+                exact_addition=tuple(Fraction(radial)*Fraction(float(x))/Fraction(r) if r else Fraction(0) for x in delta);addition=tuple(_finite(v) for v in exact_addition)
             else:addition=tuple(weight*radial*x/r if r else 0. for x in delta)
             if i!=j:
                 for axis,x in enumerate(addition):
                     forces[i][axis]+=x;forces[j][axis]-=x
             if tally is not None:
-                _add_outer(tally,delta,addition)
+                if type(pair) in _SOFTCORE_TYPES and (isinstance(radial,Fraction) or any(v and abs(x)<float_info.min for v,x in zip(exact_addition,addition))):
+                    for k,(a,b) in enumerate(((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))):tally[k]+=_finite(Fraction(float(delta[a]))*exact_addition[b])
+                else:_add_outer(tally,delta,addition)
         if not isfinite(energy) or not all(isfinite(x) for row in forces for x in row):
             raise ValueError('radial mixture energy or force exceeds the finite range')
         return Evaluation(energy,tuple(map(tuple,forces)))

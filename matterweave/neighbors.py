@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 from itertools import combinations, product
-from math import ceil, floor, isfinite, nextafter
+from math import ceil, floor, hypot, isfinite, nextafter
 from typing import Iterator, Literal
 
 from .core import State, Vector
@@ -69,7 +69,7 @@ def _within(state, candidates, radius):
     for i, j in candidates:
         delta = state.displacement(i, j)
         squared = sum(d*d for d in delta)
-        if squared < cutoff_sq:
+        if (hypot(*delta)<radius if not 0.<cutoff_sq<float('inf') else squared < cutoff_sq):
             yield i, j, delta, squared
 
 

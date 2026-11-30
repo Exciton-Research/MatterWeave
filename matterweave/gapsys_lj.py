@@ -4,6 +4,7 @@ from dataclasses import dataclass,field
 from decimal import Decimal,localcontext
 from fractions import Fraction
 
+from .softcore_accumulation import _pair_result
 from .interactions import _RadialPair,_number
 from .softcore_lj import SoftCoreLennardJones,_finite
 from .structure import _positive_integer
@@ -46,14 +47,14 @@ class GapsysLennardJones(_RadialPair):
 
     def inner_radius(self):return _finite(self._inner)
 
-    def _values(self,r,derivative,weight=1.,_precision=400):
+    def _values(self,r,derivative,weight=1.,_precision=400,_raw=False):
         _number(r,'Gapsys LJ distance',nonnegative=True);r=float(r)
         if not self.epsilon or not weight:return 0. if derivative else (0.,0.)
         radius=Fraction(r);epsilon=Fraction(self.epsilon)*Fraction(weight);sigma=Fraction(self.sigma);power=self._power
         if radius**6>=self._sixth:
             if not radius:raise ValueError('unsmoothed Lennard-Jones centers overlap')
             rep=epsilon*self._repulsive*(sigma/radius)**power;attr=epsilon*self._attractive*(sigma/radius)**6
-            return 0. if derivative else (_finite(rep+attr),_finite((power*rep+6*attr)/radius))
+            return 0. if derivative else _pair_result(rep+attr,(power*rep+6*attr)/radius,_raw)
         with localcontext() as ctx:
             ctx.prec=_precision
             def decimal(value):return Decimal(value.numerator)/Decimal(value.denominator)
@@ -72,8 +73,8 @@ class GapsysLennardJones(_RadialPair):
             energy=c0+c1*gap+c2*gap*gap;force=c1+2*c2*gap
             # Stationary separations can cancel every leading coefficient.
             # Recompute the root as well as the polynomial before rounding.
-            if _precision==400 and (cancelled(energy,abs(c0)+abs(c1*gap)+abs(c2*gap*gap)) or cancelled(force,abs(c1)+abs(2*c2*gap))):return self._values(r,False,weight,2000)
-            return _finite(energy),_finite(force/inner)
+            if _precision==400 and (cancelled(energy,abs(c0)+abs(c1*gap)+abs(c2*gap*gap)) or cancelled(force,abs(c1)+abs(2*c2*gap))):return self._values(r,False,weight,2000,_raw=_raw)
+            return _pair_result(energy,force/inner,_raw)
 
     radial=SoftCoreLennardJones.radial
     activation_derivative=SoftCoreLennardJones.activation_derivative

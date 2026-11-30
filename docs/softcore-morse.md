@@ -101,3 +101,12 @@ orthogonal and tilted cells, primitive images versus source supercells,
 independent high-precision kernels and activation derivatives, and exact
 continuations. Cartesian and affine finite differences independently check
 conservative forces and cell work.
+
+## Range and execution cost
+
+Radial underflow is handled before Cartesian and cell-work contractions,
+so a rounded zero force does not discard representable virial or pressure.
+Uniform evaluation uses a certified bounded cell-work sum with an exact
+rational fallback. Typed tables and image compositions retain the same
+range safeguard. These are reference kernels inside either execution backend;
+see [measured costs and bounds](reference-performance.md).

@@ -4,6 +4,7 @@ from dataclasses import dataclass,field
 from decimal import Decimal,localcontext
 from fractions import Fraction
 
+from .softcore_accumulation import _pair_result
 from .interactions import _RadialPair,_number
 from .softcore_coulomb import SoftCoreCoulomb
 from .softcore_lj import _finite
@@ -54,7 +55,7 @@ class GapsysCoulomb(_RadialPair):
         with localcontext() as ctx:
             ctx.prec=120;return _finite(self._inner(Fraction(float(first_charge))*Fraction(float(second_charge))))
 
-    def _values(self,r,derivative,weight=1.,charge_product=1.):
+    def _values(self,r,derivative,weight=1.,charge_product=1.,_raw=False):
         _number(r,'Gapsys Coulomb distance',nonnegative=True);r=float(r)
         if not self.coupling or not weight or not charge_product:return 0. if derivative else (0.,0.)
         with localcontext() as ctx:
@@ -63,13 +64,13 @@ class GapsysCoulomb(_RadialPair):
             q=decimal(prefactor)
             if radial_sixth>=sixth:
                 if not radius:raise ValueError('unsmoothed Coulomb centers overlap')
-                return 0. if derivative else (_finite(q/radius),_finite(q/radius**2))
+                return 0. if derivative else _pair_result(q/radius,q/radius**2,_raw)
             inner=decimal(base)*self._root
             # Rationalize R-r using R**6, which is an exact rational input.
             # This retains a small activation derivative even when R rounds to r.
             denominator=sum((inner**(5-k)*(radius**k if k else Decimal(1)) for k in range(6)),Decimal(0));gap=decimal(sixth-radial_sixth)/(denominator*inner)
             if derivative:return _finite(-q*gap*gap/(2*Decimal(self.activation)*inner))
-            return _finite(q*(1+gap+gap*gap)/inner),_finite(q*(1+2*gap)/inner**2)
+            return _pair_result(q*(1+gap+gap*gap)/inner,q*(1+2*gap)/inner**2,_raw)
 
     # Both charge models share geometric accumulation and portable input handling.
     radial=SoftCoreCoulomb.radial

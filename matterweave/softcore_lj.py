@@ -5,10 +5,9 @@ from decimal import Decimal,localcontext
 from fractions import Fraction
 from math import hypot,isfinite
 
-from .core import Evaluation
+from .softcore_accumulation import _pair_result
 from .interactions import _RadialPair,_number
 from .neighbors import image_pairs
-from .special_bonds import _pair_weight
 from .structure import _positive_integer
 from .zero_pair import ZeroPair,ZeroPairNeighbor
 
@@ -57,7 +56,7 @@ class SoftCoreLennardJones(_RadialPair):
                 scale=Decimal(0) if power < -50000 else power.exp()
         object.__setattr__(self,'_scale',scale)
 
-    def _values(self,r,derivative,weight=1.):
+    def _values(self,r,derivative,weight=1.,_raw=False):
         _number(r,'soft-core distance',nonnegative=True);r=float(r)
         if not self.epsilon or not self.activation and not derivative:return 0. if derivative else (0.,0.)
         with localcontext() as ctx:
@@ -73,7 +72,7 @@ class SoftCoreLennardJones(_RadialPair):
                 value=self._scale*decimal(4*epsilon*(Fraction(self.exponent)*(1-denominator)*denominator+2*alpha*activation*(1-activation)*(2-denominator))/(activation*denominator**3))
                 return _finite(value)
             energy=self._scale*decimal(base);force=self._scale*decimal(24*epsilon*sixth*(2-denominator)/(radius*denominator**3)) if radius else D(0)
-            return _finite(energy),_finite(force)
+            return _pair_result(energy,force,_raw)
 
     def radial(self,r):return self._values(r,False)
 
@@ -91,20 +90,5 @@ class SoftCoreLennardJones(_RadialPair):
         return ZeroPair(self.cutoff,search=self.search,max_atoms=self.max_atoms,max_pairs=self.max_pairs).neighbors(state)
 
     def _evaluate(self,state,tally):
-        lookup={pid:i for i,pid in enumerate(state.ids)};forces=[[Fraction(0)]*3 for _ in state.ids];energy=Fraction(0);work=[Fraction(0)]*6
-        for row in self._neighbors(state):
-            i,j=lookup[row.first],lookup[row.second];delta=row.displacement;r=row.distance;weight=_pair_weight(state,self.special_bonds,i,j,delta)
-            if not weight:continue
-            value,radial=self._values(r,False,weight)
-            if self.cutoff_mode!='none':
-                edge,edge_force=self._values(self.cutoff,False,weight);value=Fraction(value)-Fraction(edge)
-                if self.cutoff_mode=='force_shift':value+=(Fraction(r)-Fraction(self.cutoff))*Fraction(edge_force);radial=Fraction(radial)-Fraction(edge_force)
-            if not r and radial:raise ValueError('shifted soft-core force is undefined at overlapping centers')
-            energy+=Fraction(value);addition=tuple(Fraction(radial)*Fraction(float(v))/Fraction(r) if r else Fraction(0) for v in delta)
-            if i!=j:
-                for k,v in enumerate(addition):forces[i][k]+=v;forces[j][k]-=v
-            if tally is not None:
-                for k,(a,b) in enumerate(((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))):work[k]+=Fraction(float(delta[a]))*addition[b]
-        if tally is not None:
-            for k,v in enumerate(work):tally[k]+=_finite(v)
-        return Evaluation(_finite(energy),tuple(tuple(_finite(v) for v in row) for row in forces))
+        from .softcore_accumulation import _evaluate_softcore
+        return _evaluate_softcore(self,state,tally,error='shifted soft-core force is undefined at overlapping centers')

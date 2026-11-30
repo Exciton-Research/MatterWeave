@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from decimal import Decimal,localcontext
 from fractions import Fraction
 
+from .softcore_accumulation import _pair_result
 from .interactions import _number
 from .softcore_lj import SoftCoreLennardJones,_finite
 
@@ -18,7 +19,7 @@ class SoftCoreCharmmLennardJones(SoftCoreLennardJones):
         if self.inner>=self.cutoff:raise ValueError('soft-core CHARMM inner cutoff must be below the outer cutoff')
         object.__setattr__(self,'inner',float(self.inner))
 
-    def _values(self,r,derivative,weight=1.):
+    def _values(self,r,derivative,weight=1.,_raw=False):
         _number(r,'soft-core CHARMM distance',nonnegative=True);r=float(r)
         if not self.epsilon or not weight or r>=self.cutoff or not self.activation and not derivative:return 0. if derivative else (0.,0.)
         radius=Fraction(r);lam=Fraction(self.activation);alpha=Fraction(self.softness);sixth=(radius/Fraction(self.sigma))**6;den=alpha*(1-lam)**2+sixth
@@ -38,4 +39,4 @@ class SoftCoreCharmmLennardJones(SoftCoreLennardJones):
                 numerator=Fraction(self.exponent)*(1-den)*den+2*alpha*lam*(1-lam)*(2-den)
                 return _finite(self._scale*decimal(4*epsilon*numerator*switch/(lam*den**3)))
             force=24*epsilon*sixth*(2-den)/(radius*den**3) if radius else Fraction(0)
-            return _finite(self._scale*decimal(energy*switch)),_finite(self._scale*decimal(force*switch-energy*slope))
+            return _pair_result(self._scale*decimal(energy*switch),self._scale*decimal(force*switch-energy*slope),_raw)

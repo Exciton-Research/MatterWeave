@@ -106,3 +106,12 @@ typed molecular weights, images and complete continuation. Separate actual
 source audits retain undefined zero-charge overlap, tiny-dimensional-power
 underflow and intermediate overflow near the switch boundary. Native uses
 the conservative finite limiting values verified by the independent law.
+
+## Range and execution cost
+
+Radial underflow is handled before Cartesian and cell-work contractions,
+so a rounded zero force does not discard representable virial or pressure.
+Uniform evaluation uses a certified bounded cell-work sum with an exact
+rational fallback. Typed tables and image compositions retain the same
+range safeguard. These are reference kernels inside either execution backend;
+see [measured costs and bounds](reference-performance.md).
