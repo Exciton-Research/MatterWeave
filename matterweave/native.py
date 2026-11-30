@@ -131,6 +131,7 @@ from .cell_oscillation import CellOscillation
 from .cell_polynomial import CellPolynomial
 from .cell_schedule import CellSchedule
 from .cell_flow import CellFlow
+from .flow_temperature_control import FlowTemperatureControl
 from .canonical_rescale import CanonicalVelocityRescale
 from .csld import CSLDTemperature
 from .particle_springs import ParticleSprings
@@ -303,6 +304,7 @@ STYLES = {
     'cell_polynomial': CellPolynomial,
     'cell_schedule': CellSchedule,
     'cell_flow': CellFlow,
+    'flow_temperature_control': FlowTemperatureControl,
     'canonical_velocity_rescale': CanonicalVelocityRescale,
     'csld_temperature': CSLDTemperature,
     'particle_springs': ParticleSprings,
@@ -366,6 +368,7 @@ def potential_spec(potential):
         if not f.init:
             continue
         value = getattr(potential, f.name)
+        if type(potential) is FlowTemperatureControl and f.name in ('control','flow'):value=potential_spec(value)
         if type(potential) is ChunkSprings and f.name=='reference':value=value.to_dict()
         if type(potential) is MDRContact and f.name=='region_walls':
             value=tuple((region_spec(region),gamma) for region,gamma in value)
@@ -412,6 +415,9 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
+    if style=='flow_temperature_control':
+        params['control']=potential_from_spec(params.get('control'),base_directory=base_directory)
+        params['flow']=potential_from_spec(params.get('flow'),base_directory=base_directory)
     if style=='snap' and 'file' in params:
         filename=params.pop('file');parameter_file=params.pop('parameter_file',None)
         if not isinstance(filename,str) or not filename or not isinstance(parameter_file,str) or not parameter_file:raise ValueError('SNAP requires local coefficient and parameter files')

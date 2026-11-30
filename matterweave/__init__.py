@@ -549,3 +549,6 @@ __all__ += ['CellOscillation','CellOscillationResponse','CellPolynomial','CellPo
 
 from .flow_thermal import flow_velocity_bias,flow_kinetics,flow_temperature_rescaling,rescale_flow_temperature
 __all__ += ['flow_velocity_bias','flow_kinetics','flow_temperature_rescaling','rescale_flow_temperature']
+
+from .flow_temperature_control import FlowTemperatureControl
+__all__ += ['FlowTemperatureControl']

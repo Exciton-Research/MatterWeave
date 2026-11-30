@@ -93,11 +93,13 @@ class TemperatureRescale:
 
     def response(self,state):return self._response_fraction(state,Fraction(self.fraction))
 
-    def _response_fraction(self,state,weight):
+    def _response_fraction(self,state,weight,*,bias_provider=None):
         ids=self._selector._selection(state)
         if (state.step+self.step_offset)%self.every:return TemperatureRescaleResponse(state,False,False,None,None,1.,None,None,0.)
         if self.region is not None and ids:ids=region_particle_ids(state,self.region,ids=ids,step=state.step+self.step_offset,max_atoms=self.max_atoms)
-        options=dict(ids=ids,axes=self.axes,remove_com=self.remove_com,extra_dof=self.extra_dof,boltzmann=self.boltzmann,max_atoms=self.max_atoms);before=kinetic_analysis(state,**options)
+        options=dict(ids=ids,axes=self.axes,remove_com=self.remove_com,extra_dof=self.extra_dof,boltzmann=self.boltzmann,max_atoms=self.max_atoms)
+        if bias_provider is not None:options['bias']=bias_provider(state,ids)
+        before=kinetic_analysis(state,**options)
         if before.degrees_of_freedom<1:return TemperatureRescaleResponse(state,True,False,None,None,1.,before,before,0.)
         if not before.temperature:raise ValueError('scheduled temperature rescaling requires nonzero current temperature')
         target=self.target(state.step+self.step_offset);current=Fraction(before.temperature)

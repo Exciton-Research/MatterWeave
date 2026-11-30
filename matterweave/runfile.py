@@ -468,6 +468,7 @@ def _parse(data):
             if name=='momentum_control' and field in ('linear','angular','rescale'):continue
             if name in ('temperature_rescale','berendsen_temperature','canonical_velocity_rescale','csld_temperature') and field in ('temperature','axes','remove_com'):continue
             if name in ('temperature_rescale','berendsen_temperature','canonical_velocity_rescale','csld_temperature') and field in ('final_temperature','ramp_steps') and value is None:continue
+            if name=='flow_temperature_control' and field in ('control','flow','wrapped','origin_velocity'):continue
             if name=='cell_flow' and field in ('axial_rates','shear_rates','remap','particles'):continue
             if name in ('cell_oscillation','cell_polynomial','cell_schedule') and field in ('times','axial','tilt','reference_lengths','reference_tilts','periodic','remap','particles','volume_axes'):continue
             if name=='cell_deformation' and field in ('axial_rates','tilt_rates','remap','particles','reference_lengths','volume_axes'):continue
