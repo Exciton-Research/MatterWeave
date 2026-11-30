@@ -389,6 +389,8 @@ from .density_bias import DensityMode,DensityModeBias
 __all__ += ['DensityMode','DensityModeBias']
 from .group_torque_drive import GroupTorqueDrive,GroupTorqueResponse
 __all__ += ['GroupTorqueDrive','GroupTorqueResponse']
+from .flow_momentum import FlowMomentumConstraint,FlowMomentumResponse
+__all__ += ['FlowMomentumConstraint','FlowMomentumResponse']
 __all__ += ["GyrationSpring"]
 from .particle_springs import ParticleSprings
 __all__ += ["ParticleSprings"]
