@@ -326,3 +326,6 @@ __all__ += ["GroupRotation","group_rotation","group_angular_velocity","group_rot
 
 from .angular_distribution import AngularDistribution,angular_distribution
 __all__ += ["AngularDistribution","angular_distribution"]
+
+from .contact_analysis import RattlerAnalysis,contact_numbers,rattler_analysis
+__all__ += ["RattlerAnalysis","contact_numbers","rattler_analysis"]
