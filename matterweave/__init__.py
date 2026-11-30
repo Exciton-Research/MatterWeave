@@ -542,3 +542,5 @@ from .cell_oscillation import CellOscillation,CellOscillationResponse
 from .cell_polynomial import CellPolynomial,CellPolynomialResponse
 
 from .cell_schedule import CellSchedule,CellScheduleResponse
+
+from .cell_flow import CellFlow,CellFlowResponse
