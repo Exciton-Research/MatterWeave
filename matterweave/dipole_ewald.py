@@ -180,6 +180,24 @@ class DipoleEwald(_VirialPotential):
 
         return terms
 
+    def _real(self,state,moments,accumulate):
+        a=self.alpha
+        real_state = state._original if self.slab_factor is not None else state
+        for i,j,delta,squared in neighbor_pairs(real_state,self.cutoff):
+            if not _active(state.charges[i],state.charges[j],moments[i],moments[j],self.include_charge_charge):
+                continue
+            delta = tuple(map(float,delta))
+            squared = _dot(delta,delta)
+            if squared == 0.:
+                raise ValueError('active electrostatic centers overlap')
+            r = sqrt(squared)
+            gaussian = exp(-(a*r)**2)/sqrt(pi)
+            b0 = erfc(a*r)/r
+            b1 = (b0+2.*a*gaussian)/squared
+            b2 = (3.*b1+4.*a**3*gaussian)/squared
+            b3 = (5.*b2+8.*a**5*gaussian)/squared
+            accumulate(i,j,delta,(b0,b1,b2,b3))
+
     def _evaluate(self,state,tally):
         state = _ewald_geometry(state,self.slab_factor)
         qsum = _ewald_state(state,self.neutralizing_background)
@@ -208,21 +226,7 @@ class DipoleEwald(_VirialPotential):
                 for index,(u,v) in enumerate(_LOWER):
                     lower[index] += delta[u]*force[v]
 
-        real_state = state._original if self.slab_factor is not None else state
-        for i,j,delta,squared in neighbor_pairs(real_state,self.cutoff):
-            if not _active(state.charges[i],state.charges[j],moments[i],moments[j],self.include_charge_charge):
-                continue
-            delta = tuple(map(float,delta))
-            squared = _dot(delta,delta)
-            if squared == 0.:
-                raise ValueError('active electrostatic centers overlap')
-            r = sqrt(squared)
-            gaussian = exp(-(a*r)**2)/sqrt(pi)
-            b0 = erfc(a*r)/r
-            b1 = (b0+2.*a*gaussian)/squared
-            b2 = (3.*b1+4.*a**3*gaussian)/squared
-            b3 = (5.*b2+8.*a**5*gaussian)/squared
-            accumulate(i,j,delta,(b0,b1,b2,b3))
+        self._real(state,moments,accumulate)
 
         terms.extend(self._reciprocal(state,moments,forces,torques,tally,lower))
 

@@ -1,3 +1,4 @@
+from .reciprocal_dipoles import ReciprocalDipoleEwald,ReciprocalDipolePPPM
 from .reciprocal_only import ReciprocalEwald,ReciprocalPPPM
 from .zero_pair import ZeroPair,ZeroPairNeighbor
 from .zero_bonded import ZeroBonds,ZeroAngles,ZeroDihedrals,ZeroImpropers
@@ -152,6 +153,7 @@ from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImproper
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 
 __all__ = [
+    'ReciprocalDipoleEwald','ReciprocalDipolePPPM',
     'ReciprocalEwald','ReciprocalPPPM',
     'ZeroPair','ZeroPairNeighbor',
     'ZeroBonds','ZeroAngles','ZeroDihedrals','ZeroImpropers',"Recenter", "RecenterResponse", "XYZWriter", "write_xyz", "iter_xyz", "ExtendedXYZWriter", "write_extxyz", "NoseHoover", "CustomIntegrator", "IntegrationContext", "IsotropicNPT", "PressureTensor", "pressure_tensor", "minimize", "MinimizationSettings", "FIRESettings", "MinimizationResult", "Cell", "Evaluation", "Potential", "State", "evaluate",
