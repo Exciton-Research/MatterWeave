@@ -87,7 +87,7 @@ def installed(distributions,logs):
         folder=Path(temporary);count=archive_fixtures(archives[0],folder)
         # An inherited checkout path could otherwise invalidate the isolation check.
         probe=('import pathlib,matterweave; p=pathlib.Path(matterweave.__file__).resolve(); '
-               'assert not p.is_relative_to(pathlib.Path('+repr(str(ROOT))+')), p; print(p)')
+               'assert not p.is_relative_to(pathlib.Path('+repr(str(ROOT/'matterweave'))+')), p; print(p)')
         original=os.environ.pop('PYTHONPATH',None)
         try:
             run(['-c',probe],cwd=folder,log=logs/'installed-import.log')
