@@ -33,6 +33,7 @@ from .granular_jkr import JKRContact,JKRPlane
 from .periodic_images import PeriodicImages
 from .datafile import LammpsData,read_lammps_data
 from .coordinate_files import CoordinateData,read_pdb,read_xyz
+from .extended_xyz import ExtendedXYZData,iter_extxyz,read_extxyz
 from .dumpfile import read_lammps_dump,iter_lammps_dump
 from .resquared import RESquared
 from .neural_network import NeuralNetworkPotential
@@ -117,6 +118,7 @@ __all__ += ['PeriodicImages']
 __all__ += ['ImageSpecialBonds']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CoordinateData','read_pdb','read_xyz']
+__all__ += ['ExtendedXYZData','iter_extxyz','read_extxyz']
 __all__ += ['read_lammps_dump','iter_lammps_dump']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']

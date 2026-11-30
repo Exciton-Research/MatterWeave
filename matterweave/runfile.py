@@ -76,6 +76,7 @@ def _resolve_files(data, directory=None):
 def _resolve_system(data,directory):
     from .datafile import read_lammps_data
     from .coordinate_files import read_pdb,read_xyz
+    from .extended_xyz import read_extxyz
     spec = data['system']
     if not isinstance(spec,dict) or not isinstance(spec.get('file'),str) or not spec['file']:
         raise ValueError('system requires a local coordinate file')
@@ -90,16 +91,16 @@ def _resolve_system(data,directory):
         if spec.keys()-{'file','format','frame','mass_by_type','orientation_frame'}:
             raise ValueError('LAMMPS dump import accepts frame, mass_by_type and orientation_frame')
         imported = read_lammps_dump(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
-    elif kind in ('xyz','pdb'):
+    elif kind in ('xyz','extxyz','pdb'):
         allowed = {'file','format','mass_by_element','type_by_element'}
-        allowed.update(('frame',) if kind == 'xyz' else ('model','altloc','periodic'))
+        allowed.update(('frame',) if kind in ('xyz','extxyz') else ('model','altloc','periodic'))
         if spec.keys()-allowed:
             raise ValueError(kind+' import contains unsupported coordinate options')
         params = {k:v for k,v in spec.items() if k not in ('file','format')}
         params.setdefault('mass_by_element',())
-        imported = (read_xyz if kind == 'xyz' else read_pdb)(path,**params)
+        imported = {'xyz':read_xyz,'extxyz':read_extxyz,'pdb':read_pdb}[kind](path,**params)
     else:
-        raise ValueError('system format must be lammps_data, lammps_dump, xyz or pdb')
+        raise ValueError('system format must be lammps_data, lammps_dump, xyz, extxyz or pdb')
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
