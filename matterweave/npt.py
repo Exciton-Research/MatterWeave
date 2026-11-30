@@ -41,7 +41,8 @@ class IsotropicNPT:
                 raise ValueError(f"NPT {name} must be positive")
             object.__setattr__(self, name, float(value))
 
-        has_final = self.final_temperature is not None or self.final_pressure is not None
+        has_final = (self.final_temperature is not None or self.final_pressure is not None
+                     or getattr(self,'_axis_ramp',False))
         if has_final != (self.ramp_steps is not None) or (self.ramp_steps is not None and
                 (type(self.ramp_steps) is not int or self.ramp_steps < 1)):
             raise ValueError("an NPT ramp requires a final target and positive integer ramp_steps")
@@ -85,8 +86,23 @@ class AxisNPT(AnisotropicNPT):
 
     axes: tuple = ('x','y','z')
     couple: str = 'none'
+    axis_controls: tuple = ()
 
     def __post_init__(self):
+        try:
+            controls = tuple(tuple(row) for row in self.axis_controls)
+        except TypeError as exc:
+            raise ValueError('axis_controls require axis, initial pressure, final pressure and damping rows') from exc
+        seen,normalized = set(),[]
+        for row in controls:
+            if len(row) != 4 or row[0] not in ('x','y','z') or row[0] in seen:
+                raise ValueError('axis_controls require one distinct x/y/z pressure and damping row per axis')
+            if any(isinstance(v,bool) or not isinstance(v,Real) or not isfinite(v) for v in row[1:]) or row[3] <= 0:
+                raise ValueError('axis pressure targets must be finite and damping positive')
+            seen.add(row[0])
+            normalized.append((row[0],*map(float,row[1:])))
+        object.__setattr__(self,'axis_controls',tuple(sorted(normalized)))
+        object.__setattr__(self,'_axis_ramp',any(row[1] != row[2] for row in normalized))
         super().__post_init__()
         try:
             axes = tuple(self.axes)
@@ -104,6 +120,24 @@ class AxisNPT(AnisotropicNPT):
         groups = ([coupled] if coupled else [])+[(i,) for i in selected if i not in coupled]
         object.__setattr__(self,'axes',axes)
         object.__setattr__(self,'_groups',tuple(sorted(groups,key=lambda g:g[0])))
+        if any(a not in axes for a,*_ in normalized):
+            raise ValueError('axis_controls may only specify selected pressure axes')
+        final = self.pressure if self.final_pressure is None else self.final_pressure
+        resolved = [(self.pressure,final,self.pdamp) for _ in range(3)]
+        for a,start,stop,damp in normalized:
+            resolved['xyz'.index(a)] = start,stop,damp
+        if any(any(resolved[i] != resolved[group[0]] for i in group) for group in self._groups):
+            raise ValueError('coupled pressure axes require identical targets and damping')
+        object.__setattr__(self,'_axis_values',tuple(resolved))
+
+    def pressure_targets(self,step):
+        # Validate the step through the existing common ramp implementation.
+        common = self.targets(step)[1]
+        if not self.axis_controls:
+            return (common,)*3
+        fraction = 0. if self.ramp_steps is None else min(step/self.ramp_steps,1.)
+        return tuple(start if fraction == 0. else (1-fraction)*start+fraction*stop
+                     for start,stop,_ in self._axis_values)
 
     def validate_cell(self,cell):
         if any(cell.tilts):
@@ -407,22 +441,68 @@ class _AxisIntegrator(_AnisotropicIntegrator):
     """Selected/coupled diagonal pistons, with conservative MTK work."""
 
     def __init__(self,settings,count,dt,rates,start_step=0,chain_state=None,*,dof=None):
+        self.reference_box = None
+        if settings.axis_controls and chain_state is not None:
+            saved = json.loads(chain_state)
+            if not isinstance(saved,dict) or 'axis_reference_box' not in saved:
+                raise ValueError('axis pressure restart requires its reference box')
+            reference = saved.pop('axis_reference_box')
+            if (not isinstance(reference,list) or len(reference) != 3 or
+                    any(isinstance(v,bool) or not isinstance(v,Real) or not isfinite(v) or v <= 0 for v in reference)):
+                raise ValueError('axis pressure reference box requires three positive finite lengths')
+            self.reference_box = tuple(map(float,reference))
+            chain_state = json.dumps(saved,allow_nan=False)
         super().__init__(settings,count,dt,rates,start_step,chain_state,dof=dof)
         self.groups = settings._groups
         self.active = tuple(i for group in self.groups for i in group)
         self.piston_dof = 1 if settings.couple == 'xyz' else len(self.active)
+        self.axis_masses = tuple((count+1)*settings.temperature*row[2]**2 for row in settings._axis_values)
+        if not all(isfinite(self.axis_masses[i]) and self.axis_masses[i] > 0 for i in self.active):
+            raise ValueError('axis damping gives an unrepresentable piston mass')
+        self.axis_pdamp = min(settings._axis_values[i][2] for i in self.active) if settings.axis_controls else settings.pdamp
+        if settings.axis_controls:
+            self.bath_mass = settings.temperature*self.axis_pdamp**2
+            if not isfinite(self.bath_mass) or self.bath_mass <= 0:
+                raise ValueError('axis damping gives an unrepresentable piston thermostat mass')
+            if self.chained and chain_state is None:
+                self.piston_chain = _Chain(settings.pchain,self.temperature,
+                    _masses(settings.pchain,settings.temperature,self.axis_pdamp,1))
         piston = self.rates[1:4]
         if any(piston[i] != 0. for i in range(3) if i not in self.active):
             raise ValueError('inactive NPT axes must have zero piston rates')
         if any(any(piston[i] != piston[group[0]] for i in group) for group in self.groups):
             raise ValueError('coupled NPT axes must have identical piston rates')
 
+    def _set_targets(self,step):
+        super()._set_targets(step)
+        self.axis_pressures = self.settings.pressure_targets(step)
+        if self.settings.axis_controls:
+            active = tuple(i for group in self.settings._groups for i in group)
+            self.pressure = sum(self.axis_pressures[i] for i in active)/len(active)
+
+    @property
+    def chain_state(self):
+        value = super().chain_state
+        if not self.settings.axis_controls:
+            return value
+        saved = json.loads(value)
+        saved['axis_reference_box'] = self.reference_box
+        return json.dumps(saved,allow_nan=False)
+
+    def _axis_loading(self,box):
+        if self.reference_box is None:
+            self.reference_box = tuple(map(float,box))
+        volume0 = prod(self.reference_box)
+        return tuple(volume0*(self.axis_pressures[i]-self.pressure)*
+                     (float(box[i])/self.reference_box[i])**2 if i in self.active else 0. for i in range(3))
+
     def _piston_bath(self,rate,piston):
-        mvv = self.piston_mass*sum(p*p for p in piston)
+        mvv = (sum(m*p*p for m,p in zip(self.axis_masses,piston)) if self.settings.axis_controls else
+               self.piston_mass*sum(p*p for p in piston))
         target = self.piston_dof*self.temperature
         if self.chained:
             scale = self.piston_chain.advance(mvv,target,self.temperature,
-                _masses(self.settings.pchain,self.settings.temperature,self.settings.pdamp,1),self.dt,self.settings.ploop)
+                _masses(self.settings.pchain,self.settings.temperature,self.axis_pdamp,1),self.dt,self.settings.ploop)
             rate = self.piston_chain.rates[0]
         else:
             rate,scale,increment = self._thermostat(rate,mvv,target,self.bath_mass)
@@ -432,30 +512,40 @@ class _AxisIntegrator(_AnisotropicIntegrator):
     def _piston_kick(self,piston,diagonal,virial,box):
         correction = sum(diagonal)/(3*self.count) if self.settings.mtk else 0.
         target = self.pressure*prod(map(float,box))
+        extra = self._axis_loading(box) if self.settings.axis_controls else (0.,0.,0.)
         result = [0.,0.,0.]
         for group in self.groups:
-            driving = sum(diagonal[i]+virial[i] for i in group)/len(group)
-            rate = piston[group[0]]+self.dt/2*(driving+correction-target)/self.piston_mass
+            driving = sum(diagonal[i]+virial[i]-extra[i] for i in group)/len(group)
+            mass = self.axis_masses[group[0]] if self.settings.axis_controls else self.piston_mass
+            rate = piston[group[0]]+self.dt/2*(driving+correction-target)/mass
             for i in group:
                 result[i] = rate
         return tuple(result)
 
     def energy(self,physical,box):
-        if self.settings.final_temperature is not None or self.settings.final_pressure is not None:
+        if self.settings.axis_controls:
+            self._axis_loading(box)
+        if (self.settings.final_temperature is not None or self.settings.final_pressure is not None
+                or self.settings._axis_ramp):
             return None
         temperature = self.temperature
         if self.chained:
             bath = self.particle_chain.energy(temperature,
                 _masses(self.settings.tchain,temperature,self.settings.tdamp,self.dof),self.dof)
             bath += self.piston_chain.energy(temperature,
-                _masses(self.settings.pchain,temperature,self.settings.pdamp,1),self.piston_dof)
+                _masses(self.settings.pchain,temperature,self.axis_pdamp,1),self.piston_dof)
         else:
             bath = (.5*self.particle_mass*float(self.rates.particle_bath)**2+
                     self.dof*temperature*float(self.particle_coordinate)+
                     .5*self.bath_mass*float(self.rates.piston_bath)**2+
                     self.piston_dof*temperature*float(self.piston_coordinate))
-        kinetic = .5*self.piston_mass*sum(float(p)*float(p) for p in self.rates[1:4])
-        return physical+self.pressure*prod(map(float,box))+kinetic+bath
+        if self.settings.axis_controls:
+            kinetic = .5*sum(m*float(p)*float(p) for m,p in zip(self.axis_masses,self.rates[1:4]))
+            strain = .5*sum(self._axis_loading(box))
+        else:
+            kinetic = .5*self.piston_mass*sum(float(p)*float(p) for p in self.rates[1:4])
+            strain = 0.
+        return physical+self.pressure*prod(map(float,box))+kinetic+bath+strain
 
 
 class _TriclinicIntegrator(_IsotropicIntegrator):

@@ -18,13 +18,42 @@ _LOWER = ((1,0),(2,0),(2,1))
 
 
 def _polar_slab(state,moments,dielectric,include_charge_charge,forces,torques,tally,lower):
-    # Neutral fixed-normal slabs. Laboratory moments do not dilate with the
+    # Fixed-normal slabs. Laboratory moments do not dilate with the
     # cell, unlike the charge-position first moment.
     center = float(state._original.cell.lengths[2])/2
     charge_moment = fsum(q*(float(x[2])-center) for q,x in zip(state.charges,state.positions))
     polarization = tuple(fsum(mu[a] for mu in moments) for a in range(3))
     total = charge_moment+polarization[2]
     c = 2*pi/(state.cell.volume*dielectric)
+    qsum = fsum(state.charges)
+    if qsum != 0.:
+        # The second charge-density moment includes 2*sum(z_i*mu_iz).
+        # Omitting it leaves a charged dipolar slab origin-dependent and
+        # omits both a center force and a position-dependent torque field.
+        z = tuple(float(x[2])-center for x in state.positions)
+        second = fsum(q*x*x for q,x in zip(state.charges,z))
+        mixed_moment = tuple(fsum(x*mu[a] for x,mu in zip(z,moments)) for a in range(3))
+        charge_term = charge_moment**2-qsum*second-qsum*qsum*state.cell.lengths[2]**2/12
+        mixed_term = polarization[2]*(polarization[2]+2*charge_moment)-2*qsum*mixed_moment[2]
+        energy = c*(mixed_term+charge_term if include_charge_charge else mixed_term)
+        for i,(q,mu,x) in enumerate(zip(state.charges,moments,z)):
+            drive = q*polarization[2]-qsum*mu[2]
+            if include_charge_charge:
+                drive += q*(charge_moment-qsum*x)
+            forces[i][2] -= 2*c*drive
+            field = -2*c*(total-qsum*x)
+            torques[i][0] += field*mu[1]
+            torques[i][1] -= field*mu[0]
+        if tally is not None:
+            strain = 2*(charge_moment*polarization[2]-qsum*mixed_moment[2])
+            if include_charge_charge:
+                strain += 2*charge_term
+            tally[0] += energy
+            tally[1] += energy
+            tally[2] += energy-c*strain
+            tally[4] += 2*c*(total*polarization[0]-qsum*mixed_moment[0])
+            tally[5] += 2*c*(total*polarization[1]-qsum*mixed_moment[1])
+        return energy
     energy = c*(total*total if include_charge_charge else
                 polarization[2]*(polarization[2]+2*charge_moment))
     force_moment = total if include_charge_charge else polarization[2]
@@ -154,8 +183,6 @@ class DipoleEwald(_VirialPotential):
     def _evaluate(self,state,tally):
         state = _ewald_geometry(state,self.slab_factor)
         qsum = _ewald_state(state,self.neutralizing_background)
-        if self.slab_factor is not None and abs(qsum) > 1e-12*max(1.,fsum(abs(q) for q in state.charges)):
-            raise ValueError('dipolar slab electrostatics require net-neutral charges')
         moments = self.space_dipoles(state)
         forces,torques = ([[0.,0.,0.] for _ in state.ids] for _ in range(2))
         lower = [0.,0.,0.] if tally is not None else None

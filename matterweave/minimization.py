@@ -1,7 +1,7 @@
 """Fixed-cell nonlinear conjugate-gradient minimization of conservative energy."""
 
 from dataclasses import dataclass, replace
-from math import fsum, hypot, isfinite, ulp
+from math import cos,fsum,hypot,isfinite,sin,ulp
 from numbers import Real
 
 from .core import Evaluation, State, _advance, evaluate
@@ -14,14 +14,18 @@ class MinimizationSettings:
     maxiter: int = 1000
     maxeval: int = 10000
     dmax: float = .1
+    amax: float = .1
+    rotation_scale: float = 1.
 
     def __post_init__(self):
-        for name in ("ftol", "etol", "dmax"):
+        for name in ("ftol", "etol", "dmax", "amax", "rotation_scale"):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, Real) or not isfinite(value) or value < 0:
                 raise ValueError(f"{name} must be a finite nonnegative number")
         if self.dmax == 0:
             raise ValueError("dmax must be positive")
+        if self.amax == 0 or self.rotation_scale == 0:
+            raise ValueError('amax and rotation_scale must be positive')
         if type(self.maxiter) is not int or self.maxiter < 0:
             raise ValueError("maxiter must be a nonnegative integer")
         if type(self.maxeval) is not int or self.maxeval < 1:
@@ -50,9 +54,15 @@ def _dot(a, b):
     return fsum(x*y for v, w in zip(a, b) for x, y in zip(v, w))
 
 
-def _measure(state, potentials):
+def _directions(state,result,settings):
+    if state.semiaxes is None:
+        return result.forces
+    return result.forces+tuple(tuple(t/settings.rotation_scale for t in row) for row in result.torques)
+
+
+def _measure(state, potentials,settings):
     result = evaluate(state, potentials)
-    norm = _norm(result.forces)
+    norm = _norm(_directions(state,result,settings))
     if not isfinite(result.energy) or not isfinite(norm):
         raise ValueError("total energy or force norm exceeds finite range")
     return result, norm
@@ -66,14 +76,12 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
     """
     if not isinstance(settings, MinimizationSettings):
         raise ValueError("expected MinimizationSettings")
-    if state.semiaxes is not None:
-        raise ValueError('ellipsoid minimization requires orientation relaxation and is not yet supported')
     potentials = tuple(potentials)
     if any(getattr(p,'reflects_particles',False) for p in potentials):
         raise ValueError('hard reflecting boundaries require dynamics rather than minimization')
     if any(getattr(p,'velocity_dependent',False) for p in potentials):
         raise ValueError('velocity-dependent contacts require dynamics rather than energy minimization')
-    current, norm = _measure(state, potentials)
+    current, norm = _measure(state, potentials,settings)
     if current.charges is not None:
         state = replace(state, charges=current.charges)
     iterations, evaluations = 0, 1
@@ -92,7 +100,8 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
             reason = "evaluation limit"
             break
 
-        unit = tuple(tuple(x/norm for x in row) for row in current.forces)
+        gradient = _directions(state,current,settings)
+        unit = tuple(tuple(x/norm for x in row) for row in gradient)
         # Store h / ||F||. The scaled Polak-Ribiere update avoids squaring
         # the potentially large forces in a compressed starting structure.
         if direction is None or iterations % (3*len(unit)) == 0:
@@ -105,17 +114,37 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
         slope = _dot(unit, direction)
         if slope <= 0:
             direction, slope = unit, 1.
-        largest = max(abs(x) for row in direction for x in row)
-        distance = min(norm, settings.dmax/largest)
+        count = len(state.ids)
+        translations = direction[:count]
+        largest = max(abs(x) for row in translations for x in row)
+        distance = min(norm,settings.dmax/largest) if largest else norm
+        if state.semiaxes is not None:
+            rotation = max(hypot(*row) for row in direction[count:])
+            if rotation:
+                distance = min(distance,settings.amax*settings.rotation_scale/rotation)
 
         while evaluations < settings.maxeval:
-            positions = _advance(state.positions, direction, distance)
-            if positions == state.positions:
+            positions = _advance(state.positions,translations,distance)
+            quaternions = state.quaternions
+            if state.semiaxes is not None:
+                from .rotation import multiply
+                rotated = []
+                for q,row in zip(state.quaternions,direction[count:]):
+                    v = tuple(distance*d/settings.rotation_scale for d in row)
+                    angle = hypot(*v)
+                    if angle:
+                        turn = (cos(angle/2),)+tuple(sin(angle/2)*x/angle for x in v)
+                        new = multiply(turn,q)
+                        length = hypot(*new)
+                        q = tuple(x/length for x in new)
+                    rotated.append(q)
+                quaternions = tuple(rotated)
+            if positions == state.positions and quaternions == state.quaternions:
                 break
             evaluations += 1
             try:
-                trial_state = replace(state, positions=positions)
-                trial, trial_norm = _measure(trial_state, potentials)
+                trial_state = replace(state,positions=positions,quaternions=quaternions)
+                trial, trial_norm = _measure(trial_state,potentials,settings)
             except (ValueError, OverflowError, ZeroDivisionError):
                 # Shorten invalid trial moves, e.g. into a table's inner core.
                 distance *= .5
@@ -131,7 +160,7 @@ def minimize(state: State, potentials, settings=MinimizationSettings()):
             reason = "evaluation limit"
             break
 
-        if positions == state.positions:
+        if positions == state.positions and quaternions == state.quaternions:
             reason = "line search stalled"
             break
         previous_unit, previous_norm = unit, norm

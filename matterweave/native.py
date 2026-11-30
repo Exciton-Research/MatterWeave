@@ -35,6 +35,7 @@ from .granular_sds import GranularSDS,GranularSDSPlane
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .periodic_images import PeriodicImages
+from .longrange_qeq import LongRangeQEq
 from .fields import UniformField
 from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Class2LennardJones
 from .gayberne import GayBerne
@@ -68,6 +69,7 @@ STYLES = {
     'periodic_images': PeriodicImages,
     'granular_plane': GranularPlane, 'uniform_field': UniformField,
     'qeq': ChargeEquilibration,
+    'qeq_long_range': LongRangeQEq,
     'acks2': ACKS2,
     'qtpie': QTPIE,
     'qeq_relative': RelativeQEq,
@@ -108,6 +110,8 @@ def potential_spec(potential):
         value = getattr(potential, f.name)
         if type(potential) is PeriodicImages and f.name == 'pair':
             value = potential_spec(value)
+        if type(potential) is LongRangeQEq and f.name == 'electrostatics':
+            value = potential_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
                 value = region_spec(value)
@@ -126,6 +130,8 @@ def potential_from_spec(spec, *, base_directory=None):
     style = params.pop('style')
     if style == 'periodic_images' and isinstance(params.get('pair'),dict):
         params['pair'] = potential_from_spec(params['pair'],base_directory=base_directory)
+    if style == 'qeq_long_range' and isinstance(params.get('electrostatics'),dict):
+        params['electrostatics'] = potential_from_spec(params['electrostatics'],base_directory=base_directory)
     if style == 'region_wall' and isinstance(params.get('wall'),dict):
         if params['wall'].get('style') not in ('planar_wall','tabulated_wall','expression_wall'):
             raise ValueError('region radial law must be a planar, tabulated or expression wall')
@@ -138,10 +144,10 @@ def potential_from_spec(spec, *, base_directory=None):
         path = Path(base_directory or Path.cwd())/filename
         if style == 'tabulated_wall':
             return TabulatedWall.from_file(path,**params)
-        if style == 'qeq':
+        if style in ('qeq','qeq_long_range'):
             if params.get('special_bonds') is not None:
                 params['special_bonds'] = SpecialBonds(**params['special_bonds'])
-            return ChargeEquilibration.from_file(path,**params)
+            return STYLES[style].from_file(path,**params)
         if style == 'acks2':
             return ACKS2.from_file(path,**params)
         if style in ('streitz','slater_qeq','ctip'):

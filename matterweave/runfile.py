@@ -74,13 +74,26 @@ def _resolve_files(data, directory=None):
 
 def _resolve_system(data,directory):
     from .datafile import read_lammps_data
+    from .coordinate_files import read_pdb,read_xyz
     spec = data['system']
-    if (not isinstance(spec,dict) or not isinstance(spec.get('file'),str) or not spec['file']
-            or spec.get('format','lammps_data') != 'lammps_data'
-            or spec.keys()-{'file','format','atom_style','periodic','mass_by_type'}):
-        raise ValueError('system requires a LAMMPS data file and optional atom_style, periodic and mass_by_type')
-    imported = read_lammps_data(Path(directory or Path.cwd())/spec['file'],
-                               **{k:v for k,v in spec.items() if k not in ('file','format')})
+    if not isinstance(spec,dict) or not isinstance(spec.get('file'),str) or not spec['file']:
+        raise ValueError('system requires a local coordinate file')
+    kind = spec.get('format','lammps_data')
+    path = Path(directory or Path.cwd())/spec['file']
+    if kind == 'lammps_data':
+        if spec.keys()-{'file','format','atom_style','periodic','mass_by_type'}:
+            raise ValueError('LAMMPS data import accepts atom_style, periodic and mass_by_type')
+        imported = read_lammps_data(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
+    elif kind in ('xyz','pdb'):
+        allowed = {'file','format','mass_by_element','type_by_element'}
+        allowed.update(('frame',) if kind == 'xyz' else ('model','altloc','periodic'))
+        if spec.keys()-allowed:
+            raise ValueError(kind+' import contains unsupported coordinate options')
+        params = {k:v for k,v in spec.items() if k not in ('file','format')}
+        params.setdefault('mass_by_element',())
+        imported = (read_xyz if kind == 'xyz' else read_pdb)(path,**params)
+    else:
+        raise ValueError('system format must be lammps_data, xyz or pdb')
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
@@ -215,7 +228,7 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -243,7 +256,7 @@ def _parse(data):
                 continue
             if field == 'twisting' and value == 'marshall':
                 continue
-            if field not in ('style', 'pair', 'walls', 'mode', 'damping', 'tangential', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
+            if field not in ('style', 'pair', 'electrostatics', 'walls', 'mode', 'damping', 'tangential', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
                              'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'charge_method', 'summation', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'face', 'allow_periodic', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
@@ -304,8 +317,8 @@ def _parse(data):
         raise ValueError('sphere dynamics does not support RATTLE')
     if any(getattr(p,'reflects_particles',False) for p in terms) and (constraints is not None or minimization is not None):
         raise ValueError('hard reflecting boundaries require unconstrained dynamics')
-    if state.semiaxes is not None and any(term is not None for term in (constraints,minimization)):
-        raise ValueError('ellipsoid dynamics supports NVE/NVT/NPT without RATTLE or minimization')
+    if state.semiaxes is not None and constraints is not None:
+        raise ValueError('ellipsoid dynamics does not support RATTLE')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
         if state.radii is None:
             raise ValueError('granular contacts require sphere radii')

@@ -50,8 +50,9 @@ class LammpsData:
     def run_fields(self):
         state = self.state
         result = dict(positions=[list(p) for p in state.positions],velocities=[list(v) for v in state.velocities],
-                    masses=list(state.masses),types=list(state.types),charges=list(state.charges),box=state.cell.lengths,
-                    tilts=state.cell.tilts,periodic=state.cell.periodic)
+                    masses=list(state.masses),types=list(state.types),charges=list(state.charges))
+        if state.cell is not None:
+            result.update(box=state.cell.lengths,tilts=state.cell.tilts,periodic=state.cell.periodic)
         if state.radii is not None:
             result.update(radii=list(state.radii),angular_velocities=[list(v) for v in state.angular_velocities])
         if state.semiaxes is not None:

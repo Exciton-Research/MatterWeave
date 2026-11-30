@@ -32,6 +32,7 @@ from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .periodic_images import PeriodicImages
 from .datafile import LammpsData,read_lammps_data
+from .coordinate_files import CoordinateData,read_pdb,read_xyz
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .constraints import Rattle
 from .eam import EAM
@@ -49,6 +50,7 @@ from .gayberne import GayBerne
 from .dipoles import DipoleCut,DipoleField
 from .dipole_ewald import DipoleEwald
 from .dipole_mesh import DipolePPPM
+from .longrange_qeq import LongRangeQEq
 from .dipole_shifted import DipoleShiftedForce
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
@@ -77,6 +79,7 @@ __all__ += ['StillingerWeber', 'Tersoff']
 __all__ += ['StillingerWeberMixture', 'TersoffMixture']
 __all__ += ['PPPM']
 __all__ += ['ChargeEquilibration','ChargeSolution']
+__all__ += ['LongRangeQEq']
 __all__ += ['ACKS2','ACKS2Solution']
 __all__ += ['QTPIE','RelativeQEq']
 __all__ += ['StreitzMintmire','SlaterQEq']
@@ -94,6 +97,7 @@ __all__ += ['MaterialContact','MaterialPlane']
 __all__ += ['JKRContact','JKRPlane']
 __all__ += ['PeriodicImages']
 __all__ += ['LammpsData','read_lammps_data']
+__all__ += ['CoordinateData','read_pdb','read_xyz']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']
 __all__ += ['Class2LennardJones']
