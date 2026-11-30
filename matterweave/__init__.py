@@ -350,3 +350,6 @@ __all__ += ["ForceMoments","group_force","group_torque","force_moments"]
 
 from .momentum import MomentumCorrection,momentum_correction,remove_momentum
 __all__ += ["MomentumCorrection","momentum_correction","remove_momentum"]
+
+from .temperature_scaling import TemperatureRescaling,temperature_rescaling,rescale_temperature
+__all__ += ["TemperatureRescaling","temperature_rescaling","rescale_temperature"]

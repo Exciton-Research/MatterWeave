@@ -67,7 +67,7 @@ def kinetic_analysis(state,*,ids=None,axes=None,remove_com=False,bias=None,
     if len(indices)>limit:raise ValueError('kinetic group exceeds max_atoms')
     extra_dof=dimension if extra_dof is None else extra_dof;_number(extra_dof,'kinetic extra degrees of freedom');_number(boltzmann,'Boltzmann constant',positive=True)
     if constraint_dof is None:
-        constraint_dof=state.removed_dof
+        constraint_dof=state.removed_dof if indices else 0
         if constraint_dof and len(indices)!=len(state.ids):raise ValueError('a partial kinetic group requires its explicit constraint degrees of freedom')
     _number(constraint_dof,'kinetic constraint degrees of freedom',nonnegative=True)
     offsets=((0.,)*3,)*len(state.ids)

@@ -67,7 +67,7 @@ def profile_kinetics(state,bins,*,streaming_axes=None,ids=None,bias=None,dimensi
     if len(indices)>limit:raise ValueError('profile group exceeds max_atoms')
     extra_dof=dimension-sum(flags) if extra_dof is None else extra_dof;_number(extra_dof,'profile extra degrees of freedom');_number(boltzmann,'Boltzmann constant',positive=True)
     if constraint_dof is None:
-        constraint_dof=state.removed_dof
+        constraint_dof=state.removed_dof if indices else 0
         if constraint_dof and len(indices)!=len(state.ids):raise ValueError('a partial profile group requires its explicit constraint degrees of freedom')
     _number(constraint_dof,'profile constraint degrees of freedom',nonnegative=True)
     prefix=((0.,)*3,)*len(state.ids)
