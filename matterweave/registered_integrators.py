@@ -8,6 +8,9 @@ class RegisteredIntegrator(CustomIntegrator):
 
 
 def builtin_from_spec(spec):
+    if isinstance(spec,dict) and spec.get('style')=='tfmc':
+        from .tfmc import tfmc_from_spec
+        return tfmc_from_spec(spec)
     if isinstance(spec,dict) and spec.get('style')=='prony_langevin':
         from .prony_langevin import prony_from_spec
         return prony_from_spec(spec)
@@ -34,6 +37,9 @@ def builtin_from_spec(spec):
 
 
 def builtin_from_phase(name,state):
+    if name=='matterweave.tfmc-v1':
+        from .tfmc import tfmc_from_phase
+        return tfmc_from_phase(name,state)
     if name=='matterweave.prony-langevin-v1':
         from .prony_langevin import prony_from_phase
         return prony_from_phase(name,state)

@@ -593,6 +593,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     mass = mass.reshape(-1, 1)
     from .charge_dynamics import charge_propagator
     charge_motion=charge_propagator(native_terms)
+    if charge_motion is not None and getattr(integrator,'sampling_only',False):
+        raise ValueError("Monte Carlo sampling cannot include auxiliary charge dynamics")
     charge_rate=None
     if charge_velocities is not None:
         values=np.asarray(charge_velocities)

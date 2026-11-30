@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Write sampled configurations and cumulative component proposal counts."""
+
+import argparse
+import json
+from pathlib import Path
+from matterweave import ExtendedXYZWriter,tfmc_attempts
+from matterweave.array_md import periodic_md
+from matterweave.runfile import read_run
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--input',type=Path,default=Path(__file__).with_suffix('.json'));parser.add_argument('--out',type=Path,required=True);parser.add_argument('--attempts',type=Path);args=parser.parse_args();run=read_run(args.input);s=run.state;rows=[]
+    frames=periodic_md(s.positions,s.velocities,s.cell,masses=s.masses,types=s.types,charges=s.charges,potentials=run.potentials,integrator=run.integrator,dt=run.dt,steps=run.steps)
+    with ExtendedXYZWriter(args.out) as writer:
+        for frame in frames:writer.write(frame);rows.append(dict(iteration=frame.step,component_trials=tfmc_attempts(frame)))
+    if args.attempts:args.attempts.write_text(json.dumps(rows,indent=2)+'\n')
+
+
+if __name__=='__main__':main()
