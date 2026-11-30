@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "positions": [
+    [
+      0.1,
+      0.2,
+      0.3
+    ]
+  ],
+  "velocities": [
+    [
+      0.01,
+      -0.02,
+      0.03
+    ]
+  ],
+  "masses": [
+    0.00124485234959
+  ],
+  "box": [
+    5.7,
+    5.7,
+    5.7
+  ],
+  "potentials": [
+    {
+      "style": "airebo_images",
+      "model": {
+        "style": "airebo_morse",
+        "file": "../../potentials/CH.airebo-m",
+        "cutoff_scale": 3.0,
+        "lj": true,
+        "torsion": true
+      }
+    }
+  ],
+  "dt": 2e-06,
+  "steps": 20,
+  "npt": {
+    "temperature": 0.005,
+    "pressure": 0.0001,
+    "tdamp": 0.1,
+    "pdamp": 1.0
+  }
+}

@@ -22,7 +22,10 @@ class _AdaptiveEnvironment(_Environment):
         self.direct_virial = [0.]*6
         if not p.lj:
             return
-        for i,j,delta,squared in neighbor_pairs(state,cutoff):
+        for i,j,delta,squared in self._long_candidates(state,cutoff):
+            pair_weight = self._pair_weight(i,j)
+            if not pair_weight:
+                continue
             a,b = labels[i],labels[j]
             if a is None or b is None or squared >= (p.cutoff_scale*p.p('sigma',a,b))**2:
                 continue
@@ -34,12 +37,10 @@ class _AdaptiveEnvironment(_Environment):
                 continue
             if distance >= p.p('rcLJmax',a,b) and not isinstance(connection,Scalar):
                 radial_energy,derivative = self.radial_pair(distance,a,b)
-                coefficient = 1.-connection
+                coefficient = pair_weight*(1.-connection)
                 self.direct_energy += coefficient*radial_energy
                 force = tuple(-coefficient*derivative*x/distance for x in delta)
-                for axis in range(3):
-                    self.direct_forces[i][axis] += force[axis]
-                    self.direct_forces[j][axis] -= force[axis]
+                self._add_pair_force(i,j,force)
                 _add_outer(self.direct_virial,delta,force)
                 continue
             if (i,j) not in self.vectors:
@@ -51,6 +52,17 @@ class _AdaptiveEnvironment(_Environment):
                 self.weights[i,j] = self.weights[j,i] = 0.
             self.long_pairs.append((i,j))
             self.connections[i,j] = connection
+
+    def _pair_weight(self,i,j):
+        return 1.
+
+    def _long_candidates(self,state,cutoff):
+        return neighbor_pairs(state,cutoff)
+
+    def _add_pair_force(self,i,j,force):
+        for axis in range(3):
+            self.direct_forces[i][axis] += force[axis]
+            self.direct_forces[j][axis] -= force[axis]
 
     def _coherent(self,i,j,path,expected=None):
         expected = self.vectors[i,j] if expected is None else expected
@@ -116,10 +128,10 @@ class _AdaptiveEnvironment(_Environment):
             for k,x in enumerate(self.direct_virial):
                 tally[k] += x
 
-    def long_energy(self):
+    def long_energy(self,pairs=None):
         total = 0.
         p = self.p
-        for i,j in self.long_pairs:
+        for i,j in self.long_pairs if pairs is None else pairs:
             a,b = self.labels[i],self.labels[j]
             r = self.radii[i,j]
             connectivity = 1.-self.connections[i,j]
@@ -140,10 +152,10 @@ class _AdaptiveEnvironment(_Environment):
             total += connectivity*radial*(1.-inner+inner*bond_switch)
         return total
 
-    def torsion_energy(self):
+    def torsion_energy(self,pairs=None):
         total = 0.
         p = self.p
-        for i,j in self.pairs:
+        for i,j in self.pairs if pairs is None else pairs:
             if self.labels[i] != 0 or self.labels[j] != 0:
                 continue
             vector,r = self.vectors[i,j],self.radii[i,j]

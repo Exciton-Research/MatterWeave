@@ -59,7 +59,7 @@ def _resolve_files(data, directory=None):
     if isinstance(specs,dict):
         result = {}
         for style,params in specs.items():
-            if isinstance(params,dict) and ('file' in params or 'files' in params or style in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics','scheduled_charges','covalent_images','rebo_images')):
+            if isinstance(params,dict) and ('file' in params or 'files' in params or style in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images')):
                 spec = potential_spec(potential_from_spec(dict(params,style=style),base_directory=directory))
                 spec.pop('style')
                 result[style] = spec
@@ -67,7 +67,7 @@ def _resolve_files(data, directory=None):
                 result[style] = params
     elif isinstance(specs,list):
         result = [potential_spec(potential_from_spec(spec,base_directory=directory))
-                  if isinstance(spec,dict) and ('file' in spec or 'files' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics','scheduled_charges','covalent_images','rebo_images')) else spec for spec in specs]
+                  if isinstance(spec,dict) and ('file' in spec or 'files' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images')) else spec for spec in specs]
     else:
         return data
     return dict(data,potentials=result)
@@ -334,7 +334,7 @@ def _parse(data):
                 continue
             if ((name in ('comb','comb3') and field in ('coulomb_mode','reduced_elements')) or
                     (name == 'reactive_polarization' and field in ('reactive','total_charge')) or
-                    (name in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images') and field in ('model','total_charge'))):
+                    (name in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images') and field in ('model','total_charge'))):
                 continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue
