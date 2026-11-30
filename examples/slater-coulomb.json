@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "system": {
+    "file": "slater-coulomb.data"
+  },
+  "potentials": {
+    "radial_mixture": {
+      "lammps_coefficients": "coul/slater/cut",
+      "decay_length": 1.0,
+      "mixing": "arithmetic"
+    }
+  },
+  "dt": 0.0001,
+  "steps": 20
+}

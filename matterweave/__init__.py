@@ -65,6 +65,13 @@ from .yaff_pairs import YAFFPairs
 from .special_radial import Beck,Pirani,WangFrenkel
 from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
+from .momb import MOMB
+from .slater_coulomb import SlaterCoulomb
+from .gromacs import GromacsLennardJones,GromacsCoulomb
+from .coulomb_exclusions import CoulombExclusions
+from .e3b import E3B
+from .relres import RelResLennardJones,RelResPairs
+from .slater_ewald import SlaterEwald
 from .mdf_pairs import MDFPairs
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
@@ -254,3 +261,16 @@ __all__ += ['DipoleShiftedForce']
 __all__ += ['BornGaussian','Pedone','UhlenbeckFord','HarmonicRepulsion']
 
 __all__ += ['MDFPairs']
+
+__all__ += ['MOMB']
+
+__all__ += ['SlaterCoulomb']
+
+__all__ += ['SlaterEwald']
+
+__all__ += ['RelResLennardJones','RelResPairs']
+
+__all__ += ['GromacsLennardJones','GromacsCoulomb']
+
+__all__ += ['CoulombExclusions']
+__all__ += ['E3B']

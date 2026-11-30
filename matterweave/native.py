@@ -111,6 +111,13 @@ from .yaff_pairs import YAFFPairs
 from .special_radial import Beck,Pirani,WangFrenkel
 from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
+from .momb import MOMB
+from .slater_coulomb import SlaterCoulomb
+from .gromacs import GromacsLennardJones,GromacsCoulomb
+from .coulomb_exclusions import CoulombExclusions
+from .e3b import E3B
+from .relres import RelResLennardJones,RelResPairs
+from .slater_ewald import SlaterEwald
 from .mdf_pairs import MDFPairs
 from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
@@ -228,6 +235,13 @@ STYLES = {
     'yaff_pairs': YAFFPairs,
     'beck': Beck,'pirani': Pirani,'wang_frenkel': WangFrenkel,
     'dielectric_correction': DielectricCorrection,
+    'coulomb_exclusions': CoulombExclusions,
+    'e3b': E3B,
+    'gromacs_lj': GromacsLennardJones,'gromacs_coulomb': GromacsCoulomb,
+    'relres_lj': RelResLennardJones,'relres_pairs': RelResPairs,
+    'slater_ewald': SlaterEwald,
+    'slater_coulomb': SlaterCoulomb,
+    'momb': MOMB,
     'mdf_pairs': MDFPairs,
     'born_gaussian': BornGaussian,'pedone': Pedone,'uhlenbeck_ford': UhlenbeckFord,'harmonic_repulsion': HarmonicRepulsion,
     'damped_buckingham': DampedBuckingham,
@@ -298,6 +312,8 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
+    if style=='e3b' and 'preset' in params:
+        return E3B.from_preset(**params)
     if style in ('tabulated_bonds','tabulated_angles','tabulated_dihedrals','bend_weighted_dihedrals') and 'files' in params:
         files=params.pop('files')
         if not isinstance(files,(tuple,list)):raise ValueError('bonded table files require rows of type, local path and section')
@@ -484,6 +500,9 @@ def split_potentials(potentials):
 
 
 def validate_topology(potential, count):
+    if type(potential) is E3B:
+        if any(not 0<=i<count for water in potential.waters for i in water):
+            raise ValueError('E3B water IDs must refer to the imported system')
     if type(potential) is TIP4PCharges:
         if any(not 0<=i<count for water in potential.waters for i in water):
             raise ValueError('TIP4P water rows must refer to the imported system')

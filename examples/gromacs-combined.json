@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "system": {
+    "file": "gromacs-combined.data"
+  },
+  "potentials": {
+    "radial_mixture": {
+      "lammps_coefficients": "lj/gromacs/coul/gromacs",
+      "inner": 1.6,
+      "cutoff": 3.0
+    },
+    "gromacs_coulomb": {
+      "inner": 1.2,
+      "cutoff": 3.4,
+      "dielectric": 2.0
+    }
+  },
+  "dt": 0.0001,
+  "steps": 20
+}

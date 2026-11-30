@@ -404,9 +404,27 @@ class LammpsData:
             result.append((*(labels*2 if diagonal else labels),epsilon,sigma,radius))
         return tuple(result)
 
-    def radial_pairs(self,style,cutoff=None,*,cutoff_mode=None,kappa=None,dielectric=None,mixing=None):
+    def relres_coefficients(self,fine_inner=None,fine_outer=None,coarse_inner=None,cutoff=None):
+        """Source fine/coarse LJ parameters and their four ordered cutoffs."""
+        diagonal,pairs=self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
+        if bool(diagonal)==bool(pairs):raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
+        rows=[]
+        for row in diagonal or pairs:
+            width=1 if diagonal else 2;types=tuple(_integer(v) for v in row[:width]);values=_floats(row[width:])
+            if len(values) not in (4,8):raise ValueError('RelRes source coefficients require four LJ values and optional four cutoffs')
+            cuts=values[4:] if len(values)==8 else (fine_inner,fine_outer,coarse_inner,cutoff)
+            if any(v is None or isinstance(v,bool) or not isfinite(v) or v<=0 for v in cuts) or any(a>b for a,b in zip(cuts,cuts[1:])):
+                raise ValueError('supply four positive ordered RelRes cutoffs')
+            rows.append((*(types*2 if diagonal else types),*values[:4],*cuts))
+        return tuple(rows)
+
+    def radial_pairs(self,style,cutoff=None,*,cutoff_mode=None,kappa=None,dielectric=None,mixing=None,scale=None,damping=None,decay_length=None,inner=None):
         """Explicit source radial coefficient rows as native mixture children."""
-        names={'born/gauss':('born_gaussian',('amplitude','alpha','attraction','beta','center')),
+        names={'lj/gromacs':('gromacs_lj',('epsilon','sigma','inner')),
+            'lj/gromacs/coul/gromacs':('gromacs_lj',('epsilon','sigma','inner')),
+            'coul/slater/cut':('slater_coulomb',()),
+            'momb':('momb',('depth','alpha','length','dispersion','radius')),
+            'born/gauss':('born_gaussian',('amplitude','alpha','attraction','beta','center')),
             'pedone':('pedone',('depth','alpha','length','repulsion')),
             'ufm':('uhlenbeck_ford',('epsilon','sigma')),
             'harmonic/cut':('harmonic_repulsion',('stiffness',)),
@@ -437,13 +455,24 @@ class LammpsData:
             raise ValueError('kappa is only used by imported Yukawa pairs')
         if dielectric is not None:
             from .interactions import _number
-            if style not in ('lepton/coul','coul/diel'):raise ValueError('dielectric is only used by imported charge expressions or dielectric corrections')
-            _number(dielectric,'imported charge-expression dielectric',positive=True)
+            if style not in ('lepton/coul','coul/diel','coul/slater/cut'):raise ValueError('dielectric applies only to imported charge expressions, dielectric corrections or Slater pairs')
+            _number(dielectric,'imported charge-pair dielectric',positive=True)
+        if any(value is not None for value in (scale,damping)):
+            if style!='momb':raise ValueError('scale and damping apply only to imported MOMB pairs')
+            from .interactions import _number
+            for name,value in (('scale',scale),('damping',damping)):
+                if value is not None:_number(value,'imported MOMB '+name,nonnegative=True)
+        if decay_length is not None:
+            if style!='coul/slater/cut':raise ValueError('decay_length applies only to imported Slater pairs')
+            from .interactions import _number
+            _number(decay_length,'imported Slater decay length',positive=True)
+        if inner is not None and style not in ('lj/gromacs','lj/gromacs/coul/gromacs'):
+            raise ValueError('inner applies only to GROMACS LJ radial imports')
         diagonal,pairs=self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal)==bool(pairs):
             raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
-        if mixing is not None and style not in ('ufm','harmonic/cut'):
-            raise ValueError('radial import mixing applies only to Uhlenbeck-Ford and harmonic repulsion')
+        if mixing is not None and style not in ('ufm','harmonic/cut','coul/slater/cut','lj/gromacs','lj/gromacs/coul/gromacs'):
+            raise ValueError('radial import mixing applies only to supported fluid, Slater and GROMACS pairs')
         native,fields=names[style]
         result=[]
         for row in diagonal or pairs:
@@ -459,6 +488,13 @@ class LammpsData:
                 spec=dict(style=native,expression=tokens[0],cutoff=radius,cutoff_mode=cutoff_mode)
                 if dielectric is not None:spec['dielectric']=dielectric
                 result.append((*(labels*2 if diagonal else labels),spec));continue
+            if style in ('lj/gromacs','lj/gromacs/coul/gromacs'):
+                values=_floats(row[offset:]);allowed=(2,4) if style=='lj/gromacs' else (2,)
+                if len(values) not in allowed:raise ValueError('invalid source GROMACS LJ coefficient count')
+                onset,radius=values[2:] if len(values)==4 else (inner,cutoff)
+                if any(v is None or isinstance(v,bool) or not isfinite(v) or v<=0 for v in (onset,radius)) or onset>radius:raise ValueError('supply positive ordered GROMACS LJ inner/outer cutoffs')
+                spec=dict(style='gromacs_lj',epsilon=values[0],sigma=values[1],inner=onset,cutoff=radius,cutoff_mode=cutoff_mode)
+                result.append((*(labels*2 if diagonal else labels),spec));continue
             values=_floats(row[offset:])
             if len(values) not in (len(fields),len(fields)+1):
                 raise ValueError('invalid '+style+' pair coefficient count')
@@ -466,11 +502,27 @@ class LammpsData:
             if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:
                 raise ValueError('supply a positive cutoff for radial pair import')
             spec=dict(zip(fields,values[:len(fields)]),style=native,cutoff=radius,cutoff_mode=cutoff_mode)
-            if style=='coul/diel' and dielectric is not None:spec['dielectric']=dielectric
+            if style=='momb':
+                if scale is not None:spec['scale']=scale
+                if damping is not None:spec['damping']=damping
+            if style in ('coul/diel','coul/slater/cut') and dielectric is not None:spec['dielectric']=dielectric
+            if style=='coul/slater/cut' and decay_length is not None:spec['decay_length']=decay_length
             if style=='wf/cut':
                 spec['nu']=_integer(row[offset+2]);spec['mu']=_integer(row[offset+3])
             if style=='yukawa':spec['kappa']=kappa
             result.append((*(labels*2 if diagonal else labels),spec))
+        if style in ('lj/gromacs','lj/gromacs/coul/gromacs'):
+            from .gromacs import GromacsLennardJones
+            from .native import potential_spec
+            rows=tuple((a,b,spec['epsilon'],spec['sigma'],spec['inner'],spec['cutoff']) for a,b,spec in result)
+            table=GromacsLennardJones.mixture(rows,mixing=mixing or 'geometric',cutoff_mode=cutoff_mode)
+            return tuple((a,b,potential_spec(child)) for a,b,child in table.pairs)
+        if style=='coul/slater/cut':
+            from .slater_coulomb import SlaterCoulomb
+            from .native import potential_spec
+            rows=tuple((a,b,spec['cutoff']) for a,b,spec in result)
+            table=SlaterCoulomb.mixture(rows,decay_length=1. if decay_length is None else decay_length,dielectric=1. if dielectric is None else dielectric,mixing=mixing or 'geometric',cutoff_mode=cutoff_mode)
+            return tuple((a,b,potential_spec(child)) for a,b,child in table.pairs)
         if style in ('ufm','harmonic/cut'):
             from .fluid_radial import UhlenbeckFord,HarmonicRepulsion
             cls=UhlenbeckFord if style=='ufm' else HarmonicRepulsion

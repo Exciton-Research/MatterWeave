@@ -156,6 +156,9 @@ def _resolve_system(data,directory):
             raise ValueError('each potential must be an object')
         params = dict(entry)
         style = params.get('style')
+        if style=='relres_pairs' and 'lammps_coefficients' in params:
+            if params.pop('lammps_coefficients')!='lj/relres' or 'coefficients' in params:raise ValueError('choose RelRes source coefficients or explicit rows')
+            params['coefficients']=imported.relres_coefficients(*(params.get(name) for name in ('fine_inner','fine_outer','coarse_inner','cutoff')))
         if style=='mdf_pairs' and 'lammps_coefficients' in params:
             source_style=params.pop('lammps_coefficients');models={'lj/mdf':'lj','lennard/mdf':'lennard','buck/mdf':'buck'}
             if source_style not in models or 'coefficients' in params:raise ValueError('choose MDF source coefficients or explicit rows')
@@ -170,7 +173,7 @@ def _resolve_system(data,directory):
             if 'pairs' in params:
                 raise ValueError('choose imported or explicit radial pair models')
             params['pairs']=imported.radial_pairs(params.pop('lammps_coefficients'),params.pop('cutoff',None),
-                cutoff_mode=params.pop('cutoff_mode',None),kappa=params.pop('kappa',None),dielectric=params.pop('dielectric',None),mixing=params.pop('mixing',None))
+                cutoff_mode=params.pop('cutoff_mode',None),kappa=params.pop('kappa',None),dielectric=params.pop('dielectric',None),mixing=params.pop('mixing',None),scale=params.pop('scale',None),damping=params.pop('damping',None),decay_length=params.pop('decay_length',None),inner=params.pop('inner',None))
         if style=='gaussian_mixture' and 'lammps_coefficients' in params:
             if 'coefficients' in params:raise ValueError('choose imported or explicit Gaussian coefficients')
             source_style=params.pop('lammps_coefficients')
@@ -356,7 +359,7 @@ def _parse(data):
            or entry['style'] not in STYLES for entry in entries):
         raise ValueError('expected parameters for a supported potential')
     special = None
-    pair_styles = {'mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+    pair_styles = {'coulomb_exclusions','gromacs_lj','gromacs_coulomb','relres_lj','relres_pairs','slater_ewald','slater_coulomb','momb','mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
@@ -386,12 +389,20 @@ def _parse(data):
     for entry in entries:
         params = dict(entry)
         name = params['style']
+        if name=='e3b':
+            from .e3b import E3B
+            from .native import potential_spec
+            if 'oxygen_type' in params:
+                if 'waters' in params:raise ValueError('choose E3B waters or oxygen_type')
+                params['waters']=E3B.waters_from_state(state,params.pop('oxygen_type'))
+            params=potential_spec(potential_from_spec(params))
         if name=='initial_length_bonds' and 'reference_lengths' not in params:
             from .initial_bonds import InitialLengthBonds
             from .native import potential_spec
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(InitialLengthBonds.from_state(state,**arguments))
         for field, value in params.items():
+            if name=='e3b' and field=='images':continue
             if name in ('expression_bonds','expression_angles','expression_dihedrals') and field in ('coefficients','auto_offset'):
                 continue
             if ((name in ('comb','comb3') and field in ('coulomb_mode','reduced_elements')) or

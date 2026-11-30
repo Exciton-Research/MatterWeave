@@ -11,7 +11,7 @@ from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential,_mix_distance
 from .pressure import _add_outer
 from .special_bonds import SpecialBonds,_pair_weight
-from .special_radial import _signed_plus,_from_log
+from .special_radial import _signed_plus,_from_log,_log_ratio,_log_abs_expm1
 
 
 def _signed(coefficient,power=0.):
@@ -27,9 +27,9 @@ def _raw(model,values,r):
     _number(r,'MDF pair distance',positive=True);lr=log(r)
     if model=='lj':
         epsilon,sigma=values
-        base=log(4.)+log(epsilon);ratio=log(sigma)-lr
-        repulsive=(1,base+12*ratio);attractive=(-1,base+6*ratio)
-        first,second=_scaled(repulsive,12.),_scaled(attractive,6.)
+        t=6*_log_ratio(sigma,r);base=log(epsilon)+t
+        se,le=_log_abs_expm1(t);sf,lf=_log_abs_expm1(t+log(2.))
+        return (se,log(4.)+base+le),(sf,log(24.)+base+lf-lr)
     elif model=='lennard':
         a,b=values;repulsive=_signed(a,-12*lr);attractive=_signed(-b,-6*lr)
         first,second=_scaled(repulsive,12.),_scaled(attractive,6.)
