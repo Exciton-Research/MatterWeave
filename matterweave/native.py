@@ -63,6 +63,7 @@ from .radial_mixture import BornMayerHuggins,RadialMixture
 from .comb import COMB
 from .reactive_polarization import ReactivePolarization
 from .charge_dynamics import ChargeDynamics
+from .charge_schedule import ScheduledCharges
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -122,6 +123,7 @@ STYLES = {
     'comb': COMB,
     'reactive_polarization': ReactivePolarization,
     'charge_dynamics': ChargeDynamics,
+    'scheduled_charges': ScheduledCharges,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
@@ -146,7 +148,7 @@ def potential_spec(potential):
         value = getattr(potential, f.name)
         if type(potential) is RadialMixture and f.name == 'pairs':
             value = tuple((a,b,potential_spec(pair)) for a,b,pair in value)
-        if type(potential) is ChargeDynamics and f.name=='model':value=potential_spec(value)
+        if type(potential) in (ChargeDynamics,ScheduledCharges) and f.name=='model':value=potential_spec(value)
         if type(potential) in (PeriodicImages,ShiftedTersoff) and f.name == 'pair':
             value = potential_spec(value)
         if type(potential) in (LongRangeQEq,InducedDipoles) and f.name == 'electrostatics':
@@ -185,7 +187,7 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
-    if style=='charge_dynamics' and isinstance(params.get('model'),dict):
+    if style in ('charge_dynamics','scheduled_charges') and isinstance(params.get('model'),dict):
         params['model']=potential_from_spec(params['model'],base_directory=base_directory)
     if style == 'periodic_images' and params.get('image_special_bonds') is not None:
         if not isinstance(params['image_special_bonds'],dict):

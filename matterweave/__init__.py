@@ -44,6 +44,7 @@ from .radial_mixture import BornMayerHuggins,RadialMixture
 from .comb import COMB
 from .reactive_polarization import ReactivePolarization
 from .charge_dynamics import ChargeDynamics
+from .charge_schedule import ScheduledCharges
 from .dumpfile import read_lammps_dump,iter_lammps_dump
 from .resquared import RESquared
 from .neural_network import NeuralNetworkPotential
@@ -139,6 +140,7 @@ __all__ += ['BornMayerHuggins','RadialMixture']
 __all__ += ['COMB']
 __all__ += ['ReactivePolarization']
 __all__ += ['ChargeDynamics']
+__all__ += ['ScheduledCharges']
 __all__ += ['read_lammps_dump','iter_lammps_dump']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']

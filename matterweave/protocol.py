@@ -57,6 +57,7 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
     from .array_md import periodic_md
     from .core import Cell, State
     from .minimization import minimize
+    from .charge_schedule import ScheduledCharges
 
     stages = parse_stages(spec)
     if budget is None:
@@ -70,6 +71,11 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
     for i in range(index, len(stages)):
         name, run = stages[i]
         local_offset = offset if i == index else 0
+        # Temperature/pressure ramps use the stage-local clock. Periodic
+        # charge updates retain the protocol's absolute step instead.
+        if any(type(p) is ScheduledCharges for p in run.potentials):
+            run=replace(run,potentials=tuple(replace(p,step_offset=p.step_offset+global_step-local_offset)
+                if type(p) is ScheduledCharges else p for p in run.potentials))
         if run.minimize is not None and not (resumed is not None and i == index):
             result = minimize(state, run.potentials, run.minimize,constraints=run.constraints)
             if not result.converged:

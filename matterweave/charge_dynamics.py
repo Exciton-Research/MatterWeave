@@ -17,6 +17,10 @@ from .streitz import StreitzMintmire,SlaterQEq
 from .ctip import CTIP
 
 
+CHARGE_ENERGIES=(ChargeEquilibration,LongRangeQEq,QTPIE,RelativeQEq,StreitzMintmire,
+    SlaterQEq,CTIP,COMB,ReaxFF,PolarizableQEq,ReactivePolarization)
+
+
 def charge_propagator(potentials,state=None):
     models=[p for p in potentials if getattr(p,'propagates_charges',False)]
     if len(models)>1:raise ValueError('only one charge dynamics model may be used')
@@ -45,8 +49,7 @@ class ChargeDynamics:
     dynamics_only=True
 
     def __post_init__(self):
-        if type(self.model) not in (ChargeEquilibration,LongRangeQEq,QTPIE,RelativeQEq,StreitzMintmire,
-                SlaterQEq,CTIP,COMB,ReaxFF,PolarizableQEq,ReactivePolarization):
+        if type(self.model) not in CHARGE_ENERGIES:
             raise ValueError('charge dynamics requires a supported complete native charge energy')
         if type(self.model) is ReaxFF and self.model.charge_method=='acks2':
             raise ValueError('charge dynamics does not yet propagate ACKS2 kinetic-component constraints')
