@@ -66,6 +66,7 @@ from .expanded_fene import ExpandedFENEBonds
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
+from .mie import Mie,MieMixture
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -137,6 +138,7 @@ STYLES = {
     'colloid': Colloid,
     'yukawa_colloid': YukawaColloid,
     'born': BornMayerHuggins, 'radial_mixture': RadialMixture,
+    'mie': Mie, 'mie_mixture': MieMixture,
     'comb': COMB,
     'comb3': COMB3,
     'reactive_polarization': ReactivePolarization,

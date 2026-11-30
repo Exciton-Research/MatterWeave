@@ -10,6 +10,7 @@ from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
 from .pressure import _add_outer
 from .special_bonds import SpecialBonds,_pair_weight
+from .mie import Mie
 
 
 @dataclass(frozen=True)
@@ -43,7 +44,7 @@ class BornMayerHuggins(_RadialPair):
             exponential/self.rho-6*self.dispersion*sixth*inverse+8*self.repulsion*eighth*inverse)
 
 
-_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins)
+_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie)
 
 
 @dataclass(frozen=True)
@@ -70,12 +71,12 @@ class RadialMixture(_VirialPotential):
             key=tuple(sorted(map(particle_type,row[:2])))
             pair=row[2]
             if isinstance(pair,dict):
-                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born'):
-                    raise ValueError('radial mixture supports Morse, Buckingham, Yukawa, soft and Born pairs')
+                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born','mie'):
+                    raise ValueError('radial mixture supports Morse, Buckingham, Yukawa, soft, Born and Mie pairs')
                 from .native import potential_from_spec
                 pair=potential_from_spec(pair)
             if type(pair) not in _RADIAL_TYPES:
-                raise ValueError('radial mixture supports Morse, Buckingham, Yukawa, soft and Born pairs')
+                raise ValueError('radial mixture supports Morse, Buckingham, Yukawa, soft, Born and Mie pairs')
             if pair.special_bonds is not None or pair.search!='auto':
                 raise ValueError('set molecular weights and search on the radial mixture, not its child pairs')
             if key in parameters:

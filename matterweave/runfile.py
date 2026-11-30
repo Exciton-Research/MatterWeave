@@ -134,12 +134,12 @@ def _resolve_system(data,directory):
                 raise ValueError('choose imported or explicit radial pair models')
             params['pairs']=imported.radial_pairs(params.pop('lammps_coefficients'),params.pop('cutoff',None),
                 cutoff_mode=params.pop('cutoff_mode','none'),kappa=params.pop('kappa',None))
-        if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid') and 'lammps_coefficients' in params:
+        if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid','mie_mixture') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
             coefficient_style = params.pop('lammps_coefficients')
             expected = {'class2_lj':'lj/class2','lennard_jones_mixture':'lj/cut','colloid':'colloid',
-                        'yukawa_colloid':'yukawa/colloid'}[style]
+                        'yukawa_colloid':'yukawa/colloid','mie_mixture':'mie/cut'}[style]
             if coefficient_style != expected:
                 raise ValueError('pair coefficient style must match the selected potential')
             params['coefficients'] = imported.pair_coefficients(coefficient_style,params.pop('cutoff',None))
@@ -260,7 +260,7 @@ def _parse(data):
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
-    pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges'))
+    pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):

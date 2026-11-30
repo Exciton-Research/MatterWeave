@@ -46,6 +46,7 @@ from .expanded_fene import ExpandedFENEBonds
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
+from .mie import Mie,MieMixture
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -151,6 +152,7 @@ __all__ += ['ExpandedFENEBonds']
 __all__ += ['Colloid']
 __all__ += ['YukawaColloid']
 __all__ += ['BornMayerHuggins','RadialMixture']
+__all__ += ['Mie','MieMixture']
 __all__ += ['COMB']
 __all__ += ['ReactivePolarization']
 __all__ += ['ChargeDynamics']
