@@ -181,7 +181,7 @@ class State:
         history,seen = [],set()
         for row in self.contact_history:
             row = tuple(row)
-            if (self.radii is None or len(row) not in (6,10) or any(type(v) is not int for v in row[:3])
+            if (self.radii is None or len(row) not in (6,10,11) or any(type(v) is not int for v in row[:3])
                     or row[0] < 0 or row[1] > row[2] or row[1] not in id_set or row[2] not in id_set
                     or row[:3] in seen):
                 raise ValueError('contact history needs distinct model index, ordered particle IDs and finite spring values')

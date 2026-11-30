@@ -36,6 +36,7 @@ from .granular import GranularContact, GranularPlane
 from .granular_sds import GranularSDS,GranularSDSPlane
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
+from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
 from .periodic_images import PeriodicImages
 from .longrange_qeq import LongRangeQEq
 from .fields import UniformField
@@ -80,6 +81,8 @@ STYLES = {
     'granular_sds': GranularSDS, 'granular_sds_plane': GranularSDSPlane,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
+    'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,
+    'nonlinear_plastic': NonlinearPlasticContact, 'nonlinear_plastic_plane': NonlinearPlasticPlane,
     'periodic_images': PeriodicImages,
     'granular_plane': GranularPlane, 'uniform_field': UniformField,
     'qeq': ChargeEquilibration,

@@ -114,6 +114,9 @@ class GranularSDS(GranularContact):
     def _contact_extension(self,reff):
         return 0.
 
+    def _normal_contact(self,overlap,reff,meff,normal_speed,memory,dt):
+        return self._normal_response(overlap,reff,meff,normal_speed),()
+
     def _touches(self,overlap,reff,remembered):
         return overlap > 0.
 
@@ -159,12 +162,13 @@ class GranularSDS(GranularContact):
             pid,qid = state.ids[i],state.ids[i] if j is None else state.ids[j]
             first,second = sorted((pid,qid))
             sign = 1. if pid == first else -1.
-            saved = previous.get((first,second),(0.,)*7)
-            if len(saved) != 7:
-                raise ValueError('modular contacts require their original seven spring values')
+            saved = previous.get((first,second),(0.,)*self.contact_history_size)
+            if len(saved) != self.contact_history_size:
+                raise ValueError('modular contacts require their original contact memory')
             shear,roll,twist = tuple(sign*v for v in saved[:3]),saved[3:6],saved[6]
             normal_speed = sum(v*b for v,b in zip(relative,n))
-            a,fn,normal_energy,critical,prefactor = self._normal_response(overlap,reff,meff,normal_speed)
+            response,normal_memory = self._normal_contact(overlap,reff,meff,normal_speed,saved[7:],dt)
+            a,fn,normal_energy,critical,prefactor = response
             slip = tuple(v-normal_speed*b+s for v,b,s in zip(relative,n,_cross(n,spin)))
             kt = self.tangential_stiffness*(a if self.tangential == 'mindlin' else 1.)
             tdamp = self.tangential_damping*prefactor
@@ -199,7 +203,7 @@ class GranularSDS(GranularContact):
                     forces[j][axis] -= addition[axis]
                     torques[j][axis] += weight*(-arms[1]*couple[axis]-rotation[axis])
             energy += weight*(normal_energy+spring_energy+roll_energy+twist_energy)
-            updated.append((index,first,second)+tuple(sign*v for v in shear)+tuple(roll)+(twist,))
+            updated.append((index,first,second)+tuple(sign*v for v in shear)+tuple(roll)+(twist,)+tuple(normal_memory))
             if tally is not None and j is not None:
                 _add_outer(tally,delta,addition)
                 for m,(aa,bb) in enumerate(((1,0),(2,0),(2,1))):

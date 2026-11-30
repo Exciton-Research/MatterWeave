@@ -30,6 +30,7 @@ from .thermal_walls import ThermalWalls
 from .granular_sds import GranularSDS,GranularSDSPlane
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
+from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
 from .periodic_images import PeriodicImages
 from .datafile import LammpsData,read_lammps_data
 from .coordinate_files import CoordinateData,read_pdb,read_xyz
