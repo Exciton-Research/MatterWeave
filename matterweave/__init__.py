@@ -311,3 +311,6 @@ __all__ += ["AcklandAnalysis","ackland_analysis"]
 
 from .pair_entropy import PairEntropy,pair_entropy
 __all__ += ["PairEntropy","pair_entropy"]
+
+from .gyration import Gyration,gyration,center_of_mass,center_of_mass_velocity
+__all__ += ["Gyration","gyration","center_of_mass","center_of_mass_velocity"]
