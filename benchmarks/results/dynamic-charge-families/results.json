@@ -1,0 +1,1208 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "cases": [
+    {
+      "case": "QTPIE",
+      "source_frames": 161,
+      "source_oscillator_expression": "19.670762871213139*(r-3)^2-2.8672224884481547*(r-3)+0.17750731006634191",
+      "quadratic_coefficients": [
+        19.67076287121314,
+        -2.8672224884481547,
+        0.1775073100663419
+      ],
+      "energy_drifts": [
+        9.025032657317134e-07,
+        2.2562415732951813e-07,
+        5.6405935644487926e-08
+      ],
+      "refinement_ratios": [
+        4.000029413577515,
+        4.000007352977336
+      ],
+      "analytic_charge_errors": [
+        8.267840712061769e-08,
+        2.0669357836400337e-08,
+        5.167324235166859e-09
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 3.552713678800501e-15,
+      "max_source_charge_velocity": 3.247402347028583e-15,
+      "max_source_energy": 1.0269562977782698e-14,
+      "max_source_charge_kinetic": 7.008282842946301e-16,
+      "fixed_phase_energy_errors": [
+        2.7755575615628914e-17,
+        0.0,
+        5.551115123125783e-17
+      ],
+      "source_ground_charge_error": 3.8163916471489756e-17,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "RelativeQEq",
+      "source_frames": 161,
+      "source_oscillator_expression": "19.670762871213139*(r-3)^2-6.0804933837529926*(r-3)+0.83817085483158382",
+      "quadratic_coefficients": [
+        19.67076287121314,
+        -6.080493383752993,
+        0.8381708548315838
+      ],
+      "energy_drifts": [
+        1.1380233810864837e-08,
+        2.8450252154144096e-09,
+        7.112542221854312e-10
+      ],
+      "refinement_ratios": [
+        4.0000467304143665,
+        4.000011707027424
+      ],
+      "analytic_charge_errors": [
+        4.6579149204362125e-08,
+        1.1644529535059789e-08,
+        2.911116375736711e-09
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 6.716849298982197e-15,
+      "max_source_charge_velocity": 1.1435297153639112e-14,
+      "max_source_energy": 1.4988010832439613e-15,
+      "max_source_charge_kinetic": 3.5778671692021646e-16,
+      "fixed_phase_energy_errors": [
+        5.551115123125783e-17,
+        0.0,
+        5.551115123125783e-17
+      ],
+      "source_ground_charge_error": 5.551115123125783e-17,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "StreitzMintmire-wolf",
+      "source_frames": 161,
+      "source_oscillator_expression": "5.1880716033277121*(r-3)^2-6.7038284487424935*(r-3)+0.65368428510720533",
+      "quadratic_coefficients": [
+        5.188071603327712,
+        -6.7038284487424935,
+        0.6536842851072053
+      ],
+      "energy_drifts": [
+        9.420466329235211e-07,
+        2.35511009721856e-07,
+        5.887771153956223e-08
+      ],
+      "refinement_ratios": [
+        4.000011014500342,
+        4.000002778022495
+      ],
+      "analytic_charge_errors": [
+        6.722780829249153e-08,
+        1.680687691796301e-08,
+        4.201714448592853e-09
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 3.497202527569243e-15,
+      "max_source_charge_velocity": 4.440892098500626e-16,
+      "max_source_energy": 1.7708057242771247e-14,
+      "max_source_charge_kinetic": 1.3877787807814457e-16,
+      "fixed_phase_energy_errors": [
+        2.7755575615628914e-17,
+        5.551115123125783e-17,
+        0.0
+      ],
+      "source_ground_charge_error": null,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "StreitzMintmire-dsf",
+      "source_frames": 161,
+      "source_oscillator_expression": "5.4116013993521745*(r-3)^2-6.7261814283449395*(r-3)+0.65368428510720533",
+      "quadratic_coefficients": [
+        5.4116013993521745,
+        -6.7261814283449395,
+        0.6536842851072053
+      ],
+      "energy_drifts": [
+        9.653575898382893e-07,
+        2.41338704548566e-07,
+        6.03346334560051e-08
+      ],
+      "refinement_ratios": [
+        4.000011484457209,
+        4.0000028296276255
+      ],
+      "analytic_charge_errors": [
+        6.957784493000219e-08,
+        1.7394380130708598e-08,
+        4.348590099123584e-09
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 3.6914915568786455e-15,
+      "max_source_charge_velocity": 9.992007221626409e-16,
+      "max_source_energy": 1.84297022087776e-14,
+      "max_source_charge_kinetic": 4.163336342344337e-16,
+      "fixed_phase_energy_errors": [
+        0.0,
+        5.551115123125783e-17,
+        5.551115123125783e-17
+      ],
+      "source_ground_charge_error": null,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "SlaterQEq-cut",
+      "source_frames": 161,
+      "source_oscillator_expression": "5.1455557336553763*(r-3)^2-6.6996196334011273*(r-3)+0.653688562269792",
+      "quadratic_coefficients": [
+        5.145555733655376,
+        -6.699619633401127,
+        0.653688562269792
+      ],
+      "energy_drifts": [
+        9.374843384646336e-07,
+        2.3437044430196785e-07,
+        5.859257068419055e-08
+      ],
+      "refinement_ratios": [
+        4.000010928241272,
+        4.000002757435009
+      ],
+      "analytic_charge_errors": [
+        6.677623404227617e-08,
+        1.669398447257109e-08,
+        4.173491358061554e-09
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 5.051514762044462e-15,
+      "max_source_charge_velocity": 1.27675647831893e-15,
+      "max_source_energy": 2.609024107869118e-14,
+      "max_source_charge_kinetic": 5.412337245047638e-16,
+      "fixed_phase_energy_errors": [
+        2.7755575615628914e-17,
+        0.0,
+        5.551115123125783e-17
+      ],
+      "source_ground_charge_error": 1.1102230246251565e-16,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "SlaterQEq-wolf",
+      "source_frames": 161,
+      "source_oscillator_expression": "5.1881057971213513*(r-3)^2-6.7038713072153611*(r-3)+0.65368822901655566",
+      "quadratic_coefficients": [
+        5.188105797121351,
+        -6.703871307215361,
+        0.6536882290165557
+      ],
+      "energy_drifts": [
+        9.420641073343283e-07,
+        2.3551537817190216e-07,
+        5.887880369370713e-08
+      ],
+      "refinement_ratios": [
+        4.000011016888748,
+        4.000002775142554
+      ],
+      "analytic_charge_errors": [
+        6.722860296237698e-08,
+        1.6807075620128842e-08,
+        4.201764186584356e-09
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 4.3298697960381105e-15,
+      "max_source_charge_velocity": 7.771561172376096e-16,
+      "max_source_energy": 2.1260770921571748e-14,
+      "max_source_charge_kinetic": 3.469446951953614e-16,
+      "fixed_phase_energy_errors": [
+        2.7755575615628914e-17,
+        0.0,
+        0.0
+      ],
+      "source_ground_charge_error": 1.1102230246251565e-16,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "SlaterQEq-dsf",
+      "source_frames": 161,
+      "source_oscillator_expression": "5.4116573901189895*(r-3)^2-6.7262297990474877*(r-3)+0.653688562269792",
+      "quadratic_coefficients": [
+        5.4116573901189895,
+        -6.726229799047488,
+        0.653688562269792
+      ],
+      "energy_drifts": [
+        9.653787504393385e-07,
+        2.413439945669893e-07,
+        6.03359556483607e-08
+      ],
+      "refinement_ratios": [
+        4.000011486390561,
+        4.00000285026639
+      ],
+      "analytic_charge_errors": [
+        6.957891610093192e-08,
+        1.7394647860990986e-08,
+        4.348656934549666e-09
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 1.9984014443252818e-15,
+      "max_source_charge_velocity": 1.1102230246251565e-16,
+      "max_source_energy": 9.992007221626409e-15,
+      "max_source_charge_kinetic": 5.551115123125783e-17,
+      "fixed_phase_energy_errors": [
+        0.0,
+        5.551115123125783e-17,
+        0.0
+      ],
+      "source_ground_charge_error": 0.0,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "CTIP-interior",
+      "source_frames": 161,
+      "source_oscillator_expression": "7.3384431363249929*(r-3)^2-6.6438643247506395*(r-3)+0.053322476005710107+100*(max(0,(r-3)-2)^2+min(0,(r-3)-0)^2)+100*(max(0,(0.10000000000000001-(r-3))-0)^2+min(0,(0.10000000000000001-(r-3))+2)^2)",
+      "quadratic_coefficients": [
+        7.338443136324993,
+        -6.6438643247506395,
+        0.05332247600571011
+      ],
+      "energy_drifts": [
+        1.648724812230995e-07,
+        4.1218014334987174e-08,
+        1.030449170436043e-08
+      ],
+      "refinement_ratios": [
+        4.000010283929433,
+        4.000004611342977
+      ],
+      "analytic_charge_errors": [
+        1.8033650461823925e-08,
+        4.508396433955397e-09,
+        1.1270958610865023e-09
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 2.6645352591003757e-15,
+      "max_source_charge_velocity": 6.245004513516506e-16,
+      "max_source_energy": 5.10702591327572e-15,
+      "max_source_charge_kinetic": 7.45931094670027e-17,
+      "fixed_phase_energy_errors": [
+        2.4424906541753444e-15,
+        1.9984014443252818e-15,
+        1.5543122344752192e-15
+      ],
+      "source_ground_charge_error": null,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "CTIP-crossing",
+      "source_frames": 161,
+      "source_oscillator_expression": "7.3384431363249929*(r-3)^2-6.6438643247506395*(r-3)+0.053322476005710107+100*(max(0,(r-3)-2)^2+min(0,(r-3)-0)^2)+100*(max(0,(0.10000000000000001-(r-3))-0)^2+min(0,(0.10000000000000001-(r-3))+2)^2)",
+      "quadratic_coefficients": [
+        7.338443136324993,
+        -6.6438643247506395,
+        0.05332247600571011
+      ],
+      "energy_drifts": [
+        0.0026415975931755042,
+        0.0006603565549205825,
+        0.0001671712648629864
+      ],
+      "refinement_ratios": [
+        4.000259516607955,
+        3.950179807886307
+      ],
+      "analytic_charge_errors": [],
+      "penalty_boundary_crossing": true,
+      "max_source_charge": 3.552713678800501e-15,
+      "max_source_charge_velocity": 4.263256414560601e-14,
+      "max_source_energy": 2.6290081223123707e-13,
+      "max_source_charge_kinetic": 1.936228954946273e-13,
+      "fixed_phase_energy_errors": [
+        1.8118839761882555e-13,
+        4.263256414560601e-14,
+        2.4868995751603507e-14
+      ],
+      "source_ground_charge_error": null,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ],
+      "charge_range": [
+        1.979208825531332,
+        2.2
+      ]
+    },
+    {
+      "case": "Ewald-periodic",
+      "source_frames": 161,
+      "source_oscillator_expression": "3.23066212816794*(r-3)^2-0.9730662128167944*(r-3)+0.039218206173146836",
+      "quadratic_coefficients": [
+        3.23066212816794,
+        -0.9730662128167944,
+        0.039218206173146836
+      ],
+      "energy_drifts": [
+        1.3510796648130707e-11,
+        3.3776453856049216e-12,
+        8.444078769542784e-13
+      ],
+      "refinement_ratios": [
+        4.000063685107957,
+        4.000016434934096
+      ],
+      "analytic_charge_errors": [
+        6.847531791587258e-09,
+        1.7118762796197728e-09,
+        4.279686605102029e-10
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 2.9976021664879227e-15,
+      "max_source_charge_velocity": 6.175615574477433e-16,
+      "max_source_energy": 6.938893903907228e-17,
+      "max_source_charge_kinetic": 1.2305694657710475e-17,
+      "fixed_phase_energy_errors": [
+        0.0,
+        6.938893903907228e-18,
+        0.0
+      ],
+      "source_ground_charge_error": null,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "Ewald-slab",
+      "source_frames": 161,
+      "source_oscillator_expression": "3.2306167088311022*(r-3)^2-0.97306167088311057*(r-3)+0.038852966938234992",
+      "quadratic_coefficients": [
+        3.230616708831102,
+        -0.9730616708831106,
+        0.03885296693823499
+      ],
+      "energy_drifts": [
+        1.341708688595844e-11,
+        3.3542196797853308e-12,
+        8.385514504993807e-13
+      ],
+      "refinement_ratios": [
+        4.00006206117577,
+        4.000016549715345
+      ],
+      "analytic_charge_errors": [
+        6.847498706941124e-09,
+        1.7118680917249662e-09,
+        4.279665233308805e-10
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 2.7755575615628914e-15,
+      "max_source_charge_velocity": 2.914335439641036e-16,
+      "max_source_energy": 6.245004513516506e-17,
+      "max_source_charge_kinetic": 5.827586677109586e-18,
+      "fixed_phase_energy_errors": [
+        0.0,
+        0.0,
+        6.938893903907228e-18
+      ],
+      "source_ground_charge_error": null,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "PPPM-periodic",
+      "source_frames": 161,
+      "source_oscillator_expression": "3.23066212816794*(r-3)^2-0.9730662128167944*(r-3)+0.039218206173146836",
+      "quadratic_coefficients": [
+        3.23066212816794,
+        -0.9730662128167944,
+        0.039218206173146836
+      ],
+      "energy_drifts": [
+        1.3510789709236803e-11,
+        3.3776384467110177e-12,
+        8.444148158481823e-13
+      ],
+      "refinement_ratios": [
+        4.000069848326413,
+        3.999975347801435
+      ],
+      "analytic_charge_errors": [
+        6.847531819342834e-09,
+        1.7118763073753485e-09,
+        4.279686605102029e-10
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 2.9976021664879227e-15,
+      "max_source_charge_velocity": 6.83481049534862e-16,
+      "max_source_energy": 2.8449465006019636e-16,
+      "max_source_charge_kinetic": 1.3579632210380943e-17,
+      "fixed_phase_energy_errors": [
+        3.0531133177191805e-16,
+        3.122502256758253e-16,
+        3.0531133177191805e-16
+      ],
+      "source_ground_charge_error": null,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "PPPM-slab",
+      "source_frames": 161,
+      "source_oscillator_expression": "3.2306167088311022*(r-3)^2-0.97306167088311057*(r-3)+0.038852966938234992",
+      "quadratic_coefficients": [
+        3.230616708831102,
+        -0.9730616708831106,
+        0.03885296693823499
+      ],
+      "energy_drifts": [
+        1.341708688595844e-11,
+        3.354212740891427e-12,
+        8.385445116054768e-13
+      ],
+      "refinement_ratios": [
+        4.00007033614471,
+        4.000041374630731
+      ],
+      "analytic_charge_errors": [
+        6.847481553995394e-09,
+        1.7118508000013577e-09,
+        4.2794937038515e-10
+      ],
+      "penalty_boundary_crossing": false,
+      "max_source_charge": 1.890154699424329e-14,
+      "max_source_charge_velocity": 4.292746713652207e-13,
+      "max_source_energy": 4.836755995718534e-13,
+      "max_source_charge_kinetic": 8.540775508700249e-15,
+      "fixed_phase_energy_errors": [
+        4.750921878127201e-13,
+        4.794220576087582e-13,
+        4.837449885108924e-13
+      ],
+      "source_ground_charge_error": null,
+      "exact_restart": true,
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "axes",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    }
+  ],
+  "potential_sha256": {
+    "NiO.ctip": "ef8503f01f681a48219ddebfb48b28f3c430da57c37fe730560ebb3335a3b7a9",
+    "AlO.streitz": "6e502e02bb7ebf1e69a1e70fab6bed6f5c5def67ca41e0ced0c3e74f367714e2"
+  },
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial KSPACE/EXTRA-PAIR/QEQ/REAXFF/LEPTON",
+  "conventions": "Physical finite-inertia charges at frozen nuclear geometry have an independent one-coordinate Hamiltonian, encoded as an unchanged source Lepton pair with reduced mass M1+M2. Short-range coefficients come from independent manual expressions; lattice coefficients come from unchanged source Ewald energies. CTIP retains explicit piecewise-quadratic soft penalties and the crossing control traverses a bound. Source Slater/QTPIE/relative QEq are compared at neutral equilibrium minima only; their source fixes impose zero selected charge. Streitz source energies match directly; CTIP polynomial-erfc differences are accounted analytically; long-range atomic self energies are added explicitly, its real-space erfc polynomial difference is accounted analytically, and native FFT discretization differences are retained. Exact continuation checks also use moving nuclei, point/sphere/body mechanics and three nuclear ensembles."
+}
