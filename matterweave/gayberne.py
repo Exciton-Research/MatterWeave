@@ -9,7 +9,7 @@ from .neighbors import neighbor_pairs
 from .potentials import LennardJonesMixture,_VirialPotential
 from .pressure import _add_outer
 from .rotation import matrix
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,_pair_weight
 
 
 @dataclass(frozen=True)
@@ -94,7 +94,7 @@ class GayBerne(_VirialPotential):
         for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
             params = self._mixture._parameters[state.types[i],state.types[j]]
             epsilon,sigma_squared,cutoff_squared,shift = params
-            weight = self.special_bonds._weights.get((state.ids[i],state.ids[j]),1.) if self.special_bonds else 1.
+            weight = _pair_weight(state,self.special_bonds,i,j,delta)
             if weight == 0 or epsilon == 0 or squared >= cutoff_squared:
                 continue
             if squared == 0:
@@ -136,8 +136,9 @@ class GayBerne(_VirialPotential):
                             4*self.mu*radial*eta*well**(self.mu-1)*np.cross(l,item[1] @ l))
                 torque_i,torque_j = torque(first),torque(second)
             total += weight*value
-            forces[i] += weight*force
-            forces[j] -= weight*force
+            if i != j:
+                forces[i] += weight*force
+                forces[j] -= weight*force
             torques[i] += weight*torque_i
             torques[j] += weight*torque_j
             if tally is not None:

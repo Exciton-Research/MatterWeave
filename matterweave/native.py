@@ -48,7 +48,7 @@ from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImproper
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,ImageSpecialBonds
 
 
 STYLES = {
@@ -119,6 +119,8 @@ def potential_spec(potential):
                 value = potential_spec(value)
         if isinstance(value, SpecialBonds):
             value = dict(bonds=value.bonds, lj=value.lj, coul=value.coul)
+        if isinstance(value,ImageSpecialBonds):
+            value = dict(bonds=value.bonds,lj=value.lj,coul=value.coul)
         result[f.name] = value
     return result
 
@@ -128,6 +130,10 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
+    if style == 'periodic_images' and params.get('image_special_bonds') is not None:
+        if not isinstance(params['image_special_bonds'],dict):
+            raise ValueError('image_special_bonds must be an object')
+        params['image_special_bonds'] = ImageSpecialBonds(**params['image_special_bonds'])
     if style == 'periodic_images' and isinstance(params.get('pair'),dict):
         params['pair'] = potential_from_spec(params['pair'],base_directory=base_directory)
     if style == 'qeq_long_range' and isinstance(params.get('electrostatics'),dict):
@@ -239,6 +245,8 @@ def split_potentials(potentials):
 
 
 def validate_topology(potential, count):
+    if type(potential) is PeriodicImages and potential.image_special_bonds is not None:
+        potential.image_special_bonds._validate_ids(range(count))
     typed = isinstance(potential, (TypedBonds, TypedAngles, TypedDihedrals,
                                   CharmmDihedrals,TypedImpropers,UreyBradleyAngles,
                                   Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers))

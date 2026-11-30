@@ -507,8 +507,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     if constraints is not None:
         from .constraints import Rattle
         from .array_constraints import _ArrayRattle
-        if not isinstance(constraints,Rattle) or any(p is not None for p in (thermostat,npt,integrator)):
-            raise ValueError('RATTLE supports fixed-cell NVE and Nose-Hoover NVT')
+        if not isinstance(constraints,Rattle) or any(p is not None for p in (npt,integrator)):
+            raise ValueError('RATTLE supports fixed-cell NVE, Nose-Hoover NVT and Langevin')
         removed_dof = len(constraints.bonds)
         constraint_mass = np.broadcast_to(mass, (len(x),))
         constraint_cell = cell if general_cell else Cell(box)

@@ -8,7 +8,7 @@ from .core import Evaluation, evaluate, particle_type
 from .neighbors import neighbor_pairs
 from .potentials import FourierDihedrals, HarmonicAngles, HarmonicBonds, _VirialPotential, _torsion
 from .pressure import _add_outer
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,_pair_weight
 
 
 def _number(value, name, *, positive=False, nonnegative=False):
@@ -35,7 +35,7 @@ class _RadialPair(_VirialPotential):
             special._validate_ids(state.ids)
         edge, edge_force = self.radial(self.cutoff)
         for i, j, delta, squared in neighbor_pairs(state, self.cutoff, self.search):
-            weight = special._weights.get((state.ids[i], state.ids[j]), 1.) if special else 1.
+            weight = _pair_weight(state,special,i,j,delta)
             if weight == 0:
                 continue
             radius = sqrt(squared)

@@ -256,7 +256,7 @@ def _parse(data):
                 continue
             if field == 'twisting' and value == 'marshall':
                 continue
-            if field not in ('style', 'pair', 'electrostatics', 'walls', 'mode', 'damping', 'tangential', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
+            if field not in ('style', 'pair', 'image_special_bonds', 'electrostatics', 'walls', 'mode', 'damping', 'tangential', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
                              'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'charge_method', 'summation', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'face', 'allow_periodic', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
@@ -311,8 +311,8 @@ def _parse(data):
             raise ValueError('constraints must be an object with distances and convergence settings')
         constraints = Rattle(**data['constraints'])
         constraints.rows(state.ids)
-        if any(term is not None for term in (npt,thermostat,minimization)):
-            raise ValueError('constraints currently support fixed-cell NVE/NVT without minimization')
+        if any(term is not None for term in (npt,minimization)):
+            raise ValueError('constraints support fixed-cell NVE/NVT/Langevin without minimization')
     if state.radii is not None and constraints is not None:
         raise ValueError('sphere dynamics does not support RATTLE')
     if any(getattr(p,'reflects_particles',False) for p in terms) and (constraints is not None or minimization is not None):

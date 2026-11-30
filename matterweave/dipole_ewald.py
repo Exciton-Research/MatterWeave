@@ -11,7 +11,7 @@ from .interactions import _number
 from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
 from .pressure import _add_outer,_COMPONENTS
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,_coulomb_exclusions
 
 
 _LOWER = ((1,0),(2,0),(2,1))
@@ -236,14 +236,11 @@ class DipoleEwald(_VirialPotential):
                     tally[axis] += background
 
         special = self.special_bonds
-        if special is not None:
-            special._validate_ids(state.ids)
-            index = {pid:i for i,pid in enumerate(state.ids)}
-            weighted = sorted((index[x],index[y],w) for (x,y),w in special._coul_weights.items() if index[x] < index[y])
-            for i,j,weight in weighted:
+        if special is not None or getattr(state,'_image_special',None) is not None:
+            for i,j,displacement,weight in _coulomb_exclusions(state,special):
                 if weight == 1. or not _active(state.charges[i],state.charges[j],moments[i],moments[j],self.include_charge_charge):
                     continue
-                delta = tuple(map(float,state.displacement(i,j)))
+                delta = tuple(map(float,displacement))
                 squared = _dot(delta,delta)
                 if squared == 0.:
                     raise ValueError('excluded active electrostatic centers overlap')

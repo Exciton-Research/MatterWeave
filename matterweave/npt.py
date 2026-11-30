@@ -25,8 +25,17 @@ class IsotropicNPT:
     tloop: int = 1
     ploop: int = 1
     mtk: bool = True
+    dilate_particles: tuple = None
 
     def __post_init__(self):
+        if self.dilate_particles is not None:
+            try:
+                selected = tuple(self.dilate_particles)
+            except TypeError as exc:
+                raise ValueError('dilate_particles must contain distinct integer particle rows') from exc
+            if any(type(i) is not int or i < 0 for i in selected) or len(set(selected)) != len(selected):
+                raise ValueError('dilate_particles must contain distinct nonnegative integer particle rows')
+            object.__setattr__(self,'dilate_particles',tuple(sorted(selected)))
         if type(self.mtk) is not bool:
             raise ValueError('NPT mtk must be true or false')
         for name in ("tchain", "pchain", "tloop", "ploop"):
@@ -146,6 +155,7 @@ class AxisNPT(AnisotropicNPT):
             raise ValueError('each controlled NPT axis must be periodic')
 
 
+@dataclass(frozen=True)
 class TriclinicNPT(AnisotropicNPT):
     """Independent lengths and tilts under scalar normal pressure and zero shear.
 
@@ -153,6 +163,20 @@ class TriclinicNPT(AnisotropicNPT):
     cell origin and no box flips.
     All six cell components share pdamp; temperature uses all 3*N velocities.
     """
+
+    shear_axes: tuple = ('xy','xz','yz')
+
+    def __post_init__(self):
+        super().__post_init__()
+        try:
+            axes = tuple(self.shear_axes)
+        except TypeError as exc:
+            raise ValueError('shear_axes must select xy, xz or yz') from exc
+        if any(a not in ('xy','xz','yz') for a in axes) or len(set(axes)) != len(axes):
+            raise ValueError('shear_axes must be distinct xy/xz/yz components')
+        axes = tuple(a for a in ('xy','xz','yz') if a in axes)
+        object.__setattr__(self,'shear_axes',axes)
+        object.__setattr__(self,'_active_components',(0,1,2)+tuple(3+('xy','xz','yz').index(a) for a in axes))
 
 
 @dataclass(frozen=True)
@@ -217,6 +241,10 @@ class _IsotropicIntegrator:
     def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, dof=None):
         self.settings = settings
         self.count = count
+        selected = settings.dilate_particles
+        if selected is not None and any(i >= count for i in selected):
+            raise ValueError('unknown dilate_particles particle row')
+        self.partial_dilation = selected is not None and len(selected) != count
         self.dof = 3*count if dof is None else dof
         if type(self.dof) is not int or self.dof < 1:
             raise ValueError('NPT particle degrees of freedom must be a positive integer')
@@ -279,6 +307,14 @@ class _IsotropicIntegrator:
                     self.dt, self.settings.tloop)
         return self.particle_chain.rates[0], scale
 
+    def _dilate(self,x,scale):
+        if not self.partial_dilation:
+            return x*scale
+        result = x.copy()
+        selected = list(self.settings.dilate_particles)
+        result[selected] = x[selected]*scale
+        return result
+
     def _set_targets(self, step):
         self.temperature, self.pressure = self.settings.targets(step)
         self.target_mvv = self.dof*self.temperature
@@ -306,7 +342,7 @@ class _IsotropicIntegrator:
         return rate, piston*scale
 
     def energy(self, physical, box):
-        if self.settings.final_temperature is not None or self.settings.final_pressure is not None:
+        if self.partial_dilation or self.settings.final_temperature is not None or self.settings.final_pressure is not None:
             return None
         temperature = self.temperature
         if self.chained:
@@ -338,7 +374,7 @@ class _IsotropicIntegrator:
         piston = self._piston_kick(piston, 2*kinetic*scale*scale, virial, box)
         v = v * (scale*self._velocity_scale(piston)) + self.dt/2 * forces/mass
         dilation = exp(self.dt/2 * piston)
-        x = (x*dilation + self.dt*v)*dilation
+        x = self._dilate(self._dilate(x,dilation)+self.dt*v,dilation)
         box = box*dilation*dilation
         self.rates = _Rates(bath, piston, piston_bath)
         return x, v, box
@@ -402,7 +438,7 @@ class _AnisotropicIntegrator(_IsotropicIntegrator):
         piston = self._piston_kick(piston,diagonal,virial,box)
         v = (v*scale)*self._velocity_scale(piston)+self.dt/2*forces/mass
         dilation = tuple(exp(self.dt/2*p) for p in piston)
-        x = (x*dilation+self.dt*v)*dilation
+        x = self._dilate(self._dilate(x,dilation)+self.dt*v,dilation)
         box = (box*dilation)*dilation
         self.rates = _AnisotropicRates(bath,*piston,piston_bath)
         return x,v,box
@@ -421,7 +457,7 @@ class _AnisotropicIntegrator(_IsotropicIntegrator):
         return v*scale
 
     def energy(self, physical, box):
-        if self.settings.final_temperature is not None or self.settings.final_pressure is not None:
+        if self.partial_dilation or self.settings.final_temperature is not None or self.settings.final_pressure is not None:
             return None
         temperature = self.temperature
         if self.chained:
@@ -525,7 +561,7 @@ class _AxisIntegrator(_AnisotropicIntegrator):
     def energy(self,physical,box):
         if self.settings.axis_controls:
             self._axis_loading(box)
-        if (self.settings.final_temperature is not None or self.settings.final_pressure is not None
+        if (self.partial_dilation or self.settings.final_temperature is not None or self.settings.final_pressure is not None
                 or self.settings._axis_ramp):
             return None
         temperature = self.temperature
@@ -554,12 +590,16 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
     def __init__(self, settings, count, dt, rates, start_step=0, chain_state=None, *, cell, dof=None):
         super().__init__(settings,count,dt,None,start_step,chain_state,dof=dof)
         self.cell = cell
+        self.active_components = settings._active_components
+        self.piston_dof = len(self.active_components)
         if rates is None:
             self.rates = _TriclinicRates()
         else:
             if len(rates) != 8 or any(isinstance(x,bool) or not isinstance(x,Real) or not isfinite(x) for x in rates):
                 raise ValueError('expected eight finite triclinic NPT rates')
             self.rates = _TriclinicRates(*map(float,rates))
+        if any(self.rates[i+1] != 0. for i in range(6) if i not in self.active_components):
+            raise ValueError('inactive shear pistons must have zero rates')
         if self.chained and chain_state is None:
             self.particle_chain.rates[0] = self.rates.particle_bath
             self.piston_chain.rates[0] = self.rates.piston_bath
@@ -567,12 +607,12 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
     def _piston_bath(self, rate, piston):
         mvv = self.piston_mass*sum(p*p for p in piston)
         if self.chained:
-            scale = self.piston_chain.advance(mvv,6*self.temperature,self.temperature,
+            scale = self.piston_chain.advance(mvv,self.piston_dof*self.temperature,self.temperature,
                         _masses(self.settings.pchain,self.settings.temperature,self.settings.pdamp,1),
                         self.dt,self.settings.ploop)
             rate = self.piston_chain.rates[0]
         else:
-            rate,scale,increment = self._thermostat(rate,mvv,6*self.temperature,self.bath_mass)
+            rate,scale,increment = self._thermostat(rate,mvv,self.piston_dof*self.temperature,self.bath_mass)
             self.piston_coordinate += increment
         return rate,tuple(p*scale for p in piston)
 
@@ -584,6 +624,7 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
         correction = sum(moments[:3])/(3*self.count) if self.settings.mtk else 0.
         target = self.pressure*prod(map(float,box))
         return tuple(p+self.dt/2*(k+w+(correction-target if a < 3 else 0.))/self.piston_mass
+                     if a in self.active_components else 0.
                      for a,(p,k,w) in enumerate(zip(piston,moments,virial)))
 
     def _pressure_velocity(self, v, piston):
@@ -623,7 +664,13 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
         lx,ly,lz = (length*exp(half*p) for length,p in zip((lx,ly,lz),(px,py,pz)))
         xy,xz,yz = shear(xy,xz,yz,lx,ly,lz)
         self.cell = Cell((lx,ly,lz),(xy,xz,yz))
-        return fractional @ self.cell.vectors
+        result = fractional @ self.cell.vectors
+        if self.partial_dilation:
+            selected = set(self.settings.dilate_particles)
+            for i in range(self.count):
+                if i not in selected:
+                    result[i] = x[i]
+        return result
 
     def advance(self, x, v, box, forces, mass, kinetic, virial, step):
         import numpy as np
@@ -653,18 +700,18 @@ class _TriclinicIntegrator(_IsotropicIntegrator):
         return v*scale
 
     def energy(self, physical, box):
-        if self.settings.final_temperature is not None or self.settings.final_pressure is not None:
+        if self.partial_dilation or self.settings.final_temperature is not None or self.settings.final_pressure is not None:
             return None
         temperature = self.temperature
         if self.chained:
             bath = self.particle_chain.energy(temperature,
                 _masses(self.settings.tchain,temperature,self.settings.tdamp,self.dof),self.dof)
             bath += self.piston_chain.energy(temperature,
-                _masses(self.settings.pchain,temperature,self.settings.pdamp,1),6)
+                _masses(self.settings.pchain,temperature,self.settings.pdamp,1),self.piston_dof)
         else:
             bath = (.5*self.particle_mass*float(self.rates.particle_bath)**2+
                     self.dof*temperature*float(self.particle_coordinate)+
-                    .5*self.bath_mass*float(self.rates.piston_bath)**2+6*temperature*float(self.piston_coordinate))
+                    .5*self.bath_mass*float(self.rates.piston_bath)**2+self.piston_dof*temperature*float(self.piston_coordinate))
         kinetic = .5*self.piston_mass*sum(float(p)*float(p) for p in self.rates[1:7])
         return physical+self.pressure*prod(map(float,box))+kinetic+bath
 
@@ -728,8 +775,8 @@ class _StressIntegrator(_TriclinicIntegrator):
         kicked = super()._piston_kick(piston,moments,virial,box)
         external = self._strain_force()
         components = ((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))
-        return tuple(p-self.dt/2*float(external[i,j])/self.piston_mass
-                     for p,(i,j) in zip(kicked,components))
+        return tuple(p-self.dt/2*float(external[i,j])/self.piston_mass if k in self.active_components else 0.
+                     for k,(p,(i,j)) in enumerate(zip(kicked,components)))
 
     def energy(self, physical, box):
         if self.settings.reference_reset_steps:

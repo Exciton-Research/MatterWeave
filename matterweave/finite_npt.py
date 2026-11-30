@@ -107,7 +107,7 @@ class _FiniteParticleNPT:
             cell = mechanism.cell
         else:
             dilation = np.exp(self.dt/2*np.array(piston)) if self.independent else exp(self.dt/2*piston)
-            x = (x*dilation+self.dt*v)*dilation
+            x = mechanism._dilate(mechanism._dilate(x,dilation)+self.dt*v,dilation)
             box = (box*dilation)*dilation
             cell = Cell(tuple(map(float,box)),periodic=state.cell.periodic) if isinstance(mechanism.settings,AxisNPT) else Cell(box)
         if not 0 < cell.volume < float('inf'):

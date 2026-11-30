@@ -11,7 +11,7 @@ from typing import NamedTuple
 from .core import Evaluation, particle_type
 from .pressure import _add_outer
 from .neighbors import Search, VerletList, neighbor_pairs
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,_pair_weight
 
 
 class _VirialPotential:
@@ -34,14 +34,14 @@ def _pair_sum(state, pairs, interaction, tally, special_bonds=None):
     if special_bonds is not None:
         special_bonds._validate_ids(state.ids)
     for i, j, delta, squared in pairs:
-        if special_bonds is not None:
-            weight = special_bonds._weights.get((state.ids[i], state.ids[j]), 1.)
+        if special_bonds is not None or getattr(state,'_image_special',None) is not None:
+            weight = _pair_weight(state,special_bonds,i,j,delta)
             if weight == 0:
                 continue
         if squared == 0:
             raise ValueError("interacting particles overlap")
         term, scale, direction = interaction(i, j, squared, delta)
-        if special_bonds is not None:
+        if special_bonds is not None or getattr(state,'_image_special',None) is not None:
             term *= weight
             scale *= weight
         energy += term

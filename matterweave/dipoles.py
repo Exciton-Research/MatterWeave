@@ -9,7 +9,7 @@ from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
 from .pressure import _add_outer
 from .rotation import to_space
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,_pair_weight
 
 
 def _dot(a,b):
@@ -106,7 +106,7 @@ class DipoleCut(_VirialPotential):
         if special is not None:
             special._validate_ids(state.ids)
         for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
-            weight = special._coul_weights.get(tuple(sorted((state.ids[i],state.ids[j]))),1.) if special else 1.
+            weight = _pair_weight(state,special,i,j,delta,coul=True)
             if weight == 0:
                 continue
             qi,qj = state.charges[i],state.charges[j]

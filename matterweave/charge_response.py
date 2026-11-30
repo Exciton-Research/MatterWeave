@@ -7,6 +7,7 @@ from .electrostatics import Ewald,_ewald_cell,_ewald_geometry,_ewald_state
 from .mesh import PPPM,_numpy,_spectrum,_stencils,_weights
 from .neighbors import neighbor_pairs
 from .periodic_images import PeriodicImages,_ImageState
+from .special_bonds import _coulomb_exclusions
 
 
 class ChargeResponse:
@@ -20,7 +21,9 @@ class ChargeResponse:
     def __init__(self,state,model):
         self.model = model
         if type(model) is PeriodicImages:
-            state,model = _ImageState(state,model.max_images),model.pair
+            if model.image_special_bonds is not None:
+                model.image_special_bonds._validate_state(state)
+            state,model = _ImageState(state,model.max_images,model.image_special_bonds),model.pair
         self.inner = model
         state = _ewald_geometry(state,model.slab_factor)
         _ewald_state(state,True)
@@ -36,13 +39,9 @@ class ChargeResponse:
             r = sqrt(squared)
             self.pairs.append((i,j,erfc(model.alpha*r)/(r*model.dielectric)))
         special = model.special_bonds
-        if special is not None:
-            special._validate_ids(state.ids)
-            index = {pid:i for i,pid in enumerate(state.ids)}
-            weighted = sorted((index[x],index[y],w) for (x,y),w in special._coul_weights.items()
-                              if index[x] < index[y])
-            for i,j,w in weighted:
-                r = sqrt(sum(d*d for d in state.displacement(i,j)))
+        if special is not None or getattr(state,'_image_special',None) is not None:
+            for i,j,delta,w in _coulomb_exclusions(state,special):
+                r = sqrt(sum(d*d for d in delta))
                 if r == 0:
                     raise ValueError('excluded long-range QEq centers overlap')
                 self.pairs.append((i,j,(w-1)/(r*model.dielectric)))

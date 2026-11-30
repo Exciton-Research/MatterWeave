@@ -15,7 +15,7 @@ from .interactions import _number
 from .neighbors import VerletList,neighbor_pairs
 from .potentials import _VirialPotential,_cross,_dot,_torsion,_geometric_mean,_mix_distance
 from .pressure import _add_outer
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,_pair_weight
 
 
 @dataclass(frozen=True)
@@ -96,7 +96,7 @@ class Class2LennardJones(_VirialPotential):
                  neighbor_pairs(state,self.cutoff,self.search))
         for i,j,delta,squared in pairs:
             epsilon,sigma,cutoff = self._parameters[state.types[i],state.types[j]]
-            weight = self.special_bonds._weights.get((state.ids[i],state.ids[j]),1.) if self.special_bonds else 1.
+            weight = _pair_weight(state,self.special_bonds,i,j,delta)
             if epsilon == 0 or weight == 0 or squared >= cutoff*cutoff:
                 continue
             radius = sqrt(squared)

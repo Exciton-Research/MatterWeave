@@ -7,7 +7,7 @@ from .pressure import PressureTensor, pressure_tensor
 from .neighbors import VerletList, neighbor_pairs
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,ImageSpecialBonds
 from .thermostat import Langevin
 from .electrostatics import Coulomb, Ewald
 from .mesh import PPPM
@@ -96,6 +96,7 @@ __all__ += ['GranularSDS','GranularSDSPlane']
 __all__ += ['MaterialContact','MaterialPlane']
 __all__ += ['JKRContact','JKRPlane']
 __all__ += ['PeriodicImages']
+__all__ += ['ImageSpecialBonds']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CoordinateData','read_pdb','read_xyz']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']

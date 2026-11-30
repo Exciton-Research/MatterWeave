@@ -11,10 +11,14 @@ from .dipoles import DipoleCut
 from .dipole_shifted import DipoleShiftedForce
 from .dipole_ewald import DipoleEwald
 from .dipole_mesh import DipolePPPM
+from .special_bonds import ImageSpecialBonds
+from .gayberne import GayBerne
+from .charmm import CharmmLennardJones
 
 
 IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
-                    SoftPair,Class2LennardJones,Coulomb,Ewald,PPPM,DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM)
+                    SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,Coulomb,Ewald,PPPM,
+                    DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM)
 EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)
 
 
@@ -23,9 +27,10 @@ class _ImageState:
     # Original state, other potentials and reusable neighbor caches are untouched.
     _sum_periodic_images = True
 
-    def __init__(self,state,limit):
+    def __init__(self,state,limit,special=None):
         self._original = state
         self._image_limit = limit
+        self._image_special = special
 
     def __getattr__(self,name):
         return getattr(self._original,name)
@@ -39,11 +44,13 @@ class PeriodicImages(_VirialPotential):
     with zero center force. Long-range reciprocal/self/background terms
     remain primary-cell contributions.
     Split long-range models retain their single nearest-image bare
-    exclusion; finite pair exclusions require image-resolved topology.
+    exclusion. ImageSpecialBonds supplies explicitly translated topology for
+    finite pairs and bare long-range corrections, including self images.
     """
 
     pair: object = field(default_factory=LennardJones)
     max_images: int = 100000
+    image_special_bonds: object = None
 
     def __post_init__(self):
         if type(self.pair) not in IMAGE_PAIR_TYPES:
@@ -54,10 +61,17 @@ class PeriodicImages(_VirialPotential):
             raise ValueError('finite periodic image pairs require image-resolved molecular exclusions; special_bonds is not supported')
         if type(self.max_images) is not int or self.max_images <= 0:
             raise ValueError('max_images must be a positive integer')
+        if self.image_special_bonds is not None:
+            if not isinstance(self.image_special_bonds,ImageSpecialBonds):
+                raise ValueError('image_special_bonds requires an ImageSpecialBonds topology')
+            if self.pair.special_bonds is not None:
+                raise ValueError('choose ordinary or image-resolved molecular exclusions')
 
     @property
     def uses_charges(self):
         return bool(getattr(self.pair,'uses_charges',False))
 
     def _evaluate(self,state,tally):
-        return self.pair._evaluate(_ImageState(state,self.max_images),tally)
+        if self.image_special_bonds is not None:
+            self.image_special_bonds._validate_state(state)
+        return self.pair._evaluate(_ImageState(state,self.max_images,self.image_special_bonds),tally)

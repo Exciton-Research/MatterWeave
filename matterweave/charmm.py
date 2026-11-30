@@ -14,7 +14,7 @@ from .interactions import HarmonicImpropers,_number,_typed_terms,_Typed
 from .neighbors import _check_box,neighbor_pairs
 from .potentials import FourierDihedrals,HarmonicAngles,LennardJonesMixture,_VirialPotential
 from .pressure import _add_outer
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,_pair_weight
 
 
 @dataclass(frozen=True)
@@ -81,7 +81,8 @@ class CharmmLennardJones(_VirialPotential):
             import numpy
         except ImportError:
             numpy = None
-        if numpy is not None and state.cell is not None and not any(state.cell.tilts) and all(state.cell.periodic):
+        if (numpy is not None and state.cell is not None and not any(state.cell.tilts) and all(state.cell.periodic)
+                and not getattr(state,'_sum_periodic_images',False)):
             return self._array(state,tally,numpy)
         return self._scalar(state,tally)
 
@@ -89,7 +90,7 @@ class CharmmLennardJones(_VirialPotential):
         forces,energy = [[0.,0.,0.] for _ in state.ids],0.
         for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
             epsilon,sigma_squared,_,_ = self._ordinary._parameters[state.types[i],state.types[j]]
-            weight = self.special_bonds._weights.get((state.ids[i],state.ids[j]),1.) if self.special_bonds else 1.
+            weight = _pair_weight(state,self.special_bonds,i,j,delta)
             if epsilon == 0 or weight == 0:
                 continue
             if squared == 0:
@@ -97,9 +98,10 @@ class CharmmLennardJones(_VirialPotential):
             value,scale = self._radial(squared,epsilon,sigma_squared)
             energy += weight*value
             addition = tuple(weight*scale*d for d in delta)
-            for axis in range(3):
-                forces[i][axis] += addition[axis]
-                forces[j][axis] -= addition[axis]
+            if i != j:
+                for axis in range(3):
+                    forces[i][axis] += addition[axis]
+                    forces[j][axis] -= addition[axis]
             if tally is not None:
                 _add_outer(tally,delta,addition)
         return Evaluation(energy,tuple(map(tuple,forces)))

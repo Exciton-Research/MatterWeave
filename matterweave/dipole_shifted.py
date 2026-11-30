@@ -9,6 +9,7 @@ from .interactions import _number
 from .neighbors import neighbor_pairs
 from .potentials import _mix_distance
 from .pressure import _add_outer
+from .special_bonds import _pair_weight
 
 
 @dataclass(frozen=True)
@@ -72,7 +73,7 @@ class DipoleShiftedForce(DipoleCut):
             cutoff,scale = self._parameters[state.types[i],state.types[j]]
             if squared >= cutoff*cutoff:
                 continue
-            weight = special._coul_weights.get(tuple(sorted((state.ids[i],state.ids[j]))),1.) if special else 1.
+            weight = _pair_weight(state,special,i,j,delta,coul=True)
             weight *= scale
             if weight == 0.:
                 continue

@@ -396,8 +396,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         raise ValueError('ellipsoid dynamics does not support RATTLE')
     if constraints is not None:
         from .constraints import Rattle
-        if not isinstance(constraints, Rattle) or thermostat is not None:
-            raise ValueError('RATTLE supports fixed-cell NVE or Nose-Hoover NVT')
+        if not isinstance(constraints, Rattle):
+            raise ValueError('RATTLE requires fixed-distance constraint settings')
         x, _ = constraints.positions(state.positions, state.positions, state.velocities,
                                     state.masses, state.cell, dt, state.ids)
         v = constraints.velocities(x, state.velocities, state.masses, state.cell, dt, state.ids)

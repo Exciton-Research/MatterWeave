@@ -36,7 +36,7 @@ def _solve(matrix, rhs):
 class Rattle:
     """Independent distances (particle_i, particle_j, length).
 
-    Fixed-cell NVE and Nose-Hoover NVT. Position tolerance is relative squared
+    Fixed-cell NVE, Nose-Hoover NVT and Langevin baths. Position tolerance is relative squared
     distance; velocity tolerance is dt*|r.dot(vrel)|/length^2. Both projections
     stop on tolerance, or fail before a completed frame is emitted.
     """

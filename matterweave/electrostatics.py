@@ -10,7 +10,7 @@ from .interactions import _number
 from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
 from .pressure import _add_outer, _COMPONENTS
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,_pair_weight,_coulomb_exclusions
 
 
 def _add_pair(forces, tally, i, j, delta, radial):
@@ -127,18 +127,11 @@ def _ewald_finish(state, alpha, dielectric, qsum, special, energy, forces, tally
     if tally is not None:
         for axis in range(3):
             tally[axis] += background
-    if special is not None:
-        special._validate_ids(state.ids)
-        index = {pid:i for i,pid in enumerate(state.ids)}
-        # The topology stores both directions. Visit only stored exclusions,
-        # in the same particle order as the direct pair sum, rather than N^2.
-        weighted = sorted((index[a],index[b],w) for (a,b),w in special._coul_weights.items()
-                          if index[a] < index[b])
-        for i,j,weight in weighted:
+    if special is not None or getattr(state,'_image_special',None) is not None:
+        for i,j,delta,weight in _coulomb_exclusions(state,special):
             charge = (weight-1)*state.charges[i]*state.charges[j]/dielectric
             if charge == 0:
                 continue
-            delta = state.displacement(i,j)
             r = sqrt(sum(v*v for v in delta))
             if r == 0:
                 raise ValueError('excluded charged particles overlap')
@@ -192,7 +185,7 @@ class Coulomb(_VirialPotential):
             r = sqrt(squared)
             if r == 0:
                 raise ValueError('charged particles overlap')
-            weight = special._coul_weights.get((state.ids[i], state.ids[j]), 1.) if special else 1.
+            weight = _pair_weight(state,special,i,j,delta,coul=True)
             if self.method == 'dsf':
                 value = erfc(a*r)/r
                 force = value/r+2*a/sqrt(pi)*exp(-(a*r)**2)/r
