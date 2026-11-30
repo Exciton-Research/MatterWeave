@@ -108,6 +108,7 @@ from .uf3 import UF3
 from .mofff import DampedBuckingham,MOFFFPairs,CosineBuckinghamAngles
 from .mm3_bonds import MM3Bonds
 from .yaff_pairs import YAFFPairs
+from .special_radial import Beck,Pirani,WangFrenkel
 from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
@@ -222,6 +223,7 @@ STYLES = {
     'uf3': UF3,
     'mm3_bonds': MM3Bonds,
     'yaff_pairs': YAFFPairs,
+    'beck': Beck,'pirani': Pirani,'wang_frenkel': WangFrenkel,
     'damped_buckingham': DampedBuckingham,
     'mofff_pairs': MOFFFPairs,
     'cosine_buckingham_angles': CosineBuckinghamAngles,

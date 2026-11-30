@@ -5,6 +5,7 @@ from dataclasses import dataclass,field
 from .potentials import _VirialPotential,LennardJones,LennardJonesMixture,TabulatedPair
 from .mofff import DampedBuckingham,MOFFFPairs
 from .yaff_pairs import YAFFPairs
+from .special_radial import Beck,Pirani,WangFrenkel
 from .interactions import Morse,Buckingham,Yukawa,SoftPair
 from .class2 import Class2LennardJones
 from .electrostatics import Coulomb,Ewald
@@ -37,7 +38,7 @@ from .adp import ADP
 from .neural_network import NeuralNetworkPotential
 
 
-IMAGE_PAIR_TYPES = (YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
+IMAGE_PAIR_TYPES = (Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
                     BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce,Mie,MieMixture,

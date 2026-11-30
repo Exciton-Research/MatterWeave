@@ -399,7 +399,10 @@ class LammpsData:
 
     def radial_pairs(self,style,cutoff=None,*,cutoff_mode=None,kappa=None,dielectric=None):
         """Explicit source radial coefficient rows as native mixture children."""
-        names={'morse':('morse',('depth','alpha','length')),
+        names={'beck':('beck',('amplitude','dispersion','core','alpha','beta')),
+            'lj/pirani':('pirani',('alpha','beta','gamma','length','epsilon')),
+            'wf/cut':('wang_frenkel',('epsilon','sigma','nu','mu')),
+            'morse':('morse',('depth','alpha','length')),
             'morse/smooth/linear':('morse',('depth','alpha','length')),
             'buck':('buckingham',('amplitude','rho','dispersion')),
             'yukawa':('yukawa',('amplitude',)),'soft':('soft',('amplitude',)),
@@ -408,7 +411,7 @@ class LammpsData:
             'lepton/coul':('charge_expression_pair',('expression',)),
             'lepton/sphere':('sphere_expression_pair',('expression',))}
         if style not in names:
-            raise ValueError('radial pair import supports morse, buck, yukawa, soft, born or Lepton pair styles')
+            raise ValueError('radial pair import requires a supported source radial style')
         if cutoff_mode is None:
             cutoff_mode='force_shift' if style=='morse/smooth/linear' else 'none'
         if style=='morse/smooth/linear' and cutoff_mode!='force_shift':
@@ -449,6 +452,8 @@ class LammpsData:
             if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:
                 raise ValueError('supply a positive cutoff for radial pair import')
             spec=dict(zip(fields,values[:len(fields)]),style=native,cutoff=radius,cutoff_mode=cutoff_mode)
+            if style=='wf/cut':
+                spec['nu']=_integer(row[offset+2]);spec['mu']=_integer(row[offset+3])
             if style=='yukawa':spec['kappa']=kappa
             result.append((*(labels*2 if diagonal else labels),spec))
         return tuple(result)

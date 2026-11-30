@@ -62,6 +62,7 @@ from .uf3 import UF3
 from .mofff import DampedBuckingham,MOFFFPairs,CosineBuckinghamAngles
 from .mm3_bonds import MM3Bonds
 from .yaff_pairs import YAFFPairs
+from .special_radial import Beck,Pirani,WangFrenkel
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
@@ -202,6 +203,7 @@ __all__ += ['UF3']
 __all__ += ['DampedBuckingham','MOFFFPairs','CosineBuckinghamAngles']
 __all__ += ['MM3Bonds']
 __all__ += ['YAFFPairs']
+__all__ += ['Beck','Pirani','WangFrenkel']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']
