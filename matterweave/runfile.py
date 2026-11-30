@@ -425,6 +425,7 @@ def _parse(data):
             params=potential_spec(ParticleSprings.from_state(state,**arguments))
         for field, value in params.items():
             if name=='charge_dynamics' and field=='damping_time':continue
+            if name=='mdr' and field in ('region_walls','wall_dt'):continue
             if name in ('intrinsic_torque','torque_override') and field=='torque':continue
             if name in ('force_override','average_force') and field=='force':continue
             if name in ('sphere_rotational_drag','cundall_damping') and field=='scale':continue

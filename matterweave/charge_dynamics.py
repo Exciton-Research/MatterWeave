@@ -1,4 +1,4 @@
-"""Constrained fictitious-mass charge dynamics for complete native energies."""
+"""Constrained fictitious-mass charge dynamics with optional cold damping."""
 
 from dataclasses import dataclass,replace
 from fractions import Fraction
@@ -35,7 +35,7 @@ def charge_propagator(potentials,state=None):
 
 @dataclass(frozen=True)
 class ChargeDynamics:
-    """Hamiltonian charge propagation at a constrained selected charge sum.
+    """Charge propagation at a constrained selected charge sum.
 
     Nuclear forces use the instantaneous charges, and polarizable models
     retain adiabatic dipole response. Charge kinetic energy is separate

@@ -314,6 +314,8 @@ def potential_spec(potential):
             continue
         value = getattr(potential, f.name)
         if type(potential) is ChunkSprings and f.name=='reference':value=value.to_dict()
+        if type(potential) is MDRContact and f.name=='region_walls':
+            value=tuple((region_spec(region),gamma) for region,gamma in value)
         if type(potential) is RadialMixture and f.name == 'pairs':
             value = tuple((a,b,potential_spec(pair)) for a,b,pair in value)
         if type(potential) in (ChargeDynamics,ScheduledCharges,CovalentImages,REBOImages,AIREBOImages,MEAMImages) and f.name=='model':value=potential_spec(value)
