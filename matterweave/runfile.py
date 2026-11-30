@@ -87,8 +87,8 @@ def _resolve_system(data,directory):
         imported = read_lammps_data(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
     elif kind == 'lammps_dump':
         from .dumpfile import read_lammps_dump
-        if spec.keys()-{'file','format','frame','mass_by_type'}:
-            raise ValueError('LAMMPS dump import accepts frame and mass_by_type')
+        if spec.keys()-{'file','format','frame','mass_by_type','orientation_frame'}:
+            raise ValueError('LAMMPS dump import accepts frame, mass_by_type and orientation_frame')
         imported = read_lammps_dump(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
     elif kind in ('xyz','pdb'):
         allowed = {'file','format','mass_by_element','type_by_element'}

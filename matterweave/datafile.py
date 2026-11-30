@@ -1,6 +1,6 @@
 """Native LAMMPS data-file import for point particles, spheres, ellipsoids and molecular topology."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 from math import isfinite,pi
 from pathlib import Path
 import re
@@ -46,6 +46,7 @@ class LammpsData:
     molecule_ids: tuple
     origin: tuple
     atom_style: str
+    source_to_native: tuple = field(default=((1.,0.,0.),(0.,1.,0.),(0.,0.,1.)),init=False)
 
     def run_fields(self):
         state = self.state

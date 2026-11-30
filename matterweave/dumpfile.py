@@ -7,6 +7,8 @@ from types import MappingProxyType
 from .core import Cell,State,particle_type
 from .datafile import LammpsData
 from .interactions import _number
+from .cell_basis import canonical_cell,rotate,rotation_quaternion
+from .rotation import multiply,quaternion
 
 
 def _line(stream,label):
@@ -46,25 +48,31 @@ def _group(columns,names):
 def _cell(stream,header):
     options = header.split()[3:]
     tilted = options[:3] == ['xy','xz','yz']
-    flags = options[3:] if tilted else options
+    general = options[:2] == ['abc','origin']
+    flags = options[2:] if general else options[3:] if tilted else options
     if (len(flags) != 3 or any(len(f) != 2 or set(f)-set('pfsm') or ('p' in f and f != 'pp') for f in flags)):
-        raise ValueError('custom dump requires orthogonal or restricted triclinic bounds and three boundary flags')
+        raise ValueError('custom dump requires orthogonal, restricted or abc origin bounds with three boundary flags')
     bounds = [tuple(map(_float,_line(stream,'box bounds').split())) for _ in range(3)]
-    if any(len(row) != (3 if tilted else 2) for row in bounds):
+    if any(len(row) != (4 if general else 3 if tilted else 2) for row in bounds):
         raise ValueError('custom dump box bounds have the wrong number of columns')
+    if general:
+        cell,rotation = canonical_cell(tuple(row[:3] for row in bounds),tuple(f == 'pp' for f in flags))
+        return cell,tuple(row[3] for row in bounds),rotation
     xy,xz,yz = (row[2] for row in bounds) if tilted else (0.,0.,0.)
     origin = (bounds[0][0]-min(0.,xy,xz,xy+xz),bounds[1][0]-min(0.,yz),bounds[2][0])
     high = (bounds[0][1]-max(0.,xy,xz,xy+xz),bounds[1][1]-max(0.,yz),bounds[2][1])
-    return Cell(tuple(b-a for a,b in zip(origin,high)),(xy,xz,yz),tuple(f == 'pp' for f in flags)),origin
+    return Cell(tuple(b-a for a,b in zip(origin,high)),(xy,xz,yz),tuple(f == 'pp' for f in flags)),origin,None
 
 
-def iter_lammps_dump(path,*,mass_by_type=()):
+def iter_lammps_dump(path,*,mass_by_type=(),orientation_frame='restricted'):
     """Yield LammpsData snapshots from an uncompressed text custom dump.
 
     Sort positive atom IDs, subtract the source cell origin, retain absolute
     timesteps and unwrap wrapped coordinates when image columns are present.
     Explicit mass_by_type values override per-atom mass columns.
     """
+    if orientation_frame not in ('restricted','general'):
+        raise ValueError('dump orientation_frame must be restricted or general')
     masses = {}
     rows = mass_by_type.items() if isinstance(mass_by_type,dict) else mass_by_type
     for label,value in rows:
@@ -89,7 +97,7 @@ def iter_lammps_dump(path,*,mass_by_type=()):
             header = _line(stream,'box header')
             if not header.startswith('ITEM: BOX BOUNDS '):
                 raise ValueError('custom dump requires ITEM: BOX BOUNDS')
-            cell,origin = _cell(stream,header)
+            cell,origin,rotation = _cell(stream,header)
             header = _line(stream,'atom columns').split()
             if header[:2] != ['ITEM:','ATOMS']:
                 raise ValueError('custom dump requires ITEM: ATOMS column names')
@@ -126,12 +134,16 @@ def iter_lammps_dump(path,*,mass_by_type=()):
                     mass = _float(row['mass'])
                 coordinates = tuple(_float(row[name]) for name in position)
                 x = cell.cartesian(coordinates) if scaled else tuple(a-b for a,b in zip(coordinates,origin))
+                if rotation is not None and not scaled:
+                    x = rotate(rotation,x)
                 if wrapped and images:
                     image = tuple(_integer(row[name],'image flag',None) for name in ('ix','iy','iz'))
                     if any(n and not p for n,p in zip(image,cell.periodic)):
                         raise ValueError('dump image flags must be zero along open directions')
                     x = tuple(a+b for a,b in zip(x,cell.cartesian(image)))
                 v = tuple(_float(row[n]) for n in ('vx','vy','vz')) if velocities else (0.,)*3
+                if rotation is not None:
+                    v = rotate(rotation,v)
                 radius = (_float(row['radius']) if 'radius' in row else _float(row['diameter'])/2) if radii else None
                 omega = tuple(_float(row[n]) for n in ('omegax','omegay','omegaz')) if spin else (0.,)*3
                 axes = tuple(_float(row[n])/2 for n in ('shapex','shapey','shapez')) if shape else None
@@ -141,6 +153,10 @@ def iter_lammps_dump(path,*,mass_by_type=()):
                     # valid identity placeholder without assigning a rotor.
                     q = (1.,0.,0.,0.)
                 moment = tuple(_float(row[n]) for n in ('angmomx','angmomy','angmomz')) if angular else (0.,)*3
+                if rotation is not None:
+                    omega,moment = rotate(rotation,omega),rotate(rotation,moment)
+                    if shape and any(axes) and orientation_frame == 'general':
+                        q = multiply(rotation_quaternion(rotation),quaternion(q))
                 records.append((pid,label,mass,x,v,_float(row.get('q','0')),radius,omega,axes,q,moment,
                                 _integer(row.get('mol','0'),'molecule ID')))
             records.sort(key=lambda row:row[0])
@@ -150,14 +166,17 @@ def iter_lammps_dump(path,*,mass_by_type=()):
                 semiaxes=data[8] if shape else None,quaternions=data[9] if shape else None,
                 angular_momenta=data[10] if shape else None)
             topology = MappingProxyType(dict(Bonds=(),Angles=(),Dihedrals=(),Impropers=()))
-            yield LammpsData(state,topology,MappingProxyType({}),data[11],origin,'custom_dump')
+            imported = LammpsData(state,topology,MappingProxyType({}),data[11],origin,'custom_dump')
+            if rotation is not None:
+                object.__setattr__(imported,'source_to_native',rotation)
+            yield imported
 
 
-def read_lammps_dump(path,*,frame=0,mass_by_type=()):
+def read_lammps_dump(path,*,frame=0,mass_by_type=(),orientation_frame='restricted'):
     """Read one zero-based custom-dump frame; no thermostat state is inferred."""
     if type(frame) is not int or frame < 0:
         raise ValueError('dump frame must be a nonnegative integer')
-    for index,snapshot in enumerate(iter_lammps_dump(path,mass_by_type=mass_by_type)):
+    for index,snapshot in enumerate(iter_lammps_dump(path,mass_by_type=mass_by_type,orientation_frame=orientation_frame)):
         if index == frame:
             return snapshot
     raise ValueError('requested custom dump frame is not present')
