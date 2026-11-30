@@ -431,3 +431,6 @@ __all__ += ["SphereRotationalDrag"]
 
 from .viscous_drag import ViscousDrag
 __all__ += ["ViscousDrag"]
+
+from .nonlinear_sphere_drag import NonlinearSphereDrag
+__all__ += ["NonlinearSphereDrag"]
