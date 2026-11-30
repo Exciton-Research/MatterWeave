@@ -574,3 +574,9 @@ __all__ += ["SoftCoreMorse","GapsysLennardJones","GapsysClass2LennardJones"]
 
 from .free_energy import PerturbationObservation,energy_perturbation,free_energy_difference
 __all__ += ["PerturbationObservation","energy_perturbation","free_energy_difference"]
+
+from .free_energy_estimators import bennett_free_energy,thermodynamic_integration,finite_difference_integration,free_energy_path
+__all__ += ["bennett_free_energy","thermodynamic_integration","finite_difference_integration","free_energy_path"]
+
+from .multistate import MultistateObservation,MultistateFreeEnergy,multistate_energies,multistate_free_energy
+__all__ += ["MultistateObservation","MultistateFreeEnergy","multistate_energies","multistate_free_energy"]
