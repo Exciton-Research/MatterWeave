@@ -1,328 +1,7 @@
 # Native interaction coverage
 
-[Flow-aware stochastic temperature control](flow-stochastic-temperature.md) adds
-CSVR/CSLD transitions, thermal-noise projection and complete random continuation.
-
-[Flow-aware temperature control](flow-temperature-control.md) adds scheduled
-rescaling and Berendsen relaxation, operation ordering and complete continuation.
-
-[Flow temperature and rescaling](flow-thermal.md) add automatic current-cell
-streaming fields, thermal tensors, preserved bias and finite-body observations.
-
-[Constant velocity-gradient cell flow](cell-flow.md) adds exact coupled
-stretch/shear evolution, complete continuation and source equation audits.
-
-[Piecewise linear cell schedules](cell-schedule.md) add embedded stretch/shear
-points, held final shapes, volume constraints and complete phase continuation.
-
-[Polynomial cell targets](cell-polynomial.md) add embedded time-dependent
-axial/shear displacements, volume constraints and complete phase continuation.
-
-[Periodic cell oscillation](cell-oscillation.md) adds frozen-reference
-axial/shear cycles, volume constraints and complete phase continuation.
-
-[Volume-preserving strain](volume-deformation.md) adds one/two free
-cell dimensions, frozen aspect ratios and complete geometry/bath continuation.
-
-[Engineering strain and target cells](engineering-deformation.md) add frozen
-reference lengths, explicit endpoints and compatible deformation continuation.
-
-[Prescribed cell deformation](cell-deformation.md) adds axial/shear
-velocity and true rates, affine group remapping and complete force-phase restart.
-
-[Berendsen pressure coupling](berendsen-pressure.md) adds selected/coupled
-cell relaxation, partial dilation, baths and complete force-phase continuation.
-
-[YAML trajectory import](yaml-import.md) adds bounded source/native
-streams, physical owner fields, reference observations and saved input resolution.
-
-[YAML trajectory export](yaml-export.md) adds structured physical
-snapshots, current cell geometry, thermo observations and CLI continuation.
-
-[Extended CFG import](cfg-import.md) restores scaled cells, masses and
-physical owner fields, with explicit source display recovery and saved runs.
-
-[AtomEye CFG export](cfg-export.md) writes separate scaled-coordinate
-snapshots with cell geometry, optional owner fields and CLI continuation.
-
-[Screened electrostatic image sums](ewald-real-images.md) add primitive-cell
-charge/multipole interactions, self-image work and translated exclusions.
-
-[Real-space screened electrostatics](ewald-real.md) add charge and permanent
-multipole pair contributions, stable correction limits and exact restart.
-
-[Reciprocal multipoles](reciprocal-dipoles.md) add body-dipole Fourier/FFT contributions,
-center forces, torques, all nine work components and exact body restart.
-
-[Reciprocal-only electrostatics](reciprocal-only.md) adds direct and FFT contributions
-for zero/coul systems, with self/background terms, slabs and exact restart.
-
-[Zero pair interactions](zero-pair.md) retain mixed type cutoffs and bounded
-half/full neighbor observations, with coefficient import and exact restart.
-
-[Zero bonded interactions](zero-bonded.md) retain bonds, angles, dihedrals
-and impropers for topology and exclusions, with coefficient import and restart.
-
-[Force-biased Monte Carlo](tfmc.md) samples bounded configurations with
-mass scaling, optional COM/rotation projection and exact random continuation.
-
-[Prony-memory Langevin](prony-langevin.md) adds colored auxiliary
-forces, uniform/Gaussian noise, combined projection and exact memory restart.
-
-[Force-free and limited Verlet](verlet-controls.md) adds prescribed
-velocity drift, bounded displacement, preserved forces and saved limit counts.
-
-[Gaussian isokinetic integration](isokinetic.md) holds the initial
-nuclear kinetic energy with analytic force flow and a checkpointed target.
-
-[Gronbech-Jensen integration](gjf.md) adds eight GJ methods, full/half
-velocity reporting and exact saved integration-velocity/noise continuation.
-
-[BAOAB Langevin](baoab.md) adds kick/drift/OU/drift/kick dynamics,
-mass-weighted noise projection, physical heat and complete noise restart.
-
-[Generalized Langevin](generalized-langevin.md) adds matrix-coupled
-auxiliary momenta, canonical or fixed covariance baths, stride control,
-physical heat and complete auxiliary/random restart.
-
-[Fast-forward Langevin](fast-forward-langevin.md) adds OU/Verlet/OU point dynamics, four
-velocity flips, a saved heat ledger, absolute protocol targets and complete
-random restart alongside unchanged Brownian phase conventions.
-
-[CSLD velocity mixing](csld.md) adds normalized mass-metric Gaussian
-heating from zero thermal motion, retained COM/component biases, finite-step
-noise laws and exact absolute-step continuation.
-
-[GRO coordinates and velocities](gro.md) add explicit atom-name mappings,
-unit scales, tilted/changing cells, bounded streaming and five-column label
-wraps without merging native owners.
-
-[Canonical stochastic rescaling](canonical-rescale.md) adds the CSVR kinetic-energy
-transition, bias-preserving selected velocities, dimensional small-time noise
-and exact absolute-step random continuation.
-
-[Spherical Brownian directors](brownian-sphere.md) add geometric/tangent and
-projection rotation, laboratory noise, planar source conventions and
-automatically restored random/body checkpoints.
-
-[Brownian body motion](brownian-body.md) adds anisotropic mobility, rotational
-diffusion and complete mixed-body random-state continuation.
-
-[Point Brownian dynamics](brownian.md) adds overdamped drift/noise,
-embedded integration settings and complete random-state continuation.
-
-[Active intrinsic alignment](self-alignment.md) adds body/vector velocity torques,
-finite cross products and complete driven rotational continuation.
-
-[Active self-propulsion](self-propulsion.md) adds velocity/vector/body-directed
-center forces, full force moments and complete driven continuation.
-
-[PDB coordinate export](pdb-export.md) adds checked fixed-column ensembles,
-explicit chemistry/connectivity and coordinate-only imports.
-
-[Mass-center coordinate control](recenter.md) adds ordered recentering before
-force evaluation, current-cell targets and complete physical-state continuation.
-
-[Plain XYZ export and streaming input](xyz-export.md) add source-compatible labels,
-full-precision center coordinates and explicit command-line naming.
-
-[Extended XYZ export](extxyz-export.md) adds full-precision streaming, native physical
-columns and command-line trajectories across particle shapes and ensembles.
-
-[Hessian-free Newton relaxation](hftn.md) adds bounded trust-region steps,
-force-difference curvature and complete physical-state continuation.
-
-[Adaptive FIRE relaxation](fire.md) adds four integration schemes, ABC-FIRE mixing,
-bounded geometry and exact continuation after completed relaxation.
-
-[QuickMin damped relaxation](quickmin.md) adds mass-preconditioned artificial dynamics,
-static/distance/body geometry and exact follow-up continuation.
-
-[Berendsen temperature coupling](berendsen.md) adds active-timestep thermal relaxation,
-finite dimensional increments and complete bias-preserving continuation.
-
-[Binary custom trajectory export](binary-export.md) adds full-precision streaming,
-exact tilted-cell vectors and command-line output across native ensembles.
-
-[Binary custom-dump imports](binary-dump.md) add bounded chunk decoding,
-source metadata, both byte orders and complete native continuation.
-
-[Scheduled heat exchange](heat-drive.md) adds scalar and particle rate fields,
-active-timestep impulses and complete absolute-clock continuation.
-
-[Scheduled temperature rescaling](temperature-rescale.md) adds thermal impulses,
-embedded target ramps, preserved drift and exact continuation.
-
-[Scheduled momentum removal](momentum-control.md) adds collective velocity corrections,
-optional energy restoration and exact completed-step continuation.
-
-[Scheduled one-way gates](one-way.md) add completed-step velocity impulses,
-dynamic region volumes and exact continuation after direction reversal.
-
-[Constant-flow momentum control](flow-momentum.md) adds ordered mass-weighted force balance,
-explicit work diagnostics and complete point/sphere/body continuation.
-
-[Collective group torque](group-torque.md) adds inertia-based center-force couples,
-centripetal acceleration, singular projections and exact driven continuation.
-
-[Collective density bias](density-bias.md) adds normalized Fourier-mode umbrellas,
-fixed wavevectors, optional cell work and complete group continuation.
-
-[Variable-radius walls](breathing-regions.md) add breathing spheres and cylinders, deformation work
-and MDR surface velocity with complete shape-phase continuation.
-
-[Boolean MDR boundaries](mdr-boolean.md) add exposed nested surfaces, independent child motion
-and stable face histories across complete continuation.
-
-[Rotating MDR boundaries](mdr-rotation.md) add contact-point rigid velocity,
-raw-angle clocks, periodic winding and complete pose continuation.
-
-[Multi-face MDR confinement](mdr-facets.md) adds blocks, prisms and capped cylinders,
-stable face histories and explicit source indexing/precision audits.
-
-[Finite-temperature charge baths](charge-bath.md) add constrained Gaussian noise,
-independent charge temperatures and reproducible half-step continuation.
-
-[Fixed-atom DCD trajectories](dcd-fixed.md) add compressed free-row records,
-complete frame reconstruction and checked fixed-ID export.
-
-[Curved and translating MDR walls](mdr-regions.md) add prescribed surface motion,
-curvature-aware spin resistance and complete wall-history continuation.
-
-[Independent charge cooling](charge-damping.md) adds a zero-temperature charge bath,
-separate charge temperature/power and exact phase continuation.
-
-[Quadratic minimization search](quadratic-linesearch.md) adds bounded directional-force
-interpolation, arithmetic safeguards and embedded protocol settings.
-
-[Minimization force norms](minimization-norms.md) add global, per-vector and component
-criteria with stable reductions and embedded protocol settings.
-
-[Steepest-descent minimization](steepest-descent.md) adds fresh-gradient relaxation,
-static/distance constraints and embedded protocol continuation.
-
-[Static force-subspace minimization](projected-minimization.md) adds frozen coordinates,
-group translations, line/plane relaxation and reaction-aware convergence.
-
-[Line and plane force projection](force-projection.md) adds exact direction ratios,
-ordered processing, mechanical work and embedded continuation.
-
-[Group force averaging](average-force.md) adds arithmetic means, equal offsets,
-region intersections, mechanical work and exact embedded continuation.
-
-[Force replacement](force-override.md) adds preserved/zero/expression components,
-ordered pair/bond processing, original-force/work diagnostics and exact continuation.
-
-[Torque replacement](torque-override.md) adds preserved/zero/expression components,
-ordered overrides, original-torque/work diagnostics and embedded continuation.
-
-[Ordered Cundall dynamics](cundall-dynamics.md) adds force/torque processing in run files,
-contact-memory preservation and exact embedded continuation.
-
-[Cundall damping](cundall-damping.md) adds ordered sphere force/torque corrections,
-type/particle scaling and ideal/measured mechanical power.
-
-[Nonlinear sphere drag](nonlinear-sphere-drag.md) adds moving-fluid Schiller-Naumann forces,
-factored Reynolds powers and fluid-relative dissipation diagnostics.
-
-[Translational viscous drag](viscous-drag.md) adds center friction for every particle
-shape, power diagnostics and exact point-force cache continuation.
-
-[Sphere rotational drag](sphere-rotational-drag.md) adds signed spin damping, type/particle
-scaling, removed-power diagnostics and cached-torque continuation.
-
-[Torque expression fields](torque-fields.md) add step, spatial and material
-components, bounded evaluation and embedded parameters.
-
-[Intrinsic torque](intrinsic-torque.md) adds scheduled finite-particle spin drives,
-region selections, torque composition and embedded continuation.
-
-[Cosine acceleration](cosine-acceleration.md) adds the periodic external drive,
-explicit force moments and embedded trajectory continuation.
-
-[Cosine-flow analysis](cosine-flow.md) adds velocity amplitudes, profile-bias
-temperatures/tensors and explicit viscosity scaling.
-
-[Particle heat fields](particle-heat.md) add independent owner scales, momentum
-correction and explicit requested/measured heat diagnostics.
-
-[Muller-Plathe momentum exchange](momentum-swap.md) adds selected velocity components,
-finite targets, unequal masses and measured momentum transfers.
-
-[Muller-Plathe exchange](thermal-swap.md) adds ranked hot/cold slab pairs,
-unequal-mass reflections and measured energy/momentum diagnostics.
-
-[Scalar heat exchange](heat-exchange.md) adds momentum-preserving heating/cooling,
-region selection, explicit rate impulses and measured energy diagnostics.
-
-[Time correlations and transport](time-correlations.md) include seven pair
-selections, cumulative integration and two/three-dimensional conductivity.
-
-[Heat-current analysis](heat-flux.md) contracts explicit particle fields,
-with symmetric/centroid stress, volume normalization and exact continuation.
-
-[Core/shell kinetic analysis](core-shell-kinetics.md) includes pair-center
-temperature, thermal/laboratory tensors and bias-preserving snapshot rescaling.
-
-[Constant-magnitude attraction](attraction-field.md) includes projected
-targets, dead zones, conservative energy and exact ensemble continuation.
-
-[Whole-group springs](group-spring.md) include mass-center tethering and
-coupling, overlapping groups, rest lengths and exact ensemble continuation.
-
-[Individual position springs](particle-springs.md) include all seven
-Cartesian directions, fixed captured origins and exact ensemble restart.
-
-[Radius-of-gyration springs](gyration-spring.md) include fixed/captured
-targets, mass-weighted forces, minimization and exact ensemble continuation.
-
-[Chunk mass-center springs](chunk-springs.md) include mass-weighted forces,
-automatic captured references, full optional cell work and exact restart.
-
-[Property chunks](property-chunks.md) include type/molecule/property
-assignment, exact integer identities and explicit limit/compression order.
-
-[Cylindrical chunks](cylindrical-chunks.md) include radial/axial assignment,
-all axes, lattice scaling, bounds, compression and explicit radial images.
-
-[Spherical chunks](spherical-chunks.md) include radial assignment,
-compression, unit scaling and closest images of tilted cells.
-
-[Spatial chunks](spatial-chunks.md) include rectangular assignment,
-axis ordering, bounds, lattice units, compression and moving regions.
-
-[Particle and local reductions](reductions.md) include absolute/squared
-statistics, dynamic regions and extremum-owner replacements.
-
-[Chunk momentum correction](chunk-momentum.md) includes selected linear
-and orbital projections, preserved intrinsic spin and per-chunk rescaling.
-
-[Chunk dipole measurement](chunk-dipoles.md) includes charged centers,
-laboratory/body moments and implicit TIP4P sites across chunk boundaries.
-
-[Chunk reductions and spreading](chunk-values.md) support sum/min/max/mean,
-independent receiving groups and numeric defaults for undefined values.
-
-[Chunk correlations](chunk-correlations.md) include fixed-reference COM
-MSD/VACF, owner/mass validation and exact saved-reference continuation.
-
-[Chunk mechanics](chunk-mechanics.md) includes finite inertia/spin,
-orbital or intrinsic rotation fits and supplied force/torque moments.
-
-[Chunk kinetic analysis](chunk-kinetics.md) includes arbitrary labels,
-COM/internal energy decomposition and explicit atom/chunk DOF.
-
-[Region-selected temperature](region-kinetics.md) includes moving regions,
-current spatial DOF and selected snapshot thermal rescaling.
-
-[Rotation-removed temperature](rotation-kinetics.md) covers selected
-collective drift and orbital rotation removal before thermal analysis.
-
-[Finite-particle kinetic analysis](finite-kinetics.md) covers selected
-spin and combined temperatures, bias removal and world/source tensors.
-
-[Velocity assignment](velocity-assignment.md) supports selected constants,
-per-particle fields and clamped ramps with preserved components and addition.
+See the [backend support matrix](support-matrix.md) and
+[generated constructor parameters](api-parameters.md) when selecting models.
 
 All models on this page run inside MatterWeave. The Python reference engine
 uses the standard library; FFT PPPM requires NumPy. NumPy also adds the array
@@ -840,3 +519,330 @@ components, separate reciprocal sums and complete charge-only typed tables.
 [Absolute-step activation schedules](activation-schedule.md) add saved
 piecewise linear paths, held and delayed updates, explicit typed/image/TIP4P
 composition, and exact physical continuation across protocol stages.
+
+## Recent additions
+
+[Flow-aware stochastic temperature control](flow-stochastic-temperature.md) adds
+CSVR/CSLD transitions, thermal-noise projection and complete random continuation.
+
+[Flow-aware temperature control](flow-temperature-control.md) adds scheduled
+rescaling and Berendsen relaxation, operation ordering and complete continuation.
+
+[Flow temperature and rescaling](flow-thermal.md) add automatic current-cell
+streaming fields, thermal tensors, preserved bias and finite-body observations.
+
+[Constant velocity-gradient cell flow](cell-flow.md) adds exact coupled
+stretch/shear evolution, complete continuation and source equation audits.
+
+[Piecewise linear cell schedules](cell-schedule.md) add embedded stretch/shear
+points, held final shapes, volume constraints and complete phase continuation.
+
+[Polynomial cell targets](cell-polynomial.md) add embedded time-dependent
+axial/shear displacements, volume constraints and complete phase continuation.
+
+[Periodic cell oscillation](cell-oscillation.md) adds frozen-reference
+axial/shear cycles, volume constraints and complete phase continuation.
+
+[Volume-preserving strain](volume-deformation.md) adds one/two free
+cell dimensions, frozen aspect ratios and complete geometry/bath continuation.
+
+[Engineering strain and target cells](engineering-deformation.md) add frozen
+reference lengths, explicit endpoints and compatible deformation continuation.
+
+[Prescribed cell deformation](cell-deformation.md) adds axial/shear
+velocity and true rates, affine group remapping and complete force-phase restart.
+
+[Berendsen pressure coupling](berendsen-pressure.md) adds selected/coupled
+cell relaxation, partial dilation, baths and complete force-phase continuation.
+
+[YAML trajectory import](yaml-import.md) adds bounded source/native
+streams, physical owner fields, reference observations and saved input resolution.
+
+[YAML trajectory export](yaml-export.md) adds structured physical
+snapshots, current cell geometry, thermo observations and CLI continuation.
+
+[Extended CFG import](cfg-import.md) restores scaled cells, masses and
+physical owner fields, with explicit source display recovery and saved runs.
+
+[AtomEye CFG export](cfg-export.md) writes separate scaled-coordinate
+snapshots with cell geometry, optional owner fields and CLI continuation.
+
+[Screened electrostatic image sums](ewald-real-images.md) add primitive-cell
+charge/multipole interactions, self-image work and translated exclusions.
+
+[Real-space screened electrostatics](ewald-real.md) add charge and permanent
+multipole pair contributions, stable correction limits and exact restart.
+
+[Reciprocal multipoles](reciprocal-dipoles.md) add body-dipole Fourier/FFT contributions,
+center forces, torques, all nine work components and exact body restart.
+
+[Reciprocal-only electrostatics](reciprocal-only.md) adds direct and FFT contributions
+for zero/coul systems, with self/background terms, slabs and exact restart.
+
+[Zero pair interactions](zero-pair.md) retain mixed type cutoffs and bounded
+half/full neighbor observations, with coefficient import and exact restart.
+
+[Zero bonded interactions](zero-bonded.md) retain bonds, angles, dihedrals
+and impropers for topology and exclusions, with coefficient import and restart.
+
+[Force-biased Monte Carlo](tfmc.md) samples bounded configurations with
+mass scaling, optional COM/rotation projection and exact random continuation.
+
+[Prony-memory Langevin](prony-langevin.md) adds colored auxiliary
+forces, uniform/Gaussian noise, combined projection and exact memory restart.
+
+[Force-free and limited Verlet](verlet-controls.md) adds prescribed
+velocity drift, bounded displacement, preserved forces and saved limit counts.
+
+[Gaussian isokinetic integration](isokinetic.md) holds the initial
+nuclear kinetic energy with analytic force flow and a checkpointed target.
+
+[Gronbech-Jensen integration](gjf.md) adds eight GJ methods, full/half
+velocity reporting and exact saved integration-velocity/noise continuation.
+
+[BAOAB Langevin](baoab.md) adds kick/drift/OU/drift/kick dynamics,
+mass-weighted noise projection, physical heat and complete noise restart.
+
+[Generalized Langevin](generalized-langevin.md) adds matrix-coupled
+auxiliary momenta, canonical or fixed covariance baths, stride control,
+physical heat and complete auxiliary/random restart.
+
+[Fast-forward Langevin](fast-forward-langevin.md) adds OU/Verlet/OU point dynamics, four
+velocity flips, a saved heat ledger, absolute protocol targets and complete
+random restart alongside unchanged Brownian phase conventions.
+
+[CSLD velocity mixing](csld.md) adds normalized mass-metric Gaussian
+heating from zero thermal motion, retained COM/component biases, finite-step
+noise laws and exact absolute-step continuation.
+
+[GRO coordinates and velocities](gro.md) add explicit atom-name mappings,
+unit scales, tilted/changing cells, bounded streaming and five-column label
+wraps without merging native owners.
+
+[Canonical stochastic rescaling](canonical-rescale.md) adds the CSVR kinetic-energy
+transition, bias-preserving selected velocities, dimensional small-time noise
+and exact absolute-step random continuation.
+
+[Spherical Brownian directors](brownian-sphere.md) add geometric/tangent and
+projection rotation, laboratory noise, planar source conventions and
+automatically restored random/body checkpoints.
+
+[Brownian body motion](brownian-body.md) adds anisotropic mobility, rotational
+diffusion and complete mixed-body random-state continuation.
+
+[Point Brownian dynamics](brownian.md) adds overdamped drift/noise,
+embedded integration settings and complete random-state continuation.
+
+[Active intrinsic alignment](self-alignment.md) adds body/vector velocity torques,
+finite cross products and complete driven rotational continuation.
+
+[Active self-propulsion](self-propulsion.md) adds velocity/vector/body-directed
+center forces, full force moments and complete driven continuation.
+
+[PDB coordinate export](pdb-export.md) adds checked fixed-column ensembles,
+explicit chemistry/connectivity and coordinate-only imports.
+
+[Mass-center coordinate control](recenter.md) adds ordered recentering before
+force evaluation, current-cell targets and complete physical-state continuation.
+
+[Plain XYZ export and streaming input](xyz-export.md) add source-compatible labels,
+full-precision center coordinates and explicit command-line naming.
+
+[Extended XYZ export](extxyz-export.md) adds full-precision streaming, native physical
+columns and command-line trajectories across particle shapes and ensembles.
+
+[Hessian-free Newton relaxation](hftn.md) adds bounded trust-region steps,
+force-difference curvature and complete physical-state continuation.
+
+[Adaptive FIRE relaxation](fire.md) adds four integration schemes, ABC-FIRE mixing,
+bounded geometry and exact continuation after completed relaxation.
+
+[QuickMin damped relaxation](quickmin.md) adds mass-preconditioned artificial dynamics,
+static/distance/body geometry and exact follow-up continuation.
+
+[Berendsen temperature coupling](berendsen.md) adds active-timestep thermal relaxation,
+finite dimensional increments and complete bias-preserving continuation.
+
+[Binary custom trajectory export](binary-export.md) adds full-precision streaming,
+exact tilted-cell vectors and command-line output across native ensembles.
+
+[Binary custom-dump imports](binary-dump.md) add bounded chunk decoding,
+source metadata, both byte orders and complete native continuation.
+
+[Scheduled heat exchange](heat-drive.md) adds scalar and particle rate fields,
+active-timestep impulses and complete absolute-clock continuation.
+
+[Scheduled temperature rescaling](temperature-rescale.md) adds thermal impulses,
+embedded target ramps, preserved drift and exact continuation.
+
+[Scheduled momentum removal](momentum-control.md) adds collective velocity corrections,
+optional energy restoration and exact completed-step continuation.
+
+[Scheduled one-way gates](one-way.md) add completed-step velocity impulses,
+dynamic region volumes and exact continuation after direction reversal.
+
+[Constant-flow momentum control](flow-momentum.md) adds ordered mass-weighted force balance,
+explicit work diagnostics and complete point/sphere/body continuation.
+
+[Collective group torque](group-torque.md) adds inertia-based center-force couples,
+centripetal acceleration, singular projections and exact driven continuation.
+
+[Collective density bias](density-bias.md) adds normalized Fourier-mode umbrellas,
+fixed wavevectors, optional cell work and complete group continuation.
+
+[Variable-radius walls](breathing-regions.md) add breathing spheres and cylinders, deformation work
+and MDR surface velocity with complete shape-phase continuation.
+
+[Boolean MDR boundaries](mdr-boolean.md) add exposed nested surfaces, independent child motion
+and stable face histories across complete continuation.
+
+[Rotating MDR boundaries](mdr-rotation.md) add contact-point rigid velocity,
+raw-angle clocks, periodic winding and complete pose continuation.
+
+[Multi-face MDR confinement](mdr-facets.md) adds blocks, prisms and capped cylinders,
+stable face histories and explicit source indexing/precision audits.
+
+[Finite-temperature charge baths](charge-bath.md) add constrained Gaussian noise,
+independent charge temperatures and reproducible half-step continuation.
+
+[Fixed-atom DCD trajectories](dcd-fixed.md) add compressed free-row records,
+complete frame reconstruction and checked fixed-ID export.
+
+[Curved and translating MDR walls](mdr-regions.md) add prescribed surface motion,
+curvature-aware spin resistance and complete wall-history continuation.
+
+[Independent charge cooling](charge-damping.md) adds a zero-temperature charge bath,
+separate charge temperature/power and exact phase continuation.
+
+[Quadratic minimization search](quadratic-linesearch.md) adds bounded directional-force
+interpolation, arithmetic safeguards and embedded protocol settings.
+
+[Minimization force norms](minimization-norms.md) add global, per-vector and component
+criteria with stable reductions and embedded protocol settings.
+
+[Steepest-descent minimization](steepest-descent.md) adds fresh-gradient relaxation,
+static/distance constraints and embedded protocol continuation.
+
+[Static force-subspace minimization](projected-minimization.md) adds frozen coordinates,
+group translations, line/plane relaxation and reaction-aware convergence.
+
+[Line and plane force projection](force-projection.md) adds exact direction ratios,
+ordered processing, mechanical work and embedded continuation.
+
+[Group force averaging](average-force.md) adds arithmetic means, equal offsets,
+region intersections, mechanical work and exact embedded continuation.
+
+[Force replacement](force-override.md) adds preserved/zero/expression components,
+ordered pair/bond processing, original-force/work diagnostics and exact continuation.
+
+[Torque replacement](torque-override.md) adds preserved/zero/expression components,
+ordered overrides, original-torque/work diagnostics and embedded continuation.
+
+[Ordered Cundall dynamics](cundall-dynamics.md) adds force/torque processing in run files,
+contact-memory preservation and exact embedded continuation.
+
+[Cundall damping](cundall-damping.md) adds ordered sphere force/torque corrections,
+type/particle scaling and ideal/measured mechanical power.
+
+[Nonlinear sphere drag](nonlinear-sphere-drag.md) adds moving-fluid Schiller-Naumann forces,
+factored Reynolds powers and fluid-relative dissipation diagnostics.
+
+[Translational viscous drag](viscous-drag.md) adds center friction for every particle
+shape, power diagnostics and exact point-force cache continuation.
+
+[Sphere rotational drag](sphere-rotational-drag.md) adds signed spin damping, type/particle
+scaling, removed-power diagnostics and cached-torque continuation.
+
+[Torque expression fields](torque-fields.md) add step, spatial and material
+components, bounded evaluation and embedded parameters.
+
+[Intrinsic torque](intrinsic-torque.md) adds scheduled finite-particle spin drives,
+region selections, torque composition and embedded continuation.
+
+[Cosine acceleration](cosine-acceleration.md) adds the periodic external drive,
+explicit force moments and embedded trajectory continuation.
+
+[Cosine-flow analysis](cosine-flow.md) adds velocity amplitudes, profile-bias
+temperatures/tensors and explicit viscosity scaling.
+
+[Particle heat fields](particle-heat.md) add independent owner scales, momentum
+correction and explicit requested/measured heat diagnostics.
+
+[Muller-Plathe momentum exchange](momentum-swap.md) adds selected velocity components,
+finite targets, unequal masses and measured momentum transfers.
+
+[Muller-Plathe exchange](thermal-swap.md) adds ranked hot/cold slab pairs,
+unequal-mass reflections and measured energy/momentum diagnostics.
+
+[Scalar heat exchange](heat-exchange.md) adds momentum-preserving heating/cooling,
+region selection, explicit rate impulses and measured energy diagnostics.
+
+[Time correlations and transport](time-correlations.md) include seven pair
+selections, cumulative integration and two/three-dimensional conductivity.
+
+[Heat-current analysis](heat-flux.md) contracts explicit particle fields,
+with symmetric/centroid stress, volume normalization and exact continuation.
+
+[Core/shell kinetic analysis](core-shell-kinetics.md) includes pair-center
+temperature, thermal/laboratory tensors and bias-preserving snapshot rescaling.
+
+[Constant-magnitude attraction](attraction-field.md) includes projected
+targets, dead zones, conservative energy and exact ensemble continuation.
+
+[Whole-group springs](group-spring.md) include mass-center tethering and
+coupling, overlapping groups, rest lengths and exact ensemble continuation.
+
+[Individual position springs](particle-springs.md) include all seven
+Cartesian directions, fixed captured origins and exact ensemble restart.
+
+[Radius-of-gyration springs](gyration-spring.md) include fixed/captured
+targets, mass-weighted forces, minimization and exact ensemble continuation.
+
+[Chunk mass-center springs](chunk-springs.md) include mass-weighted forces,
+automatic captured references, full optional cell work and exact restart.
+
+[Property chunks](property-chunks.md) include type/molecule/property
+assignment, exact integer identities and explicit limit/compression order.
+
+[Cylindrical chunks](cylindrical-chunks.md) include radial/axial assignment,
+all axes, lattice scaling, bounds, compression and explicit radial images.
+
+[Spherical chunks](spherical-chunks.md) include radial assignment,
+compression, unit scaling and closest images of tilted cells.
+
+[Spatial chunks](spatial-chunks.md) include rectangular assignment,
+axis ordering, bounds, lattice units, compression and moving regions.
+
+[Particle and local reductions](reductions.md) include absolute/squared
+statistics, dynamic regions and extremum-owner replacements.
+
+[Chunk momentum correction](chunk-momentum.md) includes selected linear
+and orbital projections, preserved intrinsic spin and per-chunk rescaling.
+
+[Chunk dipole measurement](chunk-dipoles.md) includes charged centers,
+laboratory/body moments and implicit TIP4P sites across chunk boundaries.
+
+[Chunk reductions and spreading](chunk-values.md) support sum/min/max/mean,
+independent receiving groups and numeric defaults for undefined values.
+
+[Chunk correlations](chunk-correlations.md) include fixed-reference COM
+MSD/VACF, owner/mass validation and exact saved-reference continuation.
+
+[Chunk mechanics](chunk-mechanics.md) includes finite inertia/spin,
+orbital or intrinsic rotation fits and supplied force/torque moments.
+
+[Chunk kinetic analysis](chunk-kinetics.md) includes arbitrary labels,
+COM/internal energy decomposition and explicit atom/chunk DOF.
+
+[Region-selected temperature](region-kinetics.md) includes moving regions,
+current spatial DOF and selected snapshot thermal rescaling.
+
+[Rotation-removed temperature](rotation-kinetics.md) covers selected
+collective drift and orbital rotation removal before thermal analysis.
+
+[Finite-particle kinetic analysis](finite-kinetics.md) covers selected
+spin and combined temperatures, bias removal and world/source tensors.
+
+[Velocity assignment](velocity-assignment.md) supports selected constants,
+per-particle fields and clamped ramps with preserved components and addition.
+

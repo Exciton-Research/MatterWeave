@@ -12,12 +12,14 @@ documentation by task.
 - [First simulation and timestep refinement](first-simulation.md)
 - [JSON run files](run-files.md)
 - [Python API, units and numerical conventions](reference.md)
+- [Generated model parameters](api-parameters.md)
 - [NumPy dynamics and checkpoints](large-systems.md)
 - [Distributed-fluid scope](mpi.md)
 
 ## Models and scientific workflows
 
 - [Supported combinations and limitations](native-coverage.md)
+- [Model and backend support matrix](support-matrix.md)
 - [Detailed feature catalog](features.md)
 - [Molecular and material imports](system-import.md)
 - [Typed pair compositions](radial-mixtures.md)

@@ -35,6 +35,8 @@ jobs:
         run: python devtools/ci.py source
       - name: Check documentation links and complete examples
         run: python devtools/check_docs.py
+      - name: Check generated API parameters
+        run: python devtools/generate_api.py --check
       - name: Build source and wheel distributions
         run: python devtools/ci.py build
       - name: Validate the source archive and installed wheel

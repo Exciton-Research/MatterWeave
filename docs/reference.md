@@ -1,5 +1,8 @@
 # Public API and numerical conventions
 
+[Generated constructor parameters](api-parameters.md) list model arguments and defaults.
+The [support matrix](support-matrix.md) summarizes backend restrictions.
+
 [Chunk reductions and spreading](chunk-values.md): real scalar/vector
 statistics, label-based per-owner fields and explicit undefined defaults.
 
