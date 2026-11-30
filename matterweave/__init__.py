@@ -388,6 +388,8 @@ from .particle_springs import ParticleSprings
 __all__ += ["ParticleSprings"]
 from .group_spring import GroupSpring,GroupSpringResponse
 __all__ += ["GroupSpring","GroupSpringResponse"]
+from .attraction_field import AttractionField
+__all__ += ["AttractionField"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
