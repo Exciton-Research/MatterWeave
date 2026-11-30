@@ -11,7 +11,7 @@ from .cell_basis import canonical_cell,rotate,rotation_quaternion
 from .rotation import multiply,quaternion
 
 
-_ARITY = {'Bonds':2,'Angles':3,'Dihedrals':4,'Impropers':4}
+_ARITY = {'Bonds':2,'Angles':3,'Dihedrals':4,'Impropers':4,'CMAP':5}
 _COEFFICIENTS = {'Pair Coeffs','PairIJ Coeffs','Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs',
     'BondBond Coeffs','BondAngle Coeffs','MiddleBondTorsion Coeffs','EndBondTorsion Coeffs',
     'AngleTorsion Coeffs','AngleAngleTorsion Coeffs','BondBond13 Coeffs','AngleAngle Coeffs'}
@@ -85,12 +85,15 @@ class LammpsData:
         index = {pid:i for i,pid in enumerate(self.state.ids)}
         if kind not in _ARITY:
             raise ValueError('unknown molecular topology kind')
-        selected = None if types is None else {self.type_number(kind[:-1].lower(),t) for t in types}
+        selected = None if types is None else {self.type_number('cmap' if kind=='CMAP' else kind[:-1].lower(),t) for t in types}
         return tuple(tuple(index[i] for i in row[:-1])+(row[-1],)
-                     for row in self.topology[kind] if selected is None or row[-1] in selected)
+                     for row in self.topology.get(kind,()) if selected is None or row[-1] in selected)
 
     def type_number(self,kind,value):
         """Resolve a case-sensitive imported type label or positive integer."""
+        if kind=='cmap':
+            if type(value) is int and value>=0:return value
+            raise ValueError('CMAP types must be nonnegative integers')
         if kind not in _LABEL_SECTIONS.values():
             raise ValueError('type kind must be atom, bond, angle, dihedral or improper')
         if type(value) is int and value>0:
@@ -355,9 +358,10 @@ def _read(path,atom_style,periodic,mass_by_type):
                 values = _floats(fields[:-1] if name != 'abc origin' else fields[:-2])
                 if len(values) != 3:
                     raise ValueError('general cell vectors and origin require three values')
-            elif ' '.join(fields[1:]) in ('atoms','bonds','angles','dihedrals','impropers','ellipsoids',
+            elif ' '.join(fields[1:]) in ('atoms','bonds','angles','dihedrals','impropers','ellipsoids','crossterms','cmap crossterms',
                     'atom types','bond types','angle types','dihedral types','improper types'):
                 name,values = ' '.join(fields[1:]),_integer(fields[0],0)
+                if name=='cmap crossterms':name='crossterms'
             else:
                 raise ValueError(f'unsupported data header at line {line_number}: {body}')
             if name in header:
@@ -512,19 +516,20 @@ def _read(path,atom_style,periodic,mass_by_type):
         raise ValueError('Velocities section must contain every atom')
     topology = {}
     for kind,arity in _ARITY.items():
+        if kind=='CMAP' and kind not in sections and 'crossterms' not in header:continue
         rows,seen = [],set()
         for row in sections.get(kind,[]):
             if len(row) != arity+2:
                 raise ValueError(f'invalid {kind} row length')
-            number=_integer(row[0]);label=_type_number(row[1],kind[:-1].lower(),maps)
+            number=_integer(row[0]);label=_integer(row[1],0) if kind=='CMAP' else _type_number(row[1],kind[:-1].lower(),maps)
             ids=tuple(map(_integer,row[2:]))
             if number in seen or any(pid not in atoms for pid in ids) or len(set(ids)) != len(ids):
                 raise ValueError(f'duplicate ID, unknown atom, or repeated atom in {kind}')
-            if label > header.get(kind[:-1].lower()+' types',0):
+            if kind!='CMAP' and label > header.get(kind[:-1].lower()+' types',0):
                 raise ValueError(f'{kind} type exceeds declared count')
             seen.add(number)
             rows.append((*ids,label))
-        if len(rows) != header.get(kind.lower(),0):
+        if len(rows) != header.get('crossterms' if kind=='CMAP' else kind.lower(),0):
             raise ValueError(f'{kind} count does not match the data header')
         topology[kind] = tuple(rows)
     if atom_style in ('atomic','charge','sphere','ellipsoid') and any(topology.values()):

@@ -36,6 +36,7 @@ from .reaxff import ReaxFF
 from .granular import GranularContact, GranularPlane
 from .granular_sds import GranularSDS,GranularSDSPlane
 from .mdr import MDRContact
+from .cmap import CMAP
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -89,6 +90,7 @@ STYLES = {
     'granular': GranularContact,
     'granular_sds': GranularSDS, 'granular_sds_plane': GranularSDSPlane,
     'mdr': MDRContact,
+    'cmap': CMAP,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
     'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,
@@ -247,6 +249,8 @@ def potential_from_spec(spec, *, base_directory=None):
             return NeuralNetworkPotential.from_file(path)
         if style == 'tabulated_wall':
             return TabulatedWall.from_file(path,**params)
+        if style == 'cmap':
+            return CMAP.from_file(path,**params)
         if style in ('qeq','qeq_long_range','qeq_polarizable'):
             if params.get('special_bonds') is not None:
                 params['special_bonds'] = _special_from_spec(params['special_bonds'])
@@ -368,6 +372,9 @@ def split_potentials(potentials):
 
 
 def validate_topology(potential, count):
+    if type(potential) is CMAP:
+        if any(not 0<=i<count for row in potential.crossterms for i in row[:5]):
+            raise ValueError('CMAP particle rows must refer to the imported system')
     if type(potential) is TholeCorrection:
         potential.special_bonds._validate_ids(range(count))
     if type(potential) is PeriodicImages and potential.image_special_bonds is not None:

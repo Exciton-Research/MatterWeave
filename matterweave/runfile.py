@@ -113,7 +113,7 @@ def _resolve_system(data,directory):
                'distance_impropers':'Impropers','squared_distance_impropers':'Impropers',
                'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals',
                'class2_bonds':'Bonds','class2_angles':'Angles','class2_dihedrals':'Dihedrals',
-               'class2_impropers':'Impropers'}
+               'class2_impropers':'Impropers','cmap':'CMAP'}
     entries = ([dict(params,style=style) for style,params in potentials.items()]
                if isinstance(potentials,dict) else potentials)
     if not isinstance(entries,list):
@@ -157,14 +157,14 @@ def _resolve_system(data,directory):
             rows = imported.rows(kind,source.get('types') if isinstance(source,dict) else None)
             if not rows:
                 raise ValueError(f'system has no selected {kind}')
-            field = kind.lower()
+            field = 'crossterms' if kind=='CMAP' else kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
             angle_styles = {'cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier'}
             improper_styles={'cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
-            typed = style.startswith(('typed_','class2_')) or style in ('charmm_dihedrals','urey_bradley_angles','expanded_fene_bonds') or style in angle_styles or style in improper_styles
+            typed = style.startswith(('typed_','class2_')) or style in ('charmm_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles
             params[field] = rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
