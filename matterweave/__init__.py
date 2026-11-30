@@ -329,3 +329,6 @@ __all__ += ["AngularDistribution","angular_distribution"]
 
 from .contact_analysis import RattlerAnalysis,contact_numbers,rattler_analysis
 __all__ += ["RattlerAnalysis","contact_numbers","rattler_analysis"]
+
+from .fabric import FabricTensors,FabricContact,FabricAnalysis,fabric_tensors,contact_fabric
+__all__ += ["FabricTensors","FabricContact","FabricAnalysis","fabric_tensors","contact_fabric"]

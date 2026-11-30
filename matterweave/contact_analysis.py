@@ -30,6 +30,24 @@ def _radius_bound(state):
     return bound
 
 
+def _cutoff_definition(state,cutoff,type_cutoffs,indices):
+    table=None
+    if cutoff is not None and type_cutoffs is not None:raise ValueError('choose a uniform contact cutoff or typed cutoffs')
+    if cutoff is not None:_number(cutoff,'contact cutoff',nonnegative=True);bound=float(cutoff)
+    elif type_cutoffs is not None:
+        table={}
+        for row in type_cutoffs:
+            if len(row)!=3:raise ValueError('contact cutoff rows require two types and a distance')
+            first,second=particle_type(row[0]),particle_type(row[1]);_number(row[2],'typed contact cutoff',nonnegative=True);key=tuple(sorted((first,second)))
+            if key in table:raise ValueError('duplicate typed contact cutoff')
+            table[key]=float(row[2])
+        kinds=sorted({state.types[i] for i in indices})
+        if any((first,second) not in table for first in kinds for second in kinds if first<=second):raise ValueError('every selected type pair requires a contact cutoff')
+        bound=max(table.values(),default=0.)
+    else:bound=_radius_bound(state)
+    return bound,table
+
+
 def contact_numbers(state,*,ids=None,neighbor_ids=None,images=False,special_bonds=None,
                     search='auto',max_images=100000,max_pairs=1000000):
     """Count overlapping or exactly touching spheres, zero outside ids.
@@ -86,20 +104,7 @@ def rattler_analysis(state,minimum_contacts=4,*,cutoff=None,type_cutoffs=None,id
     """
     if isinstance(minimum_contacts,bool) or not isinstance(minimum_contacts,Integral) or minimum_contacts<0:raise ValueError('minimum contacts must be a nonnegative integer')
     if max_iterations is not None:max_iterations=_positive_integer(max_iterations,'max_iterations')
-    max_terms=_positive_integer(max_terms,'max_terms');_settings(state,images,special_bonds,search,max_images,max_pairs);selected=_group(state,ids);indices=tuple(i for i,pid in enumerate(state.ids) if pid in selected);table=None
-    if cutoff is not None and type_cutoffs is not None:raise ValueError('choose a uniform rattler cutoff or typed cutoffs')
-    if cutoff is not None:_number(cutoff,'rattler cutoff',nonnegative=True);bound=float(cutoff)
-    elif type_cutoffs is not None:
-        table={}
-        for row in type_cutoffs:
-            if len(row)!=3:raise ValueError('rattler cutoff rows require two types and a distance')
-            first,second=particle_type(row[0]),particle_type(row[1]);_number(row[2],'typed rattler cutoff',nonnegative=True);key=tuple(sorted((first,second)))
-            if key in table:raise ValueError('duplicate typed rattler cutoff')
-            table[key]=float(row[2])
-        kinds=sorted({state.types[i] for i in indices})
-        if any((first,second) not in table for first in kinds for second in kinds if first<=second):raise ValueError('every selected type pair requires a rattler cutoff')
-        bound=max(table.values(),default=0.)
-    else:bound=_radius_bound(state)
+    max_terms=_positive_integer(max_terms,'max_terms');_settings(state,images,special_bonds,search,max_images,max_pairs);selected=_group(state,ids);indices=tuple(i for i,pid in enumerate(state.ids) if pid in selected);bound,table=_cutoff_definition(state,cutoff,type_cutoffs,indices)
     adjacency=[{} for pid in state.ids];work=0
     if bound:
         for i,j,delta,length in _edges(state,bound,images,special_bonds,search,max_images,max_pairs):
