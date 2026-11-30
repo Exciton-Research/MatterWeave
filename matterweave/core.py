@@ -155,12 +155,14 @@ class State:
             if self.radii is not None or self.angular_velocities is not None:
                 raise ValueError('choose ellipsoid semiaxes and angular momenta or sphere radii and angular velocities')
             shape = tuple(map(vector,self.semiaxes))
-            if len(shape) != n or any(isinstance(v,bool) or v <= 0 for row in shape for v in row):
-                raise ValueError('ellipsoid semiaxes must be three positive finite values per particle')
+            if len(shape) != n or any(not (all(v > 0 for v in row) or not any(row)) for row in shape):
+                raise ValueError('semiaxes must be three positive values for an ellipsoid or three zeros for a point')
             orientations = ((1.,0.,0.,0.),)*n if self.quaternions is None else tuple(map(quaternion,self.quaternions))
             momentum = ((0.,0.,0.),)*n if self.angular_momenta is None else tuple(map(vector,self.angular_momenta))
             if len(orientations) != n or len(momentum) != n or any(isinstance(v,bool) for row in momentum for v in row):
                 raise ValueError('each ellipsoid requires one quaternion and one angular momentum')
+            if any(any(l) and not any(axes) for axes,l in zip(shape,momentum)):
+                raise ValueError('point particles cannot carry spin angular momentum')
             object.__setattr__(self,'semiaxes',shape)
             object.__setattr__(self,'quaternions',orientations)
             object.__setattr__(self,'angular_momenta',momentum)
@@ -198,7 +200,8 @@ class State:
             raise ValueError("masses must be finite and positive")
         if self.radii is not None and any(not isfinite(i) or i <= 0 for i in self.moments_of_inertia):
             raise ValueError('sphere moments of inertia must be finite and positive')
-        if self.semiaxes is not None and any(not isfinite(i) or i <= 0 for row in self.principal_moments_of_inertia for i in row):
+        if self.semiaxes is not None and any(not isfinite(i) or i <= 0
+                for axes,row in zip(self.semiaxes,self.principal_moments_of_inertia) if any(axes) for i in row):
             raise ValueError('ellipsoid principal moments of inertia must be finite and positive')
 
     def displacement(self, i, j):
@@ -219,7 +222,8 @@ class State:
         if self.semiaxes is not None:
             from .rotation import to_body
             return sum(.5*sum(l*l/i for l,i in zip(to_body(q,momentum),inertia))
-                       for q,momentum,inertia in zip(self.quaternions,self.angular_momenta,self.principal_moments_of_inertia))
+                       for q,momentum,inertia in zip(self.quaternions,self.angular_momenta,self.principal_moments_of_inertia)
+                       if any(inertia))
         return 0. if self.radii is None else sum(.5*i*sum(w*w for w in omega)
             for i,omega in zip(self.moments_of_inertia,self.angular_velocities))
 
@@ -253,6 +257,12 @@ class Evaluation:
     virial_lower: tuple[float, ...] | None = None
 
 
+def _rotational_dof(state):
+    if getattr(state,'semiaxes',None) is not None:
+        return 3*sum(any(row) for row in state.semiaxes)
+    return 3*len(state.positions) if getattr(state,'radii',None) is not None else 0
+
+
 def kinetic_temperature(frame, *, extra_dof=0,include_rotation=False):
     """Translational temperature from a State or array Frame, in reduced units.
 
@@ -265,7 +275,7 @@ def kinetic_temperature(frame, *, extra_dof=0,include_rotation=False):
     if type(include_rotation) is not bool:
         raise ValueError('include_rotation must be true or false')
     if include_rotation and (getattr(frame,'radii',None) is not None or getattr(frame,'semiaxes',None) is not None):
-        dof += 3*len(frame.velocities)
+        dof += _rotational_dof(frame)
     if type(extra_dof) is not int or not 0 <= extra_dof <= dof:
         raise ValueError("removed degrees of freedom must be an integer within the available degrees of freedom" if include_rotation
                          else "removed degrees of freedom must be an integer between 0 and 3N")
@@ -354,6 +364,8 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
     if (not isfinite(energy) or (tally is not None and not all(map(isfinite,tally)))
             or (virial and has_lower and not all(map(isfinite,lower)))):
         raise ValueError("total energy or virial exceeds the finite range")
+    if state.semiaxes is not None and any(any(t) and not any(axes) for axes,t in zip(state.semiaxes,torques)):
+        raise ValueError('point particles cannot receive a body torque')
     return Evaluation(energy, tuple(map(vector, forces)), tuple(tally) if virial else None, charges,
                       tuple(map(vector,torques)) if torques is not None else None,
                       tuple(sorted(contact_history)) if contact_history is not None else None,

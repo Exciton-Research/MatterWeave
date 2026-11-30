@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass,field
 from itertools import combinations_with_replacement
-from math import fsum,isfinite,prod
+from math import fsum,isfinite,pi,prod
 
 from .core import Evaluation,particle_type
 from .differentiation import Scalar,dot,reverse,sqrt,value
@@ -81,13 +81,38 @@ def _pair(delta,first,second,amplitude,sigma):
     return value(energy),tuple(-d.gradient for d in position),tuple(-d.gradient for d in turns[:3]),tuple(-d.gradient for d in turns[3:])
 
 
+def _solvent_pair(delta,ellipsoid,amplitude,sigma):
+    tape = []
+    position = tuple(Scalar(float(d),tape) for d in delta)
+    turns = tuple(Scalar(0.,tape) for _ in range(3))
+    radius = sqrt(dot(position,position))
+    direction = tuple(d/radius for d in position)
+    axes,rotation,well = ellipsoid
+    shape = _tensor(rotation,tuple((a+sigma/2)**2 for a in axes),turns)
+    contact = 1/sqrt(dot(direction,_solve(shape,direction)))
+    gap = radius-contact
+    if value(gap) <= 0:
+        raise ValueError('RE-squared solvent surface separation must be positive')
+    energy_matrix = _sum(_tensor(rotation,well,turns),((1.,0.,0.),(0.,1.,0.),(0.,0.,1.)))
+    chi = 2*dot(direction,_solve(energy_matrix,direction))
+    ratio = sigma/gap
+    energy = 0.
+    for m,n,o,p in ((-36.,0,3.,2.),(2025.,6,45/56,60**(1/3))):
+        term = 3*sigma**3*p**3/(4*pi*gap**3)*amplitude/m*ratio**n*(1+o*chi*ratio)*prod(axes)
+        for a in axes:
+            term = term/(a+gap/p)
+        energy = energy+term
+    reverse(energy)
+    return value(energy),tuple(-d.gradient for d in position),tuple(-d.gradient for d in turns)
+
+
 @dataclass(frozen=True)
 class RESquared(_VirialPotential):
     """Finite ellipsoid RE-squared: explicit A/sigma/cutoff and type wells.
 
     Pair rows are (type_i,type_j,Hamaker_A,sigma,cutoff). All type pairs
-    must be specified. All State semiaxes are positive integrated bodies;
-    zero-size LJ solvent particles are outside this class's State model.
+    must be specified. Positive semiaxes select integrated bodies; three
+    zero axes select ordinary LJ solvent with no rotational degrees of freedom.
     """
 
     coefficients: tuple
@@ -97,9 +122,11 @@ class RESquared(_VirialPotential):
     _parameters: object = field(init=False,repr=False,compare=False)
     _wells: object = field(init=False,repr=False,compare=False)
     mix = 'geometric'
-    cutoff_mode = 'none'
+    cutoff_mode: str = 'none'
 
     def __post_init__(self):
+        if self.cutoff_mode not in ('none','energy_shift'):
+            raise ValueError('RE-squared cutoff_mode must be none or energy_shift')
         wells,parameters = {},{}
         for row in self.well_depths:
             if len(row) != 4:
@@ -134,7 +161,7 @@ class RESquared(_VirialPotential):
 
     def _evaluate(self,state,tally):
         if state.semiaxes is None:
-            raise ValueError('RE-squared requires positive ellipsoid semiaxes and orientations')
+            raise ValueError('RE-squared requires ellipsoid/point semiaxes and orientations')
         if self.special_bonds is not None:
             self.special_bonds._validate_ids(state.ids)
         geometry,shapes = [],{}
@@ -154,7 +181,20 @@ class RESquared(_VirialPotential):
                 continue
             if squared == 0:
                 raise ValueError('RE-squared particle centers overlap')
-            e,f,ti,tj = _pair(delta,geometry[i],geometry[j],amplitude,sigma)
+            first,second = any(geometry[i][0]),any(geometry[j][0])
+            if first and second:
+                e,f,ti,tj = _pair(delta,geometry[i],geometry[j],amplitude,sigma)
+            elif first or second:
+                e,f,torque = _solvent_pair(delta,geometry[i] if first else geometry[j],amplitude,sigma)
+                ti,tj = (torque,(0.,)*3) if first else ((0.,)*3,torque)
+            else:
+                ratio6 = (sigma*sigma/squared)**3
+                e = 4*amplitude*ratio6*(ratio6-1)
+                if self.cutoff_mode == 'energy_shift':
+                    edge = (sigma/cutoff)**6
+                    e -= 4*amplitude*edge*(edge-1)
+                f = tuple(24*amplitude*ratio6*(2*ratio6-1)/squared*d for d in delta)
+                ti = tj = (0.,)*3
             energy.append(weight*e)
             force = tuple(weight*v for v in f)
             for a in range(3):

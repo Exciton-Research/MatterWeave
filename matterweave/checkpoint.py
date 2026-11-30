@@ -342,7 +342,8 @@ def _validate_frame(frame):
             from .nhchains import _NVTIntegrator
             if frame.chain_state is None:
                 raise ValueError('ellipsoid NVT checkpoint requires its thermostat state')
-            _NVTIntegrator(frame.settings.nvt,n,frame.settings.dt,frame.chain_state,frame.step,dof=6*n)
+            from .core import _rotational_dof
+            _NVTIntegrator(frame.settings.nvt,n,frame.settings.dt,frame.chain_state,frame.step,dof=3*n+_rotational_dof(frame))
         for name,width in (('semiaxes',3),('quaternions',4),('angular_momenta',3),('torques',3)):
             values = np.asarray(getattr(frame,name))
             if values.shape != (n,width) or values.dtype.kind not in 'fiu' or not np.isfinite(values).all():

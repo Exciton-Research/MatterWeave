@@ -262,7 +262,7 @@ def _read(path,atom_style,periodic,mass_by_type):
     expected = _STYLES[atom_style]
     atoms = {}
     radii,particle_masses = {},{}
-    densities = {}
+    densities,ellipsoid_flags = {},{}
     image_sizes = set()
     for row in sections.get('Atoms',[]):
         if len(row) not in (expected,expected+3):
@@ -285,12 +285,16 @@ def _read(path,atom_style,periodic,mass_by_type):
             radii[pid] = diameter/2
             particle_masses[pid] = density*pi*diameter**3/6
         if atom_style == 'ellipsoid':
-            if _integer(row[2],0) != 1:
-                raise ValueError('ellipsoid import currently requires finite-size particles with ellipsoidflag 1')
+            flag = _integer(row[2],0)
+            if flag not in (0,1):
+                raise ValueError('ellipsoidflag must be zero for a point or one for a finite-size particle')
+            ellipsoid_flags[pid] = flag
             density = _floats([row[3]])[0]
             if density <= 0:
                 raise ValueError('ellipsoid density must be positive')
             densities[pid] = density
+            if not flag:
+                particle_masses[pid] = density
         x = _floats(row[expected-3:expected])
         images = tuple(_integer(v,-2**63) for v in row[expected:]) if len(row) > expected else (0,0,0)
         if any(image and not p for image,p in zip(images,cell.periodic)):
@@ -306,7 +310,7 @@ def _read(path,atom_style,periodic,mass_by_type):
         if atom_style != 'ellipsoid' or len(row) != 8:
             raise ValueError('Ellipsoids rows require atom ID, three diameters and four quaternion components')
         pid = _integer(row[0])
-        if pid not in atoms or pid in semiaxes:
+        if pid not in atoms or pid in semiaxes or not ellipsoid_flags[pid]:
             raise ValueError('unknown or duplicate ellipsoid atom ID')
         values = _floats(row[1:])
         a,b,c = (v/2 for v in values[:3])
@@ -314,8 +318,12 @@ def _read(path,atom_style,periodic,mass_by_type):
             raise ValueError('ellipsoid diameters must be positive')
         semiaxes[pid],orientations[pid] = (a,b,c),values[3:]
         particle_masses[pid] = densities[pid]*(4*pi/3)*a*b*c
-    if atom_style == 'ellipsoid' and (header.get('ellipsoids') != len(atoms) or len(semiaxes) != len(atoms)):
+    if atom_style == 'ellipsoid' and (header.get('ellipsoids',0) != sum(ellipsoid_flags.values()) or len(semiaxes) != sum(ellipsoid_flags.values())):
         raise ValueError('ellipsoid header and shape section must contain every finite-size particle')
+    if atom_style == 'ellipsoid':
+        for pid,flag in ellipsoid_flags.items():
+            if not flag:
+                semiaxes[pid],orientations[pid] = (0.,0.,0.),(1.,0.,0.,0.)
     if atom_style != 'ellipsoid' and header.get('ellipsoids',0):
         raise ValueError('ellipsoid counts require atom_style ellipsoid')
     masses = {}

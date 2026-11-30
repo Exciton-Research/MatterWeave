@@ -136,6 +136,10 @@ def iter_lammps_dump(path,*,mass_by_type=()):
                 omega = tuple(_float(row[n]) for n in ('omegax','omegay','omegaz')) if spin else (0.,)*3
                 axes = tuple(_float(row[n])/2 for n in ('shapex','shapey','shapez')) if shape else None
                 q = tuple(_float(row[n]) for n in ('quatw','quati','quatj','quatk')) if orientation else None
+                if shape and not any(axes) and not any(q):
+                    # Source point rows have no stored quaternion. Preserve a
+                    # valid identity placeholder without assigning a rotor.
+                    q = (1.,0.,0.,0.)
                 moment = tuple(_float(row[n]) for n in ('angmomx','angmomy','angmomz')) if angular else (0.,)*3
                 records.append((pid,label,mass,x,v,_float(row.get('q','0')),radius,omega,axes,q,moment,
                                 _integer(row.get('mol','0'),'molecule ID')))

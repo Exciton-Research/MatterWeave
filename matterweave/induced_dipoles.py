@@ -98,21 +98,25 @@ class InducedDipoles(_VirialPotential):
             raise ValueError('induced dipoles require all electric interactions inside their electrostatic model and field')
 
     def _oriented(self,state):
-        if state.semiaxes is not None:
+        if state.semiaxes is not None and all(any(row) for row in state.semiaxes):
             return state
         model = self.electrostatics.pair if type(self.electrostatics) is PeriodicImages else self.electrostatics
         permanent = {row[0]:row[1:] for row in model.dipoles}
         alpha = {row[0]:row[1:] for row in self.polarizabilities}
         try:
-            if any(any(permanent[t]) or len(set(alpha[t])) != 1 for t in state.types):
+            if any((any(permanent[t]) or len(set(alpha[t])) != 1) for i,t in enumerate(state.types)
+                   if state.semiaxes is None or not any(state.semiaxes[i])):
                 raise ValueError('anisotropic response or permanent body dipoles require semiaxes and orientations')
         except KeyError as exc:
             raise ValueError('polarization is missing a particle type') from exc
         # Isotropic induced moments have no independent mechanical orientation.
         # These identity axes are a local evaluation view, without adding rotor
         # degrees of freedom to the actual state, thermostat or checkpoint.
-        return replace(state,semiaxes=((1.,1.,1.),)*len(state.ids),
-            quaternions=((1.,0.,0.,0.),)*len(state.ids),angular_momenta=((0.,0.,0.),)*len(state.ids))
+        return replace(state,semiaxes=(tuple(row if any(row) else (1.,1.,1.) for row in state.semiaxes)
+                                      if state.semiaxes is not None else ((1.,1.,1.),)*len(state.ids)),
+            quaternions=(tuple(q if any(axes) else (1.,0.,0.,0.) for q,axes in zip(state.quaternions,state.semiaxes))
+                         if state.semiaxes is not None else ((1.,0.,0.,0.),)*len(state.ids)),
+            angular_momenta=(state.angular_momenta if state.semiaxes is not None else ((0.,0.,0.),)*len(state.ids)))
 
     def solve(self,state):
         state = self._oriented(_state(state))
@@ -270,6 +274,7 @@ class InducedDipoles(_VirialPotential):
         lower = (tuple(a+b for a,b in zip(result.virial_lower,loading.virial_lower)) if tally is not None else None)
         return replace(result,energy=result.energy+solution.self_energy+loading.energy,
             forces=tuple(tuple(a+b for a,b in zip(x,y)) for x,y in zip(result.forces,loading.forces)),
-            torques=(tuple(tuple(a+b for a,b in zip(x,y)) for x,y in zip(result.torques,loading.torques))
+            torques=(tuple(tuple(a+b for a,b in zip(x,y)) if any(axes) else (0.,0.,0.)
+                           for x,y,axes in zip(result.torques,loading.torques,state.semiaxes))
                      if state.semiaxes is not None else None),
             virial_lower=lower)

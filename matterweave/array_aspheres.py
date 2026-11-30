@@ -5,7 +5,7 @@ from dataclasses import replace
 from math import isfinite
 
 from .array_spheres import _readonly
-from .core import Cell,Evaluation,State,evaluate
+from .core import Cell,Evaluation,State,evaluate,_rotational_dof
 from .finite_thermostats import steps as _steps
 from .native import potential_spec
 from .nhchains import NoseHoover,_NVTIntegrator
@@ -78,7 +78,7 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
     axes = _readonly(state.semiaxes)
     labels = np.array(state.types,dtype=np.int64)
     labels.flags.writeable = False
-    ensemble = _NVTIntegrator(nvt,n,dt,chain_state,start_step,dof=6*n) if nvt is not None else None
+    ensemble = _NVTIntegrator(nvt,n,dt,chain_state,start_step,dof=3*n+_rotational_dof(state)) if nvt is not None else None
     if npt is not None:
         from .asphere_npt import _EllipsoidNPT,pressure_steps
         ensemble = _EllipsoidNPT(npt,state,dt,npt_rates,chain_state)

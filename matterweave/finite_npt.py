@@ -5,7 +5,7 @@ from math import exp,isfinite
 
 import numpy as np
 
-from .core import Cell,evaluate
+from .core import Cell,evaluate,_rotational_dof
 from .npt import (AxisNPT,AnisotropicNPT,IsotropicNPT,StressNPT,TriclinicNPT,
                   _AxisIntegrator,_AnisotropicIntegrator,_IsotropicIntegrator,_StressIntegrator,_TriclinicIntegrator)
 from .rotation import drift
@@ -35,7 +35,7 @@ class _FiniteParticleNPT:
                        _AnisotropicIntegrator if self.independent else _IsotropicIntegrator)
         extra = dict(cell=cell) if self.flexible else {}
         self.mechanics = constructor(settings,len(state.ids),dt,rates,state.step,chain_state,
-                                     dof=6*len(state.ids),**extra)
+                                     dof=3*len(state.ids)+_rotational_dof(state),**extra)
         self.dt = dt
 
     @property

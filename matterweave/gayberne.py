@@ -80,6 +80,13 @@ class GayBerne(_VirialPotential):
             if label in shapes and shapes[label] != axes:
                 raise ValueError('Gay-Berne particles with the same type must have the same semiaxes')
             shapes[label] = axes
+            if not any(axes):
+                if len(set(self._wells[label])) != 1:
+                    raise ValueError('Gay-Berne point particles require isotropic relative well depths')
+                # The source's zero-shape solvent convention uses unit radius
+                # in mixed contact geometry; solvent-solvent pairs use LJ.
+                axes = (1.,1.,1.)
+                q = (1.,0.,0.,0.)
             rotation = np.array(matrix(q))
             shape = (rotation*np.square(axes)) @ rotation.T
             depths = self._wells[label]
@@ -135,6 +142,10 @@ class GayBerne(_VirialPotential):
                             value*self.nu*axial-
                             4*self.mu*radial*eta*well**(self.mu-1)*np.cross(l,item[1] @ l))
                 torque_i,torque_j = torque(first),torque(second)
+            if not any(state.semiaxes[i]):
+                torque_i = np.zeros(3)
+            if not any(state.semiaxes[j]):
+                torque_j = np.zeros(3)
             total += weight*value
             if i != j:
                 forces[i] += weight*force

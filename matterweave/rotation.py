@@ -38,6 +38,10 @@ def to_space(q,v):
 
 
 def angular_velocity(q,momentum,inertia):
+    if not any(inertia):
+        if any(momentum):
+            raise ValueError('point particles cannot carry spin angular momentum')
+        return (0.,0.,0.)
     return to_space(q,tuple(l/i for l,i in zip(to_body(q,momentum),inertia)))
 
 
@@ -47,6 +51,10 @@ def drift(q,momentum,inertia,dt):
     Each subflow is an exact rotation about one body principal axis. This is
     the no-squish/DLM rigid-rotor splitting, expressed using space momentum.
     """
+    if not any(inertia):
+        if any(momentum):
+            raise ValueError('point particles cannot carry spin angular momentum')
+        return q
     for axis,fraction in ((2,.5),(1,.5),(0,1.),(1,.5),(2,.5)):
         angle = fraction*dt*to_body(q,momentum)[axis]/inertia[axis]
         turn = [cos(angle/2),0.,0.,0.]

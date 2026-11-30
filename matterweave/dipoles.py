@@ -47,6 +47,8 @@ def _space_dipoles(state,rows):
     if state.semiaxes is None:
         raise ValueError('body dipoles require ellipsoid semiaxes and quaternions; use equal semiaxes for spheres')
     moments = {row[0]:row[1:] for row in rows}
+    if any(not any(axes) and any(moments.get(label,())) for axes,label in zip(state.semiaxes,state.types)):
+        raise ValueError('permanent body dipoles require a finite-size particle')
     try:
         result = tuple(to_space(q,moments[label]) for q,label in zip(state.quaternions,state.types))
     except KeyError as exc:
