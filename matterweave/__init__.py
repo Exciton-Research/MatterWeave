@@ -478,3 +478,6 @@ from .binary_dump_writer import BinaryDumpWriter,write_lammps_binary_dump
 __all__ += ['BinaryDumpWriter','write_lammps_binary_dump']
 from .berendsen import BerendsenTemperature
 __all__ += ['BerendsenTemperature']
+
+from .pdb_writer import PDBWriter,write_pdb
+__all__ += ['PDBWriter','write_pdb']
