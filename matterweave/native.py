@@ -51,11 +51,12 @@ from .tersoff_modified import TersoffModified,TersoffModifiedMixture
 from .shifted_tersoff import ShiftedTersoff
 from .induced_dipoles import InducedDipoles
 from .polarizable_qeq import PolarizableQEq
+from .drude import TholeCorrection
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
-from .special_bonds import SpecialBonds,ImageSpecialBonds
+from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
 
 
 STYLES = {
@@ -110,6 +111,7 @@ STYLES = {
     'shifted_tersoff': ShiftedTersoff,
     'induced_dipoles': InducedDipoles,
     'qeq_polarizable': PolarizableQEq,
+    'thole': TholeCorrection,
 }
 
 
@@ -134,11 +136,24 @@ def potential_spec(potential):
             elif f.name == 'wall':
                 value = potential_spec(value)
         if isinstance(value, SpecialBonds):
-            value = dict(bonds=value.bonds, lj=value.lj, coul=value.coul)
+            value = _special_spec(value)
         if isinstance(value,ImageSpecialBonds):
             value = dict(bonds=value.bonds,lj=value.lj,coul=value.coul)
         result[f.name] = value
     return result
+
+
+def _special_spec(value):
+    result = dict(bonds=value.bonds,lj=value.lj,coul=value.coul)
+    if isinstance(value,DrudeSpecialBonds):
+        result['pairs'] = value.pairs
+    return result
+
+
+def _special_from_spec(value):
+    if not isinstance(value,dict):
+        raise ValueError('interaction special_bonds must be an object')
+    return (DrudeSpecialBonds if 'pairs' in value else SpecialBonds)(**value)
 
 
 def potential_from_spec(spec, *, base_directory=None):
@@ -181,7 +196,7 @@ def potential_from_spec(spec, *, base_directory=None):
             return TabulatedWall.from_file(path,**params)
         if style in ('qeq','qeq_long_range','qeq_polarizable'):
             if params.get('special_bonds') is not None:
-                params['special_bonds'] = SpecialBonds(**params['special_bonds'])
+                params['special_bonds'] = _special_from_spec(params['special_bonds'])
             return STYLES[style].from_file(path,**params)
         if style == 'acks2':
             return ACKS2.from_file(path,**params)
@@ -260,9 +275,7 @@ def potential_from_spec(spec, *, base_directory=None):
             return STYLES[style].from_file(path,type_elements=mapping)
         raise ValueError('this interaction style does not read a potential file')
     if params.get('special_bonds') is not None:
-        if not isinstance(params['special_bonds'], dict):
-            raise ValueError('interaction special_bonds must be an object')
-        params['special_bonds'] = SpecialBonds(**params['special_bonds'])
+        params['special_bonds'] = _special_from_spec(params['special_bonds'])
     try:
         return STYLES[style](**params)
     except (TypeError, ValueError, IndexError, KeyError, OverflowError) as exc:
@@ -296,6 +309,8 @@ def split_potentials(potentials):
 
 
 def validate_topology(potential, count):
+    if type(potential) is TholeCorrection:
+        potential.special_bonds._validate_ids(range(count))
     if type(potential) is PeriodicImages and potential.image_special_bonds is not None:
         potential.image_special_bonds._validate_ids(range(count))
     typed = isinstance(potential, (TypedBonds, TypedAngles, TypedDihedrals,

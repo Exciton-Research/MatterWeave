@@ -11,8 +11,9 @@ from .core import Cell, State
 from .minimization import MinimizationSettings
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,DrudeSpecialBonds
 from .thermostat import Langevin
+from .drude_thermostat import DrudeLangevin
 from .constraints import Rattle
 
 
@@ -233,14 +234,14 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
             raise ValueError('finite periodic images do not support top-level molecular exclusions')
         spec = data['special_bonds']
         if (not isinstance(spec, dict) or not {'lj', 'coul'} & set(spec)
-                or spec.keys() - {'lj', 'coul', 'bonds'}):
+                or spec.keys() - {'lj', 'coul', 'bonds', 'pairs'}):
             raise ValueError('special_bonds requires lj or coul weights and optional additional bonds')
         edges = list(spec.get('bonds', []))
         for entry in entries:
@@ -248,7 +249,8 @@ def _parse(data):
                 edges.extend(entry.get('bonds', []))
             elif entry['style'] in ('typed_bonds','class2_bonds'):
                 edges.extend(row[:-1] for row in entry.get('bonds', []))
-        special = SpecialBonds(edges, spec.get('lj', (1.,1.,1.)), spec.get('coul', (1.,1.,1.)))
+        arguments = (edges,spec.get('lj',(1.,1.,1.)),spec.get('coul',(1.,1.,1.)))
+        special = (DrudeSpecialBonds(*arguments,pairs=spec['pairs']) if 'pairs' in spec else SpecialBonds(*arguments))
         special._validate_ids(range(n))
         if not any(entry['style'] in pair_styles for entry in entries):
             raise ValueError('special_bonds requires a nonbonded pair potential')
@@ -269,6 +271,8 @@ def _parse(data):
             if target.get('special_bonds') is not None:
                 raise ValueError('choose top-level or per-interaction special_bonds')
             target['special_bonds'] = dict(bonds=special.bonds, lj=special.lj, coul=special.coul)
+            if isinstance(special,DrudeSpecialBonds):
+                target['special_bonds']['pairs'] = special.pairs
             if name == 'periodic_images':
                 params['pair'] = target
         term = potential_from_spec(params)
@@ -285,9 +289,11 @@ def _parse(data):
     thermostat = None
     if "thermostat" in data:
         spec = data["thermostat"]
-        if not isinstance(spec, dict) or spec.get("style") != "langevin":
-            raise ValueError("thermostat requires style 'langevin'")
-        thermostat = Langevin(**{key: value for key, value in spec.items() if key != "style"})
+        if not isinstance(spec, dict) or spec.get("style") not in ('langevin','langevin_drude'):
+            raise ValueError("thermostat requires style 'langevin' or 'langevin_drude'")
+        bath_class = DrudeLangevin if spec['style'] == 'langevin_drude' else Langevin
+        thermostat = bath_class(**{key: value for key, value in spec.items() if key != "style"})
+        thermostat._rows(state.ids)
         if thermostat.angmom is not None and state.semiaxes is None:
             raise ValueError('Langevin angmom requires ellipsoid angular momenta')
         if thermostat.omega and state.radii is None:

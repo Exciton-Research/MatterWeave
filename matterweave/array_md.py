@@ -19,6 +19,7 @@ from .pressure import PressureTensor, _COMPONENTS, _from_moments
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair, _hermite, _lj_parameters, _quadratic_lj, _torsion)
 from .thermostat import Langevin
+from .drude_thermostat import DrudeLangevin
 
 
 @dataclass(frozen=True)
@@ -284,6 +285,13 @@ def _bond_forces(x, box, bonds, endpoints, forces, tally):
     first, second = endpoints
     delta = x[first] - x[second]
     delta -= box * np.rint(delta / box)
+    if bonds.length == 0. or bonds.stiffness == 0.:
+        contribution = -bonds.stiffness*delta
+        if tally is not None:
+            tally += _outer_sum(delta,contribution)
+        np.add.at(forces,first,contribution)
+        np.add.at(forces,second,-contribution)
+        return .5*bonds.stiffness*np.einsum('ij,ij->',delta,delta)
     distance = np.sqrt(np.einsum("ij,ij->i", delta, delta))
     if np.any(distance == 0):
         raise ValueError("bonded particles overlap")
@@ -324,6 +332,15 @@ def _angle_forces(x, box, angles, triplets, forces, tally):
 
 
 def _langevin_update(bath, mass, count, dt):
+    if isinstance(bath,DrudeLangevin):
+        from types import SimpleNamespace
+        ids = tuple(range(count))
+        rows = bath._rows(ids)
+        masses = tuple(map(float,np.broadcast_to(mass,(count,1))[:,0]))
+        def apply_drude(forces,velocities,step):
+            state = SimpleNamespace(ids=ids,masses=masses,velocities=velocities,step=step)
+            forces[:] = bath._forces(state,forces,dt,rows)
+        return apply_drude
     rows = slice(None)
     if bath.particles is not None:
         if any(i < 0 or i >= count for i in bath.particles):

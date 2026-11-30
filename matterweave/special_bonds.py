@@ -69,6 +69,65 @@ class SpecialBonds:
                     raise ValueError(f"unknown special bond particle ID {endpoint}")
 
 
+def _drude_pairs(rows):
+    pairs,seen = [],set()
+    for row in rows:
+        if len(row) != 2 or any(isinstance(v,bool) or not isinstance(v,Integral) for v in row):
+            raise ValueError('Drude pairs require integer core,Drude particle IDs')
+        core,drude = map(int,row)
+        if core == drude or core in seen or drude in seen:
+            raise ValueError('each core and Drude particle must occur in exactly one pair')
+        seen.update((core,drude))
+        pairs.append((core,drude))
+    if not pairs:
+        raise ValueError('Drude pairs require at least one core and Drude particle')
+    return tuple(sorted(pairs))
+
+
+@dataclass(frozen=True)
+class DrudeSpecialBonds(SpecialBonds):
+    """Drude particles inherit their core's shortest molecular bond distances.
+
+    bonds contains the core/nonpolar graph; optional own oscillator bonds
+    are removed before finding molecular distances. pairs rows are core,D.
+    """
+
+    pairs: tuple = ()
+
+    def __post_init__(self):
+        pairs = _drude_pairs(self.pairs)
+        partners = {d:c for c,d in pairs}
+        edges = []
+        checked = SpecialBonds(self.bonds,self.lj,self.coul)
+        for a,b in checked.bonds:
+            if a in partners or b in partners:
+                if partners.get(a) != b and partners.get(b) != a:
+                    raise ValueError('Drude particles may bond only to their own core')
+                continue
+            edges.append((a,b))
+        base = SpecialBonds(edges,self.lj,self.coul)
+        members = {c:(c,d) for c,d in pairs}
+        for name,own in (('_weights',base.lj[0]),('_coul_weights',base.coul[0])):
+            inherited = {}
+            for (a,b),weight in getattr(base,name).items():
+                for first in members.get(a,(a,)):
+                    for second in members.get(b,(b,)):
+                        inherited[first,second] = weight
+            if own != 1.:
+                for c,d in pairs:
+                    inherited[c,d] = inherited[d,c] = own
+            object.__setattr__(self,name,MappingProxyType(inherited))
+        for name in ('bonds','lj','coul'):
+            object.__setattr__(self,name,getattr(base,name))
+        object.__setattr__(self,'pairs',pairs)
+
+    def _validate_ids(self,ids):
+        super()._validate_ids(ids)
+        available = set(ids)
+        if any(v not in available for row in self.pairs for v in row):
+            raise ValueError('Drude pair contains an unknown particle ID')
+
+
 @dataclass(frozen=True)
 class ImageSpecialBonds:
     """Shortest bond paths through explicit copies of a periodic graph.

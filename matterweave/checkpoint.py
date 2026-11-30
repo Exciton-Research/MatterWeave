@@ -16,8 +16,9 @@ from .integrators import CustomIntegrator, _encode_state
 from .array_md import Frame, periodic_md
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
-from .special_bonds import SpecialBonds
+from .special_bonds import SpecialBonds,DrudeSpecialBonds
 from .thermostat import Langevin
+from .drude_thermostat import DrudeLangevin
 
 
 def save_checkpoint(path, frame: Frame):
@@ -78,6 +79,8 @@ def save_checkpoint(path, frame: Frame):
         extra_arrays["types"] = frame.types
     if special is not None:
         metadata.update(version=7, special_lj=special.lj)
+        if isinstance(special,DrudeSpecialBonds):
+            metadata['drude_pairs'] = special.pairs
         extra_arrays["special_bonds"] = np.asarray(special.bonds, dtype=np.int64).reshape(-1, 2)
     if settings.npt is not None:
         metadata.update(version=8, npt=asdict(settings.npt), npt_rates=frame.npt_rates)
@@ -401,8 +404,9 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
             params = dict(metadata["model"])
             style = params.pop("style")
             if version == 7 or (version >= 8 and "special_lj" in metadata):
-                params["special_bonds"] = SpecialBonds(archive["special_bonds"], metadata["special_lj"],
-                                                       metadata.get('special_coul', (1.,1.,1.)))
+                arguments = (archive["special_bonds"],metadata["special_lj"],metadata.get('special_coul',(1.,1.,1.)))
+                params['special_bonds'] = (DrudeSpecialBonds(*arguments,pairs=metadata['drude_pairs'])
+                    if 'drude_pairs' in metadata else SpecialBonds(*arguments))
             if style == "lennard_jones":
                 model = LennardJones(**params)
             elif style == "lennard_jones_mixture" and version >= 6:
@@ -421,8 +425,9 @@ def _restart(path, *, steps, workers=1, extra_potentials=None, pressure=False, i
         dihedrals = None
         if version >= 3 and metadata["terms"] is not None:
             dihedrals = FourierDihedrals(archive["dihedrals"].tolist(), metadata["terms"])
-        thermostat = (Langevin(**metadata["langevin"]) if version >= 5 and
-                      metadata["langevin"] is not None else None)
+        bath_spec = metadata.get('langevin') if version >= 5 else None
+        thermostat = ((DrudeLangevin if 'pairs' in bath_spec else Langevin)(**bath_spec)
+                      if bath_spec is not None else None)
         npt = npt_from_spec(metadata["npt"]) if "npt" in metadata else None
         if isinstance(npt,StressNPT) and (version < 20 or 'chain_state' not in metadata):
             raise ValueError('stress NPT requires checkpoint version 20 and its reference cell state')

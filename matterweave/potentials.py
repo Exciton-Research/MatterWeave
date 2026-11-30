@@ -28,7 +28,7 @@ class _VirialPotential:
                           result.virial_lower)
 
 
-def _pair_sum(state, pairs, interaction, tally, special_bonds=None):
+def _pair_sum(state, pairs, interaction, tally, special_bonds=None,allow_overlap=False):
     forces = [[0., 0., 0.] for _ in state.ids]
     energy = 0.
     if special_bonds is not None:
@@ -38,7 +38,7 @@ def _pair_sum(state, pairs, interaction, tally, special_bonds=None):
             weight = _pair_weight(state,special_bonds,i,j,delta)
             if weight == 0:
                 continue
-        if squared == 0:
+        if squared == 0 and not allow_overlap:
             raise ValueError("interacting particles overlap")
         term, scale, direction = interaction(i, j, squared, delta)
         if special_bonds is not None or getattr(state,'_image_special',None) is not None:
@@ -339,8 +339,8 @@ class HarmonicBonds(_VirialPotential):
     length: float
 
     def __post_init__(self):
-        if not all(isfinite(x) and x > 0 for x in (self.stiffness, self.length)):
-            raise ValueError("bond stiffness and length must be positive and finite")
+        if not all(not isinstance(x,bool) and isfinite(x) and x >= 0 for x in (self.stiffness, self.length)):
+            raise ValueError("bond stiffness and length must be nonnegative and finite")
         bonds = tuple(tuple(sorted(pair)) for pair in self.bonds)
         if len(set(bonds)) != len(bonds) or any(len(b) != 2 or b[0] == b[1] for b in bonds):
             raise ValueError("expected unique bonds between distinct particles")
@@ -355,11 +355,13 @@ class HarmonicBonds(_VirialPotential):
                 yield i, j, delta, sum(d*d for d in delta)
 
         def interaction(i, j, squared, delta):
+            if self.stiffness == 0. or self.length == 0.:
+                return .5*self.stiffness*squared,-self.stiffness,delta
             r = sqrt(squared)
             extension = r - self.length
             return 0.5*self.stiffness*extension**2, -self.stiffness*extension/r, delta
 
-        return _pair_sum(state, pairs(), interaction, tally)
+        return _pair_sum(state, pairs(), interaction, tally,allow_overlap=self.length == 0. or self.stiffness == 0.)
 
 
 def _cross(a, b):
