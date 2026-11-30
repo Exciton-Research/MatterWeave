@@ -296,3 +296,6 @@ __all__ += ['BondOrientationalOrder','bond_orientational_order','orientational_c
 
 from .common_neighbors import CommonNeighborAnalysis,common_neighbor_analysis
 __all__ += ['CommonNeighborAnalysis','common_neighbor_analysis']
+
+from .connectivity import cluster_ids,fragment_ids,aggregate_ids
+__all__ += ['cluster_ids','fragment_ids','aggregate_ids']

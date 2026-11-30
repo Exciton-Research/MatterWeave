@@ -40,7 +40,7 @@ def _types(state,selection):
 
 
 def _edges(state,cutoff,images,special_bonds,search,max_images,max_pairs):
-    _number(cutoff,'analysis cutoff',positive=True);max_images=_positive_integer(max_images,'max_images');max_pairs=_positive_integer(max_pairs,'max_pairs')
+    _number(cutoff,'analysis cutoff',positive=True);cutoff=float(cutoff);max_images=_positive_integer(max_images,'max_images');max_pairs=_positive_integer(max_pairs,'max_pairs')
     if type(images) is not bool:raise ValueError('images must be a boolean')
     if search not in ('auto','all','cell'):raise ValueError('analysis search must be auto, all or cell')
     special=None;view=state
