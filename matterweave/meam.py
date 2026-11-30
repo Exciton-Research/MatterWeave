@@ -173,6 +173,8 @@ class MEAM(_VirialPotential):
             raise ValueError('particle type has no MEAM element mapping') from exc
         p = self._parameters
         count = len(state.ids)
+        centers = getattr(state,'_meam_centers',count)
+        owners = getattr(state,'_meam_owners',None)
         width = len(self._features[0])
         moments = [[0.]*width for _ in range(count)]
         neighbors = [[] for _ in range(count)]
@@ -180,7 +182,8 @@ class MEAM(_VirialPotential):
         # Include the complete screening ellipse; unlike a Verlet list this
         # radius does not depend on an arbitrary skin or rebuild schedule.
         radius = self.cutoff*sqrt(max(max(row) for row in p.bounds))
-        for i,j,delta,squared in neighbor_pairs(state,radius):
+        candidates = state._meam_pairs if owners is not None else neighbor_pairs(state,radius)
+        for i,j,delta,squared in candidates:
             if types[i] is None or types[j] is None:
                 continue
             if squared == 0.:
@@ -204,19 +207,22 @@ class MEAM(_VirialPotential):
                 moments[i][k] += s*ci[k]
                 moments[j][k] += s*cj[k]
             phi,dphi = p.tables[min(a,b),max(a,b)].at(r)
-            energy += s*phi
-            active.append((i,j,v,r,s,ds,ci,gi,cj,gj,phi,dphi))
+            weight = 1. if j<centers else .5
+            energy += weight*s*phi
+            active.append((i,j,v,r,s,ds,ci,gi,cj,gj,weight*phi,weight*dphi))
         derivatives = []
-        for a,values in zip(types,moments):
-            value,gradient = embedding_gradient(p,a,values) if a is not None else (0.,[0.]*width)
+        for i,(a,values) in enumerate(zip(types,moments)):
+            value,gradient = embedding_gradient(p,a,values) if a is not None and i<centers else (0.,[0.]*width)
             energy += value
             derivatives.append(gradient)
         forces = [[0.,0.,0.] for _ in range(count)]
 
         def apply(i,j,v,gradient):
-            for axis in range(3):
-                forces[i][axis] += gradient[axis]
-                forces[j][axis] -= gradient[axis]
+            a,b = (i,j) if owners is None else (owners[i],owners[j])
+            if a!=b:
+                for axis in range(3):
+                    forces[a][axis] += gradient[axis]
+                    forces[b][axis] -= gradient[axis]
             if tally is not None:
                 _add_outer(tally,tuple(-x for x in v),gradient)
 

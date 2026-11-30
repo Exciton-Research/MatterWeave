@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "positions": [
+    [
+      0.1,
+      0.2,
+      0.3
+    ]
+  ],
+  "velocities": [
+    [
+      0.01,
+      -0.02,
+      0.03
+    ]
+  ],
+  "masses": [
+    0.00722627927487
+  ],
+  "box": [
+    3.0030824996992673,
+    2.6007457344000393,
+    2.4520065932483406
+  ],
+  "tilts": [
+    1.5015412498496334,
+    1.5015412498496334,
+    0.866915244800013
+  ],
+  "potentials": [
+    {
+      "style": "meam_images",
+      "model": {
+        "style": "meam_ms",
+        "file": "../../potentials/library.msmeam",
+        "elements": [
+          "Ga4"
+        ]
+      }
+    }
+  ],
+  "dt": 2e-06,
+  "steps": 20,
+  "npt": {
+    "mode": "tri",
+    "temperature": 0.005,
+    "pressure": 0.0001,
+    "tdamp": 0.1,
+    "pdamp": 1.0
+  }
+}

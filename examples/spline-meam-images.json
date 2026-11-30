@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "positions": [
+    [
+      0.1,
+      0.2,
+      0.3
+    ]
+  ],
+  "velocities": [
+    [
+      0.01,
+      -0.02,
+      0.03
+    ]
+  ],
+  "masses": [
+    0.0049610646422299995
+  ],
+  "box": [
+    2.8578838324886475,
+    2.6944387170614954,
+    2.3334523779156067
+  ],
+  "tilts": [
+    -0.9526279441628824,
+    -0.9526279441628824,
+    -1.3472193585307477
+  ],
+  "potentials": [
+    {
+      "style": "meam_images",
+      "model": {
+        "style": "meam_spline",
+        "file": "../../potentials/Ti.meam.spline",
+        "element": "Ti"
+      }
+    }
+  ],
+  "dt": 2e-06,
+  "steps": 20,
+  "npt": {
+    "mode": "tri",
+    "temperature": 0.005,
+    "pressure": 0.0001,
+    "tdamp": 0.1,
+    "pdamp": 1.0
+  }
+}

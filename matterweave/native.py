@@ -87,6 +87,7 @@ from .distance_impropers import DistanceImpropers,SquaredDistanceImpropers
 from .covalent_images import CovalentImages
 from .rebo_images import REBOImages
 from .airebo_images import AIREBOImages
+from .meam_images import MEAMImages
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -178,6 +179,7 @@ STYLES = {
     'covalent_images': CovalentImages,
     'rebo_images': REBOImages,
     'airebo_images': AIREBOImages,
+    'meam_images': MEAMImages,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
@@ -202,7 +204,7 @@ def potential_spec(potential):
         value = getattr(potential, f.name)
         if type(potential) is RadialMixture and f.name == 'pairs':
             value = tuple((a,b,potential_spec(pair)) for a,b,pair in value)
-        if type(potential) in (ChargeDynamics,ScheduledCharges,CovalentImages,REBOImages,AIREBOImages) and f.name=='model':value=potential_spec(value)
+        if type(potential) in (ChargeDynamics,ScheduledCharges,CovalentImages,REBOImages,AIREBOImages,MEAMImages) and f.name=='model':value=potential_spec(value)
         if type(potential) in (PeriodicImages,ShiftedTersoff) and f.name == 'pair':
             value = potential_spec(value)
         if type(potential) in (LongRangeQEq,InducedDipoles,TIP4PCharges) and f.name == 'electrostatics':
@@ -251,7 +253,7 @@ def potential_from_spec(spec, *, base_directory=None):
                 raise ValueError('funcfl alloy files require element and local path rows')
             resolved.append((row[0],Path(base_directory or Path.cwd())/row[1]))
         return EAM.from_funcfl_alloy(resolved,type_elements=mapping)
-    if style in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images') and isinstance(params.get('model'),dict):
+    if style in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images','meam_images') and isinstance(params.get('model'),dict):
         params['model']=potential_from_spec(params['model'],base_directory=base_directory)
     if style == 'periodic_images' and params.get('image_special_bonds') is not None:
         if not isinstance(params['image_special_bonds'],dict):

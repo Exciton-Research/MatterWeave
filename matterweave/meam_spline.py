@@ -174,10 +174,13 @@ class SplineMEAM(_VirialPotential):
         except KeyError as exc:
             raise ValueError('particle type has no spline MEAM element mapping') from exc
         n = len(state.ids)
+        centers = getattr(state,'_meam_centers',n)
+        owners = getattr(state,'_meam_owners',None)
         neighbors = [[] for _ in range(n)]
         rho,derivatives = [0.]*n,[0.]*n
         pairs = []
-        for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
+        candidates = state._meam_pairs if owners is not None else neighbor_pairs(state,self.cutoff)
+        for i,j,delta,squared in candidates:
             a,b = types[i],types[j]
             if a is None or b is None:
                 continue
@@ -193,9 +196,10 @@ class SplineMEAM(_VirialPotential):
             neighbors[i].append((j,r,tuple(-d/r for d in delta),fj,dfj))
             neighbors[j].append((i,r,tuple(d/r for d in delta),fi,dfi))
             value,slope = self._pair[self._index(a,b)].at(r)
-            pairs.append((i,j,delta,r,drhoi,drhoj,value,slope))
+            weight = 1. if j<centers else .5
+            pairs.append((i,j,delta,r,drhoi,drhoj,weight*value,weight*slope))
         energy,forces = 0.,[[0.,0.,0.] for _ in range(n)]
-        for i,adjacent in enumerate(neighbors):
+        for i,adjacent in enumerate(neighbors[:centers]):
             if types[i] is None:
                 continue
             triples = []
@@ -215,10 +219,17 @@ class SplineMEAM(_VirialPotential):
                 radial_k = -du*g*fj*dfk+prefactor*cosine/rk
                 force_j = tuple(a*radial_j-b*prefactor/rj for a,b in zip(ej,ek))
                 force_k = tuple(b*radial_k-a*prefactor/rk for a,b in zip(ej,ek))
-                for axis in range(3):
-                    forces[j][axis] += force_j[axis]
-                    forces[k][axis] += force_k[axis]
-                    forces[i][axis] -= force_j[axis]+force_k[axis]
+                if owners is None:
+                    for axis in range(3):
+                        forces[j][axis] += force_j[axis]
+                        forces[k][axis] += force_k[axis]
+                        forces[i][axis] -= force_j[axis]+force_k[axis]
+                else:
+                    for neighbor,addition in ((j,force_j),(k,force_k)):
+                        a,b=owners[i],owners[neighbor]
+                        if a!=b:
+                            for axis in range(3):
+                                forces[b][axis]+=addition[axis];forces[a][axis]-=addition[axis]
                 if tally is not None:
                     _add_outer(tally,tuple(rj*x for x in ej),force_j)
                     _add_outer(tally,tuple(rk*x for x in ek),force_k)
@@ -226,9 +237,11 @@ class SplineMEAM(_VirialPotential):
             energy += value
             radial = -(derivatives[i]*drhoj+derivatives[j]*drhoi+slope)/r
             addition = tuple(radial*d for d in delta)
-            for axis,v in enumerate(addition):
-                forces[i][axis] += v
-                forces[j][axis] -= v
+            a,b = (i,j) if owners is None else (owners[i],owners[j])
+            if a!=b:
+                for axis,v in enumerate(addition):
+                    forces[a][axis] += v
+                    forces[b][axis] -= v
             if tally is not None:
                 _add_outer(tally,delta,addition)
         if not isfinite(energy) or not all(isfinite(v) for row in forces for v in row):

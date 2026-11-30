@@ -59,6 +59,7 @@ from .expanded_lj import ExpandedLennardJones,ExpandedLennardJonesMixture
 from .sphere_expanded_lj import SphereExpandedLennardJones,SphereExpandedLennardJonesMixture
 from .rebo_images import REBOImages
 from .airebo_images import AIREBOImages
+from .meam_images import MEAMImages
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -176,6 +177,7 @@ __all__ += ['ExpandedLennardJones','ExpandedLennardJonesMixture']
 __all__ += ['SphereExpandedLennardJones','SphereExpandedLennardJonesMixture']
 __all__ += ['REBOImages']
 __all__ += ['AIREBOImages']
+__all__ += ['MEAMImages']
 __all__ += ['MultiHarmonicDihedrals','NHarmonicDihedrals','QuadraticDihedrals','HelixDihedrals',
     'CosineSquaredRestrictedDihedrals','CosineShiftExpDihedrals']
 __all__ += ['COMB']
