@@ -4,6 +4,8 @@ No source code or import path from an input file is executed. Only classes
 listed here may be reconstructed from a run file or checkpoint.
 """
 
+from .zero_bonded import ZeroBonds,ZeroAngles,ZeroDihedrals,ZeroImpropers
+
 from dataclasses import fields
 from pathlib import Path
 
@@ -162,7 +164,8 @@ from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, Lennar
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
 
 
-STYLES = {'snap': SNAP,
+STYLES = {
+    'zero_bonds':ZeroBonds,'zero_angles':ZeroAngles,'zero_dihedrals':ZeroDihedrals,'zero_impropers':ZeroImpropers,'snap': SNAP,
     'reaxff': ReaxFF,
     'rebo': REBO,'airebo': AIREBO,'airebo_morse': AIREBOMorse,'airebo_bc': AIREBOBC,
     'dipole_cut': DipoleCut,'dipole_field': DipoleField,

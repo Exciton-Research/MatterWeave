@@ -114,6 +114,10 @@ class LammpsData:
         result = []
         for row in rows:
             label = _integer(row[0])
+            if style in ('zero','zero/nocoeff'):
+                values=() if style=='zero/nocoeff' else _floats(row[1:])
+                if len(values)>(1 if kind in ('Bonds','Angles') else 0):raise ValueError('zero bonded coefficients contain too many reference values')
+                result.append((label,*(v*pi/180 if kind=='Angles' else v for v in values)));continue
             if style=='table' and kind in ('Bonds','Angles','Dihedrals'):
                 try:tokens=shlex.split(' '.join(row[1:]))
                 except ValueError as exc:raise ValueError('invalid quoted bonded table filename') from exc
@@ -815,7 +819,7 @@ def _read(path,atom_style,periodic,mass_by_type):
         kind=_COEFFICIENT_KINDS[name];width=2 if name=='PairIJ Coeffs' else 1
         converted=[]
         for row in sections[name]:
-            if len(row)<=width:raise ValueError('coefficient rows require type fields and coefficient values')
+            if len(row)<width or (len(row)==width and name not in ('Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs')):raise ValueError('coefficient rows require type fields and coefficient values')
             numbers=tuple(_type_number(v,kind,maps) for v in row[:width])
             if any(n>header.get(kind+' types',0) for n in numbers):
                 raise ValueError('coefficient type exceeds declared '+kind+' type count')

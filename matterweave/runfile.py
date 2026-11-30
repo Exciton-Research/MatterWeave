@@ -126,14 +126,14 @@ def _resolve_system(data,directory):
         raise ValueError('system format must be lammps_data, lammps_dump, lammps_binary_dump, dcd, xyz, extxyz, pdb or gro')
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
-    mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
+    mapping = {'bonds':'Bonds','zero_bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
                'mm3_bonds':'Bonds','gromos_bonds':'Bonds','quartic_exp_bonds':'Bonds',
                'initial_length_bonds':'Bonds',
                'expanded_fene_bonds':'Bonds',
                'fene_nm_bonds':'Bonds','nonlinear_bonds':'Bonds','shifted_harmonic_bonds':'Bonds',
                'cut_shifted_harmonic_bonds':'Bonds','gaussian_bonds':'Bonds',
                'expression_bonds':'Bonds','expression_angles':'Angles','expression_dihedrals':'Dihedrals','dreiding_hydrogen_bonds':'Bonds',
-               'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles','gaussian_angles':'Angles',
+               'angles':'Angles','zero_angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles','gaussian_angles':'Angles',
                'meltable_wormlike_angles':'Angles',
                'quartic_angles':'Angles','mm3_angles':'Angles','simple_fourier_angles':'Angles',
                'cross_angles':'Angles',
@@ -141,14 +141,14 @@ def _resolve_system(data,directory):
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
                'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
-               'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
+               'dihedrals':'Dihedrals','zero_dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
                'spherical_dihedrals':'Dihedrals',
                'tabulated_dihedrals':'Dihedrals',
                'bend_weighted_dihedrals':'Dihedrals',
                'multi_harmonic_dihedrals':'Dihedrals','nharmonic_dihedrals':'Dihedrals',
                'quadratic_dihedrals':'Dihedrals','helix_dihedrals':'Dihedrals',
                'cosine_squared_restricted_dihedrals':'Dihedrals','cosine_shift_exp_dihedrals':'Dihedrals',
-               'harmonic_impropers':'Impropers','typed_impropers':'Impropers',
+               'harmonic_impropers':'Impropers','zero_impropers':'Impropers','typed_impropers':'Impropers',
                'cvff_impropers':'Impropers','umbrella_impropers':'Impropers','fourier_impropers':'Impropers',
                'cosine_squared_impropers':'Impropers','ring_impropers':'Impropers',
                'distance_impropers':'Impropers','squared_distance_impropers':'Impropers',
@@ -258,18 +258,18 @@ def _resolve_system(data,directory):
             field = 'waters' if style=='tip4p_charges' else 'crossterms' if kind=='CMAP' else kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
-            angle_styles = {'cosine_buckingham_angles':'cosine/buck6d','dipole_angles':'dipole','tabulated_angles':'table','spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
+            angle_styles = {'zero_angles':'zero','cosine_buckingham_angles':'cosine/buck6d','dipole_angles':'dipole','tabulated_angles':'table','spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
                             'meltable_wormlike_angles':'mwlc','gaussian_angles':'gaussian','cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
                             'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
                             'cosine_squared_restricted_angles':'cosine/squared/restricted','expression_angles':'lepton'}
-            improper_styles={'cosine_squared_impropers':'cossq','ring_impropers':'ring','cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
+            improper_styles={'zero_impropers':'zero','cosine_squared_impropers':'cossq','ring_impropers':'ring','cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
-            dihedral_styles={'bend_weighted_dihedrals':'table/cut','tabulated_dihedrals':'table','spherical_dihedrals':'spherical','multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
+            dihedral_styles={'zero_dihedrals':'zero','bend_weighted_dihedrals':'table/cut','tabulated_dihedrals':'table','spherical_dihedrals':'spherical','multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
                 'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
                 'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp',
                 'expression_dihedrals':'lepton'}
-            bond_styles={'mm3_bonds':'mm3','initial_length_bonds':'harmonic/restrain','gromos_bonds':'gromos','quartic_exp_bonds':'quartic/exp','tabulated_bonds':'table','fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
+            bond_styles={'zero_bonds':'zero','mm3_bonds':'mm3','initial_length_bonds':'harmonic/restrain','gromos_bonds':'gromos','quartic_exp_bonds':'quartic/exp','tabulated_bonds':'table','fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
                 'shifted_harmonic_bonds':'harmonic/shift','cut_shifted_harmonic_bonds':'harmonic/shift/cut','gaussian_bonds':'gaussian',
                 'expression_bonds':'lepton'}
             typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','charmm_implicit_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles or style in bond_styles
@@ -278,13 +278,13 @@ def _resolve_system(data,directory):
                 if not typed or 'coefficients' in params:
                     raise ValueError('LAMMPS coefficient conversion requires a typed potential without explicit coefficients')
                 coefficient_style = params.pop('lammps_coefficients')
-                if style in angle_styles and coefficient_style != angle_styles[style] and not (style=='spica_angles' and coefficient_style=='sdk'):
+                if style in angle_styles and coefficient_style != angle_styles[style] and not (style=='zero_angles' and coefficient_style=='zero/nocoeff') and not (style=='spica_angles' and coefficient_style=='sdk'):
                     raise ValueError('imported angle coefficient style must match the selected potential')
-                if style in improper_styles and coefficient_style!=improper_styles[style]:
+                if style in improper_styles and coefficient_style!=improper_styles[style] and not (style=='zero_impropers' and coefficient_style=='zero/nocoeff'):
                     raise ValueError('imported improper coefficient style must match the selected potential')
-                if style in dihedral_styles and coefficient_style!=dihedral_styles[style]:
+                if style in dihedral_styles and coefficient_style!=dihedral_styles[style] and not (style=='zero_dihedrals' and coefficient_style=='zero/nocoeff'):
                     raise ValueError('imported dihedral coefficient style must match the selected potential')
-                if style in bond_styles and coefficient_style!=bond_styles[style]:
+                if style in bond_styles and coefficient_style!=bond_styles[style] and not (style=='zero_bonds' and coefficient_style=='zero/nocoeff'):
                     raise ValueError('imported bond coefficient style must match the selected potential')
                 if style == 'expanded_fene_bonds' and coefficient_style != 'fene/expand':
                     raise ValueError('expanded FENE import requires fene/expand coefficients')
@@ -396,7 +396,7 @@ def _parse(data):
         for entry in entries:
             if entry['style'] in ('bonds', 'fene_bonds', 'morse_bonds','dreiding_hydrogen_bonds'):
                 edges.extend(entry.get('bonds', []))
-            elif entry['style'] in ('mm3_bonds','typed_bonds','class2_bonds','expanded_fene_bonds','tabulated_bonds','gromos_bonds','quartic_exp_bonds','initial_length_bonds'):
+            elif entry['style'] in ('zero_bonds','mm3_bonds','typed_bonds','class2_bonds','expanded_fene_bonds','tabulated_bonds','gromos_bonds','quartic_exp_bonds','initial_length_bonds'):
                 edges.extend(row[:-1] for row in entry.get('bonds', []))
         arguments = (edges,spec.get('lj',(1.,1.,1.)),spec.get('coul',(1.,1.,1.)))
         special = (DrudeSpecialBonds(*arguments,pairs=spec['pairs']) if 'pairs' in spec else SpecialBonds(*arguments))
