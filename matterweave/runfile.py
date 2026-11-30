@@ -107,7 +107,7 @@ def _resolve_system(data,directory):
                'expanded_fene_bonds':'Bonds',
                'fene_nm_bonds':'Bonds','nonlinear_bonds':'Bonds','shifted_harmonic_bonds':'Bonds',
                'cut_shifted_harmonic_bonds':'Bonds','gaussian_bonds':'Bonds',
-               'expression_bonds':'Bonds','expression_angles':'Angles','expression_dihedrals':'Dihedrals',
+               'expression_bonds':'Bonds','expression_angles':'Angles','expression_dihedrals':'Dihedrals','dreiding_hydrogen_bonds':'Bonds',
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
@@ -306,7 +306,8 @@ def _parse(data):
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
         'gaussian_pair','gaussian_barrier','gaussian_mixture','expanded_lj','expanded_lj_mixture',
-        'sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture','cosine_squared_pair','cosine_squared_mixture'))
+        'sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture','cosine_squared_pair','cosine_squared_mixture',
+        'dreiding_hydrogen_bonds'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -317,7 +318,7 @@ def _parse(data):
             raise ValueError('special_bonds requires lj or coul weights and optional additional bonds')
         edges = list(spec.get('bonds', []))
         for entry in entries:
-            if entry['style'] in ('bonds', 'fene_bonds', 'morse_bonds'):
+            if entry['style'] in ('bonds', 'fene_bonds', 'morse_bonds','dreiding_hydrogen_bonds'):
                 edges.extend(entry.get('bonds', []))
             elif entry['style'] in ('typed_bonds','class2_bonds','expanded_fene_bonds'):
                 edges.extend(row[:-1] for row in entry.get('bonds', []))
