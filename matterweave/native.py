@@ -125,6 +125,7 @@ from .self_alignment import SelfAlignment
 from .temperature_rescale import TemperatureRescale
 from .heat_drive import HeatDrive
 from .berendsen import BerendsenTemperature
+from .berendsen_pressure import BerendsenPressure
 from .canonical_rescale import CanonicalVelocityRescale
 from .csld import CSLDTemperature
 from .particle_springs import ParticleSprings
@@ -291,6 +292,7 @@ STYLES = {
     'temperature_rescale': TemperatureRescale,
     'heat_drive': HeatDrive,
     'berendsen_temperature': BerendsenTemperature,
+    'berendsen_pressure': BerendsenPressure,
     'canonical_velocity_rescale': CanonicalVelocityRescale,
     'csld_temperature': CSLDTemperature,
     'particle_springs': ParticleSprings,

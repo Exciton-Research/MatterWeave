@@ -64,6 +64,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         constraints.rows(state.ids)
     potentials = tuple(potentials)
     terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
+    cell_controls=tuple(p for p in terms if getattr(p,'updates_cell_at_end',False))
+    if cell_controls and (npt is not None or constraints is not None):raise ValueError('cell relaxation requires exclusive box control without RATTLE constraints')
     from .charge_dynamics import charge_propagator
     charge_motion=charge_propagator(terms,state)
     for term in terms:
@@ -99,7 +101,7 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
     conservative = not any(getattr(term,'velocity_dependent',False) for term in terms)
     for state,result in frames:
         reported,constraint_forces = constrained_observables(state,result,constraints)
-        if npt is not None:
+        if npt is not None or cell_controls:
             settings = replace(settings,box=_readonly(state.cell.lengths),cell=state.cell)
         extended = ensemble.energy(result.energy+state.kinetic_energy,state.cell.lengths) if ensemble is not None and conservative else None
         charge_kinetic=charge_motion.kinetic_energy(state) if charge_motion is not None else 0.

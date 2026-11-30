@@ -61,6 +61,7 @@ def _frames(args, run):
         box = state.cell.lengths if state.cell else None
         for state, result in velocity_verlet(state, terms, args.dt, args.steps, thermostat=thermostat,
                                              virial=args.pressure, constraints=run.constraints if run else None):
+            box=state.cell.lengths if state.cell else None
             yield state, result.forces, result.energy, box, pressure_tensor(state, result) if args.pressure else None
         return
 
@@ -233,10 +234,13 @@ def _write_run(args, run):
                                 raise ValueError("--dump requires a periodic box")
                             dump = outputs.enter_context(args.dump.open("x", encoding="ascii", newline="\n"))
                     varying_box = (getattr(state, "npt_rates", None) is not None or
-                                   getattr(state, "protocol_state", None) is not None)
+                                   getattr(state, "protocol_state", None) is not None or
+                                   any(getattr(p,'updates_cell_at_end',False) for p in (run.potentials if run else getattr(getattr(state,'settings',None),'potentials',()))))
                     if varying_box:
-                        masses = state.settings.masses
-                        total_mass = float(masses.sum()) if masses.ndim else float(masses)*len(state.positions)
+                        if isinstance(state,State):total_mass=sum(state.masses)
+                        else:
+                            masses = state.settings.masses
+                            total_mass = float(masses.sum()) if masses.ndim else float(masses)*len(state.positions)
                     print("step,potential,kinetic,total" + (",rotational_kinetic" if getattr(state,'radii',None) is not None or getattr(state,'semiaxes',None) is not None else '')
                           + (",temperature" if args.temperature else "")
                           + (",body_temperature" if args.body_temperature else "")

@@ -42,7 +42,7 @@ def steps(state,terms,dt,count,saved,ensemble,thermostat,constraints=None):
         state,result = next(integration)
         integration.close()
         state = thermalize(state)
-        if any(getattr(p,'updates_velocities_at_end',False) for p in terms):
+        if any(getattr(p,'updates_velocities_at_end',False) or getattr(p,'updates_cell_at_end',False) for p in terms):
             from .one_way import end_step_state
-            state=end_step_state(state,terms,dt=dt)
+            state=end_step_state(state,terms,dt=dt,evaluation=result)
         yield state,result

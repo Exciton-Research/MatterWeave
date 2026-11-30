@@ -10,7 +10,7 @@ from math import isfinite, prod
 
 import numpy as np
 
-from .core import Cell, State, evaluate, particle_type
+from .core import Cell, State, Evaluation, evaluate, particle_type
 from .integrators import CustomIntegrator, IntegrationContext, _encode_state
 from .registered_integrators import RegisteredIntegrator,builtin_from_phase
 from .nhchains import NoseHoover, _NVTIntegrator
@@ -548,7 +548,10 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     reflectors = tuple(p for p in potentials if getattr(p,'reflects_particles',False))
     coordinate_ops=tuple(p for p in potentials if getattr(p,'reflects_particles',False) or getattr(p,'moves_positions_before_force',False))
     if constraints is not None and any(getattr(p,'moves_positions_before_force',False) for p in potentials):raise ValueError('coordinate controls do not support RATTLE constraints')
-    end_steps=tuple(p for p in potentials if getattr(p,'updates_velocities_at_end',False))
+    end_steps=tuple(p for p in potentials if getattr(p,'updates_velocities_at_end',False) or getattr(p,'updates_cell_at_end',False))
+    cell_controls=tuple(p for p in potentials if getattr(p,'updates_cell_at_end',False))
+    if len(cell_controls)>1:raise ValueError('choose one end-of-step cell control')
+    if cell_controls and any(p is not None for p in (npt,integrator,constraints)):raise ValueError('cell relaxation requires ordinary integration and exclusive box control without RATTLE constraints')
     if constraints is not None and end_steps:raise ValueError('end-of-step velocity operations do not support RATTLE constraints')
     if constraints is not None and reflectors:
         raise ValueError('hard reflections do not support RATTLE constraints')
@@ -851,6 +854,11 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             if step and end_steps:
                 end_cell=cell if general_cell else Cell(tuple(map(float,box)))
                 for operation in end_steps:
+                    if getattr(operation,'updates_cell_at_end',False):
+                        moved=operation.apply(charge_snapshot(start_step+step),evaluation=Evaluation(float(energy),forces,virial=tally),dt=dt)
+                        x=np.array(moved.positions,dtype=float);box=np.array(moved.cell.lengths,dtype=float);box.flags.writeable=False;cell=moved.cell;end_cell=cell
+                        settings=replace(settings,box=box,cell=cell if general_cell else None)
+                        continue
                     options=dict(masses=mass)
                     if getattr(operation,'requires_end_step_dt',False):options.update(dt=dt,types=types,charges=charge)
                     v=operation.apply_arrays(x,v,end_cell,start_step+step,**options)

@@ -68,6 +68,8 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
         constraints.rows(state.ids)
     potentials = tuple(potentials)
     terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
+    cell_controls=tuple(p for p in terms if getattr(p,'updates_cell_at_end',False))
+    if cell_controls and (npt is not None or constraints is not None):raise ValueError('cell relaxation requires exclusive box control without RATTLE constraints')
     for potential in terms:
         potential_spec(potential)
     _history_models(state,terms)
@@ -100,7 +102,7 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
         frames = finite_steps(state,terms,dt,steps,saved,ensemble,thermostat,constraints)
     for state,result in frames:
         reported,constraint_forces = constrained_observables(state,result,constraints)
-        if npt is not None:
+        if npt is not None or cell_controls:
             settings = replace(settings,box=_readonly(state.cell.lengths),cell=state.cell)
         rotation = state.rotational_kinetic_energy
         if not isfinite(rotation):

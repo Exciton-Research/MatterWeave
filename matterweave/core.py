@@ -439,7 +439,11 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     reflecting = any(getattr(p,'reflects_particles',False) for p in potentials)
     coordinate_ops=any(getattr(p,'moves_positions_before_force',False) for p in potentials)
     if constraints is not None and coordinate_ops:raise ValueError('coordinate controls do not support RATTLE constraints')
-    end_steps=tuple(p for p in potentials if getattr(p,'updates_velocities_at_end',False))
+    end_steps=tuple(p for p in potentials if getattr(p,'updates_velocities_at_end',False) or getattr(p,'updates_cell_at_end',False))
+    cell_controls=tuple(p for p in potentials if getattr(p,'updates_cell_at_end',False))
+    if len(cell_controls)>1:raise ValueError('choose one end-of-step cell control')
+    if cell_controls and constraints is not None:raise ValueError('cell relaxation does not support RATTLE constraints')
+    virial=virial or bool(cell_controls)
     if constraints is not None and end_steps:raise ValueError('end-of-step velocity operations do not support RATTLE constraints')
     from .charge_dynamics import charge_propagator
     charge_motion=charge_propagator(potentials,state)
@@ -545,7 +549,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
                             state.masses,state.cell,dt,state.ids))
         if end_steps and _apply_end_steps:
             from .one_way import end_step_state
-            state=end_step_state(state,end_steps,dt=dt)
+            state=end_step_state(state,end_steps,dt=dt,evaluation=result)
         if not isfinite(state.kinetic_energy) or not isfinite(result.energy+state.kinetic_energy):
             raise ValueError("kinetic or total energy exceeds the finite range")
         yield state, reported(state, result)

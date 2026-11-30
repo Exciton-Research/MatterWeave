@@ -72,8 +72,10 @@ class OneWayGate:
         return Evaluation(0.,((0.,)*3,)*len(state.ids),(0.,)*6)
 
 
-def end_step_state(state,potentials,*,dt=None):
+def end_step_state(state,potentials,*,dt=None,evaluation=None):
     for potential in potentials:
-        if getattr(potential,'updates_velocities_at_end',False):
+        if getattr(potential,'updates_cell_at_end',False):
+            state=potential.apply(state,evaluation=evaluation,dt=dt)
+        elif getattr(potential,'updates_velocities_at_end',False):
             state=potential.apply(state,dt=dt) if getattr(potential,'requires_end_step_dt',False) else potential.apply(state)
     return state
