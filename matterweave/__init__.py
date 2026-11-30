@@ -396,6 +396,8 @@ from .heat_flux import HeatFlux,heat_flux
 __all__ += ["HeatFlux","heat_flux"]
 from .time_correlations import SeriesCorrelations,CorrelationIntegral,ThermalConductivity,time_correlations,correlation_integral,green_kubo_conductivity
 __all__ += ["SeriesCorrelations","CorrelationIntegral","ThermalConductivity","time_correlations","correlation_integral","green_kubo_conductivity"]
+from .heat_exchange import HeatExchange,heat_exchange,apply_heat,heat_rate_exchange
+__all__ += ["HeatExchange","heat_exchange","apply_heat","heat_rate_exchange"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
