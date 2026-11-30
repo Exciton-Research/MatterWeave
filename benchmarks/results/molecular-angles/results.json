@@ -1,0 +1,312 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial MOLECULE EXTRA-MOLECULE",
+  "comparisons": [
+    {
+      "case": "model1-orthogonal",
+      "source_style": "cosine/squared",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 1.3877787807814457e-17,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 2.7755575615628914e-17,
+      "max_pressure": 1.6263032587282567e-19,
+      "same_energy": 2.7755575615628914e-17,
+      "same_force": 1.6653345369377348e-16,
+      "same_pressure": 1.6263032587282567e-19,
+      "same_analytic_energy": 5.551115123125783e-17,
+      "analytic_energy_error": 5.551115123125783e-17
+    },
+    {
+      "case": "model1-triclinic",
+      "source_style": "cosine/squared",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 6.505213034913027e-19,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 2.7755575615628914e-17,
+      "max_pressure": 3.7947076036992655e-19,
+      "same_energy": 4.163336342344337e-17,
+      "same_force": 1.6653345369377348e-16,
+      "same_pressure": 2.168404344971009e-19,
+      "same_analytic_energy": 5.551115123125783e-17,
+      "analytic_energy_error": 5.551115123125783e-17
+    },
+    {
+      "case": "model1-partial",
+      "source_style": "cosine/squared",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 6.505213034913027e-19,
+      "max_force": 1.942890293094024e-16,
+      "max_energy": 2.7755575615628914e-17,
+      "max_pressure": 3.7947076036992655e-19,
+      "same_energy": 4.163336342344337e-17,
+      "same_force": 1.6653345369377348e-16,
+      "same_pressure": 2.168404344971009e-19,
+      "same_analytic_energy": 5.551115123125783e-17,
+      "analytic_energy_error": 5.551115123125783e-17
+    },
+    {
+      "case": "model1-open",
+      "source_style": "cosine/squared",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 1.3877787807814457e-17,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 2.7755575615628914e-17,
+      "max_pressure": 1.6263032587282567e-19,
+      "same_energy": 2.7755575615628914e-17,
+      "same_force": 1.6653345369377348e-16,
+      "same_pressure": 1.6263032587282567e-19,
+      "same_analytic_energy": 5.551115123125783e-17,
+      "analytic_energy_error": 5.551115123125783e-17
+    },
+    {
+      "case": "model2-orthogonal",
+      "source_style": "cosine/delta",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.2526065174565133e-19,
+      "max_force": 1.1102230246251565e-16,
+      "max_energy": 4.163336342344337e-17,
+      "max_pressure": 1.5585406229479126e-19,
+      "same_energy": 4.163336342344337e-17,
+      "same_force": 1.1102230246251565e-16,
+      "same_pressure": 1.5585406229479126e-19,
+      "same_analytic_energy": 4.85722573273506e-17,
+      "analytic_energy_error": 4.85722573273506e-17
+    },
+    {
+      "case": "model2-triclinic",
+      "source_style": "cosine/delta",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.4772254600114998e-18,
+      "max_force": 3.0531133177191805e-16,
+      "max_energy": 1.249000902703301e-16,
+      "max_pressure": 3.8624702394796095e-19,
+      "same_energy": 4.85722573273506e-17,
+      "same_force": 1.249000902703301e-16,
+      "same_pressure": 1.4230153513872246e-19,
+      "same_analytic_energy": 4.85722573273506e-17,
+      "analytic_energy_error": 4.85722573273506e-17
+    },
+    {
+      "case": "model2-partial",
+      "source_style": "cosine/delta",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.4772254600114998e-18,
+      "max_force": 3.0531133177191805e-16,
+      "max_energy": 1.249000902703301e-16,
+      "max_pressure": 3.8624702394796095e-19,
+      "same_energy": 4.85722573273506e-17,
+      "same_force": 1.249000902703301e-16,
+      "same_pressure": 1.4230153513872246e-19,
+      "same_analytic_energy": 4.85722573273506e-17,
+      "analytic_energy_error": 4.85722573273506e-17
+    },
+    {
+      "case": "model2-open",
+      "source_style": "cosine/delta",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.2526065174565133e-19,
+      "max_force": 1.1102230246251565e-16,
+      "max_energy": 4.163336342344337e-17,
+      "max_pressure": 1.5585406229479126e-19,
+      "same_energy": 4.163336342344337e-17,
+      "same_force": 1.1102230246251565e-16,
+      "same_pressure": 1.5585406229479126e-19,
+      "same_analytic_energy": 4.85722573273506e-17,
+      "analytic_energy_error": 4.85722573273506e-17
+    },
+    {
+      "case": "model3-orthogonal",
+      "source_style": "fourier",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 4.336808689942018e-19,
+      "max_force": 2.220446049250313e-16,
+      "max_energy": 5.551115123125783e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "same_energy": 5.551115123125783e-17,
+      "same_force": 2.220446049250313e-16,
+      "same_pressure": 3.2526065174565133e-19,
+      "same_analytic_energy": 5.551115123125783e-17,
+      "analytic_energy_error": 5.551115123125783e-17
+    },
+    {
+      "case": "model3-triclinic",
+      "source_style": "fourier",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 6.071532165918825e-18,
+      "max_force": 9.992007221626409e-16,
+      "max_energy": 2.498001805406602e-16,
+      "max_pressure": 8.673617379884035e-19,
+      "same_energy": 5.551115123125783e-17,
+      "same_force": 2.220446049250313e-16,
+      "same_pressure": 3.2526065174565133e-19,
+      "same_analytic_energy": 1.6653345369377348e-16,
+      "analytic_energy_error": 5.551115123125783e-17
+    },
+    {
+      "case": "model3-partial",
+      "source_style": "fourier",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 6.071532165918825e-18,
+      "max_force": 9.992007221626409e-16,
+      "max_energy": 2.498001805406602e-16,
+      "max_pressure": 8.673617379884035e-19,
+      "same_energy": 5.551115123125783e-17,
+      "same_force": 2.220446049250313e-16,
+      "same_pressure": 3.2526065174565133e-19,
+      "same_analytic_energy": 1.6653345369377348e-16,
+      "analytic_energy_error": 5.551115123125783e-17
+    },
+    {
+      "case": "model3-open",
+      "source_style": "fourier",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 4.336808689942018e-19,
+      "max_force": 2.220446049250313e-16,
+      "max_energy": 5.551115123125783e-17,
+      "max_pressure": 3.2526065174565133e-19,
+      "same_energy": 5.551115123125783e-17,
+      "same_force": 2.220446049250313e-16,
+      "same_pressure": 3.2526065174565133e-19,
+      "same_analytic_energy": 5.551115123125783e-17,
+      "analytic_energy_error": 5.551115123125783e-17
+    }
+  ],
+  "energy_refinement": [
+    {
+      "model": 1,
+      "dt": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "max_energy_drifts": [
+        1.4746752985406175e-08,
+        3.6866573682736714e-09,
+        9.216624685670638e-10
+      ],
+      "refinement_ratios": [
+        4.000033502519804,
+        4.0000081309651545
+      ],
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "model": 2,
+      "dt": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "max_energy_drifts": [
+        4.723503352344061e-09,
+        1.1808721778194808e-09,
+        2.952180028215068e-10
+      ],
+      "refinement_ratios": [
+        4.0000123985190035,
+        4.000000564103313
+      ],
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    },
+    {
+      "model": 3,
+      "dt": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "max_energy_drifts": [
+        6.08920745909236e-08,
+        1.5222955451754672e-08,
+        3.805734505313296e-09
+      ],
+      "refinement_ratios": [
+        4.000016605442072,
+        4.000004580062393
+      ],
+      "nvt_exact_restart": true,
+      "npt_exact_restart": true
+    }
+  ],
+  "collinear_limits": [
+    {
+      "style": "CosineSquaredAngles",
+      "theta": 0.0,
+      "theta0": 0.0,
+      "error": 0.0
+    },
+    {
+      "style": "CosineSquaredAngles",
+      "theta": 0.0,
+      "theta0": 3.141592653589793,
+      "error": 0.0
+    },
+    {
+      "style": "CosineDeltaAngles",
+      "theta": 0.0,
+      "theta0": 0.0,
+      "error": 0.0
+    },
+    {
+      "style": "CosineDeltaAngles",
+      "theta": 0.0,
+      "theta0": 3.141592653589793,
+      "error": 0.0
+    },
+    {
+      "style": "CosineSquaredAngles",
+      "theta": 3.141592653589793,
+      "theta0": 0.0,
+      "error": 0.0
+    },
+    {
+      "style": "CosineSquaredAngles",
+      "theta": 3.141592653589793,
+      "theta0": 3.141592653589793,
+      "error": 0.0
+    },
+    {
+      "style": "CosineDeltaAngles",
+      "theta": 3.141592653589793,
+      "theta0": 0.0,
+      "error": 0.0
+    },
+    {
+      "style": "CosineDeltaAngles",
+      "theta": 3.141592653589793,
+      "theta0": 3.141592653589793,
+      "error": 0.0
+    }
+  ],
+  "conventions": "Typed cosine/squared, cosine/delta and Fourier angle coefficients retain source K without a one-half factor; source equilibrium degrees convert explicitly to native radians. Two angle types with distinct parameters are compared in fixed orthogonal/triclinic, partially periodic and open cells. All Cartesian forces and six pressure components use finished native evaluation. Independent direct angular energy formulas and exact collinear limits are checked. Native cosine-delta uses an unclamped conservative derivative and rejects collinear interior-target cusps; source clamps sin(theta) to .001. Source trajectories here stay away from that clamp. Three second-order NVE refinements and 18 exact NVE/NVT/NPT continuations are present."
+}
