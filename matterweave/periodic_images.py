@@ -14,6 +14,7 @@ from .gromacs import GromacsLennardJones,GromacsCoulomb
 from .coulomb_exclusions import CoulombExclusions
 from .e3b import E3B
 from .vashishta import Vashishta
+from .edip import EDIP
 from .bond_valence import BondValence,BondValenceVector
 from .relres import RelResLennardJones,RelResPairs
 from .slater_ewald import SlaterEwald
@@ -51,7 +52,7 @@ from .adp import ADP
 from .neural_network import NeuralNetworkPotential
 
 
-IMAGE_PAIR_TYPES = (Vashishta,BondValence,BondValenceVector,E3B,CoulombExclusions,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,RelResPairs,SlaterEwald,SlaterCoulomb,MOMB,MDFPairs,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
+IMAGE_PAIR_TYPES = (EDIP,Vashishta,BondValence,BondValenceVector,E3B,CoulombExclusions,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,RelResPairs,SlaterEwald,SlaterCoulomb,MOMB,MDFPairs,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
                     BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce,Mie,MieMixture,
@@ -106,6 +107,8 @@ class PeriodicImages(_VirialPotential):
         if type(self.max_images) is not int or self.max_images <= 0:
             raise ValueError('max_images must be a positive integer')
         if self.image_special_bonds is not None:
+            if type(self.pair) is EDIP:
+                raise ValueError('EDIP environments do not use molecular exclusion weights')
             if type(self.pair) is Vashishta:
                 raise ValueError('Vashishta corrections do not use molecular exclusion weights')
             if type(self.pair) is E3B:
