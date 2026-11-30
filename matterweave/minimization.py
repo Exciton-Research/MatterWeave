@@ -18,9 +18,11 @@ class MinimizationSettings:
     amax: float = .1
     rotation_scale: float = 1.
     method: str = 'cg'
+    norm: str = 'two'
 
     def __post_init__(self):
         if self.method not in ('cg','sd'):raise ValueError('minimization method must be cg or sd')
+        if self.norm not in ('two','max','inf'):raise ValueError('minimization force norm must be two, max or inf')
         for name in ("ftol", "etol", "dmax", "amax", "rotation_scale"):
             value = getattr(self, name)
             try:valid=not isinstance(value,bool) and isinstance(value,Real) and isfinite(value) and value>=0
@@ -55,6 +57,17 @@ def _norm(forces):
     return hypot(*(hypot(*row) for row in forces))
 
 
+
+def _selected_norm(forces,style):
+    if style=='two':return _norm(forces)
+    if style=='max':return max((hypot(*row) for row in forces),default=0.)
+    return max((abs(value) for row in forces for value in row),default=0.)
+
+
+def _convergence_norm(state,result,settings,constraints,euclidean):
+    return euclidean if settings.norm=='two' else _selected_norm(_directions(state,result,settings,constraints),settings.norm)
+
+
 def _dot(a, b):
     return fsum(x*y for v, w in zip(a, b) for x, y in zip(v, w))
 
@@ -76,7 +89,8 @@ def _directions(state,result,settings,constraints=None):
 def _measure(state, potentials,settings,constraints=None):
     result = evaluate(state, potentials)
     norm = _norm(_directions(state,result,settings,constraints))
-    if not isfinite(result.energy) or not isfinite(norm):
+    criterion=_convergence_norm(state,result,settings,constraints,norm)
+    if not isfinite(result.energy) or not isfinite(criterion) or (not isfinite(norm) and criterion>settings.ftol and settings.maxiter>0 and settings.maxeval>1):
         raise ValueError("total energy or force norm exceeds finite range")
     return result, norm
 
@@ -87,7 +101,8 @@ def _projected_measure(state,potentials,settings,projection):
     # Preserve the unprojected reaction for a coordinate-rounding work bound.
     # Prefix energy/forces are evaluated once, as in ordinary evaluation.
     original=evaluate(state,potentials[:-1]);forces,torques=projection._modify_forces(state,original.forces,original.torques);result=replace(original,forces=tuple(forces),torques=torques);norm=_norm(_directions(state,result,settings))
-    if not isfinite(result.energy) or not isfinite(norm):raise ValueError('total energy or force norm exceeds finite range')
+    criterion=_convergence_norm(state,result,settings,None,norm)
+    if not isfinite(result.energy) or not isfinite(criterion) or (not isfinite(norm) and criterion>settings.ftol and settings.maxiter>0 and settings.maxeval>1):raise ValueError('total energy or force norm exceeds finite range')
     work=sum((abs(Fraction(float(a))-Fraction(float(b)))*Fraction(ulp(float(x))) for old,new,position in zip(original.forces,result.forces,state.positions) for a,b,x in zip(old,new,position)),Fraction(0))
     try:uncertainty=float(4*work)
     except OverflowError:uncertainty=float('inf')
@@ -145,13 +160,14 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
     current,norm,uncertainty=measure(state)
     if current.charges is not None:
         state = replace(state, charges=current.charges)
+    criterion=_convergence_norm(state,current,settings,constraints,norm)
     iterations, evaluations = 0, 1
     direction = None
     while True:
-        if norm == 0:
+        if criterion == 0:
             reason = "zero force"
             break
-        if norm <= settings.ftol:
+        if criterion <= settings.ftol:
             reason = "force tolerance"
             break
         if iterations == settings.maxiter:
@@ -255,9 +271,10 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
         state,current,norm,uncertainty=trial_state,trial,trial_norm,trial_uncertainty
         if current.charges is not None:
             state = replace(state, charges=current.charges)
+        criterion=_convergence_norm(state,current,settings,constraints,norm)
         iterations += 1
         if settings.etol and abs(change) <= settings.etol*average_energy:
             reason = "energy tolerance"
             break
 
-    return MinimizationResult(state, current, norm, iterations, evaluations, reason)
+    return MinimizationResult(state, current, criterion, iterations, evaluations, reason)
