@@ -1,0 +1,196 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "linear-fluid-nve",
+      "particles": 8,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 2.220446049250313e-16,
+      "max_energy": 4.440892098500626e-16,
+      "max_kinetic": 5.551115123125783e-17,
+      "max_pressure": 2.168404344971009e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "linear-fluid-nvt",
+      "particles": 8,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 2.220446049250313e-16,
+      "max_kinetic": 2.7755575615628914e-16,
+      "max_pressure": 1.734723475976807e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "linear-fluid-npt",
+      "particles": 8,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 5.329070518200751e-15,
+      "max_force": 3.164135620181696e-15,
+      "max_energy": 3.9968028886505635e-15,
+      "max_kinetic": 1.6653345369377348e-16,
+      "max_pressure": 1.0408340855860843e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-0.7-nve",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.1102230246251565e-16,
+      "max_energy": 1.6653345369377348e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 4.336808689942018e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-0.7-nvt",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.7947076036992655e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-0.7-npt",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-15,
+      "max_force": 7.538525467927493e-16,
+      "max_energy": 3.3306690738754696e-16,
+      "max_kinetic": 9.75781955236954e-19,
+      "max_pressure": 1.0842021724855044e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-1.3-nve",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.1102230246251565e-16,
+      "max_energy": 9.71445146547012e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 4.336808689942018e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-1.3-nvt",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.6653345369377348e-16,
+      "max_energy": 9.71445146547012e-17,
+      "max_kinetic": 5.421010862427522e-19,
+      "max_pressure": 4.336808689942018e-19,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-1.3-npt",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-15,
+      "max_force": 1.4432899320127035e-15,
+      "max_energy": 1.096345236817342e-15,
+      "max_kinetic": 1.0842021724855044e-18,
+      "max_pressure": 1.6263032587282567e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-2.4-nve",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.6479873021779667e-17,
+      "max_energy": 3.8841542829293196e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 7.453889935837843e-20,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-2.4-nvt",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.5612511283791264e-17,
+      "max_energy": 6.659711844492211e-17,
+      "max_kinetic": 1.3010426069826053e-18,
+      "max_pressure": 7.453889935837843e-20,
+      "max_cell": 0.0
+    },
+    {
+      "case": "nonlinear-dimer-2.4-npt",
+      "particles": 2,
+      "frames": 11,
+      "exact_restart": true,
+      "max_position": 2.6645352591003757e-15,
+      "max_force": 8.023096076392733e-17,
+      "max_energy": 4.4398078963281407e-17,
+      "max_kinetic": 1.734723475976807e-18,
+      "max_pressure": 3.6591823321385775e-19,
+      "max_cell": 0.0
+    }
+  ],
+  "many_body_energy_refinement": [
+    {
+      "mode": "nve",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "energy_drift": [
+        9.863732747250609e-10,
+        2.465933984785451e-10,
+        6.164774246641969e-11
+      ],
+      "exact_restart": true
+    },
+    {
+      "mode": "npt",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "energy_drift": [
+        1.79780010878261e-08,
+        4.49438641858535e-09,
+        1.1235909980200631e-09
+      ],
+      "exact_restart": true
+    }
+  ],
+  "analytic_angular": [
+    {
+      "type": 3,
+      "expected": 0.024433196103110476,
+      "actual": 0.024433196103110455,
+      "error": 2.0816681711721685e-17
+    },
+    {
+      "type": 9,
+      "expected": 0.06997692561435695,
+      "actual": 0.06997692561435695,
+      "error": 0.0
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, LEPTON",
+  "conventions": "Synthetic weights validate implementation, not predictive accuracy for a material. Linear radial atomic networks are exactly pair additive; nonlinear tanh networks have an exact two-site pair expression. Unchanged source Lepton evaluates those identical functions under NVE/NVT/selected-axis NPT. This does not claim n2p2 file compatibility or direct source HDNNP validation. Angular two-species networks separately check analytic descriptors, Cartesian/cell derivatives, symmetries, energy refinement and file-independent exact continuation."
+}
