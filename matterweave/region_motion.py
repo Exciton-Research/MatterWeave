@@ -74,7 +74,7 @@ class MovingRegion:
         object.__setattr__(self,'angle',normalized[3])
         object.__setattr__(self,'_motion',tuple(motion))
 
-    def pose(self,step):
+    def _sample(self,step):
         if type(step) is not int or step < 0:
             raise ValueError('region motion needs a nonnegative integer step')
         try:
@@ -86,6 +86,10 @@ class MovingRegion:
         translation = tuple(v[0] for v in values[:3])
         translation_rate = tuple(v[1] for v in values[:3])
         angle,angle_rate = values[3]
+        return translation,translation_rate,angle,angle_rate
+
+    def pose(self,step):
+        translation,translation_rate,angle,angle_rate=self._sample(step)
         c,t,v = cos(angle),sin(angle),2.*sin(angle/2.)**2
         x,y,z = self._unit
         rotation = ((c+x*x*v,x*y*v-z*t,x*z*v+y*t),
