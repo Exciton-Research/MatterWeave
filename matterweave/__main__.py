@@ -127,6 +127,8 @@ def _run(args):
         raise ValueError("--checkpoint-every requires a positive interval and --checkpoint FILE")
     if args.dump_every is not None and (not args.dump or args.dump_every < 1):
         raise ValueError("--dump-every requires a positive interval and --dump FILE")
+    if args.dump_format != 'lammps' and not args.dump:
+        raise ValueError('--dump-format requires --dump FILE')
     if args.workers < 1 or (args.backend == "python" and args.workers != 1):
         raise ValueError("use a positive worker count and --backend numpy for multiple workers")
     if args.checkpoint:
@@ -193,9 +195,16 @@ def _write_run(args, run):
                     if args.extended_energy and extended is None:
                         raise ValueError("--extended-energy requires constant-target NVT/NPT or extended charge dynamics")
                     if args.dump:
-                        if box is None:
-                            raise ValueError("--dump requires a periodic box")
-                        dump = outputs.enter_context(args.dump.open("x", encoding="ascii", newline="\n"))
+                        if args.dump_format == 'dcd':
+                            from .dcd import DCDWriter
+                            staged = (run and run.protocol) or getattr(state,'protocol_state',None) is not None
+                            timestep = 0. if staged else getattr(getattr(state,'settings',None),'dt',args.dt)
+                            dump = outputs.enter_context(DCDWriter(args.dump,dt=timestep,interval=args.dump_every or 1))
+                            first_dump_step = state.step
+                        else:
+                            if box is None:
+                                raise ValueError("--dump requires a periodic box")
+                            dump = outputs.enter_context(args.dump.open("x", encoding="ascii", newline="\n"))
                     varying_box = (getattr(state, "npt_rates", None) is not None or
                                    getattr(state, "protocol_state", None) is not None)
                     if varying_box:
@@ -208,8 +217,13 @@ def _write_run(args, run):
                           + (",volume,density" if varying_box else "")
                           + (",extended_energy" if args.extended_energy else "")
                           + (",stage,stage_step" if getattr(state, "protocol_state", None) is not None else ""))
-                if args.dump and (offset == 0 or state.step % (args.dump_every or 1) == 0):
-                    write_dump_frame(dump, state, forces, box)
+                if args.dump and (offset == 0 or ((state.step-first_dump_step if args.dump_format == 'dcd' else state.step)
+                                  % (args.dump_every or 1) == 0 and
+                                  (args.dump_format != 'dcd' or state.step != dumped_state.step))):
+                    if args.dump_format == 'dcd':
+                        dump.write(state)
+                    else:
+                        write_dump_frame(dump, state, forces, box)
                     dumped_state = state
                 if args.checkpoint and (offset and args.checkpoint_every and
                                         state.step % args.checkpoint_every == 0):
@@ -242,7 +256,7 @@ def _write_run(args, run):
                 if args.stop_file and args.stop_file.exists():
                     break
             if last_step is not None:
-                if args.dump and dumped_state is not state:
+                if args.dump and args.dump_format == 'lammps' and dumped_state is not state:
                     write_dump_frame(dump, state, forces, box)
                 if args.checkpoint:
                     from .checkpoint import save_checkpoint
@@ -266,7 +280,8 @@ def main():
                         help="also save completed steps divisible by N")
     parser.add_argument("--stop-file", metavar="FILE", type=Path,
                         help="stop after a completed frame when this file exists")
-    parser.add_argument("--dump", metavar="FILE", type=Path, help="create a periodic LAMMPS trajectory")
+    parser.add_argument("--dump", metavar="FILE", type=Path, help="create a trajectory")
+    parser.add_argument("--dump-format", choices=('lammps','dcd'), default='lammps', help="trajectory format (default lammps)")
     parser.add_argument("--dump-every", type=int, metavar="N", help="trajectory interval (default 1)")
     parser.add_argument("--steps", type=int, help="steps to advance (overrides the input file)")
     parser.add_argument("--dt", type=float, help="timestep in reduced units (overrides the input file)")

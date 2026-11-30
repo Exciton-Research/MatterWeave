@@ -91,6 +91,18 @@ def _resolve_system(data,directory):
         if spec.keys()-{'file','format','frame','mass_by_type','orientation_frame'}:
             raise ValueError('LAMMPS dump import accepts frame, mass_by_type and orientation_frame')
         imported = read_lammps_dump(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
+    elif kind == 'dcd':
+        from .dcd import read_dcd
+        allowed = {'file','format','frame','template_file','masses','mass_by_type','types','charges',
+                   'ids','periodic','origin','max_atoms'}
+        if spec.keys()-allowed:
+            raise ValueError('DCD import contains unsupported coordinate options')
+        params = {k:v for k,v in spec.items() if k not in ('file','format','template_file')}
+        if 'template_file' in spec:
+            if not isinstance(spec['template_file'],str) or not spec['template_file']:
+                raise ValueError('DCD template_file requires a local LAMMPS data file')
+            params['template'] = read_lammps_data(Path(directory or Path.cwd())/spec['template_file'])
+        imported = read_dcd(path,**params)
     elif kind in ('xyz','extxyz','pdb'):
         allowed = {'file','format','mass_by_element','type_by_element'}
         allowed.update(('frame',) if kind in ('xyz','extxyz') else ('model','altloc','periodic'))
@@ -100,7 +112,7 @@ def _resolve_system(data,directory):
         params.setdefault('mass_by_element',())
         imported = {'xyz':read_xyz,'extxyz':read_extxyz,'pdb':read_pdb}[kind](path,**params)
     else:
-        raise ValueError('system format must be lammps_data, lammps_dump, xyz, extxyz or pdb')
+        raise ValueError('system format must be lammps_data, lammps_dump, dcd, xyz, extxyz or pdb')
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
@@ -451,7 +463,7 @@ def read_run(path):
                 if isinstance(entry,dict):
                     entries.extend(entry[name] for name in ('wall','pair','reactive','polarization','electrostatics','model')
                         if isinstance(entry.get(name),dict))
-                    for name in ('file','parameter_file','control_file','gaussian_file','library_file'):
+                    for name in ('file','template_file','parameter_file','control_file','gaussian_file','library_file'):
                         if isinstance(entry.get(name),str):
                             sources.append((directory/entry[name]).resolve())
                     if entry.get('style')=='comb3' and isinstance(entry.get('file'),str) and 'library_file' not in entry:

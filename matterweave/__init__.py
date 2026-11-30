@@ -43,6 +43,7 @@ from .periodic_images import PeriodicImages
 from .datafile import LammpsData,read_lammps_data
 from .coordinate_files import CoordinateData,read_pdb,read_xyz
 from .extended_xyz import ExtendedXYZData,iter_extxyz,read_extxyz
+from .dcd import DCDHeader,DCDData,DCDWriter,read_dcd_header,iter_dcd,read_dcd,write_dcd
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
@@ -164,6 +165,7 @@ __all__ += ['ImageSpecialBonds']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CoordinateData','read_pdb','read_xyz']
 __all__ += ['ExtendedXYZData','iter_extxyz','read_extxyz']
+__all__ += ['DCDHeader','DCDData','DCDWriter','read_dcd_header','iter_dcd','read_dcd','write_dcd']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']
