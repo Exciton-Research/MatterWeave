@@ -84,6 +84,11 @@ def _resolve_system(data,directory):
         if spec.keys()-{'file','format','atom_style','periodic','mass_by_type'}:
             raise ValueError('LAMMPS data import accepts atom_style, periodic and mass_by_type')
         imported = read_lammps_data(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
+    elif kind == 'lammps_dump':
+        from .dumpfile import read_lammps_dump
+        if spec.keys()-{'file','format','frame','mass_by_type'}:
+            raise ValueError('LAMMPS dump import accepts frame and mass_by_type')
+        imported = read_lammps_dump(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
     elif kind in ('xyz','pdb'):
         allowed = {'file','format','mass_by_element','type_by_element'}
         allowed.update(('frame',) if kind == 'xyz' else ('model','altloc','periodic'))
@@ -93,7 +98,7 @@ def _resolve_system(data,directory):
         params.setdefault('mass_by_element',())
         imported = (read_xyz if kind == 'xyz' else read_pdb)(path,**params)
     else:
-        raise ValueError('system format must be lammps_data, xyz or pdb')
+        raise ValueError('system format must be lammps_data, lammps_dump, xyz or pdb')
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',

@@ -33,6 +33,7 @@ from .granular_jkr import JKRContact,JKRPlane
 from .periodic_images import PeriodicImages
 from .datafile import LammpsData,read_lammps_data
 from .coordinate_files import CoordinateData,read_pdb,read_xyz
+from .dumpfile import read_lammps_dump,iter_lammps_dump
 from .charmm import CharmmDihedrals,CharmmLennardJones,TypedImpropers,UreyBradleyAngles
 from .constraints import Rattle
 from .eam import EAM
@@ -99,6 +100,7 @@ __all__ += ['PeriodicImages']
 __all__ += ['ImageSpecialBonds']
 __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CoordinateData','read_pdb','read_xyz']
+__all__ += ['read_lammps_dump','iter_lammps_dump']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']
 __all__ += ['Class2LennardJones']

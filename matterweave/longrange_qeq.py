@@ -3,7 +3,9 @@
 from dataclasses import dataclass,field,replace
 from math import fsum,isfinite,sqrt
 
-from .charge_response import ChargeResponse
+from .charge_response import ChargeResponse,DipoleChargeResponse
+from .dipole_ewald import DipoleEwald
+from .dipole_mesh import DipolePPPM
 from .electrostatics import Ewald,_ewald_geometry,_ewald_state
 from .mesh import PPPM
 from .periodic_images import PeriodicImages
@@ -38,9 +40,9 @@ class LongRangeQEq:
         object.__setattr__(self,'coefficients',checked.coefficients)
         object.__setattr__(self,'particles',checked.particles)
         kernel = self.electrostatics.pair if type(self.electrostatics) is PeriodicImages else self.electrostatics
-        if type(kernel) not in (Ewald,PPPM):
-            raise ValueError('long-range QEq requires Ewald or PPPM electrostatics')
-        if type(kernel) is PPPM and kernel.differentiation != 'analytic':
+        if type(kernel) not in (Ewald,PPPM,DipoleEwald,DipolePPPM):
+            raise ValueError('long-range QEq requires charge or dipolar Ewald/PPPM electrostatics')
+        if type(kernel) in (PPPM,DipolePPPM) and kernel.differentiation != 'analytic':
             raise ValueError('long-range QEq requires analytic mesh forces')
         if self.special_bonds is not None:
             if kernel.special_bonds is not None:
@@ -81,10 +83,11 @@ class LongRangeQEq:
             feasible[i] -= shift
         feasible[indices[-1]] += self.total_charge-fsum(feasible[i] for i in indices)
         _ewald_state(_ewald_geometry(replace(state,charges=feasible),inner.slab_factor),inner.neutralizing_background)
-        key = state.ids,state.types,state.positions,state.cell
+        polar = type(inner) in (DipoleEwald,DipolePPPM)
+        key = (state.ids,state.types,state.positions,state.cell)+((state.quaternions,state.semiaxes) if polar else ())
         cached = self._cache
         if cached is None or cached[0] != key:
-            response = ChargeResponse(state,kernel)
+            response = DipoleChargeResponse(state,kernel) if polar else ChargeResponse(state,kernel)
             # Check the complete constrained Hessian for small systems,
             # including zero-residual saddles. Larger solves check each
             # encountered curvature without a full spectral certificate.
@@ -117,6 +120,8 @@ class LongRangeQEq:
         def measure(q):
             phi = response(q)
             g = [rows[i][0]+rows[i][1]*q[i]+phi[i] for i in indices]
+            if response.linear is not None:
+                g = [v+response.linear[i] for i,v in zip(indices,g)]
             residual = max(map(abs,_project(g)))
             if not isfinite(residual) or not all(map(isfinite,q)):
                 raise ValueError('long-range QEq charges exceed the finite range')
