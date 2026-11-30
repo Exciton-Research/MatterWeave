@@ -15,6 +15,7 @@ from .softcore_lj import SoftCoreLennardJones
 from .softcore_coulomb import SoftCoreCoulomb
 from .gapsys_coulomb import GapsysCoulomb
 from .softcore_morse import SoftCoreMorse
+from .softcore_ewald_real import SoftCoreEwaldReal
 from .gapsys_lj import GapsysLennardJones,GapsysClass2LennardJones
 from .softcore_class2 import SoftCoreClass2LennardJones
 from .zero_pair import ZeroPair
@@ -69,10 +70,10 @@ class BornMayerHuggins(_RadialPair):
 
 
 _SOFTCORE_LJ_TYPES=(SoftCoreMorse,SoftCoreLennardJones,SoftCoreClass2LennardJones,GapsysLennardJones,GapsysClass2LennardJones)
-_SOFTCORE_COULOMB_TYPES=(SoftCoreCoulomb,GapsysCoulomb)
+_SOFTCORE_COULOMB_TYPES=(SoftCoreEwaldReal,SoftCoreCoulomb,GapsysCoulomb)
 _SOFTCORE_TYPES=(*_SOFTCORE_LJ_TYPES,*_SOFTCORE_COULOMB_TYPES)
 
-_RADIAL_TYPES=(SoftCoreMorse,GapsysLennardJones,GapsysClass2LennardJones,GapsysCoulomb,SoftCoreClass2LennardJones,SoftCoreCoulomb,SoftCoreLennardJones,NMPair,SplitNMPair,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,SlaterCoulomb,MOMB,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,DampedBuckingham,Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,CubicLennardJones,CosineSquaredPair,SmoothLennardJones,CharmmCoulomb,
+_RADIAL_TYPES=(SoftCoreEwaldReal,SoftCoreMorse,GapsysLennardJones,GapsysClass2LennardJones,GapsysCoulomb,SoftCoreClass2LennardJones,SoftCoreCoulomb,SoftCoreLennardJones,NMPair,SplitNMPair,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,SlaterCoulomb,MOMB,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,DampedBuckingham,Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,CubicLennardJones,CosineSquaredPair,SmoothLennardJones,CharmmCoulomb,
     ExpressionPair,ChargeExpressionPair,SphereExpressionPair)
 
 
@@ -100,7 +101,7 @@ class RadialMixture(_VirialPotential):
             key=tuple(sorted(map(particle_type,row[:2])))
             pair=row[2]
             if isinstance(pair,dict):
-                if pair.get('style') not in ('softcore_morse','gapsys_lj','gapsys_class2','gapsys_coulomb','softcore_class2','softcore_coulomb','softcore_lj','nm','nm_split','gromacs_lj','gromacs_coulomb','relres_lj','slater_coulomb','momb','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','damped_buckingham','morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
+                if pair.get('style') not in ('softcore_ewald_real','softcore_morse','gapsys_lj','gapsys_class2','gapsys_coulomb','softcore_class2','softcore_coulomb','softcore_lj','nm','nm_split','gromacs_lj','gromacs_coulomb','relres_lj','slater_coulomb','momb','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','damped_buckingham','morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
                         'expanded_lj','cubic_lj','cosine_squared_pair','smooth_lj','charmm_coulomb','expression_pair',
                         'charge_expression_pair','sphere_expression_pair'):
                     raise ValueError('radial mixture requires a supported radial pair or expression')
@@ -145,7 +146,7 @@ class RadialMixture(_VirialPotential):
             pair=self._parameters[state.types[i],state.types[j]]
             weight=_pair_weight(state,self.special_bonds,i,j,delta,coul=getattr(pair,'coulomb_weights',False))
             r=hypot(*delta) if softcore else sqrt(squared)
-            if not weight or (r>=pair.cutoff if softcore else squared>=pair.cutoff*pair.cutoff):
+            if (not weight and not getattr(pair,'screened_molecular_correction',False)) or (r>=pair.cutoff if softcore else squared>=pair.cutoff*pair.cutoff):
                 continue
             if type(pair) in _SOFTCORE_COULOMB_TYPES:val,radial=pair._weighted(state,i,j,r,weight);weight=1.
             elif type(pair) in _SOFTCORE_LJ_TYPES:val,radial=pair._values(r,False,weight);weight=1.

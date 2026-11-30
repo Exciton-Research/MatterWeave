@@ -586,3 +586,6 @@ __all__ += ["TestAreaObservation","test_area_perturbation","test_area_tension"]
 
 from .mbar_io import MBARSample,MBARData,MBARWriter,iter_mbar,read_mbar,write_mbar
 __all__ += ["MBARSample","MBARData","MBARWriter","iter_mbar","read_mbar","write_mbar"]
+
+from .softcore_ewald_real import SoftCoreEwaldReal
+__all__ += ["SoftCoreEwaldReal"]
