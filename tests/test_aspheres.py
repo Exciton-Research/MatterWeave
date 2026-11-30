@@ -147,8 +147,7 @@ Pair Coeffs
         with self.assertRaises(ValueError):
             State([0],[1.],[[0.,0.,0.]],[[0.,0.,0.]],quaternions=[(1.,0.,0.,0.)])
         from matterweave import minimize
-        with self.assertRaisesRegex(ValueError,'orientation'):
-            minimize(original,[])
+        self.assertTrue(minimize(original,[]).converged)
 
 
 @skipUnless(np is not None,'requires arrays extra')
