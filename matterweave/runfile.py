@@ -468,7 +468,7 @@ def _parse(data):
             if name=='momentum_control' and field in ('linear','angular','rescale'):continue
             if name in ('temperature_rescale','berendsen_temperature','canonical_velocity_rescale','csld_temperature') and field in ('temperature','axes','remove_com'):continue
             if name in ('temperature_rescale','berendsen_temperature','canonical_velocity_rescale','csld_temperature') and field in ('final_temperature','ramp_steps') and value is None:continue
-            if name=='cell_deformation' and field in ('axial_rates','tilt_rates','remap','particles'):continue
+            if name=='cell_deformation' and field in ('axial_rates','tilt_rates','remap','particles','reference_lengths'):continue
             if name=='berendsen_pressure' and field in ('axes','axis_controls','couple','final_pressure','ramp_steps','dilate_particles'):continue
             if name=='heat_drive' and field in ('rate','particle'):continue
             if name in ('self_propulsion','self_alignment') and field in ('mode','direction','dipole_frame'):continue
@@ -526,6 +526,9 @@ def _parse(data):
                 target['special_bonds']['pairs'] = special.pairs
             if image:parent['pair']=target
             if nested is not None:params['electrostatics']=parent
+        if params.get('style')=='cell_deformation' and params.get('reference_lengths') is None and any(len(row)==3 and row[1]=='erate' for key in ('axial_rates','tilt_rates') for row in params.get(key,())):
+            if state.cell is None:raise ValueError('engineering deformation input requires an initial cell')
+            params['reference_lengths']=state.cell.lengths
         term = potential_from_spec(params)
         validate_topology(term, n)
         terms.append(term)

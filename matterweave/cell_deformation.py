@@ -28,9 +28,9 @@ def _rates(rows,names,label):
     result=[];seen=set()
     try:
         for name,mode,rate in rows:
-            if name not in names or name in seen or mode not in ('vel','trate'):raise ValueError('unknown or repeated component/rate style')
+            if name not in names or name in seen or mode not in ('vel','trate','erate'):raise ValueError('unknown or repeated component/rate style')
             _number(rate,label+' rate');result.append((name,mode,float(rate)));seen.add(name)
-    except (TypeError,ValueError) as exc:raise ValueError(label+' requires distinct component, vel/trate and finite rate rows') from exc
+    except (TypeError,ValueError) as exc:raise ValueError(label+' requires distinct component, vel/trate/erate and finite rate rows') from exc
     return tuple(sorted(result))
 
 
@@ -53,6 +53,7 @@ class CellDeformation:
     remap: str = 'x'
     particles: tuple = None
     max_atoms: int = 1000000
+    reference_lengths: tuple = None
     updates_cell_at_end=True
     changes_cell_tilts=True
     dynamics_only=True
@@ -61,6 +62,15 @@ class CellDeformation:
     def __post_init__(self):
         axial=_rates(self.axial_rates,('x','y','z'),'axial deformation');tilt=_rates(self.tilt_rates,('xy','xz','yz'),'tilt deformation')
         if not axial and not tilt:raise ValueError('cell deformation requires an axial or tilt rate')
+        reference=self.reference_lengths
+        if reference is not None:
+            try:reference=tuple(reference)
+            except TypeError as exc:raise ValueError('engineering deformation reference_lengths requires three positive lengths') from exc
+            if len(reference)!=3:raise ValueError('engineering deformation reference_lengths requires three positive lengths')
+            for value in reference:_number(value,'engineering deformation reference length',positive=True)
+            reference=tuple(map(float,reference))
+        if any(mode=='erate' for _,mode,_ in (*axial,*tilt)) and reference is None:raise ValueError('engineering deformation requires reference_lengths or CellDeformation.from_state')
+        object.__setattr__(self,'reference_lengths',reference)
         if self.remap not in ('x','none'):raise ValueError('cell deformation remap must be x or none')
         limit=_positive_integer(self.max_atoms,'max_atoms');ids=self.particles
         if ids is not None:
@@ -69,6 +79,38 @@ class CellDeformation:
             if len(ids)>limit or any(isinstance(v,bool) or not isinstance(v,Integral) for v in ids) or len(set(ids))!=len(ids):raise ValueError('cell deformation particles require distinct integer IDs within max_atoms')
             ids=tuple(sorted(map(int,ids)))
         object.__setattr__(self,'axial_rates',axial);object.__setattr__(self,'tilt_rates',tilt);object.__setattr__(self,'particles',ids);object.__setattr__(self,'max_atoms',limit)
+
+    @classmethod
+    def from_state(cls,state,*args,**options):
+        """Capture the initial cell lengths used by engineering strain rates."""
+        if not isinstance(getattr(state,'cell',None),Cell):raise ValueError('engineering deformation reference state requires a cell')
+        if 'reference_lengths' in options:raise ValueError('choose a reference state or explicit reference_lengths')
+        return cls(*args,reference_lengths=state.cell.lengths,**options)
+
+    @classmethod
+    def to_cell(cls,state,cell,duration,**options):
+        """Choose constant rates reaching a cell after an explicit duration.
+
+        The caller controls the run/protocol duration; rates continue until
+        the operator is removed. Periodic masks remain unchanged.
+        """
+        if not isinstance(getattr(state,'cell',None),Cell) or not isinstance(cell,Cell):raise ValueError('target deformation requires initial and final cells')
+        if cell.periodic!=state.cell.periodic:raise ValueError('target deformation retains its periodic directions')
+        _number(duration,'target deformation duration',positive=True)
+        for name in ('axial_rates','tilt_rates','reference_lengths'):
+            if name in options:raise ValueError('target deformation supplies its own rates and reference lengths')
+        def rows(names,before,after):
+            result=[]
+            for name,first,last in zip(names,before,after):
+                exact=(Fraction(last)-Fraction(first))/Fraction(float(duration))
+                if not exact:continue
+                rate=_finite(exact,'target deformation rate')
+                if not rate:raise ValueError('target deformation rate is not representable')
+                result.append((name,'vel',rate))
+            return tuple(result)
+        axial=rows('xyz',state.cell.lengths,cell.lengths);tilt=rows(('xy','xz','yz'),state.cell.tilts,cell.tilts)
+        if not axial and not tilt:axial=(('x','vel',0.),)
+        return cls(axial,tilt,reference_lengths=state.cell.lengths,**options)
 
     def _validate(self,state):
         if not isinstance(state.cell,Cell):raise ValueError('cell deformation requires a cell')
@@ -81,9 +123,9 @@ class CellDeformation:
     def response(self,state,dt):
         self._validate(state);_number(dt,'deformation timestep',positive=True);dt=Fraction(float(dt));lengths=list(map(Fraction,state.cell.lengths));tilts=list(map(Fraction,state.cell.tilts));changes=[Fraction(0)]*3;shears=[Fraction(0)]*3
         for name,mode,rate in self.axial_rates:
-            i='xyz'.index(name);changes[i]=Fraction(rate)*dt if mode=='vel' else lengths[i]*_increment(Fraction(rate)*dt)
+            i='xyz'.index(name);changes[i]=Fraction(rate)*dt if mode=='vel' else Fraction(rate)*Fraction(self.reference_lengths[i])*dt if mode=='erate' else lengths[i]*_increment(Fraction(rate)*dt)
         for name,mode,rate in self.tilt_rates:
-            i=('xy','xz','yz').index(name);shears[i]=Fraction(rate)*dt if mode=='vel' else tilts[i]*_increment(Fraction(rate)*dt)
+            i=('xy','xz','yz').index(name);shears[i]=Fraction(rate)*dt if mode=='vel' else Fraction(rate)*Fraction(self.reference_lengths[1 if name=='xy' else 2])*dt if mode=='erate' else tilts[i]*_increment(Fraction(rate)*dt)
         new_lengths=tuple(_finite(a+b,'deformed cell length') for a,b in zip(lengths,changes));new_tilts=tuple(_finite(a+b,'deformed cell tilt') for a,b in zip(tilts,shears));cell=Cell(new_lengths,new_tilts,state.cell.periodic);selected=set(state.ids if self.particles is None else self.particles);positions=[];lx,ly,lz=lengths;xy,xz,yz=tilts;dx,dy,dz=changes;dxy,dxz,dyz=shears
         for pid,row in zip(state.ids,state.positions):
             x,y,z=map(Fraction,row)
