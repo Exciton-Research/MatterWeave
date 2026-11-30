@@ -1,0 +1,5222 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "n4-False-001-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.6020852139652106e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.710505431213761e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6263032587282567e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-001-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6940658945086007e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.5881867761018131e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.129285617864714e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 5.551115123125783e-17,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 5.551115123125783e-17,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.446922973085077e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.752857078576476e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-010-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.0704944337968387e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0164395367051604e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.446922973085077e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.658681209898652e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.082197683525802e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.1705219273391446e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.8116482626443515e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.2197274440461925e-19,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.870439446712227e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-011-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.0234064994579266e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6263032587282567e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.168404344971009e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.168404344971009e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-100-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.6020852139652106e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.6020852139652106e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.168404344971009e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.168404344971009e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.168404344971009e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-101-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.082197683525802e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.8116482626443515e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.082197683525802e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.117582368135751e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.082197683525802e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.293955920339377e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.082197683525802e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.870439446712227e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-110-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.1763735522036263e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.964615315390051e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.835054762102278e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.752857078576476e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.529120656610879e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.2234614865425384e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-False-111-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.2705494208814505e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.3877787807814457e-17,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 1.634434775021898e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 1.634434775021898e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.071532165918825e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.071532165918825e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-001-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.117582368135751e-22,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.117582368135751e-22,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-21,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0164395367051604e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907233e-20,
+        "force": 8.673617379884035e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.95487699909116e-20,
+        "force": 8.673617379884035e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.573977915173222e-20,
+        "force": 1.214306433183765e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.7269449679189215e-20,
+        "force": 1.089623183347932e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.929230630780102e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.734723475976807e-18,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-22,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.235164736271502e-22,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.710505431213761e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-010-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.710505431213761e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.117582368135751e-22,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0587911840678754e-22,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-22,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907233e-20,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.954875087636127e-20,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.202285662861181e-20,
+        "force": 1.634434775021898e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.734723475976807e-18,
+        "force": 1.634434775021898e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.0704944337968387e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-22,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 1.214306433183765e-17,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.710505431213761e-20,
+        "force": 1.214306433183765e-17,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-011-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.6020852139652106e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 1.3552527156068805e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.734723475976807e-18,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.071532165918825e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-100-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 2.117582368135751e-21,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.710505431213761e-20,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.168404344971009e-19,
+        "force": 1.634434775021898e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6263032587282567e-19,
+        "force": 1.5124620306172787e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.710505431213761e-20,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.168404344971009e-19,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 3.469446951953614e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.071532165918825e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.071532165918825e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-101-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.117582368135751e-22,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.235164736271502e-22,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.082197683525802e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907233e-20,
+        "force": 8.673617379884035e-18,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 1.3552527156068805e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.954880237081621e-20,
+        "force": 8.673617379884035e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.879912020664621e-20,
+        "force": 1.1926223897340549e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.879912020664621e-20,
+        "force": 1.2793585635328952e-17,
+        "energy": 1.1102230246251565e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.235164736271502e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.870439446712227e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-22,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6940658945086007e-21,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 8.673617379884035e-19,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.710505431213761e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 1.214306433183765e-17,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6940658945086007e-21,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-110-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 3.469446951953614e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-force-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.117582368135751e-22,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-force-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.117582368135751e-22,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-force-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-force-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-force-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-force-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-force-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-force-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6940658945086007e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-acceleration-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907233e-20,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 1.0587911840678754e-21,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-acceleration-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.954878325624621e-20,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-acceleration-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-acceleration-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-acceleration-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.8634724839594607e-20,
+        "force": 1.5124620306172787e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-acceleration-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.218725199566341e-20,
+        "force": 1.5124620306172787e-17,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 2.7755575615628914e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-acceleration-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 7.623296525288703e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-acceleration-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.235164736271502e-21,
+        "force": 6.938893903907228e-18,
+        "energy": 2.220446049250313e-16,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 6.938893903907228e-18,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-charge-False-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.470329472543003e-22,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-charge-False-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.6940658945086007e-21,
+        "force": 4.336808689942018e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-charge-False-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-charge-False-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.1858461261560205e-20,
+        "force": 1.734723475976807e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-charge-True-all-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.710505431213761e-20,
+        "force": 1.214306433183765e-17,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 1.3877787807814457e-17,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-charge-True-all-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 1.214306433183765e-17,
+        "energy": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n4-True-111-charge-True-half-nvt",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-20,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n2-True-101-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n2-True-101-charge-True-half-nve-late",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n6-True-101-charge-True-half-nve",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.3881317890172014e-21,
+        "force": 5.204170427930421e-18,
+        "energy": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "box": 0.0
+      },
+      "applied_force_error": 0.0,
+      "exact_restart": true
+    },
+    {
+      "case": "n6-True-101-charge-True-half-nve-late",
+      "frames": 41,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0842021724855044e-19,
+        "force": 0.0,
+        "energy": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "box": 0.0
+      },
+      "applied_force_error": 2.168404344971009e-19,
+      "exact_restart": true
+    }
+  ],
+  "independent": [
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        0,
+        0,
+        0
+      ],
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        0,
+        0,
+        0
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        0,
+        0,
+        1
+      ],
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        0,
+        0,
+        1
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        0,
+        1,
+        0
+      ],
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        0,
+        1,
+        0
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        0,
+        1,
+        1
+      ],
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        0,
+        1,
+        1
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        1,
+        0,
+        0
+      ],
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        1,
+        0,
+        0
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        1,
+        0,
+        1
+      ],
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        1,
+        0,
+        1
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        1,
+        1,
+        0
+      ],
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        1,
+        1,
+        0
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        1,
+        1,
+        1
+      ],
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "100-digit-force-projection",
+      "directions": [
+        1,
+        1,
+        1
+      ],
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "absolute_error": 0.0
+    },
+    {
+      "case": "analytic-constant-force-trajectory-work",
+      "directions": [
+        0,
+        0,
+        0
+      ],
+      "max_position_error": 8.881784197001252e-16,
+      "work_error": 9.992007221626409e-16
+    },
+    {
+      "case": "analytic-constant-force-trajectory-work",
+      "directions": [
+        0,
+        0,
+        1
+      ],
+      "max_position_error": 2.6645352591003757e-15,
+      "work_error": 1.095532085187978e-15
+    },
+    {
+      "case": "analytic-constant-force-trajectory-work",
+      "directions": [
+        0,
+        1,
+        0
+      ],
+      "max_position_error": 8.881784197001252e-16,
+      "work_error": 1.1073363363409139e-15
+    },
+    {
+      "case": "analytic-constant-force-trajectory-work",
+      "directions": [
+        0,
+        1,
+        1
+      ],
+      "max_position_error": 2.6645352591003757e-15,
+      "work_error": 1.0926589494308914e-15
+    },
+    {
+      "case": "analytic-constant-force-trajectory-work",
+      "directions": [
+        1,
+        0,
+        0
+      ],
+      "max_position_error": 7.993605777301127e-15,
+      "work_error": 2.2789929665645303e-15
+    },
+    {
+      "case": "analytic-constant-force-trajectory-work",
+      "directions": [
+        1,
+        0,
+        1
+      ],
+      "max_position_error": 7.993605777301127e-15,
+      "work_error": 2.264356237235976e-15
+    },
+    {
+      "case": "analytic-constant-force-trajectory-work",
+      "directions": [
+        1,
+        1,
+        0
+      ],
+      "max_position_error": 7.993605777301127e-15,
+      "work_error": 2.2761198308074437e-15
+    },
+    {
+      "case": "analytic-constant-force-trajectory-work",
+      "directions": [
+        1,
+        1,
+        1
+      ],
+      "max_position_error": 7.993605777301127e-15,
+      "work_error": 2.2614831014788894e-15
+    }
+  ],
+  "native_continuations": [
+    {
+      "case": "point-nve",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "point-nvt",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "point-langevin",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "point-npt-z",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-nve",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-nvt",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-langevin",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "sphere-npt-z",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "body-nve",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "body-nvt",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "body-langevin",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "body-npt-z",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "case": "deleted-input-protocol",
+      "frames": 26,
+      "exact_restart": true
+    }
+  ],
+  "source_audits": [
+    {
+      "case": "audit-tiny-mass-acceleration-overflow",
+      "snapshot_only": true,
+      "source_forces": [
+        [
+          "-inf",
+          0.0,
+          0.0
+        ],
+        [
+          "-inf",
+          0.0,
+          0.0
+        ]
+      ],
+      "native_forces": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "case": "audit-group-force-and-mass-overflow",
+      "snapshot_only": true,
+      "source_forces": [
+        [
+          "nan",
+          0.0,
+          0.0
+        ],
+        [
+          "nan",
+          0.0,
+          0.0
+        ]
+      ],
+      "native_forces": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ]
+}
