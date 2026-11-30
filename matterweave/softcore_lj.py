@@ -100,11 +100,11 @@ class SoftCoreLennardJones(_RadialPair):
                 edge,edge_force=self._values(self.cutoff,False,weight);value=Fraction(value)-Fraction(edge)
                 if self.cutoff_mode=='force_shift':value+=(Fraction(r)-Fraction(self.cutoff))*Fraction(edge_force);radial=Fraction(radial)-Fraction(edge_force)
             if not r and radial:raise ValueError('shifted soft-core force is undefined at overlapping centers')
-            energy+=Fraction(value);addition=tuple(Fraction(radial)*Fraction(v)/Fraction(r) if r else Fraction(0) for v in delta)
+            energy+=Fraction(value);addition=tuple(Fraction(radial)*Fraction(float(v))/Fraction(r) if r else Fraction(0) for v in delta)
             if i!=j:
                 for k,v in enumerate(addition):forces[i][k]+=v;forces[j][k]-=v
             if tally is not None:
-                for k,(a,b) in enumerate(((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))):work[k]+=Fraction(delta[a])*addition[b]
+                for k,(a,b) in enumerate(((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))):work[k]+=Fraction(float(delta[a]))*addition[b]
         if tally is not None:
             for k,v in enumerate(work):tally[k]+=_finite(v)
         return Evaluation(_finite(energy),tuple(tuple(_finite(v) for v in row) for row in forces))

@@ -12,6 +12,7 @@ from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
 from .momb import MOMB
 from .softcore_lj import SoftCoreLennardJones
+from .softcore_coulomb import SoftCoreCoulomb
 from .zero_pair import ZeroPair
 from .slater_coulomb import SlaterCoulomb
 from .gromacs import GromacsLennardJones,GromacsCoulomb
@@ -63,7 +64,9 @@ class BornMayerHuggins(_RadialPair):
             exponential/self.rho-6*self.dispersion*sixth*inverse+8*self.repulsion*eighth*inverse)
 
 
-_RADIAL_TYPES=(SoftCoreLennardJones,NMPair,SplitNMPair,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,SlaterCoulomb,MOMB,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,DampedBuckingham,Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,CubicLennardJones,CosineSquaredPair,SmoothLennardJones,CharmmCoulomb,
+_SOFTCORE_TYPES=(SoftCoreLennardJones,SoftCoreCoulomb)
+
+_RADIAL_TYPES=(SoftCoreCoulomb,SoftCoreLennardJones,NMPair,SplitNMPair,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,SlaterCoulomb,MOMB,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,DampedBuckingham,Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,CubicLennardJones,CosineSquaredPair,SmoothLennardJones,CharmmCoulomb,
     ExpressionPair,ChargeExpressionPair,SphereExpressionPair)
 
 
@@ -91,7 +94,7 @@ class RadialMixture(_VirialPotential):
             key=tuple(sorted(map(particle_type,row[:2])))
             pair=row[2]
             if isinstance(pair,dict):
-                if pair.get('style') not in ('softcore_lj','nm','nm_split','gromacs_lj','gromacs_coulomb','relres_lj','slater_coulomb','momb','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','damped_buckingham','morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
+                if pair.get('style') not in ('softcore_coulomb','softcore_lj','nm','nm_split','gromacs_lj','gromacs_coulomb','relres_lj','slater_coulomb','momb','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','damped_buckingham','morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
                         'expanded_lj','cubic_lj','cosine_squared_pair','smooth_lj','charmm_coulomb','expression_pair',
                         'charge_expression_pair','sphere_expression_pair'):
                     raise ValueError('radial mixture requires a supported radial pair or expression')
@@ -109,7 +112,7 @@ class RadialMixture(_VirialPotential):
         normalized=tuple((*key,pair) for key,pair in sorted(parameters.items()))
         parameters.update({(b,a):pair for (a,b),pair in tuple(parameters.items())})
         edges={key:pair._cutoff_values() for key,pair in parameters.items()
-            if pair.cutoff_mode!='none' and not getattr(pair,'variable_inputs',False) and type(pair) is not SoftCoreLennardJones}
+            if pair.cutoff_mode!='none' and not getattr(pair,'variable_inputs',False) and type(pair) not in _SOFTCORE_TYPES}
         object.__setattr__(self,'pairs',normalized)
         object.__setattr__(self,'_parameters',MappingProxyType(parameters))
         object.__setattr__(self,'_edges',MappingProxyType(edges))
@@ -124,9 +127,9 @@ class RadialMixture(_VirialPotential):
         for a,b,pair in self.pairs:
             if hasattr(pair,'validate_state'):pair.validate_state(state)
         forces,energy=[[0.,0.,0.] for _ in state.ids],0.
-        softcore=any(type(pair) is SoftCoreLennardJones for a,b,pair in self.pairs)
+        softcore=any(type(pair) in _SOFTCORE_TYPES for a,b,pair in self.pairs)
         if softcore:
-            max_atoms=min(pair.max_atoms for a,b,pair in self.pairs if type(pair) is SoftCoreLennardJones);max_pairs=min(pair.max_pairs for a,b,pair in self.pairs if type(pair) is SoftCoreLennardJones)
+            max_atoms=min(pair.max_atoms for a,b,pair in self.pairs if type(pair) in _SOFTCORE_TYPES);max_pairs=min(pair.max_pairs for a,b,pair in self.pairs if type(pair) in _SOFTCORE_TYPES)
             if len(state.ids)>max_atoms:raise ValueError('soft-core table owners exceed max_atoms')
         if softcore and not getattr(state,'_sum_periodic_images',False):
             lookup={pid:i for i,pid in enumerate(state.ids)};observer=ZeroPair(self.cutoff,coefficients=tuple((a,b,pair.cutoff) for a,b,pair in self.pairs),search=self.search,max_atoms=max_atoms,max_pairs=max_pairs);neighbors=((lookup[row.first],lookup[row.second],row.displacement,0.) for row in observer.neighbors(state))
@@ -138,10 +141,11 @@ class RadialMixture(_VirialPotential):
             r=hypot(*delta) if softcore else sqrt(squared)
             if not weight or (r>=pair.cutoff if softcore else squared>=pair.cutoff*pair.cutoff):
                 continue
-            if type(pair) is SoftCoreLennardJones:val,radial=pair._values(r,False,weight);weight=1.
+            if type(pair) is SoftCoreCoulomb:val,radial=pair._weighted(state,i,j,r,weight);weight=1.
+            elif type(pair) is SoftCoreLennardJones:val,radial=pair._values(r,False,weight);weight=1.
             else:val,radial=pair._particle_radial(state,i,j,r)
             if pair.cutoff_mode!='none':
-                edge,edge_force=(pair._values(pair.cutoff,False,_pair_weight(state,self.special_bonds,i,j,delta)) if type(pair) is SoftCoreLennardJones else pair._particle_cutoff(state,i,j) if getattr(pair,'variable_inputs',False)
+                edge,edge_force=(pair._weighted(state,i,j,pair.cutoff,_pair_weight(state,self.special_bonds,i,j,delta,coul=True)) if type(pair) is SoftCoreCoulomb else pair._values(pair.cutoff,False,_pair_weight(state,self.special_bonds,i,j,delta)) if type(pair) is SoftCoreLennardJones else pair._particle_cutoff(state,i,j) if getattr(pair,'variable_inputs',False)
                     else self._edges[state.types[i],state.types[j]])
                 val-=edge
                 if pair.cutoff_mode=='force_shift':
@@ -150,10 +154,10 @@ class RadialMixture(_VirialPotential):
             if not r and radial:
                 raise ValueError('radial mixture force is undefined at overlapping centers')
             energy+=weight*val
-            if type(pair) is SoftCoreLennardJones:
+            if type(pair) in _SOFTCORE_TYPES:
                 from fractions import Fraction
                 from .softcore_lj import _finite
-                addition=tuple(_finite(Fraction(radial)*Fraction(x)/Fraction(r)) if r else 0. for x in delta)
+                addition=tuple(_finite(Fraction(radial)*Fraction(float(x))/Fraction(r)) if r else 0. for x in delta)
             else:addition=tuple(weight*radial*x/r if r else 0. for x in delta)
             if i!=j:
                 for axis,x in enumerate(addition):
