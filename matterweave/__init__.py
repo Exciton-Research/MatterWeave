@@ -335,3 +335,6 @@ __all__ += ["FabricTensors","FabricContact","FabricAnalysis","fabric_tensors","c
 
 from .dipole_analysis import DipoleMoment,dipole_moment
 __all__ += ["DipoleMoment","dipole_moment"]
+
+from .kinetic_analysis import KineticAnalysis,kinetic_analysis
+__all__ += ["KineticAnalysis","kinetic_analysis"]
