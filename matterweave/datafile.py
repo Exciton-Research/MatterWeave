@@ -244,7 +244,8 @@ class LammpsData:
     def pair_coefficients(self,style,cutoff=None):
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
         if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
-                'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','cosine/squared'):
+                'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','cosine/squared',
+                'lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
             raise ValueError('unsupported source pair coefficient style')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal) == bool(pairs):
@@ -309,7 +310,7 @@ class LammpsData:
                     raise ValueError('supply a positive cutoff for colloid coefficient import')
                 result.append((*(labels*2 if diagonal else labels),*values[:4],radius))
                 continue
-            if style in ('lj/charmm','lj/charmmfsw'):
+            if style in ('lj/charmm','lj/charmmfsw','lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
                 if len(values) not in (2,4):
                     raise ValueError('lj/charmm coefficients require epsilon, sigma and optional epsilon14, sigma14')
                 result.append((*(labels*2 if diagonal else labels),*(values*2 if len(values) == 2 else values)))

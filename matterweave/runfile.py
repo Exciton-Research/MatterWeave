@@ -120,6 +120,7 @@ def _resolve_system(data,directory):
                'cvff_impropers':'Impropers','umbrella_impropers':'Impropers','fourier_impropers':'Impropers',
                'distance_impropers':'Impropers','squared_distance_impropers':'Impropers',
                'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals','charmm_force_switch_dihedrals':'Dihedrals',
+               'charmm_implicit_dihedrals':'Dihedrals',
                'class2_bonds':'Bonds','class2_angles':'Angles','class2_dihedrals':'Dihedrals',
                'class2_impropers':'Impropers','cmap':'CMAP','class2_p6_angles':'Angles',
                'class2xe_angles':'Angles','class2xe_dihedrals':'Dihedrals','tip4p_charges':'Angles'}
@@ -204,7 +205,7 @@ def _resolve_system(data,directory):
             bond_styles={'fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
                 'shifted_harmonic_bonds':'harmonic/shift','cut_shifted_harmonic_bonds':'harmonic/shift/cut','gaussian_bonds':'gaussian',
                 'expression_bonds':'lepton'}
-            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles or style in bond_styles
+            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','charmm_implicit_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles or style in bond_styles
             params[field] = tuple((row[1],row[0],row[2]) for row in rows) if style=='tip4p_charges' else rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
@@ -232,7 +233,7 @@ def _resolve_system(data,directory):
                     if coefficient_style == 'class2':
                         raise ValueError('Class II coefficient import requires a class2 potential')
                     params['coefficients'] = imported.typed_coefficients(kind,coefficient_style)
-                if (style in ('charmm_dihedrals','charmm_force_switch_dihedrals') and 'pair_coefficients' not in params
+                if (style in ('charmm_dihedrals','charmm_force_switch_dihedrals','charmm_implicit_dihedrals') and 'pair_coefficients' not in params
                         and any(row[-1] for row in params['coefficients'])):
                     params['pair_coefficients'] = imported.pair_coefficients('lj/charmm')
         resolved.append(params)
@@ -307,7 +308,7 @@ def _parse(data):
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
         'gaussian_pair','gaussian_barrier','gaussian_mixture','expanded_lj','expanded_lj_mixture',
         'sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture','cosine_squared_pair','cosine_squared_mixture',
-        'dreiding_hydrogen_bonds'))
+        'dreiding_hydrogen_bonds','charmm_coulomb'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -342,6 +343,7 @@ def _parse(data):
                 continue
             if (name=='cosine_squared_pair' and field=='wca') or (name=='cosine_squared_mixture' and field=='coefficients'):
                 continue
+            if name=='charmm_coulomb' and field=='implicit':continue
             if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff','rolling','twisting','slab_factor','coulomb_cutoff') and value is None:
                 continue
             if field == 'twisting' and value == 'marshall':

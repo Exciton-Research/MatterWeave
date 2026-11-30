@@ -290,6 +290,10 @@ class CharmmDihedrals(_VirialPotential):
         object.__setattr__(self,'_params',params)
         object.__setattr__(self,'_pair',pair)
 
+    def _charge14(self,charge,radius,squared):
+        value=charge/(self.dielectric*radius)
+        return value,value/squared
+
     def _evaluate(self,state,tally):
         result = _bonded_evaluate(state,self._terms,virial=tally is not None)
         forces,energy = [list(row) for row in result.forces],result.energy
@@ -317,8 +321,7 @@ class CharmmDihedrals(_VirialPotential):
             if squared == 0:
                 raise ValueError('CHARMM 1-4 endpoints overlap')
             radius = sqrt(squared)
-            value = charge/(self.dielectric*radius)
-            scale = value/squared
+            value,scale = self._charge14(charge,radius,squared)
             if epsilon:
                 q = (sigma_squared/squared)**3
                 value += 4*epsilon*q*(q-1)

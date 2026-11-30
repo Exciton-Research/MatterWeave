@@ -91,6 +91,7 @@ from .meam_images import MEAMImages
 from .cubic_lj import CubicLennardJones,CubicLennardJonesMixture
 from .cosine_pair import CosineSquaredPair,CosineSquaredMixture
 from .dreiding_hbond import DreidingHydrogenBonds
+from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -186,6 +187,7 @@ STYLES = {
     'cubic_lj': CubicLennardJones,'cubic_lj_mixture': CubicLennardJonesMixture,
     'cosine_squared_pair': CosineSquaredPair,'cosine_squared_mixture': CosineSquaredMixture,
     'dreiding_hydrogen_bonds': DreidingHydrogenBonds,
+    'charmm_coulomb': CharmmCoulomb,'charmm_implicit_dihedrals': CharmmImplicitDihedrals,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,

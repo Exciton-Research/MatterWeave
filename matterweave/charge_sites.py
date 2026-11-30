@@ -8,6 +8,7 @@ from .core import Evaluation
 from .electrostatics import Coulomb,Ewald
 from .mesh import PPPM
 from .charmm_force_switch import CoulombShiftedForce
+from .charmm_coulomb import CharmmCoulomb
 from .interactions import _number
 from .periodic_images import PeriodicImages
 from .potentials import _VirialPotential
@@ -75,7 +76,7 @@ class TIP4PCharges(_VirialPotential):
         if self.bond_length*cos(self.angle/2.)==0.:
             raise ValueError('TIP4P equilibrium geometry is too small to resolve')
         if not isfinite(self.alpha):raise ValueError('TIP4P charge-site factor must remain finite')
-        allowed=(Coulomb,Ewald,PPPM,CoulombShiftedForce)
+        allowed=(Coulomb,Ewald,PPPM,CoulombShiftedForce,CharmmCoulomb)
         kernel=self.electrostatics
         if not (type(kernel) in allowed+(ElectricField,) or
                 (type(kernel) is PeriodicImages and type(kernel.pair) in allowed)):

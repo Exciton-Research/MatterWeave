@@ -63,6 +63,7 @@ from .meam_images import MEAMImages
 from .cubic_lj import CubicLennardJones,CubicLennardJonesMixture
 from .cosine_pair import CosineSquaredPair,CosineSquaredMixture
 from .dreiding_hbond import DreidingHydrogenBonds
+from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -184,6 +185,7 @@ __all__ += ['MEAMImages']
 __all__ += ['CubicLennardJones','CubicLennardJonesMixture']
 __all__ += ['CosineSquaredPair','CosineSquaredMixture']
 __all__ += ['DreidingHydrogenBonds']
+__all__ += ['CharmmCoulomb','CharmmImplicitDihedrals']
 __all__ += ['MultiHarmonicDihedrals','NHarmonicDihedrals','QuadraticDihedrals','HelixDihedrals',
     'CosineSquaredRestrictedDihedrals','CosineShiftExpDihedrals']
 __all__ += ['COMB']
