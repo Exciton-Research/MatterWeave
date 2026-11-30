@@ -481,3 +481,5 @@ __all__ += ['BerendsenTemperature']
 
 from .pdb_writer import PDBWriter,write_pdb
 __all__ += ['PDBWriter','write_pdb']
+from .self_propulsion import SelfPropulsion
+__all__ += ['SelfPropulsion']
