@@ -46,7 +46,7 @@ class GapsysLennardJones(_RadialPair):
 
     def inner_radius(self):return _finite(self._inner)
 
-    def _values(self,r,derivative,weight=1.):
+    def _values(self,r,derivative,weight=1.,_precision=400):
         _number(r,'Gapsys LJ distance',nonnegative=True);r=float(r)
         if not self.epsilon or not weight:return 0. if derivative else (0.,0.)
         radius=Fraction(r);epsilon=Fraction(self.epsilon)*Fraction(weight);sigma=Fraction(self.sigma);power=self._power
@@ -55,17 +55,25 @@ class GapsysLennardJones(_RadialPair):
             rep=epsilon*self._repulsive*(sigma/radius)**power;attr=epsilon*self._attractive*(sigma/radius)**6
             return 0. if derivative else (_finite(rep+attr),_finite((power*rep+6*attr)/radius))
         with localcontext() as ctx:
-            ctx.prec=400
+            ctx.prec=_precision
             def decimal(value):return Decimal(value.numerator)/Decimal(value.denominator)
-            inner=self._inner;x=Decimal(r);denominator=sum((inner**(5-k)*(x**k if k else Decimal(1)) for k in range(6)),Decimal(0));gap=decimal(self._sixth-radius**6)/(denominator*inner);s6=sigma**6/self._sixth
+            inner=self._inner if _precision==400 else (decimal(self._sixth).ln()/6).exp();x=Decimal(r);denominator=sum((inner**(5-k)*(x**k if k else Decimal(1)) for k in range(6)),Decimal(0));gap=decimal(self._sixth-radius**6)/(denominator*inner);s6=sigma**6/self._sixth
             if power==12:
                 rep=epsilon*self._repulsive*s6*s6;attr=epsilon*self._attractive*s6
                 # Combine rational coefficients before evaluating the gap polynomial.
                 c0=decimal(rep+attr);c1=decimal(power*rep+6*attr);c2=decimal((power*(power+1)*rep+42*attr)/2);c3=decimal(power*(power+1)*(power+2)*rep+336*attr)
             else:
                 rep=decimal(epsilon*self._repulsive*s6)*decimal(s6).sqrt();attr=decimal(epsilon*self._attractive*s6);c0=rep+attr;c1=power*rep+6*attr;c2=(power*(power+1)*rep+42*attr)/2;c3=power*(power+1)*(power+2)*rep+336*attr
-            if derivative:return _finite(-c3*gap*gap/(12*Decimal(self.activation)))
-            return _finite(c0+c1*gap+c2*gap*gap),_finite((c1+2*c2*gap)/inner)
+            def cancelled(value,scale):return scale and abs(value)<scale*Decimal('1e-80')
+            if derivative:
+                scale=decimal(abs(power*(power+1)*(power+2)*rep)+abs(336*attr)) if power==12 else abs(power*(power+1)*(power+2)*rep)+abs(336*attr)
+                if _precision==400 and cancelled(c3,scale):return self._values(r,True,weight,2000)
+                return _finite(-c3*gap*gap/(12*Decimal(self.activation)))
+            energy=c0+c1*gap+c2*gap*gap;force=c1+2*c2*gap
+            # Stationary separations can cancel every leading coefficient.
+            # Recompute the root as well as the polynomial before rounding.
+            if _precision==400 and (cancelled(energy,abs(c0)+abs(c1*gap)+abs(c2*gap*gap)) or cancelled(force,abs(c1)+abs(2*c2*gap))):return self._values(r,False,weight,2000)
+            return _finite(energy),_finite(force/inner)
 
     radial=SoftCoreLennardJones.radial
     activation_derivative=SoftCoreLennardJones.activation_derivative
