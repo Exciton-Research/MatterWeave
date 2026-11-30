@@ -94,6 +94,8 @@ from .smooth_lj import SmoothLennardJones,SmoothLennardJonesMixture
 from .gaussian_angles import GaussianAngles
 from .meltable_angles import MeltableWormlikeAngles
 from .bending_polynomials import QuarticAngles,MM3Angles,SimpleFourierAngles
+from .cross_angles import CrossAngles
+from .spica import SPICAAngles,SPICAPairs
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -194,6 +196,8 @@ STYLES = {
     'gaussian_angles': GaussianAngles,
     'meltable_wormlike_angles': MeltableWormlikeAngles,
     'quartic_angles': QuarticAngles,'mm3_angles': MM3Angles,'simple_fourier_angles': SimpleFourierAngles,
+    'cross_angles': CrossAngles,
+    'spica_angles': SPICAAngles,'spica_pairs': SPICAPairs,
     'dreiding_hydrogen_bonds': DreidingHydrogenBonds,
     'charmm_coulomb': CharmmCoulomb,'charmm_implicit_dihedrals': CharmmImplicitDihedrals,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,

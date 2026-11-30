@@ -124,6 +124,16 @@ class LammpsData:
                     reference=_floats(tokens[:1])[0]
                     result.append((label,reference*pi/180 if kind=='Angles' else reference,tokens[1]))
                 continue
+            if style in ('spica','sdk') and kind=='Angles':
+                raw=row[1:]
+                if len(raw) not in (2,3,5):raise ValueError('SPICA angles require strength, target and optional repulsive scale or legacy parameters')
+                k,target=_floats(raw[:2]);scale=1.
+                if len(raw)==3:scale=_floats(raw[2:])[0]
+                elif len(raw)==5:
+                    from .spica import POWERS
+                    if raw[2] not in POWERS:raise ValueError('unknown legacy SPICA LJ kind')
+                    epsilon,_=_floats(raw[3:]);scale=1. if epsilon>0 else 0.
+                result.append((label,k,target*pi/180,scale));continue
             values = _floats(row[1:])
             if style in ('class2','class2xe','class2/p6'):
                 if (style=='class2xe' and kind not in ('Angles','Dihedrals')) or (style=='class2/p6' and kind!='Angles'):
@@ -147,6 +157,9 @@ class LammpsData:
                 result.append((label,k,int(n),phase*pi/180,weight))
             elif style == 'opls' and kind == 'Dihedrals' and len(values) == 4:
                 result.append((label,tuple((k/2,n,0. if n%2 else pi) for n,k in enumerate(values,1))))
+            elif style=='cross' and kind=='Angles':
+                if len(values)!=6:raise ValueError('cross angles require three couplings, two lengths and an equilibrium angle')
+                result.append((label,*values[:5],values[5]*pi/180))
             elif style in ('quartic','mm3','fourier/simple') and kind=='Angles':
                 count={'quartic':4,'mm3':2,'fourier/simple':3}[style]
                 if len(values)!=count:raise ValueError('invalid '+style+' angle coefficient count')

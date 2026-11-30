@@ -123,6 +123,8 @@ def _resolve_system(data,directory):
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles','gaussian_angles':'Angles',
                'meltable_wormlike_angles':'Angles',
                'quartic_angles':'Angles','mm3_angles':'Angles','simple_fourier_angles':'Angles',
+               'cross_angles':'Angles',
+               'spica_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
                'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
@@ -214,7 +216,7 @@ def _resolve_system(data,directory):
             field = 'waters' if style=='tip4p_charges' else 'crossterms' if kind=='CMAP' else kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
-            angle_styles = {'quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
+            angle_styles = {'spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
                             'meltable_wormlike_angles':'mwlc','gaussian_angles':'gaussian','cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
                             'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
@@ -234,7 +236,7 @@ def _resolve_system(data,directory):
                 if not typed or 'coefficients' in params:
                     raise ValueError('LAMMPS coefficient conversion requires a typed potential without explicit coefficients')
                 coefficient_style = params.pop('lammps_coefficients')
-                if style in angle_styles and coefficient_style != angle_styles[style]:
+                if style in angle_styles and coefficient_style != angle_styles[style] and not (style=='spica_angles' and coefficient_style=='sdk'):
                     raise ValueError('imported angle coefficient style must match the selected potential')
                 if style in improper_styles and coefficient_style!=improper_styles[style]:
                     raise ValueError('imported improper coefficient style must match the selected potential')
@@ -331,7 +333,7 @@ def _parse(data):
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
         'gaussian_pair','gaussian_barrier','gaussian_mixture','expanded_lj','expanded_lj_mixture',
         'sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture','cosine_squared_pair','cosine_squared_mixture',
-        'dreiding_hydrogen_bonds','charmm_coulomb','smooth_lj','smooth_lj_mixture'))
+        'dreiding_hydrogen_bonds','charmm_coulomb','smooth_lj','smooth_lj_mixture','spica_pairs'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -364,6 +366,7 @@ def _parse(data):
                 continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue
+            if (name=='spica_angles' and field=='pairs') or (name=='spica_pairs' and field=='coefficients'):continue
             if (name=='cosine_squared_pair' and field=='wca') or (name=='cosine_squared_mixture' and field=='coefficients'):
                 continue
             if name=='charmm_coulomb' and field=='implicit':continue
