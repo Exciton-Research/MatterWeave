@@ -175,6 +175,10 @@ def _resolve_system(data,directory):
             if params.pop('lammps_coefficients')!='lj/expand/sphere':
                 raise ValueError('sphere-expanded LJ import requires lj/expand/sphere')
             params['coefficients']=imported.pair_coefficients('lj/expand/sphere',params.pop('cutoff',None))
+        if style=='smooth_lj_mixture' and 'lammps_coefficients' in params:
+            if 'coefficients' in params or params.pop('lammps_coefficients')!='lj/smooth':
+                raise ValueError('smooth LJ import requires lj/smooth without explicit coefficients')
+            params['coefficients']=imported.pair_coefficients('lj/smooth',params.pop('cutoff',None),inner=params.pop('inner',None))
         if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid','mie_mixture','zbl_mixture','cubic_lj_mixture','cosine_squared_mixture') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
@@ -320,7 +324,7 @@ def _parse(data):
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
         'gaussian_pair','gaussian_barrier','gaussian_mixture','expanded_lj','expanded_lj_mixture',
         'sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture','cosine_squared_pair','cosine_squared_mixture',
-        'dreiding_hydrogen_bonds','charmm_coulomb'))
+        'dreiding_hydrogen_bonds','charmm_coulomb','smooth_lj','smooth_lj_mixture'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "system": {"format": "lammps_data", "file": "smooth-lj.data"},
+  "potentials": {
+    "smooth_lj_mixture": {
+      "lammps_coefficients": "lj/smooth",
+      "mix": "sixthpower",
+      "cutoff_mode": "energy_shift"
+    }
+  },
+  "dt": 0.0005,
+  "steps": 20,
+  "npt": {"temperature": 0.1, "pressure": 0.001, "tdamp": 0.3, "pdamp": 1.0}
+}

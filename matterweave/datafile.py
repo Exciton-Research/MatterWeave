@@ -241,10 +241,12 @@ class LammpsData:
                 result[name] = tuple(rows)
         return result
 
-    def pair_coefficients(self,style,cutoff=None):
+    def pair_coefficients(self,style,cutoff=None,*,inner=None):
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
+        if inner is not None and style!='lj/smooth':
+            raise ValueError('an inner cutoff applies only to smooth LJ coefficient import')
         if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
-                'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','cosine/squared',
+                'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','lj/smooth','cosine/squared',
                 'lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
             raise ValueError('unsupported source pair coefficient style')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
@@ -262,6 +264,13 @@ class LammpsData:
                     raise ValueError('supply a positive cosine-squared cutoff for coefficient import')
                 result.append((*(labels*2 if diagonal else labels),*values[:2],radius,wca));continue
             values = _floats(row[offset:])
+            if style=='lj/smooth':
+                if len(values) not in (2,4):
+                    raise ValueError('smooth LJ coefficients require epsilon, sigma and optional inner/outer cutoffs')
+                lower,upper = values[2:] if len(values)==4 else (inner,cutoff)
+                if any(v is None or isinstance(v,bool) or not isfinite(v) or v<=0 for v in (lower,upper)) or lower>upper:
+                    raise ValueError('supply positive ordered inner/outer cutoffs for smooth LJ import')
+                result.append((*(labels*2 if diagonal else labels),*values[:2],lower,upper));continue
             if style=='lj/cubic':
                 if len(values)!=2 or cutoff is not None:raise ValueError('cubic LJ coefficients require epsilon and sigma with no independent cutoff')
                 result.append((*(labels*2 if diagonal else labels),*values));continue
