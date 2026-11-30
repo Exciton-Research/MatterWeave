@@ -4,11 +4,10 @@ from dataclasses import asdict,dataclass
 from fractions import Fraction
 from math import fsum,isfinite
 from numbers import Integral
-from sys import float_info
 
 from .chunk_kinetics import _partition
 from .core import vector
-from .finite_kinetics import _ratio
+from .mass_means import mass_mean as _weighted
 from .interactions import _number
 from .mass_rotation import _product
 from .structure import _positive_integer
@@ -22,21 +21,6 @@ def _sum(values):
         except OverflowError as exc:raise ValueError('chunk correlation moment is not representable') from exc
     if not isfinite(result):raise ValueError('chunk correlation moment is not finite')
     return result
-
-
-def _weighted(rows,masses):
-    scale=max(masses);total=fsum(m/scale for m in masses)
-    # Form each dimensional weighted term before rounding an extreme
-    # dimensionless mass ratio to zero.
-    result=[]
-    for k in range(3):
-        values=tuple(row[k] for row in rows)
-        if all(v==values[0] for v in values):result.append(values[0]);continue
-        terms=tuple(_ratio((m,v),(scale,total)) for m,v in zip(masses,values))
-        if any(v and abs(term)<float_info.min for v,term in zip(values,terms)):
-            numerator=sum((Fraction(m)*Fraction(v) for m,v in zip(masses,values)),Fraction(0));denominator=sum((Fraction(m) for m in masses),Fraction(0));result.append(float(numerator/denominator))
-        else:result.append(_sum(terms))
-    return tuple(result)
 
 
 @dataclass(frozen=True)
@@ -120,7 +104,7 @@ def chunk_reference(state,assignments,*,chunks=None,ids=None,max_atoms=1000000,m
     for label in chunk_labels:
         indices=tuple(sorted(members[label],key=lambda i:state.ids[i]));owners=tuple(state.ids[i] for i in indices);masses=tuple(state.masses[i] for i in indices)
         if not indices:entries.append(ChunkReferenceEntry(label,(),(),zero,zero,zero));continue
-        anchor=state.positions[indices[0]];offsets=tuple(tuple(v-a for v,a in zip(state.positions[i],anchor)) for i in indices)
+        anchor=state.positions[max(indices,key=lambda i:state.masses[i])];offsets=tuple(tuple(v-a for v,a in zip(state.positions[i],anchor)) for i in indices)
         if any(not isfinite(v) for row in offsets for v in row):anchor=zero;offsets=tuple(state.positions[i] for i in indices)
         offset=_weighted(offsets,masses);velocity=_weighted(tuple(state.velocities[i] for i in indices),masses);entries.append(ChunkReferenceEntry(label,owners,masses,anchor,offset,velocity))
     return ChunkReference(state.step,tuple(entries))

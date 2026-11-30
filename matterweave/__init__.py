@@ -366,6 +366,8 @@ from .chunk_kinetics import ChunkTemperature,ChunkKinetics,chunk_kinetics
 from .chunk_mechanics import ChunkMechanicalState,ChunkMechanics,chunk_mechanics
 from .chunk_correlations import ChunkReferenceEntry,ChunkReference,ChunkCorrelations,chunk_reference,chunk_correlations
 from .chunk_values import ChunkReduction,chunk_reduce,spread_chunk_values
+from .chunk_dipoles import ChunkDipoleMoment,ChunkDipoles,chunk_dipoles
+__all__ += ["ChunkDipoleMoment","ChunkDipoles","chunk_dipoles"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
