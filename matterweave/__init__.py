@@ -413,3 +413,6 @@ __all__ += ["ThermalSwap","thermal_swap"]
 
 from .momentum_swap import MomentumSwap,momentum_swap
 __all__ += ["MomentumSwap","momentum_swap"]
+
+from .particle_heat import ParticleHeatExchange,particle_heat_exchange,particle_heat_rate_exchange
+__all__ += ["ParticleHeatExchange","particle_heat_exchange","particle_heat_rate_exchange"]
