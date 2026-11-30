@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "positions": [[5, 5, 5], [6.9, 5.2, 5.1]],
+  "velocities": [[0.01, -0.02, 0.03], [-0.02, 0.01, 0.01]],
+  "types": [1, 2],
+  "masses": [1, 2],
+  "charges": [2.2, -2.1],
+  "charge_velocities": [0.02, -0.02],
+  "box": [26, 26, 26],
+  "potentials": [{"style": "charge_dynamics", "mass_by_type": [[1, 0.3], [2, 0.7]],
+    "model": {"style": "ctip", "cutoff": 8, "total_charge": 0.1,
+      "coefficients": [[1, -5.84, 14.15739, 0.54929, 0, 2, 100],
+                       [2, 0, 15.655862, 1.428571, -2, 0, 100]]}}],
+  "dt": 0.0005,
+  "steps": 160
+}

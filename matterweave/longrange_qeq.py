@@ -30,6 +30,7 @@ class LongRangeQEq:
     particles: tuple = None
     special_bonds: SpecialBonds = None
     _cache: object = field(default=None,init=False,repr=False,compare=False)
+    _phase_cache: object = field(default=None,init=False,repr=False,compare=False)
     equilibrates_charges = True
     uses_charges = True
 
@@ -57,6 +58,11 @@ class LongRangeQEq:
         if type(model) is PeriodicImages:
             return replace(model,pair=replace(model.pair,special_bonds=self.special_bonds))
         return replace(model,special_bonds=self.special_bonds)
+
+    @property
+    def cutoff(self):
+        model = self.electrostatics
+        return (model.pair if type(model) is PeriodicImages else model).cutoff
 
     validate_companions = ChargeEquilibration.validate_companions
 
@@ -164,6 +170,33 @@ class LongRangeQEq:
 
     def equilibrate(self,state):
         return self.solve(state).charges
+
+    def charge_gradient(self,state):
+        lookup = {row[0]:row[1:] for row in self.coefficients}
+        try:
+            rows = tuple(lookup[t] for t in state.types)
+        except KeyError as exc:
+            raise ValueError('long-range QEq is missing a particle type') from exc
+        kernel = self._kernel()
+        inner = kernel.pair if type(kernel) is PeriodicImages else kernel
+        _ewald_state(_ewald_geometry(state,inner.slab_factor),inner.neutralizing_background)
+        polar = type(inner) in (DipoleEwald,DipolePPPM)
+        key = (state.ids,state.types,state.positions,state.cell)+((state.quaternions,state.semiaxes) if polar else ())
+        cached = self._phase_cache
+        if cached is None or cached[0] != key:
+            # Keep this cache separate from the equilibrium solver: a
+            # physical finite-inertia phase need not certify a minimum,
+            # and must not bypass the solver's later stability check.
+            response = DipoleChargeResponse(state,kernel) if polar else ChargeResponse(state,kernel)
+            cached = key,response
+            object.__setattr__(self,'_phase_cache',cached)
+        response = cached[1]
+        values = response(state.charges)
+        result = tuple(chi+eta*q+v+(response.linear[i] if response.linear is not None else 0.)
+            for i,((chi,eta),q,v) in enumerate(zip(rows,state.charges,values)))
+        if not all(map(isfinite,result)):
+            raise ValueError('long-range charge gradient exceeds the finite range')
+        return result
 
     def evaluate_equilibrated(self,state,*,virial=False):
         lookup = {row[0]:row[1:] for row in self.coefficients}

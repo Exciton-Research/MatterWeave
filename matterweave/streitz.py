@@ -249,6 +249,18 @@ class StreitzMintmire:
     def equilibrate(self,state):
         return self.solve(state).charges
 
+    def charge_gradient(self,state):
+        rows,_,pairs,_ = self._system(state)
+        q = state.charges
+        gradient = [chi+eta*x for (chi,eta),x in zip(rows,q)]
+        for i,j,_,value,_ in pairs:
+            gradient[i] += value*q[j]
+            gradient[j] += value*q[i]
+        result = tuple(self.energy_scale*x for x in gradient)
+        if not all(map(isfinite,result)):
+            raise ValueError('Slater charge gradient exceeds the finite range')
+        return result
+
     def evaluate_equilibrated(self,state,*,virial=False):
         rows,_,pairs,details = self._system(state)
         q = state.charges

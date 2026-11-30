@@ -7,10 +7,14 @@ from .comb import COMB
 from .core import particle_type
 from .induced_dipoles import _state
 from .interactions import _number
+from .longrange_qeq import LongRangeQEq
+from .overlap_qeq import QTPIE,RelativeQEq
 from .polarizable_qeq import PolarizableQEq
 from .qeq import ChargeEquilibration
 from .reactive_polarization import ReactivePolarization
 from .reaxff import ReaxFF
+from .streitz import StreitzMintmire,SlaterQEq
+from .ctip import CTIP
 
 
 def charge_propagator(potentials,state=None):
@@ -41,8 +45,9 @@ class ChargeDynamics:
     dynamics_only=True
 
     def __post_init__(self):
-        if type(self.model) not in (ChargeEquilibration,COMB,ReaxFF,PolarizableQEq,ReactivePolarization):
-            raise ValueError('charge dynamics requires QEq, COMB, ReaxFF or a supported joint polarization energy')
+        if type(self.model) not in (ChargeEquilibration,LongRangeQEq,QTPIE,RelativeQEq,StreitzMintmire,
+                SlaterQEq,CTIP,COMB,ReaxFF,PolarizableQEq,ReactivePolarization):
+            raise ValueError('charge dynamics requires a supported complete native charge energy')
         if type(self.model) is ReaxFF and self.model.charge_method=='acks2':
             raise ValueError('charge dynamics does not yet propagate ACKS2 kinetic-component constraints')
         _number(self.mass,'fictitious charge mass',positive=True)

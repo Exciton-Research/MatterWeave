@@ -173,6 +173,18 @@ class QTPIE:
     def effective_electronegativities(self,state):
         return self._system(state)[3].effective
 
+    def charge_gradient(self,state):
+        rows,_,pairs,_ = self._system(state)
+        q = state.charges
+        gradient = [row[0]+row[1]*x for row,x in zip(rows,q)]
+        for i,j,_,value,_ in pairs:
+            gradient[i] += value*q[j]
+            gradient[j] += value*q[i]
+        result = tuple(self.energy_scale*x for x in gradient)
+        if not all(map(isfinite,result)):
+            raise ValueError('overlap charge gradient exceeds the finite range')
+        return result
+
     def evaluate_equilibrated(self,state,*,virial=False):
         rows,_,pairs,overlap = self._system(state)
         result = overlap.contribution(state.charges,virial=virial,energy_scale=self.energy_scale)

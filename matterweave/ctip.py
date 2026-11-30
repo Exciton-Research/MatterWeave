@@ -219,6 +219,18 @@ class CTIP:
     def equilibrate(self,state):
         return self.solve(state).charges
 
+    def charge_gradient(self,state):
+        atomic,rows,_,pairs = self._system(state)
+        q = state.charges
+        gradient = [chi+eta*x+penalty(x,*a[3:])[1] for (chi,eta),a,x in zip(rows,atomic,q)]
+        for i,j,_,value,_ in pairs:
+            gradient[i] += value*q[j]
+            gradient[j] += value*q[i]
+        result = tuple(self.energy_scale*x for x in gradient)
+        if not all(map(isfinite,result)):
+            raise ValueError('CTIP charge gradient exceeds the finite range')
+        return result
+
     def validate_companions(self,potentials):
         if any(p is not self and getattr(p,'uses_charges',False) for p in potentials):
             raise ValueError('CTIP includes its complete charge energy; remove other charge-dependent models')
