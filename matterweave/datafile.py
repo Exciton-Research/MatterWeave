@@ -299,7 +299,7 @@ class LammpsData:
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
         if inner is not None and style not in ('lj/smooth','lj/mdf','lennard/mdf','buck/mdf'):
             raise ValueError('an inner cutoff applies only to smooth LJ or MDF coefficient import')
-        if style not in ('lj/mdf','lennard/mdf','buck/mdf','lj/switch3/coulgauss/long','mm3/switch3/coulgauss/long','buck6d/coul/gauss/dsf','buck6d/coul/gauss/long','lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
+        if style not in ('bondval','bondval/vec','lj/mdf','lennard/mdf','buck/mdf','lj/switch3/coulgauss/long','mm3/switch3/coulgauss/long','buck6d/coul/gauss/dsf','buck6d/coul/gauss/long','lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
                 'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','lj/smooth','cosine/squared',
                 'lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
             raise ValueError('unsupported source pair coefficient style')
@@ -318,6 +318,11 @@ class LammpsData:
                     raise ValueError('supply a positive cosine-squared cutoff for coefficient import')
                 result.append((*(labels*2 if diagonal else labels),*values[:2],radius,wca));continue
             values = _floats(row[offset:])
+            if style in ('bondval','bondval/vec'):
+                if len(values) not in (4,5):raise ValueError('bond-valence coefficients require r0, alpha, penalty, target and optional cutoff')
+                radius=values[4] if len(values)==5 else cutoff
+                if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:raise ValueError('supply a positive bond-valence cutoff')
+                result.append((*(labels*2 if diagonal else labels),*values[:4],radius));continue
             if style in ('lj/mdf','lennard/mdf','buck/mdf'):
                 count=3 if style=='buck/mdf' else 2
                 if len(values) not in (count,count+2):raise ValueError('MDF coefficients require model parameters and optional inner/outer cutoffs')

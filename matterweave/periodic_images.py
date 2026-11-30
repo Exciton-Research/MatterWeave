@@ -13,6 +13,7 @@ from .slater_coulomb import SlaterCoulomb
 from .gromacs import GromacsLennardJones,GromacsCoulomb
 from .coulomb_exclusions import CoulombExclusions
 from .e3b import E3B
+from .bond_valence import BondValence,BondValenceVector
 from .relres import RelResLennardJones,RelResPairs
 from .slater_ewald import SlaterEwald
 from .mdf_pairs import MDFPairs
@@ -48,7 +49,7 @@ from .adp import ADP
 from .neural_network import NeuralNetworkPotential
 
 
-IMAGE_PAIR_TYPES = (E3B,CoulombExclusions,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,RelResPairs,SlaterEwald,SlaterCoulomb,MOMB,MDFPairs,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
+IMAGE_PAIR_TYPES = (BondValence,BondValenceVector,E3B,CoulombExclusions,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,RelResPairs,SlaterEwald,SlaterCoulomb,MOMB,MDFPairs,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
                     BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce,Mie,MieMixture,
@@ -105,6 +106,8 @@ class PeriodicImages(_VirialPotential):
         if self.image_special_bonds is not None:
             if type(self.pair) is E3B:
                 raise ValueError('E3B water corrections do not use molecular exclusion weights')
+            if type(self.pair) in (BondValence,BondValenceVector):
+                raise ValueError('bond-valence corrections do not use molecular exclusion weights')
             if type(self.pair) in (EAM,ADP,NeuralNetworkPotential):
                 raise ValueError('metal and neural image sums do not support molecular exclusions')
             if not isinstance(self.image_special_bonds,ImageSpecialBonds):

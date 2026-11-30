@@ -156,6 +156,10 @@ def _resolve_system(data,directory):
             raise ValueError('each potential must be an object')
         params = dict(entry)
         style = params.get('style')
+        if style in ('bond_valence','bond_valence_vector') and 'lammps_coefficients' in params:
+            expected='bondval' if style=='bond_valence' else 'bondval/vec'
+            if params.pop('lammps_coefficients')!=expected or 'coefficients' in params:raise ValueError('choose matching bond-valence source coefficients or explicit rows')
+            params['coefficients']=imported.pair_coefficients(expected,params.get('cutoff'))
         if style=='relres_pairs' and 'lammps_coefficients' in params:
             if params.pop('lammps_coefficients')!='lj/relres' or 'coefficients' in params:raise ValueError('choose RelRes source coefficients or explicit rows')
             params['coefficients']=imported.relres_coefficients(*(params.get(name) for name in ('fine_inner','fine_outer','coarse_inner','cutoff')))
@@ -402,7 +406,7 @@ def _parse(data):
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(InitialLengthBonds.from_state(state,**arguments))
         for field, value in params.items():
-            if name=='e3b' and field=='images':continue
+            if name in ('e3b','bond_valence','bond_valence_vector') and field=='images':continue
             if name in ('expression_bonds','expression_angles','expression_dihedrals') and field in ('coefficients','auto_offset'):
                 continue
             if ((name in ('comb','comb3') and field in ('coulomb_mode','reduced_elements')) or

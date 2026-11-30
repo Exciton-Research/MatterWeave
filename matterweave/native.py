@@ -116,6 +116,7 @@ from .slater_coulomb import SlaterCoulomb
 from .gromacs import GromacsLennardJones,GromacsCoulomb
 from .coulomb_exclusions import CoulombExclusions
 from .e3b import E3B
+from .bond_valence import BondValence,BondValenceVector
 from .relres import RelResLennardJones,RelResPairs
 from .slater_ewald import SlaterEwald
 from .mdf_pairs import MDFPairs
@@ -237,6 +238,7 @@ STYLES = {
     'dielectric_correction': DielectricCorrection,
     'coulomb_exclusions': CoulombExclusions,
     'e3b': E3B,
+    'bond_valence': BondValence,'bond_valence_vector': BondValenceVector,
     'gromacs_lj': GromacsLennardJones,'gromacs_coulomb': GromacsCoulomb,
     'relres_lj': RelResLennardJones,'relres_pairs': RelResPairs,
     'slater_ewald': SlaterEwald,
