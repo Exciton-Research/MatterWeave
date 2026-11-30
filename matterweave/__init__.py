@@ -290,3 +290,6 @@ __all__ += ['NMPair','SplitNMPair']
 
 from .structure import coordination_numbers,centrosymmetry,radial_distribution,RadialDistribution
 __all__ += ['coordination_numbers','centrosymmetry','radial_distribution','RadialDistribution']
+
+from .orientation import BondOrientationalOrder,bond_orientational_order,orientational_coordination
+__all__ += ['BondOrientationalOrder','bond_orientational_order','orientational_coordination']
