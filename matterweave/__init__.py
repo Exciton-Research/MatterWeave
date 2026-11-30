@@ -555,3 +555,6 @@ __all__ += ['FlowTemperatureControl']
 
 from .group_pull import GroupPull,GroupPullResponse
 __all__ += ["GroupPull","GroupPullResponse"]
+
+from .softcore_lj import SoftCoreLennardJones
+__all__ += ["SoftCoreLennardJones"]

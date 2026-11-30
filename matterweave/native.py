@@ -10,6 +10,8 @@ from .reciprocal_dipoles import ReciprocalDipoleEwald,ReciprocalDipolePPPM
 
 from .reciprocal_only import ReciprocalEwald,ReciprocalPPPM
 
+from .softcore_lj import SoftCoreLennardJones
+
 from .zero_pair import ZeroPair
 
 from .zero_bonded import ZeroBonds,ZeroAngles,ZeroDihedrals,ZeroImpropers
@@ -311,6 +313,7 @@ STYLES = {
     'particle_springs': ParticleSprings,
     'group_spring': GroupSpring,
     'group_pull': GroupPull,
+    'softcore_lj': SoftCoreLennardJones,
     'attraction_field': AttractionField,
     'cosine_acceleration': CosineAcceleration,
     'intrinsic_torque': IntrinsicTorque,
