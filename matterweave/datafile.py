@@ -397,9 +397,14 @@ class LammpsData:
             result.append((*(labels*2 if diagonal else labels),epsilon,sigma,radius))
         return tuple(result)
 
-    def radial_pairs(self,style,cutoff=None,*,cutoff_mode=None,kappa=None,dielectric=None):
+    def radial_pairs(self,style,cutoff=None,*,cutoff_mode=None,kappa=None,dielectric=None,mixing=None):
         """Explicit source radial coefficient rows as native mixture children."""
-        names={'beck':('beck',('amplitude','dispersion','core','alpha','beta')),
+        names={'born/gauss':('born_gaussian',('amplitude','alpha','attraction','beta','center')),
+            'pedone':('pedone',('depth','alpha','length','repulsion')),
+            'ufm':('uhlenbeck_ford',('epsilon','sigma')),
+            'harmonic/cut':('harmonic_repulsion',('stiffness',)),
+            'coul/diel':('dielectric_correction',('bulk','center','width')),
+            'beck':('beck',('amplitude','dispersion','core','alpha','beta')),
             'lj/pirani':('pirani',('alpha','beta','gamma','length','epsilon')),
             'wf/cut':('wang_frenkel',('epsilon','sigma','nu','mu')),
             'morse':('morse',('depth','alpha','length')),
@@ -425,11 +430,13 @@ class LammpsData:
             raise ValueError('kappa is only used by imported Yukawa pairs')
         if dielectric is not None:
             from .interactions import _number
-            if style!='lepton/coul':raise ValueError('dielectric is only used by imported charge expressions')
+            if style not in ('lepton/coul','coul/diel'):raise ValueError('dielectric is only used by imported charge expressions or dielectric corrections')
             _number(dielectric,'imported charge-expression dielectric',positive=True)
         diagonal,pairs=self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal)==bool(pairs):
             raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
+        if mixing is not None and style not in ('ufm','harmonic/cut'):
+            raise ValueError('radial import mixing applies only to Uhlenbeck-Ford and harmonic repulsion')
         native,fields=names[style]
         result=[]
         for row in diagonal or pairs:
@@ -452,10 +459,17 @@ class LammpsData:
             if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:
                 raise ValueError('supply a positive cutoff for radial pair import')
             spec=dict(zip(fields,values[:len(fields)]),style=native,cutoff=radius,cutoff_mode=cutoff_mode)
+            if style=='coul/diel' and dielectric is not None:spec['dielectric']=dielectric
             if style=='wf/cut':
                 spec['nu']=_integer(row[offset+2]);spec['mu']=_integer(row[offset+3])
             if style=='yukawa':spec['kappa']=kappa
             result.append((*(labels*2 if diagonal else labels),spec))
+        if style in ('ufm','harmonic/cut'):
+            from .fluid_radial import UhlenbeckFord,HarmonicRepulsion
+            cls=UhlenbeckFord if style=='ufm' else HarmonicRepulsion
+            rows=tuple((a,b,*(spec[field] for field in fields),spec['cutoff']) for a,b,spec in result)
+            from .native import potential_spec
+            return tuple((a,b,potential_spec(child)) for a,b,child in cls.mixture(rows,mixing=mixing or 'geometric',cutoff_mode=cutoff_mode).pairs)
         return tuple(result)
 
     def gayberne_parameters(self,cutoff=None):

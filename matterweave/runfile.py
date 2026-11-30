@@ -164,7 +164,7 @@ def _resolve_system(data,directory):
             if 'pairs' in params:
                 raise ValueError('choose imported or explicit radial pair models')
             params['pairs']=imported.radial_pairs(params.pop('lammps_coefficients'),params.pop('cutoff',None),
-                cutoff_mode=params.pop('cutoff_mode',None),kappa=params.pop('kappa',None),dielectric=params.pop('dielectric',None))
+                cutoff_mode=params.pop('cutoff_mode',None),kappa=params.pop('kappa',None),dielectric=params.pop('dielectric',None),mixing=params.pop('mixing',None))
         if style=='gaussian_mixture' and 'lammps_coefficients' in params:
             if 'coefficients' in params:raise ValueError('choose imported or explicit Gaussian coefficients')
             source_style=params.pop('lammps_coefficients')
@@ -350,7 +350,7 @@ def _parse(data):
            or entry['style'] not in STYLES for entry in entries):
         raise ValueError('expected parameters for a supported potential')
     special = None
-    pair_styles = {'beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+    pair_styles = {'born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',

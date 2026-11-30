@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "system": {
+    "file": "harmonic-repulsion.data"
+  },
+  "potentials": {
+    "radial_mixture": {
+      "lammps_coefficients": "harmonic/cut",
+      "mixing": "arithmetic"
+    }
+  },
+  "dt": 0.0001,
+  "steps": 20
+}
