@@ -104,6 +104,7 @@ def _resolve_system(data,directory):
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
+               'expanded_fene_bonds':'Bonds',
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
@@ -152,7 +153,7 @@ def _resolve_system(data,directory):
                 raise ValueError('choose system topology or explicit particle rows')
             angle_styles = {'cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier'}
-            typed = style.startswith(('typed_','class2_')) or style in ('charmm_dihedrals','urey_bradley_angles') or style in angle_styles
+            typed = style.startswith(('typed_','class2_')) or style in ('charmm_dihedrals','urey_bradley_angles','expanded_fene_bonds') or style in angle_styles
             params[field] = rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
@@ -160,6 +161,8 @@ def _resolve_system(data,directory):
                 coefficient_style = params.pop('lammps_coefficients')
                 if style in angle_styles and coefficient_style != angle_styles[style]:
                     raise ValueError('imported angle coefficient style must match the selected potential')
+                if style == 'expanded_fene_bonds' and coefficient_style != 'fene/expand':
+                    raise ValueError('expanded FENE import requires fene/expand coefficients')
                 if style.startswith('class2_'):
                     if coefficient_style != 'class2':
                         raise ValueError('Class II potentials require class2 coefficient import')
@@ -253,7 +256,7 @@ def _parse(data):
         for entry in entries:
             if entry['style'] in ('bonds', 'fene_bonds', 'morse_bonds'):
                 edges.extend(entry.get('bonds', []))
-            elif entry['style'] in ('typed_bonds','class2_bonds'):
+            elif entry['style'] in ('typed_bonds','class2_bonds','expanded_fene_bonds'):
                 edges.extend(row[:-1] for row in entry.get('bonds', []))
         arguments = (edges,spec.get('lj',(1.,1.,1.)),spec.get('coul',(1.,1.,1.)))
         special = (DrudeSpecialBonds(*arguments,pairs=spec['pairs']) if 'pairs' in spec else SpecialBonds(*arguments))

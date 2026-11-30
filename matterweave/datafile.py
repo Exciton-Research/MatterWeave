@@ -108,6 +108,8 @@ class LammpsData:
                 result.append((label,values[0],values[1]*pi/180))
             elif style == 'fourier' and kind == 'Angles' and len(values) == 4:
                 result.append((label,*values))
+            elif style == 'fene/expand' and kind == 'Bonds' and len(values) == 5:
+                result.append((label,*values))
             elif style == 'harmonic' and kind == 'Dihedrals' and len(values) == 3:
                 k,sign,n = values
                 if sign not in (-1.,1.) or n != int(n):

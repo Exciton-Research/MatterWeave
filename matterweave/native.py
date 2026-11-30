@@ -55,6 +55,7 @@ from .drude import TholeCorrection
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
+from .expanded_fene import ExpandedFENEBonds
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -105,6 +106,7 @@ STYLES = {
     'morse_bonds': MorseBonds, 'cosine_angles': CosineAngles,
     'cosine_squared_angles': CosineSquaredAngles, 'cosine_delta_angles': CosineDeltaAngles,
     'fourier_angles': FourierAngles,
+    'expanded_fene_bonds': ExpandedFENEBonds,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
@@ -319,7 +321,7 @@ def validate_topology(potential, count):
     typed = isinstance(potential, (TypedBonds, TypedAngles, TypedDihedrals,
                                   CharmmDihedrals,TypedImpropers,UreyBradleyAngles,
                                   Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,
-                                  CosineSquaredAngles,CosineDeltaAngles,FourierAngles))
+                                  CosineSquaredAngles,CosineDeltaAngles,FourierAngles,ExpandedFENEBonds))
     for name in ('bonds', 'angles', 'dihedrals', 'impropers'):
         for group in getattr(potential, name, ()):
             ids = group[:-1] if typed else group

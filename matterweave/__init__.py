@@ -35,6 +35,7 @@ from .datafile import LammpsData,read_lammps_data
 from .coordinate_files import CoordinateData,read_pdb,read_xyz
 from .extended_xyz import ExtendedXYZData,iter_extxyz,read_extxyz
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
+from .expanded_fene import ExpandedFENEBonds
 from .dumpfile import read_lammps_dump,iter_lammps_dump
 from .resquared import RESquared
 from .neural_network import NeuralNetworkPotential
@@ -121,6 +122,7 @@ __all__ += ['LammpsData','read_lammps_data']
 __all__ += ['CoordinateData','read_pdb','read_xyz']
 __all__ += ['ExtendedXYZData','iter_extxyz','read_extxyz']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
+__all__ += ['ExpandedFENEBonds']
 __all__ += ['read_lammps_dump','iter_lammps_dump']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']
