@@ -203,7 +203,7 @@ class LammpsData:
         return result
 
     def pair_coefficients(self,style,cutoff=None):
-        """Import explicit LJ, CHARMM, Class II or colloid diagonal/PairIJ rows."""
+        """Import LJ, CHARMM, Class II, colloid or Mie diagonal/PairIJ rows."""
         if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut'):
             raise ValueError('pair coefficient import supports lj/cut, lj/charmm, lj/class2, colloid, yukawa/colloid or mie/cut')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())

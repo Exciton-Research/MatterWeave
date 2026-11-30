@@ -144,11 +144,12 @@ def _ewald_finish(state, alpha, dielectric, qsum, special, energy, forces, tally
 
 @dataclass(frozen=True)
 class Coulomb(_VirialPotential):
-    """Cut Coulomb, Debye screening, or damped shifted-force electrostatics.
+    """Cut, Debye, damped shifted-force or conservative source-Wolf forces.
 
     Charges live on State/Frame. The Coulomb conversion constant is one;
     dielectric divides all energies, forces and virials. DSF includes its
-    charge-square self term, as does LAMMPS coul/dsf.
+    charge-square self term, as does LAMMPS coul/dsf. Wolf uses the
+    source's Wolf self energy and integrates its shifted pair force.
     """
     uses_charges = True
     cutoff: float = 2.5
@@ -163,8 +164,8 @@ class Coulomb(_VirialPotential):
         _number(self.dielectric, 'dielectric', positive=True)
         _number(self.kappa, 'kappa', nonnegative=True)
         _number(self.alpha, 'alpha', nonnegative=True)
-        if self.method not in ('cut', 'debye', 'dsf'):
-            raise ValueError('Coulomb method must be cut, debye, or dsf')
+        if self.method not in ('cut', 'debye', 'dsf', 'wolf'):
+            raise ValueError('Coulomb method must be cut, debye, dsf or wolf')
         if self.special_bonds is not None and not isinstance(self.special_bonds, SpecialBonds):
             raise ValueError('expected a SpecialBonds topology')
 
@@ -174,10 +175,11 @@ class Coulomb(_VirialPotential):
         if special:
             special._validate_ids(state.ids)
         a, rc = self.alpha, self.cutoff
-        if self.method == 'dsf':
+        if self.method in ('dsf','wolf'):
             edge = erfc(a*rc)/rc
             edge_force = edge/rc+2*a/sqrt(pi)*exp(-(a*rc)**2)/rc
-            energy = -(a/sqrt(pi)+.5*(edge+rc*edge_force))*fsum(q*q for q in state.charges)/self.dielectric
+            self_shift=edge+(rc*edge_force if self.method=='dsf' else 0.)
+            energy = -(a/sqrt(pi)+.5*self_shift)*fsum(q*q for q in state.charges)/self.dielectric
         for i, j, delta, squared in neighbor_pairs(state, rc):
             charge = state.charges[i]*state.charges[j]/self.dielectric
             if charge == 0:
@@ -186,7 +188,7 @@ class Coulomb(_VirialPotential):
             if r == 0:
                 raise ValueError('charged particles overlap')
             weight = _pair_weight(state,special,i,j,delta,coul=True)
-            if self.method == 'dsf':
+            if self.method in ('dsf','wolf'):
                 value = erfc(a*r)/r
                 force = value/r+2*a/sqrt(pi)*exp(-(a*r)**2)/r
                 energy += charge*(value-edge+(r-rc)*edge_force-(1-weight)/r)
