@@ -12,6 +12,7 @@ _UNARY = ('sqrt','exp','log','sin','cos','sec','csc','tan','cot','asin','acos','
           'sinh','cosh','tanh','erf','erfc','abs','delta','step','floor','ceil','expm1','log1p')
 _ARITY = dict.fromkeys(_UNARY,1)
 _ARITY.update(min=2,max=2,select=3)
+_PAIR_ARITY = dict(zbl=3)
 _BINARY = {ast.Add:'add',ast.Sub:'sub',ast.Mult:'mul',ast.Div:'div',ast.Pow:'pow'}
 
 
@@ -32,6 +33,19 @@ def _power(a,b,active_a,active_b):
 
 def _function(op,args,active):
     x,dx = args[0]
+    if op == 'zbl':
+        zi,dzi=args[0];zj,dzj=args[1];r,dr=args[2]
+        if zi<=0. or zj<=0. or r<=0.:
+            raise ValueError('zbl requires positive nuclear charges and distance')
+        if dzi or dzj:
+            raise ValueError('zbl nuclear charges must be independent of pair distance')
+        inverse=(zi**.23+zj**.23)/.46850
+        terms=tuple(c*math.exp(-d*inverse*r) for c,d in
+            ((.02817,.20162),(.28022,.40290),(.50986,.94229),(.18175,3.19980)))
+        value=zi*zj/r*sum(reversed(terms))
+        if not active:return value,0.
+        slope=sum(-d*t for d,t in zip((.20162,.40290,.94229,3.19980),terms))
+        return value,zi*zj/r*(inverse*slope-sum(terms)/r)*dr
     if op == 'min':
         return args[0] if x < args[1][0] else args[1]
     if op == 'max':
@@ -92,15 +106,16 @@ def _function(op,args,active):
 class RadialExpression:
     """Compile an acyclic scalar formula into a fixed arithmetic sequence."""
 
-    def __init__(self,expression,parameters=(),*,coordinate='r',inputs=()):
+    def __init__(self,expression,parameters=(),*,coordinate='r',inputs=(),pair_functions=False):
         if not isinstance(expression,str) or not expression.strip() or not expression.isascii():
             raise ValueError('expression must be a nonempty ASCII mathematical formula')
         if len(expression) > 32768:
             raise ValueError('expression exceeds 32768 characters')
-        constants = dict(pi=math.pi,e=math.e)
-        if not isinstance(coordinate,str) or not coordinate.isidentifier() or coordinate in _ARITY or coordinate in constants or coordinate == 'rc':
+        constants = dict(pi=math.pi,e=math.e);arity=dict(_ARITY)
+        if pair_functions:arity.update(_PAIR_ARITY)
+        if not isinstance(coordinate,str) or not coordinate.isidentifier() or coordinate in arity or coordinate in constants or coordinate == 'rc':
             raise ValueError('invalid expression coordinate name')
-        reserved = set(constants)|{coordinate,'rc'}|set(_ARITY)
+        reserved = set(constants)|{coordinate,'rc'}|set(arity)
         inputs=tuple(inputs)
         if (any(not isinstance(name,str) or not name.isidentifier() or not name.isascii() or name in reserved for name in inputs)
                 or len(set(inputs))!=len(inputs)):
@@ -170,8 +185,8 @@ class RadialExpression:
                 return append(_BINARY[type(node.op)],(compile_node(node.left),compile_node(node.right)))
             if isinstance(node,ast.UnaryOp) and isinstance(node.op,(ast.UAdd,ast.USub)):
                 return append('positive' if isinstance(node.op,ast.UAdd) else 'negative',(compile_node(node.operand),))
-            if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in _ARITY:
-                if node.keywords or len(node.args) != _ARITY[node.func.id]:
+            if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in arity:
+                if node.keywords or len(node.args) != arity[node.func.id]:
                     raise ValueError('wrong number of arguments for expression function '+node.func.id)
                 return append(node.func.id,tuple(compile_node(a) for a in node.args))
             raise ValueError('expression permits only numbers, arithmetic, names and listed functions')

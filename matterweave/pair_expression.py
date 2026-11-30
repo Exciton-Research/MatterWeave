@@ -24,7 +24,7 @@ class ExpressionPair(_RadialPair):
     _formula: object = field(init=False,repr=False,compare=False)
 
     def __post_init__(self):
-        self._validate();formula=RadialExpression(self.expression,self.parameters)
+        self._validate();formula=RadialExpression(self.expression,self.parameters,pair_functions=True)
         object.__setattr__(self,'parameters',formula.parameters)
         object.__setattr__(self,'_formula',formula)
 
@@ -48,7 +48,7 @@ class _ParticleExpressionPair(ExpressionPair):
     variable_inputs=True
 
     def __post_init__(self):
-        self._validate();formula=RadialExpression(self.expression,self.parameters,inputs=self.input_names)
+        self._validate();formula=RadialExpression(self.expression,self.parameters,inputs=self.input_names,pair_functions=True)
         object.__setattr__(self,'parameters',formula.parameters);object.__setattr__(self,'_formula',formula)
 
     def _particle_radial(self,state,i,j,r):
