@@ -19,8 +19,12 @@ def _side(side):
         raise ValueError('region side must be in or out')
 
 
+class _OutsideRegion(ValueError):
+    pass
+
+
 def _outside():
-    raise ValueError('particle is on or outside the allowed region surface')
+    raise _OutsideRegion('particle is on or outside the allowed region surface')
 
 
 def _direction(delta):

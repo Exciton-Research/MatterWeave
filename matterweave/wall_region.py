@@ -98,15 +98,16 @@ class RegionWall(_VirialPotential):
 
     def driving_derivative(self,state):
         """Explicit dU/dstep, equal to force dotted with wall velocity/step."""
-        from .region_motion import MovingRegion
-        if type(self.region) is not MovingRegion:
+        from .region_boolean import contact_events,has_motion
+        if not has_motion(self.region):
             return 0.
-        result = self.evaluate(state)
+        self.evaluate(state)
         terms = []
         cell = (Cell(tuple(map(float,state.cell.lengths)),tuple(map(float,state.cell.tilts)),state.cell.periodic)
                 if state.cell is not None else None)
-        for point,force in zip(state.positions,result.forces):
-            if not any(force):
+        selected=set(state.ids if self.particles is None else self.particles)
+        for i,(pid,point) in enumerate(zip(state.ids,state.positions)):
+            if pid not in selected:
                 continue
             point = tuple(map(float,point))
             if cell is not None and any(cell.periodic):
@@ -114,8 +115,11 @@ class RegionWall(_VirialPotential):
                 images = tuple(floor(x) if p else 0 for x,p in zip(fractional,cell.periodic))
                 if any(images):
                     point = cell.cartesian(tuple(x-i for x,i in zip(fractional,images)))
-            velocity = self.region.velocity_per_step(point,state.step)
-            terms.extend(f*v for f,v in zip(force,velocity))
+            for distance,normal,velocity in contact_events(self.region,point,step=state.step):
+                if distance>=self.wall.cutoff:continue
+                radius=state.radii[i] if type(self.wall) is PlanarWall and self.wall.method=='colloid' else None
+                radial=self.wall.energy_force(distance,radius=radius)[1]
+                if normal is not None:terms.extend(radial*n*v for n,v in zip(normal,velocity))
         try:
             value = fsum(terms)
         except ArithmeticError as exc:

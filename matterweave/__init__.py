@@ -25,6 +25,7 @@ from .regions import SphereRegion,PlaneRegion,BlockRegion,CylinderRegion
 from .regions import ConeRegion,PrismRegion,EllipsoidRegion
 from .regions import OpenRegion
 from .regions import MovingRegion
+from .regions import UnionRegion,IntersectionRegion,region_contains
 from .reflection import ReflectingWalls
 from .thermal_walls import ThermalWalls
 from .granular_sds import GranularSDS,GranularSDSPlane
@@ -117,6 +118,7 @@ __all__ += ['RegionWall','SphereRegion','PlaneRegion','BlockRegion','CylinderReg
 __all__ += ['ConeRegion','PrismRegion','EllipsoidRegion']
 __all__ += ['OpenRegion']
 __all__ += ['MovingRegion']
+__all__ += ['UnionRegion','IntersectionRegion','region_contains']
 __all__ += ['ReflectingWalls']
 __all__ += ['ThermalWalls']
 __all__ += ['GranularSDS','GranularSDSPlane']

@@ -45,7 +45,7 @@ class MovingRegion:
         if isinstance(self.region,dict):
             object.__setattr__(self,'region',region_from_spec(self.region))
         if type(self.region) not in tuple(REGIONS.values()) or type(self.region) is MovingRegion:
-            raise ValueError('moving regions need a supported primitive or open region without nested motion')
+            raise ValueError('moving regions need a supported region without a direct nested motion')
         object.__setattr__(self,'origin',_vector(self.origin,'rotation origin'))
         object.__setattr__(self,'axis',_vector(self.axis,'rotation axis'))
         scale = max(map(abs,self.axis))

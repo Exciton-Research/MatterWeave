@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "positions": [[4.2, 4.3, 4.1], [4.215, 4.315, 4.115]],
+  "velocities": [[0.03, -0.02, 0.01], [-0.02, 0.01, -0.03]],
+  "masses": [1, 1],
+  "box": [20, 20, 20],
+  "potentials": [{"style": "region_wall",
+    "region": {"shape": "intersect", "regions": [
+      {"shape": "moving", "region": {"shape": "plane", "origin": [3, 3, 3], "normal": [1, 0, 0]},
+        "displacement": ["0.0002*s", 0, 0]},
+      {"shape": "moving", "region": {"shape": "plane", "origin": [3, 3, 3], "normal": [0, 1, 0]},
+        "displacement": [0, "-0.0001*s", 0]}
+    ]},
+    "wall": {"style": "planar_wall", "method": "harmonic", "epsilon": 0.1, "cutoff": 1.8}}],
+  "dt": 0.0001,
+  "steps": 20
+}
