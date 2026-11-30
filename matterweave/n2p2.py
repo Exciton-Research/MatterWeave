@@ -1,6 +1,6 @@
 """Import short-range n2p2 descriptors, scaling and dense connection files."""
 
-from itertools import product
+from itertools import combinations_with_replacement,product
 from math import isfinite
 from pathlib import Path
 
@@ -39,6 +39,15 @@ def _int(token,minimum=0):
 
 
 def _sort_key(row):
+    if row[0] == 12:
+        kind,eta,shift,cutoff = row
+        return (kind,cutoff,eta,shift)
+    if row[0] == 13:
+        kind,eta,shift,lam,zeta,cutoff = row
+        return (kind,cutoff,eta,shift,zeta,lam)
+    if row[0] in (23,24,25):
+        kind,left,right,*rest = row
+        return (kind,rest[-1],right,left,*rest[:-1])
     if row[0] == 20:
         kind,element,left,right,subtype = row
         return (kind,subtype,_ATOMIC_NUMBER[element],right,left)
@@ -52,7 +61,7 @@ def _sort_key(row):
     return (kind,cutoff,eta,shift,zeta,lam,_ATOMIC_NUMBER[a],_ATOMIC_NUMBER[b])
 
 
-def _expand(row,aliases,length):
+def _unweighted(row,aliases,length):
     if row[0] == 20:
         kind,element,left,right,subtype = row
         return tuple((kind,t,left/length,right/length,subtype) for t in aliases.get(element,()))
@@ -66,6 +75,29 @@ def _expand(row,aliases,length):
     kind,a,b,eta,lam,zeta,cutoff,shift = row
     return tuple(sorted({(kind,*sorted((i,j)),eta*length*length,lam,zeta,cutoff/length,shift/length)
                          for i,j in product(aliases.get(a,()),aliases.get(b,()))}))
+
+
+def _expand(row,aliases,length):
+    kind = row[0]
+    elements = sorted(aliases,key=_ATOMIC_NUMBER.__getitem__)
+    if kind in (12,23):
+        # Weighted symmetry functions are exact linear combinations of the
+        # resolved-species features. Fold atomic numbers into layer one.
+        specs = [((2,e,*row[1:]) if kind == 12 else (20,e,*row[1:]),_ATOMIC_NUMBER[e])
+                 for e in elements]
+    elif kind in (13,24,25):
+        specs = []
+        for a,b in combinations_with_replacement(elements,2):
+            if kind == 13:
+                _,eta,shift,lam,zeta,cutoff = row
+                spec = (3,a,b,eta,lam,zeta,cutoff,shift)
+            else:
+                spec = (21 if kind == 24 else 22,a,b,*row[1:])
+            specs.append((spec,_ATOMIC_NUMBER[a]*_ATOMIC_NUMBER[b]))
+    else:
+        specs = [(row,1.)]
+    return tuple((descriptor,coefficient) for spec,coefficient in specs
+                 for descriptor in _unweighted(spec,aliases,length))
 
 
 def _weights(path,widths):
@@ -166,15 +198,19 @@ def read_n2p2(path,*,type_elements=(),cflength=1.,cfenergy=1.):
                 raise ValueError('n2p2 compact function has an unknown neighbor element')
             a,b = sorted(row[2:4],key=_ATOMIC_NUMBER.__getitem__)
             spec = (kind,a,b,*map(_float,row[4:8]),row[8])
+        elif (kind == 12 and len(row) == 5) or (kind == 13 and len(row) == 7):
+            spec = (kind,*map(_float,row[2:]))
+        elif (kind == 23 and len(row) == 5) or (kind in (24,25) and len(row) == 7):
+            spec = (kind,*map(_float,row[2:-1]),row[-1])
         else:
-            raise ValueError('n2p2 import requires symmetry types 2, 3, 9, 20, 21 or 22 with their full parameters')
+            raise ValueError('n2p2 import requires supported short-range symmetry functions with their full parameters')
         functions[central].append(spec)
     for e in elements:
         if not functions[e]:
             raise ValueError('n2p2 model has no symmetry functions for '+e)
         functions[e].sort(key=_sort_key)
     expanded = {e:[_expand(row,aliases,cflength) for row in functions[e]] for e in elements if aliases[e]}
-    global_functions = tuple(sorted({row for values in expanded.values() for group in values for row in group}))
+    global_functions = tuple(sorted({row for values in expanded.values() for group in values for row,_ in group}))
     if not global_functions:
         raise ValueError('n2p2 mapping leaves no symmetry function between active types')
     feature_index = {row:i for i,row in enumerate(global_functions)}
@@ -258,8 +294,8 @@ def read_n2p2(path,*,type_elements=(),cflength=1.,cfenergy=1.):
         for k,(group,(alpha,beta)) in enumerate(zip(expanded[e],transforms[e])):
             for i,row in enumerate(weights):
                 new_biases[i] += row[k]*beta
-                for descriptor in group:
-                    new_weights[i][feature_index[descriptor]] += row[k]*alpha
+                for descriptor,coefficient in group:
+                    new_weights[i][feature_index[descriptor]] += row[k]*alpha*coefficient
         layers[0] = new_weights,new_biases
         for label in aliases[e]:
             networks.append((label,layers))
