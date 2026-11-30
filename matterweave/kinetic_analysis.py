@@ -5,7 +5,7 @@ from math import frexp,fsum,isfinite,ldexp
 from numbers import Integral
 
 from .core import vector
-from .gyration import _mean
+from .gyration import _centered
 from .interactions import _number
 from .structure import _group,_positive_integer
 
@@ -82,9 +82,7 @@ def kinetic_analysis(state,*,ids=None,axes=None,remove_com=False,bias=None,
     if any(not isfinite(v) for row in velocities for v in row):raise ValueError('kinetic biased velocity is not representable')
     center=(0.,)*3;thermal=velocities
     if remove_com and indices:
-        masses=tuple(state.masses[i] for i in indices);scale=max(masses);total=fsum(m/scale for m in masses);weights=tuple((m/scale)/total for m in masses);anchor=velocities[0];relative=tuple(tuple(v-a for v,a in zip(row,anchor)) for row in velocities)
-        if any(not isfinite(v) for row in relative for v in row):raise ValueError('kinetic relative velocity is not representable')
-        mean=_mean(relative,weights);center=tuple(_sum((a,b)) for a,b in zip(anchor,mean));thermal=tuple(tuple(v-m for v,m in zip(row,mean)) for row in relative)
+        masses=tuple(state.masses[i] for i in indices);scale=max(masses);total=fsum(m/scale for m in masses);weights=tuple((m/scale)/total for m in masses);center,thermal=_centered(velocities,weights)
     rows=[(0.,)*3 for pid in state.ids]
     for i,row in zip(indices,thermal):rows[i]=tuple(v if active else 0. for v,active in zip(row,axes))
     tensor=tuple(_sum(_moment(state.masses[i],rows[i][a],rows[i][b]) for i in indices) for a,b in ((0,0),(1,1),(2,2),(0,1),(0,2),(1,2)));energy=_sum(.5*v for v in tensor[:3]);active=sum(axes);dof=active*len(indices)-(active/dimension)*(float(extra_dof)+float(constraint_dof)) if indices else 0.

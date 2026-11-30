@@ -5,7 +5,7 @@ from math import floor,fsum,isfinite,prod
 from numbers import Integral
 
 from .core import vector
-from .gyration import _mean
+from .gyration import _centered
 from .interactions import _number
 from .kinetic_analysis import kinetic_analysis,_moment,_sum,_temperature
 from .structure import _group,_positive_integer
@@ -84,11 +84,9 @@ def profile_kinetics(state,bins,*,streaming_axes=None,ids=None,bias=None,dimensi
         if any(not isfinite(v) for v in velocities[i]):raise ValueError('profile biased velocity is not representable')
     means=[];applied=[(0.,)*3 for pid in state.ids];thermal=[(0.,)*3 for pid in state.ids];energies=[];temperatures=[];bin_dof=[];streaming=sum(flags);adjustment=_sum((float(extra_dof),float(constraint_dof)))
     for group in members:
-        mass=tuple(state.masses[i] for i in group);scale=max(mass,default=1.);total=fsum(m/scale for m in mass);weights=tuple((m/scale)/total for m in mass);anchor=velocities[group[0]] if group else (0.,)*3;relative=tuple(tuple(v-a if active else 0. for v,a,active in zip(velocities[i],anchor,flags)) for i in group)
-        if any(not isfinite(v) for row in relative for v in row):raise ValueError('profile relative velocity is not representable')
-        offset=_mean(relative,weights);mean=tuple(_sum((a,b)) if active else 0. for a,b,active in zip(anchor,offset,flags));means.append(mean)
-        for i,row in zip(group,relative):
-            thermal[i]=tuple(v-c if active else original if k<dimension else 0. for k,(v,c,active,original) in enumerate(zip(row,offset,flags,velocities[i])));applied[i]=tuple(_sum((v,m)) for v,m in zip(prefix[i],mean))
+        mass=tuple(state.masses[i] for i in group);scale=max(mass,default=1.);total=fsum(m/scale for m in mass);weights=tuple((m/scale)/total for m in mass);active_rows=tuple(tuple(v if active else 0. for v,active in zip(velocities[i],flags)) for i in group);mean,centered=_centered(active_rows,weights);means.append(mean)
+        for i,row in zip(group,centered):
+            thermal[i]=tuple(v if active else original if k<dimension else 0. for k,(v,active,original) in enumerate(zip(row,flags,velocities[i])));applied[i]=tuple(_sum((v,m)) for v,m in zip(prefix[i],mean))
         diagonal=tuple(_sum(_moment(state.masses[i],thermal[i][k],thermal[i][k]) for i in group) for k in range(3));energies.append(_sum(.5*v for v in diagonal));dof=(dimension-adjustment/len(indices))*len(group)-streaming if indices else -float(streaming);bin_dof.append(dof);temperatures.append(_sum(_temperature(v,dof,boltzmann) for v in diagonal) if group and dof>0 else 0.)
     current=replace(state,velocities=tuple(thermal),removed_dof=0);kinetics=kinetic_analysis(current,ids=tuple(state.ids[i] for i in indices),dimension=dimension,extra_dof=_sum((adjustment,float(streaming*size))),constraint_dof=0.,boltzmann=boltzmann,max_atoms=max_atoms)
     return ProfileKinetics(bins,flags,tuple(assignments),tuple(map(len,members)),tuple(means),tuple(applied),tuple(energies),tuple(bin_dof),tuple(temperatures),kinetics)

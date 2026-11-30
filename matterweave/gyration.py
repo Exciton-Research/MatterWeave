@@ -1,7 +1,7 @@
 """Unwrapped mass centers, gyration tensors and principal shape invariants."""
 
 from dataclasses import dataclass
-from math import copysign,fsum,hypot,isfinite,sqrt
+from math import copysign,frexp,fsum,hypot,isfinite,sqrt
 
 from .interactions import _number
 from .structure import _group,_positive_integer
@@ -24,6 +24,29 @@ def _mean(rows,weights):
         return tuple(a+fsum(w*row[k] for w,row in zip(weights,offsets)) for k,a in enumerate(anchor))
     scales=tuple(max(abs(row[k]) for row in rows) for k in range(3))
     return tuple(scale*fsum(w*(row[k]/scale) for w,row in zip(weights,rows)) if scale else 0. for k,scale in enumerate(scales))
+
+
+def _centered(rows,weights):
+    """Mass mean and centered rows, preserving boosts and disparate magnitudes.
+
+    Local differences retain fluctuations about a common large offset.
+    Direct weighted sums retain tiny independently stored rows when the
+    data span widely different magnitudes or local differences overflow.
+    """
+    if not rows:return (0.,)*3,()
+    center=[];result=[[] for row in rows]
+    for k in range(3):
+        values=tuple(row[k] for row in rows);anchor=values[0];offsets=tuple(v-anchor for v in values);magnitudes=tuple(abs(v) for v in values if v);wide=bool(magnitudes) and frexp(max(magnitudes))[1]-frexp(min(magnitudes))[1]>26
+        try:
+            local=all(map(isfinite,offsets));direct=fsum(w*v for w,v in zip(weights,values)) if wide or not local else None
+            if local and (direct is None or abs(direct)>=.25*max(magnitudes,default=0.)):
+                mean=fsum(w*v for w,v in zip(weights,offsets));center.append(anchor+mean);column=tuple(v-mean for v in offsets)
+            else:
+                mean=direct;center.append(mean);column=tuple(v-mean for v in values)
+        except OverflowError as exc:raise ValueError('mass-centered values are not representable') from exc
+        if not isfinite(center[-1]) or not all(map(isfinite,column)):raise ValueError('mass-centered values are not finite')
+        for row,value in zip(result,column):row.append(value)
+    return tuple(center),tuple(map(tuple,result))
 
 
 def center_of_mass(state,*,ids=None,max_atoms=1000000):

@@ -347,3 +347,6 @@ __all__ += ["ProfileKinetics","profile_kinetics"]
 
 from .force_moments import ForceMoments,group_force,group_torque,force_moments
 __all__ += ["ForceMoments","group_force","group_torque","force_moments"]
+
+from .momentum import MomentumCorrection,momentum_correction,remove_momentum
+__all__ += ["MomentumCorrection","momentum_correction","remove_momentum"]
