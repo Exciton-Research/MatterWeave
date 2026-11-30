@@ -468,6 +468,7 @@ def _parse(data):
             if name=='momentum_control' and field in ('linear','angular','rescale'):continue
             if name in ('temperature_rescale','berendsen_temperature','canonical_velocity_rescale','csld_temperature') and field in ('temperature','axes','remove_com'):continue
             if name in ('temperature_rescale','berendsen_temperature','canonical_velocity_rescale','csld_temperature') and field in ('final_temperature','ramp_steps') and value is None:continue
+            if name=='cell_deformation' and field in ('axial_rates','tilt_rates','remap','particles'):continue
             if name=='berendsen_pressure' and field in ('axes','axis_controls','couple','final_pressure','ramp_steps','dilate_particles'):continue
             if name=='heat_drive' and field in ('rate','particle'):continue
             if name in ('self_propulsion','self_alignment') and field in ('mode','direction','dipole_frame'):continue

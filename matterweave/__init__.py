@@ -533,3 +533,6 @@ __all__ += ['YAMLData','read_yaml','iter_yaml']
 
 from .berendsen_pressure import BerendsenPressure,BerendsenPressureResponse
 __all__ += ['BerendsenPressure','BerendsenPressureResponse']
+
+from .cell_deformation import CellDeformation,CellDeformationResponse
+__all__ += ['CellDeformation','CellDeformationResponse']

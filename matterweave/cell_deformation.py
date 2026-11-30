@@ -1,0 +1,102 @@
+"""Prescribed axial/tilt velocity and true-rate cell deformation at each step."""
+
+from dataclasses import dataclass,replace
+from fractions import Fraction
+from math import expm1
+from numbers import Integral
+from typing import NamedTuple
+
+from .core import Cell,Evaluation
+from .fast_forward_langevin import _finite
+from .interactions import _number
+from .structure import _positive_integer
+
+
+def _increment(exponent):
+    if abs(exponent)<Fraction(1,10000):
+        term=total=exponent
+        for k in range(2,12):term*=exponent/k;total+=term
+        return total
+    try:value=expm1(float(exponent))
+    except (OverflowError,ValueError) as exc:raise ValueError('cell true-rate factor exceeds the finite range') from exc
+    _number(value,'cell true-rate increment');result=Fraction(value)
+    if result<=-1:raise ValueError('cell true-rate factor is not positive and representable')
+    return result
+
+
+def _rates(rows,names,label):
+    result=[];seen=set()
+    try:
+        for name,mode,rate in rows:
+            if name not in names or name in seen or mode not in ('vel','trate'):raise ValueError('unknown or repeated component/rate style')
+            _number(rate,label+' rate');result.append((name,mode,float(rate)));seen.add(name)
+    except (TypeError,ValueError) as exc:raise ValueError(label+' requires distinct component, vel/trate and finite rate rows') from exc
+    return tuple(sorted(result))
+
+
+class CellDeformationResponse(NamedTuple):
+    state: object
+    length_changes: tuple
+    tilt_changes: tuple
+
+
+@dataclass(frozen=True)
+class CellDeformation:
+    """Prescribed per-step cell rates with source x/none coordinate remapping.
+
+    vel is length or tilt change per unit time. trate multiplies the current
+    component by exp(rate*dt). Particles retain velocity and finite shape.
+    Native positions remain continuous and unwrapped; no box flips occur.
+    """
+    axial_rates: tuple = ()
+    tilt_rates: tuple = ()
+    remap: str = 'x'
+    particles: tuple = None
+    max_atoms: int = 1000000
+    updates_cell_at_end=True
+    changes_cell_tilts=True
+    dynamics_only=True
+    velocity_dependent=True
+
+    def __post_init__(self):
+        axial=_rates(self.axial_rates,('x','y','z'),'axial deformation');tilt=_rates(self.tilt_rates,('xy','xz','yz'),'tilt deformation')
+        if not axial and not tilt:raise ValueError('cell deformation requires an axial or tilt rate')
+        if self.remap not in ('x','none'):raise ValueError('cell deformation remap must be x or none')
+        limit=_positive_integer(self.max_atoms,'max_atoms');ids=self.particles
+        if ids is not None:
+            try:ids=tuple(ids)
+            except TypeError as exc:raise ValueError('cell deformation particles require integer IDs') from exc
+            if len(ids)>limit or any(isinstance(v,bool) or not isinstance(v,Integral) for v in ids) or len(set(ids))!=len(ids):raise ValueError('cell deformation particles require distinct integer IDs within max_atoms')
+            ids=tuple(sorted(map(int,ids)))
+        object.__setattr__(self,'axial_rates',axial);object.__setattr__(self,'tilt_rates',tilt);object.__setattr__(self,'particles',ids);object.__setattr__(self,'max_atoms',limit)
+
+    def _validate(self,state):
+        if not isinstance(state.cell,Cell):raise ValueError('cell deformation requires a cell')
+        _number(state.cell.volume,'deforming cell volume',positive=True)
+        if len(state.ids)>self.max_atoms:raise ValueError('cell deformation owners exceed max_atoms')
+        if self.particles is not None and set(self.particles)-set(state.ids):raise ValueError('cell deformation selection contains missing IDs')
+        for name,mode,_ in self.tilt_rates:
+            if mode=='trate' and state.cell.tilts[('xy','xz','yz').index(name)]==0.:raise ValueError('a true-rate tilt requires a nonzero current tilt')
+
+    def response(self,state,dt):
+        self._validate(state);_number(dt,'deformation timestep',positive=True);dt=Fraction(float(dt));lengths=list(map(Fraction,state.cell.lengths));tilts=list(map(Fraction,state.cell.tilts));changes=[Fraction(0)]*3;shears=[Fraction(0)]*3
+        for name,mode,rate in self.axial_rates:
+            i='xyz'.index(name);changes[i]=Fraction(rate)*dt if mode=='vel' else lengths[i]*_increment(Fraction(rate)*dt)
+        for name,mode,rate in self.tilt_rates:
+            i=('xy','xz','yz').index(name);shears[i]=Fraction(rate)*dt if mode=='vel' else tilts[i]*_increment(Fraction(rate)*dt)
+        new_lengths=tuple(_finite(a+b,'deformed cell length') for a,b in zip(lengths,changes));new_tilts=tuple(_finite(a+b,'deformed cell tilt') for a,b in zip(tilts,shears));cell=Cell(new_lengths,new_tilts,state.cell.periodic);selected=set(state.ids if self.particles is None else self.particles);positions=[];lx,ly,lz=lengths;xy,xz,yz=tilts;dx,dy,dz=changes;dxy,dxz,dyz=shears
+        for pid,row in zip(state.ids,state.positions):
+            x,y,z=map(Fraction,row)
+            if self.remap=='x' and pid in selected:
+                fz=z/lz;fy=(y-yz*fz)/ly;fx=(x-xy*fy-xz*fz)/lx;position=(x+fx*dx+fy*dxy+fz*dxz,y+fy*dy+fz*dyz,z+fz*dz)
+            else:position=(x+dx/2,y+dy/2,z+dz/2)
+            positions.append(tuple(_finite(v,'deformed position') for v in position))
+        current=replace(state,positions=positions,cell=cell);self._validate(current);return CellDeformationResponse(current,tuple(_finite(v,'cell length increment') for v in changes),tuple(_finite(v,'cell tilt increment') for v in shears))
+
+    def apply(self,state,*,evaluation=None,dt):return self.response(state,dt).state
+
+    def evaluate(self,state):
+        self._validate(state);return Evaluation(0.,((0.,)*3,)*len(state.ids))
+
+    def evaluate_with_virial(self,state):
+        self._validate(state);return Evaluation(0.,((0.,)*3,)*len(state.ids),(0.,)*6)

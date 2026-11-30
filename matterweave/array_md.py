@@ -404,6 +404,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     JSON state, preserved in each frame for checkpointing.
     Close a partially consumed generator to release its worker pool immediately.
     """
+    potentials=tuple(potentials)
     from .brownian_body import BrownianBodyIntegrator,body_frames
     if isinstance(integrator,BrownianBodyIntegrator):
         if (any(value is not None for value in (radii,angular_velocities,thermostat,npt,nvt,constraints,_npt_rates,_chain_state)) or extra_potentials or contact_history):
@@ -446,9 +447,10 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     cell = box if isinstance(box, Cell) else None
     triclinic_npt = isinstance(npt,TriclinicNPT)
     axis_npt = isinstance(npt,AxisNPT)
-    if triclinic_npt and cell is None:
+    changing_tilts=any(getattr(p,'changes_cell_tilts',False) for p in potentials)
+    if (triclinic_npt or changing_tilts) and cell is None:
         cell = Cell(box)
-    general_cell = triclinic_npt or (cell is not None and (any(cell.tilts) or not all(cell.periodic)))
+    general_cell = changing_tilts or triclinic_npt or (cell is not None and (any(cell.tilts) or not all(cell.periodic)))
     box = np.array(cell.lengths if cell is not None else box, dtype=np.float64, copy=True)
     mass = np.array(masses, dtype=np.float64, copy=True)
     if model is not None and not isinstance(model, (LennardJones, LennardJonesMixture, TabulatedPair)):
