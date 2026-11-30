@@ -281,7 +281,7 @@ def _parse(data):
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
-    pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture'))
+    pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture','expression_pair'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):

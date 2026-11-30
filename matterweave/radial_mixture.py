@@ -11,6 +11,7 @@ from .potentials import _VirialPotential
 from .pressure import _add_outer
 from .special_bonds import SpecialBonds,_pair_weight
 from .mie import Mie
+from .pair_expression import ExpressionPair
 
 
 @dataclass(frozen=True)
@@ -44,7 +45,7 @@ class BornMayerHuggins(_RadialPair):
             exponential/self.rho-6*self.dispersion*sixth*inverse+8*self.repulsion*eighth*inverse)
 
 
-_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie)
+_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ExpressionPair)
 
 
 @dataclass(frozen=True)
@@ -71,12 +72,12 @@ class RadialMixture(_VirialPotential):
             key=tuple(sorted(map(particle_type,row[:2])))
             pair=row[2]
             if isinstance(pair,dict):
-                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born','mie'):
-                    raise ValueError('radial mixture supports Morse, Buckingham, Yukawa, soft, Born and Mie pairs')
+                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born','mie','expression_pair'):
+                    raise ValueError('radial mixture requires a supported radial pair or expression')
                 from .native import potential_from_spec
                 pair=potential_from_spec(pair)
             if type(pair) not in _RADIAL_TYPES:
-                raise ValueError('radial mixture supports Morse, Buckingham, Yukawa, soft, Born and Mie pairs')
+                raise ValueError('radial mixture requires a supported radial pair or expression')
             if pair.special_bonds is not None or pair.search!='auto':
                 raise ValueError('set molecular weights and search on the radial mixture, not its child pairs')
             if key in parameters:
@@ -86,7 +87,7 @@ class RadialMixture(_VirialPotential):
             raise ValueError('radial mixture requires explicit pair models')
         normalized=tuple((*key,pair) for key,pair in sorted(parameters.items()))
         parameters.update({(b,a):pair for (a,b),pair in tuple(parameters.items())})
-        edges={key:pair.radial(pair.cutoff) for key,pair in parameters.items() if pair.cutoff_mode!='none'}
+        edges={key:pair._cutoff_values() for key,pair in parameters.items() if pair.cutoff_mode!='none'}
         object.__setattr__(self,'pairs',normalized)
         object.__setattr__(self,'_parameters',MappingProxyType(parameters))
         object.__setattr__(self,'_edges',MappingProxyType(edges))

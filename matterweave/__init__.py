@@ -48,6 +48,7 @@ from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShift
 from .expanded_fene import ExpandedFENEBonds
 from .bond_extensions import GeneralizedFENEBonds,NonlinearBonds,ShiftedHarmonicBonds,CutShiftedHarmonicBonds,GaussianBonds
 from .bonded_expressions import ExpressionBonds,ExpressionAngles,ExpressionDihedrals
+from .pair_expression import ExpressionPair
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
@@ -157,6 +158,7 @@ __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','C
 __all__ += ['ExpandedFENEBonds']
 __all__ += ['GeneralizedFENEBonds','NonlinearBonds','ShiftedHarmonicBonds','CutShiftedHarmonicBonds','GaussianBonds']
 __all__ += ['ExpressionBonds','ExpressionAngles','ExpressionDihedrals']
+__all__ += ['ExpressionPair']
 __all__ += ['Colloid']
 __all__ += ['YukawaColloid']
 __all__ += ['BornMayerHuggins','RadialMixture']

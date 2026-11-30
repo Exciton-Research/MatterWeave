@@ -19,6 +19,9 @@ def _number(value, name, *, positive=False, nonnegative=False):
 
 
 class _RadialPair(_VirialPotential):
+    def _cutoff_values(self):
+        return self.radial(self.cutoff)
+
     def _validate(self):
         _number(self.cutoff, 'cutoff', positive=True)
         if self.cutoff_mode not in ('none', 'energy_shift', 'force_shift'):
@@ -33,7 +36,7 @@ class _RadialPair(_VirialPotential):
         special = self.special_bonds
         if special is not None:
             special._validate_ids(state.ids)
-        edge, edge_force = self.radial(self.cutoff)
+        edge, edge_force = self._cutoff_values() if self.cutoff_mode!='none' else (0.,0.)
         for i, j, delta, squared in neighbor_pairs(state, self.cutoff, self.search):
             weight = _pair_weight(state,special,i,j,delta)
             if weight == 0:

@@ -45,6 +45,7 @@ from .dihedral_models import (_ProperDihedrals,MultiHarmonicDihedrals,NHarmonicD
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .bond_extensions import GeneralizedFENEBonds,NonlinearBonds,ShiftedHarmonicBonds,CutShiftedHarmonicBonds,GaussianBonds
 from .bonded_expressions import _BondedExpression,ExpressionBonds,ExpressionAngles,ExpressionDihedrals
+from .pair_expression import ExpressionPair
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -115,6 +116,7 @@ STYLES = {
     'shifted_harmonic_bonds': ShiftedHarmonicBonds, 'cut_shifted_harmonic_bonds': CutShiftedHarmonicBonds,
     'gaussian_bonds': GaussianBonds,
     'expression_bonds': ExpressionBonds, 'expression_angles': ExpressionAngles, 'expression_dihedrals': ExpressionDihedrals,
+    'expression_pair': ExpressionPair,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
     'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,
