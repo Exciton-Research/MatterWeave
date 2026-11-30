@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "positions": [
+    [
+      2.0,
+      3.0,
+      2.0
+    ],
+    [
+      2.0,
+      2.0,
+      2.0
+    ],
+    [
+      3.0,
+      2.0,
+      2.0
+    ],
+    [
+      3.0,
+      2.6967067093471653,
+      2.7173560908995227
+    ]
+  ],
+  "velocities": [
+    [
+      0.03,
+      -0.02,
+      0.01
+    ],
+    [
+      -0.02,
+      0.01,
+      -0.03
+    ],
+    [
+      0.01,
+      0.02,
+      0.03
+    ],
+    [
+      -0.01,
+      -0.02,
+      0.03
+    ]
+  ],
+  "masses": [
+    1.0,
+    2.0,
+    1.0,
+    2.0
+  ],
+  "types": [
+    1,
+    2,
+    1,
+    2
+  ],
+  "box": [
+    10.0,
+    10.0,
+    10.0
+  ],
+  "potentials": [
+    {
+      "style": "multi_harmonic_dihedrals",
+      "dihedrals": [
+        [
+          0,
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "coefficients": [
+        [
+          1,
+          0.2,
+          -0.3,
+          0.1,
+          0.4,
+          -0.15
+        ]
+      ]
+    },
+    {
+      "style": "nharmonic_dihedrals",
+      "dihedrals": [
+        [
+          0,
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "coefficients": [
+        [
+          1,
+          0.2,
+          -0.3,
+          0.1,
+          0.4,
+          -0.15,
+          0.07,
+          -0.02
+        ]
+      ]
+    },
+    {
+      "style": "quadratic_dihedrals",
+      "dihedrals": [
+        [
+          0,
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "coefficients": [
+        [
+          1,
+          0.4,
+          -0.3
+        ]
+      ]
+    },
+    {
+      "style": "helix_dihedrals",
+      "dihedrals": [
+        [
+          0,
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "coefficients": [
+        [
+          1,
+          0.3,
+          0.2,
+          -0.1
+        ]
+      ]
+    },
+    {
+      "style": "cosine_squared_restricted_dihedrals",
+      "dihedrals": [
+        [
+          0,
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "coefficients": [
+        [
+          1,
+          0.15,
+          1.1
+        ]
+      ]
+    },
+    {
+      "style": "cosine_shift_exp_dihedrals",
+      "dihedrals": [
+        [
+          0,
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "coefficients": [
+        [
+          1,
+          0.4,
+          -0.3,
+          2.0
+        ]
+      ]
+    }
+  ],
+  "dt": 0.0002,
+  "steps": 20
+}

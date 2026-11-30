@@ -34,6 +34,8 @@ from .cmap import CMAP
 from .class2_extended import Class2P6Angles,Class2XEAngles,Class2XEDihedrals
 from .charmm_force_switch import CharmmForceSwitch,CharmmForceSwitchDihedrals,CoulombShiftedForce
 from .charge_sites import ElectricField,TIP4PCharges
+from .dihedral_models import (MultiHarmonicDihedrals,NHarmonicDihedrals,
+    QuadraticDihedrals,HelixDihedrals,CosineSquaredRestrictedDihedrals,CosineShiftExpDihedrals)
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -153,6 +155,8 @@ __all__ += ['Colloid']
 __all__ += ['YukawaColloid']
 __all__ += ['BornMayerHuggins','RadialMixture']
 __all__ += ['Mie','MieMixture']
+__all__ += ['MultiHarmonicDihedrals','NHarmonicDihedrals','QuadraticDihedrals','HelixDihedrals',
+    'CosineSquaredRestrictedDihedrals','CosineShiftExpDihedrals']
 __all__ += ['COMB']
 __all__ += ['ReactivePolarization']
 __all__ += ['ChargeDynamics']

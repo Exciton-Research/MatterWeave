@@ -160,6 +160,17 @@ class LammpsData:
                 if sign not in (-1.,1.) or n != int(n):
                     raise ValueError('invalid harmonic dihedral sign or multiplicity')
                 result.append((label,((k,int(n),0. if sign == 1 else pi),)))
+            elif kind=='Dihedrals' and style in ('multi/harmonic','nharmonic','quadratic','helix',
+                    'cosine/squared/restricted','cosine/shift/exp'):
+                if style=='nharmonic':
+                    if not values or values[0]!=int(values[0]) or values[0]<1 or len(values)!=1+int(values[0]):
+                        raise ValueError('nharmonic requires a positive count followed by that many coefficients')
+                    result.append((label,*values[1:]))
+                else:
+                    counts={'multi/harmonic':5,'quadratic':2,'helix':3,'cosine/squared/restricted':2,'cosine/shift/exp':3}
+                    if len(values)!=counts[style]:raise ValueError('invalid '+style+' dihedral coefficient count')
+                    angles=(1,) if style in ('quadratic','cosine/squared/restricted','cosine/shift/exp') else ()
+                    result.append((label,*(v*pi/180 if i in angles else v for i,v in enumerate(values))))
             elif style == 'fourier' and kind == 'Dihedrals' and values and values[0] == int(values[0]):
                 n = int(values[0])
                 if len(values) != 1+3*n:

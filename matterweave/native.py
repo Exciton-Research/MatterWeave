@@ -40,6 +40,8 @@ from .cmap import CMAP
 from .class2_extended import Class2P6Angles,Class2XEAngles,Class2XEDihedrals
 from .charmm_force_switch import CharmmForceSwitch,CharmmForceSwitchDihedrals,CoulombShiftedForce
 from .charge_sites import ElectricField,TIP4PCharges
+from .dihedral_models import (_ProperDihedrals,MultiHarmonicDihedrals,NHarmonicDihedrals,
+    QuadraticDihedrals,HelixDihedrals,CosineSquaredRestrictedDihedrals,CosineShiftExpDihedrals)
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -100,6 +102,10 @@ STYLES = {
     'charmm_force_switch': CharmmForceSwitch, 'charmm_force_switch_dihedrals': CharmmForceSwitchDihedrals,
     'coulomb_shifted_force': CoulombShiftedForce,
     'electric_field': ElectricField, 'tip4p_charges': TIP4PCharges,
+    'multi_harmonic_dihedrals': MultiHarmonicDihedrals, 'nharmonic_dihedrals': NHarmonicDihedrals,
+    'quadratic_dihedrals': QuadraticDihedrals, 'helix_dihedrals': HelixDihedrals,
+    'cosine_squared_restricted_dihedrals': CosineSquaredRestrictedDihedrals,
+    'cosine_shift_exp_dihedrals': CosineShiftExpDihedrals,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
     'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,
@@ -400,7 +406,7 @@ def validate_topology(potential, count):
                                   Class2P6Angles,Class2XEAngles,Class2XEDihedrals,
                                   CosineSquaredAngles,CosineDeltaAngles,FourierAngles,ExpandedFENEBonds,
                                   CVFFImpropers,UmbrellaImpropers,FourierImpropers,
-                                  DistanceImpropers,SquaredDistanceImpropers))
+                                  DistanceImpropers,SquaredDistanceImpropers,_ProperDihedrals))
     for name in ('bonds', 'angles', 'dihedrals', 'impropers'):
         for group in getattr(potential, name, ()):
             ids = group[:-1] if typed else group

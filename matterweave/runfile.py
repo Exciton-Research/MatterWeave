@@ -108,6 +108,9 @@ def _resolve_system(data,directory):
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
+               'multi_harmonic_dihedrals':'Dihedrals','nharmonic_dihedrals':'Dihedrals',
+               'quadratic_dihedrals':'Dihedrals','helix_dihedrals':'Dihedrals',
+               'cosine_squared_restricted_dihedrals':'Dihedrals','cosine_shift_exp_dihedrals':'Dihedrals',
                'harmonic_impropers':'Impropers','typed_impropers':'Impropers',
                'cvff_impropers':'Impropers','umbrella_impropers':'Impropers','fourier_impropers':'Impropers',
                'distance_impropers':'Impropers','squared_distance_impropers':'Impropers',
@@ -165,7 +168,10 @@ def _resolve_system(data,directory):
                             'fourier_angles':'fourier'}
             improper_styles={'cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
-            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles
+            dihedral_styles={'multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
+                'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
+                'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp'}
+            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles
             params[field] = tuple((row[1],row[0],row[2]) for row in rows) if style=='tip4p_charges' else rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
@@ -175,6 +181,8 @@ def _resolve_system(data,directory):
                     raise ValueError('imported angle coefficient style must match the selected potential')
                 if style in improper_styles and coefficient_style!=improper_styles[style]:
                     raise ValueError('imported improper coefficient style must match the selected potential')
+                if style in dihedral_styles and coefficient_style!=dihedral_styles[style]:
+                    raise ValueError('imported dihedral coefficient style must match the selected potential')
                 if style == 'expanded_fene_bonds' and coefficient_style != 'fene/expand':
                     raise ValueError('expanded FENE import requires fene/expand coefficients')
                 if style.startswith(('class2_','class2xe_')):
