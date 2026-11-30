@@ -370,6 +370,8 @@ from .chunk_dipoles import ChunkDipoleMoment,ChunkDipoles,chunk_dipoles
 __all__ += ["ChunkDipoleMoment","ChunkDipoles","chunk_dipoles"]
 from .chunk_momentum import ChunkMomentumEntry,ChunkMomentumCorrection,chunk_momentum_correction,remove_chunk_momentum
 __all__ += ["ChunkMomentumEntry","ChunkMomentumCorrection","chunk_momentum_correction","remove_chunk_momentum"]
+from .reductions import ValueReduction,ParticleReduction,reduce_values,particle_reduce
+__all__ += ["ValueReduction","ParticleReduction","reduce_values","particle_reduce"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
