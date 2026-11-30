@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "positions": [
+    [
+      2.0,
+      2.0,
+      2.0
+    ],
+    [
+      4.0,
+      2.1,
+      2.0
+    ]
+  ],
+  "velocities": [
+    [
+      0.01,
+      0.02,
+      0.03
+    ],
+    [
+      -0.02,
+      0.01,
+      0.01
+    ]
+  ],
+  "masses": [
+    1.0,
+    2.0
+  ],
+  "types": [
+    1,
+    2
+  ],
+  "box": [
+    8.0,
+    9.0,
+    10.0
+  ],
+  "charges": [
+    0.15,
+    -0.15
+  ],
+  "charge_velocities": [
+    0.02,
+    -0.02
+  ],
+  "potentials": [
+    {
+      "style": "charge_dynamics",
+      "model": {
+        "style": "qeq",
+        "coefficients": [
+          [
+            1,
+            -0.4,
+            3.0
+          ],
+          [
+            2,
+            0.2,
+            4.0
+          ]
+        ],
+        "cutoff": 3.0,
+        "method": "point",
+        "coupling": 1.0,
+        "total_charge": 0.0,
+        "tolerance": 1e-10,
+        "max_iterations": 200,
+        "particles": null,
+        "special_bonds": null
+      },
+      "mass": 1.0,
+      "mass_by_type": [
+        [
+          1,
+          0.3
+        ],
+        [
+          2,
+          0.7
+        ]
+      ],
+      "total_charge": 0.0,
+      "particles": null,
+      "damping_time": 0.3
+    }
+  ],
+  "dt": 0.001,
+  "steps": 10,
+  "nvt": {
+    "temperature": 0.1,
+    "tdamp": 0.3
+  }
+}

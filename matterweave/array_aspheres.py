@@ -106,6 +106,7 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         if charge_motion is not None:
             if extended is not None:extended+=charge_kinetic
             elif ensemble is None and conservative and thermostat is None:extended=result.energy+state.kinetic_energy+charge_kinetic
+        if getattr(charge_motion,'dissipates_energy',False):extended=None
         if (not isfinite(state.kinetic_energy) or not isfinite(result.energy+state.kinetic_energy)
                 or (extended is not None and not isfinite(extended))):
             raise ValueError('ellipsoid kinetic or extended energy exceeds the finite range')

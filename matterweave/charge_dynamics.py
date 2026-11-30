@@ -1,7 +1,8 @@
 """Constrained fictitious-mass charge dynamics for complete native energies."""
 
 from dataclasses import dataclass,replace
-from math import fsum,isfinite
+from fractions import Fraction
+from math import exp,expm1,fsum,isfinite
 
 from .comb import COMB
 from .comb3 import COMB3
@@ -45,6 +46,7 @@ class ChargeDynamics:
     mass_by_type: tuple = ()
     total_charge: float = None
     particles: tuple = None
+    damping_time: float = None
     propagates_charges=True
     uses_charges=True
     dynamics_only=True
@@ -54,6 +56,10 @@ class ChargeDynamics:
             raise ValueError('charge dynamics requires a supported complete native charge energy')
         if type(self.model) is ReaxFF and self.model.charge_method=='acks2':
             raise ValueError('charge dynamics does not yet propagate ACKS2 kinetic-component constraints')
+        if self.damping_time is not None:
+            _number(self.damping_time,'charge damping time',positive=True)
+            value=float(self.damping_time);_number(value,'charge damping time',positive=True)
+            object.__setattr__(self,'damping_time',value)
         _number(self.mass,'fictitious charge mass',positive=True)
         if not isfinite(1/self.mass):raise ValueError('inverse charge mass exceeds the finite range')
         rows=[];seen=set()
@@ -75,6 +81,9 @@ class ChargeDynamics:
 
     @property
     def cutoff(self):return self.model.cutoff
+
+    @property
+    def dissipates_energy(self):return self.damping_time is not None
 
     def validate_companions(self,potentials):
         if any(p is not self and getattr(p,'uses_charges',False) for p in potentials):
@@ -131,9 +140,19 @@ class ChargeDynamics:
         gradient=self.model.charge_gradient(state)
         velocity=list(state.charge_velocities)
         if indices:
-            scale=min(masses);weights=tuple(scale/m for m in masses);weight=fsum(weights)
-            multiplier=fsum(gradient[i]*(w/weight) for i,w in zip(indices,weights))
-            for i,m in zip(indices,masses):velocity[i]+=dt*((multiplier-gradient[i])/m)
+            if self.damping_time is None:
+                scale=min(masses);weights=tuple(scale/m for m in masses);weight=fsum(weights)
+                multiplier=fsum(gradient[i]*(w/weight) for i,w in zip(indices,weights))
+                for i,m in zip(indices,masses):velocity[i]+=dt*((multiplier-gradient[i])/m)
+            else:
+                _number(dt,'charge kick duration')
+                ratio=dt/self.damping_time
+                try:decay=exp(-ratio);response=Fraction(float(dt)) if not ratio else -Fraction(self.damping_time)*Fraction(expm1(-ratio))
+                except OverflowError as exc:raise ValueError('charge damping amplification exceeds finite range') from exc
+                inverse=tuple(1/Fraction(m) for m in masses);weight=sum(inverse);multiplier=sum(Fraction(float(gradient[i]))*w for i,w in zip(indices,inverse))/weight
+                try:
+                    for i,w in zip(indices,inverse):velocity[i]=float(Fraction(decay)*Fraction(velocity[i])+response*w*(multiplier-Fraction(float(gradient[i]))))
+                except OverflowError as exc:raise ValueError('damped charge velocity exceeds finite range') from exc
             velocity=self._project(velocity,indices,masses,0.)
         return replace(state,charge_velocities=velocity)
 
@@ -151,6 +170,24 @@ class ChargeDynamics:
         energy=fsum((.5*m*velocities[i])*velocities[i] for i,m in zip(indices,masses))
         if not isfinite(energy):raise ValueError('charge kinetic energy exceeds the finite range')
         return energy
+
+    def temperature(self,state,boltzmann=1.):
+        """Selected fictitious-charge temperature, separate from nuclei."""
+        _number(boltzmann,'charge Boltzmann factor',positive=True)
+        indices,masses=self._rows(_state(state));dof=max(0,len(indices)-1);rates=state.charge_velocities
+        energy=sum((Fraction(m)*Fraction(float(rates[i]))**2 for i,m in zip(indices,masses)),Fraction(0)) if rates is not None else Fraction(0)
+        if not dof:
+            if energy:raise ValueError('charge kinetic energy requires a free charge degree of freedom')
+            return 0.
+        try:return float(energy/(dof*Fraction(float(boltzmann))))
+        except OverflowError as exc:raise ValueError('charge temperature exceeds finite range') from exc
+
+    def damping_power(self,state):
+        """Instantaneous removed power; integrated heat is not accumulated."""
+        if self.damping_time is None or state.charge_velocities is None:return 0.
+        indices,masses=self._rows(_state(state));rates=state.charge_velocities
+        try:return float(sum(Fraction(m)*Fraction(float(rates[i]))**2 for i,m in zip(indices,masses))/Fraction(self.damping_time))
+        except OverflowError as exc:raise ValueError('charge damping power exceeds finite range') from exc
 
     def evaluate(self,state):return self.model.evaluate_equilibrated(state)
 

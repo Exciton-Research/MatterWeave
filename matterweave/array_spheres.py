@@ -110,6 +110,7 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
         if charge_motion is not None:
             if extended is not None:extended+=charge_kinetic
             elif ensemble is None and conservative and thermostat is None:extended=result.energy+state.kinetic_energy+charge_kinetic
+        if getattr(charge_motion,'dissipates_energy',False):extended=None
         if extended is not None and not isfinite(extended):
             raise ValueError('sphere extended energy exceeds the finite range')
         yield Frame(state.step,_readonly(state.positions),_readonly(state.velocities),_readonly(result.forces),

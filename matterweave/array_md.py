@@ -842,6 +842,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             if charge_motion is not None:
                 if extended is not None:extended+=charge_kinetic
                 elif ensemble is None and conservative and thermostat is None:extended=float(energy+kinetic)+charge_kinetic
+            if getattr(charge_motion,'dissipates_energy',False):extended=None
             if extended is not None and not isfinite(extended):
                 raise ValueError("extended energy exceeds the finite range")
             yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings,
