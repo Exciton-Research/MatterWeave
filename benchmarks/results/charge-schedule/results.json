@@ -1,0 +1,950 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "point-1-all",
+      "every": 1,
+      "selected": false,
+      "frames": 21,
+      "max_charge": 6.154625420418114e-14,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 5.49338135744093e-16,
+      "max_energy": 9.71445146547012e-17,
+      "max_pressure": 7.047314121155779e-19,
+      "energy_changes_at_updates": [
+        {
+          "step": 1,
+          "energy_change": -8.738842982580763e-14
+        },
+        {
+          "step": 2,
+          "energy_change": -8.743700208313498e-14
+        },
+        {
+          "step": 3,
+          "energy_change": -8.750639102217406e-14
+        },
+        {
+          "step": 4,
+          "energy_change": -8.756190217340531e-14
+        },
+        {
+          "step": 5,
+          "energy_change": -8.762782166549243e-14
+        },
+        {
+          "step": 6,
+          "energy_change": -8.766945502891588e-14
+        },
+        {
+          "step": 7,
+          "energy_change": -8.77423134149069e-14
+        },
+        {
+          "step": 8,
+          "energy_change": -8.779435511918621e-14
+        },
+        {
+          "step": 9,
+          "energy_change": -8.784639682346551e-14
+        },
+        {
+          "step": 10,
+          "energy_change": -8.791925520945654e-14
+        },
+        {
+          "step": 11,
+          "energy_change": -8.797129691373584e-14
+        },
+        {
+          "step": 12,
+          "energy_change": -8.801639972411124e-14
+        },
+        {
+          "step": 13,
+          "energy_change": -8.80788497692464e-14
+        },
+        {
+          "step": 14,
+          "energy_change": -8.814823870828548e-14
+        },
+        {
+          "step": 15,
+          "energy_change": -8.821068875342064e-14
+        },
+        {
+          "step": 16,
+          "energy_change": -8.825232211684408e-14
+        },
+        {
+          "step": 17,
+          "energy_change": -8.832171105588316e-14
+        },
+        {
+          "step": 18,
+          "energy_change": -8.837028331321051e-14
+        },
+        {
+          "step": 19,
+          "energy_change": -8.843967225224958e-14
+        },
+        {
+          "step": 20,
+          "energy_change": -8.848477506262498e-14
+        }
+      ],
+      "exact_checkpoint_steps": [
+        2,
+        5
+      ],
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "point-2-all",
+      "every": 2,
+      "selected": false,
+      "frames": 21,
+      "max_charge": 5.4692361750596774e-14,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.619066851756614e-16,
+      "max_energy": 5.551115123125783e-17,
+      "max_pressure": 2.922263668027336e-19,
+      "energy_changes_at_updates": [
+        {
+          "step": 2,
+          "energy_change": -3.4966474160569305e-13
+        },
+        {
+          "step": 4,
+          "energy_change": -3.50115769709447e-13
+        },
+        {
+          "step": 6,
+          "energy_change": -3.5059108394186467e-13
+        },
+        {
+          "step": 8,
+          "energy_change": -3.510594592803784e-13
+        },
+        {
+          "step": 10,
+          "energy_change": -3.515174262780363e-13
+        },
+        {
+          "step": 12,
+          "energy_change": -3.5197539327569416e-13
+        },
+        {
+          "step": 14,
+          "energy_change": -3.5245417695506376e-13
+        },
+        {
+          "step": 16,
+          "energy_change": -3.5291214395272164e-13
+        },
+        {
+          "step": 18,
+          "energy_change": -3.533874581851393e-13
+        },
+        {
+          "step": 20,
+          "energy_change": -3.53855833523653e-13
+        }
+      ],
+      "exact_checkpoint_steps": [
+        2,
+        5
+      ],
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "point-5-all",
+      "every": 5,
+      "selected": false,
+      "frames": 21,
+      "max_charge": 2.248201624865942e-14,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.522355375441209e-16,
+      "max_energy": 6.245004513516506e-17,
+      "max_pressure": 1.7618285302889447e-19,
+      "energy_changes_at_updates": [
+        {
+          "step": 5,
+          "energy_change": -2.1875591615927448e-12
+        },
+        {
+          "step": 10,
+          "energy_change": -2.19479642793452e-12
+        },
+        {
+          "step": 15,
+          "energy_change": -2.2020787970866706e-12
+        },
+        {
+          "step": 20,
+          "energy_change": -2.209381982920533e-12
+        }
+      ],
+      "exact_checkpoint_steps": [
+        2,
+        5
+      ],
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "shielded-1-all",
+      "every": 1,
+      "selected": false,
+      "frames": 21,
+      "max_charge": 3.9766800963292326e-14,
+      "max_position": 0.0,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 7.972789095589405e-15,
+      "max_energy": 8.326672684688674e-17,
+      "max_pressure": 7.779150587583494e-18,
+      "energy_changes_at_updates": [
+        {
+          "step": 1,
+          "energy_change": -3.535622142281092e-11
+        },
+        {
+          "step": 2,
+          "energy_change": -3.537759321603495e-11
+        },
+        {
+          "step": 3,
+          "energy_change": -3.539900664262241e-11
+        },
+        {
+          "step": 4,
+          "energy_change": -3.54203888441873e-11
+        },
+        {
+          "step": 5,
+          "energy_change": -3.544178839298695e-11
+        },
+        {
+          "step": 6,
+          "energy_change": -3.5463181002892696e-11
+        },
+        {
+          "step": 7,
+          "energy_change": -3.548460136837406e-11
+        },
+        {
+          "step": 8,
+          "energy_change": -3.550600438662066e-11
+        },
+        {
+          "step": 9,
+          "energy_change": -3.552743516044288e-11
+        },
+        {
+          "step": 10,
+          "energy_change": -3.554883470924253e-11
+        },
+        {
+          "step": 11,
+          "energy_change": -3.557027242195865e-11
+        },
+        {
+          "step": 12,
+          "energy_change": -3.5591682379099154e-11
+        },
+        {
+          "step": 13,
+          "energy_change": -3.561311315292137e-11
+        },
+        {
+          "step": 14,
+          "energy_change": -3.5634536987849685e-11
+        },
+        {
+          "step": 15,
+          "energy_change": -3.565599551724752e-11
+        },
+        {
+          "step": 16,
+          "energy_change": -3.567741935217583e-11
+        },
+        {
+          "step": 17,
+          "energy_change": -3.5698877881573665e-11
+        },
+        {
+          "step": 18,
+          "energy_change": -3.572030171650198e-11
+        },
+        {
+          "step": 19,
+          "energy_change": -3.574177065424067e-11
+        },
+        {
+          "step": 20,
+          "energy_change": -3.57632291836385e-11
+        }
+      ],
+      "exact_checkpoint_steps": [
+        2,
+        5
+      ],
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "shielded-2-all",
+      "every": 2,
+      "selected": false,
+      "frames": 21,
+      "max_charge": 2.0622392682412283e-14,
+      "max_position": 0.0,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 2.9863264638940734e-15,
+      "max_energy": 5.898059818321144e-17,
+      "max_pressure": 3.781155076543197e-18,
+      "energy_changes_at_updates": [
+        {
+          "step": 2,
+          "energy_change": -1.4146486412847104e-10
+        },
+        {
+          "step": 4,
+          "energy_change": -1.4163595990490663e-10
+        },
+        {
+          "step": 6,
+          "energy_change": -1.4180716323419773e-10
+        },
+        {
+          "step": 8,
+          "energy_change": -1.419784116662992e-10
+        },
+        {
+          "step": 10,
+          "energy_change": -1.4214971907899887e-10
+        },
+        {
+          "step": 12,
+          "energy_change": -1.4232108894174367e-10
+        },
+        {
+          "step": 14,
+          "energy_change": -1.4249249349895798e-10
+        },
+        {
+          "step": 16,
+          "energy_change": -1.4266400213958086e-10
+        },
+        {
+          "step": 18,
+          "energy_change": -1.428355350663324e-10
+        },
+        {
+          "step": 20,
+          "energy_change": -1.4300712350423517e-10
+        }
+      ],
+      "exact_checkpoint_steps": [
+        2,
+        5
+      ],
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "shielded-5-all",
+      "every": 5,
+      "selected": false,
+      "frames": 21,
+      "max_charge": 5.03225933146112e-14,
+      "max_position": 0.0,
+      "max_velocity": 5.551115123125783e-17,
+      "max_force": 1.0642528525117712e-14,
+      "max_energy": 4.85722573273506e-17,
+      "max_pressure": 6.179952383167375e-18,
+      "energy_changes_at_updates": [
+        {
+          "step": 5,
+          "energy_change": -8.849051560955168e-10
+        },
+        {
+          "step": 10,
+          "energy_change": -8.875801482677304e-10
+        },
+        {
+          "step": 15,
+          "energy_change": -8.902575031333182e-10
+        },
+        {
+          "step": 20,
+          "energy_change": -8.92937172120023e-10
+        }
+      ],
+      "exact_checkpoint_steps": [
+        2,
+        5
+      ],
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "point-3-selected",
+      "every": 3,
+      "selected": true,
+      "frames": 21,
+      "max_charge": 2.7668839441830073e-15,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 1.6284716630732277e-16,
+      "max_energy": 8.881784197001252e-16,
+      "max_pressure": 1.8380614955418317e-19,
+      "energy_changes_at_updates": [
+        {
+          "step": 3,
+          "energy_change": -6.59605703390298e-12
+        },
+        {
+          "step": 6,
+          "energy_change": -6.6067151749393815e-12
+        },
+        {
+          "step": 9,
+          "energy_change": -6.616041048346233e-12
+        },
+        {
+          "step": 12,
+          "energy_change": -6.6271432785924844e-12
+        },
+        {
+          "step": 15,
+          "energy_change": -6.636025062789486e-12
+        },
+        {
+          "step": 18,
+          "energy_change": -6.647127293035737e-12
+        }
+      ],
+      "exact_checkpoint_steps": [
+        2,
+        5
+      ],
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    },
+    {
+      "case": "shielded-3-selected",
+      "every": 3,
+      "selected": true,
+      "frames": 21,
+      "max_charge": 9.511488818780833e-15,
+      "max_position": 0.0,
+      "max_velocity": 9.367506770274758e-17,
+      "max_force": 1.041527974976475e-14,
+      "max_energy": 1.3322676295501878e-15,
+      "max_pressure": 1.6449379835678513e-17,
+      "energy_changes_at_updates": [
+        {
+          "step": 3,
+          "energy_change": -1.8300050363961873e-09
+        },
+        {
+          "step": 6,
+          "energy_change": -1.8430306170102995e-09
+        },
+        {
+          "step": 9,
+          "energy_change": -1.8561148174001119e-09
+        },
+        {
+          "step": 12,
+          "energy_change": -1.8692607461900934e-09
+        },
+        {
+          "step": 15,
+          "energy_change": -1.8824675152018244e-09
+        },
+        {
+          "step": 18,
+          "energy_change": -1.8957329039892556e-09
+        }
+      ],
+      "exact_checkpoint_steps": [
+        2,
+        5
+      ],
+      "ensemble_continuations": [
+        {
+          "kind": "point",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "point",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "sphere",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nve",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "nvt",
+          "frames": 9,
+          "exact_restart": true
+        },
+        {
+          "kind": "body",
+          "bath": "npt",
+          "frames": 9,
+          "exact_restart": true
+        }
+      ]
+    }
+  ],
+  "analytic": {
+    "max_charge_error": 6.938893903907228e-18,
+    "held_frames": 8,
+    "frames": 13
+  },
+  "protocol": {
+    "frames": 11,
+    "update_steps": [
+      0,
+      4,
+      8
+    ],
+    "continuations": [
+      {
+        "frame_index": 3,
+        "global_step": 3,
+        "exact_restart": true
+      },
+      {
+        "frame_index": 5,
+        "global_step": 5,
+        "exact_restart": true
+      },
+      {
+        "frame_index": 8,
+        "global_step": 7,
+        "exact_restart": true
+      }
+    ]
+  },
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial QEQ/INTERLAYER",
+  "conventions": "Complete native charge energy with equilibrium updates at steps divisible by every, and exactly retained charges otherwise. Source Nevery uses the same global step schedule. Atomic self energies are added explicitly to source pair energies. Point coupling is one; shielded coupling is 14.4 with seventh-order taper and separate source molecule IDs. Native held-charge forces retain the parent complete energy at current geometry. Charge-relaxation energy changes are explicit and the total Hamiltonian need not be conserved across updates. NVT/NPT extended energy remains thermal/barostat accounting with those jumps. Protocol temperature/pressure ramps retain local clocks; charge schedules retain global phase."
+}
