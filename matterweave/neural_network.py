@@ -373,9 +373,10 @@ class NeuralNetworkPotential(_VirialPotential):
         lower = [0.,0.,0.] if tally is not None else None
         for i,j,delta,coordinates in leaves:
             force = tuple(-d.gradient for d in coordinates)
-            for a in range(3):
-                forces[i][a] += force[a]
-                forces[j][a] -= force[a]
+            if i != j:
+                for a in range(3):
+                    forces[i][a] += force[a]
+                    forces[j][a] -= force[a]
             if tally is not None:
                 _add_outer(tally,delta,force)
                 for k,(a,b) in enumerate(((1,0),(2,0),(2,1))):

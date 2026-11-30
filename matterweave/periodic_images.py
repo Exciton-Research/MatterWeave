@@ -20,12 +20,13 @@ from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
 from .eam import EAM
 from .adp import ADP
+from .neural_network import NeuralNetworkPotential
 
 
 IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
-                    BornMayerHuggins,RadialMixture,EAM,ADP)
+                    BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential)
 EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)
 
 
@@ -52,6 +53,8 @@ class PeriodicImages(_VirialPotential):
     remain primary-cell contributions.
     EAM and ADP include image densities and angular moments, with embedding
     and angular energies evaluated once per primary particle.
+    Neural descriptors retain distinct neighbor-image entries; atomic
+    networks are evaluated once per primary particle.
     Split long-range models retain their single nearest-image bare
     exclusion. ImageSpecialBonds supplies explicitly translated topology for
     finite pairs and bare long-range corrections, including self images.
@@ -63,7 +66,7 @@ class PeriodicImages(_VirialPotential):
 
     def __post_init__(self):
         if type(self.pair) not in IMAGE_PAIR_TYPES:
-            raise ValueError('periodic images require a supported pair, EAM, ADP or electrostatic model')
+            raise ValueError('periodic images require a supported pair, metal, neural or electrostatic model')
         if getattr(self.pair,'slab_factor',None) is not None:
             raise ValueError('slab electrostatics do not support PeriodicImages')
         if getattr(self.pair,'special_bonds',None) is not None and type(self.pair) not in EXCLUSION_TYPES:
@@ -71,8 +74,8 @@ class PeriodicImages(_VirialPotential):
         if type(self.max_images) is not int or self.max_images <= 0:
             raise ValueError('max_images must be a positive integer')
         if self.image_special_bonds is not None:
-            if type(self.pair) in (EAM,ADP):
-                raise ValueError('EAM and ADP image sums do not support molecular exclusions')
+            if type(self.pair) in (EAM,ADP,NeuralNetworkPotential):
+                raise ValueError('metal and neural image sums do not support molecular exclusions')
             if not isinstance(self.image_special_bonds,ImageSpecialBonds):
                 raise ValueError('image_special_bonds requires an ImageSpecialBonds topology')
             if getattr(self.pair,'special_bonds',None) is not None:
@@ -86,3 +89,15 @@ class PeriodicImages(_VirialPotential):
         if self.image_special_bonds is not None:
             self.image_special_bonds._validate_state(state)
         return self.pair._evaluate(_ImageState(state,self.max_images,self.image_special_bonds),tally)
+
+    def symmetry_values(self,state):
+        """Return primary-site descriptor rows for a wrapped neural model."""
+        if type(self.pair) is not NeuralNetworkPotential:
+            raise ValueError('symmetry values require a wrapped neural model')
+        return self.pair.symmetry_values(_ImageState(state,self.max_images))
+
+    def atomic_energies(self,state):
+        """Return primary-site atomic energies for a wrapped neural model."""
+        if type(self.pair) is not NeuralNetworkPotential:
+            raise ValueError('atomic energies require a wrapped neural model')
+        return self.pair.atomic_energies(_ImageState(state,self.max_images))
