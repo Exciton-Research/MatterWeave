@@ -97,7 +97,7 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
     if any(getattr(p,'reflects_particles',False) for p in potentials):
         raise ValueError('hard reflecting boundaries require dynamics rather than minimization')
     if any(getattr(p,'velocity_dependent',False) for p in potentials):
-        raise ValueError('velocity-dependent contacts require dynamics rather than energy minimization')
+        raise ValueError('velocity-dependent models require dynamics rather than energy minimization')
     current, norm = _measure(state, potentials,settings,constraints)
     if current.charges is not None:
         state = replace(state, charges=current.charges)

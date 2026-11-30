@@ -425,3 +425,6 @@ __all__ += ["CosineAcceleration"]
 
 from .intrinsic_torque import IntrinsicTorque
 __all__ += ["IntrinsicTorque"]
+
+from .sphere_rotational_drag import SphereRotationalDrag
+__all__ += ["SphereRotationalDrag"]

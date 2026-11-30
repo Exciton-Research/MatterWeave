@@ -425,6 +425,7 @@ def _parse(data):
             params=potential_spec(ParticleSprings.from_state(state,**arguments))
         for field, value in params.items():
             if name=='intrinsic_torque' and field=='torque':continue
+            if name=='sphere_rotational_drag' and field=='scale':continue
             if name=='attraction_field' and field in ('point','images'):continue
             if name=='group_spring' and (field=='point' or (field=='second_particles' and value is None)):continue
             if name=='particle_springs' and field=='direction':continue
@@ -534,9 +535,9 @@ def _parse(data):
         raise ValueError('hard reflecting boundaries require unconstrained dynamics')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
         if state.radii is None:
-            raise ValueError('granular contacts require sphere radii')
+            raise ValueError('velocity-dependent sphere models require sphere radii')
         if minimization is not None:
-            raise ValueError('velocity-dependent contacts require dynamics rather than minimization')
+            raise ValueError('velocity-dependent models require dynamics rather than minimization')
     return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt, constraints=constraints)
 
 

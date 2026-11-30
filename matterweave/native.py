@@ -109,6 +109,7 @@ from .group_spring import GroupSpring
 from .attraction_field import AttractionField
 from .cosine_acceleration import CosineAcceleration
 from .intrinsic_torque import IntrinsicTorque
+from .sphere_rotational_drag import SphereRotationalDrag
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -249,6 +250,7 @@ STYLES = {'snap': SNAP,
     'attraction_field': AttractionField,
     'cosine_acceleration': CosineAcceleration,
     'intrinsic_torque': IntrinsicTorque,
+    'sphere_rotational_drag': SphereRotationalDrag,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
