@@ -96,6 +96,8 @@ from .meltable_angles import MeltableWormlikeAngles
 from .bending_polynomials import QuarticAngles,MM3Angles,SimpleFourierAngles
 from .cross_angles import CrossAngles
 from .spica import SPICAAngles,SPICAPairs
+from .bonded_tables import TabulatedBonds,TabulatedAngles
+from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -198,6 +200,7 @@ STYLES = {
     'quartic_angles': QuarticAngles,'mm3_angles': MM3Angles,'simple_fourier_angles': SimpleFourierAngles,
     'cross_angles': CrossAngles,
     'spica_angles': SPICAAngles,'spica_pairs': SPICAPairs,
+    'tabulated_bonds': TabulatedBonds,'tabulated_angles': TabulatedAngles,
     'dreiding_hydrogen_bonds': DreidingHydrogenBonds,
     'charmm_coulomb': CharmmCoulomb,'charmm_implicit_dihedrals': CharmmImplicitDihedrals,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
@@ -263,6 +266,15 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
+    if style in ('tabulated_bonds','tabulated_angles') and 'files' in params:
+        files=params.pop('files')
+        if not isinstance(files,(tuple,list)):raise ValueError('bonded table files require rows of type, local path and section')
+        resolved=[]
+        for row in files:
+            if not isinstance(row,(tuple,list)) or len(row)!=3 or not isinstance(row[1],str) or not row[1]:
+                raise ValueError('bonded table files require type, local path and section')
+            resolved.append((row[0],Path(base_directory or Path.cwd())/row[1],row[2]))
+        return STYLES[style].from_files(resolved,**params)
     if style=='eam' and params.get('format')=='funcfl_alloy':
         params.pop('format');files=params.pop('files',None);mapping=params.pop('type_elements',())
         if params or not isinstance(files,(tuple,list)):
@@ -300,6 +312,8 @@ def potential_from_spec(spec, *, base_directory=None):
         if not isinstance(filename,str) or not filename:
             raise ValueError('potential file must be a nonempty local path')
         path = Path(base_directory or Path.cwd())/filename
+        if style in ('tabulated_bonds','tabulated_angles'):
+            return STYLES[style].from_file(path,**params)
         if style == 'neural_network':
             format_ = params.pop('format','native')
             if format_ == 'n2p2':
@@ -446,7 +460,7 @@ def validate_topology(potential, count):
         potential.special_bonds._validate_ids(range(count))
     if type(potential) is PeriodicImages and potential.image_special_bonds is not None:
         potential.image_special_bonds._validate_ids(range(count))
-    typed = isinstance(potential, (TypedBonds, TypedAngles, TypedDihedrals,
+    typed = isinstance(potential, (_Typed, TypedBonds, TypedAngles, TypedDihedrals,
                                   CharmmDihedrals,CharmmForceSwitchDihedrals,TypedImpropers,UreyBradleyAngles,
                                   Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,
                                   Class2P6Angles,Class2XEAngles,Class2XEDihedrals,

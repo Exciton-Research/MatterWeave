@@ -124,7 +124,7 @@ def _resolve_system(data,directory):
                'meltable_wormlike_angles':'Angles',
                'quartic_angles':'Angles','mm3_angles':'Angles','simple_fourier_angles':'Angles',
                'cross_angles':'Angles',
-               'spica_angles':'Angles',
+               'spica_angles':'Angles','tabulated_angles':'Angles','tabulated_bonds':'Bonds',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
                'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
@@ -216,7 +216,7 @@ def _resolve_system(data,directory):
             field = 'waters' if style=='tip4p_charges' else 'crossterms' if kind=='CMAP' else kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
-            angle_styles = {'spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
+            angle_styles = {'tabulated_angles':'table','spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
                             'meltable_wormlike_angles':'mwlc','gaussian_angles':'gaussian','cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
                             'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
@@ -227,7 +227,7 @@ def _resolve_system(data,directory):
                 'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
                 'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp',
                 'expression_dihedrals':'lepton'}
-            bond_styles={'fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
+            bond_styles={'tabulated_bonds':'table','fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
                 'shifted_harmonic_bonds':'harmonic/shift','cut_shifted_harmonic_bonds':'harmonic/shift/cut','gaussian_bonds':'gaussian',
                 'expression_bonds':'lepton'}
             typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','charmm_implicit_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles or style in bond_styles
@@ -257,7 +257,11 @@ def _resolve_system(data,directory):
                 else:
                     if coefficient_style == 'class2':
                         raise ValueError('Class II coefficient import requires a class2 potential')
-                    params['coefficients'] = imported.typed_coefficients(kind,coefficient_style)
+                    converted=imported.typed_coefficients(kind,coefficient_style)
+                    if style in ('tabulated_bonds','tabulated_angles'):
+                        if 'file' in params or 'files' in params:raise ValueError('choose imported or explicit bonded table files')
+                        params['files']=converted
+                    else:params['coefficients']=converted
                 if (style in ('charmm_dihedrals','charmm_force_switch_dihedrals','charmm_implicit_dihedrals') and 'pair_coefficients' not in params
                         and any(row[-1] for row in params['coefficients'])):
                     params['pair_coefficients'] = imported.pair_coefficients('lj/charmm')
@@ -346,7 +350,7 @@ def _parse(data):
         for entry in entries:
             if entry['style'] in ('bonds', 'fene_bonds', 'morse_bonds','dreiding_hydrogen_bonds'):
                 edges.extend(entry.get('bonds', []))
-            elif entry['style'] in ('typed_bonds','class2_bonds','expanded_fene_bonds'):
+            elif entry['style'] in ('typed_bonds','class2_bonds','expanded_fene_bonds','tabulated_bonds'):
                 edges.extend(row[:-1] for row in entry.get('bonds', []))
         arguments = (edges,spec.get('lj',(1.,1.,1.)),spec.get('coul',(1.,1.,1.)))
         special = (DrudeSpecialBonds(*arguments,pairs=spec['pairs']) if 'pairs' in spec else SpecialBonds(*arguments))
@@ -469,6 +473,11 @@ def read_run(path):
         directory = Path(path).resolve().parent
         sources = [Path(path).resolve()]
         if isinstance(data,dict):
+            system=data.get('system')
+            if isinstance(system,dict):
+                for name in ('file','template_file'):
+                    if isinstance(system.get(name),str):sources.append((directory/system[name]).resolve())
+            if 'system' in data:data=_resolve_system(data,directory)
             specs = data.get('potentials',())
             entries = ([dict(params,style=style) if isinstance(params,dict) else params for style,params in specs.items()]
                        if isinstance(specs,dict) else specs if isinstance(specs,list) else [])
@@ -486,6 +495,10 @@ def read_run(path):
                     if entry.get('format')=='funcfl_alloy':
                         for row in entry.get('files',()):
                             if isinstance(row,(tuple,list)) and len(row)==2 and isinstance(row[1],str):
+                                sources.append((directory/row[1]).resolve())
+                    if entry.get('style') in ('tabulated_bonds','tabulated_angles'):
+                        for row in entry.get('files',()):
+                            if isinstance(row,(tuple,list)) and len(row)==3 and isinstance(row[1],str):
                                 sources.append((directory/row[1]).resolve())
         from dataclasses import replace
         return replace(_parse(_resolve_files(data,directory)),source_paths=tuple(sources))
