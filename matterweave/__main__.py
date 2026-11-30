@@ -228,7 +228,9 @@ def _write_run(args, run):
                                   (args.dump_format != 'dcd' or state.step != dumped_state.step))):
                     if args.dump_format == 'dcd':
                         dump.write(state)
-                    elif args.dump_format in ('binary','extxyz'):
+                    elif args.dump_format == 'extxyz':
+                        dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
+                    elif args.dump_format == 'binary':
                         dump.write(state,forces=forces,box=box)
                     else:
                         write_dump_frame(dump, state, forces, box)
@@ -265,7 +267,8 @@ def _write_run(args, run):
                     break
             if last_step is not None:
                 if args.dump and args.dump_format in ('lammps','binary','extxyz') and dumped_state is not state:
-                    if args.dump_format in ('binary','extxyz'):dump.write(state,forces=forces,box=box)
+                    if args.dump_format=='extxyz':dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
+                    elif args.dump_format=='binary':dump.write(state,forces=forces,box=box)
                     else:write_dump_frame(dump, state, forces, box)
                 if args.checkpoint:
                     from .checkpoint import save_checkpoint
