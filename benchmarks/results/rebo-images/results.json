@@ -1,0 +1,861 @@
+{
+  "python": "3.14.4",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "diamond-primitive-static",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 2.220446049250313e-16,
+        "velocity": 0.0,
+        "force": 1.3766765505351941e-14,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 5.431419203283383e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "diamond-primitive-nve",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 2.220446049250313e-16,
+        "velocity": 1.942890293094024e-16,
+        "force": 5.573319583618286e-14,
+        "energy": 2.1316282072803006e-14,
+        "kinetic": 5.929230630780102e-21,
+        "pressure": 8.180955912706622e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "diamond-primitive-nvt",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 2.220446049250313e-16,
+        "velocity": 2.42861286636753e-16,
+        "force": 5.81756864903582e-14,
+        "energy": 1.2434497875801753e-14,
+        "kinetic": 8.470329472543003e-21,
+        "pressure": 8.177486465754669e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "diamond-primitive-npt",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 1.5543122344752192e-15,
+        "velocity": 5.169475958410885e-16,
+        "force": 7.4495964952348e-14,
+        "energy": 1.9539925233402755e-14,
+        "kinetic": 2.371692252312041e-20,
+        "pressure": 6.453171330633722e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "diamond-supercell-4x4x4-static",
+      "primary_particles": 2,
+      "source_particles": 128,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 5.105360578738782e-13,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 2.42861286636753e-17,
+        "force": 4.1522341120980855e-14,
+        "energy": 1.7763568394002505e-15,
+        "kinetic": 6.352747104407253e-22,
+        "pressure": 4.03670152859803e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "diamond-supercell-6x6x6-static",
+      "primary_particles": 2,
+      "source_particles": 432,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 1.0473844014313727e-12,
+      "max_errors": {
+        "position": 4.9960036108132044e-15,
+        "velocity": 4.5102810375396984e-17,
+        "force": 4.723998969780041e-14,
+        "energy": 1.723066134218243e-13,
+        "kinetic": 5.929230630780102e-21,
+        "pressure": 2.6732088764802597e-15,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "graphene-flat-primitive-static",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 1.1102230246251565e-16,
+        "velocity": 0.0,
+        "force": 1.2562173523633646e-13,
+        "energy": 1.5987211554602254e-14,
+        "kinetic": 0.0,
+        "pressure": 2.3341788571440425e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-flat-primitive-nve",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 2.498001805406602e-16,
+        "velocity": 8.673617379884035e-16,
+        "force": 1.2562173523633646e-13,
+        "energy": 1.9539925233402755e-14,
+        "kinetic": 3.621065849512134e-20,
+        "pressure": 2.5519950735963803e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-flat-primitive-nvt",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 2.636779683484747e-16,
+        "velocity": 8.205242041370298e-16,
+        "force": 1.437044927499187e-13,
+        "energy": 1.5987211554602254e-14,
+        "kinetic": 3.028142786434124e-20,
+        "pressure": 2.3341788571440425e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-flat-supercell-4x4x1-static",
+      "primary_particles": 2,
+      "source_particles": 32,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 3.1039754100348205e-13,
+      "max_errors": {
+        "position": 2.220446049250313e-16,
+        "velocity": 1.3877787807814457e-17,
+        "force": 1.547971820170524e-13,
+        "energy": 3.552713678800501e-15,
+        "kinetic": 2.117582368135751e-22,
+        "pressure": 8.424250880212369e-16,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-flat-supercell-6x6x1-static",
+      "primary_particles": 2,
+      "source_particles": 72,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 6.35553723846469e-13,
+      "max_errors": {
+        "position": 8.881784197001252e-16,
+        "velocity": 2.0816681711721685e-17,
+        "force": 1.7404789029759924e-13,
+        "energy": 1.7763568394002505e-15,
+        "kinetic": 4.235164736271502e-22,
+        "pressure": 1.1517479678313514e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-buckled-primitive-static",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 1.1102230246251565e-16,
+        "velocity": 0.0,
+        "force": 4.4797499043625066e-14,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 8.155368741435964e-16,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-buckled-primitive-nve",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 4.163336342344337e-16,
+        "velocity": 6.505213034913027e-16,
+        "force": 1.0880185641326534e-13,
+        "energy": 1.7763568394002505e-14,
+        "kinetic": 6.352747104407253e-20,
+        "pressure": 2.0430705738316846e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-buckled-primitive-nvt",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 2.3592239273284576e-16,
+        "velocity": 9.124645483638005e-16,
+        "force": 1.8063328610651297e-13,
+        "energy": 3.019806626980426e-14,
+        "kinetic": 8.046812998915853e-20,
+        "pressure": 3.7281375903086555e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-buckled-supercell-4x4x1-static",
+      "primary_particles": 2,
+      "source_particles": 32,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 2.2637100527411746e-13,
+      "max_errors": {
+        "position": 2.220446049250313e-16,
+        "velocity": 1.3877787807814457e-17,
+        "force": 6.660790625653834e-14,
+        "energy": 3.552713678800501e-15,
+        "kinetic": 2.117582368135751e-22,
+        "pressure": 8.38162334329995e-16,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "graphene-buckled-supercell-6x6x1-static",
+      "primary_particles": 2,
+      "source_particles": 72,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 5.730335187840533e-13,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 2.0816681711721685e-17,
+        "force": 7.375080484588952e-14,
+        "energy": 7.105427357601002e-15,
+        "kinetic": 4.235164736271502e-22,
+        "pressure": 1.2323423421255977e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "hydrogenated-primitive-static",
+      "primary_particles": 4,
+      "source_particles": 4,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 3.907985046680551e-14,
+        "energy": 3.552713678800501e-15,
+        "kinetic": 4.235164736271502e-22,
+        "pressure": 9.43689570931383e-16,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "hydrogenated-primitive-nve",
+      "primary_particles": 4,
+      "source_particles": 4,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 7.53563877964325e-15,
+        "force": 1.6996126728230365e-13,
+        "energy": 2.842170943040401e-14,
+        "kinetic": 1.6940658945086007e-19,
+        "pressure": 2.7755575615628914e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "hydrogenated-primitive-nvt",
+      "primary_particles": 4,
+      "source_particles": 4,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 7.299716386910404e-15,
+        "force": 1.3358598623981754e-13,
+        "energy": 2.4868995751603507e-14,
+        "kinetic": 1.9651164376299768e-19,
+        "pressure": 2.7755575615628914e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "hydrogenated-supercell-4x4x1-static",
+      "primary_particles": 4,
+      "source_particles": 64,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 3.2121874604662537e-13,
+      "max_errors": {
+        "position": 8.881784197001252e-16,
+        "velocity": 1.3877787807814457e-17,
+        "force": 7.160103673159446e-14,
+        "energy": 3.552713678800501e-15,
+        "kinetic": 0.0,
+        "pressure": 1.2267006750445074e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "hydrogenated-supercell-6x6x1-static",
+      "primary_particles": 4,
+      "source_particles": 144,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 7.119636670339781e-13,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 2.0816681711721685e-17,
+        "force": 9.209839681013755e-14,
+        "energy": 2.4868995751603507e-14,
+        "kinetic": 2.541098841762901e-21,
+        "pressure": 1.4616147362650123e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "mixed-chain-primitive-static",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.3431924723336124e-13,
+        "energy": 2.042810365310288e-14,
+        "kinetic": 0.0,
+        "pressure": 2.6298407895808396e-15,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "mixed-chain-primitive-nve",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.1038726316646716e-14,
+        "force": 4.3876013933186186e-13,
+        "energy": 2.042810365310288e-14,
+        "kinetic": 1.1502707423713399e-18,
+        "pressure": 2.6419838539126772e-15,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "mixed-chain-primitive-nvt",
+      "primary_particles": 2,
+      "source_particles": 2,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3100631690576847e-14,
+        "force": 4.3431924723336124e-13,
+        "energy": 2.042810365310288e-14,
+        "kinetic": 7.199780051661553e-19,
+        "pressure": 2.6515248330305496e-15,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "mixed-chain-supercell-4x1x1-static",
+      "primary_particles": 2,
+      "source_particles": 8,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 3.1441516057384433e-13,
+      "max_errors": {
+        "position": 1.6653345369377348e-16,
+        "velocity": 0.0,
+        "force": 1.2390088954816747e-13,
+        "energy": 5.329070518200751e-15,
+        "kinetic": 0.0,
+        "pressure": 6.722053469410127e-16,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "mixed-chain-supercell-6x1x1-static",
+      "primary_particles": 2,
+      "source_particles": 12,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 3.6060043839825084e-13,
+      "max_errors": {
+        "position": 2.220446049250313e-16,
+        "velocity": 0.0,
+        "force": 7.593925488436071e-14,
+        "energy": 3.552713678800501e-15,
+        "kinetic": 2.117582368135751e-22,
+        "pressure": 4.0245584642661925e-16,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "fractional-self-carbon-primitive-static",
+      "primary_particles": 1,
+      "source_particles": 1,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7763568394002505e-15,
+        "energy": 4.4986236957811343e-13,
+        "kinetic": 0.0,
+        "pressure": 7.949196856316121e-12,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "fractional-self-carbon-primitive-nve",
+      "primary_particles": 1,
+      "source_particles": 1,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.0408340855860843e-17,
+        "force": 3.552713678800501e-15,
+        "energy": 1.1111112030448567e-12,
+        "kinetic": 1.0587911840678754e-22,
+        "pressure": 8.888001445939153e-12,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "fractional-self-carbon-primitive-nvt",
+      "primary_particles": 1,
+      "source_particles": 1,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 7.105427357601002e-15,
+        "energy": 1.1111112030448567e-12,
+        "kinetic": 6.352747104407253e-22,
+        "pressure": 8.890665981198254e-12,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "fractional-self-carbon-primitive-npt",
+      "primary_particles": 1,
+      "source_particles": 1,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 1.3877787807814457e-16,
+        "velocity": 3.469446951953614e-17,
+        "force": 7.105427357601002e-15,
+        "energy": 1.362021606610142e-12,
+        "kinetic": 1.0587911840678754e-21,
+        "pressure": 1.036015717659211e-11,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "fractional-self-carbon-supercell-4x4x4-static",
+      "primary_particles": 1,
+      "source_particles": 64,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 9.28813764181774e-12,
+      "max_errors": {
+        "position": 3.3306690738754696e-16,
+        "velocity": 2.42861286636753e-17,
+        "force": 3.4006001140007847e-16,
+        "energy": 6.519229600598919e-13,
+        "kinetic": 9.529120656610879e-22,
+        "pressure": 5.207834163911684e-12,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "fractional-self-carbon-supercell-6x6x6-static",
+      "primary_particles": 1,
+      "source_particles": 216,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 1.3339179217858733e-11,
+      "max_errors": {
+        "position": 1.1657341758564144e-15,
+        "velocity": 4.5102810375396984e-17,
+        "force": 3.854780435182166e-16,
+        "energy": 6.73683331342545e-13,
+        "kinetic": 1.6940658945086007e-21,
+        "pressure": 5.10436137801662e-12,
+        "cell": 2.220446049250313e-16
+      }
+    },
+    {
+      "case": "self-hydrogen-chain-primitive-static",
+      "primary_particles": 1,
+      "source_particles": 1,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 1.3234889800848443e-23,
+        "pressure": 5.204170427930421e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "self-hydrogen-chain-primitive-nve",
+      "primary_particles": 1,
+      "source_particles": 1,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 1.3234889800848443e-23,
+        "pressure": 1.5612511283791264e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "self-hydrogen-chain-primitive-nvt",
+      "primary_particles": 1,
+      "source_particles": 1,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 1.3234889800848443e-23,
+        "pressure": 1.9081958235744878e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "self-hydrogen-chain-supercell-4x1x1-static",
+      "primary_particles": 1,
+      "source_particles": 4,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 4.3071547440850025e-14,
+      "max_errors": {
+        "position": 5.551115123125783e-17,
+        "velocity": 0.0,
+        "force": 1.3367196347209565e-16,
+        "energy": 2.0816681711721685e-16,
+        "kinetic": 1.3234889800848443e-23,
+        "pressure": 1.0408340855860843e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "self-hydrogen-chain-supercell-6x1x1-static",
+      "primary_particles": 1,
+      "source_particles": 6,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 5.693644340720727e-14,
+      "max_errors": {
+        "position": 1.6653345369377348e-16,
+        "velocity": 0.0,
+        "force": 4.575333167888829e-17,
+        "energy": 3.608224830031759e-16,
+        "kinetic": 1.3234889800848443e-23,
+        "pressure": 1.3877787807814457e-17,
+        "cell": 2.220446049250313e-16
+      }
+    },
+    {
+      "case": "null-overlap-primitive-static",
+      "primary_particles": 3,
+      "source_particles": 3,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 1.1102230246251565e-16,
+        "velocity": 0.0,
+        "force": 4.4797499043625066e-14,
+        "energy": 0.0,
+        "kinetic": 2.117582368135751e-22,
+        "pressure": 8.155368741435964e-16,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "null-overlap-primitive-nve",
+      "primary_particles": 3,
+      "source_particles": 3,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 4.163336342344337e-16,
+        "velocity": 6.505213034913027e-16,
+        "force": 1.0880185641326534e-13,
+        "energy": 1.7763568394002505e-14,
+        "kinetic": 6.352747104407253e-20,
+        "pressure": 2.0430705738316846e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "null-overlap-primitive-nvt",
+      "primary_particles": 3,
+      "source_particles": 3,
+      "frames": 13,
+      "exact_restart": true,
+      "max_source_force_spread": 0.0,
+      "max_errors": {
+        "position": 2.3592239273284576e-16,
+        "velocity": 9.124645483638005e-16,
+        "force": 1.8063328610651297e-13,
+        "energy": 3.019806626980426e-14,
+        "kinetic": 8.385626177817573e-20,
+        "pressure": 3.728354430743153e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "null-overlap-supercell-4x4x1-static",
+      "primary_particles": 3,
+      "source_particles": 48,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 2.120983510350838e-13,
+      "max_errors": {
+        "position": 2.220446049250313e-16,
+        "velocity": 1.3877787807814457e-17,
+        "force": 7.622552543113547e-14,
+        "energy": 3.552713678800501e-15,
+        "kinetic": 4.235164736271502e-22,
+        "pressure": 1.134592061601628e-15,
+        "cell": 4.440892098500626e-16
+      }
+    },
+    {
+      "case": "null-overlap-supercell-6x6x1-static",
+      "primary_particles": 3,
+      "source_particles": 108,
+      "frames": 1,
+      "exact_restart": false,
+      "max_source_force_spread": 5.658197675827302e-13,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 2.0816681711721685e-17,
+        "force": 6.679706941891005e-14,
+        "energy": 7.105427357601002e-15,
+        "kinetic": 0.0,
+        "pressure": 1.1279105391550524e-15,
+        "cell": 4.440892098500626e-16
+      }
+    }
+  ],
+  "potential_sha256": "70b77656397c0468631af41883d3b781f30432189f749eb0c3d724141055cbd4",
+  "native_ensembles": [
+    {
+      "case": "ensemble-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-body-langevin",
+      "exact_restart": true
+    }
+  ],
+  "refinement": {
+    "max_energy_drifts": [
+      6.671053398576987e-08,
+      1.667750737510687e-08,
+      4.16936885017094e-09
+    ],
+    "refinement_ratios": [
+      4.000030249445018,
+      4.000007668888088
+    ]
+  },
+  "independent": [
+    {
+      "kind": "isolated_dimer",
+      "labels": [
+        1,
+        1
+      ],
+      "radius": 1.36,
+      "energy": -6.176815040860095,
+      "force": 1.8269620945111598,
+      "max_error": 7.105427357601002e-15
+    },
+    {
+      "kind": "isolated_dimer",
+      "labels": [
+        1,
+        1
+      ],
+      "radius": 1.85,
+      "energy": -1.8240255896969275,
+      "force": 21.60098915990057,
+      "max_error": 3.552713678800501e-15
+    },
+    {
+      "kind": "isolated_dimer",
+      "labels": [
+        1,
+        2
+      ],
+      "radius": 1.04,
+      "energy": -4.485879426524076,
+      "force": -1.6791512329359826,
+      "max_error": 6.661338147750939e-16
+    },
+    {
+      "kind": "isolated_dimer",
+      "labels": [
+        1,
+        2
+      ],
+      "radius": 1.55,
+      "energy": -1.5927308884427374,
+      "force": 11.851302461340046,
+      "max_error": 0.0
+    },
+    {
+      "kind": "isolated_dimer",
+      "labels": [
+        2,
+        2
+      ],
+      "radius": 0.8800000000000001,
+      "energy": -4.470387017078426,
+      "force": 3.192953473112617,
+      "max_error": 8.881784197001252e-16
+    },
+    {
+      "kind": "isolated_dimer",
+      "labels": [
+        2,
+        2
+      ],
+      "radius": 1.4,
+      "energy": -1.1942184686246249,
+      "force": 8.012756181044782,
+      "max_error": 2.220446049250313e-16
+    },
+    {
+      "kind": "fractional_self_cell_work",
+      "energy_difference": 0.02327272386844914,
+      "integrated_negative_virial": 0.023272723868448142,
+      "quadrature_evaluations": 792,
+      "max_error": 9.992007221626409e-16
+    }
+  ],
+  "amu_to_native_mass": 0.00010364269,
+  "source_pressure_conversion": 1602176.5,
+  "source_boltzmann": 8.617343e-05,
+  "exact_continuations": 30
+}
