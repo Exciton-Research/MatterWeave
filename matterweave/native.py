@@ -12,6 +12,7 @@ from .reciprocal_only import ReciprocalEwald,ReciprocalPPPM
 
 from .softcore_lj import SoftCoreLennardJones
 from .softcore_coulomb import SoftCoreCoulomb
+from .gapsys_coulomb import GapsysCoulomb
 from .softcore_class2 import SoftCoreClass2LennardJones
 
 from .zero_pair import ZeroPair
@@ -318,6 +319,7 @@ STYLES = {
     'softcore_lj': SoftCoreLennardJones,
     'softcore_coulomb': SoftCoreCoulomb,
     'softcore_class2': SoftCoreClass2LennardJones,
+    'gapsys_coulomb': GapsysCoulomb,
     'attraction_field': AttractionField,
     'cosine_acceleration': CosineAcceleration,
     'intrinsic_torque': IntrinsicTorque,

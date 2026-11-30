@@ -104,7 +104,7 @@ class SoftCoreCoulomb(_RadialPair):
             if self.cutoff_mode!='none':
                 edge,edge_force=self._weighted(state,i,j,self.cutoff,weight);value=Fraction(value)-Fraction(edge)
                 if self.cutoff_mode=='force_shift':value+=(Fraction(r)-Fraction(self.cutoff))*Fraction(edge_force);radial=Fraction(radial)-Fraction(edge_force)
-            if not r and radial:raise ValueError('shifted soft-core Coulomb force is undefined at overlapping centers')
+            if not r and radial:raise ValueError('soft-core Coulomb force is undefined at overlapping centers')
             energy+=Fraction(value);addition=tuple(Fraction(radial)*Fraction(float(v))/Fraction(r) if r else Fraction(0) for v in delta)
             if i!=j:
                 for k,v in enumerate(addition):forces[i][k]+=v;forces[j][k]-=v

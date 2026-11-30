@@ -564,3 +564,6 @@ __all__ += ["SoftCoreCoulomb"]
 
 from .softcore_class2 import SoftCoreClass2LennardJones
 __all__ += ["SoftCoreClass2LennardJones"]
+
+from .gapsys_coulomb import GapsysCoulomb
+__all__ += ["GapsysCoulomb"]
