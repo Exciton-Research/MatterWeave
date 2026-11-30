@@ -1,14 +1,14 @@
 {
   "date": "2026-11-30",
   "pdf": {
-    "manuscript_pages": 8,
-    "words": 3218,
+    "manuscript_pages": 10,
+    "words": 3719,
     "standalone_figure_pages": 1,
     "embedded_fonts": 19,
     "undefined_references": false,
     "bibtex_warnings": false,
     "overfull_boxes": false,
-    "pdf_sha256": "a594addae0e7f6f911a3f5c24cdec12fd55268cbbae48ec14893401c8ef78bd7"
+    "pdf_sha256": "22dc533dddb251568ea0b153cb429b907b0f69ad7ba86937fc887b8d18518cb9"
   },
   "user_guide": {
     "python_blocks": [
@@ -54,5 +54,20 @@
     "doi_fields": 6,
     "documentation_url": 1
   },
-  "scope": "Document assembly and example execution; physics results remain the separately identified audited snapshot."
+  "scope": "Document assembly and example execution; physics results remain the separately identified audited snapshot.",
+  "sampled_workflow": {
+    "trajectories": 48,
+    "observations": 5760,
+    "replicas_per_timestep": 8,
+    "timesteps": [
+      0.2,
+      0.1,
+      0.05
+    ],
+    "exact_free_energy": 2.0794415416798357,
+    "full_sample_intervals_containing_analytic": 4,
+    "full_sample_intervals_total": 6,
+    "pointwise_student_intervals": true
+  },
+  "documentation_check": "python devtools/check_docs.py; all six declared scenarios passed with NumPy"
 }

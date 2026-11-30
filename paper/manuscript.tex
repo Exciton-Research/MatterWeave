@@ -33,6 +33,8 @@ improve by factors of 10.27 and 7.83, respectively; these reference kernels
 remain substantially slower than optimized ordinary interactions. Complete
 NumPy suites pass 2,387 tests on Python 3.10 and 3.14, and 80 selected
 continuations preserve 511 arrays and metadata blocks byte for byte.
+A separate 48-trajectory harmonic sampling control connects dynamics,
+free-energy estimation and uncertainty across independent replicas.
 The resulting evidence supports the tested models and workflows, with
 explicit limits on performance, statistical inference and portability.
 \end{abstract}
@@ -257,9 +259,10 @@ decorrelate or assess the sampling adequacy of the input ensembles.
 
 We distinguish independent analytic checks, differential consistency,
 matched reference calculations, phase continuation and package validation.
-The frozen November 2026 snapshot is identified by hashes in the accompanying
-evidence manifest. No simulation results were recomputed merely to generate
-the manuscript tables and figures.
+The original November 2026 audit snapshot is identified by hashes in the
+accompanying evidence manifest. Its tables and figures are regenerated from
+frozen observations. A separate sampled harmonic experiment below uses the
+subsequent force-accumulation implementation and records its own runtime hashes.
 
 The multistate benchmark evaluates explicit LJ activation, nonlinear Morse
 parameters and physical-charge changes. It covers two temperatures, compact
@@ -374,6 +377,74 @@ Maximum matched-limit force differences are approximately
 $1.3\times10^{-15}$. Certified accumulation and cutoff caching therefore
 improve this cost substantially without making the reference path a
 substitute for an optimized large-system kernel.
+
+\subsection{A sampled free-energy workflow}
+
+An end-to-end analytic control connects dynamics, cross-state energies,
+estimators and replica uncertainty. Two unit-mass particles have a fixed
+center of mass, open boundaries and relative displacement $q$, with
+$U_k(q)=k|q|^2/2$. The center-of-mass partition factor cancels, giving
+\begin{equation}
+ \Delta F=\frac{3}{2}k_B T\log(k_1/k_0)=2.07944154168
+ \quad (k_0=1,\ k_1=4,\ k_BT=1).
+\end{equation}
+Eight independent replicas per timestep use two endpoint windows each.
+BAOAB~\cite{leimkuhler2013} runs at $\Delta t=0.20,0.10,0.05$ with damping
+time one, canonical relative initial conditions and projected noise that
+preserves zero total momentum. Each trajectory discards 20 time units and
+then samples every time unit for 120 time units. Seeds follow the fixed rule
+$1000+100i+2r+w$, for timestep index $i$, replica $r$ and window $w$;
+no seed selection is performed. All 5,760 cross-state observation pairs
+are checked against the analytic harmonic energies.
+
+TI uses $k(\lambda)=\exp(\lambda\log4)$, whose ensemble mean derivative is
+constant. The two-endpoint trapezoid therefore has no quadrature bias in
+expectation. BAR uses forward and reverse energy differences. Two-state
+MBAR checks the first replica at each timestep; because it solves the same
+estimating equation as BAR, that agreement tests API consistency rather than
+independent statistical evidence.
+
+\begin{table}[htbp]
+\centering
+\input{generated/workflow-table}
+\caption{Sampled harmonic free energies using 120 observations per window.
+Uncertainties are approximate pointwise 95\% Student half-widths across
+eight independent replica estimates, with seven degrees of freedom.
+The final column compares BAR and MBAR for the first replica only.}
+\label{tab:workflow}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.85\linewidth,height=6cm,xlabel={Samples per window},
+ylabel={BAR free-energy estimate},xmin=20,xmax=130,
+legend style={at={(.98,.98)},anchor=north east},legend columns=3]
+\addplot+[error bars/.cd,y dir=both,y explicit] table[x=samples,y=bar,y error=bar_error,col sep=comma]{generated/workflow-0.20.csv};
+\addlegendentry{$\Delta t=.20$}
+\addplot+[error bars/.cd,y dir=both,y explicit] table[x=samples,y=bar,y error=bar_error,col sep=comma]{generated/workflow-0.10.csv};
+\addlegendentry{$\Delta t=.10$}
+\addplot+[error bars/.cd,y dir=both,y explicit] table[x=samples,y=bar,y error=bar_error,col sep=comma]{generated/workflow-0.05.csv};
+\addlegendentry{$\Delta t=.05$}
+\addplot[black,dashed,domain=20:130,forget plot]{2.07944154168};
+\end{axis}
+\end{tikzpicture}
+\caption{Sample-count sensitivity using nested trajectory prefixes.
+Error bars are replica Student intervals; the dashed line is analytic.
+Prefixes are correlated, so this plot is not a sequence of independent tests.}
+\label{fig:workflow}
+\end{figure}
+
+The two coarsest-step full-sample intervals miss the exact value; the other
+four include it (Table~\ref{tab:workflow}). Neither monotonic convergence
+nor calibrated interval coverage follows from this experiment. Frames within
+a trajectory are correlated, and only the independent replicas determine
+the reported intervals. Prefixes at 30, 60 and 120 observations illustrate
+sampling sensitivity (Fig.~\ref{fig:workflow}). Harmonic BAOAB has a special
+exact configurational invariant marginal in exact arithmetic, while its
+kinetic marginal depends on timestep~\cite{leimkuhler2013}. This control
+therefore tests workflow wiring and finite sampling; it is not evidence of
+general anharmonic timestep accuracy or a realistic material application.
 
 \section{Discussion and limitations}
 

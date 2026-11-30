@@ -16,8 +16,10 @@ submitted or accepted publication.
 
 The paper covers model composition, execution paths, physical-phase
 checkpoints, range-preserving force/virial contractions, bounded rational
-cell-work accumulation and conditioning-aware MBAR convergence. Reported
-results are the archived small-system comparisons and diagnostic timings.
+cell-work accumulation and conditioning-aware MBAR convergence. A separate
+sampled harmonic workflow adds timestep and sample-count sensitivity with
+uncertainty across independent replicas. Reported results include archived
+small-system comparisons and diagnostic timings.
 It does not claim new force-field theory, a new statistical estimator,
 complete LAMMPS parity or optimized throughput for all native models.
 
@@ -51,7 +53,8 @@ checkout containing the saved audit records, which are excluded from the
 source archive. In that checkout, use the standard library:
 
 ```sh
-python3 paper/generate_results.py
+python3 paper/generate_results.py --historical-snapshot
+python3 paper/generate_workflow.py
 ```
 
 Compile with Tectonic, which runs the required bibliography and reference
@@ -103,7 +106,14 @@ in the draft is taken from the configured development remote; it is not an
 archival DOI or proof of a public release. The original short timing artifact
 records CPU affinity but not CPU model. A production-performance claim would
 need a new experiment with full hardware provenance and longer repeated runs.
-The present paper explicitly limits its performance interpretation.
+The present paper explicitly limits its performance interpretation. New
+longer benchmark results are recorded separately from the historical audit.
+The sampled harmonic workflow is documented in `docs/scientific-example.md`;
+its observations, seeds and runtime hashes are in
+`benchmarks/results/harmonic-free-energy/results.json`. The two coarsest-step
+full-sample intervals exclude the analytic value; the draft reports this
+without selecting different seeds. `workflow-evidence.json` records the
+input hash and nine sample-count/timestep summaries.
 
 The tested runtime wheel is identified by SHA256
 `60c125ca3f6b12caeff1dc9da963b72519ab060df8f6a7405c940148b2bb1135`.
