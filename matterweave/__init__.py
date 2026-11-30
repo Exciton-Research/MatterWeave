@@ -385,6 +385,8 @@ __all__ += ["PropertyChunks","property_chunks"]
 from .chunk_springs import ChunkSprings
 __all__ += ["ChunkSprings"]
 from .gyration_spring import GyrationSpring
+from .density_bias import DensityMode,DensityModeBias
+__all__ += ['DensityMode','DensityModeBias']
 __all__ += ["GyrationSpring"]
 from .particle_springs import ParticleSprings
 __all__ += ["ParticleSprings"]

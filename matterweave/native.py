@@ -104,6 +104,7 @@ from .cosine_impropers import CosineSquaredImpropers,RingImpropers
 from .initial_bonds import InitialLengthBonds
 from .chunk_springs import ChunkSprings
 from .gyration_spring import GyrationSpring
+from .density_bias import DensityModeBias
 from .particle_springs import ParticleSprings
 from .group_spring import GroupSpring
 from .attraction_field import AttractionField
@@ -252,6 +253,7 @@ STYLES = {'snap': SNAP,
     'initial_length_bonds': InitialLengthBonds,
     'chunk_springs': ChunkSprings,
     'gyration_spring': GyrationSpring,
+    'density_mode_bias': DensityModeBias,
     'particle_springs': ParticleSprings,
     'group_spring': GroupSpring,
     'attraction_field': AttractionField,

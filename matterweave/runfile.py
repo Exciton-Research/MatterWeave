@@ -418,12 +418,19 @@ def _parse(data):
             from .native import potential_spec
             arguments={key:value for key,value in params.items() if key not in ('style','target_radius')}
             params=potential_spec(GyrationSpring.from_state(state,**arguments))
+        if name=='density_mode_bias' and 'modes' in params:
+            from .density_bias import DensityModeBias
+            from .native import potential_spec
+            if 'wavevector' in params:raise ValueError('density bias requires modes or wavevector, not both')
+            arguments={key:value for key,value in params.items() if key not in ('style','modes')}
+            params=potential_spec(DensityModeBias.from_cell(state.cell,params['modes'],**arguments))
         if name=='particle_springs' and 'reference_positions' not in params:
             from .particle_springs import ParticleSprings
             from .native import potential_spec
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(ParticleSprings.from_state(state,**arguments))
         for field, value in params.items():
+            if name=='density_mode_bias' and field=='coordinates':continue
             if name=='charge_dynamics' and field in ('damping_time','bath_seed'):continue
             if name=='mdr' and field in ('region_walls','wall_dt'):continue
             if name in ('intrinsic_torque','torque_override') and field=='torque':continue
