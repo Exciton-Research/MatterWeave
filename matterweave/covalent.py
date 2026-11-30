@@ -189,9 +189,12 @@ class Tersoff(_VirialPotential):
                     if s >= p.cutoff:
                         continue
                     cosine = sum(x*y for x,y in zip(u,v))/(r*s)
-                    denominator = p.d**2+(p.h-cosine)**2
-                    g = p.gamma*(1+p.c**2/p.d**2-p.c**2/denominator)
-                    dg = -2*p.gamma*p.c**2*(p.h-cosine)/denominator**2
+                    if hasattr(p,'_angular'):
+                        g,dg = p._angular(cosine)
+                    else:
+                        denominator = p.d**2+(p.h-cosine)**2
+                        g = p.gamma*(1+p.c**2/p.d**2-p.c**2/denominator)
+                        dg = -2*p.gamma*p.c**2*(p.h-cosine)/denominator**2
                     fck,dfck = p._cut(s)
                     argument = p.lambda3*(r-s)
                     exponential = exp(argument**p.m)
@@ -200,7 +203,9 @@ class Tersoff(_VirialPotential):
                     zeta += value
                     environments.append((k,v,s,cosine,value*derivative,
                         dfck*g*exponential-value*derivative,fck*dg*exponential))
-                if zeta <= 0 or pair.beta == 0:
+                if hasattr(pair,'_bond'):
+                    bond,db = pair._bond(zeta)
+                elif zeta <= 0 or pair.beta == 0:
                     bond,db = 1.,0.
                 else:
                     log_t = pair.n*(log(pair.beta)+log(zeta))
@@ -212,8 +217,8 @@ class Tersoff(_VirialPotential):
                 value = .5*fc*(repulsion+bond*attraction)
                 direct = .5*(dfc*(repulsion+bond*attraction)+fc*(-pair.lambda1*repulsion-pair.lambda2*bond*attraction))
                 coefficient = .5*fc*attraction*db
-                if hasattr(pair,'_blended_radial'):
-                    repulsive,attractive,drepulsive,dattractive = pair._blended_radial(r,fc,dfc)
+                if hasattr(pair,'_radial_terms'):
+                    repulsive,attractive,drepulsive,dattractive = pair._radial_terms(r,fc,dfc)
                     value = .5*(repulsive+bond*attractive)
                     direct = .5*(drepulsive+bond*dattractive)
                     coefficient = .5*attractive*db
@@ -236,7 +241,7 @@ def _mixture_records(path,size):
                  for i in range(0,len(tokens),size))
 
 
-def _initialize_mixture(potential,kind,size):
+def _initialize_mixture(potential,kind,size,parameter_factory=None):
     records = tuple(tuple(row) for row in potential.records)
     if not records or any(len(row) != size for row in records):
         raise ValueError('invalid covalent coefficient records')
@@ -263,7 +268,9 @@ def _initialize_mixture(potential,kind,size):
             continue
         if key in params:
             raise ValueError('duplicate covalent triplet coefficients')
-        if kind == 'sw':
+        if parameter_factory is not None:
+            params[key] = parameter_factory(key,row)
+        elif kind == 'sw':
             values = list(row[3:13])
             if key[1] != key[2]:
                 # SW cross-triplet records commonly put zeros in unused
@@ -377,7 +384,7 @@ class TersoffZBL(Tersoff):
             raise ValueError('Tersoff m must be 1 or 3')
         return cls(int(values[0]),*values[1:],bohr_radius=bohr_radius,coulomb_constant=coulomb_constant)
 
-    def _blended_radial(self,r,fc,dfc):
+    def _radial_terms(self,r,fc,dfc):
         x = self.switch_rate*(r-self.switch_distance)
         fermi = 1/(1+exp(-x)) if x >= 0 else exp(x)/(1+exp(x))
         df = self.switch_rate*fermi*(1-fermi)

@@ -57,6 +57,7 @@ from .longrange_qeq import LongRangeQEq
 from .dipole_shifted import DipoleShiftedForce
 from .covalent import (StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture,
                        TersoffZBL, TersoffZBLMixture)
+from .tersoff_modified import TersoffModified,TersoffModifiedMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 
@@ -82,6 +83,7 @@ __all__ += ['StressNPT']
 __all__ += ['StillingerWeber', 'Tersoff']
 __all__ += ['StillingerWeberMixture', 'TersoffMixture']
 __all__ += ['TersoffZBL','TersoffZBLMixture']
+__all__ += ['TersoffModified','TersoffModifiedMixture']
 __all__ += ['PPPM']
 __all__ += ['ChargeEquilibration','ChargeSolution']
 __all__ += ['LongRangeQEq']

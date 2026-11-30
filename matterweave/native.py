@@ -47,6 +47,7 @@ from .dipole_mesh import DipolePPPM
 from .dipole_shifted import DipoleShiftedForce
 from .covalent import (StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture,
                        TersoffZBL, TersoffZBLMixture)
+from .tersoff_modified import TersoffModified,TersoffModifiedMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -102,6 +103,7 @@ STYLES = {
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
     'stillinger_weber_mixture': StillingerWeberMixture, 'tersoff_mixture': TersoffMixture,
     'tersoff_zbl': TersoffZBL, 'tersoff_zbl_mixture': TersoffZBLMixture,
+    'tersoff_modified': TersoffModified, 'tersoff_modified_mixture': TersoffModifiedMixture,
 }
 
 
@@ -218,6 +220,16 @@ def potential_from_spec(spec, *, base_directory=None):
             if format_ == 'funcfl':
                 return EAM.from_funcfl(path,element=element,type_elements=mapping)
             return EAM.from_setfl(path,type_elements=mapping,fs=format_ == 'fs')
+        if style in ('tersoff_modified','tersoff_modified_mixture'):
+            if params.keys()-{'element','constant_term'}:
+                raise ValueError('modified Tersoff files accept element or type_elements and constant_term')
+            if style == 'tersoff_modified':
+                if mapping or not isinstance(params.get('element'),str):
+                    raise ValueError('single-element modified Tersoff file requires element')
+                return TersoffModified.from_file(path,**params)
+            if 'element' in params:
+                raise ValueError('modified Tersoff mixture files use type_elements')
+            return TersoffModifiedMixture.from_file(path,type_elements=mapping,**params)
         if style == 'tersoff_zbl':
             element = params.pop('element',None)
             if mapping or not isinstance(element,str) or params.keys()-{'bohr_radius','coulomb_constant'}:
