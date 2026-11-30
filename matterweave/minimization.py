@@ -1,4 +1,4 @@
-"""Fixed-cell nonlinear conjugate-gradient minimization of conservative energy."""
+"""Fixed-cell conjugate-gradient or steepest-descent energy minimization."""
 
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -17,8 +17,10 @@ class MinimizationSettings:
     dmax: float = .1
     amax: float = .1
     rotation_scale: float = 1.
+    method: str = 'cg'
 
     def __post_init__(self):
+        if self.method not in ('cg','sd'):raise ValueError('minimization method must be cg or sd')
         for name in ("ftol", "etol", "dmax", "amax", "rotation_scale"):
             value = getattr(self, name)
             try:valid=not isinstance(value,bool) and isinstance(value,Real) and isfinite(value) and value>=0
@@ -163,7 +165,7 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
         unit = tuple(tuple(x/norm for x in row) for row in gradient)
         # Store h / ||F||. The scaled Polak-Ribiere update avoids squaring
         # the potentially large forces in a compressed starting structure.
-        if direction is None or iterations % (3*len(unit)) == 0:
+        if settings.method=='sd' or direction is None or iterations % (3*len(unit)) == 0:
             direction = unit
         else:
             beta = max(0., norm/previous_norm - _dot(unit, previous_unit))
