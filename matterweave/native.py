@@ -128,6 +128,7 @@ from .berendsen import BerendsenTemperature
 from .berendsen_pressure import BerendsenPressure
 from .cell_deformation import CellDeformation
 from .cell_oscillation import CellOscillation
+from .cell_polynomial import CellPolynomial
 from .canonical_rescale import CanonicalVelocityRescale
 from .csld import CSLDTemperature
 from .particle_springs import ParticleSprings
@@ -297,6 +298,7 @@ STYLES = {
     'berendsen_pressure': BerendsenPressure,
     'cell_deformation': CellDeformation,
     'cell_oscillation': CellOscillation,
+    'cell_polynomial': CellPolynomial,
     'canonical_velocity_rescale': CanonicalVelocityRescale,
     'csld_temperature': CSLDTemperature,
     'particle_springs': ParticleSprings,

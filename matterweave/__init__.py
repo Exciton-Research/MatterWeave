@@ -538,3 +538,5 @@ from .cell_deformation import CellDeformation,CellDeformationResponse
 __all__ += ['CellDeformation','CellDeformationResponse']
 
 from .cell_oscillation import CellOscillation,CellOscillationResponse
+
+from .cell_polynomial import CellPolynomial,CellPolynomialResponse

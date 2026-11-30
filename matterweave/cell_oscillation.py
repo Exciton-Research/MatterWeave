@@ -69,7 +69,7 @@ class CellOscillation:
     velocity_dependent=True
 
     def __post_init__(self):
-        reference=Cell(self.reference_lengths,self.reference_tilts,self.periodic);_number(reference.volume,'oscillation reference volume',positive=True);axial=_rows(self.axial,'xyz','axial oscillation');tilt=_rows(self.tilt,('xy','xz','yz'),'tilt oscillation')
+        reference=Cell(self.reference_lengths,self.reference_tilts,self.periodic);_number(reference.volume,'oscillation reference volume',positive=True);axial=_rows(self.axial,('x','y','z'),'axial oscillation');tilt=_rows(self.tilt,('xy','xz','yz'),'tilt oscillation')
         if not axial and not tilt:raise ValueError('cell oscillation requires an axial or tilt target')
         if self.remap not in ('x','none'):raise ValueError('cell oscillation remap must be x or none')
         if any(type(v) is not int or v<0 for v in (self.start_step,self.step_offset)):raise ValueError('cell oscillation clocks require nonnegative integers')
