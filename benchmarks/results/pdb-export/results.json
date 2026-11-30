@@ -1,0 +1,515 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "source_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_converter_controls": [
+    {
+      "case": "orthogonal-anonymous-sequential",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "orthogonal-anonymous-preserved",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "orthogonal-chemical-sequential",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "orthogonal-chemical-preserved",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "triclinic-anonymous-sequential",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "triclinic-anonymous-preserved",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "triclinic-chemical-sequential",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "triclinic-chemical-preserved",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "partial-anonymous-sequential",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "partial-anonymous-preserved",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "partial-chemical-sequential",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "partial-chemical-preserved",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384379090781,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "open-anonymous-sequential",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384403520128,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "open-anonymous-preserved",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384403520128,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "open-chemical-sequential",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384403520128,
+      "independent_morse_energy_error": 0.0
+    },
+    {
+      "case": "open-chemical-preserved",
+      "frames": 3,
+      "source_converter_columns_exact": true,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 0.0004054384403520128,
+      "independent_morse_energy_error": 0.0
+    }
+  ],
+  "native_controls": [
+    {
+      "case": "point-nve",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.7879992450372555e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "point-nvt",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.788021621360272e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "point-langevin",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 6.010881611473451e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "point-npt",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.492548464580693e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "point-aniso",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.490856161705082e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "point-axis",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.788021867074832e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "point-triclinic",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.4892726438104944e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "point-stress",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.5602355439443585e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "sphere-nve",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.7879992450372555e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "sphere-nvt",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.7880208416728465e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "sphere-langevin",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 6.010881611473451e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "sphere-npt",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.492547685692628e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "sphere-aniso",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.4908553831278795e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "sphere-axis",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.788021087387406e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "sphere-triclinic",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.489271865455336e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "sphere-stress",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.560234765811245e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "body-nve",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.7879992450372555e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "body-nvt",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.788020823554007e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "body-langevin",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 6.010881611473451e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "body-npt",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.492547667707015e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "body-aniso",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.4908553650534486e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "body-axis",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.7880210693129754e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "body-triclinic",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.4892718473364965e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "body-stress",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.560234747825632e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "mixed-nve",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.7879992450372555e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "mixed-nvt",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.788021178114832e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "mixed-langevin",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 6.010881611473451e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "mixed-npt",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.492548021690524e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "mixed-aniso",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.490855718992549e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "mixed-axis",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 4.788021423829392e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "mixed-triclinic",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.489272201275597e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    },
+    {
+      "case": "mixed-stress",
+      "frames": 9,
+      "decimal_rounding_exact": true,
+      "max_coordinate_quantization": 5.56023510145387e-05,
+      "original_physical_checkpoint_exact": true,
+      "fresh_point_import_checkpoint_exact": true
+    }
+  ],
+  "independent_literal_controls": [
+    {
+      "case": "literal-0",
+      "atoms": 2,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-1",
+      "atoms": 3,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-2",
+      "atoms": 4,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-3",
+      "atoms": 5,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-4",
+      "atoms": 6,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-5",
+      "atoms": 7,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-6",
+      "atoms": 8,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-7",
+      "atoms": 2,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-8",
+      "atoms": 3,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-9",
+      "atoms": 4,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-10",
+      "atoms": 5,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-11",
+      "atoms": 6,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-12",
+      "atoms": 7,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-13",
+      "atoms": 8,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-14",
+      "atoms": 2,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-15",
+      "atoms": 3,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-16",
+      "atoms": 4,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-17",
+      "atoms": 5,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-18",
+      "atoms": 6,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-19",
+      "atoms": 7,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-20",
+      "atoms": 8,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-21",
+      "atoms": 2,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-22",
+      "atoms": 3,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    },
+    {
+      "case": "literal-23",
+      "atoms": 4,
+      "serials_charges_decimal_positions_and_bonds_exact": true
+    }
+  ]
+}
