@@ -317,3 +317,6 @@ __all__ += ["Gyration","gyration","center_of_mass","center_of_mass_velocity"]
 
 from .correlations import (Displacements,DisplacementTracker,displacements,mean_squared_displacement,non_gaussian_displacement,velocity_autocorrelation)
 __all__ += ["Displacements","DisplacementTracker","displacements","mean_squared_displacement","non_gaussian_displacement","velocity_autocorrelation"]
+
+from .mass_rotation import inertia_tensor,angular_momentum
+__all__ += ["inertia_tensor","angular_momentum"]
