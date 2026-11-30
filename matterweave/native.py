@@ -48,6 +48,7 @@ from .dipole_shifted import DipoleShiftedForce
 from .covalent import (StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture,
                        TersoffZBL, TersoffZBLMixture)
 from .tersoff_modified import TersoffModified,TersoffModifiedMixture
+from .shifted_tersoff import ShiftedTersoff
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -104,6 +105,7 @@ STYLES = {
     'stillinger_weber_mixture': StillingerWeberMixture, 'tersoff_mixture': TersoffMixture,
     'tersoff_zbl': TersoffZBL, 'tersoff_zbl_mixture': TersoffZBLMixture,
     'tersoff_modified': TersoffModified, 'tersoff_modified_mixture': TersoffModifiedMixture,
+    'shifted_tersoff': ShiftedTersoff,
 }
 
 
@@ -116,7 +118,7 @@ def potential_spec(potential):
         if not f.init:
             continue
         value = getattr(potential, f.name)
-        if type(potential) is PeriodicImages and f.name == 'pair':
+        if type(potential) in (PeriodicImages,ShiftedTersoff) and f.name == 'pair':
             value = potential_spec(value)
         if type(potential) is LongRangeQEq and f.name == 'electrostatics':
             value = potential_spec(value)
@@ -142,7 +144,7 @@ def potential_from_spec(spec, *, base_directory=None):
         if not isinstance(params['image_special_bonds'],dict):
             raise ValueError('image_special_bonds must be an object')
         params['image_special_bonds'] = ImageSpecialBonds(**params['image_special_bonds'])
-    if style == 'periodic_images' and isinstance(params.get('pair'),dict):
+    if style in ('periodic_images','shifted_tersoff') and isinstance(params.get('pair'),dict):
         params['pair'] = potential_from_spec(params['pair'],base_directory=base_directory)
     if style == 'qeq_long_range' and isinstance(params.get('electrostatics'),dict):
         params['electrostatics'] = potential_from_spec(params['electrostatics'],base_directory=base_directory)

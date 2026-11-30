@@ -10,9 +10,11 @@ from .potentials import _VirialPotential
 from .pressure import _add_outer
 
 
-def _neighbors(state,cutoff):
+def _neighbors(state,cutoff,excluded_types=()):
     neighbors = [[] for _ in state.ids]
     for i,j,d,squared in neighbor_pairs(state,cutoff):
+        if state.types[i] in excluded_types or state.types[j] in excluded_types:
+            continue
         if squared == 0:
             raise ValueError('covalent particles overlap')
         r = sqrt(squared)
@@ -89,7 +91,7 @@ class StillingerWeber(_VirialPotential):
     def _evaluate(self,state,tally):
         if hasattr(self,"_labels") and any(t not in self._labels for t in state.types):
             raise ValueError("particle type has no covalent element mapping")
-        neighbors = _neighbors(state,self.cutoff)
+        neighbors = _neighbors(state,self.cutoff,getattr(self,'_excluded_types',()))
         forces,energy = [[0.,0.,0.] for _ in state.ids],0.
         for i,all_rows in enumerate(neighbors):
             rows = [(j,u,r) for j,u,r in all_rows
@@ -170,25 +172,31 @@ class Tersoff(_VirialPotential):
     def _parameters(self,i,j,k):
         return self
 
-    def _evaluate(self,state,tally):
+    def _evaluate(self,state,tally,*,radial_shift=0.):
         if hasattr(self,"_labels") and any(t not in self._labels for t in state.types):
             raise ValueError("particle type has no covalent element mapping")
-        neighbors = _neighbors(state,self.cutoff)
+        neighbors = _neighbors(state,self.cutoff-radial_shift,getattr(self,'_excluded_types',()))
         forces,energy = [[0.,0.,0.] for _ in state.ids],0.
         for i,rows in enumerate(neighbors):
-            for j,u,r in rows:
+            for j,u,actual_r in rows:
+                r = actual_r+radial_shift
+                if r <= 0:
+                    raise ValueError('shifted Tersoff bond lengths must be positive')
                 pair = self._parameters(state.types[i],state.types[j],state.types[j])
                 if r >= pair.cutoff:
                     continue
                 fc,dfc = pair._cut(r)
                 environments,zeta = [],0.
-                for k,v,s in rows:
+                for k,v,actual_s in rows:
                     if k == j:
                         continue
+                    s = actual_s+radial_shift
+                    if s <= 0:
+                        raise ValueError('shifted Tersoff bond lengths must be positive')
                     p = self._parameters(state.types[i],state.types[j],state.types[k])
                     if s >= p.cutoff:
                         continue
-                    cosine = sum(x*y for x,y in zip(u,v))/(r*s)
+                    cosine = sum(x*y for x,y in zip(u,v))/(actual_r*actual_s)
                     if hasattr(p,'_angular'):
                         g,dg = p._angular(cosine)
                     else:
@@ -201,7 +209,7 @@ class Tersoff(_VirialPotential):
                     derivative = p.m*p.lambda3*argument**(p.m-1)
                     value = fck*g*exponential
                     zeta += value
-                    environments.append((k,v,s,cosine,value*derivative,
+                    environments.append((k,v,actual_s,cosine,value*derivative,
                         dfck*g*exponential-value*derivative,fck*dg*exponential))
                 if hasattr(pair,'_bond'):
                     bond,db = pair._bond(zeta)
@@ -224,9 +232,9 @@ class Tersoff(_VirialPotential):
                     coefficient = .5*attractive*db
                 energy += value
                 direct += coefficient*sum(row[4] for row in environments)
-                _apply(forces,tally,i,j,u,tuple(direct*x/r for x in u))
+                _apply(forces,tally,i,j,u,tuple(direct*x/actual_r for x in u))
                 for k,v,s,cosine,_,ds,dc in environments:
-                    gu,gv = _angle_grad(u,v,r,s,cosine,coefficient*dc)
+                    gu,gv = _angle_grad(u,v,actual_r,s,cosine,coefficient*dc)
                     _apply(forces,tally,i,j,u,gu)
                     _apply(forces,tally,i,k,v,tuple(g+coefficient*ds*x/s for g,x in zip(gv,v)))
         return Evaluation(energy,tuple(map(tuple,forces)))
@@ -257,10 +265,12 @@ def _initialize_mixture(potential,kind,size,parameter_factory=None):
     labels = {}
     for label,element in mapping:
         label = particle_type(label)
-        if label in labels or element not in elements:
+        if label in labels or (element is not None and element not in elements):
             raise ValueError('invalid covalent particle type mapping')
         labels[label] = element
-    active = set(labels.values())
+    active = set(labels.values())-{None}
+    if not active:
+        raise ValueError('covalent mixture requires at least one active element')
     params = {}
     for row in records:
         key = tuple(row[:3])
@@ -307,6 +317,7 @@ def _initialize_mixture(potential,kind,size,parameter_factory=None):
     object.__setattr__(potential,'records',records)
     object.__setattr__(potential,'type_elements',mapping)
     object.__setattr__(potential,'_labels',labels)
+    object.__setattr__(potential,'_excluded_types',tuple(label for label,e in labels.items() if e is None))
     object.__setattr__(potential,'_params',params)
     object.__setattr__(potential,'_cutoff',max(p.cutoff for key,p in params.items()
                                             if kind != 'sw' or key[1] == key[2]))

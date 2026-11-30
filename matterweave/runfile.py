@@ -58,7 +58,7 @@ def _resolve_files(data, directory=None):
     if isinstance(specs,dict):
         result = {}
         for style,params in specs.items():
-            if isinstance(params,dict) and ('file' in params or style in ('region_wall','periodic_images')):
+            if isinstance(params,dict) and ('file' in params or style in ('region_wall','periodic_images','shifted_tersoff')):
                 spec = potential_spec(potential_from_spec(dict(params,style=style),base_directory=directory))
                 spec.pop('style')
                 result[style] = spec
@@ -66,7 +66,7 @@ def _resolve_files(data, directory=None):
                 result[style] = params
     elif isinstance(specs,list):
         result = [potential_spec(potential_from_spec(spec,base_directory=directory))
-                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') in ('region_wall','periodic_images')) else spec for spec in specs]
+                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff')) else spec for spec in specs]
     else:
         return data
     return dict(data,potentials=result)
