@@ -1,0 +1,3512 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "source_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_statistics": [
+    {
+      "case": "statistics-0",
+      "owners": 4096,
+      "checks": [
+        {
+          "mass": 1.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.20000000000000004,
+            "mean": 0.05688168120104799,
+            "expected_mean": 0.03324478171973636,
+            "second_moment": 0.17654148300969288,
+            "expected_second_moment": 0.16710942473465154,
+            "mean_standard_error": 0.012732379415073727,
+            "second_standard_error": 0.006175919297163493,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.05424694729945201,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.20000000000000004,
+            "mean": 0.04090579681057798,
+            "expected_mean": 0.03324478171973636,
+            "second_moment": 0.1660428437085476,
+            "expected_second_moment": 0.16710942473465154,
+            "mean_standard_error": 0.012732379415073727,
+            "second_standard_error": 0.006175919297163493,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02007365498252478,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 1.0,
+            "mean": 0.17906873894389733,
+            "expected_mean": 0.15651764274966565,
+            "second_moment": 0.18020007997686247,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.028723902554361858,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 1.0,
+            "mean": 0.15400326088616995,
+            "expected_mean": 0.15651764274966565,
+            "second_moment": 0.17624023746458217,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01970508954453576,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -3.0000000000000004,
+            "mean": -0.3269404647871853,
+            "expected_mean": -0.3358182449901779,
+            "second_moment": 0.21925396926408158,
+            "expected_second_moment": 0.22139391833660738,
+            "mean_standard_error": 0.010299235060923718,
+            "second_standard_error": 0.007479642629001038,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02971656170751069,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -3.0000000000000004,
+            "mean": -0.3354403882730106,
+            "expected_mean": -0.3358182449901779,
+            "second_moment": 0.21374222163014606,
+            "expected_second_moment": 0.22139391833660738,
+            "mean_standard_error": 0.010299235060923718,
+            "second_standard_error": 0.007479642629001038,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02082456349704609,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.16817928305074295,
+            "mean": 0.02891561831347648,
+            "expected_mean": 0.027977168831350454,
+            "second_moment": 0.17443253001064576,
+            "expected_second_moment": 0.16698009217396176,
+            "mean_standard_error": 0.01273978490140728,
+            "second_standard_error": 0.006172029499568019,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.017718233956657614,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.16817928305074295,
+            "mean": 0.02923701973761382,
+            "expected_mean": 0.027977168831350454,
+            "second_moment": 0.16563585984529622,
+            "expected_second_moment": 0.16698009217396176,
+            "mean_standard_error": 0.01273978490140728,
+            "second_standard_error": 0.006172029499568019,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.017608902032334672,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.8408964152537146,
+            "mean": 0.12615943152923115,
+            "expected_mean": 0.13395825152743507,
+            "second_moment": 0.17960720506629985,
+            "expected_second_moment": 0.17402922750358343,
+            "mean_standard_error": 0.012346100027536526,
+            "second_standard_error": 0.006377329714691942,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03128193483551489,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.8408964152537146,
+            "mean": 0.1515375001540442,
+            "expected_mean": 0.13395825152743507,
+            "second_moment": 0.1775436002735065,
+            "expected_second_moment": 0.17402922750358343,
+            "mean_standard_error": 0.012346100027536526,
+            "second_standard_error": 0.006377329714691942,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03306015536800799,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.5226892457611436,
+            "mean": -0.30750262679066453,
+            "expected_mean": -0.3082795666662802,
+            "second_moment": 0.20913248526166944,
+            "expected_second_moment": 0.21113058197016799,
+            "mean_standard_error": 0.010647691336945018,
+            "second_standard_error": 0.00727404530086096,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01657089629866526,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.5226892457611436,
+            "mean": -0.3193638879990044,
+            "expected_mean": -0.3082795666662802,
+            "second_moment": 0.2238091597433814,
+            "expected_second_moment": 0.21113058197016799,
+            "mean_standard_error": 0.010647691336945018,
+            "second_standard_error": 0.00727404530086096,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03211808387760262,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.14142135623730956,
+            "mean": 0.040216888417489174,
+            "expected_mean": 0.023538858812909978,
+            "second_moment": 0.17044392852945855,
+            "expected_second_moment": 0.1668884664533197,
+            "mean_standard_error": 0.012745035360750586,
+            "second_standard_error": 0.00616927088121911,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01885654733587916,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.14142135623730956,
+            "mean": 0.017391973048219704,
+            "expected_mean": 0.023538858812909978,
+            "second_moment": 0.17664312303878626,
+            "expected_second_moment": 0.1668884664533197,
+            "mean_standard_error": 0.012745035360750586,
+            "second_standard_error": 0.00616927088121911,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.033357528206853004,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.7071067811865476,
+            "mean": 0.1239479515934355,
+            "expected_mean": 0.11410092083931173,
+            "second_moment": 0.17642165435270693,
+            "expected_second_moment": 0.1719702636031198,
+            "mean_standard_error": 0.012458965595023897,
+            "second_standard_error": 0.006318742297595044,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024306720722398534,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.7071067811865476,
+            "mean": 0.11706928259997178,
+            "expected_mean": 0.11410092083931173,
+            "second_moment": 0.17134915373559786,
+            "expected_second_moment": 0.1719702636031198,
+            "mean_standard_error": 0.012458965595023897,
+            "second_standard_error": 0.006318742297595044,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03227125418922089,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.121320343559643,
+            "mean": -0.2669898252934224,
+            "expected_mean": -0.2788768313547399,
+            "second_moment": 0.20467560267351514,
+            "expected_second_moment": 0.20186953428883084,
+            "mean_standard_error": 0.011008574748376672,
+            "second_standard_error": 0.0070747591677404464,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03619302981285999,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.121320343559643,
+            "mean": -0.2693862984883698,
+            "expected_mean": -0.2788768313547399,
+            "second_moment": 0.19766917554471697,
+            "expected_second_moment": 0.20186953428883084,
+            "mean_standard_error": 0.011008574748376672,
+            "second_standard_error": 0.0070747591677404464,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0329793700578791,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.10000000000000002,
+            "mean": 0.02271395898424157,
+            "expected_mean": 0.016655566126994807,
+            "second_moment": 0.16649238269471522,
+            "expected_second_moment": 0.16677767206338528,
+            "mean_standard_error": 0.0127513887180435,
+            "second_standard_error": 0.006165931936635478,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.026315550091258244,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.10000000000000002,
+            "mean": 0.028927772862836123,
+            "expected_mean": 0.016655566126994807,
+            "second_moment": 0.18157521058013842,
+            "expected_second_moment": 0.16677767206338528,
+            "mean_standard_error": 0.0127513887180435,
+            "second_standard_error": 0.006165931936635478,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.025245606957534195,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.0784937068820003,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.18060390995108205,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02354922279841029,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.05915173060533867,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.16949991177886176,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03576705508755923,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.5000000000000002,
+            "mean": -0.23661723441909946,
+            "expected_mean": -0.21906236315792266,
+            "second_moment": 0.20099070690423132,
+            "expected_second_moment": 0.18729175789471825,
+            "mean_standard_error": 0.011663554972313224,
+            "second_standard_error": 0.006730030038552403,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03347006137700892,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.5000000000000002,
+            "mean": -0.22129723808248397,
+            "expected_mean": -0.21906236315792266,
+            "second_moment": 0.18530352470111489,
+            "expected_second_moment": 0.18729175789471825,
+            "mean_standard_error": 0.011663554972313224,
+            "second_standard_error": 0.006730030038552403,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.021520849958097332,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        }
+      ],
+      "source_native_generators_differ": true,
+      "proposal_attempts": 24533,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "statistics-1",
+      "owners": 4096,
+      "checks": [
+        {
+          "mass": 1.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.110338371363468,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.17321293955989261,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.037314003378360106,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.10225515846786018,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.17919717543618954,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.036834585199743586,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.0,
+            "mean": -0.2674845926230773,
+            "expected_mean": -0.268657360363774,
+            "second_moment": 0.20725425957340105,
+            "expected_second_moment": 0.1990046531514463,
+            "mean_standard_error": 0.011129031742834729,
+            "second_standard_error": 0.0070101738082619085,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.025646004506850173,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.0,
+            "mean": -0.26911992989273675,
+            "expected_mean": -0.268657360363774,
+            "second_moment": 0.19212089834235557,
+            "expected_second_moment": 0.1990046531514463,
+            "mean_standard_error": 0.011129031742834729,
+            "second_standard_error": 0.0070101738082619085,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.018143327528428066,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 5.0,
+            "mean": 0.4105353413615374,
+            "expected_mean": 0.4000454019910097,
+            "second_moment": 0.25635751198845913,
+            "expected_second_moment": 0.2533242529351314,
+            "mean_standard_error": 0.009544710233341807,
+            "second_standard_error": 0.008041436440599075,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.031690331999990606,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 5.0,
+            "mean": 0.39395348337989633,
+            "expected_mean": 0.4000454019910097,
+            "second_moment": 0.2516205219427885,
+            "expected_second_moment": 0.2533242529351314,
+            "mean_standard_error": 0.009544710233341807,
+            "second_standard_error": 0.008041436440599075,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.018763601271308716,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.4204482076268573,
+            "mean": 0.07892022619489586,
+            "expected_mean": 0.06926252523383392,
+            "second_moment": 0.16770785967153845,
+            "expected_second_moment": 0.16859835771107176,
+            "mean_standard_error": 0.012647607400544379,
+            "second_standard_error": 0.006220359577708679,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03310143523375342,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.4204482076268573,
+            "mean": 0.07638242649969781,
+            "expected_mean": 0.06926252523383392,
+            "second_moment": 0.17211344729110706,
+            "expected_second_moment": 0.16859835771107176,
+            "mean_standard_error": 0.012647607400544379,
+            "second_standard_error": 0.006220359577708679,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02760742673083072,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.6817928305074292,
+            "mean": -0.22866965411230938,
+            "expected_mean": -0.23855001851560417,
+            "second_moment": 0.19423351544272463,
+            "expected_second_moment": 0.1914906436819397,
+            "mean_standard_error": 0.011464301434070677,
+            "second_standard_error": 0.006833571730354983,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02906917128350972,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.6817928305074292,
+            "mean": -0.2327341532133827,
+            "expected_mean": -0.23855001851560417,
+            "second_moment": 0.18221653530967957,
+            "expected_second_moment": 0.1914906436819397,
+            "mean_standard_error": 0.011464301434070677,
+            "second_standard_error": 0.006833571730354983,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024246221682784563,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 4.204482076268572,
+            "mean": 0.4015916609205302,
+            "expected_mean": 0.38130219876461163,
+            "second_moment": 0.25346097781443705,
+            "expected_second_moment": 0.24264387578592175,
+            "mean_standard_error": 0.00974541704204761,
+            "second_standard_error": 0.007864095373236197,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04450171338629849,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 4.204482076268572,
+            "mean": 0.3869188862258034,
+            "expected_mean": 0.38130219876461163,
+            "second_moment": 0.2510945530922408,
+            "expected_second_moment": 0.24264387578592175,
+            "mean_standard_error": 0.00974541704204761,
+            "second_standard_error": 0.007864095373236197,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.022929936843082088,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.3535533905932738,
+            "mean": 0.05595847894437616,
+            "expected_mean": 0.058440292351966516,
+            "second_moment": 0.17367089177189218,
+            "expected_second_moment": 0.16803922526693393,
+            "mean_standard_error": 0.012679336871182204,
+            "second_standard_error": 0.006203744231663497,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027191791090736883,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.3535533905932738,
+            "mean": 0.06479451074093404,
+            "expected_mean": 0.058440292351966516,
+            "second_moment": 0.1708641337659036,
+            "expected_second_moment": 0.16803922526693393,
+            "mean_standard_error": 0.012679336871182204,
+            "second_standard_error": 0.006203744231663497,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01951453344360521,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.4142135623730951,
+            "mean": -0.19197710126172768,
+            "expected_mean": -0.2092653016731343,
+            "second_moment": 0.17783414986507579,
+            "expected_second_moment": 0.1853604194532115,
+            "mean_standard_error": 0.011757994827027517,
+            "second_standard_error": 0.006681161584411539,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.045361520222855,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.4142135623730951,
+            "mean": -0.20334493276223445,
+            "expected_mean": -0.2092653016731343,
+            "second_moment": 0.1813527749031692,
+            "expected_second_moment": 0.1853604194532115,
+            "mean_standard_error": 0.011757994827027517,
+            "second_standard_error": 0.006681161584411539,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0171746818931946,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 3.5355339059327378,
+            "mean": 0.35366229899227564,
+            "expected_mean": 0.35942869143474776,
+            "second_moment": 0.2273789157932048,
+            "expected_second_moment": 0.2316715473067264,
+            "mean_standard_error": 0.010004030588119888,
+            "second_standard_error": 0.007671711396900858,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.025818040389273655,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 3.5355339059327378,
+            "mean": 0.3633109292651251,
+            "expected_mean": 0.35942869143474776,
+            "second_moment": 0.23179292077396027,
+            "expected_second_moment": 0.2316715473067264,
+            "mean_standard_error": 0.010004030588119888,
+            "second_standard_error": 0.007671711396900858,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02045884529218428,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.25,
+            "mean": 0.0522169683827092,
+            "expected_mean": 0.04149408253679828,
+            "second_moment": 0.18309557717219627,
+            "expected_second_moment": 0.1673570031861402,
+            "mean_standard_error": 0.012718221898609685,
+            "second_standard_error": 0.006183352166560906,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03219973376649432,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.25,
+            "mean": 0.04114049861177662,
+            "expected_mean": 0.04149408253679828,
+            "second_moment": 0.1617297392191016,
+            "expected_second_moment": 0.1673570031861402,
+            "mean_standard_error": 0.012718221898609685,
+            "second_standard_error": 0.006183352166560906,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024099455470383502,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.0,
+            "mean": -0.1942551572574301,
+            "expected_mean": -0.15651764274966565,
+            "second_moment": 0.18164673254961913,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.047056299317533634,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.0,
+            "mean": -0.176120333463213,
+            "expected_mean": -0.15651764274966565,
+            "second_moment": 0.1898431718368616,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04004481618129807,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 2.5,
+            "mean": 0.3153911824338137,
+            "expected_mean": 0.3067836549063042,
+            "second_moment": 0.21422012137097673,
+            "expected_second_moment": 0.21061987137081165,
+            "mean_standard_error": 0.010666447670676062,
+            "second_standard_error": 0.0072634133783971815,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027577993362402298,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 2.5,
+            "mean": 0.2852204056132557,
+            "expected_mean": 0.3067836549063042,
+            "second_moment": 0.20176078891421312,
+            "expected_second_moment": 0.21061987137081165,
+            "mean_standard_error": 0.010666447670676062,
+            "second_standard_error": 0.0072634133783971815,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03905442270574336,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        }
+      ],
+      "source_native_generators_differ": true,
+      "proposal_attempts": 24873,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "statistics-2",
+      "owners": 4096,
+      "checks": [
+        {
+          "mass": 1.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.2,
+            "mean": 0.05688168120104799,
+            "expected_mean": 0.03324478171973636,
+            "second_moment": 0.17654148300969288,
+            "expected_second_moment": 0.16710942473465154,
+            "mean_standard_error": 0.012732379415073727,
+            "second_standard_error": 0.006175919297163493,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.054246947299451787,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.2,
+            "mean": 0.04090579681057798,
+            "expected_mean": 0.03324478171973636,
+            "second_moment": 0.1660428437085476,
+            "expected_second_moment": 0.16710942473465154,
+            "mean_standard_error": 0.012732379415073727,
+            "second_standard_error": 0.006175919297163493,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02007365498252317,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 1.0,
+            "mean": 0.17906873894389733,
+            "expected_mean": 0.15651764274966565,
+            "second_moment": 0.18020007997686247,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.028723902554361858,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 1.0,
+            "mean": 0.15400326088616995,
+            "expected_mean": 0.15651764274966565,
+            "second_moment": 0.17624023746458217,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01970508954453576,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -3.0,
+            "mean": -0.3269404647871853,
+            "expected_mean": -0.3358182449901779,
+            "second_moment": 0.21925396926408158,
+            "expected_second_moment": 0.22139391833660735,
+            "mean_standard_error": 0.010299235060923716,
+            "second_standard_error": 0.007479642629001038,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02971656170751069,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -3.0,
+            "mean": -0.3354403882730106,
+            "expected_mean": -0.3358182449901779,
+            "second_moment": 0.21374222163014606,
+            "expected_second_moment": 0.22139391833660735,
+            "mean_standard_error": 0.010299235060923716,
+            "second_standard_error": 0.007479642629001038,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02082456349704609,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.16817928305074292,
+            "mean": 0.02891561831347648,
+            "expected_mean": 0.02797716883135045,
+            "second_moment": 0.17443253001064576,
+            "expected_second_moment": 0.16698009217396176,
+            "mean_standard_error": 0.01273978490140728,
+            "second_standard_error": 0.006172029499568019,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01771823395665717,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.16817928305074292,
+            "mean": 0.02923701973761382,
+            "expected_mean": 0.02797716883135045,
+            "second_moment": 0.16563585984529622,
+            "expected_second_moment": 0.16698009217396176,
+            "mean_standard_error": 0.01273978490140728,
+            "second_standard_error": 0.006172029499568019,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01760890203233484,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.8408964152537146,
+            "mean": 0.12615943152923115,
+            "expected_mean": 0.13395825152743507,
+            "second_moment": 0.17960720506629985,
+            "expected_second_moment": 0.17402922750358343,
+            "mean_standard_error": 0.012346100027536526,
+            "second_standard_error": 0.006377329714691942,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03128193483551489,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.8408964152537146,
+            "mean": 0.1515375001540442,
+            "expected_mean": 0.13395825152743507,
+            "second_moment": 0.1775436002735065,
+            "expected_second_moment": 0.17402922750358343,
+            "mean_standard_error": 0.012346100027536526,
+            "second_standard_error": 0.006377329714691942,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03306015536800799,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.522689245761143,
+            "mean": -0.30750262679066453,
+            "expected_mean": -0.30827956666628015,
+            "second_moment": 0.20913248526166944,
+            "expected_second_moment": 0.21113058197016796,
+            "mean_standard_error": 0.010647691336945018,
+            "second_standard_error": 0.007274045300860961,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01657089629866515,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.522689245761143,
+            "mean": -0.3193638879990044,
+            "expected_mean": -0.30827956666628015,
+            "second_moment": 0.2238091597433814,
+            "expected_second_moment": 0.21113058197016796,
+            "mean_standard_error": 0.010647691336945018,
+            "second_standard_error": 0.007274045300860961,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03211808387760262,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.14142135623730953,
+            "mean": 0.040216888417489174,
+            "expected_mean": 0.02353885881290997,
+            "second_moment": 0.17044392852945855,
+            "expected_second_moment": 0.1668884664533197,
+            "mean_standard_error": 0.012745035360750586,
+            "second_standard_error": 0.00616927088121911,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01885654733587766,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.14142135623730953,
+            "mean": 0.017391973048219704,
+            "expected_mean": 0.02353885881290997,
+            "second_moment": 0.17664312303878626,
+            "expected_second_moment": 0.1668884664533197,
+            "mean_standard_error": 0.012745035360750586,
+            "second_standard_error": 0.00616927088121911,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03335752820685345,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.7071067811865477,
+            "mean": 0.1239479515934355,
+            "expected_mean": 0.11410092083931174,
+            "second_moment": 0.17642165435270693,
+            "expected_second_moment": 0.1719702636031198,
+            "mean_standard_error": 0.012458965595023897,
+            "second_standard_error": 0.006318742297595044,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02430672072239845,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.7071067811865477,
+            "mean": 0.11706928259997178,
+            "expected_mean": 0.11410092083931174,
+            "second_moment": 0.17134915373559786,
+            "expected_second_moment": 0.1719702636031198,
+            "mean_standard_error": 0.012458965595023897,
+            "second_standard_error": 0.006318742297595044,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03227125418922083,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.1213203435596424,
+            "mean": -0.2669898252934224,
+            "expected_mean": -0.27887683135473984,
+            "second_moment": 0.20467560267351514,
+            "expected_second_moment": 0.2018695342888308,
+            "mean_standard_error": 0.011008574748376672,
+            "second_standard_error": 0.007074759167740447,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03619302981285999,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.1213203435596424,
+            "mean": -0.2693862984883698,
+            "expected_mean": -0.27887683135473984,
+            "second_moment": 0.19766917554471697,
+            "expected_second_moment": 0.2018695342888308,
+            "mean_standard_error": 0.011008574748376672,
+            "second_standard_error": 0.007074759167740447,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0329793700578791,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.1,
+            "mean": 0.02271395898424157,
+            "expected_mean": 0.016655566126994807,
+            "second_moment": 0.16649238269471522,
+            "expected_second_moment": 0.16677767206338528,
+            "mean_standard_error": 0.0127513887180435,
+            "second_standard_error": 0.006165931936635478,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.026315550091258355,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.1,
+            "mean": 0.028927772862836123,
+            "expected_mean": 0.016655566126994807,
+            "second_moment": 0.18157521058013842,
+            "expected_second_moment": 0.16677767206338528,
+            "mean_standard_error": 0.0127513887180435,
+            "second_standard_error": 0.006165931936635478,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02524560695753486,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.0784937068820003,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.18060390995108205,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02354922279841029,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.05915173060533867,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.16949991177886176,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03576705508755923,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.5,
+            "mean": -0.23661723441909946,
+            "expected_mean": -0.21906236315792263,
+            "second_moment": 0.20099070690423132,
+            "expected_second_moment": 0.18729175789471825,
+            "mean_standard_error": 0.011663554972313224,
+            "second_standard_error": 0.006730030038552403,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03347006137700892,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.5,
+            "mean": -0.22129723808248397,
+            "expected_mean": -0.21906236315792263,
+            "second_moment": 0.18530352470111489,
+            "expected_second_moment": 0.18729175789471825,
+            "mean_standard_error": 0.011663554972313224,
+            "second_standard_error": 0.006730030038552403,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.021520849958097443,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        }
+      ],
+      "source_native_generators_differ": true,
+      "proposal_attempts": 24533,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "statistics-3",
+      "owners": 4096,
+      "checks": [
+        {
+          "mass": 1.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.110338371363468,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.17321293955989261,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.037314003378360106,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.10225515846786018,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.17919717543618954,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.036834585199743586,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.0,
+            "mean": -0.2674845926230773,
+            "expected_mean": -0.268657360363774,
+            "second_moment": 0.20725425957340105,
+            "expected_second_moment": 0.1990046531514463,
+            "mean_standard_error": 0.011129031742834729,
+            "second_standard_error": 0.0070101738082619085,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.025646004506850173,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.0,
+            "mean": -0.26911992989273675,
+            "expected_mean": -0.268657360363774,
+            "second_moment": 0.19212089834235557,
+            "expected_second_moment": 0.1990046531514463,
+            "mean_standard_error": 0.011129031742834729,
+            "second_standard_error": 0.0070101738082619085,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.018143327528428066,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 5.0,
+            "mean": 0.4105353413615374,
+            "expected_mean": 0.4000454019910097,
+            "second_moment": 0.25635751198845913,
+            "expected_second_moment": 0.2533242529351314,
+            "mean_standard_error": 0.009544710233341807,
+            "second_standard_error": 0.008041436440599075,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.031690331999990606,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 5.0,
+            "mean": 0.39395348337989633,
+            "expected_mean": 0.4000454019910097,
+            "second_moment": 0.2516205219427885,
+            "expected_second_moment": 0.2533242529351314,
+            "mean_standard_error": 0.009544710233341807,
+            "second_standard_error": 0.008041436440599075,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.018763601271308716,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.4204482076268573,
+            "mean": 0.07892022619489586,
+            "expected_mean": 0.06926252523383392,
+            "second_moment": 0.16770785967153845,
+            "expected_second_moment": 0.16859835771107176,
+            "mean_standard_error": 0.012647607400544379,
+            "second_standard_error": 0.006220359577708679,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03310143523375342,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.4204482076268573,
+            "mean": 0.07638242649969781,
+            "expected_mean": 0.06926252523383392,
+            "second_moment": 0.17211344729110706,
+            "expected_second_moment": 0.16859835771107176,
+            "mean_standard_error": 0.012647607400544379,
+            "second_standard_error": 0.006220359577708679,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02760742673083072,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.6817928305074292,
+            "mean": -0.22866965411230938,
+            "expected_mean": -0.23855001851560417,
+            "second_moment": 0.19423351544272463,
+            "expected_second_moment": 0.1914906436819397,
+            "mean_standard_error": 0.011464301434070677,
+            "second_standard_error": 0.006833571730354983,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02906917128350972,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.6817928305074292,
+            "mean": -0.2327341532133827,
+            "expected_mean": -0.23855001851560417,
+            "second_moment": 0.18221653530967957,
+            "expected_second_moment": 0.1914906436819397,
+            "mean_standard_error": 0.011464301434070677,
+            "second_standard_error": 0.006833571730354983,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024246221682784563,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 4.204482076268573,
+            "mean": 0.4015916609205302,
+            "expected_mean": 0.38130219876461163,
+            "second_moment": 0.25346097781443705,
+            "expected_second_moment": 0.24264387578592175,
+            "mean_standard_error": 0.00974541704204761,
+            "second_standard_error": 0.007864095373236197,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04450171338629849,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 4.204482076268573,
+            "mean": 0.3869188862258034,
+            "expected_mean": 0.38130219876461163,
+            "second_moment": 0.2510945530922408,
+            "expected_second_moment": 0.24264387578592175,
+            "mean_standard_error": 0.00974541704204761,
+            "second_standard_error": 0.007864095373236197,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.022929936843082088,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.35355339059327384,
+            "mean": 0.05595847894437616,
+            "expected_mean": 0.05844029235196652,
+            "second_moment": 0.17367089177189218,
+            "expected_second_moment": 0.16803922526693393,
+            "mean_standard_error": 0.012679336871182204,
+            "second_standard_error": 0.006203744231663497,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027191791090736966,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.35355339059327384,
+            "mean": 0.06479451074093404,
+            "expected_mean": 0.05844029235196652,
+            "second_moment": 0.1708641337659036,
+            "expected_second_moment": 0.16803922526693393,
+            "mean_standard_error": 0.012679336871182204,
+            "second_standard_error": 0.006203744231663497,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01951453344360521,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.4142135623730954,
+            "mean": -0.19197710126172768,
+            "expected_mean": -0.20926530167313434,
+            "second_moment": 0.17783414986507579,
+            "expected_second_moment": 0.1853604194532115,
+            "mean_standard_error": 0.011757994827027515,
+            "second_standard_error": 0.006681161584411539,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04536152022285511,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.4142135623730954,
+            "mean": -0.20334493276223445,
+            "expected_mean": -0.20926530167313434,
+            "second_moment": 0.1813527749031692,
+            "expected_second_moment": 0.1853604194532115,
+            "mean_standard_error": 0.011757994827027515,
+            "second_standard_error": 0.006681161584411539,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0171746818931946,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 3.535533905932738,
+            "mean": 0.35366229899227564,
+            "expected_mean": 0.3594286914347478,
+            "second_moment": 0.2273789157932048,
+            "expected_second_moment": 0.23167154730672643,
+            "mean_standard_error": 0.010004030588119888,
+            "second_standard_error": 0.007671711396900858,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.025818040389273683,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 3.535533905932738,
+            "mean": 0.3633109292651251,
+            "expected_mean": 0.3594286914347478,
+            "second_moment": 0.23179292077396027,
+            "expected_second_moment": 0.23167154730672643,
+            "mean_standard_error": 0.010004030588119888,
+            "second_standard_error": 0.007671711396900858,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02045884529218428,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.25,
+            "mean": 0.0522169683827092,
+            "expected_mean": 0.04149408253679828,
+            "second_moment": 0.18309557717219627,
+            "expected_second_moment": 0.1673570031861402,
+            "mean_standard_error": 0.012718221898609685,
+            "second_standard_error": 0.006183352166560906,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03219973376649432,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.25,
+            "mean": 0.04114049861177662,
+            "expected_mean": 0.04149408253679828,
+            "second_moment": 0.1617297392191016,
+            "expected_second_moment": 0.1673570031861402,
+            "mean_standard_error": 0.012718221898609685,
+            "second_standard_error": 0.006183352166560906,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024099455470383502,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.0,
+            "mean": -0.1942551572574301,
+            "expected_mean": -0.15651764274966565,
+            "second_moment": 0.18164673254961913,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.047056299317533634,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.0,
+            "mean": -0.176120333463213,
+            "expected_mean": -0.15651764274966565,
+            "second_moment": 0.1898431718368616,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04004481618129807,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 2.5,
+            "mean": 0.3153911824338137,
+            "expected_mean": 0.3067836549063042,
+            "second_moment": 0.21422012137097673,
+            "expected_second_moment": 0.21061987137081165,
+            "mean_standard_error": 0.010666447670676062,
+            "second_standard_error": 0.0072634133783971815,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027577993362402298,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 2.5,
+            "mean": 0.2852204056132557,
+            "expected_mean": 0.3067836549063042,
+            "second_moment": 0.20176078891421312,
+            "expected_second_moment": 0.21061987137081165,
+            "mean_standard_error": 0.010666447670676062,
+            "second_standard_error": 0.0072634133783971815,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03905442270574336,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        }
+      ],
+      "source_native_generators_differ": true,
+      "proposal_attempts": 24873,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "statistics-4",
+      "owners": 4096,
+      "checks": [
+        {
+          "mass": 1.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.20000000000000004,
+            "mean": 0.05688168120104831,
+            "expected_mean": 0.03324478171973636,
+            "second_moment": 0.17654148300969275,
+            "expected_second_moment": 0.16710942473465154,
+            "mean_standard_error": 0.012732379415073727,
+            "second_standard_error": 0.006175919297163493,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.054246947299450454,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.20000000000000004,
+            "mean": 0.04090579681057786,
+            "expected_mean": 0.03324478171973636,
+            "second_moment": 0.16604284370854777,
+            "expected_second_moment": 0.16710942473465154,
+            "mean_standard_error": 0.012732379415073727,
+            "second_standard_error": 0.006175919297163493,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.020073654982525613,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 1.0,
+            "mean": 0.17906873894389708,
+            "expected_mean": 0.15651764274966565,
+            "second_moment": 0.18020007997686216,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02872390255436763,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 1.0,
+            "mean": 0.15400326088616964,
+            "expected_mean": 0.15651764274966565,
+            "second_moment": 0.17624023746458223,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01970508954453698,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -3.0000000000000004,
+            "mean": -0.32694046478718514,
+            "expected_mean": -0.3358182449901779,
+            "second_moment": 0.21925396926408158,
+            "expected_second_moment": 0.22139391833660738,
+            "mean_standard_error": 0.010299235060923718,
+            "second_standard_error": 0.007479642629001038,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.029716561707504807,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -3.0000000000000004,
+            "mean": -0.33544038827301104,
+            "expected_mean": -0.3358182449901779,
+            "second_moment": 0.21374222163014633,
+            "expected_second_moment": 0.22139391833660738,
+            "mean_standard_error": 0.010299235060923718,
+            "second_standard_error": 0.007479642629001038,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.020824563497044535,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.16817928305074295,
+            "mean": 0.028915618313476447,
+            "expected_mean": 0.027977168831350454,
+            "second_moment": 0.17443253001064596,
+            "expected_second_moment": 0.16698009217396176,
+            "mean_standard_error": 0.01273978490140728,
+            "second_standard_error": 0.006172029499568019,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01771823395665828,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.16817928305074295,
+            "mean": 0.029237019737613716,
+            "expected_mean": 0.027977168831350454,
+            "second_moment": 0.16563585984529638,
+            "expected_second_moment": 0.16698009217396176,
+            "mean_standard_error": 0.01273978490140728,
+            "second_standard_error": 0.006172029499568019,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.017608902032333562,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.8408964152537146,
+            "mean": 0.12615943152923131,
+            "expected_mean": 0.13395825152743507,
+            "second_moment": 0.17960720506629985,
+            "expected_second_moment": 0.17402922750358343,
+            "mean_standard_error": 0.012346100027536526,
+            "second_standard_error": 0.006377329714691942,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03128193483554975,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.8408964152537146,
+            "mean": 0.15153750015404438,
+            "expected_mean": 0.13395825152743507,
+            "second_moment": 0.17754360027350638,
+            "expected_second_moment": 0.17402922750358343,
+            "mean_standard_error": 0.012346100027536526,
+            "second_standard_error": 0.006377329714691942,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03306015536801432,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.522689245761144,
+            "mean": -0.30750262679066503,
+            "expected_mean": -0.3082795666662802,
+            "second_moment": 0.20913248526166975,
+            "expected_second_moment": 0.21113058197016799,
+            "mean_standard_error": 0.010647691336945018,
+            "second_standard_error": 0.007274045300860961,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01657089629866526,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.522689245761144,
+            "mean": -0.3193638879990046,
+            "expected_mean": -0.3082795666662802,
+            "second_moment": 0.2238091597433817,
+            "expected_second_moment": 0.21113058197016799,
+            "mean_standard_error": 0.010647691336945018,
+            "second_standard_error": 0.007274045300860961,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03211808387760395,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.14142135623730956,
+            "mean": 0.040216888417489875,
+            "expected_mean": 0.023538858812909978,
+            "second_moment": 0.17044392852945867,
+            "expected_second_moment": 0.1668884664533197,
+            "mean_standard_error": 0.012745035360750586,
+            "second_standard_error": 0.00616927088121911,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.018856547335868,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.14142135623730956,
+            "mean": 0.01739197304821917,
+            "expected_mean": 0.023538858812909978,
+            "second_moment": 0.17664312303878626,
+            "expected_second_moment": 0.1668884664533197,
+            "mean_standard_error": 0.012745035360750586,
+            "second_standard_error": 0.00616927088121911,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03335752820686455,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.7071067811865476,
+            "mean": 0.12394795159343636,
+            "expected_mean": 0.11410092083931173,
+            "second_moment": 0.17642165435270793,
+            "expected_second_moment": 0.1719702636031198,
+            "mean_standard_error": 0.012458965595023897,
+            "second_standard_error": 0.006318742297595044,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024306720722398478,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.7071067811865476,
+            "mean": 0.11706928259997261,
+            "expected_mean": 0.11410092083931173,
+            "second_moment": 0.17134915373559798,
+            "expected_second_moment": 0.1719702636031198,
+            "mean_standard_error": 0.012458965595023897,
+            "second_standard_error": 0.006318742297595044,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03227125418921256,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.1213203435596433,
+            "mean": -0.2669898252934217,
+            "expected_mean": -0.27887683135473995,
+            "second_moment": 0.20467560267351523,
+            "expected_second_moment": 0.20186953428883084,
+            "mean_standard_error": 0.01100857474837667,
+            "second_standard_error": 0.007074759167740447,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03619302981287409,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.1213203435596433,
+            "mean": -0.26938629848837037,
+            "expected_mean": -0.27887683135473995,
+            "second_moment": 0.19766917554471705,
+            "expected_second_moment": 0.20186953428883084,
+            "mean_standard_error": 0.01100857474837667,
+            "second_standard_error": 0.007074759167740447,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0329793700578771,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.10000000000000002,
+            "mean": 0.02271395898424062,
+            "expected_mean": 0.016655566126994807,
+            "second_moment": 0.16649238269471522,
+            "expected_second_moment": 0.16677767206338528,
+            "mean_standard_error": 0.0127513887180435,
+            "second_standard_error": 0.006165931936635478,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.026315550091258244,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.10000000000000002,
+            "mean": 0.028927772862837164,
+            "expected_mean": 0.016655566126994807,
+            "second_moment": 0.18157521058013804,
+            "expected_second_moment": 0.16677767206338528,
+            "mean_standard_error": 0.0127513887180435,
+            "second_standard_error": 0.006165931936635478,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02524560695754796,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.07849370688199994,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.1806039099510823,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.023549222798402575,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.05915173060533959,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.16949991177886214,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03576705508755923,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.5000000000000002,
+            "mean": -0.23661723441910013,
+            "expected_mean": -0.21906236315792266,
+            "second_moment": 0.20099070690423118,
+            "expected_second_moment": 0.18729175789471825,
+            "mean_standard_error": 0.011663554972313224,
+            "second_standard_error": 0.006730030038552403,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03347006137702646,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.5000000000000002,
+            "mean": -0.22129723808248328,
+            "expected_mean": -0.21906236315792266,
+            "second_moment": 0.185303524701115,
+            "expected_second_moment": 0.18729175789471825,
+            "mean_standard_error": 0.011663554972313224,
+            "second_standard_error": 0.006730030038552403,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02152084995809389,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        }
+      ],
+      "source_native_generators_differ": true,
+      "proposal_attempts": 24533,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "statistics-5",
+      "owners": 4096,
+      "checks": [
+        {
+          "mass": 1.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.1103383713634685,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.17321293955989248,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03731400337835067,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.10225515846786015,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.17919717543618985,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03683458519974103,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.0,
+            "mean": -0.2674845926230772,
+            "expected_mean": -0.268657360363774,
+            "second_moment": 0.20725425957340127,
+            "expected_second_moment": 0.1990046531514463,
+            "mean_standard_error": 0.011129031742834729,
+            "second_standard_error": 0.0070101738082619085,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02564600450684873,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.0,
+            "mean": -0.26911992989273703,
+            "expected_mean": -0.268657360363774,
+            "second_moment": 0.1921208983423559,
+            "expected_second_moment": 0.1990046531514463,
+            "mean_standard_error": 0.011129031742834729,
+            "second_standard_error": 0.0070101738082619085,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01814332752841641,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 5.0,
+            "mean": 0.41053534136153763,
+            "expected_mean": 0.4000454019910097,
+            "second_moment": 0.2563575119884596,
+            "expected_second_moment": 0.2533242529351314,
+            "mean_standard_error": 0.009544710233341807,
+            "second_standard_error": 0.008041436440599075,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.031690331999987664,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 5.0,
+            "mean": 0.3939534833798968,
+            "expected_mean": 0.4000454019910097,
+            "second_moment": 0.25162052194278883,
+            "expected_second_moment": 0.2533242529351314,
+            "mean_standard_error": 0.009544710233341807,
+            "second_standard_error": 0.008041436440599075,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.018763601271304275,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.4204482076268573,
+            "mean": 0.0789202261948958,
+            "expected_mean": 0.06926252523383392,
+            "second_moment": 0.16770785967153812,
+            "expected_second_moment": 0.16859835771107176,
+            "mean_standard_error": 0.012647607400544379,
+            "second_standard_error": 0.006220359577708679,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03310143523373865,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.4204482076268573,
+            "mean": 0.07638242649969795,
+            "expected_mean": 0.06926252523383392,
+            "second_moment": 0.17211344729110736,
+            "expected_second_moment": 0.16859835771107176,
+            "mean_standard_error": 0.012647607400544379,
+            "second_standard_error": 0.006220359577708679,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027607426730832385,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.6817928305074292,
+            "mean": -0.22866965411230905,
+            "expected_mean": -0.23855001851560417,
+            "second_moment": 0.19423351544272446,
+            "expected_second_moment": 0.1914906436819397,
+            "mean_standard_error": 0.011464301434070677,
+            "second_standard_error": 0.006833571730354983,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.029069171283513162,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.6817928305074292,
+            "mean": -0.23273415321338264,
+            "expected_mean": -0.23855001851560417,
+            "second_moment": 0.1822165353096796,
+            "expected_second_moment": 0.1914906436819397,
+            "mean_standard_error": 0.011464301434070677,
+            "second_standard_error": 0.006833571730354983,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024246221682781344,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 4.204482076268572,
+            "mean": 0.40159166092053067,
+            "expected_mean": 0.38130219876461163,
+            "second_moment": 0.25346097781443744,
+            "expected_second_moment": 0.24264387578592175,
+            "mean_standard_error": 0.00974541704204761,
+            "second_standard_error": 0.007864095373236197,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04450171338629849,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 4.204482076268572,
+            "mean": 0.3869188862258034,
+            "expected_mean": 0.38130219876461163,
+            "second_moment": 0.25109455309224105,
+            "expected_second_moment": 0.24264387578592175,
+            "mean_standard_error": 0.00974541704204761,
+            "second_standard_error": 0.007864095373236197,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.022929936843075538,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.3535533905932738,
+            "mean": 0.05595847894437608,
+            "expected_mean": 0.058440292351966516,
+            "second_moment": 0.1736708917718925,
+            "expected_second_moment": 0.16803922526693393,
+            "mean_standard_error": 0.012679336871182204,
+            "second_standard_error": 0.006203744231663497,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027191791090733802,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.3535533905932738,
+            "mean": 0.06479451074093415,
+            "expected_mean": 0.058440292351966516,
+            "second_moment": 0.17086413376590373,
+            "expected_second_moment": 0.16803922526693393,
+            "mean_standard_error": 0.012679336871182204,
+            "second_standard_error": 0.006203744231663497,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01951453344361631,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.4142135623730951,
+            "mean": -0.19197710126172754,
+            "expected_mean": -0.2092653016731343,
+            "second_moment": 0.17783414986507565,
+            "expected_second_moment": 0.1853604194532115,
+            "mean_standard_error": 0.011757994827027517,
+            "second_standard_error": 0.006681161584411539,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04536152022283846,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.4142135623730951,
+            "mean": -0.20334493276223395,
+            "expected_mean": -0.2092653016731343,
+            "second_moment": 0.1813527749031689,
+            "expected_second_moment": 0.1853604194532115,
+            "mean_standard_error": 0.011757994827027517,
+            "second_standard_error": 0.006681161584411539,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01717468189320326,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 3.535533905932738,
+            "mean": 0.3536622989922762,
+            "expected_mean": 0.3594286914347478,
+            "second_moment": 0.2273789157932057,
+            "expected_second_moment": 0.23167154730672643,
+            "mean_standard_error": 0.010004030588119888,
+            "second_standard_error": 0.007671711396900858,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0258180403892653,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 3.535533905932738,
+            "mean": 0.3633109292651244,
+            "expected_mean": 0.3594286914347478,
+            "second_moment": 0.23179292077395972,
+            "expected_second_moment": 0.23167154730672643,
+            "mean_standard_error": 0.010004030588119888,
+            "second_standard_error": 0.007671711396900858,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02045884529218217,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.25,
+            "mean": 0.052216968382708936,
+            "expected_mean": 0.04149408253679828,
+            "second_moment": 0.1830955771721969,
+            "expected_second_moment": 0.1673570031861402,
+            "mean_standard_error": 0.012718221898609685,
+            "second_standard_error": 0.006183352166560906,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03219973376649432,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.25,
+            "mean": 0.04114049861177682,
+            "expected_mean": 0.04149408253679828,
+            "second_moment": 0.16172973921910255,
+            "expected_second_moment": 0.1673570031861402,
+            "mean_standard_error": 0.012718221898609685,
+            "second_standard_error": 0.006183352166560906,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02409945547039749,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.0,
+            "mean": -0.19425515725743028,
+            "expected_mean": -0.15651764274966565,
+            "second_moment": 0.18164673254961894,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0470562993175323,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.0,
+            "mean": -0.17612033346321337,
+            "expected_mean": -0.15651764274966565,
+            "second_moment": 0.18984317183686245,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.040044816181290854,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 2.5,
+            "mean": 0.31539118243381414,
+            "expected_mean": 0.3067836549063042,
+            "second_moment": 0.21422012137097657,
+            "expected_second_moment": 0.21061987137081165,
+            "mean_standard_error": 0.010666447670676062,
+            "second_standard_error": 0.0072634133783971815,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027577993362402298,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 2.5,
+            "mean": 0.2852204056132561,
+            "expected_mean": 0.3067836549063042,
+            "second_moment": 0.2017607889142134,
+            "expected_second_moment": 0.21061987137081165,
+            "mean_standard_error": 0.010666447670676062,
+            "second_standard_error": 0.0072634133783971815,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.039054422705719655,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        }
+      ],
+      "source_native_generators_differ": true,
+      "proposal_attempts": 24873,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "statistics-6",
+      "owners": 4096,
+      "checks": [
+        {
+          "mass": 1.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.2,
+            "mean": 0.05688168120104831,
+            "expected_mean": 0.03324478171973636,
+            "second_moment": 0.17654148300969275,
+            "expected_second_moment": 0.16710942473465154,
+            "mean_standard_error": 0.012732379415073727,
+            "second_standard_error": 0.006175919297163493,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.054246947299450454,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.2,
+            "mean": 0.04090579681057786,
+            "expected_mean": 0.03324478171973636,
+            "second_moment": 0.16604284370854777,
+            "expected_second_moment": 0.16710942473465154,
+            "mean_standard_error": 0.012732379415073727,
+            "second_standard_error": 0.006175919297163493,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.020073654982526556,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 1.0,
+            "mean": 0.17906873894389708,
+            "expected_mean": 0.15651764274966565,
+            "second_moment": 0.18020007997686216,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02872390255436763,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 1.0,
+            "mean": 0.15400326088616964,
+            "expected_mean": 0.15651764274966565,
+            "second_moment": 0.17624023746458223,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01970508954453698,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -3.0,
+            "mean": -0.32694046478718514,
+            "expected_mean": -0.3358182449901779,
+            "second_moment": 0.21925396926408158,
+            "expected_second_moment": 0.22139391833660735,
+            "mean_standard_error": 0.010299235060923716,
+            "second_standard_error": 0.007479642629001038,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.029716561707504807,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -3.0,
+            "mean": -0.33544038827301104,
+            "expected_mean": -0.3358182449901779,
+            "second_moment": 0.21374222163014633,
+            "expected_second_moment": 0.22139391833660735,
+            "mean_standard_error": 0.010299235060923716,
+            "second_standard_error": 0.007479642629001038,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.020824563497044535,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.16817928305074292,
+            "mean": 0.028915618313476447,
+            "expected_mean": 0.02797716883135045,
+            "second_moment": 0.17443253001064596,
+            "expected_second_moment": 0.16698009217396176,
+            "mean_standard_error": 0.01273978490140728,
+            "second_standard_error": 0.006172029499568019,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.017718233956657947,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.16817928305074292,
+            "mean": 0.029237019737613716,
+            "expected_mean": 0.02797716883135045,
+            "second_moment": 0.16563585984529638,
+            "expected_second_moment": 0.16698009217396176,
+            "mean_standard_error": 0.01273978490140728,
+            "second_standard_error": 0.006172029499568019,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01760890203233134,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.8408964152537145,
+            "mean": 0.12615943152923131,
+            "expected_mean": 0.13395825152743504,
+            "second_moment": 0.17960720506629985,
+            "expected_second_moment": 0.17402922750358343,
+            "mean_standard_error": 0.012346100027536526,
+            "second_standard_error": 0.006377329714691942,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03128193483554964,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.8408964152537145,
+            "mean": 0.15153750015404438,
+            "expected_mean": 0.13395825152743504,
+            "second_moment": 0.17754360027350638,
+            "expected_second_moment": 0.17402922750358343,
+            "mean_standard_error": 0.012346100027536526,
+            "second_standard_error": 0.006377329714691942,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03306015536801454,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.5226892457611436,
+            "mean": -0.30750262679066503,
+            "expected_mean": -0.3082795666662802,
+            "second_moment": 0.20913248526166975,
+            "expected_second_moment": 0.21113058197016799,
+            "mean_standard_error": 0.010647691336945018,
+            "second_standard_error": 0.00727404530086096,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01657089629866526,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.5226892457611436,
+            "mean": -0.3193638879990046,
+            "expected_mean": -0.3082795666662802,
+            "second_moment": 0.2238091597433817,
+            "expected_second_moment": 0.21113058197016799,
+            "mean_standard_error": 0.010647691336945018,
+            "second_standard_error": 0.00727404530086096,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03211808387760395,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.14142135623730953,
+            "mean": 0.040216888417489875,
+            "expected_mean": 0.02353885881290997,
+            "second_moment": 0.17044392852945867,
+            "expected_second_moment": 0.1668884664533197,
+            "mean_standard_error": 0.012745035360750586,
+            "second_standard_error": 0.00616927088121911,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.018856547335866503,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.14142135623730953,
+            "mean": 0.01739197304821917,
+            "expected_mean": 0.02353885881290997,
+            "second_moment": 0.17664312303878626,
+            "expected_second_moment": 0.1668884664533197,
+            "mean_standard_error": 0.012745035360750586,
+            "second_standard_error": 0.00616927088121911,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03335752820686588,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.7071067811865476,
+            "mean": 0.12394795159343636,
+            "expected_mean": 0.11410092083931173,
+            "second_moment": 0.17642165435270793,
+            "expected_second_moment": 0.1719702636031198,
+            "mean_standard_error": 0.012458965595023897,
+            "second_standard_error": 0.006318742297595044,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024306720722398478,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.7071067811865476,
+            "mean": 0.11706928259997261,
+            "expected_mean": 0.11410092083931173,
+            "second_moment": 0.17134915373559798,
+            "expected_second_moment": 0.1719702636031198,
+            "mean_standard_error": 0.012458965595023897,
+            "second_standard_error": 0.006318742297595044,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03227125418921256,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.1213203435596424,
+            "mean": -0.2669898252934217,
+            "expected_mean": -0.27887683135473984,
+            "second_moment": 0.20467560267351523,
+            "expected_second_moment": 0.2018695342888308,
+            "mean_standard_error": 0.011008574748376672,
+            "second_standard_error": 0.007074759167740447,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03619302981287398,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.1213203435596424,
+            "mean": -0.26938629848837037,
+            "expected_mean": -0.27887683135473984,
+            "second_moment": 0.19766917554471705,
+            "expected_second_moment": 0.2018695342888308,
+            "mean_standard_error": 0.011008574748376672,
+            "second_standard_error": 0.007074759167740447,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0329793700578771,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.1,
+            "mean": 0.02271395898424062,
+            "expected_mean": 0.016655566126994807,
+            "second_moment": 0.16649238269471522,
+            "expected_second_moment": 0.16677767206338528,
+            "mean_standard_error": 0.0127513887180435,
+            "second_standard_error": 0.006165931936635478,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.026315550091258355,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.1,
+            "mean": 0.028927772862837164,
+            "expected_mean": 0.016655566126994807,
+            "second_moment": 0.18157521058013804,
+            "expected_second_moment": 0.16677767206338528,
+            "mean_standard_error": 0.0127513887180435,
+            "second_standard_error": 0.006165931936635478,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.025245606957548405,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.07849370688199994,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.1806039099510823,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.023549222798402575,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.05915173060533959,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.16949991177886214,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03576705508755923,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.5,
+            "mean": -0.23661723441910013,
+            "expected_mean": -0.21906236315792263,
+            "second_moment": 0.20099070690423118,
+            "expected_second_moment": 0.18729175789471825,
+            "mean_standard_error": 0.011663554972313224,
+            "second_standard_error": 0.006730030038552403,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03347006137702646,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.5,
+            "mean": -0.22129723808248328,
+            "expected_mean": -0.21906236315792263,
+            "second_moment": 0.185303524701115,
+            "expected_second_moment": 0.18729175789471825,
+            "mean_standard_error": 0.011663554972313224,
+            "second_standard_error": 0.006730030038552403,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02152084995809389,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        }
+      ],
+      "source_native_generators_differ": true,
+      "proposal_attempts": 24533,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "statistics-7",
+      "owners": 4096,
+      "checks": [
+        {
+          "mass": 1.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.1103383713634685,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.17321293955989248,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03731400337835067,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.5,
+            "mean": 0.10225515846786015,
+            "expected_mean": 0.08197670686932643,
+            "second_moment": 0.17919717543618985,
+            "expected_second_moment": 0.1693799195946805,
+            "mean_standard_error": 0.012603467835869069,
+            "second_standard_error": 0.006243439074748017,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03683458519974103,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -2.0,
+            "mean": -0.2674845926230772,
+            "expected_mean": -0.268657360363774,
+            "second_moment": 0.20725425957340127,
+            "expected_second_moment": 0.1990046531514463,
+            "mean_standard_error": 0.011129031742834729,
+            "second_standard_error": 0.0070101738082619085,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02564600450684873,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -2.0,
+            "mean": -0.26911992989273703,
+            "expected_mean": -0.268657360363774,
+            "second_moment": 0.1921208983423559,
+            "expected_second_moment": 0.1990046531514463,
+            "mean_standard_error": 0.011129031742834729,
+            "second_standard_error": 0.0070101738082619085,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01814332752841641,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 1.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 5.0,
+            "mean": 0.41053534136153763,
+            "expected_mean": 0.4000454019910097,
+            "second_moment": 0.2563575119884596,
+            "expected_second_moment": 0.2533242529351314,
+            "mean_standard_error": 0.009544710233341807,
+            "second_standard_error": 0.008041436440599075,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.031690331999987664,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 5.0,
+            "mean": 0.3939534833798968,
+            "expected_mean": 0.4000454019910097,
+            "second_moment": 0.25162052194278883,
+            "expected_second_moment": 0.2533242529351314,
+            "mean_standard_error": 0.009544710233341807,
+            "second_standard_error": 0.008041436440599075,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.018763601271304275,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.42044820762685725,
+            "mean": 0.0789202261948958,
+            "expected_mean": 0.0692625252338339,
+            "second_moment": 0.16770785967153812,
+            "expected_second_moment": 0.16859835771107176,
+            "mean_standard_error": 0.012647607400544379,
+            "second_standard_error": 0.006220359577708679,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03310143523373865,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.42044820762685725,
+            "mean": 0.07638242649969795,
+            "expected_mean": 0.0692625252338339,
+            "second_moment": 0.17211344729110736,
+            "expected_second_moment": 0.16859835771107176,
+            "mean_standard_error": 0.012647607400544379,
+            "second_standard_error": 0.006220359577708679,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027607426730832385,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.681792830507429,
+            "mean": -0.22866965411230905,
+            "expected_mean": -0.23855001851560415,
+            "second_moment": 0.19423351544272446,
+            "expected_second_moment": 0.19149064368193966,
+            "mean_standard_error": 0.011464301434070675,
+            "second_standard_error": 0.006833571730354983,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02906917128351305,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.681792830507429,
+            "mean": -0.23273415321338264,
+            "expected_mean": -0.23855001851560415,
+            "second_moment": 0.1822165353096796,
+            "expected_second_moment": 0.19149064368193966,
+            "mean_standard_error": 0.011464301434070675,
+            "second_standard_error": 0.006833571730354983,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.024246221682781455,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 2.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 4.204482076268573,
+            "mean": 0.40159166092053067,
+            "expected_mean": 0.38130219876461163,
+            "second_moment": 0.25346097781443744,
+            "expected_second_moment": 0.24264387578592175,
+            "mean_standard_error": 0.00974541704204761,
+            "second_standard_error": 0.007864095373236197,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04450171338629849,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 4.204482076268573,
+            "mean": 0.3869188862258034,
+            "expected_mean": 0.38130219876461163,
+            "second_moment": 0.25109455309224105,
+            "expected_second_moment": 0.24264387578592175,
+            "mean_standard_error": 0.00974541704204761,
+            "second_standard_error": 0.007864095373236197,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.022929936843075538,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.3535533905932738,
+            "mean": 0.05595847894437608,
+            "expected_mean": 0.058440292351966516,
+            "second_moment": 0.1736708917718925,
+            "expected_second_moment": 0.16803922526693393,
+            "mean_standard_error": 0.012679336871182204,
+            "second_standard_error": 0.006203744231663497,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027191791090733802,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.3535533905932738,
+            "mean": 0.06479451074093415,
+            "expected_mean": 0.058440292351966516,
+            "second_moment": 0.17086413376590373,
+            "expected_second_moment": 0.16803922526693393,
+            "mean_standard_error": 0.012679336871182204,
+            "second_standard_error": 0.006203744231663497,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01951453344361631,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.4142135623730951,
+            "mean": -0.19197710126172754,
+            "expected_mean": -0.2092653016731343,
+            "second_moment": 0.17783414986507565,
+            "expected_second_moment": 0.1853604194532115,
+            "mean_standard_error": 0.011757994827027517,
+            "second_standard_error": 0.006681161584411539,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.04536152022283846,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.4142135623730951,
+            "mean": -0.20334493276223395,
+            "expected_mean": -0.2092653016731343,
+            "second_moment": 0.1813527749031689,
+            "expected_second_moment": 0.1853604194532115,
+            "mean_standard_error": 0.011757994827027517,
+            "second_standard_error": 0.006681161584411539,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.01717468189320326,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 4.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 3.535533905932738,
+            "mean": 0.3536622989922762,
+            "expected_mean": 0.3594286914347478,
+            "second_moment": 0.2273789157932057,
+            "expected_second_moment": 0.23167154730672643,
+            "mean_standard_error": 0.010004030588119888,
+            "second_standard_error": 0.007671711396900858,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0258180403892653,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 3.535533905932738,
+            "mean": 0.3633109292651244,
+            "expected_mean": 0.3594286914347478,
+            "second_moment": 0.23179292077395972,
+            "expected_second_moment": 0.23167154730672643,
+            "mean_standard_error": 0.010004030588119888,
+            "second_standard_error": 0.007671711396900858,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02045884529218217,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 0,
+          "source": {
+            "samples": 1024,
+            "gamma": 0.25,
+            "mean": 0.052216968382708936,
+            "expected_mean": 0.04149408253679828,
+            "second_moment": 0.1830955771721969,
+            "expected_second_moment": 0.1673570031861402,
+            "mean_standard_error": 0.012718221898609685,
+            "second_standard_error": 0.006183352166560906,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.03219973376649432,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 0.25,
+            "mean": 0.04114049861177682,
+            "expected_mean": 0.04149408253679828,
+            "second_moment": 0.16172973921910255,
+            "expected_second_moment": 0.1673570031861402,
+            "mean_standard_error": 0.012718221898609685,
+            "second_standard_error": 0.006183352166560906,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.02409945547039749,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 1,
+          "source": {
+            "samples": 1024,
+            "gamma": -1.0,
+            "mean": -0.19425515725743028,
+            "expected_mean": -0.15651764274966565,
+            "second_moment": 0.18164673254961894,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.0470562993175323,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": -1.0,
+            "mean": -0.17612033346321337,
+            "expected_mean": -0.15651764274966565,
+            "second_moment": 0.18984317183686245,
+            "expected_second_moment": 0.1768156905836677,
+            "mean_standard_error": 0.012196227567837533,
+            "second_standard_error": 0.006454894624548224,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.040044816181290854,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        },
+        {
+          "mass": 16.0,
+          "axis": 2,
+          "source": {
+            "samples": 1024,
+            "gamma": 2.5,
+            "mean": 0.31539118243381414,
+            "expected_mean": 0.3067836549063042,
+            "second_moment": 0.21422012137097657,
+            "expected_second_moment": 0.21061987137081165,
+            "mean_standard_error": 0.010666447670676062,
+            "second_standard_error": 0.0072634133783971815,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.027577993362402298,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          },
+          "native": {
+            "samples": 1024,
+            "gamma": 2.5,
+            "mean": 0.2852204056132561,
+            "expected_mean": 0.3067836549063042,
+            "second_moment": 0.2017607889142134,
+            "expected_second_moment": 0.21061987137081165,
+            "mean_standard_error": 0.010666447670676062,
+            "second_standard_error": 0.0072634133783971815,
+            "predefined_standard_errors": 6,
+            "cdf_distance": 0.039054422705719655,
+            "predefined_dkw_bound": 0.08416831670164718,
+            "dkw_failure_probability": 1e-06
+          }
+        }
+      ],
+      "source_native_generators_differ": true,
+      "proposal_attempts": 24873,
+      "exact_rng_attempt_checkpoint": true
+    }
+  ],
+  "source_projection_controls": [
+    {
+      "case": "projection-False-False",
+      "source_max_projection_error": 8.881784197001252e-16,
+      "native_max_projection_error": 8.881784197001252e-16,
+      "source_native_streams_compared_separately": true,
+      "matched_correction_controls": 6,
+      "exact_rng_attempt_checkpoints": 6
+    },
+    {
+      "case": "projection-False-True",
+      "source_max_projection_error": 8.881784197001252e-16,
+      "native_max_projection_error": 4.440892098500626e-16,
+      "source_native_streams_compared_separately": true,
+      "matched_correction_controls": 6,
+      "exact_rng_attempt_checkpoints": 6
+    },
+    {
+      "case": "projection-True-False",
+      "source_max_projection_error": 1.3322676295501878e-15,
+      "native_max_projection_error": 8.881784197001252e-16,
+      "source_native_streams_compared_separately": true,
+      "matched_correction_controls": 6,
+      "exact_rng_attempt_checkpoints": 6
+    },
+    {
+      "case": "projection-True-True",
+      "source_max_projection_error": 8.881784197001252e-16,
+      "native_max_projection_error": 4.440892098500626e-16,
+      "source_native_streams_compared_separately": true,
+      "matched_correction_controls": 6,
+      "exact_rng_attempt_checkpoints": 6
+    }
+  ],
+  "independent": [
+    {
+      "case": "decimal-0.0-(False, False, False)-False-1.0",
+      "proposal_attempts": 188,
+      "max_position": 0.0
+    },
+    {
+      "case": "decimal-0.0-(False, False, False)-False-3.0",
+      "proposal_attempts": 188,
+      "max_position": 0.0
+    },
+    {
+      "case": "decimal-0.0-(False, False, False)-True-1.0",
+      "proposal_attempts": 188,
+      "max_position": 1.7763568394002505e-15
+    },
+    {
+      "case": "decimal-0.0-(False, False, False)-True-3.0",
+      "proposal_attempts": 188,
+      "max_position": 1.7763568394002505e-15
+    },
+    {
+      "case": "decimal-0.0-(True, False, True)-False-1.0",
+      "proposal_attempts": 188,
+      "max_position": 1.3322676295501878e-15
+    },
+    {
+      "case": "decimal-0.0-(True, False, True)-False-3.0",
+      "proposal_attempts": 188,
+      "max_position": 1.3322676295501878e-15
+    },
+    {
+      "case": "decimal-0.0-(True, False, True)-True-1.0",
+      "proposal_attempts": 188,
+      "max_position": 2.6645352591003757e-15
+    },
+    {
+      "case": "decimal-0.0-(True, False, True)-True-3.0",
+      "proposal_attempts": 188,
+      "max_position": 2.6645352591003757e-15
+    },
+    {
+      "case": "decimal-1.0-(False, False, False)-False-1.0",
+      "proposal_attempts": 188,
+      "max_position": 0.0
+    },
+    {
+      "case": "decimal-1.0-(False, False, False)-False-3.0",
+      "proposal_attempts": 188,
+      "max_position": 0.0
+    },
+    {
+      "case": "decimal-1.0-(False, False, False)-True-1.0",
+      "proposal_attempts": 188,
+      "max_position": 1.7763568394002505e-15
+    },
+    {
+      "case": "decimal-1.0-(False, False, False)-True-3.0",
+      "proposal_attempts": 188,
+      "max_position": 1.7763568394002505e-15
+    },
+    {
+      "case": "decimal-1.0-(True, False, True)-False-1.0",
+      "proposal_attempts": 188,
+      "max_position": 1.3322676295501878e-15
+    },
+    {
+      "case": "decimal-1.0-(True, False, True)-False-3.0",
+      "proposal_attempts": 188,
+      "max_position": 1.3322676295501878e-15
+    },
+    {
+      "case": "decimal-1.0-(True, False, True)-True-1.0",
+      "proposal_attempts": 188,
+      "max_position": 2.6645352591003757e-15
+    },
+    {
+      "case": "decimal-1.0-(True, False, True)-True-3.0",
+      "proposal_attempts": 188,
+      "max_position": 2.6645352591003757e-15
+    },
+    {
+      "case": "decimal-2000.0-(False, False, False)-False-1.0",
+      "proposal_attempts": 167,
+      "max_position": 0.0
+    },
+    {
+      "case": "decimal-2000.0-(False, False, False)-False-3.0",
+      "proposal_attempts": 167,
+      "max_position": 0.0
+    },
+    {
+      "case": "decimal-2000.0-(False, False, False)-True-1.0",
+      "proposal_attempts": 167,
+      "max_position": 8.881784197001252e-16
+    },
+    {
+      "case": "decimal-2000.0-(False, False, False)-True-3.0",
+      "proposal_attempts": 167,
+      "max_position": 8.881784197001252e-16
+    },
+    {
+      "case": "decimal-2000.0-(True, False, True)-False-1.0",
+      "proposal_attempts": 167,
+      "max_position": 8.881784197001252e-16
+    },
+    {
+      "case": "decimal-2000.0-(True, False, True)-False-3.0",
+      "proposal_attempts": 167,
+      "max_position": 8.881784197001252e-16
+    },
+    {
+      "case": "decimal-2000.0-(True, False, True)-True-1.0",
+      "proposal_attempts": 167,
+      "max_position": 1.7763568394002505e-15
+    },
+    {
+      "case": "decimal-2000.0-(True, False, True)-True-3.0",
+      "proposal_attempts": 167,
+      "max_position": 1.7763568394002505e-15
+    }
+  ],
+  "native_controls": [
+    {
+      "case": "native-False-spring",
+      "frames": 13,
+      "proposal_attempts": 298,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "native-False-morse",
+      "frames": 13,
+      "proposal_attempts": 298,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "native-False-active",
+      "frames": 13,
+      "proposal_attempts": 298,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "native-False-charge",
+      "frames": 13,
+      "proposal_attempts": 298,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "native-True-spring",
+      "frames": 13,
+      "proposal_attempts": 298,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "native-True-morse",
+      "frames": 13,
+      "proposal_attempts": 298,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "native-True-active",
+      "frames": 13,
+      "proposal_attempts": 298,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "native-True-charge",
+      "frames": 13,
+      "proposal_attempts": 298,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "protocol-carry",
+      "frames": 14,
+      "deleted_input": true,
+      "reseed": false,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "protocol-reseed",
+      "frames": 14,
+      "deleted_input": true,
+      "reseed": true,
+      "exact_rng_attempt_checkpoint": true
+    }
+  ],
+  "source_audits": [
+    {
+      "case": "source-zero-bias",
+      "owners": 4096,
+      "source_uniform_law": {
+        "samples": 12288,
+        "mean": -2.880013198592694e-05,
+        "second_moment": 0.33770538596999417,
+        "expected_mean": 0.0,
+        "expected_second_moment": 0.3333333333333333,
+        "mean_standard_error": 0.005208333333333333,
+        "second_standard_error": 0.002689571768199595,
+        "predefined_standard_errors": 6,
+        "cdf_distance": 0.0063548286755879535,
+        "predefined_dkw_bound": 0.024297300152466835,
+        "dkw_failure_probability": 1e-06
+      },
+      "native_correct_law": {
+        "samples": 12288,
+        "gamma": 0.0,
+        "mean": 0.0032730707488083464,
+        "expected_mean": 0.0,
+        "second_moment": 0.1677084035926577,
+        "expected_second_moment": 0.16666666666666666,
+        "mean_standard_error": 0.003682847818679935,
+        "second_standard_error": 0.0017789845079790969,
+        "predefined_standard_errors": 6,
+        "cdf_distance": 0.007609834457371872,
+        "predefined_dkw_bound": 0.024297300152466835,
+        "dkw_failure_probability": 1e-06
+      },
+      "reason": "source divides two zero exponential differences at zero/tiny bias and accepts the first uniform proposal; native uses the triangular zero-force limit",
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "source-tiny-bias",
+      "owners": 4096,
+      "source_uniform_law": {
+        "samples": 12288,
+        "mean": -2.880013198592694e-05,
+        "second_moment": 0.33770538596999417,
+        "expected_mean": 0.0,
+        "expected_second_moment": 0.3333333333333333,
+        "mean_standard_error": 0.005208333333333333,
+        "second_standard_error": 0.002689571768199595,
+        "predefined_standard_errors": 6,
+        "cdf_distance": 0.0063548286755879535,
+        "predefined_dkw_bound": 0.024297300152466835,
+        "dkw_failure_probability": 1e-06
+      },
+      "native_correct_law": {
+        "samples": 12288,
+        "gamma": 0.0,
+        "mean": 0.0032730707488083464,
+        "expected_mean": 0.0,
+        "second_moment": 0.1677084035926577,
+        "expected_second_moment": 0.16666666666666666,
+        "mean_standard_error": 0.003682847818679935,
+        "second_standard_error": 0.0017789845079790969,
+        "predefined_standard_errors": 6,
+        "cdf_distance": 0.007609834457371872,
+        "predefined_dkw_bound": 0.024297300152466835,
+        "dkw_failure_probability": 1e-06
+      },
+      "reason": "source divides two zero exponential differences at zero/tiny bias and accepts the first uniform proposal; native uses the triangular zero-force limit",
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "source-overflowing-exponential",
+      "owners": 4096,
+      "source_uniform_law": {
+        "samples": 12288,
+        "mean": -2.880013198592694e-05,
+        "second_moment": 0.33770538596999417,
+        "expected_mean": 0.0,
+        "expected_second_moment": 0.3333333333333333,
+        "mean_standard_error": 0.005208333333333333,
+        "second_standard_error": 0.002689571768199595,
+        "predefined_standard_errors": 6,
+        "cdf_distance": 0.0063548286755879535,
+        "predefined_dkw_bound": 0.024297300152466835,
+        "dkw_failure_probability": 1e-06
+      },
+      "native_correct_law": {
+        "samples": 12288,
+        "mean": 0.5033660982353684,
+        "second_moment": 0.3371526053638529,
+        "expected_mean": 0.5,
+        "expected_second_moment": 0.3333333333333333,
+        "mean_standard_error": 0.0026041666666666665,
+        "second_standard_error": 0.002689571768199595,
+        "predefined_standard_errors": 6,
+        "cdf_distance": 0.009070035574639035,
+        "predefined_dkw_bound": 0.024297300152466835,
+        "dkw_failure_probability": 1e-06
+      },
+      "reason": "source exp(gamma) overflows, acceptance becomes NaN and the first uniform proposal is used; native retains the one-sided high-bias limit",
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "source-mass-ratio-underflow",
+      "source_heavy_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "native_heavy_position": [
+        1.2814457906862155e-152,
+        1.1790813658906575e-152,
+        1.6136992116523376e-152
+      ],
+      "reason": "source mass_min/mass underflows before its fourth root; native scales the exponent before taking roots",
+      "exact_rng_attempt_checkpoint": true
+    }
+  ],
+  "range_controls": [
+    {
+      "case": "zero-bias",
+      "max_scaled_position": 1.2581549472959292e-16,
+      "proposal_attempts": 18,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "tiny-bias",
+      "max_scaled_position": 1.2581549472959292e-16,
+      "proposal_attempts": 18,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "huge-bias",
+      "max_scaled_position": 1.2581549472959292e-16,
+      "proposal_attempts": 28,
+      "exact_rng_attempt_checkpoint": true
+    },
+    {
+      "case": "mass-quarter-root",
+      "max_scaled_position": 0.0,
+      "proposal_attempts": 15,
+      "exact_rng_attempt_checkpoint": true
+    }
+  ]
+}
