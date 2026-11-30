@@ -408,7 +408,13 @@ def _parse(data):
             from .native import potential_spec
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(InitialLengthBonds.from_state(state,**arguments))
+        if name=='chunk_springs' and 'reference' not in params:
+            from .chunk_springs import ChunkSprings
+            from .native import potential_spec
+            arguments={key:value for key,value in params.items() if key!='style'}
+            params=potential_spec(ChunkSprings.from_state(state,**arguments))
         for field, value in params.items():
+            if name=='chunk_springs' and field=='reference':continue
             if name=='eim' and field=='pairs':continue
             if name=='snap' and field in ('coefficients','elements','inner_parameters'):continue
             if name in ('e3b','bond_valence','bond_valence_vector','snap') and field=='images':continue

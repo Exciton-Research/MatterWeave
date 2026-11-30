@@ -380,6 +380,8 @@ from .cylindrical_chunks import CylindricalChunks,cylindrical_chunks
 __all__ += ["CylindricalChunks","cylindrical_chunks"]
 from .property_chunks import PropertyChunks,property_chunks
 __all__ += ["PropertyChunks","property_chunks"]
+from .chunk_springs import ChunkSprings
+__all__ += ["ChunkSprings"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]

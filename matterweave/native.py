@@ -102,6 +102,7 @@ from .dipole_angles import DipoleAngles
 from .polynomial_bonds import GromosBonds,QuarticExponentialBonds
 from .cosine_impropers import CosineSquaredImpropers,RingImpropers
 from .initial_bonds import InitialLengthBonds
+from .chunk_springs import ChunkSprings
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -235,6 +236,7 @@ STYLES = {'snap': SNAP,
     'gromos_bonds': GromosBonds,'quartic_exp_bonds': QuarticExponentialBonds,
     'cosine_squared_impropers': CosineSquaredImpropers,'ring_impropers': RingImpropers,
     'initial_length_bonds': InitialLengthBonds,
+    'chunk_springs': ChunkSprings,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
@@ -283,6 +285,7 @@ def potential_spec(potential):
         if not f.init:
             continue
         value = getattr(potential, f.name)
+        if type(potential) is ChunkSprings and f.name=='reference':value=value.to_dict()
         if type(potential) is RadialMixture and f.name == 'pairs':
             value = tuple((a,b,potential_spec(pair)) for a,b,pair in value)
         if type(potential) in (ChargeDynamics,ScheduledCharges,CovalentImages,REBOImages,AIREBOImages,MEAMImages) and f.name=='model':value=potential_spec(value)
