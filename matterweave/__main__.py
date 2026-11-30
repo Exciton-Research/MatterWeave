@@ -130,8 +130,8 @@ def _run(args):
         raise ValueError("--dump-every requires a positive interval and --dump FILE")
     if args.dump_format != 'lammps' and not args.dump:
         raise ValueError('--dump-format requires --dump FILE')
-    if getattr(args,'dump_elements',None) and (not args.dump or args.dump_format not in ('xyz','extxyz','pdb')):
-        raise ValueError('--dump-elements requires an xyz, extxyz or pdb trajectory')
+    if getattr(args,'dump_elements',None) and (not args.dump or args.dump_format not in ('xyz','extxyz','pdb','gro')):
+        raise ValueError('--dump-elements requires an xyz, extxyz, pdb or gro trajectory')
     if args.workers < 1 or (args.backend == "python" and args.workers != 1):
         raise ValueError("use a positive worker count and --backend numpy for multiple workers")
     if args.checkpoint:
@@ -208,6 +208,9 @@ def _write_run(args, run):
                         elif args.dump_format == 'pdb':
                             from .pdb_writer import PDBWriter
                             dump=outputs.enter_context(PDBWriter(args.dump,type_elements=dump_labels))
+                        elif args.dump_format == 'gro':
+                            from .gro import GROWriter
+                            dump=outputs.enter_context(GROWriter(args.dump,type_names=dump_labels))
                         elif args.dump_format == 'xyz':
                             from .xyz_writer import XYZWriter
                             dump=outputs.enter_context(XYZWriter(args.dump,type_labels=dump_labels))
@@ -238,7 +241,7 @@ def _write_run(args, run):
                                   (args.dump_format != 'dcd' or state.step != dumped_state.step))):
                     if args.dump_format == 'dcd':
                         dump.write(state)
-                    elif args.dump_format in ('xyz','pdb'):
+                    elif args.dump_format in ('xyz','pdb','gro'):
                         dump.write(state)
                     elif args.dump_format == 'extxyz':
                         dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
@@ -278,10 +281,10 @@ def _write_run(args, run):
                 if args.stop_file and args.stop_file.exists():
                     break
             if last_step is not None:
-                if args.dump and args.dump_format in ('lammps','binary','extxyz','xyz','pdb') and dumped_state is not state:
+                if args.dump and args.dump_format in ('lammps','binary','extxyz','xyz','pdb','gro') and dumped_state is not state:
                     if args.dump_format=='extxyz':dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
                     elif args.dump_format=='binary':dump.write(state,forces=forces,box=box)
-                    elif args.dump_format in ('xyz','pdb'):dump.write(state)
+                    elif args.dump_format in ('xyz','pdb','gro'):dump.write(state)
                     else:write_dump_frame(dump, state, forces, box)
                 if args.checkpoint:
                     from .checkpoint import save_checkpoint
@@ -306,8 +309,8 @@ def main():
     parser.add_argument("--stop-file", metavar="FILE", type=Path,
                         help="stop after a completed frame when this file exists")
     parser.add_argument("--dump", metavar="FILE", type=Path, help="create a trajectory")
-    parser.add_argument("--dump-format", choices=('lammps','dcd','binary','extxyz','xyz','pdb'), default='lammps', help="trajectory format (default lammps)")
-    parser.add_argument("--dump-elements", nargs="+", metavar="NAME", help="XYZ/extxyz/PDB labels for types 1,2,...")
+    parser.add_argument("--dump-format", choices=('lammps','dcd','binary','extxyz','xyz','pdb','gro'), default='lammps', help="trajectory format (default lammps)")
+    parser.add_argument("--dump-elements", nargs="+", metavar="NAME", help="XYZ/extxyz/PDB/GRO names for types 1,2,...")
     parser.add_argument("--dump-every", type=int, metavar="N", help="trajectory interval (default 1)")
     parser.add_argument("--steps", type=int, help="steps to advance (overrides the input file)")
     parser.add_argument("--dt", type=float, help="timestep in reduced units (overrides the input file)")
