@@ -1,0 +1,736 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "source_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "executable_sha256": "8cb6f5aba6f23ab7ba7c6a0b45c180bc29500baaf1b9be084741e0f02479bcc4",
+  "source": [
+    {
+      "case": "direct-pure-1.0-0.5-0",
+      "source_solver": "ewald/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 4.235164736271502e-21,
+      "energy_error": 3.382710778154774e-17,
+      "force_error": 1.3010426069826053e-18,
+      "torque_error": 1.3227266504323154e-17,
+      "corrected_pressure_error": 4.235164736271502e-21,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "direct-pure-1.0-0.5-1",
+      "source_solver": "ewald/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 2.0328790734103208e-20,
+      "energy_error": 4.3151246464923076e-17,
+      "force_error": 5.204170427930421e-18,
+      "torque_error": 6.938893903907228e-18,
+      "corrected_pressure_error": 2.0328790734103208e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "direct-pure-1.0-1.5-0",
+      "source_solver": "ewald/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 8.809142651444724e-20,
+      "energy_error": 2.983724378680108e-16,
+      "force_error": 1.3877787807814457e-17,
+      "torque_error": 1.7520707107365752e-16,
+      "corrected_pressure_error": 8.809142651444724e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "direct-pure-1.0-1.5-1",
+      "source_solver": "ewald/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.4230153513872246e-19,
+      "energy_error": 3.365363543395006e-16,
+      "force_error": 2.42861286636753e-17,
+      "torque_error": 3.2959746043559335e-16,
+      "corrected_pressure_error": 1.4230153513872246e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "direct-pure-1.7-0.5-0",
+      "source_solver": "ewald/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 5.505714157152952e-21,
+      "energy_error": 2.0816681711721685e-17,
+      "force_error": 1.951563910473908e-18,
+      "torque_error": 1.0083080204115191e-17,
+      "corrected_pressure_error": 5.505714157152952e-21,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "direct-pure-1.7-0.5-1",
+      "source_solver": "ewald/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 9.740878893424454e-21,
+      "energy_error": 2.6020852139652106e-17,
+      "force_error": 4.336808689942018e-18,
+      "torque_error": 5.854691731421724e-18,
+      "corrected_pressure_error": 9.740878893424454e-21,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "direct-pure-1.7-1.5-0",
+      "source_solver": "ewald/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 5.759824041329242e-20,
+      "energy_error": 1.8474805019152996e-16,
+      "force_error": 3.122502256758253e-17,
+      "torque_error": 7.632783294297951e-17,
+      "corrected_pressure_error": 5.759824041329242e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "direct-pure-1.7-1.5-1",
+      "source_solver": "ewald/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 6.268043809681823e-20,
+      "energy_error": 2.0729945537922845e-16,
+      "force_error": 4.163336342344337e-17,
+      "torque_error": 1.6132928326584306e-16,
+      "corrected_pressure_error": 6.268043809681823e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-pure-1.0-0.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 2.329340604949326e-20,
+      "energy_error": 7.979727989493313e-17,
+      "force_error": 3.469446951953614e-18,
+      "torque_error": 5.204170427930421e-18,
+      "corrected_pressure_error": 2.329340604949326e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-pure-1.0-0.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.9693516023662483e-20,
+      "energy_error": 3.642919299551295e-17,
+      "force_error": 3.469446951953614e-18,
+      "torque_error": 4.7704895589362195e-18,
+      "corrected_pressure_error": 1.9693516023662483e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-pure-1.0-1.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 2.574980159653073e-19,
+      "energy_error": 3.469446951953614e-16,
+      "force_error": 2.42861286636753e-17,
+      "torque_error": 4.85722573273506e-17,
+      "corrected_pressure_error": 2.574980159653073e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-pure-1.0-1.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.8634724839594607e-19,
+      "energy_error": 3.608224830031759e-16,
+      "force_error": 2.42861286636753e-17,
+      "torque_error": 4.163336342344337e-17,
+      "corrected_pressure_error": 1.8634724839594607e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-pure-1.7-0.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.376428539288238e-20,
+      "energy_error": 4.662069341687669e-17,
+      "force_error": 2.168404344971009e-18,
+      "torque_error": 3.903127820947816e-18,
+      "corrected_pressure_error": 1.376428539288238e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-pure-1.7-0.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.122318655111948e-20,
+      "energy_error": 2.3093506273941244e-17,
+      "force_error": 2.168404344971009e-18,
+      "torque_error": 3.469446951953614e-18,
+      "corrected_pressure_error": 1.122318655111948e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-pure-1.7-1.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.5585406229479126e-19,
+      "energy_error": 2.203098814490545e-16,
+      "force_error": 1.214306433183765e-17,
+      "torque_error": 2.42861286636753e-17,
+      "corrected_pressure_error": 1.5585406229479126e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-pure-1.7-1.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.1180834903756764e-19,
+      "energy_error": 2.0209528495129803e-16,
+      "force_error": 1.214306433183765e-17,
+      "torque_error": 1.5612511283791264e-17,
+      "corrected_pressure_error": 1.1180834903756764e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-neutral-1.0-0.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 2.846030702774449e-19,
+      "energy_error": 4.163336342344337e-17,
+      "force_error": 1.5612511283791264e-17,
+      "torque_error": 1.3877787807814457e-17,
+      "corrected_pressure_error": 2.846030702774449e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-neutral-1.0-0.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 3.2187251995663413e-19,
+      "energy_error": 9.020562075079397e-17,
+      "force_error": 1.3877787807814457e-17,
+      "torque_error": 8.673617379884035e-18,
+      "corrected_pressure_error": 3.2187251995663413e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-neutral-1.0-1.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 3.6591823321385775e-19,
+      "energy_error": 8.326672684688674e-17,
+      "force_error": 2.6020852139652106e-17,
+      "torque_error": 3.2959746043559335e-17,
+      "corrected_pressure_error": 3.6591823321385775e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-neutral-1.0-1.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 7.386127300057499e-19,
+      "energy_error": 3.469446951953614e-16,
+      "force_error": 5.551115123125783e-17,
+      "torque_error": 9.71445146547012e-17,
+      "corrected_pressure_error": 7.386127300057499e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-neutral-1.7-0.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.6093625997831706e-19,
+      "energy_error": 3.469446951953614e-17,
+      "force_error": 9.540979117872439e-18,
+      "torque_error": 5.204170427930421e-18,
+      "corrected_pressure_error": 1.6093625997831706e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-neutral-1.7-0.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.8634724839594607e-19,
+      "energy_error": 5.551115123125783e-17,
+      "force_error": 8.673617379884035e-18,
+      "torque_error": 3.469446951953614e-18,
+      "corrected_pressure_error": 1.8634724839594607e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-neutral-1.7-1.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 2.0667603913004928e-19,
+      "energy_error": 5.551115123125783e-17,
+      "force_error": 1.734723475976807e-17,
+      "torque_error": 1.734723475976807e-17,
+      "corrected_pressure_error": 2.0667603913004928e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-neutral-1.7-1.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 4.404571325722362e-19,
+      "energy_error": 2.1510571102112408e-16,
+      "force_error": 3.122502256758253e-17,
+      "torque_error": 5.204170427930421e-17,
+      "corrected_pressure_error": 4.404571325722362e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-charged-1.0-0.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.3151412790524998e-07,
+      "energy_error": 6.245004513516506e-17,
+      "force_error": 4.336808689942018e-18,
+      "torque_error": 3.469446951953614e-18,
+      "corrected_pressure_error": 1.2536087619363645e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-charged-1.0-0.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.3151412790517544e-07,
+      "energy_error": 1.1796119636642288e-16,
+      "force_error": 1.3877787807814457e-17,
+      "torque_error": 1.214306433183765e-17,
+      "corrected_pressure_error": 1.3891340334970526e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-charged-1.0-1.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.3151412790528217e-07,
+      "energy_error": 8.326672684688674e-17,
+      "force_error": 2.2551405187698492e-17,
+      "torque_error": 2.7755575615628914e-17,
+      "corrected_pressure_error": 1.7194768829262297e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-charged-1.0-1.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 1.3151412790579208e-07,
+      "energy_error": 1.0408340855860843e-16,
+      "force_error": 4.163336342344337e-17,
+      "torque_error": 2.7755575615628914e-17,
+      "corrected_pressure_error": 6.445920728605226e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-charged-1.7-0.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 7.736125170897127e-08,
+      "energy_error": 4.163336342344337e-17,
+      "force_error": 3.0357660829594124e-18,
+      "torque_error": 1.734723475976807e-18,
+      "corrected_pressure_error": 7.623296525288703e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-charged-1.7-0.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 7.736125170892892e-08,
+      "energy_error": 7.28583859910259e-17,
+      "force_error": 8.673617379884035e-18,
+      "torque_error": 6.071532165918825e-18,
+      "corrected_pressure_error": 7.962109704190423e-20,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-charged-1.7-1.5-0",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 7.73612517089933e-08,
+      "energy_error": 5.551115123125783e-17,
+      "force_error": 1.3877787807814457e-17,
+      "torque_error": 1.734723475976807e-17,
+      "corrected_pressure_error": 1.0335125445482549e-19,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "mesh-charged-1.7-1.5-1",
+      "source_solver": "pppm/dipole",
+      "source_static_frames": 1,
+      "native_continuation_frames": 9,
+      "raw_pressure": 7.736125170930162e-08,
+      "energy_error": 7.979727989493313e-17,
+      "force_error": 2.0816681711721685e-17,
+      "torque_error": 1.3877787807814457e-17,
+      "corrected_pressure_error": 3.913159867416859e-19,
+      "exact_checkpoint": true
+    }
+  ],
+  "independent": [
+    {
+      "case": "decomposition-('direct', False, False, False)",
+      "max_energy_force_torque_nine_virial": 3.3306690738754696e-16,
+      "mixed_recomposition_error": 8.153200337090993e-17,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('direct', False, False, True)",
+      "max_energy_force_torque_nine_virial": 2.42861286636753e-16,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('direct', False, True, False)",
+      "max_energy_force_torque_nine_virial": 9.71445146547012e-17,
+      "mixed_recomposition_error": 2.949029909160572e-17,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('direct', False, True, True)",
+      "max_energy_force_torque_nine_virial": 2.0122792321330962e-16,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('direct', True, False, False)",
+      "max_energy_force_torque_nine_virial": 3.2612801348363973e-16,
+      "mixed_recomposition_error": 8.326672684688674e-17,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('direct', True, False, True)",
+      "max_energy_force_torque_nine_virial": 3.885780586188048e-16,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('direct', True, True, False)",
+      "max_energy_force_torque_nine_virial": 2.0816681711721685e-16,
+      "mixed_recomposition_error": 7.112366251504909e-17,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('direct', True, True, True)",
+      "max_energy_force_torque_nine_virial": 1.942890293094024e-16,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('analytic', False, False, False)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": 6.938893903907228e-18,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('analytic', False, False, True)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('analytic', False, True, False)",
+      "max_energy_force_torque_nine_virial": 1.3877787807814457e-17,
+      "mixed_recomposition_error": 1.1709383462843448e-17,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('analytic', False, True, True)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('analytic', True, False, False)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": 6.938893903907228e-18,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('analytic', True, False, True)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('analytic', True, True, False)",
+      "max_energy_force_torque_nine_virial": 1.0408340855860843e-17,
+      "mixed_recomposition_error": 1.9081958235744878e-17,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('analytic', True, True, True)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('ik', False, False, False)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": 6.938893903907228e-18,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('ik', False, False, True)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('ik', False, True, False)",
+      "max_energy_force_torque_nine_virial": 1.3877787807814457e-17,
+      "mixed_recomposition_error": 3.469446951953614e-18,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('ik', False, True, True)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('ik', True, False, False)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": 6.938893903907228e-18,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('ik', True, False, True)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('ik', True, True, False)",
+      "max_energy_force_torque_nine_virial": 1.0408340855860843e-17,
+      "mixed_recomposition_error": 3.469446951953614e-18,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "decomposition-('ik', True, True, True)",
+      "max_energy_force_torque_nine_virial": 6.938893903907228e-18,
+      "mixed_recomposition_error": null,
+      "cutoff_invariance_exact": true
+    },
+    {
+      "case": "closed-single-site-(False, False)",
+      "energy": -0.006031844754243763,
+      "expected": -0.006031844754243763,
+      "energy_error": 0.0
+    },
+    {
+      "case": "closed-single-site-(False, True)",
+      "energy": -0.006031844754243763,
+      "expected": -0.006031844754243763,
+      "energy_error": 0.0
+    },
+    {
+      "case": "closed-single-site-(True, False)",
+      "energy": -0.006031844754243762,
+      "expected": -0.006031844754243763,
+      "energy_error": 8.673617379884035e-19
+    },
+    {
+      "case": "closed-single-site-(True, True)",
+      "energy": -0.025223247760289294,
+      "expected": -0.02522324776028929,
+      "energy_error": 3.469446951953614e-18
+    }
+  ],
+  "derivatives": [
+    {
+      "case": "derivatives-('direct', False, False)",
+      "max_force": 2.9590132427648186e-13,
+      "max_torque": 5.605464009628136e-13,
+      "max_allowed_virial": 1.2025484774635942e-12,
+      "allowed_strain_components": 9
+    },
+    {
+      "case": "derivatives-('direct', False, True)",
+      "max_force": 1.936159566007234e-13,
+      "max_torque": 4.242040746449405e-13,
+      "max_allowed_virial": 1.3235332968486446e-12,
+      "allowed_strain_components": 9
+    },
+    {
+      "case": "derivatives-('direct', True, False)",
+      "max_force": 1.4237742929079644e-13,
+      "max_torque": 2.1454713006185955e-13,
+      "max_allowed_virial": 8.053184855083551e-13,
+      "allowed_strain_components": 4
+    },
+    {
+      "case": "derivatives-('direct', True, True)",
+      "max_force": 1.5660476387902023e-13,
+      "max_torque": 3.398028386447649e-13,
+      "max_allowed_virial": 9.815794010936685e-13,
+      "allowed_strain_components": 4
+    },
+    {
+      "case": "derivatives-('analytic', False, False)",
+      "max_force": 1.1459670018476587e-13,
+      "max_torque": 6.28359343723961e-13,
+      "max_allowed_virial": 1.92913740537648e-12,
+      "allowed_strain_components": 9
+    },
+    {
+      "case": "derivatives-('analytic', False, True)",
+      "max_force": 2.291439607504664e-13,
+      "max_torque": 1.611991790051448e-13,
+      "max_allowed_virial": 1.4824825395054475e-12,
+      "allowed_strain_components": 9
+    },
+    {
+      "case": "derivatives-('analytic', True, False)",
+      "max_force": 2.4047777658076086e-13,
+      "max_torque": 2.3418940398034493e-13,
+      "max_allowed_virial": 9.52442118229424e-13,
+      "allowed_strain_components": 4
+    },
+    {
+      "case": "derivatives-('analytic', True, True)",
+      "max_force": 4.881269000112098e-13,
+      "max_torque": 1.2217223760435658e-13,
+      "max_allowed_virial": 6.125239204735067e-13,
+      "allowed_strain_components": 4
+    }
+  ],
+  "native": [
+    {
+      "case": "native-('direct', False, 'nve')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('direct', False, 'nvt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('direct', False, 'npt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('direct', True, 'nve')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('direct', True, 'nvt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('direct', True, 'npt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('analytic', False, 'nve')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('analytic', False, 'nvt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('analytic', False, 'npt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('analytic', True, 'nve')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('analytic', True, 'nvt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('analytic', True, 'npt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('ik', False, 'nve')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('ik', False, 'nvt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('ik', False, 'npt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('ik', True, 'nve')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('ik', True, 'nvt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "native-('ik', True, 'npt')",
+      "frames": 9,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "protocol-direct",
+      "frames": 9,
+      "deleted_original_input": true,
+      "exact_checkpoints": 4
+    },
+    {
+      "case": "protocol-analytic",
+      "frames": 9,
+      "deleted_original_input": true,
+      "exact_checkpoints": 4
+    },
+    {
+      "case": "coincident-direct",
+      "frames": 3,
+      "exact_checkpoint": true,
+      "energy": -0.06356093473003899
+    },
+    {
+      "case": "coincident-analytic",
+      "frames": 3,
+      "exact_checkpoint": true,
+      "energy": -0.06356093473003899
+    }
+  ]
+}
