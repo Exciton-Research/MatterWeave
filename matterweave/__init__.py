@@ -437,3 +437,6 @@ __all__ += ["NonlinearSphereDrag"]
 
 from .cundall_damping import CundallDamping,CundallResponse,cundall_damping
 __all__ += ["CundallDamping","CundallResponse","cundall_damping"]
+
+from .torque_override import TorqueOverride,TorqueOverrideResponse
+__all__ += ["TorqueOverride","TorqueOverrideResponse"]

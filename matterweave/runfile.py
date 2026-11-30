@@ -424,7 +424,7 @@ def _parse(data):
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(ParticleSprings.from_state(state,**arguments))
         for field, value in params.items():
-            if name=='intrinsic_torque' and field=='torque':continue
+            if name in ('intrinsic_torque','torque_override') and field=='torque':continue
             if name in ('sphere_rotational_drag','cundall_damping') and field=='scale':continue
             if name=='attraction_field' and field in ('point','images'):continue
             if name=='group_spring' and (field=='point' or (field=='second_particles' and value is None)):continue

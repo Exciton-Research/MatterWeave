@@ -358,7 +358,7 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
     for potential in potentials:
         if getattr(potential,'force_modifier',False):
             changed_force,changed_torque=potential._modify_forces(state,forces,torques)
-            forces=list(map(list,changed_force));torques=list(map(list,changed_torque))
+            forces=list(map(list,changed_force));torques=list(map(list,changed_torque)) if changed_torque is not None else None
             continue
         if getattr(potential,'history',False):
             term = potential.evaluate_contact(state,dt=contact_dt,index=contact_index,virial=virial)

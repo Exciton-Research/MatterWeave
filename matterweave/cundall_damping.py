@@ -10,15 +10,15 @@ from .interactions import _number
 from .sphere_rotational_drag import SphereRotationalDrag
 
 
-def _rounded(terms,quantity):
+def _rounded(terms,quantity,*,prefix='Cundall'):
     total=Fraction(0)
     for values in terms:
         term=Fraction(1)
         for value in values:term*=Fraction(float(value))
         total+=term
     try:result=float(total)
-    except OverflowError as exc:raise ValueError('Cundall '+quantity+' is not representable') from exc
-    if not isfinite(result):raise ValueError('Cundall '+quantity+' is not representable')
+    except OverflowError as exc:raise ValueError(prefix+' '+quantity+' is not representable') from exc
+    if not isfinite(result):raise ValueError(prefix+' '+quantity+' is not representable')
     return result
 
 
