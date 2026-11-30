@@ -1,0 +1,52 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "xyz-0",
+      "exact_import": true,
+      "exact_restart": true,
+      "frames": 7,
+      "max_position": 0.0,
+      "max_force": 2.220446049250313e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_pressure": 4.336808689942018e-19
+    },
+    {
+      "case": "xyz-1",
+      "exact_import": true,
+      "exact_restart": true,
+      "frames": 7,
+      "max_position": 0.0,
+      "max_force": 4.440892098500626e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_pressure": 8.673617379884035e-19
+    },
+    {
+      "case": "pdb-0",
+      "exact_import": true,
+      "exact_restart": true,
+      "frames": 7,
+      "max_position": 0.0,
+      "max_force": 2.220446049250313e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_pressure": 4.336808689942018e-19
+    },
+    {
+      "case": "pdb-1",
+      "exact_import": true,
+      "exact_restart": true,
+      "frames": 7,
+      "max_position": 0.0,
+      "max_force": 4.440892098500626e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_pressure": 8.673617379884035e-19
+    }
+  ],
+  "input_sha256": {
+    "ions.xyz": "f1bee7b8d09041ce3e9f1d078aeb90363799a60b27fc23faa473fa620d674232",
+    "ions.pdb": "7a8cd3915efb0c2e1f3a814f18748e4bb6f926cc65e6d71dcf287bb995302de4"
+  },
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial base/MOLECULE",
+  "conventions": "Masses, particle types, Coulomb charges and bond coefficients are explicit reduced-unit inputs. XYZ does not assign charges or infer bonds. PDB formal charges and CONECT are independently parsed; run-file explicit charges preserve the same model for both formats. No automatic force field, solvation, missing atom construction or element mass inference is performed."
+}

@@ -1,0 +1,106 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "drag-1.0-0.05-0.001",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 6.728400059330397e-10,
+      "max_pressure": 1.3010426069826053e-12,
+      "source_constraint_force_roundoff_bound": 5.6843418860808015e-08,
+      "continuous_drag_velocity_error": 0.0007931853054361504
+    },
+    {
+      "case": "drag-1.0-0.05-0.0005",
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 5.551115123125783e-17,
+      "max_force": 2.6734396918470793e-09,
+      "max_pressure": 5.204170438094817e-12,
+      "source_constraint_force_roundoff_bound": 2.2737367544323206e-07,
+      "continuous_drag_velocity_error": 0.000399418271919888
+    },
+    {
+      "case": "drag-1.0-0.2-0.001",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 0.0,
+      "max_force": 6.672427055320895e-10,
+      "max_pressure": 1.3010426069826053e-12,
+      "source_constraint_force_roundoff_bound": 5.6843418860808015e-08,
+      "continuous_drag_velocity_error": 6.637666041198198e-05
+    },
+    {
+      "case": "drag-1.0-0.2-0.0005",
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 1.3322676295501878e-15,
+      "max_velocity": 1.3877787807814457e-17,
+      "max_force": 1.7785800610070623e-09,
+      "max_pressure": 3.4694469655061413e-12,
+      "source_constraint_force_roundoff_bound": 2.2737367544323206e-07,
+      "continuous_drag_velocity_error": 3.356078173361032e-05
+    },
+    {
+      "case": "drag-2.0-0.05-0.001",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 1.190120002547701e-09,
+      "max_pressure": 2.312964605271934e-12,
+      "source_constraint_force_roundoff_bound": 1.1368683772161603e-07,
+      "continuous_drag_velocity_error": 0.0007931853054361504
+    },
+    {
+      "case": "drag-2.0-0.05-0.0005",
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.1102230246251565e-16,
+      "max_force": 4.736893988166457e-09,
+      "max_pressure": 9.251858495626635e-12,
+      "source_constraint_force_roundoff_bound": 4.547473508864641e-07,
+      "continuous_drag_velocity_error": 0.000399418271919888
+    },
+    {
+      "case": "drag-2.0-0.2-0.001",
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 8.326672684688674e-17,
+      "max_force": 9.883419638256896e-10,
+      "max_pressure": 1.927470498746392e-12,
+      "source_constraint_force_roundoff_bound": 1.1368683772161603e-07,
+      "continuous_drag_velocity_error": 6.637666041198198e-05
+    },
+    {
+      "case": "drag-2.0-0.2-0.0005",
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 4.163336342344337e-17,
+      "max_force": 3.950420324194681e-09,
+      "max_pressure": 7.709882116958312e-12,
+      "source_constraint_force_roundoff_bound": 4.547473508864641e-07,
+      "continuous_drag_velocity_error": 3.356078173361032e-05
+    }
+  ],
+  "statistics": {
+    "molecules": 64,
+    "dof": 320,
+    "target_temperature": 0.5,
+    "mean_temperature": 0.519646206415754,
+    "samples": 1001,
+    "conservative_standard_error": 0.0125,
+    "max_distance_error": 4.984901380566953e-13,
+    "max_tangent_velocity_error": 5.551115123125783e-16
+  },
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial RIGID",
+  "conventions": "Matched source deterministic zero-temperature Langevin drag with RATTLE. Finite-temperature native noise uses its own absolute-step stream, so stochastic trajectories are checked by constraint identities and equilibrium statistics rather than matched random draws. Native continuous constraint virial differs from source finite-step impulse virial in general; the translated-dimer drag controls have no physical centripetal constraint load. The equilibrium-temperature bound accounts conservatively for correlated samples."
+}

@@ -1,0 +1,1151 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "x-none-constant",
+      "axes": [
+        "x"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 7.105427357601002e-15,
+      "raw_velocity": 5.551115123125783e-16,
+      "raw_force": 2.4646951146678475e-14,
+      "raw_energy": 6.217248937900877e-15,
+      "raw_kinetic_energy": 2.7755575615628914e-16,
+      "raw_pressure": 1.231653667943533e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 8.881784197001252e-16,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "x-none-ramp",
+      "axes": [
+        "x"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 5.773159728050814e-15,
+      "raw_velocity": 2.7755575615628914e-16,
+      "raw_force": 3.219646771412954e-14,
+      "raw_energy": 8.881784197001252e-15,
+      "raw_kinetic_energy": 1.6653345369377348e-16,
+      "raw_pressure": 1.249000902703301e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "y-none-constant",
+      "axes": [
+        "y"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 7.549516567451064e-15,
+      "raw_velocity": 3.885780586188048e-16,
+      "raw_force": 4.39648317751562e-14,
+      "raw_energy": 3.9968028886505635e-14,
+      "raw_kinetic_energy": 2.7755575615628914e-16,
+      "raw_pressure": 1.8561541192951836e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 8.881784197001252e-16,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "y",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "y-none-ramp",
+      "axes": [
+        "y"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 4.884981308350689e-15,
+      "raw_velocity": 3.0531133177191805e-16,
+      "raw_force": 2.886579864025407e-14,
+      "raw_energy": 2.1316282072803006e-14,
+      "raw_kinetic_energy": 2.220446049250313e-16,
+      "raw_pressure": 1.249000902703301e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "y",
+          0.001,
+          0.0013,
+          1.0
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "z-none-constant",
+      "axes": [
+        "z"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 4.440892098500626e-15,
+      "raw_velocity": 3.0531133177191805e-16,
+      "raw_force": 2.7977620220553945e-14,
+      "raw_energy": 1.9539925233402755e-14,
+      "raw_kinetic_energy": 1.1102230246251565e-16,
+      "raw_pressure": 1.4224732503009818e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "z",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "z-none-ramp",
+      "axes": [
+        "z"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 6.217248937900877e-15,
+      "raw_velocity": 2.498001805406602e-16,
+      "raw_force": 3.352873534367973e-14,
+      "raw_energy": 5.684341886080802e-14,
+      "raw_kinetic_energy": 1.6653345369377348e-16,
+      "raw_pressure": 1.700029006457271e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 8.881784197001252e-16,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "z",
+          0.001,
+          0.0013,
+          1.0
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xy-none-constant",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 6.217248937900877e-15,
+      "raw_velocity": 2.7755575615628914e-16,
+      "raw_force": 3.5083047578154947e-14,
+      "raw_energy": 2.6645352591003757e-14,
+      "raw_kinetic_energy": 1.1102230246251565e-16,
+      "raw_pressure": 1.249000902703301e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xy-none-ramp",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 7.105427357601002e-15,
+      "raw_velocity": 2.220446049250313e-16,
+      "raw_force": 3.574918139293004e-14,
+      "raw_energy": 2.4868995751603507e-14,
+      "raw_kinetic_energy": 1.6653345369377348e-16,
+      "raw_pressure": 1.0408340855860843e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.002,
+          1.2
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xy-xy-constant",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "couple": "xy",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 6.661338147750939e-15,
+      "raw_velocity": 6.106226635438361e-16,
+      "raw_force": 3.774758283725532e-14,
+      "raw_energy": 3.108624468950438e-14,
+      "raw_kinetic_energy": 6.106226635438361e-16,
+      "raw_pressure": 1.3877787807814457e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 8.881784197001252e-16,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "y",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xy-xy-ramp",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "couple": "xy",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 5.329070518200751e-15,
+      "raw_velocity": 3.885780586188048e-16,
+      "raw_force": 2.4646951146678475e-14,
+      "raw_energy": 1.509903313490213e-14,
+      "raw_kinetic_energy": 4.440892098500626e-16,
+      "raw_pressure": 1.1275702593849246e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.3322676295501878e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "y",
+          0.001,
+          0.0013,
+          1.0
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xz-none-constant",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 5.773159728050814e-15,
+      "raw_velocity": 1.6653345369377348e-16,
+      "raw_force": 3.552713678800501e-14,
+      "raw_energy": 4.263256414560601e-14,
+      "raw_kinetic_energy": 1.1102230246251565e-16,
+      "raw_pressure": 1.4224732503009818e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.3322676295501878e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "z",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xz-none-ramp",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 6.217248937900877e-15,
+      "raw_velocity": 3.3306690738754696e-16,
+      "raw_force": 3.441691376337985e-14,
+      "raw_energy": 3.730349362740526e-14,
+      "raw_kinetic_energy": 1.1102230246251565e-16,
+      "raw_pressure": 1.43982048506075e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "z",
+          0.0017000000000000001,
+          0.002,
+          1.2
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xz-xz-constant",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "couple": "xz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 6.217248937900877e-15,
+      "raw_velocity": 3.885780586188048e-16,
+      "raw_force": 3.6637359812630166e-14,
+      "raw_energy": 1.687538997430238e-14,
+      "raw_kinetic_energy": 3.885780586188048e-16,
+      "raw_pressure": 1.0408340855860843e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "z",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xz-xz-ramp",
+      "axes": [
+        "x",
+        "z"
+      ],
+      "couple": "xz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 3.9968028886505635e-15,
+      "raw_velocity": 2.7755575615628914e-16,
+      "raw_force": 2.8199664825478976e-14,
+      "raw_energy": 3.552713678800501e-14,
+      "raw_kinetic_energy": 2.220446049250313e-16,
+      "raw_pressure": 9.8879238130678e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 8.881784197001252e-16,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "z",
+          0.001,
+          0.0013,
+          1.0
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "yz-none-constant",
+      "axes": [
+        "y",
+        "z"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 3.552713678800501e-15,
+      "raw_velocity": 2.7755575615628914e-16,
+      "raw_force": 1.7319479184152442e-14,
+      "raw_energy": 1.3322676295501878e-14,
+      "raw_kinetic_energy": 1.6653345369377348e-16,
+      "raw_pressure": 6.245004513516506e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "y",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "z",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "yz-none-ramp",
+      "axes": [
+        "y",
+        "z"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 3.552713678800501e-15,
+      "raw_velocity": 2.7755575615628914e-16,
+      "raw_force": 1.7763568394002505e-14,
+      "raw_energy": 1.7763568394002505e-14,
+      "raw_kinetic_energy": 1.1102230246251565e-16,
+      "raw_pressure": 5.204170427930421e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "y",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "z",
+          0.0017000000000000001,
+          0.002,
+          1.2
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "yz-yz-constant",
+      "axes": [
+        "y",
+        "z"
+      ],
+      "couple": "yz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 4.440892098500626e-15,
+      "raw_velocity": 2.220446049250313e-16,
+      "raw_force": 2.398081733190338e-14,
+      "raw_energy": 1.4210854715202004e-14,
+      "raw_kinetic_energy": 2.220446049250313e-16,
+      "raw_pressure": 6.418476861114186e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "y",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "z",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "yz-yz-ramp",
+      "axes": [
+        "y",
+        "z"
+      ],
+      "couple": "yz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 6.217248937900877e-15,
+      "raw_velocity": 4.440892098500626e-16,
+      "raw_force": 3.68594044175552e-14,
+      "raw_energy": 2.6645352591003757e-14,
+      "raw_kinetic_energy": 2.7755575615628914e-16,
+      "raw_pressure": 9.194034422677078e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.3322676295501878e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "y",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "z",
+          0.001,
+          0.0013,
+          1.0
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xyz-none-constant",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 5.329070518200751e-15,
+      "raw_velocity": 3.0531133177191805e-16,
+      "raw_force": 3.1308289294429414e-14,
+      "raw_energy": 1.1546319456101628e-14,
+      "raw_kinetic_energy": 3.885780586188048e-16,
+      "raw_pressure": 5.0306980803327406e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.3322676295501878e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ],
+        [
+          "z",
+          0.0024000000000000002,
+          0.0024000000000000002,
+          1.4
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xyz-none-ramp",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 5.329070518200751e-15,
+      "raw_velocity": 4.163336342344337e-16,
+      "raw_force": 3.774758283725532e-14,
+      "raw_energy": 2.6645352591003757e-14,
+      "raw_kinetic_energy": 3.885780586188048e-16,
+      "raw_pressure": 7.979727989493313e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 8.881784197001252e-16,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.002,
+          1.2
+        ],
+        [
+          "z",
+          0.0024000000000000002,
+          0.0027,
+          1.4
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xyz-xy-constant",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "xy",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 7.105427357601002e-15,
+      "raw_velocity": 4.996003610813204e-16,
+      "raw_force": 3.9968028886505635e-14,
+      "raw_energy": 1.7763568394002505e-14,
+      "raw_kinetic_energy": 3.3306690738754696e-16,
+      "raw_pressure": 1.3877787807814457e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 8.881784197001252e-16,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "y",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "z",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xyz-xy-ramp",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "xy",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 5.329070518200751e-15,
+      "raw_velocity": 6.38378239159465e-16,
+      "raw_force": 3.4638958368304884e-14,
+      "raw_energy": 2.6645352591003757e-14,
+      "raw_kinetic_energy": 7.771561172376096e-16,
+      "raw_pressure": 8.153200337090993e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "y",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "z",
+          0.0017000000000000001,
+          0.002,
+          1.2
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xyz-xz-constant",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "xz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 4.440892098500626e-15,
+      "raw_velocity": 4.440892098500626e-16,
+      "raw_force": 2.4646951146678475e-14,
+      "raw_energy": 1.4210854715202004e-14,
+      "raw_kinetic_energy": 3.3306690738754696e-16,
+      "raw_pressure": 1.0928757898653885e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ],
+        [
+          "z",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xyz-xz-ramp",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "xz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 4.440892098500626e-15,
+      "raw_velocity": 3.885780586188048e-16,
+      "raw_force": 2.19824158875781e-14,
+      "raw_energy": 8.881784197001252e-15,
+      "raw_kinetic_energy": 5.551115123125783e-16,
+      "raw_pressure": 5.377642775528102e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.3322676295501878e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.002,
+          1.2
+        ],
+        [
+          "z",
+          0.001,
+          0.0013,
+          1.0
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xyz-yz-constant",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "yz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 5.329070518200751e-15,
+      "raw_velocity": 2.7755575615628914e-16,
+      "raw_force": 2.6867397195928788e-14,
+      "raw_energy": 1.9539925233402755e-14,
+      "raw_kinetic_energy": 2.220446049250313e-16,
+      "raw_pressure": 5.377642775528102e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ],
+        [
+          "z",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xyz-yz-ramp",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "yz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 7.105427357601002e-15,
+      "raw_velocity": 4.440892098500626e-16,
+      "raw_force": 3.352873534367973e-14,
+      "raw_energy": 2.7533531010703882e-14,
+      "raw_kinetic_energy": 5.551115123125783e-16,
+      "raw_pressure": 7.45931094670027e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.5543122344752192e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.002,
+          1.2
+        ],
+        [
+          "z",
+          0.0017000000000000001,
+          0.002,
+          1.2
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "xyz-xyz-constant",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "xyz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 5.329070518200751e-15,
+      "raw_velocity": 5.551115123125783e-16,
+      "raw_force": 3.086420008457935e-14,
+      "raw_energy": 1.3322676295501878e-14,
+      "raw_kinetic_energy": 6.661338147750939e-16,
+      "raw_pressure": 6.938893903907228e-17,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "y",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "z",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "xyz-xyz-ramp",
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "couple": "xyz",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 4.440892098500626e-15,
+      "raw_velocity": 6.661338147750939e-16,
+      "raw_force": 2.6645352591003757e-14,
+      "raw_energy": 3.9968028886505635e-14,
+      "raw_kinetic_energy": 7.216449660063518e-16,
+      "raw_pressure": 1.2836953722228372e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "y",
+          0.001,
+          0.0013,
+          1.0
+        ],
+        [
+          "z",
+          0.001,
+          0.0013,
+          1.0
+        ]
+      ],
+      "ramp_steps": 12
+    },
+    {
+      "case": "partial-periodic-chains-x",
+      "axes": [
+        "x"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 7.105427357601002e-15,
+      "raw_velocity": 8.326672684688674e-16,
+      "raw_force": 4.3520742565306136e-14,
+      "raw_energy": 2.042810365310288e-14,
+      "raw_kinetic_energy": 2.220446049250313e-16,
+      "raw_pressure": 1.5612511283791264e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ]
+      ],
+      "ramp_steps": null
+    },
+    {
+      "case": "partial-periodic-chains-xy",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "couple": "none",
+      "mtk": false,
+      "frames": 13,
+      "matched_equations": true,
+      "raw_position": 7.105427357601002e-15,
+      "raw_velocity": 2.220446049250313e-16,
+      "raw_force": 3.4638958368304884e-14,
+      "raw_energy": 2.398081733190338e-14,
+      "raw_kinetic_energy": 1.1102230246251565e-16,
+      "raw_pressure": 1.249000902703301e-16,
+      "raw_cell": 0.0,
+      "same_state_force_error": 1.1102230246251565e-15,
+      "exact_restart": true,
+      "axis_controls": [
+        [
+          "x",
+          0.001,
+          0.001,
+          1.0
+        ],
+        [
+          "y",
+          0.0017000000000000001,
+          0.0017000000000000001,
+          1.2
+        ]
+      ],
+      "ramp_steps": null
+    }
+  ],
+  "energy_convergence": [
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "mtk": false,
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "extended_energy_drifts": [
+        3.793504156801575e-06,
+        9.483319016734271e-07,
+        2.3708021701374093e-07
+      ]
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "mtk": false,
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "extended_energy_drifts": [
+        3.799605039711551e-06,
+        9.498571171828729e-07,
+        2.3746151756043332e-07
+      ]
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "mtk": true,
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "extended_energy_drifts": [
+        3.7934552872265215e-06,
+        9.483196850013087e-07,
+        2.3707716101384335e-07
+      ]
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "mtk": true,
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "extended_energy_drifts": [
+        3.799476479438013e-06,
+        9.498249766703992e-07,
+        2.3745348398662713e-07
+      ]
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial base NPT",
+  "conventions": "All fourteen selection/coupling choices have matched-source constant and ramped controls. Independent axes can have different targets and damping; coupled axes share both. Source comparisons disable MTK because of the documented partial-axis MTK convention. Both engines use a hydrostatic mean plus reference-cell deviatoric work, individual piston masses and the fastest selected pressure damping for the piston thermostat. Native constant-target extended work converges with both MTK choices. The reference box is stored in checkpoint chain state; ramps report no conserved extended energy."
+}

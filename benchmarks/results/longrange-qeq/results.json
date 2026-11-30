@@ -1,0 +1,459 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "periodic-neutral-Ewald",
+      "solver": "Ewald",
+      "slab_factor": null,
+      "max_charge": 1.87048092292752e-10,
+      "raw_energy": 7.35984190258776e-11,
+      "raw_force": 5.1866134651024076e-11,
+      "raw_pressure": 9.610408121569916e-14,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.04674854103383463,
+        -0.04732267851779679,
+        0.04670848972656682,
+        -0.046134352242604655
+      ],
+      "reference_charges": [
+        0.04674854122088272,
+        -0.047322678629404924,
+        0.04670848968671558,
+        -0.046134352278193395
+      ]
+    },
+    {
+      "case": "periodic-neutral-PPPM",
+      "solver": "PPPM",
+      "slab_factor": null,
+      "max_charge": 1.8492631037592133e-10,
+      "raw_energy": 7.31111005070062e-11,
+      "raw_force": 5.7419451138240873e-11,
+      "raw_pressure": 9.339127418420948e-14,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.04674854103595641,
+        -0.047322678518211515,
+        0.04670848972541966,
+        -0.046134352243164554
+      ],
+      "reference_charges": [
+        0.04674854122088272,
+        -0.047322678629404924,
+        0.04670848968671558,
+        -0.046134352278193395
+      ]
+    },
+    {
+      "case": "periodic-background-Ewald",
+      "solver": "Ewald",
+      "slab_factor": null,
+      "max_charge": 1.6167956036483577e-10,
+      "raw_energy": 7.219003173020155e-12,
+      "raw_force": 7.370947819121398e-12,
+      "raw_pressure": 1.2367697748182982e-07,
+      "residual": 4.440892098500626e-16,
+      "native_charges": [
+        0.10141859590434983,
+        -0.002699565432474668,
+        0.10140198139786542,
+        -0.000121011869740571
+      ],
+      "reference_charges": [
+        0.10141859599395545,
+        -0.0026995655941542285,
+        0.10140198147121958,
+        -0.00012101187102072474
+      ]
+    },
+    {
+      "case": "periodic-background-PPPM",
+      "solver": "PPPM",
+      "slab_factor": null,
+      "max_charge": 1.605281693163596e-10,
+      "raw_energy": 7.52770068501718e-12,
+      "raw_force": 3.4914800759767994e-11,
+      "raw_pressure": 1.2367697491657138e-07,
+      "residual": 4.440892098500626e-16,
+      "native_charges": [
+        0.10141859590825036,
+        -0.0026995654336260592,
+        0.10140198139480247,
+        -0.00012101186942677177
+      ],
+      "reference_charges": [
+        0.10141859599395545,
+        -0.0026995655941542285,
+        0.10140198147121958,
+        -0.00012101187102072474
+      ]
+    },
+    {
+      "case": "periodic-selected-Ewald",
+      "solver": "Ewald",
+      "slab_factor": null,
+      "max_charge": 1.3917988289646743e-11,
+      "raw_energy": 1.2136842919563406e-10,
+      "raw_force": 1.380880383997085e-10,
+      "raw_pressure": 3.0487962279562505e-13,
+      "residual": 1.1102230246251565e-16,
+      "native_charges": [
+        -0.007153288951928301,
+        -0.09284671104807171,
+        0.2,
+        -0.1
+      ],
+      "reference_charges": [
+        -0.0071532889380103125,
+        -0.09284671106198968,
+        0.2,
+        -0.1
+      ]
+    },
+    {
+      "case": "periodic-selected-PPPM",
+      "solver": "PPPM",
+      "slab_factor": null,
+      "max_charge": 1.3285126471140885e-11,
+      "raw_energy": 1.171220898044112e-10,
+      "raw_force": 2.5212309887404083e-10,
+      "raw_pressure": 3.6248996392160195e-13,
+      "residual": 1.1102230246251565e-16,
+      "native_charges": [
+        -0.007153288951295439,
+        -0.09284671104870457,
+        0.2,
+        -0.1
+      ],
+      "reference_charges": [
+        -0.0071532889380103125,
+        -0.09284671106198968,
+        0.2,
+        -0.1
+      ]
+    },
+    {
+      "case": "periodic-molecular-Ewald",
+      "solver": "Ewald",
+      "slab_factor": null,
+      "max_charge": 1.7356355241915367e-10,
+      "raw_energy": 6.858024564904142e-11,
+      "raw_force": 4.7777776689388735e-11,
+      "raw_pressure": 8.97258170849372e-14,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.0454240115332295,
+        -0.04487376342618486,
+        0.045688273985801914,
+        -0.046238522092846554
+      ],
+      "reference_charges": [
+        0.045424011706793055,
+        -0.04487376352900186,
+        0.045688273949398846,
+        -0.046238522127190096
+      ]
+    },
+    {
+      "case": "periodic-molecular-PPPM",
+      "solver": "PPPM",
+      "slab_factor": null,
+      "max_charge": 1.7152491926797353e-10,
+      "raw_energy": 6.811907982129384e-11,
+      "raw_force": 5.29799797172807e-11,
+      "raw_pressure": 8.725395073258103e-14,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.045424011535268136,
+        -0.044873763426544755,
+        0.0456882739846856,
+        -0.04623852209340898
+      ],
+      "reference_charges": [
+        0.045424011706793055,
+        -0.04487376352900186,
+        0.045688273949398846,
+        -0.046238522127190096
+      ]
+    },
+    {
+      "case": "slab-neutral-Ewald",
+      "solver": "Ewald",
+      "slab_factor": 3.0,
+      "max_charge": 1.868781587810453e-10,
+      "raw_energy": 7.347184666217643e-11,
+      "raw_force": 5.181088181096041e-11,
+      "raw_pressure": 1.2254414998027848e-07,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.04668782708976239,
+        -0.04733374620985303,
+        0.04672014544179492,
+        -0.046074226321704284
+      ],
+      "reference_charges": [
+        0.04668782727664055,
+        -0.04733374632131403,
+        0.046720145401860494,
+        -0.04607422635718697
+      ]
+    },
+    {
+      "case": "slab-neutral-PPPM",
+      "solver": "PPPM",
+      "slab_factor": 3.0,
+      "max_charge": 1.8426287579087486e-10,
+      "raw_energy": 7.268389362602434e-11,
+      "raw_force": 5.7904930416546874e-11,
+      "raw_pressure": 1.2254414007083876e-07,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.046687827092377676,
+        -0.04733374621020679,
+        0.04672014544075552,
+        -0.046074226322926404
+      ],
+      "reference_charges": [
+        0.04668782727664055,
+        -0.04733374632131403,
+        0.046720145401860494,
+        -0.04607422635718697
+      ]
+    },
+    {
+      "case": "slab-background-Ewald",
+      "solver": "Ewald",
+      "slab_factor": 3.0,
+      "max_charge": 1.6165697686726377e-10,
+      "raw_energy": 7.1807004786705875e-12,
+      "raw_force": 7.414437661924789e-12,
+      "raw_pressure": 6.793169512619788e-06,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.10138792074324256,
+        -0.0027465977256483994,
+        0.10137077524469804,
+        -1.2098262292194598e-05
+      ],
+      "reference_charges": [
+        0.10138792083298881,
+        -0.0027465978873053762,
+        0.10137077531785815,
+        -1.2098263541424522e-05
+      ]
+    },
+    {
+      "case": "slab-background-PPPM",
+      "solver": "PPPM",
+      "slab_factor": 3.0,
+      "max_charge": 1.6147558810908347e-10,
+      "raw_energy": 6.6463501369185e-12,
+      "raw_force": 3.385609576977283e-11,
+      "raw_pressure": 6.793169527692067e-06,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.10138792074694916,
+        -0.002746597725829788,
+        0.10137077524083689,
+        -1.2098261956247392e-05
+      ],
+      "reference_charges": [
+        0.10138792083298881,
+        -0.0027465978873053762,
+        0.10137077531785815,
+        -1.2098263541424522e-05
+      ]
+    },
+    {
+      "case": "slab-selected-Ewald",
+      "solver": "Ewald",
+      "slab_factor": 3.0,
+      "max_charge": 1.386284143034544e-11,
+      "raw_energy": 1.213723982429471e-10,
+      "raw_force": 1.3805469224401068e-10,
+      "raw_pressure": 4.541803856481091e-08,
+      "residual": 0.0,
+      "native_charges": [
+        -0.007166716557840895,
+        -0.0928332834421591,
+        0.2,
+        -0.1
+      ],
+      "reference_charges": [
+        -0.00716671654397807,
+        -0.09283328345602194,
+        0.2,
+        -0.1
+      ]
+    },
+    {
+      "case": "slab-selected-PPPM",
+      "solver": "PPPM",
+      "slab_factor": 3.0,
+      "max_charge": 1.2787229608512973e-11,
+      "raw_energy": 1.1661452359312818e-10,
+      "raw_force": 1.4630365322010341e-10,
+      "raw_pressure": 4.541799305599223e-08,
+      "residual": 1.1102230246251565e-16,
+      "native_charges": [
+        -0.007166716556765297,
+        -0.09283328344323472,
+        0.2,
+        -0.1
+      ],
+      "reference_charges": [
+        -0.00716671654397807,
+        -0.09283328345602194,
+        0.2,
+        -0.1
+      ]
+    },
+    {
+      "case": "slab-molecular-Ewald",
+      "solver": "Ewald",
+      "slab_factor": 3.0,
+      "max_charge": 1.7341203473186795e-10,
+      "raw_energy": 6.846241629165917e-11,
+      "raw_force": 4.7727402115356216e-11,
+      "raw_pressure": 1.2127559054011615e-07,
+      "residual": 2.220446049250313e-16,
+      "native_charges": [
+        0.045364069189764544,
+        -0.04488567748547445,
+        0.04569968774822074,
+        -0.04617807945251083
+      ],
+      "reference_charges": [
+        0.04536406936317658,
+        -0.04488567758815205,
+        0.045699687711733536,
+        -0.046178079486758034
+      ]
+    },
+    {
+      "case": "slab-molecular-PPPM",
+      "solver": "PPPM",
+      "slab_factor": 3.0,
+      "max_charge": 1.7089486076260485e-10,
+      "raw_energy": 6.770498744979037e-11,
+      "raw_force": 5.343529281163703e-11,
+      "raw_pressure": 1.212755818894656e-07,
+      "residual": 4.440892098500626e-16,
+      "native_charges": [
+        0.04536406919228172,
+        -0.04488567748573886,
+        0.04569968774721841,
+        -0.04617807945376127
+      ],
+      "reference_charges": [
+        0.04536406936317658,
+        -0.04488567758815205,
+        0.045699687711733536,
+        -0.046178079486758034
+      ]
+    }
+  ],
+  "dynamics": [
+    {
+      "case": "periodic-Ewald-nve",
+      "energy_drifts": [
+        4.371503159461554e-16,
+        1.249000902703301e-16
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "periodic-Ewald-nvt",
+      "energy_drifts": [
+        5.0025372663742296e-09,
+        1.2506366012243753e-09
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "periodic-Ewald-xy-pressure",
+      "energy_drifts": [
+        7.489659115123004e-09,
+        1.872403232461295e-09
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "periodic-PPPM-nve",
+      "energy_drifts": [
+        4.371503159461554e-16,
+        1.1102230246251565e-16
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "periodic-PPPM-nvt",
+      "energy_drifts": [
+        5.002537252496442e-09,
+        1.2506366081632692e-09
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "periodic-PPPM-xy-pressure",
+      "energy_drifts": [
+        7.489660558412936e-09,
+        1.8724034545059e-09
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "slab-Ewald-nve",
+      "energy_drifts": [
+        4.3021142204224816e-16,
+        1.0408340855860843e-16
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "slab-Ewald-nvt",
+      "energy_drifts": [
+        5.00253710677967e-09,
+        1.2506365665299057e-09
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "slab-Ewald-xy-pressure",
+      "energy_drifts": [
+        2.146079425280334e-10,
+        5.3651805220766846e-11
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "slab-PPPM-nve",
+      "energy_drifts": [
+        4.371503159461554e-16,
+        1.249000902703301e-16
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "slab-PPPM-nvt",
+      "energy_drifts": [
+        5.0025371275963515e-09,
+        1.2506365734687996e-09
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "slab-PPPM-xy-pressure",
+      "energy_drifts": [
+        2.1460791477245778e-10,
+        5.3651749709615615e-11
+      ],
+      "exact_restart": true
+    }
+  ],
+  "analytic_crystal_charge_error": 0.0,
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial KSPACE",
+  "conventions": "The reference charge minimum is obtained by an independent dense constrained solve of the unchanged LAMMPS electrostatic energy Hessian, reconstructed by charge-basis evaluations. The source short-range QEq fix is not represented as an Ewald/PPPM charge solver. Raw same-native-charge force, energy and pressure differences retain the source real erfc polynomial, rounded Gaussian prefactor, omitted background/slab cell work and mesh approximation. Atomic chi*q+eta*q*q/2 is added explicitly to source energy. No fitted energy offsets are used."
+}
