@@ -15,7 +15,14 @@ _ARITY = {'Bonds':2,'Angles':3,'Dihedrals':4,'Impropers':4}
 _COEFFICIENTS = {'Pair Coeffs','PairIJ Coeffs','Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs',
     'BondBond Coeffs','BondAngle Coeffs','MiddleBondTorsion Coeffs','EndBondTorsion Coeffs',
     'AngleTorsion Coeffs','AngleAngleTorsion Coeffs','BondBond13 Coeffs','AngleAngle Coeffs'}
-_SECTIONS = set(_ARITY) | _COEFFICIENTS | {'Atoms','Masses','Velocities','Ellipsoids'}
+_LABEL_SECTIONS = {kind.title()+' Type Labels':kind for kind in ('atom','bond','angle','dihedral','improper')}
+_COEFFICIENT_KINDS = dict.fromkeys(('Pair Coeffs','PairIJ Coeffs'),'atom')
+_COEFFICIENT_KINDS.update(dict.fromkeys(('Bond Coeffs',),'bond'))
+_COEFFICIENT_KINDS.update(dict.fromkeys(('Angle Coeffs','BondBond Coeffs','BondAngle Coeffs'),'angle'))
+_COEFFICIENT_KINDS.update(dict.fromkeys(('Dihedral Coeffs','MiddleBondTorsion Coeffs','EndBondTorsion Coeffs',
+    'AngleTorsion Coeffs','AngleAngleTorsion Coeffs','BondBond13 Coeffs'),'dihedral'))
+_COEFFICIENT_KINDS.update(dict.fromkeys(('Improper Coeffs','AngleAngle Coeffs'),'improper'))
+_SECTIONS = set(_ARITY) | _COEFFICIENTS | set(_LABEL_SECTIONS) | {'Atoms','Masses','Velocities','Ellipsoids'}
 _STYLES = {'atomic':5,'charge':6,'molecular':6,'full':7,'bond':6,'angle':6,'sphere':7,'ellipsoid':7}
 
 
@@ -35,6 +42,15 @@ def _floats(values):
     return result
 
 
+def _type_number(value,kind,maps):
+    if isinstance(value,str) and value in maps.get(kind,{}):
+        return maps[kind][value]
+    try:
+        return _integer(value)
+    except ValueError as exc:
+        raise ValueError('unknown '+kind+' type label '+repr(value)) from exc
+
+
 @dataclass(frozen=True)
 class LammpsData:
     """Imported State and typed topology using original atom IDs.
@@ -48,6 +64,7 @@ class LammpsData:
     molecule_ids: tuple
     origin: tuple
     atom_style: str
+    type_labels: object = field(default_factory=lambda:MappingProxyType({}))
     source_to_native: tuple = field(default=((1.,0.,0.),(0.,1.,0.),(0.,0.,1.)),init=False)
 
     def run_fields(self):
@@ -68,11 +85,20 @@ class LammpsData:
         index = {pid:i for i,pid in enumerate(self.state.ids)}
         if kind not in _ARITY:
             raise ValueError('unknown molecular topology kind')
-        selected = None if types is None else set(types)
-        if selected is not None and any(type(t) is not int or t < 1 for t in selected):
-            raise ValueError('topology type selection requires positive integers')
+        selected = None if types is None else {self.type_number(kind[:-1].lower(),t) for t in types}
         return tuple(tuple(index[i] for i in row[:-1])+(row[-1],)
                      for row in self.topology[kind] if selected is None or row[-1] in selected)
+
+    def type_number(self,kind,value):
+        """Resolve a case-sensitive imported type label or positive integer."""
+        if kind not in _LABEL_SECTIONS.values():
+            raise ValueError('type kind must be atom, bond, angle, dihedral or improper')
+        if type(value) is int and value>0:
+            return value
+        if isinstance(value,str):
+            for number,label in self.type_labels.get(kind,{}).items():
+                if label==value:return number
+        raise ValueError('unknown '+kind+' type label or invalid positive integer: '+repr(value))
 
     def typed_coefficients(self,kind,style):
         """Convert explicitly selected LAMMPS coefficients to native units."""
@@ -272,17 +298,30 @@ def _read(path,atom_style,periodic,mass_by_type):
     if not lines:
         raise ValueError('empty LAMMPS data file')
     for line_number,raw in enumerate(lines[1:],2):
-        body,_,comment = raw.partition('#')
+        # Atom, mass, topology and label rows terminate a comment only at
+        # a token beginning with '#'. Internal hash/quote characters are
+        # literal label characters. Coefficient/header readers instead
+        # retain the source's unconditional hash-comment convention.
+        if section is not None and section not in _COEFFICIENTS:
+            match=re.search(r'(?<!\S)#',raw)
+            body,comment=(raw[:match.start()],raw[match.end():]) if match else (raw,'')
+        else:
+            body,_,comment=raw.partition('#')
         body = body.strip()
         if not body:
             continue
         if body in _SECTIONS:
             if body in sections:
                 raise ValueError(f'duplicate {body} section')
+            if body in _LABEL_SECTIONS:
+                kind=_LABEL_SECTIONS[body]
+                uses='Atoms' if kind=='atom' else kind.title()+'s'
+                if uses in sections or any(name in sections for name in _COEFFICIENTS|{'Masses'}):
+                    raise ValueError('Type Labels must precede their type rows and every mass/coefficient section')
             section = body
             sections[body] = []
             comments[body] = comment.strip().split()
-        elif re.match(r'[A-Za-z]',body):
+        elif re.match(r'[A-Za-z]',body) and section not in _COEFFICIENTS|{'Masses'}:
             raise ValueError(f'unsupported data section at line {line_number}: {body}')
         elif section is not None:
             sections[section].append(tuple(body.split()))
@@ -311,6 +350,24 @@ def _read(path,atom_style,periodic,mass_by_type):
             if name in header:
                 raise ValueError(f'duplicate data header {name}')
             header[name] = values
+    labels,maps={},{}
+    for name,kind in _LABEL_SECTIONS.items():
+        if name not in sections:
+            continue
+        expected=header.get(kind+' types',0)
+        table,reverse={},{}
+        for row in sections[name]:
+            if len(row)!=2:
+                raise ValueError('Type Labels rows require a numeric type and one label')
+            number=_integer(row[0]);label=row[1]
+            if label[0].isdigit() or label[0] in '#*' or any(ord(c)<33 or ord(c)>126 for c in label):
+                raise ValueError('invalid '+kind+' type label '+repr(label))
+            if number>expected or number in table or label in reverse:
+                raise ValueError('Type Labels require distinct declared types and unique labels within each kind')
+            table[number]=label;reverse[label]=number
+        if not expected or set(table)!=set(range(1,expected+1)):
+            raise ValueError(kind+' Type Labels map must contain every declared type')
+        labels[kind]=MappingProxyType(dict(sorted(table.items())));maps[kind]=reverse
     bounds = [header.get(f'{a}lo {a}hi') for a in 'xyz']
     general = any(name in header for name in ('avec','bvec','cvec','abc origin'))
     if (not general and any(b is None for b in bounds)) or header.get('atoms',0) < 1 or header.get('atom types',0) < 1:
@@ -346,7 +403,7 @@ def _read(path,atom_style,periodic,mass_by_type):
             raise ValueError('duplicate atom ID')
         molecular = atom_style in ('full','molecular','bond','angle')
         molecule = _integer(row[1],0) if molecular else 0
-        label = _integer(row[2] if molecular else row[1])
+        label = _type_number(row[2] if molecular else row[1],'atom',maps)
         if label > header['atom types']:
             raise ValueError('atom type exceeds declared type count')
         charged = atom_style in ('full','charge')
@@ -409,12 +466,13 @@ def _read(path,atom_style,periodic,mass_by_type):
     for row in sections.get('Masses',[]):
         if len(row) != 2:
             raise ValueError('Masses rows require a type and mass')
-        label = _integer(row[0])
+        label = _type_number(row[0],'atom',maps)
         if label in masses or label > header['atom types']:
             raise ValueError('duplicate or unknown mass type')
         masses[label] = _floats(row[1:])[0]
     overrides = {}
     for label,mass in mass_by_type:
+        if isinstance(label,str):label=_type_number(label,'atom',maps)
         if type(label) is not int or not 1 <= label <= header['atom types'] or label in overrides:
             raise ValueError('mass overrides require distinct declared integer types')
         if isinstance(mass,bool) or not isfinite(mass) or mass <= 0:
@@ -445,7 +503,8 @@ def _read(path,atom_style,periodic,mass_by_type):
         for row in sections.get(kind,[]):
             if len(row) != arity+2:
                 raise ValueError(f'invalid {kind} row length')
-            number,label,*ids = map(_integer,row)
+            number=_integer(row[0]);label=_type_number(row[1],kind[:-1].lower(),maps)
+            ids=tuple(map(_integer,row[2:]))
             if number in seen or any(pid not in atoms for pid in ids) or len(set(ids)) != len(ids):
                 raise ValueError(f'duplicate ID, unknown atom, or repeated atom in {kind}')
             if label > header.get(kind[:-1].lower()+' types',0):
@@ -457,7 +516,18 @@ def _read(path,atom_style,periodic,mass_by_type):
         topology[kind] = tuple(rows)
     if atom_style in ('atomic','charge','sphere','ellipsoid') and any(topology.values()):
         raise ValueError('molecular topology requires a molecular atom style')
-    coefficients = {name:tuple(sections[name]) for name in _COEFFICIENTS if name in sections}
+    coefficients = {}
+    for name in _COEFFICIENTS:
+        if name not in sections:continue
+        kind=_COEFFICIENT_KINDS[name];width=2 if name=='PairIJ Coeffs' else 1
+        converted=[]
+        for row in sections[name]:
+            if len(row)<=width:raise ValueError('coefficient rows require type fields and coefficient values')
+            numbers=tuple(_type_number(v,kind,maps) for v in row[:width])
+            if any(n>header.get(kind+' types',0) for n in numbers):
+                raise ValueError('coefficient type exceeds declared '+kind+' type count')
+            converted.append(tuple(map(str,numbers))+row[width:])
+        coefficients[name]=tuple(converted)
     ids = tuple(sorted(atoms))
     state = State(ids,[(overrides.get(atoms[i][0],particle_masses[i]) if atom_style in ('sphere','ellipsoid') else masses[atoms[i][0]])
                       for i in ids],[atoms[i][2] for i in ids],
@@ -469,7 +539,7 @@ def _read(path,atom_style,periodic,mass_by_type):
                   quaternions=[orientations[i] for i in ids] if atom_style == 'ellipsoid' else None,
                   angular_momenta=[angular.get(i,(0.,0.,0.)) for i in ids] if atom_style == 'ellipsoid' else None)
     imported = LammpsData(state,MappingProxyType(topology),MappingProxyType(coefficients),
-                         tuple(atoms[i][3] for i in ids),origin,atom_style)
+                         tuple(atoms[i][3] for i in ids),origin,atom_style,MappingProxyType(labels))
     if rotation is not None:
         object.__setattr__(imported,'source_to_native',rotation)
     return imported
