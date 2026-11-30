@@ -9,6 +9,7 @@ from .dipoles import DipoleCut,DipoleField,_dot
 from .dipole_ewald import DipoleEwald
 from .dipole_mesh import DipolePPPM
 from .dipole_response import DipoleResponse
+from .dipole_shifted import DipoleShiftedForce,_switches
 from .electrostatics import _ewald_geometry,_ewald_state
 from .interactions import _number
 from .neighbors import neighbor_pairs
@@ -39,7 +40,7 @@ def _state(value):
 
 @dataclass(frozen=True)
 class InducedDipoles(_VirialPotential):
-    """Mutual finite-cutoff polarization, including permanent multipoles.
+    """Mutual point polarization, including permanent and periodic multipoles.
 
     Polarizability rows are (type,alpha) or (type,ax,ay,az), in body axes.
     Zero entries fix that induced component to zero. The complete Hessian
@@ -58,7 +59,7 @@ class InducedDipoles(_VirialPotential):
 
     def __post_init__(self):
         model = self.electrostatics.pair if type(self.electrostatics) is PeriodicImages else self.electrostatics
-        if type(model) not in (DipoleCut,DipoleEwald,DipolePPPM):
+        if type(model) not in (DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM):
             raise ValueError('induced dipoles require a supported dipolar electrostatic model')
         if type(model) is DipolePPPM and model.differentiation != 'analytic':
             raise ValueError('induced dipoles require analytic mesh differentiation')
@@ -125,7 +126,7 @@ class InducedDipoles(_VirialPotential):
                 model.image_special_bonds._validate_state(state)
             view = _ImageState(state,model.max_images,model.image_special_bonds)
             model = model.pair
-        if type(model) is not DipoleCut:
+        if type(model) not in (DipoleCut,DipoleShiftedForce):
             _ewald_state(_ewald_geometry(view,model.slab_factor),model.neutralizing_background)
         permanent = model.space_dipoles(state)
         lookup = {row[0]:row[1:] for row in self.polarizabilities}
@@ -147,9 +148,14 @@ class InducedDipoles(_VirialPotential):
         electric = [list(self.field) for _ in state.ids]
         if model.special_bonds is not None:
             model.special_bonds._validate_ids(state.ids)
-        pairs = neighbor_pairs(view,model.cutoff) if type(model) is DipoleCut else ()
+        pairs = neighbor_pairs(view,model.cutoff) if type(model) in (DipoleCut,DipoleShiftedForce) else ()
         for i,j,delta,squared in pairs:
             weight = _pair_weight(view,model.special_bonds,i,j,delta,coul=True)
+            if type(model) is DipoleShiftedForce:
+                cutoff,pair_scale = model._parameters[state.types[i],state.types[j]]
+                if squared >= cutoff*cutoff:
+                    continue
+                weight *= pair_scale
             if weight == 0:
                 continue
             if squared == 0:
@@ -159,12 +165,17 @@ class InducedDipoles(_VirialPotential):
                 continue
             inverse = 1/sqrt(squared)
             scale = weight/model.dielectric
+            mixed_switch,dipole_switch = 1.,1.
+            if type(model) is DipoleShiftedForce:
+                _,mixed_switch,dipole_switch = _switches(inverse,cutoff)
             tensor = tuple(tuple(scale*(3*delta[a]*delta[b]*inverse**5-(a == b)*inverse**3)
                                  for b in range(3)) for a in range(3))
+            if type(model) is DipoleShiftedForce:
+                tensor = tuple(tuple(v*dipole_switch for v in row) for row in tensor)
             for a in range(3):
                 if i != j:
-                    electric[i][a] += scale*state.charges[j]*delta[a]*inverse**3+_dot(tensor[a],permanent[j])
-                    electric[j][a] += -scale*state.charges[i]*delta[a]*inverse**3+_dot(tensor[a],permanent[i])
+                    electric[i][a] += scale*state.charges[j]*delta[a]*inverse**3*mixed_switch+_dot(tensor[a],permanent[j])
+                    electric[j][a] += -scale*state.charges[i]*delta[a]*inverse**3*mixed_switch+_dot(tensor[a],permanent[i])
                 else:
                     electric[i][a] += _dot(tensor[a],permanent[j])
                     electric[j][a] += _dot(tensor[a],permanent[i])
@@ -174,7 +185,7 @@ class InducedDipoles(_VirialPotential):
                     coupling = -fsum(left[a]*tensor[a][b]*right[b] for a in range(3) for b in range(3))
                     matrix[first][second] += coupling
                     matrix[second][first] += coupling
-        if type(model) is not DipoleCut:
+        if type(model) not in (DipoleCut,DipoleShiftedForce):
             geometry = (state.ids,state.types,state.positions,state.cell,state.quaternions)
             if self._longrange_cache is None or self._longrange_cache[0] != geometry:
                 response = DipoleResponse(state,self.electrostatics)
@@ -243,10 +254,16 @@ class InducedDipoles(_VirialPotential):
         moments = tuple((i,*row) for i,row in enumerate(solution.total_body,1))
         relabeled = replace(self._oriented(state),types=tuple(range(1,len(state.ids)+1)))
         kernel = self.electrostatics
+        def site_moments(inner):
+            if type(inner) is DipoleShiftedForce:
+                coefficients = tuple((i+1,j+1,*inner._parameters[state.types[i],state.types[j]])
+                    for i in range(len(state.ids)) for j in range(i,len(state.ids)))
+                return replace(inner,dipoles=moments,coefficients=coefficients)
+            return replace(inner,dipoles=moments)
         if type(kernel) is PeriodicImages:
-            kernel = replace(kernel,pair=replace(kernel.pair,dipoles=moments))
+            kernel = replace(kernel,pair=site_moments(kernel.pair))
         else:
-            kernel = replace(kernel,dipoles=moments)
+            kernel = site_moments(kernel)
         applied = DipoleField(self.field,moments,virial_mode='position')
         result = kernel._evaluate(relabeled,tally)
         loading = applied._evaluate(relabeled,tally)

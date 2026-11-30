@@ -6,6 +6,7 @@ from math import fsum,isfinite,sqrt
 from .core import particle_type
 from .dipoles import _dot
 from .dipoles import DipoleCut
+from .dipole_shifted import DipoleShiftedForce,_switches
 from .induced_dipoles import InducedDipoles,_state
 from .interactions import _number
 from .neighbors import neighbor_pairs
@@ -20,12 +21,17 @@ def _charge_potential(state,polarization):
     if type(model) is PeriodicImages:
         view = _ImageState(state,model.max_images,model.image_special_bonds)
         model = model.pair
-    if type(model) is not DipoleCut:
+    if type(model) not in (DipoleCut,DipoleShiftedForce):
         potential = polarization._longrange_cache[1].potentials(state.charges,moments)
         return [phi-_dot(x,polarization.field) for phi,x in zip(potential,state.positions)]
     potential = [-_dot(x,polarization.field) for x in state.positions]
     for i,j,delta,squared in neighbor_pairs(view,model.cutoff):
         weight = _pair_weight(view,model.special_bonds,i,j,delta,coul=True)
+        if type(model) is DipoleShiftedForce:
+            cutoff,pair_scale = model._parameters[state.types[i],state.types[j]]
+            if squared >= cutoff*cutoff:
+                continue
+            weight *= pair_scale
         if weight == 0:
             continue
         if squared == 0:
@@ -34,12 +40,15 @@ def _charge_potential(state,polarization):
             continue
         inverse = 1/sqrt(squared)
         scale = weight/model.dielectric
+        charge_switch,mixed_switch = 1.,1.
+        if type(model) is DipoleShiftedForce:
+            charge_switch,mixed_switch,_ = _switches(inverse,cutoff)
         if model.include_charge_charge:
-            potential[i] += scale*state.charges[j]*inverse
-            potential[j] += scale*state.charges[i]*inverse
+            potential[i] += scale*state.charges[j]*inverse*charge_switch
+            potential[j] += scale*state.charges[i]*inverse*charge_switch
         if i != j:
-            potential[i] += scale*_dot(moments[j],delta)*inverse**3
-            potential[j] -= scale*_dot(moments[i],delta)*inverse**3
+            potential[i] += scale*_dot(moments[j],delta)*inverse**3*mixed_switch
+            potential[j] -= scale*_dot(moments[i],delta)*inverse**3*mixed_switch
     return potential
 
 

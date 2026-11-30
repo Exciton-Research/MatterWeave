@@ -12,6 +12,14 @@ from .pressure import _add_outer
 from .special_bonds import _pair_weight
 
 
+def _switches(inverse,cutoff):
+    """Energy coefficients for charge, mixed and dipole response."""
+    t = 1./(inverse*cutoff)
+    gap = 1.-t
+    charge = gap*gap
+    return charge,charge*(1.+2.*t),charge*(1.+2.*t+3.*t*t)
+
+
 @dataclass(frozen=True)
 class DipoleShiftedForce(DipoleCut):
     """Dipolar pair terms with zero energy and force at the center cutoff.
