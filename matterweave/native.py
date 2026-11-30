@@ -4,6 +4,8 @@ No source code or import path from an input file is executed. Only classes
 listed here may be reconstructed from a run file or checkpoint.
 """
 
+from .reciprocal_only import ReciprocalEwald,ReciprocalPPPM
+
 from .zero_pair import ZeroPair
 
 from .zero_bonded import ZeroBonds,ZeroAngles,ZeroDihedrals,ZeroImpropers
@@ -167,6 +169,7 @@ from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
 
 
 STYLES = {
+    'reciprocal_ewald':ReciprocalEwald,'reciprocal_pppm':ReciprocalPPPM,
     'zero_pair':ZeroPair,
     'zero_bonds':ZeroBonds,'zero_angles':ZeroAngles,'zero_dihedrals':ZeroDihedrals,'zero_impropers':ZeroImpropers,'snap': SNAP,
     'reaxff': ReaxFF,

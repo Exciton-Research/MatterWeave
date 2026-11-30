@@ -231,13 +231,16 @@ class Ewald(_VirialPotential):
             raise ValueError('expected a SpecialBonds topology')
         _validate_slab_factor(self.slab_factor)
 
+    def _real(self,state,forces,tally):
+        return _ewald_real(state,self.cutoff,self.alpha,self.dielectric,forces,tally)
+
     def _evaluate(self, state, tally):
         state = _ewald_geometry(state, self.slab_factor)
         qsum = _ewald_state(state,self.neutralizing_background)
         cell = _ewald_cell(state)
         forces, energy = [[0.,0.,0.] for _ in state.ids], 0.
         a = self.alpha
-        energy = _ewald_real(state,self.cutoff,a,self.dielectric,forces,tally)
+        energy = self._real(state,forces,tally)
         prefactor = 2*pi/(cell.volume*self.dielectric)
         fractional = [tuple(f % 1. for f in cell.fractional(pos)) for pos in state.positions]
         # Half of reciprocal space; +/- k give equal energy and force.
