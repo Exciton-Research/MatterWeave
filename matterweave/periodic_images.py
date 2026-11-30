@@ -23,6 +23,7 @@ from .mie import Mie,MieMixture
 from .zbl import ZBL,ZBLMixture
 from .gaussian_pairs import GaussianPair,GaussianBarrier,GaussianMixture
 from .expanded_lj import ExpandedLennardJones,ExpandedLennardJonesMixture
+from .cubic_lj import CubicLennardJones,CubicLennardJonesMixture
 from .sphere_expanded_lj import SphereExpandedLennardJones,SphereExpandedLennardJonesMixture
 from .pair_expression import ExpressionPair,ChargeExpressionPair,SphereExpressionPair
 from .eam import EAM
@@ -35,7 +36,8 @@ IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Bucking
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
                     BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce,Mie,MieMixture,
                     ExpressionPair,ChargeExpressionPair,SphereExpressionPair,ZBL,ZBLMixture,GaussianPair,GaussianBarrier,GaussianMixture,
-                    ExpandedLennardJones,ExpandedLennardJonesMixture,SphereExpandedLennardJones,SphereExpandedLennardJonesMixture)
+                    ExpandedLennardJones,ExpandedLennardJonesMixture,SphereExpandedLennardJones,SphereExpandedLennardJonesMixture,
+                    CubicLennardJones,CubicLennardJonesMixture)
 EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)
 
 

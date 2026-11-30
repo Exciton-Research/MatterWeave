@@ -244,7 +244,7 @@ class LammpsData:
     def pair_coefficients(self,style,cutoff=None):
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
         if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
-                'lj/expand','lj/expand/coul/long','lj/expand/sphere'):
+                'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic'):
             raise ValueError('unsupported source pair coefficient style')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal) == bool(pairs):
@@ -254,6 +254,9 @@ class LammpsData:
             offset = 1 if diagonal else 2
             labels = tuple(_integer(value) for value in row[:offset])
             values = _floats(row[offset:])
+            if style=='lj/cubic':
+                if len(values)!=2 or cutoff is not None:raise ValueError('cubic LJ coefficients require epsilon and sigma with no independent cutoff')
+                result.append((*(labels*2 if diagonal else labels),*values));continue
             if style=='lj/expand/sphere':
                 if len(values) not in (2,3):raise ValueError('sphere-expanded LJ coefficients require epsilon, sigma and optional core cutoff')
                 radius=values[2] if len(values)==3 else cutoff
