@@ -1,0 +1,968 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "source_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "executable_sha256": "ced9101056e5df4f4a9c7d975c523c4379d2440ad30b5770686ebbc6f1e86b88",
+  "source": [
+    {
+      "case": "source-(False, False, False, False, False)",
+      "source_frames": 13,
+      "owner_error": 0.0,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, False, False, False, True)",
+      "source_frames": 13,
+      "owner_error": 2.7755575615628914e-17,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, False, False, True, False)",
+      "source_frames": 13,
+      "owner_error": 0.0,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, False, False, True, True)",
+      "source_frames": 13,
+      "owner_error": 2.7755575615628914e-17,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, False, True, False, False)",
+      "source_frames": 13,
+      "owner_error": 0.0,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, False, True, False, True)",
+      "source_frames": 13,
+      "owner_error": 2.7755575615628914e-17,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 2.220446049250313e-16,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, False, True, True, False)",
+      "source_frames": 13,
+      "owner_error": 0.0,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, False, True, True, True)",
+      "source_frames": 13,
+      "owner_error": 2.7755575615628914e-17,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 2.220446049250313e-16,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, True, False, False, False)",
+      "source_frames": 13,
+      "owner_error": 0.0,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, True, False, False, True)",
+      "source_frames": 13,
+      "owner_error": 2.7755575615628914e-17,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, True, False, True, False)",
+      "source_frames": 13,
+      "owner_error": 0.0,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, True, False, True, True)",
+      "source_frames": 13,
+      "owner_error": 2.7755575615628914e-17,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, True, True, False, False)",
+      "source_frames": 13,
+      "owner_error": 0.0,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, True, True, False, True)",
+      "source_frames": 13,
+      "owner_error": 2.7755575615628914e-17,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 2.220446049250313e-16,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, True, True, True, False)",
+      "source_frames": 13,
+      "owner_error": 0.0,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(False, True, True, True, True)",
+      "source_frames": 13,
+      "owner_error": 2.7755575615628914e-17,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 2.220446049250313e-16,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, False, False, False, False)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, False, False, False, True)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, False, False, True, False)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, False, False, True, True)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, False, True, False, False)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, False, True, False, True)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 3.3306690738754696e-16,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, False, True, True, False)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, False, True, True, True)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 3.3306690738754696e-16,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, True, False, False, False)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, True, False, False, True)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, True, False, True, False)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, True, False, True, True)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, True, True, False, False)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, True, True, False, True)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 3.3306690738754696e-16,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, True, True, True, False)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 0.0,
+      "decimal_ballistic_check": true,
+      "nonzero_force_model": false,
+      "exact_checkpoint": true
+    },
+    {
+      "case": "source-(True, True, True, True, True)",
+      "source_frames": 13,
+      "owner_error": 8.881784197001252e-16,
+      "box_error": 0.0,
+      "time_error": 0.0,
+      "thermo_error": 3.3306690738754696e-16,
+      "decimal_ballistic_check": false,
+      "nonzero_force_model": true,
+      "exact_checkpoint": true
+    }
+  ],
+  "producer_native": [
+    {
+      "case": "native-point-nve",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "native-point-nvt",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "native-point-npt",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "native-sphere-nve",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "native-sphere-nvt",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "native-sphere-npt",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "native-body-nve",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "native-body-nvt",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "native-body-npt",
+      "frames": 9,
+      "owner_fields_exact": true,
+      "exact_checkpoints": 1
+    },
+    {
+      "case": "protocol-False",
+      "frames": 9,
+      "duplicate_boundary_preserved": true,
+      "original_input_deleted": true,
+      "exact_checkpoints": 4
+    },
+    {
+      "case": "protocol-True",
+      "frames": 9,
+      "duplicate_boundary_preserved": true,
+      "original_input_deleted": true,
+      "exact_checkpoints": 4
+    }
+  ],
+  "imports": [
+    {
+      "case": "source-(False, False, False, False, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, False, False, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, False, False, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, False, False, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, False, True, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, False, True, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, False, True, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, False, True, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, True, False, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, True, False, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, True, False, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, True, False, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, True, True, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, True, True, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, True, True, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, False, True, True, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, False, False, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, False, False, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, False, False, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, False, False, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, False, True, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, False, True, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, False, True, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, False, True, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, True, False, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, True, False, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, True, False, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, True, False, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, True, True, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, True, True, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, True, True, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(False, True, True, True, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, False, False, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, False, False, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, False, False, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, False, False, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, False, True, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, False, True, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, False, True, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, False, True, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, True, False, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, True, False, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, True, False, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, True, False, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, True, True, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, True, True, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, True, True, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, False, True, True, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, False, False, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, False, False, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, False, False, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, False, False, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, False, True, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, False, True, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, False, True, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, False, True, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, True, False, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, True, False, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, True, False, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, True, False, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, True, True, False)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, True, True, False)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, True, True, True)",
+      "producer": "source",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "source-(True, True, True, True, True)",
+      "producer": "native",
+      "imported_snapshots": 13,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-point-nve",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-point-nvt",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-point-npt",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-sphere-nve",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-sphere-nvt",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-sphere-npt",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-body-nve",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-body-nvt",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "native-body-npt",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "protocol-False",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    },
+    {
+      "case": "protocol-True",
+      "producer": "native",
+      "imported_snapshots": 9,
+      "decimal_geometry_and_physical_fields_error": 0.0
+    }
+  ],
+  "native": [
+    {
+      "case": "import-point-0",
+      "frames": 9,
+      "selected_source_frame": 0,
+      "physical_fields_exact": true,
+      "reference_forces_not_applied": true,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 2
+    },
+    {
+      "case": "import-point-4",
+      "frames": 9,
+      "selected_source_frame": 4,
+      "physical_fields_exact": true,
+      "reference_forces_not_applied": true,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 2
+    },
+    {
+      "case": "import-sphere-0",
+      "frames": 9,
+      "selected_source_frame": 0,
+      "physical_fields_exact": true,
+      "reference_forces_not_applied": true,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 2
+    },
+    {
+      "case": "import-sphere-4",
+      "frames": 9,
+      "selected_source_frame": 4,
+      "physical_fields_exact": true,
+      "reference_forces_not_applied": true,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 2
+    },
+    {
+      "case": "import-body-0",
+      "frames": 9,
+      "selected_source_frame": 0,
+      "physical_fields_exact": true,
+      "reference_forces_not_applied": true,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 2
+    },
+    {
+      "case": "import-body-4",
+      "frames": 9,
+      "selected_source_frame": 4,
+      "physical_fields_exact": true,
+      "reference_forces_not_applied": true,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 2
+    },
+    {
+      "case": "import-reference-force-0",
+      "frames": 9,
+      "selected_source_frame": 4,
+      "physical_fields_exact": true,
+      "reference_forces_not_applied": true,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 2
+    },
+    {
+      "case": "import-reference-force-1",
+      "frames": 9,
+      "selected_source_frame": 4,
+      "physical_fields_exact": true,
+      "reference_forces_not_applied": true,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 2
+    },
+    {
+      "case": "import-protocol-False",
+      "frames": 9,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 4
+    },
+    {
+      "case": "import-protocol-True",
+      "frames": 9,
+      "original_inputs_deleted": true,
+      "exact_checkpoints": 4
+    }
+  ]
+}
