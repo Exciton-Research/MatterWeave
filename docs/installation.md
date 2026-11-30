@@ -38,11 +38,8 @@ matterweave chain --steps 100
 
 Choose the reference backend for a standard-library installation. Requesting
 an unavailable array feature produces an installation hint; it does not change
-the environment. The core package never imports the GUI. Core 0.2.0 and GUI 0.1.0 were
-installed together from local wheels into a clean virtual environment with
-no NumPy, mpi4py or Tk. The reference CLI and all 51 applicable core tests
-passed there. GUI session tests passed without NumPy; launching the GUI
-without Tk reported an installation hint.
+the environment. The core package never imports the GUI. The separate GUI
+requires Tk to launch; installing the core alone does not install it.
 
 MPI must match mpi4py and the launcher used on each host. Use your cluster's
 module/environment instructions. MPI is not needed for multiple NumPy CPU
@@ -82,3 +79,23 @@ still execute. Run MPI checks and external LAMMPS comparisons separately.
 Developers can additionally use `python3 -S -m unittest discover -s tests -v`
 from the source tree to exclude site-packages. This is a dependency check, not
 a replacement for testing an installed package.
+
+## Source archives and package validation
+
+The source distribution includes runtime modules, tests and their internal
+fixtures, bundled examples, guides and benchmark programs. Large generated
+benchmark records and external LAMMPS executables, data and potential files
+remain checkout resources; external comparisons require those separately.
+The runtime wheel contains the engine and command, without development files.
+
+Package CI is configured for Python 3.10 and 3.14, with and without arrays.
+The Python 3.10 array job pins NumPy 1.24.4 to exercise the supported minimum
+minor series. Each job tests the checkout, builds distributions, and tests
+the installed wheel outside the checkout using tests and examples extracted
+from the source archive. This catches missing fixtures and accidental imports
+of checkout code. MPI and LAMMPS comparisons are separate verification steps.
+
+Local [audit-fix validation](../benchmarks/results/audit-fixes/README.md)
+records the runtimes, dependencies, test counts and distribution hashes used
+for the current consolidation checks. A configured CI workflow is not evidence
+of a remote CI run.
