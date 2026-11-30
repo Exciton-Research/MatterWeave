@@ -58,6 +58,7 @@ from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .expanded_fene import ExpandedFENEBonds
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
+from .radial_mixture import BornMayerHuggins,RadialMixture
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -111,6 +112,7 @@ STYLES = {
     'expanded_fene_bonds': ExpandedFENEBonds,
     'colloid': Colloid,
     'yukawa_colloid': YukawaColloid,
+    'born': BornMayerHuggins, 'radial_mixture': RadialMixture,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
@@ -133,6 +135,8 @@ def potential_spec(potential):
         if not f.init:
             continue
         value = getattr(potential, f.name)
+        if type(potential) is RadialMixture and f.name == 'pairs':
+            value = tuple((a,b,potential_spec(pair)) for a,b,pair in value)
         if type(potential) in (PeriodicImages,ShiftedTersoff) and f.name == 'pair':
             value = potential_spec(value)
         if type(potential) in (LongRangeQEq,InducedDipoles) and f.name == 'electrostatics':

@@ -1,0 +1,125 @@
+"""Explicit typed radial pair tables and the Born-Mayer-Huggins ionic law."""
+
+from dataclasses import dataclass,field
+from math import exp,isfinite,sqrt
+from types import MappingProxyType
+
+from .core import Evaluation,particle_type
+from .interactions import Buckingham,Morse,SoftPair,Yukawa,_number,_RadialPair
+from .neighbors import neighbor_pairs
+from .potentials import _VirialPotential
+from .pressure import _add_outer
+from .special_bonds import SpecialBonds,_pair_weight
+
+
+@dataclass(frozen=True)
+class BornMayerHuggins(_RadialPair):
+    """A*exp((sigma-r)/rho)-C/r^6+D/r^8, without Coulomb or tail terms."""
+    amplitude: float = 1.
+    rho: float = .3
+    sigma: float = 1.
+    dispersion: float = .1
+    repulsion: float = .01
+    cutoff: float = 2.5
+    cutoff_mode: str = 'none'
+    search: str = 'auto'
+    special_bonds: object = None
+
+    def __post_init__(self):
+        self._validate()
+        _number(self.rho,'Born rho',positive=True)
+        for name in ('amplitude','sigma','dispersion','repulsion'):
+            _number(getattr(self,name),'Born '+name)
+
+    def radial(self,r):
+        if not r and (self.dispersion or self.repulsion):
+            raise ValueError('Born inverse-power cores overlap')
+        exponential=self.amplitude*exp((self.sigma-r)/self.rho)
+        if not r:
+            return exponential,exponential/self.rho
+        inverse=1/r
+        sixth=inverse**6;eighth=sixth*inverse*inverse
+        return (exponential-self.dispersion*sixth+self.repulsion*eighth,
+            exponential/self.rho-6*self.dispersion*sixth*inverse+8*self.repulsion*eighth*inverse)
+
+
+_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins)
+
+
+@dataclass(frozen=True)
+class RadialMixture(_VirialPotential):
+    """Rows (type1,type2,pair), each pair a registered uniform radial model.
+
+    Every type pair is explicit. Each child retains its own energy/force
+    shift and cutoff; search and molecular weights belong to this table.
+    """
+    pairs: tuple
+    search: str = 'auto'
+    special_bonds: object = None
+    cutoff: float = field(init=False)
+
+    def __post_init__(self):
+        if self.search not in ('auto','all','cell'):
+            raise ValueError('radial mixture search must be auto, all or cell')
+        if self.special_bonds is not None and not isinstance(self.special_bonds,SpecialBonds):
+            raise ValueError('radial mixture special_bonds requires a SpecialBonds topology')
+        parameters={}
+        for row in self.pairs:
+            if len(row)!=3:
+                raise ValueError('radial mixture rows require two types and a radial pair model')
+            key=tuple(sorted(map(particle_type,row[:2])))
+            pair=row[2]
+            if isinstance(pair,dict):
+                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born'):
+                    raise ValueError('radial mixture supports Morse, Buckingham, Yukawa, soft and Born pairs')
+                from .native import potential_from_spec
+                pair=potential_from_spec(pair)
+            if type(pair) not in _RADIAL_TYPES:
+                raise ValueError('radial mixture supports Morse, Buckingham, Yukawa, soft and Born pairs')
+            if pair.special_bonds is not None or pair.search!='auto':
+                raise ValueError('set molecular weights and search on the radial mixture, not its child pairs')
+            if key in parameters:
+                raise ValueError('duplicate radial mixture type pair')
+            parameters[key]=pair
+        if not parameters:
+            raise ValueError('radial mixture requires explicit pair models')
+        normalized=tuple((*key,pair) for key,pair in sorted(parameters.items()))
+        parameters.update({(b,a):pair for (a,b),pair in tuple(parameters.items())})
+        edges={key:pair.radial(pair.cutoff) for key,pair in parameters.items() if pair.cutoff_mode!='none'}
+        object.__setattr__(self,'pairs',normalized)
+        object.__setattr__(self,'_parameters',MappingProxyType(parameters))
+        object.__setattr__(self,'_edges',MappingProxyType(edges))
+        object.__setattr__(self,'cutoff',max(pair.cutoff for pair in parameters.values()))
+
+    def _evaluate(self,state,tally):
+        if self.special_bonds is not None:
+            self.special_bonds._validate_ids(state.ids)
+        present=set(state.types)
+        if any((a,b) not in self._parameters for a in present for b in present):
+            raise ValueError('radial mixture requires an explicit model for every evaluated type pair')
+        forces,energy=[[0.,0.,0.] for _ in state.ids],0.
+        for i,j,delta,squared in neighbor_pairs(state,self.cutoff,self.search):
+            pair=self._parameters[state.types[i],state.types[j]]
+            weight=_pair_weight(state,self.special_bonds,i,j,delta)
+            if not weight or squared>=pair.cutoff*pair.cutoff:
+                continue
+            r=sqrt(squared)
+            val,radial=pair.radial(r)
+            if pair.cutoff_mode!='none':
+                edge,edge_force=self._edges[state.types[i],state.types[j]]
+                val-=edge
+                if pair.cutoff_mode=='force_shift':
+                    val+=(r-pair.cutoff)*edge_force
+                    radial-=edge_force
+            if not r and radial:
+                raise ValueError('radial mixture force is undefined at overlapping centers')
+            energy+=weight*val
+            addition=tuple(weight*radial*x/r if r else 0. for x in delta)
+            if i!=j:
+                for axis,x in enumerate(addition):
+                    forces[i][axis]+=x;forces[j][axis]-=x
+            if tally is not None:
+                _add_outer(tally,delta,addition)
+        if not isfinite(energy) or not all(isfinite(x) for row in forces for x in row):
+            raise ValueError('radial mixture energy or force exceeds the finite range')
+        return Evaluation(energy,tuple(map(tuple,forces)))

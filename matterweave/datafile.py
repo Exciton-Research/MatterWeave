@@ -192,6 +192,40 @@ class LammpsData:
             result.append((*(labels*2 if diagonal else labels),epsilon,sigma,radius))
         return tuple(result)
 
+    def radial_pairs(self,style,cutoff=None,*,cutoff_mode='none',kappa=None):
+        """Explicit source radial coefficient rows as native mixture children."""
+        names={'morse':('morse',('depth','alpha','length')),
+            'buck':('buckingham',('amplitude','rho','dispersion')),
+            'yukawa':('yukawa',('amplitude',)),'soft':('soft',('amplitude',)),
+            'born':('born',('amplitude','rho','sigma','dispersion','repulsion'))}
+        if style not in names:
+            raise ValueError('radial pair import supports morse, buck, yukawa, soft or born')
+        if cutoff_mode not in ('none','energy_shift','force_shift'):
+            raise ValueError('radial pair import requires a supported cutoff_mode')
+        if style=='yukawa':
+            from .interactions import _number
+            _number(kappa,'imported Yukawa kappa',nonnegative=True)
+        elif kappa is not None:
+            raise ValueError('kappa is only used by imported Yukawa pairs')
+        diagonal,pairs=self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
+        if bool(diagonal)==bool(pairs):
+            raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
+        native,fields=names[style]
+        result=[]
+        for row in diagonal or pairs:
+            offset=1 if diagonal else 2
+            labels=tuple(_integer(x) for x in row[:offset])
+            values=_floats(row[offset:])
+            if len(values) not in (len(fields),len(fields)+1):
+                raise ValueError('invalid '+style+' pair coefficient count')
+            radius=values[-1] if len(values)>len(fields) else cutoff
+            if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:
+                raise ValueError('supply a positive cutoff for radial pair import')
+            spec=dict(zip(fields,values[:len(fields)]),style=native,cutoff=radius,cutoff_mode=cutoff_mode)
+            if style=='yukawa':spec['kappa']=kappa
+            result.append((*(labels*2 if diagonal else labels),spec))
+        return tuple(result)
+
     def gayberne_parameters(self,cutoff=None):
         """Read pair coefficients and consistent per-type relative well depths."""
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())

@@ -126,6 +126,11 @@ def _resolve_system(data,directory):
             if 'coefficients' in params or 'well_depths' in params or params.pop('lammps_coefficients') != 'gayberne':
                 raise ValueError('choose imported Gay-Berne parameters or explicit pair and well-depth rows')
             params.update(imported.gayberne_parameters(params.pop('cutoff',None)))
+        if style == 'radial_mixture' and 'lammps_coefficients' in params:
+            if 'pairs' in params:
+                raise ValueError('choose imported or explicit radial pair models')
+            params['pairs']=imported.radial_pairs(params.pop('lammps_coefficients'),params.pop('cutoff',None),
+                cutoff_mode=params.pop('cutoff_mode','none'),kappa=params.pop('kappa',None))
         if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
@@ -245,7 +250,7 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -270,6 +275,8 @@ def _parse(data):
         params = dict(entry)
         name = params['style']
         for field, value in params.items():
+            if name == 'radial_mixture' and field == 'pairs':
+                continue
             if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff','rolling','twisting','slab_factor') and value is None:
                 continue
             if field == 'twisting' and value == 'marshall':

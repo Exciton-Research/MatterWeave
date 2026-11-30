@@ -136,6 +136,8 @@ class SoftPair(_RadialPair):
         _number(self.amplitude, 'amplitude', nonnegative=True)
 
     def radial(self, r):
+        if r == self.cutoff:
+            return 0.,0.
         return self.amplitude*(1+cos(pi*r/self.cutoff)), self.amplitude*pi/self.cutoff*sin(pi*r/self.cutoff)
 
 

@@ -38,6 +38,7 @@ from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .expanded_fene import ExpandedFENEBonds
 from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
+from .radial_mixture import BornMayerHuggins,RadialMixture
 from .dumpfile import read_lammps_dump,iter_lammps_dump
 from .resquared import RESquared
 from .neural_network import NeuralNetworkPotential
@@ -127,6 +128,7 @@ __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['ExpandedFENEBonds']
 __all__ += ['Colloid']
 __all__ += ['YukawaColloid']
+__all__ += ['BornMayerHuggins','RadialMixture']
 __all__ += ['read_lammps_dump','iter_lammps_dump']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']
