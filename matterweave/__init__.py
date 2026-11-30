@@ -332,3 +332,6 @@ __all__ += ["RattlerAnalysis","contact_numbers","rattler_analysis"]
 
 from .fabric import FabricTensors,FabricContact,FabricAnalysis,fabric_tensors,contact_fabric
 __all__ += ["FabricTensors","FabricContact","FabricAnalysis","fabric_tensors","contact_fabric"]
+
+from .dipole_analysis import DipoleMoment,dipole_moment
+__all__ += ["DipoleMoment","dipole_moment"]
