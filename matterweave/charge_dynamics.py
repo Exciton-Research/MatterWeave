@@ -1,4 +1,4 @@
-"""Constrained fictitious-mass charge dynamics with optional cold damping."""
+"""Constrained fictitious-mass charge dynamics with independent heat baths."""
 
 from dataclasses import dataclass,replace
 from fractions import Fraction

@@ -170,13 +170,14 @@ class MDRContact:
         if len(set(walls)) != len(walls):
             raise ValueError('MDR walls must be distinct')
         object.__setattr__(self,'walls',tuple(walls))
-        from .regions import PlaneRegion,SphereRegion,CylinderRegion,MovingRegion,region_from_spec
+        from .regions import PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion,MovingRegion,region_from_spec
         regions=[]
         for region,gamma in self.region_walls:
             if isinstance(region,dict):region=region_from_spec(region)
             base=region.region if type(region) is MovingRegion else region
-            if type(base) not in (PlaneRegion,SphereRegion,CylinderRegion):raise ValueError('MDR region walls require a plane, sphere or open cylinder')
-            if type(base) is CylinderRegion and (base.lower is not None or base.upper is not None):raise ValueError('MDR cylinders must have no end caps; use separate plane walls')
+            if type(base) not in (PlaneRegion,SphereRegion,CylinderRegion,BlockRegion,PrismRegion):raise ValueError('MDR region walls require supported primitive surfaces')
+            if type(base) in (BlockRegion,PrismRegion) and base.side!='in':raise ValueError('MDR blocks and prisms require the inside region')
+            if type(base) is CylinderRegion and base.side=='out' and (base.lower is not None or base.upper is not None):raise ValueError('MDR outside cylinders must have no end caps')
             if type(region) is MovingRegion and region.angle!=0.:raise ValueError('MDR moving regions currently support translation only')
             gamma=self.surface_energy if gamma is None else gamma;_number(gamma,'MDR region surface energy',nonnegative=True)
             regions.append((region,float(gamma)))
@@ -197,8 +198,19 @@ class MDRContact:
     def bulk(self):return self.young/(3.*(1.-2.*self.poisson))
     @property
     def contact_history_size(self):return max(35,19+34*self.wall_count)
+    @staticmethod
+    def _region_faces(region):
+        from .regions import CylinderRegion,BlockRegion,PrismRegion,MovingRegion
+        base=region.region if type(region) is MovingRegion else region
+        if type(base) in (BlockRegion,PrismRegion):return 6
+        if type(base) is CylinderRegion and base.side=='in':return 1+int(base.lower is not None)+int(base.upper is not None)
+        return 1
+
     @property
-    def wall_count(self):return len(self.walls)+len(self.region_walls)
+    def _region_facets(self):return tuple((region,gamma,face) for region,gamma in self.region_walls for face in range(self._region_faces(region)))
+
+    @property
+    def wall_count(self):return len(self.walls)+len(self._region_facets)
 
     def _pad(self,payload):
         return tuple(payload)+(0.,)*(self.contact_history_size-len(payload)-1)+(_MDR_MEMORY,)
@@ -262,23 +274,23 @@ class MDRContact:
         walls = [list(GranularSDSPlane(axis=axis,position=position,side=side,
                                      wall_velocity=velocity)._geometry(state))
                  for axis,position,side,gamma,velocity in self.walls]
-        walls.extend(self._region_geometry(state,region) for region,gamma in self.region_walls)
+        walls.extend(self._region_geometry(state,region,face=face) for region,gamma,face in self._region_facets)
         for geometry in walls:
             if any(row[4] > state.radii[row[0]] for row in geometry):
                 raise ValueError('MDR particle centers must remain inside every confining wall')
         return pair,walls
 
-    def _region_geometry(self,state,region):
-        from .regions import PlaneRegion,CylinderRegion,MovingRegion
+    def _region_geometry(self,state,region,*,face=0):
+        from .regions import PlaneRegion,SphereRegion,CylinderRegion,MovingRegion
         moving=type(region) is MovingRegion;base=region.region if moving else region
         if state.cell is not None:
             for periodic,lattice in zip(state.cell.periodic,state.cell.vectors):
                 if not periodic:continue
                 if type(base) is PlaneRegion:
                     if sum(Fraction(float(x))*Fraction(n) for x,n in zip(lattice,base._unit))!=0:raise ValueError('periodic translations must be tangent to MDR region planes')
-                elif type(base) is CylinderRegion:
+                elif type(base) is CylinderRegion and base.lower is None and base.upper is None:
                     if any(x for k,x in enumerate(lattice) if k!='xyz'.index(base.axis)):raise ValueError('periodic translations must follow the MDR cylinder axis')
-                else:raise ValueError('MDR spherical walls require a nonperiodic cell')
+                else:raise ValueError('bounded MDR region walls require a nonperiodic cell')
         wall_velocity=(0.,)*3
         if moving:
             current=region.pose(state.step)[1]
@@ -289,12 +301,12 @@ class MDRContact:
         rows=[]
         for i,point in enumerate(state.positions):
             contacts=region.contacts(tuple(map(float,point)),step=state.step)
-            if len(contacts)!=1:raise ValueError('MDR region must have one surface per wall entry')
-            distance,normal=contacts[0];radius=state.radii[i];overlap=radius-distance
+            if len(contacts)!=self._region_faces(region):raise ValueError('MDR region surface count changed')
+            distance,normal=contacts[face];radius=state.radii[i];overlap=radius-distance
             if overlap<=0.:continue
             if normal is None:raise ValueError('active MDR region normal is undefined')
             reff=radius
-            if type(base) is not PlaneRegion:
+            if type(base) is SphereRegion or (type(base) is CylinderRegion and face==0):
                 curvature=(radius/base.radius)*(.5 if type(base) is CylinderRegion else 1.)
                 denominator=1.+(curvature if base.side=='out' else -curvature)
                 if denominator<=0.:raise ValueError('curved MDR contact requires a positive effective radius')
@@ -457,7 +469,7 @@ class MDRContact:
             wall_state = replace(state,contact_history=memory)
             # The adapter owns this evaluation's wall coefficient; no model state
             # or cached geometry is mutated, including during nested evaluations.
-            gamma=self.walls[w][3] if w<len(self.walls) else self.region_walls[w-len(self.walls)][1]
+            gamma=self.walls[w][3] if w<len(self.walls) else self._region_facets[w-len(self.walls)][1]
             wall_model = replace(self,surface_energy=gamma)
             adapter = _Adapter(wall_model,wall_state,properties,geometry,{})
             wall_result = adapter._contacts(wall_state,tally,dt,index)
