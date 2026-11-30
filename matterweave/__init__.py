@@ -45,6 +45,7 @@ from .coordinate_files import CoordinateData,read_pdb,read_xyz
 from .extended_xyz import ExtendedXYZData,iter_extxyz,read_extxyz
 from .dcd import DCDHeader,DCDData,DCDWriter,read_dcd_header,iter_dcd,read_dcd,write_dcd
 from .smooth_lj import SmoothLennardJones,SmoothLennardJonesMixture
+from .gaussian_angles import GaussianAngles
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
@@ -168,6 +169,7 @@ __all__ += ['CoordinateData','read_pdb','read_xyz']
 __all__ += ['ExtendedXYZData','iter_extxyz','read_extxyz']
 __all__ += ['DCDHeader','DCDData','DCDWriter','read_dcd_header','iter_dcd','read_dcd','write_dcd']
 __all__ += ['SmoothLennardJones','SmoothLennardJonesMixture']
+__all__ += ['GaussianAngles']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']

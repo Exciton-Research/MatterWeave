@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "system": {"format": "lammps_data", "file": "gaussian-angles.data"},
+  "potentials": {
+    "gaussian_angles": {
+      "topology": "system",
+      "lammps_coefficients": "gaussian",
+      "boltzmann": 1.0
+    }
+  },
+  "dt": 0.0001,
+  "steps": 20
+}

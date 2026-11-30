@@ -120,7 +120,7 @@ def _resolve_system(data,directory):
                'fene_nm_bonds':'Bonds','nonlinear_bonds':'Bonds','shifted_harmonic_bonds':'Bonds',
                'cut_shifted_harmonic_bonds':'Bonds','gaussian_bonds':'Bonds',
                'expression_bonds':'Bonds','expression_angles':'Angles','expression_dihedrals':'Dihedrals','dreiding_hydrogen_bonds':'Bonds',
-               'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
+               'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles','gaussian_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
                'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
@@ -212,7 +212,7 @@ def _resolve_system(data,directory):
             field = 'waters' if style=='tip4p_charges' else 'crossterms' if kind=='CMAP' else kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
-            angle_styles = {'cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
+            angle_styles = {'gaussian_angles':'gaussian','cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
                             'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
                             'cosine_squared_restricted_angles':'cosine/squared/restricted','expression_angles':'lepton'}
