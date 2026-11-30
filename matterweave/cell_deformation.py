@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass,replace
 from fractions import Fraction
-from math import expm1
+from math import expm1,sqrt
 from numbers import Integral
 from typing import NamedTuple
 
@@ -22,6 +22,15 @@ def _increment(exponent):
     _number(value,'cell true-rate increment');result=Fraction(value)
     if result<=-1:raise ValueError('cell true-rate factor is not positive and representable')
     return result
+
+
+def _square_root(value):
+    if value<=0:raise ValueError('volume deformation requires a positive length ratio')
+    exponent=(value.numerator.bit_length()-value.denominator.bit_length())//2
+    normalized=value/Fraction(1<<(2*exponent)) if exponent>=0 else value*(1<<(-2*exponent))
+    estimate=Fraction(sqrt(float(normalized)))
+    estimate=estimate*(1<<exponent) if exponent>=0 else estimate/Fraction(1<<(-exponent))
+    return (estimate+value/estimate)/2
 
 
 def _rates(rows,names,label):
@@ -54,6 +63,7 @@ class CellDeformation:
     particles: tuple = None
     max_atoms: int = 1000000
     reference_lengths: tuple = None
+    volume_axes: tuple = ()
     updates_cell_at_end=True
     changes_cell_tilts=True
     dynamics_only=True
@@ -62,6 +72,11 @@ class CellDeformation:
     def __post_init__(self):
         axial=_rates(self.axial_rates,('x','y','z'),'axial deformation');tilt=_rates(self.tilt_rates,('xy','xz','yz'),'tilt deformation')
         if not axial and not tilt:raise ValueError('cell deformation requires an axial or tilt rate')
+        try:volume=tuple(self.volume_axes)
+        except TypeError as exc:raise ValueError('volume_axes must select one or two distinct x,y,z dimensions') from exc
+        if len(volume)>2 or any(axis not in ('x','y','z') for axis in volume) or len(set(volume))!=len(volume):raise ValueError('volume_axes must select one or two distinct x,y,z dimensions')
+        if volume and (not axial or set(volume)&{name for name,_,_ in axial}):raise ValueError('volume-preserving axes require separate driven axial components')
+        volume=tuple(axis for axis in 'xyz' if axis in volume);object.__setattr__(self,'volume_axes',volume)
         reference=self.reference_lengths
         if reference is not None:
             try:reference=tuple(reference)
@@ -70,6 +85,8 @@ class CellDeformation:
             for value in reference:_number(value,'engineering deformation reference length',positive=True)
             reference=tuple(map(float,reference))
         if any(mode=='erate' for _,mode,_ in (*axial,*tilt)) and reference is None:raise ValueError('engineering deformation requires reference_lengths or CellDeformation.from_state')
+        if volume and reference is None:raise ValueError('volume deformation requires reference_lengths or CellDeformation.from_state')
+        if volume:_number(Cell(reference).volume,'volume deformation reference volume',positive=True)
         object.__setattr__(self,'reference_lengths',reference)
         if self.remap not in ('x','none'):raise ValueError('cell deformation remap must be x or none')
         limit=_positive_integer(self.max_atoms,'max_atoms');ids=self.particles
@@ -97,7 +114,7 @@ class CellDeformation:
         if not isinstance(getattr(state,'cell',None),Cell) or not isinstance(cell,Cell):raise ValueError('target deformation requires initial and final cells')
         if cell.periodic!=state.cell.periodic:raise ValueError('target deformation retains its periodic directions')
         _number(duration,'target deformation duration',positive=True)
-        for name in ('axial_rates','tilt_rates','reference_lengths'):
+        for name in ('axial_rates','tilt_rates','reference_lengths','volume_axes'):
             if name in options:raise ValueError('target deformation supplies its own rates and reference lengths')
         def rows(names,before,after):
             result=[]
@@ -124,6 +141,17 @@ class CellDeformation:
         self._validate(state);_number(dt,'deformation timestep',positive=True);dt=Fraction(float(dt));lengths=list(map(Fraction,state.cell.lengths));tilts=list(map(Fraction,state.cell.tilts));changes=[Fraction(0)]*3;shears=[Fraction(0)]*3
         for name,mode,rate in self.axial_rates:
             i='xyz'.index(name);changes[i]=Fraction(rate)*dt if mode=='vel' else Fraction(rate)*Fraction(self.reference_lengths[i])*dt if mode=='erate' else lengths[i]*_increment(Fraction(rate)*dt)
+        if self.volume_axes:
+            proposed=[length+change for length,change in zip(lengths,changes)]
+            if min(proposed)<=0:raise ValueError('volume deformation would collapse a driven dimension')
+            reference=list(map(Fraction,self.reference_lengths));target_volume=reference[0]*reference[1]*reference[2];free=tuple('xyz'.index(axis) for axis in self.volume_axes);other=Fraction(1)
+            for i in range(3):
+                if i not in free:other*=proposed[i]
+            if len(free)==1:proposed[free[0]]=target_volume/other
+            else:
+                scale=_square_root(target_volume/(other*reference[free[0]]*reference[free[1]]))
+                for i in free:proposed[i]=reference[i]*scale
+            changes=[new-old for new,old in zip(proposed,lengths)]
         for name,mode,rate in self.tilt_rates:
             i=('xy','xz','yz').index(name);shears[i]=Fraction(rate)*dt if mode=='vel' else Fraction(rate)*Fraction(self.reference_lengths[1 if name=='xy' else 2])*dt if mode=='erate' else tilts[i]*_increment(Fraction(rate)*dt)
         new_lengths=tuple(_finite(a+b,'deformed cell length') for a,b in zip(lengths,changes));new_tilts=tuple(_finite(a+b,'deformed cell tilt') for a,b in zip(tilts,shears));cell=Cell(new_lengths,new_tilts,state.cell.periodic);selected=set(state.ids if self.particles is None else self.particles);positions=[];lx,ly,lz=lengths;xy,xz,yz=tilts;dx,dy,dz=changes;dxy,dxz,dyz=shears
