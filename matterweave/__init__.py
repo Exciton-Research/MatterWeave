@@ -487,3 +487,5 @@ from .self_alignment import SelfAlignment
 __all__ += ['SelfAlignment']
 from .brownian import BrownianIntegrator
 __all__ += ['BrownianIntegrator']
+from .brownian_body import BrownianBodyIntegrator
+__all__ += ['BrownianBodyIntegrator']

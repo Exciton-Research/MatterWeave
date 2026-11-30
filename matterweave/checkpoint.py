@@ -331,6 +331,7 @@ def _validate_frame(frame):
         charges = np.asarray(frame.charges)
         if charges.shape != (n,) or charges.dtype.kind not in 'fiu' or not np.isfinite(charges).all():
             raise ValueError('checkpoint charges must be finite with one entry per particle')
+    builtin=None
     if frame.settings.integrator_name is not None:
         from .brownian import brownian_from_phase
         try:builtin=brownian_from_phase(frame.settings.integrator_name,json.loads(frame.integrator_state))
@@ -390,9 +391,10 @@ def _validate_frame(frame):
                 raise ValueError('checkpoint lower shear virial requires three finite components')
     if frame.semiaxes is not None:
         from .core import State
-        if (frame.radii is not None or frame.contact_history or any(v is not None for v in
-                (frame.settings.integrator_name,))):
+        if (frame.radii is not None or frame.contact_history or (frame.settings.integrator_name is not None and not getattr(builtin,'integrates_bodies',False))):
             raise ValueError('ellipsoid checkpoints require native dynamics')
+        if getattr(builtin,'integrates_bodies',False) and any(value is not None for value in (frame.settings.nvt,frame.settings.npt,frame.settings.thermostat,frame.settings.constraints,frame.chain_state,frame.npt_rates)):
+            raise ValueError('Brownian body checkpoints require exclusive fixed-cell integration')
         if frame.settings.thermostat is not None and (not isinstance(frame.settings.thermostat,Langevin)
                 or frame.settings.nvt is not None or frame.settings.npt is not None or frame.chain_state is not None):
             raise ValueError('ellipsoid Langevin checkpoints require exclusive thermostat control')

@@ -46,6 +46,8 @@ def _phase(value,parameters):
 
 @dataclass(frozen=True,init=False)
 class BrownianIntegrator(CustomIntegrator):
+    name: str = field(init=False,default=_NAME)
+    initial_state: object = field(init=False,repr=False)
     temperature: float
     friction: float
     seed: int
@@ -99,12 +101,20 @@ class BrownianIntegrator(CustomIntegrator):
 
 
 def brownian_from_spec(spec):
+    if isinstance(spec,dict) and spec.get('style')=='brownian_body':
+        from .brownian_body import body_from_spec
+        return body_from_spec(spec)
     if not isinstance(spec,dict) or spec.get('style')!='brownian':raise ValueError('expected a Brownian integrator settings object')
     try:return BrownianIntegrator(**{key:value for key,value in spec.items() if key!='style'})
     except TypeError as exc:raise ValueError('unsupported or missing Brownian integrator settings') from exc
 
 
 def brownian_from_phase(name,state):
+    if name=='matterweave.brownian-body-v1':
+        from .brownian_body import body_from_phase
+        return body_from_phase(name,state)
     if name!=_NAME:return None
     if not isinstance(state,dict):raise ValueError('Brownian integration phase requires an object')
-    integrator=brownian_from_spec(state.get('parameters'));_phase(state,integrator.to_dict());return integrator
+    integrator=brownian_from_spec(state.get('parameters'))
+    if integrator.name!=name:raise ValueError('Brownian integration phase has the wrong registered algorithm')
+    _phase(state,integrator.to_dict());return integrator

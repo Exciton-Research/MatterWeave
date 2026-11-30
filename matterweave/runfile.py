@@ -575,8 +575,10 @@ def _parse(data):
     if data.get('integrator') is not None:
         from .brownian import brownian_from_spec
         integrator=brownian_from_spec(data['integrator']);integrator.validate_rows(n)
-        if state.cell is None or state.radii is not None or state.semiaxes is not None or any(control is not None for control in (thermostat,npt,nvt,constraints)):
-            raise ValueError('Brownian integration requires fixed-cell points and exclusive integration control')
+        body=getattr(integrator,'integrates_bodies',False)
+        if state.cell is None or state.radii is not None or (state.semiaxes is None if body else state.semiaxes is not None) or any(control is not None for control in (thermostat,npt,nvt,constraints)):
+            raise ValueError('Brownian integration requires its declared point/body geometry, a fixed cell and exclusive integration control')
+        if body:integrator.validate_state(state)
     return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt, constraints=constraints,integrator=integrator)
 
 

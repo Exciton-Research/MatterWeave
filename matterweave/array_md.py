@@ -404,6 +404,12 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     JSON state, preserved in each frame for checkpointing.
     Close a partially consumed generator to release its worker pool immediately.
     """
+    from .brownian_body import BrownianBodyIntegrator,body_frames
+    if isinstance(integrator,BrownianBodyIntegrator):
+        if (any(value is not None for value in (radii,angular_velocities,thermostat,npt,nvt,constraints,_npt_rates,_chain_state)) or extra_potentials or contact_history):
+            raise ValueError('Brownian bodies require fixed-cell native forces and exclusive integration control')
+        yield from body_frames(positions,velocities,box,integrator=integrator,masses=masses,types=types,charges=charges,semiaxes=semiaxes,quaternions=quaternions,angular_momenta=angular_momenta,charge_velocities=charge_velocities,model=model,bonds=bonds,angles=angles,dihedrals=dihedrals,potentials=potentials,dt=dt,steps=steps,start_step=start_step,workers=workers,pressure=pressure,phase=_integrator_state,restart_forces=_restart_forces,restart_torques=_restart_torques,restart_virial=_restart_virial,restart_energy=_restart_energy,restart_virial_lower=_restart_virial_lower)
+        return
     if isinstance(npt,AxisNPT) and isinstance(box,Cell):
         box = Cell(tuple(map(float,box.lengths)),tuple(map(float,box.tilts)),box.periodic)
     if semiaxes is not None or quaternions is not None or angular_momenta is not None:
