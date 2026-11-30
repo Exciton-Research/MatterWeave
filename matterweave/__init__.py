@@ -518,3 +518,6 @@ from .baoab import BAOABIntegrator,baoab_heat
 from .generalized_langevin import GeneralizedLangevinIntegrator,gle_heat,gle_auxiliary
 from .gle_matrices import read_gle_matrix
 __all__ += ['TFMCIntegrator','tfmc_attempts','PronyLangevinIntegrator','prony_auxiliary','prony_force','ForceFreeIntegrator','DisplacementLimitedIntegrator','displacement_limit_events','IsokineticIntegrator','isokinetic_target','GJFIntegrator','gjf_timestep','gjf_onsite','BAOABIntegrator','baoab_heat','GeneralizedLangevinIntegrator','gle_heat','gle_auxiliary','read_gle_matrix']
+
+from .cfg_writer import CFGWriter,write_cfg
+__all__ += ['CFGWriter','write_cfg']

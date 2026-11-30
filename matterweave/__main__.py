@@ -130,8 +130,10 @@ def _run(args):
         raise ValueError("--dump-every requires a positive interval and --dump FILE")
     if args.dump_format != 'lammps' and not args.dump:
         raise ValueError('--dump-format requires --dump FILE')
-    if getattr(args,'dump_elements',None) and (not args.dump or args.dump_format not in ('xyz','extxyz','pdb','gro')):
-        raise ValueError('--dump-elements requires an xyz, extxyz, pdb or gro trajectory')
+    if getattr(args,'dump_elements',None) and (not args.dump or args.dump_format not in ('xyz','extxyz','pdb','gro','cfg')):
+        raise ValueError('--dump-elements requires an xyz, extxyz, pdb, gro or cfg trajectory')
+    if args.dump_format=='cfg' and (not args.dump or args.dump.name.count('*')!=1 or '*' in str(args.dump.parent)):
+        raise ValueError('CFG trajectories require one filename wildcard for separate snapshots')
     if args.workers < 1 or (args.backend == "python" and args.workers != 1):
         raise ValueError("use a positive worker count and --backend numpy for multiple workers")
     if args.checkpoint:
@@ -205,6 +207,9 @@ def _write_run(args, run):
                             timestep = 0. if staged else getattr(getattr(state,'settings',None),'dt',args.dt)
                             dump = outputs.enter_context(DCDWriter(args.dump,dt=timestep,interval=args.dump_every or 1))
                             first_dump_step = state.step
+                        elif args.dump_format == 'cfg':
+                            from .cfg_writer import CFGWriter
+                            dump=outputs.enter_context(CFGWriter(args.dump,type_elements=dump_labels))
                         elif args.dump_format == 'pdb':
                             from .pdb_writer import PDBWriter
                             dump=outputs.enter_context(PDBWriter(args.dump,type_elements=dump_labels))
@@ -241,7 +246,7 @@ def _write_run(args, run):
                                   (args.dump_format != 'dcd' or state.step != dumped_state.step))):
                     if args.dump_format == 'dcd':
                         dump.write(state)
-                    elif args.dump_format in ('xyz','pdb','gro'):
+                    elif args.dump_format in ('xyz','pdb','gro','cfg'):
                         dump.write(state)
                     elif args.dump_format == 'extxyz':
                         dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
@@ -281,10 +286,10 @@ def _write_run(args, run):
                 if args.stop_file and args.stop_file.exists():
                     break
             if last_step is not None:
-                if args.dump and args.dump_format in ('lammps','binary','extxyz','xyz','pdb','gro') and dumped_state is not state:
+                if args.dump and args.dump_format in ('lammps','binary','extxyz','xyz','pdb','gro','cfg') and dumped_state is not state:
                     if args.dump_format=='extxyz':dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
                     elif args.dump_format=='binary':dump.write(state,forces=forces,box=box)
-                    elif args.dump_format in ('xyz','pdb','gro'):dump.write(state)
+                    elif args.dump_format in ('xyz','pdb','gro','cfg'):dump.write(state)
                     else:write_dump_frame(dump, state, forces, box)
                 if args.checkpoint:
                     from .checkpoint import save_checkpoint
@@ -309,8 +314,8 @@ def main():
     parser.add_argument("--stop-file", metavar="FILE", type=Path,
                         help="stop after a completed frame when this file exists")
     parser.add_argument("--dump", metavar="FILE", type=Path, help="create a trajectory")
-    parser.add_argument("--dump-format", choices=('lammps','dcd','binary','extxyz','xyz','pdb','gro'), default='lammps', help="trajectory format (default lammps)")
-    parser.add_argument("--dump-elements", nargs="+", metavar="NAME", help="XYZ/extxyz/PDB/GRO names for types 1,2,...")
+    parser.add_argument("--dump-format", choices=('lammps','dcd','binary','extxyz','xyz','pdb','gro','cfg'), default='lammps', help="trajectory format (default lammps)")
+    parser.add_argument("--dump-elements", nargs="+", metavar="NAME", help="XYZ/extxyz/PDB/GRO/CFG names for types 1,2,...")
     parser.add_argument("--dump-every", type=int, metavar="N", help="trajectory interval (default 1)")
     parser.add_argument("--steps", type=int, help="steps to advance (overrides the input file)")
     parser.add_argument("--dt", type=float, help="timestep in reduced units (overrides the input file)")
