@@ -359,5 +359,7 @@ __all__ += ["VelocityInitialization","velocity_initialization","initialize_veloc
 
 from .displacement import displace_particles,translate_particles,displace_ramp,displace_random,rotate_particles
 from .velocity_assignment import assign_velocities,set_velocities,ramp_velocities
+from .finite_kinetics import FiniteKinetics,finite_kinetics
+__all__ += ["FiniteKinetics","finite_kinetics"]
 __all__ += ["assign_velocities","set_velocities","ramp_velocities"]
 __all__ += ["displace_particles","translate_particles","displace_ramp","displace_random","rotate_particles"]
