@@ -41,6 +41,7 @@ from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
 from .comb import COMB
+from .reactive_polarization import ReactivePolarization
 from .dumpfile import read_lammps_dump,iter_lammps_dump
 from .resquared import RESquared
 from .neural_network import NeuralNetworkPotential
@@ -121,6 +122,7 @@ __all__ += ['ThermalWalls']
 __all__ += ['GranularSDS','GranularSDSPlane']
 __all__ += ['MaterialContact','MaterialPlane']
 __all__ += ['JKRContact','JKRPlane']
+__all__ += ['LinearPlasticContact','LinearPlasticPlane','NonlinearPlasticContact','NonlinearPlasticPlane']
 __all__ += ['PeriodicImages']
 __all__ += ['ImageSpecialBonds']
 __all__ += ['LammpsData','read_lammps_data']
@@ -132,6 +134,7 @@ __all__ += ['Colloid']
 __all__ += ['YukawaColloid']
 __all__ += ['BornMayerHuggins','RadialMixture']
 __all__ += ['COMB']
+__all__ += ['ReactivePolarization']
 __all__ += ['read_lammps_dump','iter_lammps_dump']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
 __all__ += ['Class2Bonds','Class2Angles','Class2Dihedrals','Class2Impropers']

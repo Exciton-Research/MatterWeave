@@ -203,6 +203,31 @@ class ReaxFF(_VirialPotential):
     def equilibrate(self,state):
         return self.solve(state).charges
 
+    def _charge_functional(self,state,charges):
+        if self.charge_method=='acks2':
+            raise ValueError('this charge functional requires qeq, qtpie or qeq_relative response')
+        if len(charges)!=len(state.ids):raise ValueError('ReaxFF charges must match the particle count')
+        charges=tuple(number(q) for q in charges)
+        labels=self._types(state);p=self._parameters
+        effective=self.effective_electronegativities(state)
+        gradient=[0.]*len(charges);terms=[]
+        for i,a in enumerate(labels):
+            if a is None:continue
+            chi,eta=effective[i],p.atoms[a]['eta'];q=charges[i]
+            terms.append(POLARIZATION*(chi*q+.5*eta*q*q))
+            gradient[i]=POLARIZATION*(chi+eta*q)
+        for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
+            if labels[i] is None or labels[j] is None:continue
+            r=sqrt(squared);gamma=p.pairs[labels[i]][labels[j]]['gamma']
+            coupling=COULOMB*taper(p,r)[0]/(r**3+gamma)**(1./3.)
+            terms.append(coupling*charges[i]*charges[j])
+            gradient[i]+=coupling*charges[j];gradient[j]+=coupling*charges[i]
+        return self.energy_scale*fsum(terms),tuple(self.energy_scale*x for x in gradient)
+
+    def charge_gradient(self,state,charges=None):
+        """Derivative of the complete scaled QEq/QTPIE/relative charge energy."""
+        return self._charge_functional(state,state.charges if charges is None else charges)[1]
+
     def evaluate_equilibrated(self,state,*,virial=False):
         tally = [0.]*6 if virial else None
         result = self._evaluate(state,tally)

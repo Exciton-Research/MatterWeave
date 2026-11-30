@@ -129,9 +129,11 @@ class COMB(_VirialPotential):
         if len(charges)!=len(env.state.ids):raise ValueError('COMB charges must match the particle count')
         for q in charges:_number(q,'COMB charge')
         tape=[];leaves=tuple(Scalar(q,tape) for q in charges)
-        energy=env.energy(leaves,anchored=True)
-        reverse(energy)
-        return value(energy),tuple(q.gradient for q in leaves)
+        try:
+            energy=env.energy(leaves,anchored=True)
+            reverse(energy)
+            return value(energy),tuple(q.gradient for q in leaves)
+        finally:tape.clear()
 
     def solve(self,state):
         if not self.equilibrate_charges:
@@ -171,6 +173,7 @@ class COMB(_VirialPotential):
         env=Environment(self,state,geometry=True)
         energy=env.energy(state.charges)
         reverse(energy)
+        env.tape.clear()
         forces=[[0.,0.,0.] for _ in state.ids]
         for i,j,delta,leaves in env.leaves:
             addition=tuple(-self.energy_scale*x.gradient for x in leaves)

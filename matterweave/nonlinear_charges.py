@@ -89,7 +89,10 @@ def minimize_charges(callback,initial,indices,total_charge,tolerance,max_iterati
         if largest>.5:direction=[x*(.5/largest) for x in direction]
         slope=_dot(gradient,direction)
         scale=1.;accepted=None
-        allowance=64*2.220446049250313e-16*max(1e-300,abs(energy),abs(slope))
+        # A constrained energy may nearly cancel while its chemical
+        # potential and individual charge contributions remain large.
+        charge_work=(abs(mean)+residual)*fsum(abs(q[i]) for i in indices)
+        allowance=64*2.220446049250313e-16*max(1e-300,abs(energy),abs(slope),charge_work)
         for _ in range(60):
             candidate=[x+scale*d for x,d in zip(z,direction)]
             if candidate==z:break
@@ -101,7 +104,8 @@ def minimize_charges(callback,initial,indices,total_charge,tolerance,max_iterati
                 break
             scale*=.5
         if accepted is None:
-            raise ValueError('nonlinear charge minimization could not reduce its residual')
+            raise ValueError('nonlinear charge minimization could not reduce its residual '+format(residual,'.5g')+
+                ' after '+str(iteration)+' iterations')
         candidate,trial=accepted
         step=[a-b for a,b in zip(candidate,z)]
         change=[a-b for a,b in zip(trial[1],gradient)]

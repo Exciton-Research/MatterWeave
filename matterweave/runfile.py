@@ -59,7 +59,7 @@ def _resolve_files(data, directory=None):
     if isinstance(specs,dict):
         result = {}
         for style,params in specs.items():
-            if isinstance(params,dict) and ('file' in params or style in ('region_wall','periodic_images','shifted_tersoff')):
+            if isinstance(params,dict) and ('file' in params or style in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization')):
                 spec = potential_spec(potential_from_spec(dict(params,style=style),base_directory=directory))
                 spec.pop('style')
                 result[style] = spec
@@ -67,7 +67,7 @@ def _resolve_files(data, directory=None):
                 result[style] = params
     elif isinstance(specs,list):
         result = [potential_spec(potential_from_spec(spec,base_directory=directory))
-                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff')) else spec for spec in specs]
+                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization')) else spec for spec in specs]
     else:
         return data
     return dict(data,potentials=result)
@@ -276,7 +276,8 @@ def _parse(data):
         params = dict(entry)
         name = params['style']
         for field, value in params.items():
-            if name == 'comb' and field in ('coulomb_mode','reduced_elements'):
+            if ((name == 'comb' and field in ('coulomb_mode','reduced_elements')) or
+                    (name == 'reactive_polarization' and field in ('reactive','total_charge'))):
                 continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue
@@ -368,9 +369,10 @@ def read_run(path):
             specs = data.get('potentials',())
             entries = list(specs.values()) if isinstance(specs,dict) else specs if isinstance(specs,list) else []
             entries = [data.get('system')]+list(entries)
-            entries += [entry['wall'] for entry in entries if isinstance(entry,dict) and isinstance(entry.get('wall'),dict)]
             for entry in entries:
                 if isinstance(entry,dict):
+                    entries.extend(entry[name] for name in ('wall','pair','reactive','polarization','electrostatics')
+                        if isinstance(entry.get(name),dict))
                     for name in ('file','parameter_file','control_file','gaussian_file'):
                         if isinstance(entry.get(name),str):
                             sources.append((directory/entry[name]).resolve())

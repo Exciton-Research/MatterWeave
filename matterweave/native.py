@@ -61,6 +61,7 @@ from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
 from .comb import COMB
+from .reactive_polarization import ReactivePolarization
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -118,6 +119,7 @@ STYLES = {
     'yukawa_colloid': YukawaColloid,
     'born': BornMayerHuggins, 'radial_mixture': RadialMixture,
     'comb': COMB,
+    'reactive_polarization': ReactivePolarization,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,
@@ -146,7 +148,8 @@ def potential_spec(potential):
             value = potential_spec(value)
         if type(potential) in (LongRangeQEq,InducedDipoles) and f.name == 'electrostatics':
             value = potential_spec(value)
-        if type(potential) is PolarizableQEq and f.name == 'polarization':
+        if ((type(potential) is PolarizableQEq and f.name == 'polarization') or
+                (type(potential) is ReactivePolarization and f.name in ('reactive','polarization'))):
             value = potential_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
@@ -189,6 +192,10 @@ def potential_from_spec(spec, *, base_directory=None):
         params['electrostatics'] = potential_from_spec(params['electrostatics'],base_directory=base_directory)
     if style == 'qeq_polarizable' and isinstance(params.get('polarization'),dict):
         params['polarization'] = potential_from_spec(params['polarization'],base_directory=base_directory)
+    if style == 'reactive_polarization':
+        for name in ('reactive','polarization'):
+            if isinstance(params.get(name),dict):
+                params[name]=potential_from_spec(params[name],base_directory=base_directory)
     if style == 'region_wall' and isinstance(params.get('wall'),dict):
         if params['wall'].get('style') not in ('planar_wall','tabulated_wall','expression_wall'):
             raise ValueError('region radial law must be a planar, tabulated or expression wall')
