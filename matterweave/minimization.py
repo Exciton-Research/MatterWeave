@@ -19,10 +19,12 @@ class MinimizationSettings:
     rotation_scale: float = 1.
     method: str = 'cg'
     norm: str = 'two'
+    line_search: str = 'backtrack'
 
     def __post_init__(self):
         if self.method not in ('cg','sd'):raise ValueError('minimization method must be cg or sd')
         if self.norm not in ('two','max','inf'):raise ValueError('minimization force norm must be two, max or inf')
+        if self.line_search not in ('backtrack','quadratic'):raise ValueError('minimization line search must be backtrack or quadratic')
         for name in ("ftol", "etol", "dmax", "amax", "rotation_scale"):
             value = getattr(self, name)
             try:valid=not isinstance(value,bool) and isinstance(value,Real) and isfinite(value) and value>=0
@@ -70,6 +72,27 @@ def _convergence_norm(state,result,settings,constraints,euclidean):
 
 def _dot(a, b):
     return fsum(x*y for v, w in zip(a, b) for x, y in zip(v, w))
+
+
+
+def _directional_force(gradient,direction):
+    return sum((Fraction(float(a))*Fraction(float(b)) for row,along in zip(gradient,direction) for a,b in zip(row,along)),Fraction(0))
+
+
+def _quadratic_distance(distance,previous_distance,energy,previous_energy,force,previous_force,uncertainty,previous_uncertainty,maximum):
+    # The source quadratic search also estimates a zero directional force
+    # from a locally quadratic energy. Bound interpolation and keep the
+    # native backtracking acceptance and coordinate-rounding safeguards.
+    if not isfinite(uncertainty) or not isfinite(previous_uncertainty):return None
+    delta=Fraction(float(distance))-Fraction(float(previous_distance));difference=force-previous_force
+    if not delta or not difference or delta*difference>=0:return None
+    actual=Fraction(float(energy))-Fraction(float(previous_energy));predicted=-delta*(force+previous_force)/2;resolution=Fraction(float(uncertainty))+Fraction(float(previous_uncertainty))+4*(Fraction(ulp(float(energy)))+Fraction(ulp(float(previous_energy))))
+    if abs(actual-predicted)>Fraction(.1)*max(abs(actual),abs(predicted))+resolution:return None
+    exact=Fraction(float(distance))-delta*force/difference
+    if not 0<exact<Fraction(float(maximum)):return None
+    try:result=float(exact)
+    except OverflowError:return None
+    return result if 0<result<maximum and result!=distance else None
 
 
 def _tangent(state,forces,constraints):
@@ -209,6 +232,12 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
             if rotation:
                 distance = min(distance,settings.amax*settings.rotation_scale/rotation)
 
+        maximum_distance=distance
+        quadratic_used=False
+        previous_distance=0.
+        previous_energy=current.energy
+        previous_uncertainty=uncertainty
+        previous_force=_directional_force(gradient,direction) if settings.line_search=='quadratic' else None
         while evaluations < settings.maxeval:
             positions = _advance(state.positions,translations,distance)
             if projection is not None:
@@ -258,7 +287,13 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
                 tied = (change == 0 and decrease <= ulp(current.energy) and trial_norm < norm)
                 accepted=(change < 0 and change <= -decrease) or tied
             if accepted:break
-            distance *= .5
+            next_distance=distance*.5
+            if settings.line_search=='quadratic' and not quadratic_used and evaluations<settings.maxeval:
+                force=_directional_force(_directions(trial_state,trial,settings,constraints),direction)
+                candidate=_quadratic_distance(distance,previous_distance,trial.energy,previous_energy,force,previous_force,trial_uncertainty,previous_uncertainty,maximum_distance)
+                previous_distance,previous_energy,previous_force,previous_uncertainty=distance,trial.energy,force,trial_uncertainty
+                if candidate is not None:next_distance=candidate;quadratic_used=True
+            distance=next_distance
         else:
             reason = "evaluation limit"
             break
