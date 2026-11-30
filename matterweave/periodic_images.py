@@ -21,6 +21,7 @@ from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
 from .mie import Mie,MieMixture
 from .zbl import ZBL,ZBLMixture
+from .gaussian_pairs import GaussianPair,GaussianBarrier,GaussianMixture
 from .pair_expression import ExpressionPair,ChargeExpressionPair,SphereExpressionPair
 from .eam import EAM
 from .adp import ADP
@@ -31,7 +32,7 @@ IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Bucking
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
                     BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce,Mie,MieMixture,
-                    ExpressionPair,ChargeExpressionPair,SphereExpressionPair,ZBL,ZBLMixture)
+                    ExpressionPair,ChargeExpressionPair,SphereExpressionPair,ZBL,ZBLMixture,GaussianPair,GaussianBarrier,GaussianMixture)
 EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)
 
 

@@ -74,6 +74,7 @@ from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
 from .mie import Mie,MieMixture
 from .zbl import ZBL,ZBLMixture
+from .gaussian_pairs import GaussianPair,GaussianBarrier,GaussianMixture
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -159,6 +160,7 @@ STYLES = {
     'born': BornMayerHuggins, 'radial_mixture': RadialMixture,
     'mie': Mie, 'mie_mixture': MieMixture,
     'zbl': ZBL, 'zbl_mixture': ZBLMixture,
+    'gaussian_pair': GaussianPair, 'gaussian_barrier': GaussianBarrier, 'gaussian_mixture': GaussianMixture,
     'comb': COMB,
     'comb3': COMB3,
     'reactive_polarization': ReactivePolarization,

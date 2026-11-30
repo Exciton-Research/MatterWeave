@@ -142,6 +142,15 @@ def _resolve_system(data,directory):
                 raise ValueError('choose imported or explicit radial pair models')
             params['pairs']=imported.radial_pairs(params.pop('lammps_coefficients'),params.pop('cutoff',None),
                 cutoff_mode=params.pop('cutoff_mode','none'),kappa=params.pop('kappa',None),dielectric=params.pop('dielectric',None))
+        if style=='gaussian_mixture' and 'lammps_coefficients' in params:
+            if 'coefficients' in params:raise ValueError('choose imported or explicit Gaussian coefficients')
+            source_style=params.pop('lammps_coefficients')
+            methods={'gauss':'well','gauss/cut':'barrier'}
+            if source_style not in methods:raise ValueError('Gaussian import requires gauss or gauss/cut')
+            method=methods[source_style]
+            if params.get('method',method)!=method:raise ValueError('Gaussian source style and method must agree')
+            params['method']=method
+            params['coefficients']=imported.pair_coefficients(source_style,params.pop('cutoff',None))
         if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid','mie_mixture','zbl_mixture') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
@@ -283,7 +292,8 @@ def _parse(data):
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
-        'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture'))
+        'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
+        'gaussian_pair','gaussian_barrier','gaussian_mixture'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
