@@ -35,9 +35,14 @@ def compare(name,state,control,lmp,out,steps=12):
     frames = list(periodic_md(state.positions,state.velocities,state.cell,model=model,npt=control,
                              dt=.0002,steps=steps,pressure=True))
     commands = ['pair_style lj/cut 2.5','pair_coeff * * 1 1','pair_modify shift yes']
-    settings = f'fix integrate all npt temp {control.temperature} {control.temperature} {control.tdamp}'
+    tf = control.final_temperature if control.final_temperature is not None else control.temperature
+    settings = f'fix integrate all npt temp {control.temperature} {tf} {control.tdamp}'
     for axis in control.axes:
-        settings += f' {axis} {control.pressure} {control.pressure} {control.pdamp}'
+        if control.axis_controls:
+            start,stop,damp = control._axis_values['xyz'.index(axis)]
+        else:
+            start,stop,damp = control.pressure,control.pressure,control.pdamp
+        settings += f' {axis} {start} {stop} {damp}'
     settings += (f' couple {control.couple} tchain {control.tchain} pchain {control.pchain}'
                  f' tloop {control.tloop} ploop {control.ploop} mtk '+('yes' if control.mtk else 'no')+' fixedpoint 0 0 0')
     fixes = ['unfix integrate',settings,'fix_modify integrate temp full press tensor']
@@ -72,6 +77,8 @@ def compare(name,state,control,lmp,out,steps=12):
     result = dict(case=name,axes=control.axes,couple=control.couple,mtk=control.mtk,frames=len(frames),
         matched_equations=matched,**{key:float(v) for key,v in zip(('raw_position','raw_velocity','raw_force','raw_energy',
            'raw_kinetic_energy','raw_pressure','raw_cell'),maximum)},same_state_force_error=same_force,exact_restart=True)
+    if control.axis_controls:
+        result.update(axis_controls=control.axis_controls,ramp_steps=control.ramp_steps)
     print(json.dumps(result),flush=True)
     return result
 

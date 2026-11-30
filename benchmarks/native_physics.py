@@ -63,7 +63,8 @@ def configuration(term):
     elif isinstance(term,SoftPair):
         pair = [f'pair_style soft {term.cutoff}',f'pair_coeff * * {term.amplitude}']
     elif isinstance(term,Coulomb):
-        params = {'cut':f'{term.cutoff}', 'debye':f'{term.kappa} {term.cutoff}', 'dsf':f'{term.alpha} {term.cutoff}'}
+        params = {'cut':f'{term.cutoff}', 'debye':f'{term.kappa} {term.cutoff}',
+                  'dsf':f'{term.alpha} {term.cutoff}', 'wolf':f'{term.alpha} {term.cutoff}'}
         pair = [f'pair_style coul/{term.method} {params[term.method]}','pair_coeff * *',f'dielectric {term.dielectric}']
     elif isinstance(term,Ewald):
         pair = [f'pair_style coul/long {term.cutoff}','pair_coeff * *',
@@ -102,14 +103,15 @@ def configuration(term):
 
 def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj',
               data_file=None,special='special_bonds lj/coul 1 1 1',pre_commands=(),charges=False,record_boxes=False,
-              record_cells=False,independent_thermo=False,atom_style='full'):
+              record_cells=False,independent_thermo=False,atom_style='full',read_data_options=(),post_commands=(),neighbor_check=True):
     if data_file is None:
         write_data(directory/'system.data',state,topology)
     else:
         shutil.copyfile(data_file,directory/'system.data')
     boundary = ' '.join('p' if p else 'f' for p in state.cell.periodic)
-    lines = [f'units {units}',f'atom_style {atom_style}',f'boundary {boundary}',*pre_commands,'read_data system.data']+commands
-    lines += [special,'neighbor .3 bin','neigh_modify every 1 delay 0 check yes',
+    read_data = 'read_data system.data'+(' '+' '.join(read_data_options) if read_data_options else '')
+    lines = [f'units {units}',f'atom_style {atom_style}',f'boundary {boundary}',*pre_commands,read_data]+commands
+    lines += [special,'neighbor .3 bin','neigh_modify every 1 delay 0 check '+('yes' if neighbor_check else 'no'),
               'compute full all temp','compute_modify full extra/dof 0','compute tensor all pressure full',
               'fix integrate all nve',*fixes]
     if independent_thermo:
@@ -123,13 +125,21 @@ def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj'
               'thermo_style custom step pe ke etotal press pxx pyy pzz pxy pxz pyz',
               f'thermo_modify temp {temp} press {press} norm no format float %.17g','thermo 1',
               'dump frames all custom 1 dump id xu yu zu vx vy vz fx fy fz'+(' q' if charges else ''),
-              'dump_modify frames sort id format float %.17g',f'run {steps}']
+              'dump_modify frames sort id format float %.17g',f'run {steps}',*post_commands]
     (directory/'in.run').write_text('\n'.join(lines)+'\n')
     result = subprocess.run([lmp,'-in','in.run','-log','none'],cwd=directory,capture_output=True,text=True,timeout=45)
+    (directory/'screen.txt').write_text(result.stdout+result.stderr)
     if result.returncode:
         raise RuntimeError(result.stdout[-5000:]+result.stderr)
-    thermo = [list(map(float,line.split())) for line in result.stdout.splitlines()
-              if len(line.split()) == 11 and line.split()[0].isdigit()]
+    thermo,reading_thermo = [],False
+    for line in result.stdout.splitlines():
+        fields = line.split()
+        if fields[:4] == ['Step','PotEng','KinEng','TotEng']:
+            reading_thermo = True
+        elif fields[:2] == ['Loop','time']:
+            reading_thermo = False
+        elif reading_thermo and len(fields) == 11 and fields[0].isdigit():
+            thermo.append(list(map(float,fields)))
     np.testing.assert_array_equal(np.array(thermo)[:,0],np.arange(steps+1))
     lines = iter((directory/'dump').read_text().splitlines())
     frames,boxes,cells = [],[],[]

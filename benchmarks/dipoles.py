@@ -56,8 +56,8 @@ def write_data(path,state,pair):
 
 
 def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None,ewald=False,shifted=False,lj=None):
-    if (pair.special_bonds is not None and not ewald) or (field is not None and field.dipoles != pair.dipoles):
-        raise ValueError('reference helper needs consistent moments; special topology requires Ewald')
+    if field is not None and field.dipoles != pair.dipoles:
+        raise ValueError('reference helper needs consistent pair and field moments')
     write_data(directory/'system.data',state,pair)
     molecular = pair.special_bonds is not None and bool(pair.special_bonds.bonds)
     lines = ['units lj','atom_style hybrid sphere dipole'+(' molecular' if molecular else ''),
@@ -94,6 +94,8 @@ def reference(directory,lmp,state,pair,dt,steps,field=None,nvt=None,npt=None,ewa
             raise ValueError('the reference Ewald helper includes all charge terms')
         lines += [f'pair_style lj/cut/dipole/long {pair.cutoff}','pair_coeff * * 0 1',
                   'kspace_style ewald/disp/dipole 1e-13',f'kspace_modify gewald {pair.alpha}']
+        if getattr(pair,'slab_factor',None) is not None:
+            lines.append(f'kspace_modify slab {pair.slab_factor}')
     elif pair.include_charge_charge:
         lines += [f'pair_style lj/cut/dipole/cut {pair.cutoff}','pair_coeff * * 0 1']
     else:

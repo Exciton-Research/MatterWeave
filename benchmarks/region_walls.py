@@ -41,7 +41,17 @@ def geometries():
     return records
 
 
-def source_region(region):
+def source_region(region,*,shape_rotation=True):
+    from matterweave import BreathingRegion
+    if type(region) is BreathingRegion:
+        variables=[f'variable mw_breath_s equal step-{region.start_step}']
+        variables += [f'variable mw_breath_{name} equal {value:.17g}' for name,value in region.parameters]
+        names={'s':'v_mw_breath_s',**{name:'v_mw_breath_'+name for name,value in region.parameters},'pi':'PI','e':'exp(1)'}
+        expression=(re.sub(r'\b[A-Za-z_][A-Za-z_0-9]*\b',lambda m:names.get(m[0],m[0]),region.radius).replace('**','^') if isinstance(region.radius,str) else f'{region.radius:.17g}')
+        variables.append('variable mw_breath_radius equal "'+expression+'"');command=source_region(region.region).split();command[6]='v_mw_breath_radius'
+        if shape_rotation:
+            variables.append('variable mw_breath_zero equal 0');command.extend('rotate v_mw_breath_zero 0 0 0 0 0 1'.split())
+        return '\n'.join(variables+[' '.join(command)])
     if type(region) is MovingRegion:
         variables = [f'variable mw_s equal step-{region.start_step}']
         variables += [f'variable mw_{name} equal {value:.17g}' for name,value in region.parameters]
@@ -50,7 +60,7 @@ def source_region(region):
             expression = (re.sub(r'\b[A-Za-z_][A-Za-z_0-9]*\b',lambda m:names.get(m[0],m[0]),value).replace('**','^')
                           if isinstance(value,str) else f'{value:.17g}')
             variables.append(f'variable mw_{name} equal "{expression}"')
-        command = source_region(region.region)+' move v_mw_x v_mw_y v_mw_z rotate v_mw_angle '+\
+        command = source_region(region.region,shape_rotation=False)+' move v_mw_x v_mw_y v_mw_z rotate v_mw_angle '+\
                   ' '.join(map(str,(*region.origin,*region.axis)))
         return '\n'.join(variables+[command])
     if type(region) is OpenRegion:

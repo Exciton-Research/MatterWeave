@@ -26,10 +26,13 @@ def tilted(state,tilts):
 def compare(args,name,state,term,settings,commands,*,units='lj',temperature_scale=1.,pressure_scale=1.,dt=.002,steps=80):
     tf = settings.final_temperature if settings.final_temperature is not None else settings.temperature
     pf = settings.final_pressure if settings.final_pressure is not None else settings.pressure
-    if isinstance(settings,StressNPT):
+    if isinstance(settings,StressNPT) or settings.shear_axes != ('xy','xz','yz'):
+        deviations = settings.deviatoric if isinstance(settings,StressNPT) else (0.,)*6
         target = ' '.join(f'{name} {(settings.pressure+dev if a < 3 else dev)*pressure_scale:.17g} '
                          f'{(pf+dev if a < 3 else dev)*pressure_scale:.17g} {settings.pdamp:.17g}'
-                         for a,(name,dev) in enumerate(zip(('x','y','z','xy','xz','yz'),settings.deviatoric)))
+                         for a,(name,dev) in enumerate(zip(('x','y','z','xy','xz','yz'),deviations))
+                         if a < 3 or name in settings.shear_axes)
+        target += ' scalexy no scalexz no scaleyz no'
     else:
         target = f'tri {settings.pressure*pressure_scale:.17g} {pf*pressure_scale:.17g} {settings.pdamp:.17g}'
     fix = (f'fix bath all npt temp {settings.temperature*temperature_scale:.17g} {tf*temperature_scale:.17g} {settings.tdamp:.17g} '

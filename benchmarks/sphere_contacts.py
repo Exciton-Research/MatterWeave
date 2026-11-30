@@ -33,13 +33,31 @@ def write_data(path,state):
 
 
 def modular_law(term):
+    from matterweave import MDRContact
+    if isinstance(term,MDRContact):
+        law = 'mdr '+' '.join(format(v,'.17g') for v in (term.young,term.poisson,term.yield_stress,
+            term.surface_energy,term.bulk_trigger,term.normal_damping))
+        law += f' tangential {term.tangential} {term.tangential_stiffness:.17g} {term.tangential_damping:.17g} {term.friction:.17g}'
+        law += f' damping mdr {term.damping_type}'
+        if term.rolling is not None:law += ' rolling sds '+' '.join(format(v,'.17g') for v in term.rolling)
+        if term.twisting is not None:
+            law += ' twisting '+('marshall' if term.twisting == 'marshall' else 'sds '+' '.join(format(v,'.17g') for v in term.twisting))
+        return law
     # This source requires a named damping model even for zero damping.
     damping = 'velocity' if term.damping == 'none' else term.damping
     normal_damping = 0. if term.damping == 'none' else term.normal_damping
     law = f'{term.method} {term.normal_stiffness:.17g} {normal_damping:.17g} '+\
         f'tangential {term.tangential} {term.tangential_stiffness:.17g} {term.tangential_damping:.17g} {term.friction:.17g} '+\
         f'damping {damping}'
-    if hasattr(term,'young_modulus'):
+    if hasattr(term,'unloading_stiffness'):
+        normal=' '.join(format(v,'.17g') for v in (term.normal_stiffness,normal_damping,
+            term.unloading_stiffness,term.adhesive_stiffness,term.plastic_range,term.cohesion_force))
+        law='epa/linear '+normal+law[law.index(' tangential'):]
+    elif hasattr(term,'plastic_fraction'):
+        normal=' '.join(format(v,'.17g') for v in (term.young_modulus,normal_damping,term.poisson_ratio,
+            term.plastic_fraction,term.cohesion_force,term.adhesive_stiffness,term.loading_exponent,term.adhesive_exponent))
+        law='epa/nonlinear '+normal+law[law.index(' tangential'):]
+    elif hasattr(term,'young_modulus'):
         normal = f'{term.young_modulus:.17g} {normal_damping:.17g} {term.poisson_ratio:.17g}'
         material = 'jkr' if getattr(term,'jkr',False) else 'dmt' if term.surface_energy else 'hertz/material'
         if term.surface_energy:
@@ -55,12 +73,14 @@ def modular_law(term):
 
 
 def reference(root,lmp,state,term,dt,steps,extra_fixes=(),return_cells=False):
+    from matterweave import MDRContact
+    mdr = isinstance(term,MDRContact)
     write_data(root/'spheres.data',state)
     if isinstance(term,LennardJones):
         pair = [f'pair_style lj/cut {term.cutoff:.17g}',
                 f'pair_coeff * * {term.epsilon:.17g} {term.sigma:.17g}',
                 'pair_modify shift '+('yes' if term.cutoff_mode == 'energy_shift' else 'no')]
-    elif isinstance(term,GranularSDS):
+    elif isinstance(term,GranularSDS) or mdr:
         pair = ['pair_style granular','pair_coeff * * '+modular_law(term)]
     else:
         style = ('gran/hertz/history' if term.method == 'hertz' else
@@ -68,7 +88,7 @@ def reference(root,lmp,state,term,dt,steps,extra_fixes=(),return_cells=False):
         pair = [f'pair_style {style} {term.normal_stiffness:.17g} {term.tangential_stiffness:.17g} '
             f'{term.normal_damping:.17g} {term.tangential_damping:.17g} {term.friction:.17g} 1'+
             (' limit_damping' if term.limit_damping else ''),'pair_coeff * *']
-    lines = ['units lj','atom_style sphere','newton off','boundary '+ ' '.join('p' if p else 'f' for p in state.cell.periodic),
+    lines = ['units lj','atom_style sphere'+(' 1' if mdr else ''),'newton off','boundary '+ ' '.join('p' if p else 'f' for p in state.cell.periodic),
         'atom_modify sort 0 0.0','read_data spheres.data','comm_modify vel yes']
     lines += [f'set atom {i} mass {m:.17g}' for i,m in enumerate(state.masses,1)]
     lines += [*pair,
@@ -78,8 +98,37 @@ def reference(root,lmp,state,term,dt,steps,extra_fixes=(),return_cells=False):
         'thermo_modify temp trans press pressure norm no format float %.17g','thermo 1',
         'dump frames all custom 1 spheres.dump id xu yu zu vx vy vz fx fy fz omegax omegay omegaz tqx tqy tqz radius',
         'dump_modify frames sort id format float %.17g',f'timestep {dt:.17g}',f'run {steps}']
+    if mdr:
+        from dataclasses import replace
+        lines=[line for line in lines if not line.startswith('timestep ')]
+        location=next(i for i,line in enumerate(lines) if line.startswith('fix integrate'))
+        lines.insert(location,f'timestep {dt:.17g}')
+        wall_lines = []
+        for w,(axis,position,side,gamma,velocity) in enumerate(term.walls):
+            point=[0.,0.,0.];point['xyz'.index(axis)]=position
+            normal=[0.,0.,0.];normal['xyz'.index(axis)]=1. if side=='lower' else -1.
+            wall_lines += [f'region wall{w} plane '+' '.join(map(str,point+normal)),
+                f'fix wall{w} all wall/gran/region granular '+modular_law(replace(term,surface_energy=gamma))+f' region wall{w}']
+            if any(velocity):
+                raise ValueError('source MDR harness uses stationary walls')
+        from benchmarks.region_walls import source_region
+        for w,(region,gamma) in enumerate(term.region_walls,len(term.walls)):
+            from matterweave import UnionRegion,IntersectionRegion
+            if type(region) in (UnionRegion,IntersectionRegion):
+                import re
+                from benchmarks.boolean_regions import source_regions
+                command='\n'.join(source_regions(region,dual=False));command=re.sub(r'\bchild[0-9]+\b',lambda match:'wall'+str(w)+'_'+match[0],command)
+            else:command=source_region(region)
+            command=command.replace('container','wall'+str(w)).replace('mw_','mw'+str(w)+'_')
+            wall_lines += [command,f'fix wall{w} all wall/gran/region granular '+modular_law(replace(term,surface_energy=gamma))+f' region wall{w}']
+        location=next(i for i,line in enumerate(lines) if line.startswith('compute trans'))
+        lines[location:location]=wall_lines+['run 0']
+        lines=[line.replace('neigh_modify every 10','neigh_modify every 1') for line in lines]
+        from matterweave.mdr import PROPERTIES
+        lines=[line+' '+' '.join('d_'+name for name in PROPERTIES) if line.startswith('dump frames') else line for line in lines]
     (root/'in.run').write_text('\n'.join(lines)+'\n')
     result = subprocess.run([lmp,'-in','in.run','-log','none'],cwd=root,capture_output=True,text=True,timeout=60)
+    (root/'screen.txt').write_text(result.stdout+result.stderr)
     if result.returncode:
         raise RuntimeError(result.stdout[-5000:]+result.stderr)
     thermo = np.array([list(map(float,line.split())) for line in result.stdout.splitlines()

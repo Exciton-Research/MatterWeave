@@ -16,6 +16,7 @@ from matterweave.npt import AnisotropicNPT,StressNPT,TriclinicNPT
 from matterweave.array_md import periodic_md
 from matterweave.checkpoint import restart,save_checkpoint
 from matterweave.rotation import multiply,quaternion
+from matterweave import RESquared
 
 
 def system():
@@ -33,30 +34,51 @@ def system():
     return state,term
 
 
-def write_data(path,state):
+def write_data(path,state,constraints=None):
     with path.open('w') as stream:
         print('Native ellipsoid benchmark\n',file=stream)
-        print(f'{len(state.ids)} atoms\n{len(state.ids)} ellipsoids\n{max(state.types)} atom types\n',file=stream)
+        extended = sum(any(row) for row in state.semiaxes)
+        print(f'{len(state.ids)} atoms\n{extended} ellipsoids\n{max(state.types)} atom types\n',file=stream)
+        if constraints is not None:
+            print(f'{len(constraints.bonds)} bonds\n{len(constraints.bonds)} bond types\n',file=stream)
         for name,length in zip('xyz',state.cell.lengths):
             print(f'0 {length:.17g} {name}lo {name}hi',file=stream)
         if any(state.cell.tilts):
             print(*state.cell.tilts,'xy xz yz',file=stream)
-        print('\nAtoms # ellipsoid\n',file=stream)
+        print('\nAtoms # '+('hybrid' if constraints is not None else 'ellipsoid')+'\n',file=stream)
         for i,(mass,label,shape,x) in enumerate(zip(state.masses,state.types,state.semiaxes,state.positions),1):
-            density = mass/((4*pi/3)*np.prod(shape))
-            print(i,label,1,f'{density:.17g}',*(f'{v:.17g}' for v in x),file=stream)
-        print('\nEllipsoids\n',file=stream)
+            flag = int(any(shape))
+            density = mass/((4*pi/3)*np.prod(shape)) if flag else mass
+            if constraints is None:
+                print(i,label,flag,f'{density:.17g}',*(f'{v:.17g}' for v in x),file=stream)
+            else:
+                print(i,label,*(f'{v:.17g}' for v in x),flag,f'{density:.17g}',1,file=stream)
+        if extended:
+            print('\nEllipsoids\n',file=stream)
         for i,(shape,q) in enumerate(zip(state.semiaxes,state.quaternions),1):
-            print(i,*(f'{v:.17g}' for v in (*(2*a for a in shape),*q)),file=stream)
+            if any(shape):
+                print(i,*(f'{v:.17g}' for v in (*(2*a for a in shape),*q)),file=stream)
         print('\nVelocities\n',file=stream)
         for i,(v,l) in enumerate(zip(state.velocities,state.angular_momenta),1):
             print(i,*(f'{x:.17g}' for x in (*v,*l)),file=stream)
+        if constraints is not None:
+            print('\nBonds\n',file=stream)
+            index = {pid:i for i,pid in enumerate(state.ids,1)}
+            for number,(a,b,_) in enumerate(constraints.bonds,1):
+                print(number,number,index[a],index[b],file=stream)
 
 
-def reference(directory,lmp,state,term,dt,steps,nvt=None,npt=None,return_cells=False,thermostat=None):
-    write_data(directory/'system.data',state)
-    lines = ['units lj','atom_style ellipsoid','read_data system.data',
-        f'pair_style gayberne {term.gamma} {term.nu} {term.mu} {term.cutoff}']
+def reference(directory,lmp,state,term,dt,steps,nvt=None,npt=None,return_cells=False,thermostat=None,constraints=None):
+    write_data(directory/'system.data',state,constraints)
+    style = (f'pair_style resquared {term.cutoff}' if isinstance(term,RESquared) else
+             f'pair_style gayberne {term.gamma} {term.nu} {term.mu} {term.cutoff}')
+    lines = ['units lj','atom_style '+('hybrid ellipsoid bond' if constraints is not None else 'ellipsoid'),
+        'read_data system.data',style]
+    if constraints is not None:
+        if npt is not None:
+            raise ValueError('constrained source asphere controls use a fixed cell')
+        lines += ['bond_style harmonic','special_bonds lj/coul 1 1 1']
+        lines += [f'bond_coeff {number} 0. {length:.17g}' for number,(_,_,length) in enumerate(constraints.bonds,1)]
     wells = {row[0]:row[1:] for row in term.well_depths}
     for a,b,epsilon,sigma,cutoff in term.coefficients:
         lines.append(f'pair_coeff {a} {b} '+' '.join(f'{v:.17g}' for v in (epsilon,sigma,*wells[a],*wells[b],cutoff)))
@@ -89,9 +111,20 @@ def reference(directory,lmp,state,term,dt,steps,nvt=None,npt=None,return_cells=F
         integration.append(f'fix bath all langevin {thermostat.temperature} {target} {thermostat.damp} {thermostat.seed}'+
             (f' angmom {thermostat.angmom}' if thermostat.angmom is not None else '')+
             (' zero yes' if thermostat.zero else ''))
+    rotation_group = 'all'
+    if any(not any(row) for row in state.semiaxes):
+        rotation_group = 'bodies'
+        if nvt is not None or npt is not None:
+            raise ValueError('mixed point/asphere source controls require separate source ensemble groups')
+        body_ids = [str(i+1) for i,axes in enumerate(state.semiaxes) if any(axes)]
+        integration[:1] = [('group bodies id '+' '.join(body_ids)) if body_ids else 'group bodies empty',
+            'group points subtract all bodies','fix integrate bodies nve/asphere','fix integrate_points points nve']
+    if constraints is not None:
+        integration += [f'fix distances all rattle {constraints.tolerance:.17g} {constraints.max_iterations} 0 b '+
+            ' '.join(str(number) for number in range(1,len(constraints.bonds)+1))]
     lines += [f'pair_modify mix {term.mix} shift '+('yes' if term.cutoff_mode == 'energy_shift' else 'no'),
         'neighbor .3 bin','neigh_modify every 1 delay 0 check yes',*integration,
-        'compute trans all ke','compute rot all erotate/asphere','compute temperature all temp/asphere',
+        'compute trans all ke',f'compute rot {rotation_group} erotate/asphere',f'compute temperature {rotation_group} temp/asphere',
         'compute_modify temperature extra/dof 0','compute translation_temperature all temp',
         'compute_modify translation_temperature extra/dof 0','compute tensor all pressure translation_temperature',
         'compute orient all property/atom quatw quati quatj quatk',
@@ -181,11 +214,13 @@ def compare(args,name,state,term,dt,steps,nvt=None):
     return row
 
 
-def mixed_reference_defect(args):
+def mixed_reference_defect(args,state=None,term=None):
     from math import cos,sin
-    state = State([0,1],[1.,2.],[[1.,1.,1.],[3.8,1.6,1.4]],[[0.,0.,0.]]*2,Cell([16.]*3),types=[1,2],
-        semiaxes=[(.5,.8,1.1),(.5,.5,.5)],quaternions=[(.9,.2,.3,.1),(.8,-.1,.2,.3)])
-    term = GayBerne([(1,1,.4,1.,6.),(2,2,.5,1.2,6.)],[(1,.8,1.2,.5),(2,1.,1.,1.)],mu=2.)
+    if state is None:
+        state = State([0,1],[1.,2.],[[1.,1.,1.],[3.8,1.6,1.4]],[[0.,0.,0.]]*2,Cell([16.]*3),types=[1,2],
+            semiaxes=[(.5,.8,1.1),(.5,.5,.5)],quaternions=[(.9,.2,.3,.1),(.8,-.1,.2,.3)])
+    if term is None:
+        term = GayBerne([(1,1,.4,1.,6.),(2,2,.5,1.2,6.)],[(1,.8,1.2,.5),(2,1.,1.,1.)],mu=2.)
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
         _,atoms = reference(folder,args.lmp,state,term,.001,0)
