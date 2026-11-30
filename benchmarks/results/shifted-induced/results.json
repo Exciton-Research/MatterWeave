@@ -1,0 +1,609 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "source_minima": [
+    {
+      "case": "typed-fixed",
+      "particles": 3,
+      "source_energy_probes": 56,
+      "polarization_dofs": 9,
+      "source_hessian_minimum_eigenvalue": 16.636272043601643,
+      "native_residual": 1.3877787807814457e-17,
+      "source_induced_body": [
+        0.0012962832186260282,
+        -0.0021083335333622793,
+        0.001991677484524913,
+        0.0003277737318887147,
+        0.00015419972965762682,
+        0.0023436573074625167,
+        0.0005337112557429986,
+        -0.00213724500096882,
+        0.0011580584667008726
+      ],
+      "native_induced_body": [
+        0.0012962832186260262,
+        -0.0021083335333622827,
+        0.00199167748452489,
+        0.0003277737318887448,
+        0.00015419972965761283,
+        0.0023436573074625275,
+        0.0005337112557429757,
+        -0.002137245000968836,
+        0.0011580584667008798
+      ],
+      "max_induced_dipole": 3.0140820395097023e-17,
+      "max_energy": 2.688821387764051e-17,
+      "max_force": 2.7755575615628914e-17,
+      "max_torque": 3.469446951953614e-18,
+      "max_pressure": 6.776263578034403e-21,
+      "raw_source_pressure_difference": 2.4999999999999934e-06
+    },
+    {
+      "case": "typed-joint",
+      "particles": 3,
+      "source_energy_probes": 79,
+      "polarization_dofs": 9,
+      "source_hessian_minimum_eigenvalue": 3.420415806901255,
+      "native_residual": 1.3877787807814457e-17,
+      "source_induced_body": [
+        0.0009240213690042638,
+        -0.0016538885790705125,
+        0.0015838526435767446,
+        0.00022466799764054568,
+        0.00014663041091806224,
+        0.0019443133646305487,
+        0.0004097846688875417,
+        -0.0017687866651324461,
+        0.001026528462180247
+      ],
+      "native_induced_body": [
+        0.0009240213690042264,
+        -0.0016538885790705617,
+        0.0015838526435767298,
+        0.0002246679976405316,
+        0.0001466304109180243,
+        0.0019443133646305465,
+        0.0004097846688875553,
+        -0.0017687866651324889,
+        0.00102652846218023
+      ],
+      "max_induced_dipole": 4.92227786308419e-17,
+      "max_energy": 6.938893903907228e-18,
+      "max_force": 1.214306433183765e-17,
+      "max_torque": 2.168404344971009e-18,
+      "max_pressure": 5.082197683525802e-21,
+      "raw_source_pressure_difference": 1.0512851729047392e-06,
+      "charge_dofs": 2,
+      "source_charges": [
+        0.046363787131591144,
+        -0.08554027390417993,
+        0.03917648677258878
+      ],
+      "native_charges": [
+        0.046363787131591186,
+        -0.08554027390418,
+        0.03917648677258881
+      ],
+      "max_charge": 6.938893903907228e-17,
+      "native_charge_residual": 4.163336342344337e-17
+    },
+    {
+      "case": "weighted-fixed",
+      "particles": 3,
+      "source_energy_probes": 56,
+      "polarization_dofs": 9,
+      "source_hessian_minimum_eigenvalue": 16.655401710561613,
+      "native_residual": 6.938893903907228e-18,
+      "source_induced_body": [
+        0.0004436833370277921,
+        -0.0015653875294553844,
+        0.0015103316174005605,
+        0.00011807065435878714,
+        0.00019041123298397698,
+        0.0016399843575694547,
+        0.00025008124312623874,
+        -0.0016713815942718062,
+        0.0011123542093621358
+      ],
+      "native_induced_body": [
+        0.000443683337027797,
+        -0.0015653875294553683,
+        0.0015103316174005545,
+        0.00011807065435878497,
+        0.0001904112329839386,
+        0.0016399843575694512,
+        0.00025008124312624725,
+        -0.0016713815942718132,
+        0.0011123542093621297
+      ],
+      "max_induced_dipole": 3.838075690598686e-17,
+      "max_energy": 1.5612511283791264e-17,
+      "max_force": 5.204170427930421e-18,
+      "max_torque": 8.673617379884035e-19,
+      "max_pressure": 1.1858461261560205e-20,
+      "raw_source_pressure_difference": 2.499999999999999e-06
+    },
+    {
+      "case": "weighted-joint",
+      "particles": 3,
+      "source_energy_probes": 79,
+      "polarization_dofs": 9,
+      "source_hessian_minimum_eigenvalue": 3.496617773199776,
+      "native_residual": 6.938893903907228e-18,
+      "source_induced_body": [
+        0.00039388255673413944,
+        -0.0014419617086979955,
+        0.001440383318792179,
+        9.696853234470686e-05,
+        0.00018854716189224864,
+        0.0015593027425605762,
+        0.0002128515293806994,
+        -0.0016241570537970514,
+        0.0010490724631271456
+      ],
+      "native_induced_body": [
+        0.0003938825567341419,
+        -0.0014419617086979897,
+        0.0014403833187921781,
+        9.696853234469367e-05,
+        0.00018854716189221522,
+        0.0015593027425605881,
+        0.0002128515293806828,
+        -0.0016241570537970445,
+        0.0010490724631271556
+      ],
+      "max_induced_dipole": 3.3420531966865674e-17,
+      "max_energy": 1.0408340855860843e-17,
+      "max_force": 3.0357660829594124e-18,
+      "max_torque": 1.2061749168901237e-18,
+      "max_pressure": 2.117582368135751e-21,
+      "raw_source_pressure_difference": 1.0243302148248358e-06,
+      "charge_dofs": 2,
+      "source_charges": [
+        0.044032027284161765,
+        -0.08296602341637642,
+        0.038933996132214654
+      ],
+      "native_charges": [
+        0.04403202728416179,
+        -0.08296602341637643,
+        0.03893399613221464
+      ],
+      "max_charge": 2.7755575615628914e-17,
+      "native_charge_residual": 2.7755575615628914e-17
+    },
+    {
+      "case": "single-type-primitive-fixed",
+      "particles": 1,
+      "source_energy_probes": 11,
+      "polarization_dofs": 3,
+      "source_hessian_minimum_eigenvalue": 20.113286346765126,
+      "native_residual": 3.469446951953614e-18,
+      "source_induced_body": [
+        0.0008632218829199742,
+        -0.0008327277829192691,
+        0.0003845355220103616
+      ],
+      "native_induced_body": [
+        0.0008632218829200195,
+        -0.0008327277829192884,
+        0.00038453552201037034
+      ],
+      "max_induced_dipole": 4.5319650809894085e-17,
+      "max_energy": 4.336808689942018e-19,
+      "max_force": 0.0,
+      "max_torque": 9.75781955236954e-19,
+      "max_pressure": 2.168404344971009e-19,
+      "raw_source_pressure_difference": 0.00016414141414141406
+    },
+    {
+      "case": "single-type-primitive-joint",
+      "particles": 1,
+      "source_energy_probes": 11,
+      "polarization_dofs": 3,
+      "source_hessian_minimum_eigenvalue": 20.113286346765133,
+      "native_residual": 3.469446951953614e-18,
+      "source_induced_body": [
+        0.000863221882919974,
+        -0.000832727782919269,
+        0.0003845355220103616
+      ],
+      "native_induced_body": [
+        0.0008632218829200195,
+        -0.0008327277829192884,
+        0.00038453552201037034
+      ],
+      "max_induced_dipole": 4.5536491244391186e-17,
+      "max_energy": 0.0,
+      "max_force": 0.0,
+      "max_torque": 9.75781955236954e-19,
+      "max_pressure": 2.168404344971009e-19,
+      "raw_source_pressure_difference": 0.00016414141414141406,
+      "charge_dofs": 0,
+      "source_charges": [
+        0.1
+      ],
+      "native_charges": [
+        0.1
+      ],
+      "max_charge": 0.0,
+      "native_charge_residual": 0.0
+    }
+  ],
+  "source_relaxed_dimers": [
+    {
+      "case": "fixed-r0.8-nve",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 3.885780586188048e-16,
+      "max_energy": 2.7755575615628914e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 3.7947076036992655e-19,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 3.469446951953614e-17
+    },
+    {
+      "case": "fixed-r0.8-nvt",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 3.885780586188048e-16,
+      "max_energy": 4.163336342344337e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 4.336808689942018e-19,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 4.85722573273506e-17
+    },
+    {
+      "case": "fixed-r0.8-npt",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 3.9968028886505635e-15,
+      "max_force": 5.773159728050814e-15,
+      "max_energy": 7.91033905045424e-16,
+      "max_kinetic": 2.168404344971009e-18,
+      "max_pressure": 4.0115480381963664e-18,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 7.771561172376096e-16
+    },
+    {
+      "case": "fixed-r1.6-nve",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 1.3877787807814457e-17,
+      "max_energy": 1.0408340855860843e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.710505431213761e-20,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 2.6020852139652106e-18
+    },
+    {
+      "case": "fixed-r1.6-nvt",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 1.734723475976807e-17,
+      "max_energy": 6.938893903907228e-18,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.0328790734103208e-20,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 3.469446951953614e-18
+    },
+    {
+      "case": "fixed-r1.6-npt",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 3.552713678800501e-15,
+      "max_force": 1.8041124150158794e-16,
+      "max_energy": 9.540979117872439e-17,
+      "max_kinetic": 8.673617379884035e-19,
+      "max_pressure": 1.9651164376299768e-19,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 4.85722573273506e-17
+    },
+    {
+      "case": "fixed-r2.9-nve",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 2.6020852139652106e-18,
+      "max_energy": 2.371692252312041e-19,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 7.411538288475128e-21,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 8.470329472543003e-20
+    },
+    {
+      "case": "fixed-r2.9-nvt",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 5.095750210681871e-18,
+      "max_energy": 4.54009659728305e-19,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.5246593050577406e-20,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 7.962109704190423e-20
+    },
+    {
+      "case": "fixed-r2.9-npt",
+      "frames": 11,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 3.9968028886505635e-15,
+      "max_force": 1.235990476633475e-17,
+      "max_energy": 1.1722935989999517e-18,
+      "max_kinetic": 8.673617379884035e-19,
+      "max_pressure": 3.409307612698559e-20,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 3.9641141931501256e-19
+    },
+    {
+      "case": "joint-r0.8-nve",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 4.996003610813204e-16,
+      "max_energy": 4.163336342344337e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 4.87890977618477e-19,
+      "max_charge_formula": 1.1102230246251565e-16,
+      "max_dipole_formula": 4.163336342344337e-17
+    },
+    {
+      "case": "joint-r0.8-nvt",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 3.885780586188048e-16,
+      "max_energy": 4.163336342344337e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 3.5236570605778894e-19,
+      "max_charge_formula": 1.1102230246251565e-16,
+      "max_dipole_formula": 5.551115123125783e-17
+    },
+    {
+      "case": "joint-r0.8-npt",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 3.9968028886505635e-15,
+      "max_force": 7.66053886991358e-15,
+      "max_energy": 5.412337245047638e-16,
+      "max_kinetic": 2.3852447794681098e-18,
+      "max_pressure": 5.692061405548898e-18,
+      "max_charge_formula": 1.7763568394002505e-15,
+      "max_dipole_formula": 9.159339953157541e-16
+    },
+    {
+      "case": "joint-r1.6-nve",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 7.806255641895632e-18,
+      "max_energy": 1.3877787807814457e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.6940658945086007e-20,
+      "max_charge_formula": 5.551115123125783e-17,
+      "max_dipole_formula": 1.734723475976807e-18
+    },
+    {
+      "case": "joint-r1.6-nvt",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 5.204170427930421e-18,
+      "max_energy": 1.3877787807814457e-17,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.0164395367051604e-20,
+      "max_charge_formula": 5.551115123125783e-17,
+      "max_dipole_formula": 1.734723475976807e-18
+    },
+    {
+      "case": "joint-r1.6-npt",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 4.440892098500626e-15,
+      "max_force": 4.336808689942018e-17,
+      "max_energy": 2.0816681711721685e-17,
+      "max_kinetic": 1.734723475976807e-18,
+      "max_pressure": 5.590417451878382e-20,
+      "max_charge_formula": 1.1102230246251565e-16,
+      "max_dipole_formula": 1.951563910473908e-17
+    },
+    {
+      "case": "joint-r2.9-nve",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 1.111307226797642e-18,
+      "max_energy": 6.938893903907228e-18,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 3.254128529783611e-21,
+      "max_charge_formula": 2.7755575615628914e-17,
+      "max_dipole_formula": 4.1504614415460717e-20
+    },
+    {
+      "case": "joint-r2.9-nvt",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 0.0,
+      "max_force": 1.111307226797642e-18,
+      "max_energy": 6.938893903907228e-18,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 3.3600076481903984e-21,
+      "max_charge_formula": 2.7755575615628914e-17,
+      "max_dipole_formula": 7.538593230563273e-20
+    },
+    {
+      "case": "joint-r2.9-npt",
+      "frames": 11,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": false,
+      "max_position": 3.552713678800501e-15,
+      "max_force": 4.1470733097570545e-18,
+      "max_energy": 6.938893903907228e-18,
+      "max_kinetic": 1.5178830414797062e-18,
+      "max_pressure": 1.170956875130066e-20,
+      "max_charge_formula": 5.551115123125783e-17,
+      "max_dipole_formula": 2.778268066994105e-19
+    },
+    {
+      "case": "fixed-r2.99-nve-crossing",
+      "frames": 41,
+      "native_atomic_energy_offset": 0.0,
+      "exact_restart": true,
+      "cutoff_crossing": true,
+      "max_position": 0.0,
+      "max_force": 4.472333961502706e-18,
+      "max_energy": 3.1154930591197234e-20,
+      "max_kinetic": 1.3877787807814457e-17,
+      "max_pressure": 2.710505431213761e-20,
+      "max_charge_formula": 0.0,
+      "max_dipole_formula": 1.04092408283673e-20
+    },
+    {
+      "case": "joint-r2.99-nve-crossing",
+      "frames": 41,
+      "native_atomic_energy_offset": -0.045,
+      "exact_restart": true,
+      "cutoff_crossing": true,
+      "max_position": 0.0,
+      "max_force": 5.624298769768554e-19,
+      "max_energy": 1.3877787807814457e-17,
+      "max_kinetic": 1.3877787807814457e-17,
+      "max_pressure": 2.710505431213761e-20,
+      "max_charge_formula": 2.7755575615628914e-17,
+      "max_dipole_formula": 3.050642099095566e-21
+    }
+  ],
+  "energy_refinement": [
+    {
+      "case": "fixed-nve",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "energy_drift": [
+        2.469456930609404e-12,
+        6.173533906306261e-13,
+        1.5431579625246883e-13
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "fixed-nvt",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "energy_drift": [
+        8.512311009522405e-07,
+        2.1280042545625266e-07,
+        5.319964720661152e-08
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "fixed-npt",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "energy_drift": [
+        7.280178522250935e-07,
+        1.8200287499325896e-07,
+        4.550061682984108e-08
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "joint-nve",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "energy_drift": [
+        3.186652330899875e-13,
+        7.966717563423487e-14,
+        1.992850329202156e-14
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "joint-nvt",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "energy_drift": [
+        8.512116184255375e-07,
+        2.1279555499631453e-07,
+        5.319842942379249e-08
+      ],
+      "exact_restart": true
+    },
+    {
+      "case": "joint-npt",
+      "timesteps": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.08,
+      "energy_drift": [
+        7.220110218586484e-07,
+        1.805011885513963e-07,
+        4.512519791166625e-08
+      ],
+      "exact_restart": true
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, DIPOLE, LEPTON, serial",
+  "conventions": "Independent complete source shifted-force dipole quadratics with explicit self energies; typed cutoffs/scales, molecular weights and single-original-type primitive images are present. Source Lepton dynamics use the exact relaxed isotropic dimer function. The joint atomic asymptotic constant -chi^2/eta is recorded and removed only for the source pair-energy comparison. Both fixed and joint dipoles cross the cutoff continuously in dedicated NVE controls. Raw field-pressure transpose differences follow the common induction reference conventions."
+}
