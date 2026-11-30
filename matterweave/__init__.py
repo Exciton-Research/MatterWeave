@@ -499,6 +499,7 @@ from .csld import CSLDTemperature,CSLDResponse
 __all__ += ['CSLDTemperature','CSLDResponse']
 from .fast_forward_langevin import FastForwardLangevinIntegrator,fast_forward_heat
 __all__ += ['FastForwardLangevinIntegrator','fast_forward_heat']
+from .baoab import BAOABIntegrator,baoab_heat
 from .generalized_langevin import GeneralizedLangevinIntegrator,gle_heat,gle_auxiliary
 from .gle_matrices import read_gle_matrix
-__all__ += ['GeneralizedLangevinIntegrator','gle_heat','gle_auxiliary','read_gle_matrix']
+__all__ += ['BAOABIntegrator','baoab_heat','GeneralizedLangevinIntegrator','gle_heat','gle_auxiliary','read_gle_matrix']

@@ -8,6 +8,9 @@ class RegisteredIntegrator(CustomIntegrator):
 
 
 def builtin_from_spec(spec):
+    if isinstance(spec,dict) and spec.get('style')=='baoab':
+        from .baoab import baoab_from_spec
+        return baoab_from_spec(spec)
     if isinstance(spec,dict) and spec.get('style')=='gle':
         from .generalized_langevin import gle_from_spec
         return gle_from_spec(spec)
@@ -19,6 +22,9 @@ def builtin_from_spec(spec):
 
 
 def builtin_from_phase(name,state):
+    if name=='matterweave.baoab-v1':
+        from .baoab import baoab_from_phase
+        return baoab_from_phase(name,state)
     if name=='matterweave.gle-v1':
         from .generalized_langevin import gle_from_phase
         return gle_from_phase(name,state)
