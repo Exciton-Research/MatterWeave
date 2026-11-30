@@ -2,6 +2,8 @@
 
 Audit date: 2026-11-30. Production implementations were not changed.
 
+Follow-up: all six findings are addressed. The [completed fix verification](../audit-fixes/README.md) records the corrected implementation and full validation matrix.
+
 The audit found two numerical correctness defects and four consolidation gaps. The source remains byte-identical to all 307 modules in the previously tested wheel. Passing normal-scale tests did not expose the new adversarial cases.
 
 ## Checks and boundaries
@@ -98,3 +100,9 @@ The audit command records known defects without changing implementations; an exi
 ## Follow-up order
 
 Correct MBAR convergence and dimensional virial handling first. Then repair the Python support-floor and source-distribution checks, add automatic package validation, optimize the measured kernels and simplify onboarding. No new physics family is needed to address these findings.
+
+## Fix verification
+
+This directory preserves the original audit and its failure evidence. The
+[follow-up record](../audit-fixes/README.md) describes the fixes and their
+validation; original numbers above are historical audit results.

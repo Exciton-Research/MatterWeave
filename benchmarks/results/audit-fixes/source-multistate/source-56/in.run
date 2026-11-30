@@ -1,0 +1,17 @@
+units lj
+atom_style full
+boundary p p p
+atom_modify sort 0 0
+read_data system.data
+pair_style lj/cut/soft 2 .5 3.5
+pair_coeff * * .2 1.1 .3
+neighbor .1 nsq
+compute target all mbar 2 pair lj/cut/soft lambda * * 0 1 3
+fix motion all nve
+timestep .002
+thermo_style custom step pe c_target[1] c_target[2] c_target[3]
+thermo_modify norm no format float %.17g
+thermo 1
+dump owners all custom 1 owners.dump id xu yu zu vx vy vz fx fy fz
+dump_modify owners sort id format float %.17g
+run 4

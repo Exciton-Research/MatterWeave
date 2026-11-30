@@ -1,0 +1,74 @@
+LAMMPS (13 Nov 2026)
+Reading data file ...
+  triclinic box = (0 0 0) to (8 9 10) with tilt (0.6 -0.3 0.4)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  4 atoms
+  reading velocities ...
+  4 velocities
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     0 = max # of 1-2 neighbors
+     0 = max # of 1-3 neighbors
+     0 = max # of 1-4 neighbors
+     1 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_data CPU = 0.001 seconds
+Generated 0 of 6 mixed pair_coeff terms from geometric mixing rule
+MBAR settings ...
+  temperature = 0.700000
+  tail no
+  states = 5
+  pair morse/soft alpha 1-4 1-4 grid: 0.5 0.59375 0.875 1.34375 2
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 3.6
+  ghost atom cutoff = 3.6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair morse/soft, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton/tri
+      stencil: none
+      bin: none
+Setting up Verlet run ...
+  Unit style    : lj
+  Current step  : 0
+  Time step     : 0.002
+Per MPI rank memory allocation (min/avg/max) = 7.12 | 7.12 | 7.12 Mbytes
+   Step         PotEng      c_target[1]    c_target[2]    c_target[3]    c_target[4]    c_target[5]  
+         0  -0.0059268568522250018 -0.0068844678566157202 -0.0076640219023980721 -0.0087790441224995224 -0.0083680719094786186 -0.0065153400822934877
+         1  -0.0059269937778296065 -0.0068845748920395274 -0.0076641464864649206 -0.0087792072627380004 -0.008368269867512634 -0.0065155632834883112
+         2  -0.0059271307292102357 -0.0068846819495837286 -0.0076642710960808909 -0.0087793704352902985 -0.0083684678627280948 -0.006515786530099787
+         3  -0.0059272677063668799 -0.0068847890292478217 -0.0076643957312455451 -0.0087795336401562153 -0.0083686658951250114 -0.0065160098221292628
+         4  -0.0059274047092995261 -0.0068848961310312975 -0.0076645203919584485 -0.0087796968773355671 -0.0083688639647033769 -0.0065162331595780779
+Loop time of 8.7418e-05 on 1 procs for 4 steps with 4 atoms
+
+Performance: 7906838.409 tau/day, 45757.167 timesteps/s, 183.029 katom-step/s
+25.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 7.597e-06  | 7.597e-06  | 7.597e-06  |   0.0 |  8.69
+Bond    | 1.51e-07   | 1.51e-07   | 1.51e-07   |   0.0 |  0.17
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 1.857e-06  | 1.857e-06  | 1.857e-06  |   0.0 |  2.12
+Output  | 6.464e-05  | 6.464e-05  | 6.464e-05  |   0.0 | 73.94
+Modify  | 1.365e-06  | 1.365e-06  | 1.365e-06  |   0.0 |  1.56
+Other   |            | 1.181e-05  |            |       | 13.51
+
+Nlocal:              4 ave           4 max           4 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:             24 ave          24 max          24 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              5 ave           5 max           5 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 5
+Ave neighs/atom = 1.25
+Ave special neighs/atom = 0
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:00

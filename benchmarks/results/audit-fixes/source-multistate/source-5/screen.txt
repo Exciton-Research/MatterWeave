@@ -1,0 +1,74 @@
+LAMMPS (13 Nov 2026)
+Reading data file ...
+  orthogonal box = (0 0 0) to (8 9 10)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  4 atoms
+  reading velocities ...
+  4 velocities
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     0 = max # of 1-2 neighbors
+     0 = max # of 1-3 neighbors
+     0 = max # of 1-4 neighbors
+     1 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_data CPU = 0.001 seconds
+Generated 0 of 6 mixed pair_coeff terms from geometric mixing rule
+MBAR settings ...
+  temperature = 0.700000
+  tail no
+  states = 3
+  pair lj/cut/soft lambda 1-4 1-4 grid: 0 0.25 1
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 3.6
+  ghost atom cutoff = 3.6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/soft, perpetual
+      attributes: half, newton on
+      pair build: half/nsq/newton
+      stencil: none
+      bin: none
+Setting up Verlet run ...
+  Unit style    : lj
+  Current step  : 0
+  Time step     : 0.002
+Per MPI rank memory allocation (min/avg/max) = 7.12 | 7.12 | 7.12 Mbytes
+   Step         PotEng      c_target[1]    c_target[2]    c_target[3]  
+         0  -0.019133278535450257 0 -0.018920933936259054 -0.31041872233024381
+         1  -0.019134765141596261 0 -0.018922397266447316 -0.31044361769244949
+         2  -0.019136259794722235 0 -0.018923868521203743 -0.31046864739410679
+         3  -0.019137762498926229 0 -0.018925347704540758 -0.31049381150634364
+         4  -0.019139273258322344 0 -0.018926834820486491 -0.3105191101005681
+Loop time of 7.5012e-05 on 1 procs for 4 steps with 4 atoms
+
+Performance: 9214525.676 tau/day, 53324.801 timesteps/s, 213.299 katom-step/s
+40.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.956e-06  | 2.956e-06  | 2.956e-06  |   0.0 |  3.94
+Bond    | 1.34e-07   | 1.34e-07   | 1.34e-07   |   0.0 |  0.18
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 1.631e-06  | 1.631e-06  | 1.631e-06  |   0.0 |  2.17
+Output  | 5.6484e-05 | 5.6484e-05 | 5.6484e-05 |   0.0 | 75.30
+Modify  | 1.314e-06  | 1.314e-06  | 1.314e-06  |   0.0 |  1.75
+Other   |            | 1.249e-05  |            |       | 16.65
+
+Nlocal:              4 ave           4 max           4 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:             24 ave          24 max          24 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              5 ave           5 max           5 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 5
+Ave neighs/atom = 1.25
+Ave special neighs/atom = 0
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:00

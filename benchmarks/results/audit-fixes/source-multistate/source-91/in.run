@@ -1,0 +1,18 @@
+units lj
+atom_style full
+boundary p p p
+atom_modify sort 0 0
+read_data system.data
+pair_style coul/cut/soft 2 .5 3.5
+pair_coeff * * .3
+neighbor .1 nsq
+variable grid vector [-0.40000000000000002,-0.36250000000000004,-0.25,-0.062500000000000056,0.19999999999999996]
+compute target all mbar 2 atom charge 2 v_grid
+fix motion all nve
+timestep .002
+thermo_style custom step pe c_target[1] c_target[2] c_target[3] c_target[4] c_target[5]
+thermo_modify norm no format float %.17g
+thermo 1
+dump owners all custom 1 owners.dump id xu yu zu vx vy vz fx fy fz
+dump_modify owners sort id format float %.17g
+run 4
