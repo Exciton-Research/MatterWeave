@@ -11,6 +11,18 @@ from .pressure import _add_outer
 
 
 def _neighbors(state,cutoff,excluded_types=()):
+    graph=getattr(state,'_covalent_neighbors',None)
+    if graph is not None:
+        neighbors=[]
+        for i,entries in enumerate(graph):
+            rows=[]
+            for j,u,r in entries:
+                if state.types[i] in excluded_types or state.types[j] in excluded_types or r>=cutoff:
+                    continue
+                if not r:raise ValueError('covalent particles overlap')
+                rows.append((j,u,r))
+            neighbors.append(rows)
+        return neighbors
     neighbors = [[] for _ in state.ids]
     for i,j,d,squared in neighbor_pairs(state,cutoff):
         if state.types[i] in excluded_types or state.types[j] in excluded_types:
@@ -24,10 +36,26 @@ def _neighbors(state,cutoff,excluded_types=()):
     return neighbors
 
 
+def _centers(state,neighbors):
+    selected=getattr(state,'_covalent_centers',None)
+    return enumerate(neighbors) if selected is None else ((i,neighbors[i]) for i in selected)
+
+
+def _forces(state):
+    owners=getattr(state,'_covalent_owners',None)
+    if owners is None:return [[0.,0.,0.] for _ in state.ids]
+    primary=[[0.,0.,0.] for _ in state._covalent_centers]
+    return [primary[i] for i in owners]
+
+
 def _apply(forces,tally,i,j,vector,gradient):
-    for axis in range(3):
-        forces[i][axis] += gradient[axis]
-        forces[j][axis] -= gradient[axis]
+    # Image vertices retain distinct angular identities but share the
+    # force of their physical owner. A self-image edge has cell work and
+    # no translation force; avoid roundoff from adding then subtracting it.
+    if forces[i] is not forces[j]:
+        for axis in range(3):
+            forces[i][axis] += gradient[axis]
+            forces[j][axis] -= gradient[axis]
     if tally is not None:
         _add_outer(tally,vector,tuple(-g for g in gradient))
 
@@ -92,20 +120,23 @@ class StillingerWeber(_VirialPotential):
         if hasattr(self,"_labels") and any(t not in self._labels for t in state.types):
             raise ValueError("particle type has no covalent element mapping")
         neighbors = _neighbors(state,self.cutoff,getattr(self,'_excluded_types',()))
-        forces,energy = [[0.,0.,0.] for _ in state.ids],0.
-        for i,all_rows in enumerate(neighbors):
+        forces,energy = _forces(state),0.
+        images=getattr(state,'_covalent_centers',None) is not None
+        for i,all_rows in _centers(state,neighbors):
             rows = [(j,u,r) for j,u,r in all_rows
                     if r < self._parameters(state.types[i],state.types[j],state.types[j]).cutoff]
             for j,u,r in rows:
-                if j <= i:
+                if not images and j <= i:
                     continue
                 p = self._parameters(state.types[i],state.types[j],state.types[j])
                 rc = p.cutoff
                 shape = p.B*(p.sigma/r)**p.p-(p.sigma/r)**p.q
                 factor = p.A*p.epsilon*exp(p.sigma/(r-rc))
-                energy += factor*shape
+                value=factor*shape
                 derivative = factor*((-p.p*p.B*(p.sigma/r)**p.p+
                               p.q*(p.sigma/r)**p.q)/r-shape*p.sigma/(r-rc)**2)
+                if images:value*=.5;derivative*=.5
+                energy += value
                 _apply(forces,tally,i,j,u,tuple(derivative*x/r for x in u))
             for first,(j,u,r) in enumerate(rows):
                 ij = self._parameters(state.types[i],state.types[j],state.types[j])
@@ -176,8 +207,8 @@ class Tersoff(_VirialPotential):
         if hasattr(self,"_labels") and any(t not in self._labels for t in state.types):
             raise ValueError("particle type has no covalent element mapping")
         neighbors = _neighbors(state,self.cutoff-radial_shift,getattr(self,'_excluded_types',()))
-        forces,energy = [[0.,0.,0.] for _ in state.ids],0.
-        for i,rows in enumerate(neighbors):
+        forces,energy = _forces(state),0.
+        for i,rows in _centers(state,neighbors):
             for j,u,actual_r in rows:
                 r = actual_r+radial_shift
                 if r <= 0:
