@@ -366,7 +366,7 @@ def _parse(data):
            or entry['style'] not in STYLES for entry in entries):
         raise ValueError('expected parameters for a supported potential')
     special = None
-    pair_styles = {'nm','nm_split','coulomb_exclusions','gromacs_lj','gromacs_coulomb','relres_lj','relres_pairs','slater_ewald','slater_coulomb','momb','mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+    pair_styles = {'snap','nm','nm_split','coulomb_exclusions','gromacs_lj','gromacs_coulomb','relres_lj','relres_pairs','slater_ewald','slater_coulomb','momb','mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
@@ -410,7 +410,8 @@ def _parse(data):
             params=potential_spec(InitialLengthBonds.from_state(state,**arguments))
         for field, value in params.items():
             if name=='eim' and field=='pairs':continue
-            if name in ('e3b','bond_valence','bond_valence_vector') and field=='images':continue
+            if name=='snap' and field in ('coefficients','elements','inner_parameters'):continue
+            if name in ('e3b','bond_valence','bond_valence_vector','snap') and field=='images':continue
             if name in ('expression_bonds','expression_angles','expression_dihedrals') and field in ('coefficients','auto_offset'):
                 continue
             if ((name in ('comb','comb3') and field in ('coulomb_mode','reduced_elements')) or

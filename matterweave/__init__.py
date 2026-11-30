@@ -74,6 +74,7 @@ from .e3b import E3B
 from .vashishta import Vashishta
 from .edip import EDIP
 from .eim import EIM,EmbeddedIon
+from .snap import SNAP
 from .bond_valence import BondValence,BondValenceVector
 from .relres import RelResLennardJones,RelResPairs
 from .slater_ewald import SlaterEwald
@@ -302,3 +303,5 @@ __all__ += ['cluster_ids','fragment_ids','aggregate_ids']
 
 from .hexatic import HexaticOrder,hexatic_order
 __all__ += ['HexaticOrder','hexatic_order']
+
+__all__ += ['SNAP']

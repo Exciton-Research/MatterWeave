@@ -121,6 +121,7 @@ from .e3b import E3B
 from .vashishta import Vashishta
 from .edip import EDIP
 from .eim import EIM
+from .snap import SNAP
 from .bond_valence import BondValence,BondValenceVector
 from .relres import RelResLennardJones,RelResPairs
 from .slater_ewald import SlaterEwald
@@ -133,7 +134,7 @@ from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, Lennar
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
 
 
-STYLES = {
+STYLES = {'snap': SNAP,
     'reaxff': ReaxFF,
     'rebo': REBO,'airebo': AIREBO,'airebo_morse': AIREBOMorse,'airebo_bc': AIREBOBC,
     'dipole_cut': DipoleCut,'dipole_field': DipoleField,
@@ -323,6 +324,12 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
+    if style=='snap' and 'file' in params:
+        filename=params.pop('file');parameter_file=params.pop('parameter_file',None)
+        if not isinstance(filename,str) or not filename or not isinstance(parameter_file,str) or not parameter_file:raise ValueError('SNAP requires local coefficient and parameter files')
+        directory=Path(base_directory or Path.cwd())
+        return SNAP.from_files(directory/filename,directory/parameter_file,**params)
+
     if style=='e3b' and 'preset' in params:
         return E3B.from_preset(**params)
     if style in ('tabulated_bonds','tabulated_angles','tabulated_dihedrals','bend_weighted_dihedrals') and 'files' in params:
