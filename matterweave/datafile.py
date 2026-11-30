@@ -175,7 +175,7 @@ class LammpsData:
                 if len(values)<5 or values[1]!=int(values[1]) or values[1]<1 or len(values)!=2+3*int(values[1]):
                     raise ValueError('Gaussian angles require temperature, positive count and amplitude/width/center triples')
                 result.append((label,values[0],tuple((a,w,center*pi/180) for a,w,center in zip(values[2::3],values[3::3],values[4::3]))))
-            elif style in ('cosine/squared','cosine/delta') and kind == 'Angles' and len(values) == 2:
+            elif style in ('cosine/squared','cosine/delta','dipole') and kind == 'Angles' and len(values) == 2:
                 result.append((label,values[0],values[1]*pi/180))
             elif style == 'fourier' and kind == 'Angles' and len(values) == 4:
                 result.append((label,*values))

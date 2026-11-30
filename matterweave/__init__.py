@@ -51,6 +51,7 @@ from .bending_polynomials import QuarticAngles,MM3Angles,SimpleFourierAngles
 from .cross_angles import CrossAngles
 from .spica import SPICAAngles,SPICAPairs
 from .bonded_tables import TabulatedBonds,TabulatedAngles,read_bonded_table
+from .dipole_angles import DipoleAngles
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
@@ -180,6 +181,7 @@ __all__ += ['QuarticAngles','MM3Angles','SimpleFourierAngles']
 __all__ += ['CrossAngles']
 __all__ += ['SPICAAngles','SPICAPairs']
 __all__ += ['TabulatedBonds','TabulatedAngles','read_bonded_table']
+__all__ += ['DipoleAngles']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']

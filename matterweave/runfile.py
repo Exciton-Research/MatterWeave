@@ -124,7 +124,7 @@ def _resolve_system(data,directory):
                'meltable_wormlike_angles':'Angles',
                'quartic_angles':'Angles','mm3_angles':'Angles','simple_fourier_angles':'Angles',
                'cross_angles':'Angles',
-               'spica_angles':'Angles','tabulated_angles':'Angles','tabulated_bonds':'Bonds',
+               'spica_angles':'Angles','tabulated_angles':'Angles','tabulated_bonds':'Bonds','dipole_angles':'Angles',
                'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
                'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
@@ -216,7 +216,7 @@ def _resolve_system(data,directory):
             field = 'waters' if style=='tip4p_charges' else 'crossterms' if kind=='CMAP' else kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
-            angle_styles = {'tabulated_angles':'table','spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
+            angle_styles = {'dipole_angles':'dipole','tabulated_angles':'table','spica_angles':'spica','cross_angles':'cross','quartic_angles':'quartic','mm3_angles':'mm3','simple_fourier_angles':'fourier/simple',
                             'meltable_wormlike_angles':'mwlc','gaussian_angles':'gaussian','cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
                             'fourier_angles':'fourier','cosine_periodic_angles':'cosine/periodic',
                             'cosine_shift_angles':'cosine/shift','cosine_shift_exp_angles':'cosine/shift/exp',
