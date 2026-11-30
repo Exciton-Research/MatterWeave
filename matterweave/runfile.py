@@ -409,6 +409,7 @@ def _parse(data):
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(InitialLengthBonds.from_state(state,**arguments))
         for field, value in params.items():
+            if name=='eim' and field=='pairs':continue
             if name in ('e3b','bond_valence','bond_valence_vector') and field=='images':continue
             if name in ('expression_bonds','expression_angles','expression_dihedrals') and field in ('coefficients','auto_offset'):
                 continue

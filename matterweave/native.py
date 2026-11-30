@@ -119,6 +119,7 @@ from .coulomb_exclusions import CoulombExclusions
 from .e3b import E3B
 from .vashishta import Vashishta
 from .edip import EDIP
+from .eim import EIM
 from .bond_valence import BondValence,BondValenceVector
 from .relres import RelResLennardJones,RelResPairs
 from .slater_ewald import SlaterEwald
@@ -244,6 +245,7 @@ STYLES = {
     'e3b': E3B,
     'vashishta': Vashishta,
     'edip': EDIP,
+    'eim': EIM,
     'bond_valence': BondValence,'bond_valence_vector': BondValenceVector,
     'gromacs_lj': GromacsLennardJones,'gromacs_coulomb': GromacsCoulomb,
     'relres_lj': RelResLennardJones,'relres_pairs': RelResPairs,
@@ -403,6 +405,7 @@ def potential_from_spec(spec, *, base_directory=None):
         mapping = params.pop('type_elements', ())
         if style=='vashishta':return Vashishta.from_file(path,type_elements=mapping,**params)
         if style=='edip':return EDIP.from_file(path,type_elements=mapping,**params)
+        if style=='eim':return EIM.from_file(path,type_elements=mapping,**params)
         if style in ('comb','comb3'):
             if style=='comb3' and 'library_file' in params:
                 library=params['library_file']
