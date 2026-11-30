@@ -443,3 +443,6 @@ __all__ += ["TorqueOverride","TorqueOverrideResponse"]
 
 from .force_override import ForceOverride,ForceOverrideResponse
 __all__ += ["ForceOverride","ForceOverrideResponse"]
+
+from .average_force import AverageForce,AverageForceResponse
+__all__ += ["AverageForce","AverageForceResponse"]
