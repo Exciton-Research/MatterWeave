@@ -407,3 +407,6 @@ __all__ += ["RotationKinetics","rotation_kinetics"]
 __all__ += ["FiniteKinetics","finite_kinetics"]
 __all__ += ["assign_velocities","set_velocities","ramp_velocities"]
 __all__ += ["displace_particles","translate_particles","displace_ramp","displace_random","rotate_particles"]
+
+from .thermal_swap import ThermalSwap,thermal_swap
+__all__ += ["ThermalSwap","thermal_swap"]
