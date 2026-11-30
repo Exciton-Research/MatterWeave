@@ -589,3 +589,6 @@ __all__ += ["MBARSample","MBARData","MBARWriter","iter_mbar","read_mbar","write_
 
 from .softcore_ewald_real import SoftCoreEwaldReal
 __all__ += ["SoftCoreEwaldReal"]
+
+from .softcore_charmm import SoftCoreCharmmLennardJones
+__all__ += ["SoftCoreCharmmLennardJones"]
