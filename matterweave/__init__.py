@@ -305,3 +305,6 @@ from .hexatic import HexaticOrder,hexatic_order
 __all__ += ['HexaticOrder','hexatic_order']
 
 __all__ += ['SNAP']
+
+from .ackland import AcklandAnalysis,ackland_analysis
+__all__ += ["AcklandAnalysis","ackland_analysis"]
