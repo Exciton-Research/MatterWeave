@@ -374,6 +374,8 @@ from .reductions import ValueReduction,ParticleReduction,reduce_values,particle_
 __all__ += ["ValueReduction","ParticleReduction","reduce_values","particle_reduce"]
 from .spatial_chunks import SpatialChunks,spatial_chunks
 __all__ += ["SpatialChunks","spatial_chunks"]
+from .spherical_chunks import SphericalChunks,spherical_chunks
+__all__ += ["SphericalChunks","spherical_chunks"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
