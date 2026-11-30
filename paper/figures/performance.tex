@@ -1,0 +1,35 @@
+\begin{tikzpicture}
+\begin{axis}[
+  name=left,width=.47\textwidth,height=5.4cm,
+  title={LJ 12--6},xlabel={Particles},ylabel={Steps per second},
+  xmode=log,ymode=log,log basis x=2,
+  xtick={64,216,512},xticklabels={64,216,512},
+  ymin=.07,ymax=20000,grid=major,
+  legend style={font=\scriptsize,at={(.5,1.18)},anchor=south,legend columns=3},
+  tick label style={font=\scriptsize},label style={font=\small}]
+\addplot+[blue,mark=square*,dashed,error bars/.cd,y dir=both,y explicit]
+  table[x=particles,y=before,y error minus=before_minus,y error plus=before_plus,col sep=comma]{generated/lj-throughput.csv};
+\addlegendentry{Before}
+\addplot+[orange!85!black,mark=*,error bars/.cd,y dir=both,y explicit]
+  table[x=particles,y=corrected,y error minus=corrected_minus,y error plus=corrected_plus,col sep=comma]{generated/lj-throughput.csv};
+\addlegendentry{Corrected}
+\addplot+[gray,mark=triangle*,dotted,error bars/.cd,y dir=both,y explicit]
+  table[x=particles,y=ordinary,y error minus=ordinary_minus,y error plus=ordinary_plus,col sep=comma]{generated/lj-throughput.csv};
+\addlegendentry{Ordinary}
+\end{axis}
+\begin{axis}[
+  at={(left.east)},anchor=west,xshift=1.1cm,
+  width=.47\textwidth,height=5.4cm,
+  title={CHARMM-switched LJ},xlabel={Particles},
+  xmode=log,ymode=log,log basis x=2,
+  xtick={64,216,512},xticklabels={64,216,512},
+  ymin=.07,ymax=20000,grid=major,
+  tick label style={font=\scriptsize},label style={font=\small}]
+\addplot+[blue,mark=square*,dashed,error bars/.cd,y dir=both,y explicit]
+  table[x=particles,y=before,y error minus=before_minus,y error plus=before_plus,col sep=comma]{generated/charmm-throughput.csv};
+\addplot+[orange!85!black,mark=*,error bars/.cd,y dir=both,y explicit]
+  table[x=particles,y=corrected,y error minus=corrected_minus,y error plus=corrected_plus,col sep=comma]{generated/charmm-throughput.csv};
+\addplot+[gray,mark=triangle*,dotted,error bars/.cd,y dir=both,y explicit]
+  table[x=particles,y=ordinary,y error minus=ordinary_minus,y error plus=ordinary_plus,col sep=comma]{generated/charmm-throughput.csv};
+\end{axis}
+\end{tikzpicture}

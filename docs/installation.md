@@ -88,6 +88,11 @@ benchmark records and external LAMMPS executables, data and potential files
 remain checkout resources; external comparisons require those separately.
 The runtime wheel contains the engine and command, without development files.
 
+The research manuscript is included with its LaTeX source, bibliography,
+generated tables and plot data, and compiled PDFs. Rebuilding its data from
+the full benchmark records requires the checkout; compiling its included
+LaTeX does not. See the [manuscript instructions](../paper/README.md).
+
 Package CI is configured for Python 3.10 and 3.14, with and without arrays.
 The Python 3.10 array job pins NumPy 1.24.4 to exercise the supported minimum
 minor series. Each job tests the checkout, builds distributions, and tests

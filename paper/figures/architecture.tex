@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=stealth,box/.style={draw,rounded corners,align=center,font=\small,minimum height=1.2cm,text width=4cm}]
+\node[box] (input) at (0,0) {Python state or JSON\\Explicit models\\and controls};
+\node[box] (engine) at (5,0) {Reference or NumPy\\dynamics\\Model-specific execution};
+\node[box] (frames) at (10,0) {Completed frames\\Forces, energy\\and pressure};
+\node[box] (phase) at (5,-2.3) {Checkpoint phase\\Models, baths, clocks\\and memory};
+\draw[->] (input) -- (engine);
+\draw[->] (engine) -- (frames);
+\draw[->] (frames.south) |- (phase.east);
+\draw[->] (phase.north) -- node[right,font=\scriptsize]{resume} (engine.south);
+\end{tikzpicture}

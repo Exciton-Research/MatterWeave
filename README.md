@@ -10,7 +10,8 @@ reference calculations for comparable models. Supported combinations, bounds
 and intentional differences are documented in [native coverage](docs/native-coverage.md).
 
 Start with the [user guide](docs/user-guide.md) or browse the
-[documentation index](docs/README.md).
+[documentation index](docs/README.md). A [research manuscript](paper/README.md)
+describes the implementation and its recorded validation evidence.
 
 ## Installation choices
 
