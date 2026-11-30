@@ -19,6 +19,8 @@ not fetched. The complete runnable examples are explicitly listed in
 executed. Install the arrays extra to include checkpoint and NumPy CLI examples.
 LAMMPS implementation links identify the exact source revision used for
 the reference comparisons and work in a standalone MatterWeave checkout.
+Source archives include the curated reports and audit evidence referenced
+by these guides; large generated per-case runs remain reproducible local output.
 
 The portable package driver is also usable locally in a disposable Python
 environment:

@@ -52,13 +52,13 @@ def dependencies(arrays):
     print(json.dumps(dict(python=sys.version,arrays=present)),flush=True)
 
 
-def archive_fixtures(archive,destination):
+def archive_fixtures(archive,destination,*,all_files=False):
     """Copy regular test/example members without relying on platform tar tools."""
     destination=Path(destination).resolve();count=0
     with tarfile.open(archive,'r:gz') as source:
         for member in source.getmembers():
             parts=PurePosixPath(member.name).parts
-            if len(parts)<2 or parts[1] not in ('tests','examples'):continue
+            if len(parts)<2 or (not all_files and parts[1] not in ('tests','examples')):continue
             if '..' in parts or PurePosixPath(member.name).is_absolute():
                 raise ValueError('archive fixture path escapes its source root')
             target=destination.joinpath(*parts[1:])
@@ -115,6 +115,9 @@ def main():
     elif args.command=='build':
         run(['-m','pip','install','build'])
         run(['-m','build','--outdir',args.dist])
+        with tempfile.TemporaryDirectory(prefix='matterweave-archive-docs-') as temporary:
+            archive_fixtures(next(args.dist.glob('*.tar.gz')),temporary,all_files=True)
+            run([Path(temporary)/'devtools/check_docs.py','--links-only'],cwd=temporary,log=args.logs/'archive-docs.log')
     else:installed(args.dist,args.logs)
 
 

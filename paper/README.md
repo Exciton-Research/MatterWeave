@@ -47,10 +47,11 @@ simulations or refresh the evidence.
 
 ## Rebuild
 
-A source archive includes the generated tables, plot data and compiled PDF,
-so it can compile the LaTeX directly. Regenerating the numbers requires a
-checkout containing the saved audit records, which are excluded from the
-source archive. In that checkout, use the standard library:
+A source archive includes selected benchmark reports, the frozen audit evidence,
+the generated tables, plot data and compiled PDF,
+so it can compile the LaTeX directly. Regenerating the historical audit
+tables with runtime verification requires a Git checkout containing the
+recorded original commit. In that checkout, use the standard library:
 
 ```sh
 python3 paper/generate_results.py --historical-snapshot
