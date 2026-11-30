@@ -1,0 +1,3076 @@
+{
+  "python": "3.14.4",
+  "additive_controls": [
+    {
+      "case": "00-TypedBonds-nve",
+      "frames": 9,
+      "model": {
+        "style": "typed_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            1.0
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.347239723679382e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.391589289766244e-16
+    },
+    {
+      "case": "00-TypedBonds-nvt",
+      "frames": 9,
+      "model": {
+        "style": "typed_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            1.0
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.513058983325025e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.709137589765545e-16
+    },
+    {
+      "case": "00-TypedBonds-npt",
+      "frames": 9,
+      "model": {
+        "style": "typed_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            1.0
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.046938779043484e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.077841188574824e-16
+    },
+    {
+      "case": "00-TypedBonds-langevin",
+      "frames": 9,
+      "model": {
+        "style": "typed_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            1.0
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.343566248898451e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.372564929770912e-16
+    },
+    {
+      "case": "01-TypedAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "typed_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.523895836127365e-16
+    },
+    {
+      "case": "01-TypedAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "typed_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.251347417490395e-16
+    },
+    {
+      "case": "01-TypedAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "typed_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.061318321375984e-16
+    },
+    {
+      "case": "01-TypedAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "typed_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.134582552910344e-16
+    },
+    {
+      "case": "02-TypedDihedrals-nve",
+      "frames": 9,
+      "model": {
+        "style": "typed_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            [
+              [
+                0.2,
+                2,
+                0.3
+              ]
+            ]
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.744141343072429e-16
+    },
+    {
+      "case": "02-TypedDihedrals-nvt",
+      "frames": 9,
+      "model": {
+        "style": "typed_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            [
+              [
+                0.2,
+                2,
+                0.3
+              ]
+            ]
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.914608096508402e-16
+    },
+    {
+      "case": "02-TypedDihedrals-npt",
+      "frames": 9,
+      "model": {
+        "style": "typed_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            [
+              [
+                0.2,
+                2,
+                0.3
+              ]
+            ]
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.961296552561059e-16
+    },
+    {
+      "case": "02-TypedDihedrals-langevin",
+      "frames": 9,
+      "model": {
+        "style": "typed_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            [
+              [
+                0.2,
+                2,
+                0.3
+              ]
+            ]
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.015517877116898e-16
+    },
+    {
+      "case": "03-UreyBradleyAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "urey_bradley_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1,
+            0.2,
+            1.4
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.012619651636243e-16
+    },
+    {
+      "case": "03-UreyBradleyAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "urey_bradley_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1,
+            0.2,
+            1.4
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.163336342344337e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.430756093247282e-16
+    },
+    {
+      "case": "03-UreyBradleyAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "urey_bradley_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1,
+            0.2,
+            1.4
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.732529894166618e-16
+    },
+    {
+      "case": "03-UreyBradleyAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "urey_bradley_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1,
+            0.2,
+            1.4
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.864436962241484e-16
+    },
+    {
+      "case": "04-UreyBradleyAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "urey_bradley_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.0,
+            1.1,
+            0.2,
+            1.4
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.9991884546948806e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.74734312761305e-16
+    },
+    {
+      "case": "04-UreyBradleyAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "urey_bradley_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.0,
+            1.1,
+            0.2,
+            1.4
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.013079795029851e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.291978215169138e-16
+    },
+    {
+      "case": "04-UreyBradleyAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "urey_bradley_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.0,
+            1.1,
+            0.2,
+            1.4
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.022566564039099e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.244273319579776e-16
+    },
+    {
+      "case": "04-UreyBradleyAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "urey_bradley_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.0,
+            1.1,
+            0.2,
+            1.4
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 3.924811864397526e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.953707137353661e-16
+    },
+    {
+      "case": "05-TypedImpropers-nve",
+      "frames": 9,
+      "model": {
+        "style": "typed_impropers",
+        "impropers": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            0.3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.5102810375396984e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.348420138847829e-16
+    },
+    {
+      "case": "05-TypedImpropers-nvt",
+      "frames": 9,
+      "model": {
+        "style": "typed_impropers",
+        "impropers": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            0.3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.5102810375396984e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.272195643924414e-16
+    },
+    {
+      "case": "05-TypedImpropers-npt",
+      "frames": 9,
+      "model": {
+        "style": "typed_impropers",
+        "impropers": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            0.3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.954700911504039e-16
+    },
+    {
+      "case": "05-TypedImpropers-langevin",
+      "frames": 9,
+      "model": {
+        "style": "typed_impropers",
+        "impropers": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            0.3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.5102810375396984e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.833664255267736e-16
+    },
+    {
+      "case": "06-CosineSquaredAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "cosine_squared_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.12722320939975e-16
+    },
+    {
+      "case": "06-CosineSquaredAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_squared_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.163336342344337e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.401788939252231e-16
+    },
+    {
+      "case": "06-CosineSquaredAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_squared_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.701637229779208e-16
+    },
+    {
+      "case": "06-CosineSquaredAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "cosine_squared_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.721030049106595e-16
+    },
+    {
+      "case": "07-CosineDeltaAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "cosine_delta_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.950084581941503e-16
+    },
+    {
+      "case": "07-CosineDeltaAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_delta_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.662260040862401e-16
+    },
+    {
+      "case": "07-CosineDeltaAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_delta_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.992840059516809e-16
+    },
+    {
+      "case": "07-CosineDeltaAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "cosine_delta_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.815249758994427e-16
+    },
+    {
+      "case": "08-FourierAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "fourier_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.2,
+            0.3,
+            0.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.982349556465065e-16
+    },
+    {
+      "case": "08-FourierAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "fourier_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.2,
+            0.3,
+            0.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.718272956863282e-16
+    },
+    {
+      "case": "08-FourierAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "fourier_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.2,
+            0.3,
+            0.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.887741584222541e-16
+    },
+    {
+      "case": "08-FourierAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "fourier_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.2,
+            0.3,
+            0.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.733417905960189e-16
+    },
+    {
+      "case": "09-ExpandedFENEBonds-nve",
+      "frames": 9,
+      "model": {
+        "style": "expanded_fene_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            2.4,
+            0.2,
+            0.9,
+            0.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 2.220446049250313e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.232465094108454e-16
+    },
+    {
+      "case": "09-ExpandedFENEBonds-nvt",
+      "frames": 9,
+      "model": {
+        "style": "expanded_fene_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            2.4,
+            0.2,
+            0.9,
+            0.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 2.220446049250313e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.845910101753767e-16
+    },
+    {
+      "case": "09-ExpandedFENEBonds-npt",
+      "frames": 9,
+      "model": {
+        "style": "expanded_fene_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            2.4,
+            0.2,
+            0.9,
+            0.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 2.220446049250313e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.701310493118478e-16
+    },
+    {
+      "case": "09-ExpandedFENEBonds-langevin",
+      "frames": 9,
+      "model": {
+        "style": "expanded_fene_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            2.4,
+            0.2,
+            0.9,
+            0.1
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 2.220446049250313e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.366622650047198e-16
+    },
+    {
+      "case": "10-CharmmDihedrals-nve",
+      "frames": 9,
+      "model": {
+        "style": "charmm_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            2,
+            0.3,
+            0.5
+          ]
+        ],
+        "pair_coefficients": [
+          [
+            1,
+            1,
+            0.2,
+            1.0,
+            0.1,
+            0.9
+          ]
+        ],
+        "mix": "arithmetic",
+        "dielectric": 1.0
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.326672684688674e-16
+    },
+    {
+      "case": "10-CharmmDihedrals-nvt",
+      "frames": 9,
+      "model": {
+        "style": "charmm_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            2,
+            0.3,
+            0.5
+          ]
+        ],
+        "pair_coefficients": [
+          [
+            1,
+            1,
+            0.2,
+            1.0,
+            0.1,
+            0.9
+          ]
+        ],
+        "mix": "arithmetic",
+        "dielectric": 1.0
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.049116928532385e-16
+    },
+    {
+      "case": "10-CharmmDihedrals-npt",
+      "frames": 9,
+      "model": {
+        "style": "charmm_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            2,
+            0.3,
+            0.5
+          ]
+        ],
+        "pair_coefficients": [
+          [
+            1,
+            1,
+            0.2,
+            1.0,
+            0.1,
+            0.9
+          ]
+        ],
+        "mix": "arithmetic",
+        "dielectric": 1.0
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.465450562766819e-16
+    },
+    {
+      "case": "10-CharmmDihedrals-langevin",
+      "frames": 9,
+      "model": {
+        "style": "charmm_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            2,
+            0.3,
+            0.5
+          ]
+        ],
+        "pair_coefficients": [
+          [
+            1,
+            1,
+            0.2,
+            1.0,
+            0.1,
+            0.9
+          ]
+        ],
+        "mix": "arithmetic",
+        "dielectric": 1.0
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.800116025829084e-16
+    },
+    {
+      "case": "11-CharmmForceSwitchDihedrals-nve",
+      "frames": 9,
+      "model": {
+        "style": "charmm_force_switch_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            2,
+            0.3,
+            0.5
+          ]
+        ],
+        "pair_coefficients": [
+          [
+            1,
+            1,
+            0.2,
+            1.0,
+            0.1,
+            0.9
+          ]
+        ],
+        "mix": "arithmetic",
+        "dielectric": 1.0,
+        "inner": 8.0,
+        "cutoff": 10.0,
+        "coulomb_cutoff": null
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.326672684688674e-16
+    },
+    {
+      "case": "11-CharmmForceSwitchDihedrals-nvt",
+      "frames": 9,
+      "model": {
+        "style": "charmm_force_switch_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            2,
+            0.3,
+            0.5
+          ]
+        ],
+        "pair_coefficients": [
+          [
+            1,
+            1,
+            0.2,
+            1.0,
+            0.1,
+            0.9
+          ]
+        ],
+        "mix": "arithmetic",
+        "dielectric": 1.0,
+        "inner": 8.0,
+        "cutoff": 10.0,
+        "coulomb_cutoff": null
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.049116928532385e-16
+    },
+    {
+      "case": "11-CharmmForceSwitchDihedrals-npt",
+      "frames": 9,
+      "model": {
+        "style": "charmm_force_switch_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            2,
+            0.3,
+            0.5
+          ]
+        ],
+        "pair_coefficients": [
+          [
+            1,
+            1,
+            0.2,
+            1.0,
+            0.1,
+            0.9
+          ]
+        ],
+        "mix": "arithmetic",
+        "dielectric": 1.0,
+        "inner": 8.0,
+        "cutoff": 10.0,
+        "coulomb_cutoff": null
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.465450562766819e-16
+    },
+    {
+      "case": "11-CharmmForceSwitchDihedrals-langevin",
+      "frames": 9,
+      "model": {
+        "style": "charmm_force_switch_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            2,
+            0.3,
+            0.5
+          ]
+        ],
+        "pair_coefficients": [
+          [
+            1,
+            1,
+            0.2,
+            1.0,
+            0.1,
+            0.9
+          ]
+        ],
+        "mix": "arithmetic",
+        "dielectric": 1.0,
+        "inner": 8.0,
+        "cutoff": 10.0,
+        "coulomb_cutoff": null
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.800116025829084e-16
+    },
+    {
+      "case": "12-GeneralizedFENEBonds-nve",
+      "frames": 9,
+      "model": {
+        "style": "fene_nm_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            2.4,
+            0.2,
+            1.15,
+            14.2,
+            6.3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 8.881784197001252e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 1.7763568394002505e-15
+    },
+    {
+      "case": "12-GeneralizedFENEBonds-nvt",
+      "frames": 9,
+      "model": {
+        "style": "fene_nm_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            2.4,
+            0.2,
+            1.15,
+            14.2,
+            6.3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 8.881784197001252e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 1.7763568394002505e-15
+    },
+    {
+      "case": "12-GeneralizedFENEBonds-npt",
+      "frames": 9,
+      "model": {
+        "style": "fene_nm_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            2.4,
+            0.2,
+            1.15,
+            14.2,
+            6.3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 1.7763568394002505e-15
+    },
+    {
+      "case": "12-GeneralizedFENEBonds-langevin",
+      "frames": 9,
+      "model": {
+        "style": "fene_nm_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            2.0,
+            2.4,
+            0.2,
+            1.15,
+            14.2,
+            6.3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 1.7763568394002505e-15
+    },
+    {
+      "case": "13-NonlinearBonds-nve",
+      "frames": 9,
+      "model": {
+        "style": "nonlinear_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.771561172376096e-16
+    },
+    {
+      "case": "13-NonlinearBonds-nvt",
+      "frames": 9,
+      "model": {
+        "style": "nonlinear_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.204170427930421e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.661338147750939e-16
+    },
+    {
+      "case": "13-NonlinearBonds-npt",
+      "frames": 9,
+      "model": {
+        "style": "nonlinear_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.163336342344337e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.661338147750939e-16
+    },
+    {
+      "case": "13-NonlinearBonds-langevin",
+      "frames": 9,
+      "model": {
+        "style": "nonlinear_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            1.1,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.85722573273506e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.604228440844963e-16
+    },
+    {
+      "case": "14-ShiftedHarmonicBonds-nve",
+      "frames": 9,
+      "model": {
+        "style": "shifted_harmonic_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.3,
+            1.1,
+            1.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.465450562766819e-16
+    },
+    {
+      "case": "14-ShiftedHarmonicBonds-nvt",
+      "frames": 9,
+      "model": {
+        "style": "shifted_harmonic_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.3,
+            1.1,
+            1.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.91033905045424e-16
+    },
+    {
+      "case": "14-ShiftedHarmonicBonds-npt",
+      "frames": 9,
+      "model": {
+        "style": "shifted_harmonic_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.3,
+            1.1,
+            1.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.967448757360216e-16
+    },
+    {
+      "case": "14-ShiftedHarmonicBonds-langevin",
+      "frames": 9,
+      "model": {
+        "style": "shifted_harmonic_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.3,
+            1.1,
+            1.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.771561172376096e-16
+    },
+    {
+      "case": "15-CutShiftedHarmonicBonds-nve",
+      "frames": 9,
+      "model": {
+        "style": "cut_shifted_harmonic_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.3,
+            1.1,
+            1.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.465450562766819e-16
+    },
+    {
+      "case": "15-CutShiftedHarmonicBonds-nvt",
+      "frames": 9,
+      "model": {
+        "style": "cut_shifted_harmonic_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.3,
+            1.1,
+            1.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.91033905045424e-16
+    },
+    {
+      "case": "15-CutShiftedHarmonicBonds-npt",
+      "frames": 9,
+      "model": {
+        "style": "cut_shifted_harmonic_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.3,
+            1.1,
+            1.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.967448757360216e-16
+    },
+    {
+      "case": "15-CutShiftedHarmonicBonds-langevin",
+      "frames": 9,
+      "model": {
+        "style": "cut_shifted_harmonic_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.3,
+            1.1,
+            1.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.771561172376096e-16
+    },
+    {
+      "case": "16-GaussianBonds-nve",
+      "frames": 9,
+      "model": {
+        "style": "gaussian_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            [
+              [
+                0.3,
+                0.4,
+                1.0
+              ],
+              [
+                0.2,
+                0.6,
+                1.4
+              ]
+            ]
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.771561172376096e-16
+    },
+    {
+      "case": "16-GaussianBonds-nvt",
+      "frames": 9,
+      "model": {
+        "style": "gaussian_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            [
+              [
+                0.3,
+                0.4,
+                1.0
+              ],
+              [
+                0.2,
+                0.6,
+                1.4
+              ]
+            ]
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.828670879282072e-16
+    },
+    {
+      "case": "16-GaussianBonds-npt",
+      "frames": 9,
+      "model": {
+        "style": "gaussian_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            [
+              [
+                0.3,
+                0.4,
+                1.0
+              ],
+              [
+                0.2,
+                0.6,
+                1.4
+              ]
+            ]
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.049116928532385e-16
+    },
+    {
+      "case": "16-GaussianBonds-langevin",
+      "frames": 9,
+      "model": {
+        "style": "gaussian_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.2,
+            [
+              [
+                0.3,
+                0.4,
+                1.0
+              ],
+              [
+                0.2,
+                0.6,
+                1.4
+              ]
+            ]
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.38378239159465e-16
+    },
+    {
+      "case": "17-CosinePeriodicAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "cosine_periodic_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            -1,
+            3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.163336342344337e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 5.856826254448805e-16
+    },
+    {
+      "case": "17-CosinePeriodicAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_periodic_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            -1,
+            3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.946134662805207e-16
+    },
+    {
+      "case": "17-CosinePeriodicAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_periodic_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            -1,
+            3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.635798731590177e-16
+    },
+    {
+      "case": "17-CosinePeriodicAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "cosine_periodic_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            -1,
+            3
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.781786232850501e-16
+    },
+    {
+      "case": "18-CosineShiftAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "cosine_shift_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.375981218150438e-16
+    },
+    {
+      "case": "18-CosineShiftAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_shift_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.841411744371422e-16
+    },
+    {
+      "case": "18-CosineShiftAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_shift_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.829714964151162e-16
+    },
+    {
+      "case": "18-CosineShiftAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "cosine_shift_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.50887370680781e-16
+    },
+    {
+      "case": "19-CosineShiftExpAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "cosine_shift_exp_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.8,
+            2.0
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.926364913816292e-16
+    },
+    {
+      "case": "19-CosineShiftExpAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_shift_exp_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.8,
+            2.0
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.701169872095573e-16
+    },
+    {
+      "case": "19-CosineShiftExpAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_shift_exp_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.8,
+            2.0
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.776524785447006e-16
+    },
+    {
+      "case": "19-CosineShiftExpAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "cosine_shift_exp_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.4,
+            0.8,
+            2.0
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.601544719203213e-16
+    },
+    {
+      "case": "20-CosineSquaredRestrictedAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "cosine_squared_restricted_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.15,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.235457079399904e-16
+    },
+    {
+      "case": "20-CosineSquaredRestrictedAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_squared_restricted_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.15,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.5118537732195e-16
+    },
+    {
+      "case": "20-CosineSquaredRestrictedAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "cosine_squared_restricted_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.15,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.68542501916876e-16
+    },
+    {
+      "case": "20-CosineSquaredRestrictedAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "cosine_squared_restricted_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.15,
+            0.8
+          ]
+        ]
+      },
+      "exact_restart": true,
+      "max_additive_energy": 4.163336342344337e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.524573462485169e-16
+    },
+    {
+      "case": "21-ExpressionBonds-nve",
+      "frames": 9,
+      "model": {
+        "style": "expression_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.9,
+            "k*r^2+.2*r^3+4; k=.4"
+          ]
+        ],
+        "parameters": [],
+        "auto_offset": true
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.743006318923108e-16
+    },
+    {
+      "case": "21-ExpressionBonds-nvt",
+      "frames": 9,
+      "model": {
+        "style": "expression_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.9,
+            "k*r^2+.2*r^3+4; k=.4"
+          ]
+        ],
+        "parameters": [],
+        "auto_offset": true
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.049116928532385e-16
+    },
+    {
+      "case": "21-ExpressionBonds-npt",
+      "frames": 9,
+      "model": {
+        "style": "expression_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.9,
+            "k*r^2+.2*r^3+4; k=.4"
+          ]
+        ],
+        "parameters": [],
+        "auto_offset": true
+      },
+      "exact_restart": true,
+      "max_additive_energy": 0.0,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.743006318923108e-16
+    },
+    {
+      "case": "21-ExpressionBonds-langevin",
+      "frames": 9,
+      "model": {
+        "style": "expression_bonds",
+        "bonds": [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            0.9,
+            "k*r^2+.2*r^3+4; k=.4"
+          ]
+        ],
+        "parameters": [],
+        "auto_offset": true
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.355227538141662e-16
+    },
+    {
+      "case": "22-ExpressionAngles-nve",
+      "frames": 9,
+      "model": {
+        "style": "expression_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ],
+          [
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            1.1,
+            "k*theta^2+.2*(1-cos(2*theta))+.1; k=.4"
+          ]
+        ],
+        "parameters": [],
+        "auto_offset": true
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.806519594910326e-16
+    },
+    {
+      "case": "22-ExpressionAngles-nvt",
+      "frames": 9,
+      "model": {
+        "style": "expression_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ],
+          [
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            1.1,
+            "k*theta^2+.2*(1-cos(2*theta))+.1; k=.4"
+          ]
+        ],
+        "parameters": [],
+        "auto_offset": true
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.41390998072744e-16
+    },
+    {
+      "case": "22-ExpressionAngles-npt",
+      "frames": 9,
+      "model": {
+        "style": "expression_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ],
+          [
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            1.1,
+            "k*theta^2+.2*(1-cos(2*theta))+.1; k=.4"
+          ]
+        ],
+        "parameters": [],
+        "auto_offset": true
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.789179457678985e-16
+    },
+    {
+      "case": "22-ExpressionAngles-langevin",
+      "frames": 9,
+      "model": {
+        "style": "expression_angles",
+        "angles": [
+          [
+            2,
+            3,
+            4,
+            1
+          ],
+          [
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            1.1,
+            "k*theta^2+.2*(1-cos(2*theta))+.1; k=.4"
+          ]
+        ],
+        "parameters": [],
+        "auto_offset": true
+      },
+      "exact_restart": true,
+      "max_additive_energy": 5.551115123125783e-17,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 6.297791606789394e-16
+    },
+    {
+      "case": "23-ExpressionDihedrals-nve",
+      "frames": 9,
+      "model": {
+        "style": "expression_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            ".3*(1+cos(2*phi-.4))+.1*sin(phi)+.2*phi"
+          ]
+        ],
+        "parameters": []
+      },
+      "exact_restart": true,
+      "max_additive_energy": 1.1102230246251565e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 8.839313965025922e-16
+    },
+    {
+      "case": "23-ExpressionDihedrals-nvt",
+      "frames": 9,
+      "model": {
+        "style": "expression_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            ".3*(1+cos(2*phi-.4))+.1*sin(phi)+.2*phi"
+          ]
+        ],
+        "parameters": []
+      },
+      "exact_restart": true,
+      "max_additive_energy": 1.1102230246251565e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.591668315038227e-16
+    },
+    {
+      "case": "23-ExpressionDihedrals-npt",
+      "frames": 9,
+      "model": {
+        "style": "expression_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            ".3*(1+cos(2*phi-.4))+.1*sin(phi)+.2*phi"
+          ]
+        ],
+        "parameters": []
+      },
+      "exact_restart": true,
+      "max_additive_energy": 1.1102230246251565e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.719341591177868e-16
+    },
+    {
+      "case": "23-ExpressionDihedrals-langevin",
+      "frames": 9,
+      "model": {
+        "style": "expression_dihedrals",
+        "dihedrals": [
+          [
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            1,
+            ".3*(1+cos(2*phi-.4))+.1*sin(phi)+.2*phi"
+          ]
+        ],
+        "parameters": []
+      },
+      "exact_restart": true,
+      "max_additive_energy": 1.1102230246251565e-16,
+      "max_additive_force": 0.0,
+      "max_additive_virial": 7.547266847943157e-16
+    }
+  ],
+  "mdr_controls": [
+    {
+      "case": "mdr-typed-bond-nve",
+      "frames": 9,
+      "exact_restart": true,
+      "final_memory_rows": 3
+    },
+    {
+      "case": "mdr-typed-bond-nvt",
+      "frames": 9,
+      "exact_restart": true,
+      "final_memory_rows": 3
+    },
+    {
+      "case": "mdr-typed-bond-npt",
+      "frames": 9,
+      "exact_restart": true,
+      "final_memory_rows": 3
+    },
+    {
+      "case": "mdr-typed-bond-langevin",
+      "frames": 9,
+      "exact_restart": true,
+      "final_memory_rows": 3
+    }
+  ],
+  "exact_continuations": 100
+}
