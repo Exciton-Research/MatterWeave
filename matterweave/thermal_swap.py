@@ -30,6 +30,7 @@ def _measured(factory,quantity):
 
 
 def _reflect(first,second,masses):
+    if masses[0]==masses[1]:return second,first
     anchor=first if masses[0]>=masses[1] else second;offsets=tuple(tuple(v-a for v,a in zip(row,anchor)) for row in (first,second))
     if not all(isfinite(v) for row in offsets for v in row):anchor=(0.,)*3;offsets=(first,second)
     center=mass_mean(offsets,masses)

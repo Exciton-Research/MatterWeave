@@ -410,3 +410,6 @@ __all__ += ["displace_particles","translate_particles","displace_ramp","displace
 
 from .thermal_swap import ThermalSwap,thermal_swap
 __all__ += ["ThermalSwap","thermal_swap"]
+
+from .momentum_swap import MomentumSwap,momentum_swap
+__all__ += ["MomentumSwap","momentum_swap"]
