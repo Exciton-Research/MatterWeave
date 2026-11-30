@@ -59,7 +59,7 @@ def _resolve_files(data, directory=None):
     if isinstance(specs,dict):
         result = {}
         for style,params in specs.items():
-            if isinstance(params,dict) and ('file' in params or style in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics','scheduled_charges','covalent_images')):
+            if isinstance(params,dict) and ('file' in params or 'files' in params or style in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics','scheduled_charges','covalent_images')):
                 spec = potential_spec(potential_from_spec(dict(params,style=style),base_directory=directory))
                 spec.pop('style')
                 result[style] = spec
@@ -67,7 +67,7 @@ def _resolve_files(data, directory=None):
                 result[style] = params
     elif isinstance(specs,list):
         result = [potential_spec(potential_from_spec(spec,base_directory=directory))
-                  if isinstance(spec,dict) and ('file' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics','scheduled_charges','covalent_images')) else spec for spec in specs]
+                  if isinstance(spec,dict) and ('file' in spec or 'files' in spec or spec.get('style') in ('region_wall','periodic_images','shifted_tersoff','reactive_polarization','charge_dynamics','scheduled_charges','covalent_images')) else spec for spec in specs]
     else:
         return data
     return dict(data,potentials=result)
@@ -389,6 +389,10 @@ def read_run(path):
                     for name in ('file','parameter_file','control_file','gaussian_file'):
                         if isinstance(entry.get(name),str):
                             sources.append((directory/entry[name]).resolve())
+                    if entry.get('format')=='funcfl_alloy':
+                        for row in entry.get('files',()):
+                            if isinstance(row,(tuple,list)) and len(row)==2 and isinstance(row[1],str):
+                                sources.append((directory/row[1]).resolve())
         from dataclasses import replace
         return replace(_parse(_resolve_files(data,directory)),source_paths=tuple(sources))
     except (TypeError, ValueError, OverflowError) as exc:

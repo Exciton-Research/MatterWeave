@@ -5,6 +5,7 @@ listed here may be reconstructed from a run file or checkpoint.
 """
 
 from dataclasses import fields
+from pathlib import Path
 
 from .electrostatics import Coulomb, Ewald
 from .mesh import PPPM
@@ -194,6 +195,16 @@ def potential_from_spec(spec, *, base_directory=None):
         raise ValueError('expected a registered native interaction style')
     params = dict(spec)
     style = params.pop('style')
+    if style=='eam' and params.get('format')=='funcfl_alloy':
+        params.pop('format');files=params.pop('files',None);mapping=params.pop('type_elements',())
+        if params or not isinstance(files,(tuple,list)):
+            raise ValueError('funcfl alloy requires files and optional type_elements')
+        resolved=[]
+        for row in files:
+            if not isinstance(row,(tuple,list)) or len(row)!=2 or not isinstance(row[1],str) or not row[1]:
+                raise ValueError('funcfl alloy files require element and local path rows')
+            resolved.append((row[0],Path(base_directory or Path.cwd())/row[1]))
+        return EAM.from_funcfl_alloy(resolved,type_elements=mapping)
     if style in ('charge_dynamics','scheduled_charges','covalent_images') and isinstance(params.get('model'),dict):
         params['model']=potential_from_spec(params['model'],base_directory=base_directory)
     if style == 'periodic_images' and params.get('image_special_bonds') is not None:
@@ -215,7 +226,6 @@ def potential_from_spec(spec, *, base_directory=None):
             raise ValueError('region radial law must be a planar, tabulated or expression wall')
         params['wall'] = potential_from_spec(params['wall'],base_directory=base_directory)
     if 'file' in params:
-        from pathlib import Path
         filename = params.pop('file')
         if not isinstance(filename,str) or not filename:
             raise ValueError('potential file must be a nonempty local path')

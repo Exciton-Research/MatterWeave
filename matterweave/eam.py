@@ -26,6 +26,39 @@ def _metal_state(state, labels, name):
     return active,included
 
 
+def _funcfl_samples(path):
+    with open(path,encoding='ascii') as stream:
+        stream.readline()
+        metadata,grid=stream.readline().split(),stream.readline().split()
+        if len(metadata)<2 or len(grid)!=5:raise ValueError('invalid funcfl header')
+        nrho,drho,nr,dr,cutoff=int(grid[0]),float(grid[1]),int(grid[2]),float(grid[3]),float(grid[4])
+        if nrho<5 or nr<5:raise ValueError('funcfl grids require at least five samples')
+        for name,v in (('density spacing',drho),('radial spacing',dr),('cutoff',cutoff)):
+            _number(v,'funcfl '+name,positive=True)
+        tokens=iter(token for line in stream for token in line.split())
+        embedding,charge,density=_floats(tokens,nrho),_floats(tokens,nr),_floats(tokens,nr)
+        if next(tokens,None) is not None:raise ValueError('unexpected data after funcfl tables')
+    mass=float(metadata[1].replace('D','e').replace('d','e'))
+    _number(mass,'funcfl reference mass',positive=True)
+    if not all(isfinite(v) for row in (embedding,charge,density) for v in row):
+        raise ValueError('funcfl tables require finite samples')
+    return embedding,charge,density,drho,dr,cutoff,mass
+
+
+def _funcfl_resample(values,spacing,count,step):
+    """Pinned source four-point Lagrange sampling, including end clamping."""
+    result=[]
+    for m in range(count):
+        p=m*step/spacing+1.
+        k=max(2,min(int(p),len(values)-2));p=min(p-k,2.)
+        cof1=-(1./6.)*p*(p-1.)*(p-2.)
+        cof2=.5*(p*p-1.)*(p-2.)
+        cof3=-.5*p*(p+1.)*(p-2.)
+        cof4=(1./6.)*p*(p*p-1.)
+        result.append(cof1*values[k-2]+cof2*values[k-1]+cof3*values[k]+cof4*values[k+1])
+    return tuple(result)
+
+
 class _Table:
     """Cubic Hermite interpolation with five-point interior nodal slopes."""
     def __init__(self, values, spacing):
@@ -208,6 +241,51 @@ class EAM(_VirialPotential):
         pair = tuple(27.2*.529*q*q for q in charge)
         return cls((element,),(embedding,),(density,),(pair,),drho,dr,cutoff,type_elements,
                    (float(metadata[1].replace('D','e').replace('d','e')),))
+
+    @classmethod
+    def from_funcfl_alloy(cls,files,*,type_elements=()):
+        """Mix named funcfl files using source grids and signed Z_i*Z_j pairs.
+
+        files contains (element,path) rows. Every supplied file is active in
+        the common-grid construction; omit unused files explicitly.
+        """
+        elements=[];samples=[]
+        for row in files:
+            if not isinstance(row,(tuple,list)) or len(row)!=2:
+                raise ValueError('funcfl alloy files require element/path rows')
+            element,path=row
+            if not isinstance(element,str) or not element or element in elements:
+                raise ValueError('funcfl alloy elements must be distinct nonempty names')
+            elements.append(element);samples.append(_funcfl_samples(path))
+        if not samples:raise ValueError('funcfl alloy requires at least one file')
+        mapping=tuple(type_elements)
+        if mapping:
+            active=set()
+            for row in mapping:
+                if not isinstance(row,(tuple,list)) or len(row)!=2:
+                    raise ValueError('funcfl alloy mappings require type/element rows')
+                element=row[1]
+                if element in (None,'NULL'):continue
+                if not isinstance(element,str) or element not in elements:
+                    raise ValueError('funcfl alloy mapping names an unknown element')
+                active.add(element)
+            if active!=set(elements):
+                raise ValueError('funcfl alloy requires every supplied element to have an active type mapping')
+        drho=max(s[3] for s in samples);dr=max(s[4] for s in samples)
+        rhomax=max((len(s[0])-1)*s[3] for s in samples)
+        rmax=max((len(s[1])-1)*s[4] for s in samples)
+        for v in (rhomax,rmax):_number(v,'mixed funcfl grid extent',positive=True)
+        # std::lround for positive grid extents, rather than Python's
+        # ties-to-even round. Source counts intentionally omit an endpoint.
+        nrho=floor(rhomax/drho+.5);nr=floor(rmax/dr+.5)
+        if min(nrho,nr)<5:raise ValueError('mixed funcfl grids require at least five samples')
+        embedding=tuple(_funcfl_resample(s[0],s[3],nrho,drho) for s in samples)
+        charges=tuple(_funcfl_resample(s[1],s[4],nr,dr) for s in samples)
+        density=tuple(_funcfl_resample(s[2],s[4],nr,dr) for s in samples)
+        pair=tuple(tuple(27.2*.529*a*b for a,b in zip(charges[i],charges[j]))
+                   for i in range(len(samples)) for j in range(i+1))
+        return cls(tuple(elements),embedding,density,pair,drho,dr,max(s[5] for s in samples),
+                   mapping,tuple(s[6] for s in samples))
 
     def _evaluate(self,state,tally):
         original = state
