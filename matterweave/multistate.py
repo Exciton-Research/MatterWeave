@@ -80,15 +80,79 @@ def multistate_free_energy(reduced_potentials,sample_counts,*,temperature=1.,
         for value in row:_number(value,'MBAR reduced potential')
     with localcontext() as ctx:
         ctx.prec=120
-        largest=max(abs(Decimal(float(value))) for row in rows for value in row);precision=120+max(0,largest.adjusted()) if largest else 120
+        largest=max(abs(Decimal(float(value))) for row in rows for value in row);magnitude=max(0,largest.adjusted()) if largest else 0;target=Decimal(float(tolerance));precision=max(120+magnitude,80+magnitude-target.adjusted())
     with localcontext() as ctx:
         ctx.prec=precision
         def decimal(value):return Decimal(value.numerator)/Decimal(value.denominator)
+        def exponential(value):return value.exp() if value>=-10000 else Decimal(0)
         def log_sum(values):
-            largest=max(values);return largest+sum(((value-largest).exp() if value-largest>=-10000 else Decimal(0) for value in values),Decimal(0)).ln()
-        u=tuple(tuple(decimal(Fraction(float(value))-Fraction(float(base))) for value,base in zip(row,rows[reference])) for row in rows);sampled=tuple(i for i,count in enumerate(counts) if count);logs={i:Decimal(counts[i]).ln() for i in sampled};f=(Decimal(0),)*k;kt=Fraction(float(temperature))*Fraction(float(boltzmann))
+            largest=max(values);return largest+sum((exponential(value-largest) for value in values),Decimal(0)).ln()
+        def reduced():return tuple(tuple(decimal(Fraction(float(value))-Fraction(float(base))) for value,base in zip(row,rows[reference])) for row in rows)
+        u=reduced();sampled=tuple(i for i,count in enumerate(counts) if count);anchor=sampled[0];logs={i:Decimal(counts[i]).ln() for i in sampled};kt=Fraction(float(temperature))*Fraction(float(boltzmann))
+        def denominators(f):return tuple(log_sum(tuple(logs[i]+f[i]-u[i][j] for i in sampled)) for j in range(n))
+        def update(f):
+            den=denominators(f);values=tuple(-log_sum(tuple(-u[i][j]-den[j] for j in range(n))) for i in range(k));return tuple(value-values[anchor] for value in values)
+        def result(f,iteration,residual):
+            f=tuple(value-f[reference] for value in f)
+            return MultistateFreeEnergy(tuple(_finite(value) for value in f),tuple(_finite(value*decimal(kt)) for value in f),counts,reference,iteration,_finite(residual),float(temperature),float(boltzmann))
+        f=(Decimal(0),)*k
+        if len(sampled)==1:return result(update(f),1,Decimal(0))
+        if len(sampled)==2:
+            # Sorting by the one-coordinate logit puts likely members inside
+            # the count-sized block. Balance incoming probabilities against
+            # outgoing complements in logs, never sum probabilities minus N.
+            i=sampled[1];x=sorted(u[i][j]-u[anchor][j]+logs[anchor]-logs[i] for j in range(n));inside=x[:counts[i]];outside=x[counts[i]:];offset=(Decimal(counts[i])/Decimal(n-counts[i])).ln();low=x[0]+offset;high=x[-1]+offset
+            def log_accept(value):return -value-(1+exponential(-value)).ln() if value>=0 else -(1+exponential(value)).ln()
+            for iteration in range(1,max_iterations+1):
+                middle=(low+high)/2;balance=log_sum(tuple(log_accept(value-middle) for value in outside))-log_sum(tuple(log_accept(middle-value) for value in inside))
+                if not balance or high-low<=2*target:
+                    f=list(f);f[i]=middle;return result(update(tuple(f)),iteration,Decimal(0) if not balance else (high-low)/2)
+                if balance>0:high=middle
+                else:low=middle
+            raise ValueError('multistate free energy did not converge within max_iterations')
+        def certificate(f):
+            size=len(sampled);probabilities=[[] for _ in sampled];complements=[[] for _ in sampled];weights=[[Decimal(0)]*size for _ in sampled]
+            for column in range(n):
+                a=tuple(logs[i]+f[i]-u[i][column] for i in sampled);largest=max(a);w=tuple(exponential(value-largest) for value in a);total=sum(w,Decimal(0))
+                for i in range(size):
+                    probabilities[i].append(w[i]/total);complements[i].append(sum((value for j,value in enumerate(w) if j!=i),Decimal(0))/total)
+                    for j in range(i):weights[i][j]+=w[i]*w[j]/(total*total)
+            for i in range(size):
+                for j in range(i):weights[j][i]=weights[i][j]
+            # The Hessian is a graph Laplacian. A connection smaller than
+            # available arithmetic resolution cannot certify relative offsets
+            # between sampled components, even when fixed-point updates vanish.
+            scale=max(magnitude,max((abs(value).adjusted() for value in f if value),default=0));threshold=Decimal(10)**(scale-ctx.prec+40)/target;seen={0};pending=[0]
+            while pending:
+                i=pending.pop()
+                for j in range(size):
+                    if j not in seen and weights[i][j]/min(counts[sampled[i]],counts[sampled[j]])>threshold:seen.add(j);pending.append(j)
+            if len(seen)!=size:return None
+            gradient=[]
+            for i in range(1,size):
+                order=sorted(range(n),key=probabilities[i].__getitem__,reverse=True);chosen=counts[sampled[i]];gradient.append(sum((probabilities[i][j] for j in order[chosen:]),Decimal(0))-sum((complements[i][j] for j in order[:chosen]),Decimal(0)))
+            matrix=[[sum(weights[i],Decimal(0)) if i==j else -weights[i][j] for j in range(1,size)] for i in range(1,size)]
+            for i in range(size-1):
+                pivot=max(range(i,size-1),key=lambda j:abs(matrix[j][i]))
+                if not matrix[pivot][i]:return None
+                matrix[i],matrix[pivot]=matrix[pivot],matrix[i];gradient[i],gradient[pivot]=gradient[pivot],gradient[i]
+                for j in range(i+1,size-1):
+                    factor=matrix[j][i]/matrix[i][i]
+                    for column in range(i+1,size-1):matrix[j][column]-=factor*matrix[i][column]
+                    gradient[j]-=factor*gradient[i]
+            correction=[Decimal(0)]*(size-1)
+            for i in range(size-2,-1,-1):correction[i]=(gradient[i]-sum((matrix[i][j]*correction[j] for j in range(i+1,size-1)),Decimal(0)))/matrix[i][i]
+            return correction
         for iteration in range(1,max_iterations+1):
-            denominator=tuple(log_sum(tuple(logs[i]+f[i]-u[i][j] for i in sampled)) for j in range(n));new=tuple(-log_sum(tuple(-u[i][j]-denominator[j] for j in range(n))) for i in range(k));new=tuple(value-new[reference] for value in new);residual=max(abs(a-b) for a,b in zip(new,f));f=new
-            if residual<=Decimal(float(tolerance)):
-                return MultistateFreeEnergy(tuple(_finite(value) for value in f),tuple(_finite(value*decimal(kt)) for value in f),counts,reference,iteration,_finite(residual),float(temperature),float(boltzmann))
+            new=update(f);residual=max(abs(new[i]-f[i]) for i in sampled);f=new
+            if residual<=target or iteration%8==0:
+                correction=certificate(f)
+                if correction is None:
+                    if ctx.prec>=max(2048,precision):raise ValueError('MBAR sampled-state overlap cannot be resolved reliably within the precision limit')
+                    ctx.prec=min(max(2048,precision),2*ctx.prec);u=reduced();logs={i:Decimal(counts[i]).ln() for i in sampled};continue
+                residual=max(map(abs,correction))
+                if residual<=target:return result(update(f),iteration,residual)
+                damping=min(Decimal(1),Decimal(10)/residual);f=list(f)
+                for i,step in zip(sampled[1:],correction):f[i]-=damping*step
+                f=tuple(f)
     raise ValueError('multistate free energy did not converge within max_iterations')

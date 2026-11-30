@@ -174,3 +174,12 @@ saved records include the executable hash, source revision, Python/NumPy
 versions, original source inputs, raw observations, independent controls
 and checkpoint results. Compare the recorded physical errors rather than
 assuming bitwise identity between different reference compilers.
+
+## Numerical convergence and execution cost
+
+[MBAR convergence](multistate.md) uses a bracketed two-state equation or a
+conditioning-aware multistate correction. A rounded small fixed-point update
+is insufficient evidence of convergence. Numerically unresolved overlap
+reports an error; sampling quality and uncertainty still need separate
+assessment. [Reference-kernel costs](reference-performance.md) describe the
+measured soft-core throughput and dimensional range safeguards.
