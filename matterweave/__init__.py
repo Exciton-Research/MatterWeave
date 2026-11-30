@@ -378,6 +378,8 @@ from .spherical_chunks import SphericalChunks,spherical_chunks
 __all__ += ["SphericalChunks","spherical_chunks"]
 from .cylindrical_chunks import CylindricalChunks,cylindrical_chunks
 __all__ += ["CylindricalChunks","cylindrical_chunks"]
+from .property_chunks import PropertyChunks,property_chunks
+__all__ += ["PropertyChunks","property_chunks"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
