@@ -446,3 +446,8 @@ __all__ += ["ForceOverride","ForceOverrideResponse"]
 
 from .average_force import AverageForce,AverageForceResponse
 __all__ += ["AverageForce","AverageForceResponse"]
+
+from .force_projection import ForceProjection,ForceProjectionResponse
+__all__ += ["ForceProjection","ForceProjectionResponse"]
+from .force_projection import project_forces
+__all__ += ["project_forces"]

@@ -116,6 +116,7 @@ from .cundall_damping import CundallDamping
 from .torque_override import TorqueOverride
 from .force_override import ForceOverride
 from .average_force import AverageForce
+from .force_projection import ForceProjection
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -263,6 +264,7 @@ STYLES = {'snap': SNAP,
     'torque_override': TorqueOverride,
     'force_override': ForceOverride,
     'average_force': AverageForce,
+    'force_projection': ForceProjection,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
