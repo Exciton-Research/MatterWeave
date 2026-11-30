@@ -429,6 +429,11 @@ def _parse(data):
             if 'wavevector' in params:raise ValueError('density bias requires modes or wavevector, not both')
             arguments={key:value for key,value in params.items() if key not in ('style','modes')}
             params=potential_spec(DensityModeBias.from_cell(state.cell,params['modes'],**arguments))
+        if name=='recenter' and params.get('reference_center') is None and any(value=='initial' for value in params.get('target',())):
+            from .recenter import Recenter
+            from .native import potential_spec
+            arguments={key:value for key,value in params.items() if key not in ('style','reference_center')}
+            params=potential_spec(Recenter.from_state(state,**arguments))
         if name=='particle_springs' and 'reference_positions' not in params:
             from .particle_springs import ParticleSprings
             from .native import potential_spec
@@ -443,6 +448,7 @@ def _parse(data):
             if name in ('temperature_rescale','berendsen_temperature') and field in ('temperature','axes','remove_com'):continue
             if name in ('temperature_rescale','berendsen_temperature') and field in ('final_temperature','ramp_steps') and value is None:continue
             if name=='heat_drive' and field in ('rate','particle'):continue
+            if name=='recenter' and field in ('target','reference_center','units','shift_particles'):continue
             if name=='charge_dynamics' and field in ('damping_time','bath_seed'):continue
             if name=='mdr' and field in ('region_walls','wall_dt'):continue
             if name in ('intrinsic_torque','torque_override') and field=='torque':continue
@@ -553,6 +559,7 @@ def _parse(data):
         constraints.rows(state.ids)
         if npt is not None:
             raise ValueError('constraints support fixed-cell dynamics and minimization, without NPT')
+    if constraints is not None and any(getattr(p,'moves_positions_before_force',False) for p in terms):raise ValueError('coordinate controls do not support RATTLE constraints')
     if any(getattr(p,'reflects_particles',False) for p in terms) and (constraints is not None or minimization is not None):
         raise ValueError('hard reflecting boundaries require unconstrained dynamics')
     if any(getattr(p,'updates_velocities_at_end',False) for p in terms) and (constraints is not None or minimization is not None):

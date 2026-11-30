@@ -437,6 +437,8 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         raise ValueError("expected a positive finite timestep and nonnegative integer steps")
     potentials = tuple(potentials)
     reflecting = any(getattr(p,'reflects_particles',False) for p in potentials)
+    coordinate_ops=any(getattr(p,'moves_positions_before_force',False) for p in potentials)
+    if constraints is not None and coordinate_ops:raise ValueError('coordinate controls do not support RATTLE constraints')
     end_steps=tuple(p for p in potentials if getattr(p,'updates_velocities_at_end',False))
     if constraints is not None and end_steps:raise ValueError('end-of-step velocity operations do not support RATTLE constraints')
     from .charge_dynamics import charge_propagator
@@ -520,9 +522,9 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         state = replace(state, positions=_advance(state.positions, half, dt),
                         velocities=half, step=state.step + 1,
                         angular_velocities=_spin_kick(state,result.torques,dt/2),**rotation)
-        if reflecting:
-            from .reflection import reflect_state
-            state = reflect_state(state,potentials)
+        if reflecting or coordinate_ops:
+            from .coordinate_steps import post_drift_state
+            state = post_drift_state(state,potentials)
         if constraints is not None:
             x,v = constraints.positions(previous,state.positions,state.velocities,state.masses,state.cell,dt,state.ids)
             state = replace(state, positions=x, velocities=v)
