@@ -63,6 +63,7 @@ from .mofff import DampedBuckingham,MOFFFPairs,CosineBuckinghamAngles
 from .mm3_bonds import MM3Bonds
 from .yaff_pairs import YAFFPairs
 from .special_radial import Beck,Pirani,WangFrenkel
+from .nm_pairs import NMPair,SplitNMPair
 from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
 from .momb import MOMB
@@ -284,3 +285,5 @@ __all__ += ['Vashishta']
 __all__ += ['EDIP']
 __all__ += ['EIM','EmbeddedIon']
 __all__ += ['BondValence','BondValenceVector']
+
+__all__ += ['NMPair','SplitNMPair']

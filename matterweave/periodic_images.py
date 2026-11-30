@@ -6,6 +6,7 @@ from .potentials import _VirialPotential,LennardJones,LennardJonesMixture,Tabula
 from .mofff import DampedBuckingham,MOFFFPairs
 from .yaff_pairs import YAFFPairs
 from .special_radial import Beck,Pirani,WangFrenkel
+from .nm_pairs import NMPair,SplitNMPair
 from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
 from .momb import MOMB
@@ -53,7 +54,7 @@ from .adp import ADP
 from .neural_network import NeuralNetworkPotential
 
 
-IMAGE_PAIR_TYPES = (EIM,EDIP,Vashishta,BondValence,BondValenceVector,E3B,CoulombExclusions,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,RelResPairs,SlaterEwald,SlaterCoulomb,MOMB,MDFPairs,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
+IMAGE_PAIR_TYPES = (NMPair,SplitNMPair,EIM,EDIP,Vashishta,BondValence,BondValenceVector,E3B,CoulombExclusions,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,RelResPairs,SlaterEwald,SlaterCoulomb,MOMB,MDFPairs,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
                     BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce,Mie,MieMixture,

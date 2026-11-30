@@ -430,7 +430,9 @@ class LammpsData:
 
     def radial_pairs(self,style,cutoff=None,*,cutoff_mode=None,kappa=None,dielectric=None,mixing=None,scale=None,damping=None,decay_length=None,inner=None):
         """Explicit source radial coefficient rows as native mixture children."""
-        names={'lj/gromacs':('gromacs_lj',('epsilon','sigma','inner')),
+        names={'nm/cut':('nm',('epsilon','length','repulsive','attractive')),
+            'nm/cut/split':('nm_split',('epsilon','length','repulsive','attractive')),
+            'lj/gromacs':('gromacs_lj',('epsilon','sigma','inner')),
             'lj/gromacs/coul/gromacs':('gromacs_lj',('epsilon','sigma','inner')),
             'coul/slater/cut':('slater_coulomb',()),
             'momb':('momb',('depth','alpha','length','dispersion','radius')),

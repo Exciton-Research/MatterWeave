@@ -110,6 +110,7 @@ from .mofff import DampedBuckingham,MOFFFPairs,CosineBuckinghamAngles
 from .mm3_bonds import MM3Bonds
 from .yaff_pairs import YAFFPairs
 from .special_radial import Beck,Pirani,WangFrenkel
+from .nm_pairs import NMPair,SplitNMPair
 from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
 from .momb import MOMB
@@ -239,7 +240,7 @@ STYLES = {
     'uf3': UF3,
     'mm3_bonds': MM3Bonds,
     'yaff_pairs': YAFFPairs,
-    'beck': Beck,'pirani': Pirani,'wang_frenkel': WangFrenkel,
+    'nm': NMPair,'nm_split': SplitNMPair,'beck': Beck,'pirani': Pirani,'wang_frenkel': WangFrenkel,
     'dielectric_correction': DielectricCorrection,
     'coulomb_exclusions': CoulombExclusions,
     'e3b': E3B,
