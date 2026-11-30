@@ -3,7 +3,7 @@
 from dataclasses import dataclass,field
 from itertools import combinations
 import json
-from math import fsum,isfinite,tanh
+from math import acos,cos,exp as math_exp,fsum,isfinite,log1p,pi,sin,tanh
 from pathlib import Path
 
 from .core import Evaluation,particle_type
@@ -22,11 +22,115 @@ def _tanh(x):
     return x.unary(t,1-t*t) if isinstance(x,Scalar) else t
 
 
-def _feature(row,neighbors,types):
+_ACTIVATIONS = ('linear','tanh','sigmoid','softplus','relu','gaussian','cosine',
+                'reverse_sigmoid','negative_exp','square')
+_CUTOFFS = ('hard','cosine','tanh','tanh_normalized','exponential','poly1','poly2','poly3','poly4')
+_COMPACT = ('p1','p2','p3','p4','p1a','p2a','p3a','p4a','e')
+
+
+def _activate(x,kind):
+    if kind == 'linear':
+        return x
+    if kind == 'tanh':
+        return _tanh(x)
+    v = value(x)
+    if not isfinite(v):
+        raise ValueError('neural-network activation exceeds the finite range')
+    if kind in ('sigmoid','reverse_sigmoid'):
+        t = (1. if v > 35. else 0. if v < -35. else 1/(1+math_exp(-v)))
+        result,derivative = (t,t*(1-t)) if kind == 'sigmoid' else (1-t,-t*(1-t))
+    elif kind == 'softplus':
+        result = v if v > 35. else 0. if v < -35. else log1p(math_exp(v))
+        derivative = 1. if v > 35. else 0. if v < -35. else 1/(1+math_exp(-v))
+    elif kind == 'relu':
+        result,derivative = (v,1.) if v > 0 else (0.,0.)
+    elif kind == 'gaussian':
+        result = math_exp(-.5*v*v)
+        derivative = -v*result
+    elif kind == 'cosine':
+        result,derivative = cos(v),-sin(v)
+    elif kind == 'negative_exp':
+        result = math_exp(-v)
+        derivative = -result
+    else:
+        result,derivative = v*v,2*v
+    return x.unary(result,derivative) if isinstance(x,Scalar) else result
+
+
+def _cutoff(r,cutoff,kind,alpha):
+    if value(r) >= cutoff:
+        return 0.
+    if kind == 'hard':
+        return 1.
+    if kind == 'cosine':
+        return switch(r,alpha*cutoff,cutoff)
+    if kind in ('tanh','tanh_normalized'):
+        t = _tanh(1-r/cutoff)**3
+        return t if kind == 'tanh' else t/(tanh(1.)**3)
+    if value(r) <= alpha*cutoff:
+        return 1.
+    x = (r-alpha*cutoff)/(cutoff-alpha*cutoff)
+    if value(x) >= 1.:
+        return 0.
+    if kind == 'exponential':
+        return exp(1-1/(1-x*x))
+    if kind == 'poly1':
+        return 1+x*x*(2*x-3)
+    if kind == 'poly2':
+        return 1+x**3*((15-6*x)*x-10)
+    if kind == 'poly3':
+        return 1+x**4*(x*(x*(20*x-70)+84)-35)
+    return 1+x**5*(x*(x*((315-70*x)*x-540)+420)-126)
+
+
+def _compact(x,left,right,subtype):
+    if value(x) <= left or value(x) >= right:
+        return 0.
+    t = (2*x-left-right)/(right-left)
+    t = -t if value(t) < 0 else t
+    if subtype.endswith('a'):
+        t = (2-t)*t
+    return _cutoff(t,1.,'exponential' if subtype == 'e' else 'poly'+subtype[1],0.)
+
+
+def _compact_feature(row,neighbors,types):
     kind = row[0]
+    if kind == 20:
+        _,label,left,right,subtype = row
+        return sum(_compact(r,left,right,subtype) for j,_,r in neighbors if types[j] == label)
+    _,first,second,left,right,angle_left,angle_right,subtype = row
+    result = 0.
+    for (j,a,r),(k,b,s) in combinations(neighbors,2):
+        if (tuple(sorted((types[j],types[k]))) != (first,second)
+                or not left < value(r) < right or not left < value(s) < right):
+            continue
+        cosine = dot(a,b)/(r*s)
+        # The n2p2 compact descriptors explicitly omit collinear triplets.
+        if not -1. < value(cosine) < 1.:
+            continue
+        theta = acos(value(cosine))
+        angle = cosine.unary(theta,-1/(1-value(cosine)**2)**.5) if isinstance(cosine,Scalar) else theta
+        # Asymmetry modifies only the radial core in the source model.
+        angular = _compact(angle,angle_left*pi/180,angle_right*pi/180,subtype.rstrip('a'))
+        radial = _compact(r,left,right,subtype)*_compact(s,left,right,subtype)
+        if kind == 21:
+            difference = tuple(x-y for x,y in zip(a,b))
+            squared = dot(difference,difference)
+            if value(squared) <= max(0.,left)**2 or value(squared) >= right*right:
+                continue
+            radial *= _compact(sqrt(squared),left,right,subtype)
+        result += radial*angular
+    return result
+
+
+def _feature(row,neighbors,types,cutoff_function='cosine',cutoff_alpha=0.):
+    fc = lambda r,rc:_cutoff(r,rc,cutoff_function,cutoff_alpha)
+    kind = row[0]
+    if kind in (20,21,22):
+        return _compact_feature(row,neighbors,types)
     if kind == 2:
         _,label,eta,shift,cutoff = row
-        return sum(exp(-eta*(r-shift)**2)*switch(r,0.,cutoff)
+        return sum(exp(-eta*(r-shift)**2)*fc(r,cutoff)
                    for j,_,r in neighbors if types[j] == label and value(r) < cutoff)
     _,first,second,eta,lam,zeta,cutoff,shift = row
     result = 0.
@@ -36,7 +140,7 @@ def _feature(row,neighbors,types):
             continue
         cosine = clamp(dot(left,right)/(r*s),-1.,1.)
         radial = (r-shift)**2+(s-shift)**2
-        cut = switch(r,0.,cutoff)*switch(s,0.,cutoff)
+        cut = fc(r,cutoff)*fc(s,cutoff)
         if kind == 3:
             difference = tuple(a-b for a,b in zip(left,right))
             squared = dot(difference,difference)
@@ -44,7 +148,7 @@ def _feature(row,neighbors,types):
                 continue
             distance = sqrt(squared)
             radial += (distance-shift)**2
-            cut = cut*switch(distance,0.,cutoff)
+            cut = cut*fc(distance,cutoff)
         result += (2**(1-zeta))*(1+lam*cosine)**zeta*exp(-eta*radial)*cut
     return result
 
@@ -53,9 +157,10 @@ def _feature(row,neighbors,types):
 class NeuralNetworkPotential(_VirialPotential):
     """Behler radial/narrow/wide angular descriptors with typed dense networks.
 
-    Functions use numeric types 2,3,9. A network row is (particle_type,
+    Functions use numeric types 2,3,9,20,21,22. A network row is (particle_type,
     layers), where each layer is (output-by-input weights, biases).
-    Hidden layers use tanh and the single output is linear.
+    Defaults are tanh hidden layers and one linear output. Typed activation
+    rows can explicitly select other supported layer functions.
     """
 
     symmetry_functions: tuple
@@ -64,18 +169,46 @@ class NeuralNetworkPotential(_VirialPotential):
     scales: tuple = ()
     energy_scale: float = 1.
     energy_offsets: tuple = ()
+    activations: tuple = ()
+    cutoff_function: str = 'cosine'
+    cutoff_alpha: float = 0.
+    excluded_types: tuple = ()
     cutoff: float = field(init=False)
     _networks: object = field(init=False,repr=False,compare=False)
     _offsets: object = field(init=False,repr=False,compare=False)
+    _activations: object = field(init=False,repr=False,compare=False)
 
     def __post_init__(self):
+        if self.cutoff_function not in _CUTOFFS:
+            raise ValueError('unknown neural descriptor cutoff function')
+        _number(self.cutoff_alpha,'neural cutoff alpha',nonnegative=True)
+        if self.cutoff_alpha >= 1:
+            raise ValueError('neural cutoff alpha must be less than one')
         functions,labels = [],set()
         for spec in self.symmetry_functions:
             row = tuple(spec)
-            if not row or type(row[0]) is not int or row[0] not in (2,3,9):
-                raise ValueError('neural symmetry functions require type 2, 3 or 9')
+            if not row or type(row[0]) is not int or row[0] not in (2,3,9,20,21,22):
+                raise ValueError('neural symmetry functions require type 2, 3, 9, 20, 21 or 22')
             kind = row[0]
-            if kind == 2:
+            if kind in (20,21,22):
+                expected = 5 if kind == 20 else 8
+                if len(row) != expected:
+                    raise ValueError('compact functions require neighbor types, radial/angle bounds and subtype')
+                neighbors = (particle_type(row[1]),) if kind == 20 else tuple(sorted(map(particle_type,row[1:3])))
+                labels.update(neighbors)
+                bounds,subtype = row[1+len(neighbors):-1],row[-1]
+                left,right = bounds[:2]
+                for v in bounds:
+                    _number(v,'compact symmetry boundary')
+                if left >= right or right <= 0 or subtype not in _COMPACT:
+                    raise ValueError('compact functions require increasing radial bounds, positive cutoff and valid subtype')
+                if kind != 20:
+                    al,ar = bounds[2:]
+                    center = (al+ar)/2
+                    if al >= ar or ar-al > 360 or (al < 0 and center != 0) or (ar > 180 and center != 180):
+                        raise ValueError('compact angular bounds must fit [0,180] or center on 0/180 degrees')
+                functions.append((kind,*neighbors,*map(float,bounds),subtype))
+            elif kind == 2:
                 if len(row) != 5:
                     raise ValueError('type 2 requires neighbor type, eta, radial shift and cutoff')
                 label = particle_type(row[1])
@@ -121,10 +254,27 @@ class NeuralNetworkPotential(_VirialPotential):
                 layers.append((tuple(tuple(map(float,r)) for r in weights),tuple(map(float,biases))))
                 width = len(weights)
             if not layers or width != 1:
-                raise ValueError('each atomic network must have one linear output')
+                raise ValueError('each atomic network must have one output')
             networks[label] = tuple(layers)
         if not networks or labels-set(networks):
             raise ValueError('neural networks must cover all descriptor neighbor types')
+        excluded = tuple(map(particle_type,self.excluded_types))
+        if len(set(excluded)) != len(excluded) or set(excluded) & set(networks):
+            raise ValueError('neural excluded types must be distinct and have no atomic network')
+        object.__setattr__(self,'excluded_types',tuple(sorted(excluded)))
+        activations = {t:('tanh',)*(len(layers)-1)+('linear',) for t,layers in networks.items()}
+        supplied = {}
+        for row in self.activations:
+            if len(row) != 2:
+                raise ValueError('neural activations require particle-type/layer-name rows')
+            label = particle_type(row[0])
+            names = tuple(row[1])
+            if label not in networks or label in supplied or len(names) != len(networks[label]):
+                raise ValueError('neural activation types and layer counts must match networks')
+            if any(name not in _ACTIVATIONS for name in names):
+                raise ValueError('unknown neural-network layer activation')
+            supplied[label] = names
+            activations[label] = names
         for name,default in (('centers',0.),('scales',1.)):
             values = tuple(getattr(self,name))
             if not values:
@@ -149,7 +299,10 @@ class NeuralNetworkPotential(_VirialPotential):
         object.__setattr__(self,'energy_offsets',tuple(sorted(offsets.items())))
         object.__setattr__(self,'_networks',networks)
         object.__setattr__(self,'_offsets',offsets)
-        object.__setattr__(self,'cutoff',max(row[4] if row[0] == 2 else row[6] for row in functions))
+        object.__setattr__(self,'activations',tuple(sorted(supplied.items())))
+        object.__setattr__(self,'_activations',activations)
+        object.__setattr__(self,'cutoff',max(row[3] if row[0] == 20 else row[4] if row[0] in (2,21,22) else row[6]
+                                           for row in functions))
 
     @classmethod
     def from_file(cls,path):
@@ -164,11 +317,22 @@ class NeuralNetworkPotential(_VirialPotential):
         except (TypeError,ValueError,IndexError) as exc:
             raise ValueError('invalid neural-network model: '+str(exc)) from exc
 
+    @classmethod
+    def from_n2p2(cls,path,*,type_elements=(),cflength=1.,cfenergy=1.):
+        """Import supported short-range n2p2 settings, statistics and weights."""
+        from .n2p2 import read_n2p2
+        try:
+            return cls(**read_n2p2(path,type_elements=type_elements,cflength=cflength,cfenergy=cfenergy))
+        except (OSError,TypeError,ValueError,IndexError,KeyError,OverflowError) as exc:
+            raise ValueError('invalid n2p2 model: '+str(exc)) from exc
+
     def _graph(self,state,derivatives):
-        if set(state.types)-self._networks.keys():
+        if set(state.types)-self._networks.keys()-set(self.excluded_types):
             raise ValueError('neural network is missing a particle type')
         tape,leaves,neighbors = [],[],[[] for _ in state.ids]
         for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
+            if state.types[i] in self.excluded_types or state.types[j] in self.excluded_types:
+                continue
             if squared == 0:
                 raise ValueError('neural-network particle centers overlap')
             coordinates = tuple(Scalar(float(d),tape) for d in delta) if derivatives else tuple(map(float,delta))
@@ -178,14 +342,17 @@ class NeuralNetworkPotential(_VirialPotential):
             neighbors[j].append((i,coordinates,radius))
         atomic,descriptors = [],[]
         for label,local in zip(state.types,neighbors):
-            features = [_feature(row,local,state.types) for row in self.symmetry_functions]
+            if label in self.excluded_types:
+                atomic.append(0.)
+                descriptors.append((0.,)*len(self.symmetry_functions))
+                continue
+            features = [_feature(row,local,state.types,self.cutoff_function,self.cutoff_alpha) for row in self.symmetry_functions]
             descriptors.append(tuple(map(value,features)))
             values = [(v-center)/scale for v,center,scale in zip(features,self.centers,self.scales)]
             layers = self._networks[label]
             for index,(weights,biases) in enumerate(layers):
                 values = [bias+sum(w*x for w,x in zip(row,values)) for row,bias in zip(weights,biases)]
-                if index != len(layers)-1:
-                    values = [_tanh(x) for x in values]
+                values = [_activate(x,self._activations[label][index]) for x in values]
             atomic.append(self.energy_scale*values[0]+self._offsets.get(label,0.))
         if any(not isfinite(value(v)) for v in atomic):
             raise ValueError('neural atomic energy exceeds the finite range')

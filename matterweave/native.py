@@ -153,6 +153,13 @@ def potential_from_spec(spec, *, base_directory=None):
             raise ValueError('potential file must be a nonempty local path')
         path = Path(base_directory or Path.cwd())/filename
         if style == 'neural_network':
+            format_ = params.pop('format','native')
+            if format_ == 'n2p2':
+                if params.keys()-{'type_elements','cflength','cfenergy'}:
+                    raise ValueError('n2p2 files accept type_elements, cflength and cfenergy')
+                return NeuralNetworkPotential.from_n2p2(path,**params)
+            if format_ not in ('native','json'):
+                raise ValueError('neural-network format must be native or n2p2')
             if params:
                 raise ValueError('neural-network files contain all model parameters')
             return NeuralNetworkPotential.from_file(path)
