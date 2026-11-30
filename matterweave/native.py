@@ -106,6 +106,7 @@ from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
 from .uf3 import UF3
 from .mofff import DampedBuckingham,MOFFFPairs,CosineBuckinghamAngles
+from .mm3_bonds import MM3Bonds
 from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
@@ -218,6 +219,7 @@ STYLES = {
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
     'uf3': UF3,
+    'mm3_bonds': MM3Bonds,
     'damped_buckingham': DampedBuckingham,
     'mofff_pairs': MOFFFPairs,
     'cosine_buckingham_angles': CosineBuckinghamAngles,

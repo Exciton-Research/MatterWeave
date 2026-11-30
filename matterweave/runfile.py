@@ -116,7 +116,7 @@ def _resolve_system(data,directory):
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
-               'gromos_bonds':'Bonds','quartic_exp_bonds':'Bonds',
+               'mm3_bonds':'Bonds','gromos_bonds':'Bonds','quartic_exp_bonds':'Bonds',
                'initial_length_bonds':'Bonds',
                'expanded_fene_bonds':'Bonds',
                'fene_nm_bonds':'Bonds','nonlinear_bonds':'Bonds','shifted_harmonic_bonds':'Bonds',
@@ -237,7 +237,7 @@ def _resolve_system(data,directory):
                 'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
                 'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp',
                 'expression_dihedrals':'lepton'}
-            bond_styles={'initial_length_bonds':'harmonic/restrain','gromos_bonds':'gromos','quartic_exp_bonds':'quartic/exp','tabulated_bonds':'table','fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
+            bond_styles={'mm3_bonds':'mm3','initial_length_bonds':'harmonic/restrain','gromos_bonds':'gromos','quartic_exp_bonds':'quartic/exp','tabulated_bonds':'table','fene_nm_bonds':'fene/nm','nonlinear_bonds':'nonlinear',
                 'shifted_harmonic_bonds':'harmonic/shift','cut_shifted_harmonic_bonds':'harmonic/shift/cut','gaussian_bonds':'gaussian',
                 'expression_bonds':'lepton'}
             typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','charmm_implicit_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles or style in dihedral_styles or style in bond_styles
@@ -364,7 +364,7 @@ def _parse(data):
         for entry in entries:
             if entry['style'] in ('bonds', 'fene_bonds', 'morse_bonds','dreiding_hydrogen_bonds'):
                 edges.extend(entry.get('bonds', []))
-            elif entry['style'] in ('typed_bonds','class2_bonds','expanded_fene_bonds','tabulated_bonds','gromos_bonds','quartic_exp_bonds','initial_length_bonds'):
+            elif entry['style'] in ('mm3_bonds','typed_bonds','class2_bonds','expanded_fene_bonds','tabulated_bonds','gromos_bonds','quartic_exp_bonds','initial_length_bonds'):
                 edges.extend(row[:-1] for row in entry.get('bonds', []))
         arguments = (edges,spec.get('lj',(1.,1.,1.)),spec.get('coul',(1.,1.,1.)))
         special = (DrudeSpecialBonds(*arguments,pairs=spec['pairs']) if 'pairs' in spec else SpecialBonds(*arguments))

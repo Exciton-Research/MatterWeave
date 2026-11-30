@@ -174,8 +174,8 @@ class LammpsData:
             elif style=='harmonic/restrain' and kind=='Bonds':
                 if len(values)!=1:raise ValueError('initial bond restraints require a single stiffness')
                 result.append((label,*values))
-            elif style in ('gromos','quartic/exp') and kind=='Bonds':
-                if len(values)!=(2 if style=='gromos' else 6):raise ValueError('invalid polynomial bond coefficient count')
+            elif style in ('mm3','gromos','quartic/exp') and kind=='Bonds':
+                if len(values)!=(6 if style=='quartic/exp' else 2):raise ValueError('invalid polynomial bond coefficient count')
                 result.append((label,*values))
             elif style=='spherical' and kind=='Dihedrals':
                 if not values or values[0]!=int(values[0]) or values[0]<1 or len(values)!=1+10*int(values[0]):
