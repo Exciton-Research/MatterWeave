@@ -156,6 +156,12 @@ def _resolve_system(data,directory):
             raise ValueError('each potential must be an object')
         params = dict(entry)
         style = params.get('style')
+        if style=='mdf_pairs' and 'lammps_coefficients' in params:
+            source_style=params.pop('lammps_coefficients');models={'lj/mdf':'lj','lennard/mdf':'lennard','buck/mdf':'buck'}
+            if source_style not in models or 'coefficients' in params:raise ValueError('choose MDF source coefficients or explicit rows')
+            if params.get('model',models[source_style])!=models[source_style]:raise ValueError('MDF source style and model must agree')
+            params['model']=models[source_style]
+            params['coefficients']=imported.pair_coefficients(source_style,params.get('cutoff'),inner=params.get('inner'))
         if style == 'gayberne' and 'lammps_coefficients' in params:
             if 'coefficients' in params or 'well_depths' in params or params.pop('lammps_coefficients') != 'gayberne':
                 raise ValueError('choose imported Gay-Berne parameters or explicit pair and well-depth rows')
@@ -350,7 +356,7 @@ def _parse(data):
            or entry['style'] not in STYLES for entry in entries):
         raise ValueError('expected parameters for a supported potential')
     special = None
-    pair_styles = {'born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+    pair_styles = {'mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
@@ -393,6 +399,7 @@ def _parse(data):
                     (name in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images','meam_images') and field in ('model','total_charge'))):
                 continue
             if name=='yaff_pairs' and field in ('model','energy_shift'):continue
+            if name=='mdf_pairs' and field=='model':continue
             if name=='uf3' and field in ('pairs','triplets','units'):continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue

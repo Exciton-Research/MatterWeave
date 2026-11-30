@@ -297,9 +297,9 @@ class LammpsData:
 
     def pair_coefficients(self,style,cutoff=None,*,inner=None):
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
-        if inner is not None and style!='lj/smooth':
-            raise ValueError('an inner cutoff applies only to smooth LJ coefficient import')
-        if style not in ('lj/switch3/coulgauss/long','mm3/switch3/coulgauss/long','buck6d/coul/gauss/dsf','buck6d/coul/gauss/long','lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
+        if inner is not None and style not in ('lj/smooth','lj/mdf','lennard/mdf','buck/mdf'):
+            raise ValueError('an inner cutoff applies only to smooth LJ or MDF coefficient import')
+        if style not in ('lj/mdf','lennard/mdf','buck/mdf','lj/switch3/coulgauss/long','mm3/switch3/coulgauss/long','buck6d/coul/gauss/dsf','buck6d/coul/gauss/long','lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
                 'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','lj/smooth','cosine/squared',
                 'lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
             raise ValueError('unsupported source pair coefficient style')
@@ -318,6 +318,13 @@ class LammpsData:
                     raise ValueError('supply a positive cosine-squared cutoff for coefficient import')
                 result.append((*(labels*2 if diagonal else labels),*values[:2],radius,wca));continue
             values = _floats(row[offset:])
+            if style in ('lj/mdf','lennard/mdf','buck/mdf'):
+                count=3 if style=='buck/mdf' else 2
+                if len(values) not in (count,count+2):raise ValueError('MDF coefficients require model parameters and optional inner/outer cutoffs')
+                lower,upper=values[-2:] if len(values)==count+2 else (inner,cutoff)
+                if any(v is None or isinstance(v,bool) or not isfinite(v) for v in (lower,upper)) or lower<0 or upper<=0 or lower>upper:
+                    raise ValueError('supply ordered nonnegative inner and positive outer MDF cutoffs')
+                result.append((*(labels*2 if diagonal else labels),*values[:count],lower,upper));continue
             if style in ('lj/switch3/coulgauss/long','mm3/switch3/coulgauss/long'):
                 if len(values) not in (3,4):raise ValueError('YAFF source rows require epsilon, sigma, Gaussian radius and optional cutoff')
                 radius=values[3] if len(values)==4 else cutoff

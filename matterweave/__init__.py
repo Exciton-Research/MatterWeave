@@ -65,6 +65,7 @@ from .yaff_pairs import YAFFPairs
 from .special_radial import Beck,Pirani,WangFrenkel
 from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
+from .mdf_pairs import MDFPairs
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
@@ -251,3 +252,5 @@ __all__ += ['DipolePPPM']
 __all__ += ['DipoleShiftedForce']
 
 __all__ += ['BornGaussian','Pedone','UhlenbeckFord','HarmonicRepulsion']
+
+__all__ += ['MDFPairs']

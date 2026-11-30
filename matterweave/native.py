@@ -111,6 +111,7 @@ from .yaff_pairs import YAFFPairs
 from .special_radial import Beck,Pirani,WangFrenkel
 from .dielectric_correction import DielectricCorrection
 from .fluid_radial import BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion
+from .mdf_pairs import MDFPairs
 from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
@@ -227,6 +228,7 @@ STYLES = {
     'yaff_pairs': YAFFPairs,
     'beck': Beck,'pirani': Pirani,'wang_frenkel': WangFrenkel,
     'dielectric_correction': DielectricCorrection,
+    'mdf_pairs': MDFPairs,
     'born_gaussian': BornGaussian,'pedone': Pedone,'uhlenbeck_ford': UhlenbeckFord,'harmonic_repulsion': HarmonicRepulsion,
     'damped_buckingham': DampedBuckingham,
     'mofff_pairs': MOFFFPairs,

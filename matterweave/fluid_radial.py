@@ -95,12 +95,15 @@ class UhlenbeckFord(_RadialPair):
         if not isfinite(x):return 0.,0.
         lx=2*(lr-log(self.sigma))
         if x<.5:
-            denominator=-expm1(-x);ld=log(denominator) if denominator else lx
+            # Preserve log(x) when the squared distance is subnormal or
+            # rounds to zero; its relative rounding is then much larger
+            # than the analytic core remainder.
+            if x<1e-16:ld=lx-.5*x;ratio=-.5*x
+            else:
+                denominator=-expm1(-x);ld=log(denominator);ratio=log(x/denominator)-x
             value=-ld
-            # x/(exp(x)-1) tends to one even if x itself underflows.
-            ratio=log(x/denominator)-x if denominator else 0.
             return _from_log(1,le+log(value)),_from_log(1,log(2.)+le-lr+ratio)
-        tail=exp(-x);ld=log1p(-tail)
+        lx=log(x);tail=exp(-x);ld=log1p(-tail)
         energy=le+log(-ld) if x<36 else le-x
         force=log(2.)+le+lx-lr-x-ld
         return _from_log(1,energy),_from_log(1,force)
