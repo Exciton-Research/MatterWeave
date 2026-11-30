@@ -383,6 +383,7 @@ def _parse(data):
                     (name == 'reactive_polarization' and field in ('reactive','total_charge')) or
                     (name in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images','meam_images') and field in ('model','total_charge'))):
                 continue
+            if name=='uf3' and field in ('pairs','triplets','units'):continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue
             if (name=='spica_angles' and field=='pairs') or (name=='spica_pairs' and field=='coefficients'):continue

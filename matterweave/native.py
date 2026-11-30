@@ -104,6 +104,7 @@ from .initial_bonds import InitialLengthBonds
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
+from .uf3 import UF3
 from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
@@ -215,6 +216,7 @@ STYLES = {
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
+    'uf3': UF3,
     'dreiding_hydrogen_bonds': DreidingHydrogenBonds,
     'charmm_coulomb': CharmmCoulomb,'charmm_implicit_dihedrals': CharmmImplicitDihedrals,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
@@ -328,6 +330,8 @@ def potential_from_spec(spec, *, base_directory=None):
         path = Path(base_directory or Path.cwd())/filename
         if style in ('tabulated_bonds','tabulated_angles','tabulated_dihedrals','bend_weighted_dihedrals'):
             return STYLES[style].from_file(path,**params)
+        if style == 'uf3':
+            return UF3.from_file(path,**params)
         if style == 'neural_network':
             format_ = params.pop('format','native')
             if format_ == 'n2p2':
