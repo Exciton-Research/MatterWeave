@@ -323,7 +323,7 @@ def _history_models(state,potentials):
 
 
 def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, contact_dt=0.) -> Evaluation:
-    """Sum contributions in particle storage order."""
+    """Accumulate terms and ordered force corrections in particle storage order."""
     potentials = tuple(potentials)
     if isinstance(contact_dt,bool) or not isfinite(contact_dt) or contact_dt < 0:
         raise ValueError('contact history time increment must be finite and nonnegative')
@@ -356,6 +356,10 @@ def evaluate(state: State, potentials: Sequence[Potential], *, virial=False, con
     tally = [0.]*6 if virial else None
     lower,has_lower = [0.]*3,False
     for potential in potentials:
+        if getattr(potential,'force_modifier',False):
+            changed_force,changed_torque=potential._modify_forces(state,forces,torques)
+            forces=list(map(list,changed_force));torques=list(map(list,changed_torque))
+            continue
         if getattr(potential,'history',False):
             term = potential.evaluate_contact(state,dt=contact_dt,index=contact_index,virial=virial)
             contact_history.extend(term.contact_history)

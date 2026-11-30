@@ -112,6 +112,7 @@ from .intrinsic_torque import IntrinsicTorque
 from .sphere_rotational_drag import SphereRotationalDrag
 from .viscous_drag import ViscousDrag
 from .nonlinear_sphere_drag import NonlinearSphereDrag
+from .cundall_damping import CundallDamping
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -255,6 +256,7 @@ STYLES = {'snap': SNAP,
     'sphere_rotational_drag': SphereRotationalDrag,
     'viscous_drag': ViscousDrag,
     'nonlinear_sphere_drag': NonlinearSphereDrag,
+    'cundall_damping': CundallDamping,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
@@ -521,6 +523,7 @@ def split_potentials(potentials):
     potentials = tuple(potentials)
     names = {LennardJones: 'model', LennardJonesMixture: 'model', TabulatedPair: 'model',
              HarmonicBonds: 'bonds', HarmonicAngles: 'angles', FourierDihedrals: 'dihedrals'}
+    if any(getattr(p,'force_modifier',False) for p in potentials):names={}
     result, additional = {}, []
     providers = [p for p in potentials if getattr(p,'equilibrates_charges',False)]
     if len(providers) > 1:

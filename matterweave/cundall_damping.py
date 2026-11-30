@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import islice
 from math import isfinite
 
-from .core import vector
+from .core import Evaluation,vector
 from .interactions import _number
 from .sphere_rotational_drag import SphereRotationalDrag
 
@@ -55,7 +55,8 @@ class CundallDamping:
 
     F[k] becomes F[k]*(1-gamma_linear*scale*sign(F[k]*v[k]));
     torque uses gamma_angular and angular velocity. Signed coefficients
-    are allowed. This explicit operation installs no integration schedule.
+    are allowed. Use apply for supplied arrays, or place this modifier in an ordered
+    native potential sequence to damp only its preceding terms.
     Arrays contain every particle in State order; particles selects IDs.
     """
     gamma_linear: float = .8
@@ -67,6 +68,11 @@ class CundallDamping:
     max_atoms: int = 1000000
     max_operations: int = 10000000
     _scaling: object = field(init=False,repr=False,compare=False)
+
+    dynamics_only=True
+    velocity_dependent=True
+    requires_spheres=True
+    force_modifier=True
 
     def __post_init__(self):
         _number(self.gamma_linear,'Cundall linear coefficient');_number(self.gamma_angular,'Cundall angular coefficient')
@@ -82,6 +88,22 @@ class CundallDamping:
         and both power diagnostics must be representable finite numbers.
         Zero coefficients skip evaluation of particle scale expressions.
         """
+        forces,torques,ideal,measured,selected=self._arrays(state,forces,torques,True)
+        return CundallResponse(forces,torques,_rounded(ideal,'damping power'),_rounded(measured,'removed power'),selected)
+
+    def _modify_forces(self,state,forces,torques):
+        return self._arrays(state,forces,torques,False)[:2]
+
+    def evaluate(self,state):
+        """Evaluate alone against zero initial force and torque arrays."""
+        zero=((0.,)*3,)*len(state.ids);forces,torques=self._modify_forces(state,zero,zero)
+        return Evaluation(0.,forces,torques=torques)
+
+    def evaluate_with_virial(self,state):
+        result=self.evaluate(state)
+        return Evaluation(result.energy,result.forces,(0.,)*6,torques=result.torques)
+
+    def _arrays(self,state,forces,torques,diagnostics):
         if len(state.ids)>self.max_atoms:raise ValueError('Cundall particle count exceeds max_atoms')
         indices=self._scaling._owners(state);work=6+(len(self._scaling._formula.instructions) if self._scaling._formula is not None else 0)
         if len(indices)*work>self.max_operations:raise ValueError('Cundall work exceeds max_operations')
@@ -91,10 +113,11 @@ class CundallDamping:
             for i,scale in zip(indices,scales):
                 row=[]
                 for force,velocity in zip(old[i],velocities[i]):
-                    sign=_sign(force,velocity);value=_rounded(((force,),(-gamma,scale,sign,force)),'force/torque');row.append(value);ideal.append((gamma,scale,abs(force),abs(velocity)));measured.extend(((force,velocity),(-value,velocity)))
+                    sign=_sign(force,velocity);value=_rounded(((force,),(-gamma,scale,sign,force)),'force/torque');row.append(value)
+                    if diagnostics:ideal.append((gamma,scale,abs(force),abs(velocity)));measured.extend(((force,velocity),(-value,velocity)))
                 new[i]=tuple(row)
         selected={state.ids[i] for i in indices}
-        return CundallResponse(tuple(updated[0]),tuple(updated[1]),_rounded(ideal,'damping power'),_rounded(measured,'removed power'),tuple(pid for pid in state.ids if pid in selected))
+        return tuple(updated[0]),tuple(updated[1]),ideal,measured,tuple(pid for pid in state.ids if pid in selected)
 
 
 def cundall_damping(state,forces,torques=None,*,gamma_linear=.8,gamma_angular=.8,**options):
