@@ -1,4 +1,48 @@
-# Working with MatterWeave in Python
+# MatterWeave documentation
+
+Start with the [user guide](user-guide.md) for an end-to-end calculation,
+or the [stretched-bond tutorial](first-simulation.md) for a minimal example
+with an analytic solution. The guides below organize the existing detailed
+documentation by task.
+
+## Start and run
+
+- [Installation and optional dependencies](installation.md)
+- [User guide](user-guide.md)
+- [First simulation and timestep refinement](first-simulation.md)
+- [JSON run files](run-files.md)
+- [Python API, units and numerical conventions](reference.md)
+- [NumPy dynamics and checkpoints](large-systems.md)
+- [Distributed-fluid scope](mpi.md)
+
+## Models and scientific workflows
+
+- [Supported combinations and limitations](native-coverage.md)
+- [Detailed feature catalog](features.md)
+- [Molecular and material imports](system-import.md)
+- [Typed pair compositions](radial-mixtures.md)
+- [Periodic images and exclusions](periodic-images.md)
+- [Electrostatics and mesh methods](mesh-electrostatics.md)
+- [Rotating spheres](sphere-contacts.md) and [ellipsoids](ellipsoids.md)
+- [Free-energy workflows](free-energy-workflows.md)
+- [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
+
+## Files and interoperability
+
+- [State and coefficient imports](system-import.md)
+- [LAMMPS data](general-data.md) and [custom dumps](general-dump.md)
+- [XYZ output](xyz-export.md), [extended XYZ](extxyz-export.md), [DCD](dcd.md)
+- [YAML output](yaml-export.md) and [binary trajectories](binary-dump.md)
+
+## Validation and methods
+
+- [Validation and reproducible results](validation.md)
+- [Reference comparisons](lammps-comparison.md)
+- [Reference-kernel costs](reference-performance.md)
+- [Conservative dynamics and engine checks](engine-validation.md)
+- [Custom potentials](custom-potential.md) and [custom integration](custom-integrator.md)
+
+## Working with MatterWeave in Python
 
 [Install only the features you need](installation.md): the reference engine
 uses the standard library; NumPy, MPI and the desktop GUI are optional.

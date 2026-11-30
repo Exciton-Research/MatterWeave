@@ -9,6 +9,9 @@ The project supports a defined set of physics and workflows. LAMMPS provides
 reference calculations for comparable models. Supported combinations, bounds
 and intentional differences are documented in [native coverage](docs/native-coverage.md).
 
+Start with the [user guide](docs/user-guide.md) or browse the
+[documentation index](docs/README.md).
+
 ## Installation choices
 
 The reference engine needs **Python 3.10 or newer** and the standard library.

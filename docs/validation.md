@@ -1,0 +1,92 @@
+# Validation and reproducible results
+
+MatterWeave uses analytic controls, differential checks, matched LAMMPS
+calculations and continuation tests. These answer different questions.
+Keep the distinction when evaluating a new model or publishing results.
+
+| Check | What it tests | What it does not establish |
+| --- | --- | --- |
+| Analytic configurations | A known force, energy, partition function or limit | General sampling or material accuracy |
+| Energy and cell derivatives | Conservative force and virial consistency for the tested perturbation | Agreement with an external force-field convention |
+| Matched LAMMPS calculation | Agreement under explicitly matched inputs | Complete LAMMPS parity or all possible configurations |
+| Exact continuation | Preservation of supported physical phase in the tested environment | Identical floating-point behavior across environments |
+| Installed-package tests | Runtime modules and required archived fixtures work outside the checkout | Remote CI completion or MPI cluster behavior |
+| Performance measurement | Cost for the recorded model, system and environment | Throughput for another model, host or production duration |
+
+## Verified snapshot
+
+The [2026-11-30 audit-fix record](../benchmarks/results/audit-fixes/README.md)
+contains five passing complete-suite runs with 2,387 discovered tests each.
+The NumPy runs execute all cases; standard-library runs skip 757 optional
+array cases. Python 3.10.12 with NumPy 1.24.4 and Python 3.14.4 with NumPy
+2.5.5 both pass. Installed-wheel tests use tests and examples extracted from
+a fresh source archive in a directory outside the checkout.
+
+The same snapshot records 80 matched LAMMPS multistate controls, comprising
+400 source frames, and 48 independent finite-state MBAR partition checks.
+Eighty selected pre-audit continuations preserve all 511 compared physical
+arrays and metadata blocks byte for byte. Eleven historical checkpoint
+cases also continue exactly. These counts describe that frozen snapshot;
+later documentation changes do not retroactively change its evidence.
+
+The [original audit](../benchmarks/results/scope-audit/README.md) preserves
+the failure cases that motivated the corrections. The follow-up retains
+both before and after performance measurements. Raw JSON results and logs
+are more precise than rounded values in narrative summaries.
+
+## Reproduce the checks
+
+Run the full suite in an environment with the optional features you use:
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+From a checkout, exclude site-packages to test the standard-library path:
+
+```sh
+python3 -S -m unittest discover -s tests
+```
+
+This source-only check is separate from installing a wheel. The package
+workflow builds both distributions, extracts tests and fixtures from the
+source archive, then tests the installed wheel outside the checkout.
+External LAMMPS files and generated benchmark records are checkout resources;
+see [archive contents](installation.md#source-archives-and-package-validation).
+
+For the focused numerical audit and matched-limit timings:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. \
+  python3 -m benchmarks.scope_audit --out /tmp/mw-validation --performance
+```
+
+The collector records diagnostic values. Exit status zero means collection
+completed; inspect MBAR errors and lost-work flags as well as process status.
+Its historical `update_residual` JSON field contains the solver's current
+convergence residual; see [its interpretation](multistate.md).
+
+To rerun the matched multistate comparison, supply a compatible LAMMPS build
+with the documented FEP, MOLECULE and KSPACE support:
+
+```sh
+PYTHONPATH=. python3 -m benchmarks.multistate \
+  --lmp build/reference-fep/lmp --out /tmp/mw-multistate-validation
+```
+
+The saved record identifies the exact source revision and executable hash.
+Use a fresh output directory. A differently configured executable is a new
+comparison and should retain its own provenance.
+
+## Record a scientific calculation
+
+Save the input and all coefficients, model conventions, initial state,
+random seeds and applicable generator state, timestep and controls,
+dependencies, hardware/worker configuration, checkpoints and analysis code.
+State which observations were timed and whether startup, initialization,
+output and neighbor rebuilding were included.
+
+Before interpreting a thermodynamic estimate, assess equilibration, time
+correlation and uncertainty independently of solver residuals. Before
+interpreting a material prediction, justify the physical model independently
+of software agreement.
