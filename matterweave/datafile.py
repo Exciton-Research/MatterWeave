@@ -119,6 +119,11 @@ class LammpsData:
                 except ValueError as exc:raise ValueError('invalid quoted bonded table filename') from exc
                 if len(tokens)!=2:raise ValueError('bonded table coefficients require a filename and section')
                 result.append((label,*tokens));continue
+            if style=='table/cut' and kind=='Dihedrals':
+                try:tokens=shlex.split(' '.join(row[1:]))
+                except ValueError as exc:raise ValueError('invalid quoted bend-weighted table filename') from exc
+                if len(tokens)!=6 or tokens[0]!='aat':raise ValueError('table/cut requires aat, scale, lower/upper degrees, filename and section')
+                k,lower,upper=_floats(tokens[1:4]);result.append((label,k,lower*pi/180,upper*pi/180,tokens[4],tokens[5]));continue
             if style=='lepton' and kind in ('Bonds','Angles','Dihedrals'):
                 try:tokens=shlex.split(' '.join(row[1:]))
                 except ValueError as exc:raise ValueError('invalid quoted bonded expression') from exc

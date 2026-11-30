@@ -57,6 +57,7 @@ from .cosine_impropers import CosineSquaredImpropers,RingImpropers
 from .initial_bonds import InitialLengthBonds
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals,read_dihedral_table
+from .bend_weighted_dihedrals import BendWeightedDihedrals
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .angle_extensions import CosinePeriodicAngles,CosineShiftAngles,CosineShiftExpAngles,CosineSquaredRestrictedAngles
 from .expanded_fene import ExpandedFENEBonds
@@ -192,6 +193,7 @@ __all__ += ['CosineSquaredImpropers','RingImpropers']
 __all__ += ['InitialLengthBonds']
 __all__ += ['SphericalDihedrals']
 __all__ += ['TabulatedDihedrals','read_dihedral_table']
+__all__ += ['BendWeightedDihedrals']
 __all__ += ['CosineSquaredAngles','CosineDeltaAngles','FourierAngles']
 __all__ += ['CosinePeriodicAngles','CosineShiftAngles','CosineShiftExpAngles','CosineSquaredRestrictedAngles']
 __all__ += ['ExpandedFENEBonds']
