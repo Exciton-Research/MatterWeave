@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "positions": [
+    [
+      0.1,
+      0.2,
+      0.3
+    ],
+    [
+      0.7,
+      0.5,
+      0.8
+    ]
+  ],
+  "velocities": [
+    [
+      0.01,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.01,
+      0.0
+    ]
+  ],
+  "masses": [
+    1.0,
+    2.0
+  ],
+  "types": [
+    1,
+    2
+  ],
+  "charges": [
+    0.2,
+    -0.2
+  ],
+  "box": [
+    1.4,
+    1.5,
+    1.6
+  ],
+  "tilts": [
+    0.2,
+    -0.1,
+    0.15
+  ],
+  "potentials": [
+    {
+      "style": "periodic_images",
+      "pair": {
+        "style": "ewald_real",
+        "cutoff": 2.1,
+        "alpha": 0.6,
+        "dielectric": 1.0,
+        "special_bonds": null,
+        "search": "auto",
+        "max_atoms": 1000000,
+        "max_pairs": 1000000
+      },
+      "max_images": 100000,
+      "image_special_bonds": {
+        "bonds": [
+          [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "lj": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coul": [
+          0.3,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "dt": 0.0001,
+  "steps": 13
+}

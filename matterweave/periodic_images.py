@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass,field
 
+from .ewald_real import EwaldReal,DipoleEwaldReal
+
 from .potentials import _VirialPotential,LennardJones,LennardJonesMixture,TabulatedPair
 from .mofff import DampedBuckingham,MOFFFPairs
 from .yaff_pairs import YAFFPairs
@@ -55,7 +57,7 @@ from .adp import ADP
 from .neural_network import NeuralNetworkPotential
 
 
-IMAGE_PAIR_TYPES = (SNAP,NMPair,SplitNMPair,EIM,EDIP,Vashishta,BondValence,BondValenceVector,E3B,CoulombExclusions,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,RelResPairs,SlaterEwald,SlaterCoulomb,MOMB,MDFPairs,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
+IMAGE_PAIR_TYPES = (EwaldReal,DipoleEwaldReal,SNAP,NMPair,SplitNMPair,EIM,EDIP,Vashishta,BondValence,BondValenceVector,E3B,CoulombExclusions,GromacsLennardJones,GromacsCoulomb,RelResLennardJones,RelResPairs,SlaterEwald,SlaterCoulomb,MOMB,MDFPairs,BornGaussian,Pedone,UhlenbeckFord,HarmonicRepulsion,DielectricCorrection,Beck,Pirani,WangFrenkel,YAFFPairs,DampedBuckingham,MOFFFPairs,LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
                     DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid,YukawaColloid,
                     BornMayerHuggins,RadialMixture,EAM,ADP,NeuralNetworkPotential,CharmmForceSwitch,CoulombShiftedForce,Mie,MieMixture,

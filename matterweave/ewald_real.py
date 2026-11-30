@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from decimal import Decimal,localcontext
 from fractions import Fraction
-from math import erfc,exp,pi,sqrt
+from math import erfc,exp,hypot,pi,sqrt
 
 from .core import Evaluation
 from .dipoles import DipoleCut,_result
@@ -11,7 +11,8 @@ from .fast_forward_langevin import _finite
 from .interactions import _number
 from .potentials import _VirialPotential
 from .special_bonds import SpecialBonds,_pair_weight
-from .zero_pair import ZeroPair
+from .zero_pair import ZeroPair,ZeroPairNeighbor
+from .neighbors import image_pairs
 
 
 ROOT_PI=sqrt(pi)
@@ -60,7 +61,15 @@ def _cross(a,b):return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b
 
 def _selection(model,state):
     if model.special_bonds is not None:model.special_bonds._validate_ids(state.ids)
-    return {pid:i for i,pid in enumerate(state.ids)},ZeroPair(model.cutoff,search=model.search,max_atoms=model.max_atoms,max_pairs=model.max_pairs).neighbors(state)
+    lookup={pid:i for i,pid in enumerate(state.ids)}
+    if len(state.ids)>model.max_atoms:raise ValueError('real Ewald owners exceed max_atoms')
+    if getattr(state,'_sum_periodic_images',False) and state.cell is not None and any(state.cell.periodic):
+        def rows():
+            for n,(i,j,delta,_) in enumerate(image_pairs(state,model.cutoff,limit=state._image_limit)):
+                if n>=model.max_pairs:raise ValueError('real Ewald image pairs exceed max_pairs')
+                yield ZeroPairNeighbor(state.ids[i],state.ids[j],delta,hypot(*delta),model.cutoff,1.,1.)
+        return lookup,rows()
+    return lookup,ZeroPair(model.cutoff,search=model.search,max_atoms=model.max_atoms,max_pairs=model.max_pairs).neighbors(state)
 
 
 @dataclass(frozen=True)
