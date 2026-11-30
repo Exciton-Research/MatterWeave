@@ -34,6 +34,8 @@ class MM3Bonds(_Typed):
 
     def __post_init__(self):
         _number(self.angstrom,'MM3 Angstrom length',positive=True)
+        object.__setattr__(self,'angstrom',float(self.angstrom))
         topology,coefficients,terms=_typed_terms(self.bonds,self.coefficients,2,
             lambda bonds,k,reference:_MM3Bond(bonds,k,reference,self.angstrom))
+        coefficients=tuple((label,float(k),float(reference)) for label,k,reference in coefficients)
         object.__setattr__(self,'bonds',topology);object.__setattr__(self,'coefficients',coefficients);object.__setattr__(self,'_terms',terms)

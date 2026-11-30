@@ -48,6 +48,7 @@ class DampedBuckingham(_RadialPair):
         _number(self.decay,'damped Buckingham decay',positive=True);_number(self.damping,'dispersion damping',nonnegative=True)
         _number(self.smooth,'smoothing onset',nonnegative=True)
         if self.smooth>1:raise ValueError('smoothing onset must lie between zero and one')
+        for name in ('amplitude','decay','dispersion','damping','cutoff','smooth'):object.__setattr__(self,name,float(getattr(self,name)))
 
     def radial(self,r):
         _number(r,'damped Buckingham distance',nonnegative=True)
@@ -146,6 +147,7 @@ class MOFFFPairs(_VirialPotential):
         if isinstance(self.kmax,bool) or not isinstance(self.kmax,Integral) or self.kmax<1:raise ValueError('kmax must be a positive integer')
         if type(self.neutralizing_background) is not bool:raise ValueError('neutralizing_background must be a boolean')
         if self.special_bonds is not None and not isinstance(self.special_bonds,SpecialBonds):raise ValueError('MOF-FF molecular weights require a SpecialBonds topology')
+        for name in ('cutoff','smooth','coulomb_smooth','alpha','dielectric'):object.__setattr__(self,name,float(getattr(self,name)))
         rows,parameters=_parameters(self.coefficients,self.cutoff,self.smooth);search_cut=max(radius,max(pair.cutoff for pair,width in parameters.values()));_check_search(search_cut,self.search)
         if not 0<search_cut*search_cut<float('inf'):raise ValueError('MOF-FF cutoff squared exceeds the finite range')
         object.__setattr__(self,'coefficients',rows);object.__setattr__(self,'coulomb_cutoff',float(radius));object.__setattr__(self,'kmax',int(self.kmax))
@@ -259,6 +261,10 @@ class CosineBuckinghamAngles(_Typed):
 
     def __post_init__(self):
         _number(self.cutoff,'MOF-FF angle endpoint cutoff',positive=True)
+        for name in ('cutoff','smooth'):
+            _number(getattr(self,name),'MOF-FF angle '+name)
+            object.__setattr__(self,name,float(getattr(self,name)))
         rows,parameters=_parameters(self.pairs,self.cutoff,self.smooth)
         topology,coefficients,terms=_typed_terms(self.angles,self.coefficients,3,lambda angles,k,m,phase:_CosineBuckLaw(angles,k,m,phase,parameters))
+        coefficients=tuple((label,float(k),int(m),float(phase)) for label,k,m,phase in coefficients)
         object.__setattr__(self,'angles',topology);object.__setattr__(self,'coefficients',coefficients);object.__setattr__(self,'pairs',rows);object.__setattr__(self,'_terms',terms)

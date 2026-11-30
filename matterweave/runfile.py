@@ -204,7 +204,12 @@ def _resolve_system(data,directory):
                 raise ValueError('pair coefficient style must match the selected potential')
             radius=params.get('cutoff') if style=='zbl_mixture' else params.pop('cutoff',None)
             params['coefficients'] = imported.pair_coefficients(coefficient_style,radius)
+        if style=='yaff_pairs' and 'lammps_coefficients' in params:
+            expected=params.get('model','lj')+'/switch3/coulgauss/long'
+            if 'coefficients' in params or params.pop('lammps_coefficients')!=expected:raise ValueError('YAFF pair import must match its selected model without explicit coefficients')
+            params['coefficients']=imported.pair_coefficients(expected,params.get('cutoff',3.))
         if style=='mofff_pairs' and 'lammps_coefficients' in params:
+
             expected='buck6d/coul/gauss/'+params.get('method','dsf')
             if 'coefficients' in params or params.pop('lammps_coefficients')!=expected:raise ValueError('MOF-FF pair import must match its charge method without explicit coefficients')
             params['coefficients']=imported.pair_coefficients(expected,params.get('cutoff',3.))
@@ -345,7 +350,7 @@ def _parse(data):
            or entry['style'] not in STYLES for entry in entries):
         raise ValueError('expected parameters for a supported potential')
     special = None
-    pair_styles = {'damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+    pair_styles = {'yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
@@ -387,6 +392,7 @@ def _parse(data):
                     (name == 'reactive_polarization' and field in ('reactive','total_charge')) or
                     (name in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images','meam_images') and field in ('model','total_charge'))):
                 continue
+            if name=='yaff_pairs' and field in ('model','energy_shift'):continue
             if name=='uf3' and field in ('pairs','triplets','units'):continue
             if name == 'radial_mixture' and field == 'pairs':
                 continue
