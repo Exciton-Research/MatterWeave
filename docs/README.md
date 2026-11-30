@@ -36,6 +36,7 @@ documentation by task.
 
 ## Validation and methods
 
+- [Development and documentation checks](development.md)
 - [Validation and reproducible results](validation.md)
 - [Reference comparisons](lammps-comparison.md)
 - [Reference-kernel costs](reference-performance.md)

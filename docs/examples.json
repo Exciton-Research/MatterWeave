@@ -1,0 +1,14 @@
+{
+  "scenarios": [
+    {"name": "harmonic-bond", "document": "docs/user-guide.md", "language": "python", "block": 0},
+    {"name": "pressure", "document": "docs/user-guide.md", "language": "python", "block": 1},
+    {"name": "cli-continuation", "document": "docs/user-guide.md", "language": "json", "block": 0, "arrays": true,
+      "commands": [
+        [["--input", "pair.json", "--backend", "numpy", "--pressure", "--checkpoint", "pair-phase.npz"], "pair.csv", 0, 20],
+        [["--resume", "pair-phase.npz", "--steps", "10", "--pressure"], "pair-resumed.csv", 20, 30]
+      ]},
+    {"name": "checkpoint-api", "document": "docs/user-guide.md", "language": "python", "block": 2, "arrays": true, "outputs": ["pair-continued.npz"]},
+    {"name": "analytic-mbar", "document": "docs/user-guide.md", "language": "python", "block": 3},
+    {"name": "first-simulation", "document": "docs/first-simulation.md", "language": "python", "block": 0}
+  ]
+}

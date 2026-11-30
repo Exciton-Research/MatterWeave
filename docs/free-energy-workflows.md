@@ -110,8 +110,9 @@ PYTHONPATH=. python3 examples/free_energy_workflow.py \
 For that example, the exact partition-function difference is
 `0.46342207494382087`; weighted FEP differs by about `1.1e-16`.
 Doubling TI intervals from 250 to 500 reduces its trapezoidal error by
-about four. Source and installed-package output is retained in the
-[saved workflow](../benchmarks/results/activation-schedule/workflow/source.json).
+about four. The command above regenerates the complete workflow output;
+the [activation-path report](../benchmarks/results/activation-schedule/README.md)
+describes the accompanying source and continuation controls.
 
 ## Pool multistate samples
 
