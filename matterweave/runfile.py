@@ -109,6 +109,11 @@ def _resolve_system(data,directory):
                 raise ValueError('DCD template_file requires a local LAMMPS data file')
             params['template'] = read_lammps_data(Path(directory or Path.cwd())/spec['template_file'])
         imported = read_dcd(path,**params)
+    elif kind == 'cfg':
+        from .cfg_reader import read_cfg
+        allowed={'file','format','periodic','unwrap','type_by_element','length_scale','max_atoms','max_values','max_columns','max_bytes'}
+        if spec.keys()-allowed:raise ValueError('CFG import contains unsupported coordinate options')
+        imported=read_cfg(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
     elif kind == 'gro':
         from .gro import read_gro
         allowed={'file','format','mass_by_name','type_by_name','frame','length_scale','velocity_scale','periodic','max_atoms','max_bytes'}
@@ -123,7 +128,7 @@ def _resolve_system(data,directory):
         params.setdefault('mass_by_element',())
         imported = {'xyz':read_xyz,'extxyz':read_extxyz,'pdb':read_pdb}[kind](path,**params)
     else:
-        raise ValueError('system format must be lammps_data, lammps_dump, lammps_binary_dump, dcd, xyz, extxyz, pdb or gro')
+        raise ValueError('system format must be lammps_data, lammps_dump, lammps_binary_dump, dcd, xyz, extxyz, pdb, gro or cfg')
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','zero_bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',

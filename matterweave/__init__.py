@@ -521,3 +521,6 @@ __all__ += ['TFMCIntegrator','tfmc_attempts','PronyLangevinIntegrator','prony_au
 
 from .cfg_writer import CFGWriter,write_cfg
 __all__ += ['CFGWriter','write_cfg']
+
+from .cfg_reader import CFGData,read_cfg
+__all__ += ['CFGData','read_cfg']
