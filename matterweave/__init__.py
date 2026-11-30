@@ -358,4 +358,6 @@ from .velocity_initialization import VelocityInitialization,velocity_initializat
 __all__ += ["VelocityInitialization","velocity_initialization","initialize_velocities"]
 
 from .displacement import displace_particles,translate_particles,displace_ramp,displace_random,rotate_particles
+from .velocity_assignment import assign_velocities,set_velocities,ramp_velocities
+__all__ += ["assign_velocities","set_velocities","ramp_velocities"]
 __all__ += ["displace_particles","translate_particles","displace_ramp","displace_random","rotate_particles"]
