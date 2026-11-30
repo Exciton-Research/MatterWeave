@@ -1,0 +1,2081 @@
+{
+  "source_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_tools": {
+    "bar.py": "bbba7b771f44d50661301b722a717a38f23602018825cffbe3635cce32812e06",
+    "nti.py": "674bf6c2df34b99436b9e31fd4612c8a8c45d156ac0bab0c192969c220d06f4e",
+    "fdti.py": "27eff42e43e9dd082859883e82ded72f20b1282b5fb99f30b31d9518422e5e5c",
+    "fep.py": "dcc03f3639f824d1d5693365bba8f9a5c95cae7b5b8528c9fc6a3c07c0eb98b1"
+  },
+  "source": [
+    {
+      "case": "bar-0",
+      "source": 0.03147282791867083,
+      "native": 0.031509183174513476,
+      "error": 3.635525584264748e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-1",
+      "source": 0.054122348588465735,
+      "native": 0.05420327639617882,
+      "error": 8.092780771308539e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-2",
+      "source": -0.4552644616559176,
+      "native": -0.4552617432451662,
+      "error": 2.71841075139001e-06,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-3",
+      "source": -0.0334133491005542,
+      "native": -0.03335812184151591,
+      "error": 5.522725903828879e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-4",
+      "source": 0.14872275620527978,
+      "native": 0.1487768163524697,
+      "error": 5.406014718992158e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-5",
+      "source": 0.41633275544438253,
+      "native": 0.41637223900877457,
+      "error": 3.948356439203993e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-6",
+      "source": -0.05524421239674206,
+      "native": -0.055282337097175976,
+      "error": 3.812470043391969e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-7",
+      "source": 0.2631528646494645,
+      "native": 0.26319380288602506,
+      "error": 4.09382365605393e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-8",
+      "source": -0.6237259567581672,
+      "native": -0.6237921430817188,
+      "error": 6.618632355159804e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-9",
+      "source": 0.06494681830615888,
+      "native": 0.06489420719027915,
+      "error": 5.261111587973044e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-10",
+      "source": 0.07085934378220976,
+      "native": 0.07079979476435422,
+      "error": 5.954901785554245e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-11",
+      "source": -0.04156960219315771,
+      "native": -0.04156165514038759,
+      "error": 7.94705277011587e-06,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-12",
+      "source": -0.06640220919257141,
+      "native": -0.06641488263331088,
+      "error": 1.2673440739477404e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-13",
+      "source": 0.21785382330987466,
+      "native": 0.21782183052087617,
+      "error": 3.199278899848612e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-14",
+      "source": 0.5307628638885673,
+      "native": 0.530768487454331,
+      "error": 5.6235657637238035e-06,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-15",
+      "source": -0.06349142741974635,
+      "native": -0.06346523581744636,
+      "error": 2.6191602299996397e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-16",
+      "source": 0.013917175351319758,
+      "native": 0.013947398270817724,
+      "error": 3.0222919497965503e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-17",
+      "source": 0.10415141030889621,
+      "native": 0.10419497601499525,
+      "error": 4.356570609903576e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-18",
+      "source": -0.0005457715824046964,
+      "native": -0.0005419445795949841,
+      "error": 3.827002809712291e-06,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-19",
+      "source": -0.12216187252825123,
+      "native": -0.12218524925371145,
+      "error": 2.337672546022518e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-20",
+      "source": 0.17855826937673655,
+      "native": 0.1786238807508231,
+      "error": 6.561137408656048e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-21",
+      "source": 0.06252116682880467,
+      "native": 0.062493066219681245,
+      "error": 2.8100609123421494e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-22",
+      "source": -0.2531470523053784,
+      "native": -0.2532024897514437,
+      "error": 5.5437446065342844e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-23",
+      "source": -0.4017788465802574,
+      "native": -0.40169070437925997,
+      "error": 8.814220099745418e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-24",
+      "source": 0.007095030571261053,
+      "native": 0.007101379366430552,
+      "error": 6.3487951694994604e-06,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-25",
+      "source": -0.020284510479374553,
+      "native": -0.020242059684101647,
+      "error": 4.245079527290599e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-26",
+      "source": 0.3804937548664742,
+      "native": 0.38049401286054596,
+      "error": 2.5799407177284905e-07,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-27",
+      "source": 0.05257599577165242,
+      "native": 0.05254447817269886,
+      "error": 3.15175989535621e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-28",
+      "source": -0.11634030898260111,
+      "native": -0.11628732940559207,
+      "error": 5.297957700904632e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-29",
+      "source": -0.25660360566060814,
+      "native": -0.256581240650673,
+      "error": 2.2365009935132463e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-30",
+      "source": 0.007580160866731895,
+      "native": 0.007616266613978442,
+      "error": 3.6105747246546575e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-31",
+      "source": -0.23095234128758738,
+      "native": -0.23093991852961154,
+      "error": 1.2422757975832921e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-32",
+      "source": -0.08777826283675536,
+      "native": -0.0877096793345528,
+      "error": 6.858350220255438e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-33",
+      "source": 0.031230262770935404,
+      "native": 0.031255461099302946,
+      "error": 2.5198328367542072e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-34",
+      "source": -0.10087678081446805,
+      "native": -0.10081601285943904,
+      "error": 6.076795502900356e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-35",
+      "source": 0.6612022720832897,
+      "native": 0.6612140810924854,
+      "error": 1.1809009195618003e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-36",
+      "source": -0.118068585660216,
+      "native": -0.118071765881157,
+      "error": 3.180220941007006e-06,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-37",
+      "source": -0.0832301663167162,
+      "native": -0.08314313811721123,
+      "error": 8.702819950497098e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-38",
+      "source": 0.036657657951515446,
+      "native": 0.03672428704206288,
+      "error": 6.662909054743621e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-39",
+      "source": -0.0933269405912031,
+      "native": -0.09334307895634407,
+      "error": 1.613836514097189e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-40",
+      "source": 0.1307122939859248,
+      "native": 0.13075508756694282,
+      "error": 4.279358101802466e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-41",
+      "source": 0.21112264046021673,
+      "native": 0.21106727420912963,
+      "error": 5.5366251087096696e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-42",
+      "source": -0.06179347138559842,
+      "native": -0.061763003183429324,
+      "error": 3.046820216909274e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-43",
+      "source": 0.02865300807624656,
+      "native": 0.02863565703592243,
+      "error": 1.7351040324128236e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-44",
+      "source": 0.1665512945638332,
+      "native": 0.166631634162116,
+      "error": 8.033959828279702e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-45",
+      "source": -0.0499077791465628,
+      "native": -0.049888797399813466,
+      "error": 1.8981746749337225e-05,
+      "temperature": 100.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-46",
+      "source": -0.0126437083257088,
+      "native": -0.012561350265452262,
+      "error": 8.235806025653873e-05,
+      "temperature": 300.0,
+      "equal_counts": true
+    },
+    {
+      "case": "bar-47",
+      "source": -0.17546556374310993,
+      "native": -0.17541177177600775,
+      "error": 5.37919671021736e-05,
+      "temperature": 600.0,
+      "equal_counts": true
+    },
+    {
+      "case": "integration-0",
+      "source_nti": 0.5001999999999898,
+      "native_nti": 0.5001999999999899,
+      "source_fdti": 0.5001999999999848,
+      "native_fdti": 0.5001999999999899,
+      "error": 5.10702591327572e-15,
+      "expected_forward_difference": 0.5002
+    },
+    {
+      "case": "integration-1",
+      "source_nti": 0.5001999999999898,
+      "native_nti": 0.5001999999999899,
+      "source_fdti": 0.5001999999999781,
+      "native_fdti": 0.5001999999999899,
+      "error": 1.176836406102666e-14,
+      "expected_forward_difference": 0.5002
+    },
+    {
+      "case": "integration-2",
+      "source_nti": 0.4998000000000088,
+      "native_nti": 0.49980000000000874,
+      "source_fdti": 0.49980000000001257,
+      "native_fdti": 0.49980000000000874,
+      "error": 3.83026943495679e-15,
+      "expected_forward_difference": 0.4998
+    },
+    {
+      "case": "integration-3",
+      "source_nti": 0.4998000000000088,
+      "native_nti": 0.49980000000000874,
+      "source_fdti": 0.49980000000001257,
+      "native_fdti": 0.49980000000000874,
+      "error": 3.83026943495679e-15,
+      "expected_forward_difference": 0.4998
+    },
+    {
+      "case": "integration-4",
+      "source_nti": 3.0009999999999546,
+      "native_nti": 3.000999999999955,
+      "source_fdti": 3.0009999999999577,
+      "native_fdti": 3.000999999999955,
+      "error": 2.6645352591003757e-15,
+      "expected_forward_difference": 3.001
+    },
+    {
+      "case": "integration-5",
+      "source_nti": 3.0009999999999546,
+      "native_nti": 3.000999999999955,
+      "source_fdti": 3.000999999999961,
+      "native_fdti": 3.000999999999955,
+      "error": 5.773159728050814e-15,
+      "expected_forward_difference": 3.001
+    },
+    {
+      "case": "integration-6",
+      "source_nti": 2.9990000000000547,
+      "native_nti": 2.9990000000000543,
+      "source_fdti": 2.9990000000000543,
+      "native_fdti": 2.9990000000000543,
+      "error": 4.440892098500626e-16,
+      "expected_forward_difference": 2.999
+    },
+    {
+      "case": "integration-7",
+      "source_nti": 2.9990000000000547,
+      "native_nti": 2.9990000000000543,
+      "source_fdti": 2.9990000000000543,
+      "native_fdti": 2.9990000000000543,
+      "error": 4.440892098500626e-16,
+      "expected_forward_difference": 2.999
+    },
+    {
+      "case": "integration-8",
+      "source_nti": 0.1995000000000016,
+      "native_nti": 0.19950000000000162,
+      "source_fdti": 0.19950000000000503,
+      "native_fdti": 0.19950000000000162,
+      "error": 3.4139358007223564e-15,
+      "expected_forward_difference": 0.19949999999999996
+    },
+    {
+      "case": "integration-9",
+      "source_nti": 0.1995000000000016,
+      "native_nti": 0.19950000000000162,
+      "source_fdti": 0.19950000000001164,
+      "native_fdti": 0.19950000000000162,
+      "error": 1.0019762797242038e-14,
+      "expected_forward_difference": 0.19949999999999996
+    },
+    {
+      "case": "integration-10",
+      "source_nti": 0.2004999999999939,
+      "native_nti": 0.2004999999999939,
+      "source_fdti": 0.2004999999999951,
+      "native_fdti": 0.2004999999999939,
+      "error": 1.1934897514720433e-15,
+      "expected_forward_difference": 0.20049999999999996
+    },
+    {
+      "case": "integration-11",
+      "source_nti": 0.2004999999999939,
+      "native_nti": 0.2004999999999939,
+      "source_fdti": 0.2004999999999951,
+      "native_fdti": 0.2004999999999939,
+      "error": 1.1934897514720433e-15,
+      "expected_forward_difference": 0.20049999999999996
+    },
+    {
+      "case": "path-0",
+      "source": 0.1494552070229665,
+      "native": 0.14945520702296655,
+      "error": 5.551115123125783e-17,
+      "temperature": 0.7,
+      "volume_weighted": false
+    },
+    {
+      "case": "path-1",
+      "source": 0.06884707195758828,
+      "native": 0.06884707195758855,
+      "error": 2.636779683484747e-16,
+      "temperature": 0.7,
+      "volume_weighted": true
+    },
+    {
+      "case": "path-2",
+      "source": -0.30905408578740456,
+      "native": -0.30905408578740395,
+      "error": 6.106226635438361e-16,
+      "temperature": 2.0,
+      "volume_weighted": false
+    },
+    {
+      "case": "path-3",
+      "source": 0.10803579293004043,
+      "native": 0.10803579293004005,
+      "error": 3.7470027081099033e-16,
+      "temperature": 2.0,
+      "volume_weighted": true
+    }
+  ],
+  "independent": [
+    {
+      "reference_counts": [
+        3,
+        4,
+        3
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        1
+      ],
+      "temperature": 1.111632574518561,
+      "expected": 0.3964914861968765,
+      "actual": 0.39649148619695535,
+      "error": 7.882583474838611e-14
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        2
+      ],
+      "temperature": 2.22350159705565,
+      "expected": -0.29690726475769097,
+      "actual": -0.2969072647577218,
+      "error": 3.0808688933348094e-14
+    },
+    {
+      "reference_counts": [
+        1,
+        1,
+        4
+      ],
+      "perturbed_counts": [
+        2,
+        3,
+        4
+      ],
+      "temperature": 0.38481586463210793,
+      "expected": -0.15602940615479438,
+      "actual": -0.15602940615485736,
+      "error": 6.2977401071862e-14
+    },
+    {
+      "reference_counts": [
+        4,
+        2,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        3,
+        4
+      ],
+      "temperature": 1.1909064792521065,
+      "expected": 0.140268580309169,
+      "actual": 0.14026858030899766,
+      "error": 1.7133516827527728e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        4,
+        1,
+        2
+      ],
+      "temperature": 0.6582877211082564,
+      "expected": -0.0,
+      "actual": 1.037483975513668e-13,
+      "error": 1.037483975513668e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        3,
+        4
+      ],
+      "perturbed_counts": [
+        2,
+        3,
+        3
+      ],
+      "temperature": 2.127067673890937,
+      "expected": 0.25053248767743697,
+      "actual": 0.25053248767770586,
+      "error": 2.688960165642129e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        3,
+        1
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        4
+      ],
+      "temperature": 0.7386311811651596,
+      "expected": -0.263451235133483,
+      "actual": -0.2634512351333088,
+      "error": 1.7419399256368706e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        4,
+        3
+      ],
+      "temperature": 1.476255907941399,
+      "expected": -0.0,
+      "actual": 0.0,
+      "error": 0.0
+    },
+    {
+      "reference_counts": [
+        2,
+        3,
+        4
+      ],
+      "perturbed_counts": [
+        3,
+        3,
+        1
+      ],
+      "temperature": 2.498205518958337,
+      "expected": 0.6278350917252187,
+      "actual": 0.6278350917252894,
+      "error": 7.072120666862247e-14
+    },
+    {
+      "reference_counts": [
+        1,
+        3,
+        2
+      ],
+      "perturbed_counts": [
+        3,
+        2,
+        3
+      ],
+      "temperature": 0.6040231406971945,
+      "expected": -0.17376662892460254,
+      "actual": -0.17376662892462771,
+      "error": 2.5174307083375425e-14
+    },
+    {
+      "reference_counts": [
+        3,
+        1,
+        1
+      ],
+      "perturbed_counts": [
+        3,
+        1,
+        1
+      ],
+      "temperature": 1.8668077130235825,
+      "expected": -0.0,
+      "actual": 0.0,
+      "error": 0.0
+    },
+    {
+      "reference_counts": [
+        4,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        3,
+        1,
+        1
+      ],
+      "temperature": 1.0704976004352285,
+      "expected": 0.5031377573034087,
+      "actual": 0.5031377573032104,
+      "error": 1.9828583219805296e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        4,
+        2,
+        2
+      ],
+      "temperature": 0.6605480240818642,
+      "expected": -0.0,
+      "actual": -2.0820925806983133e-13,
+      "error": 2.0820925806983133e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        4,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        1,
+        4
+      ],
+      "temperature": 1.349552863706619,
+      "expected": 0.6893861834081128,
+      "actual": 0.6893861834079786,
+      "error": 1.341149413747189e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        2,
+        1
+      ],
+      "perturbed_counts": [
+        4,
+        2,
+        3
+      ],
+      "temperature": 0.856510612782678,
+      "expected": -0.34728516820771865,
+      "actual": -0.3472851682078588,
+      "error": 1.4016565685892601e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        4,
+        3
+      ],
+      "perturbed_counts": [
+        4,
+        2,
+        1
+      ],
+      "temperature": 2.756207325561294,
+      "expected": 0.9830700933280984,
+      "actual": 0.9830700933288447,
+      "error": 7.462919171530302e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        1
+      ],
+      "perturbed_counts": [
+        4,
+        4,
+        4
+      ],
+      "temperature": 1.497974737805746,
+      "expected": -1.6456934550677822,
+      "actual": -1.645693455067463,
+      "error": 3.19300141882195e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        3,
+        2,
+        1
+      ],
+      "temperature": 0.6676416364300228,
+      "expected": 0.10291741213667129,
+      "actual": 0.1029174121366501,
+      "error": 2.1191381982532675e-14
+    },
+    {
+      "reference_counts": [
+        4,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        4,
+        1,
+        2
+      ],
+      "temperature": 1.510957328467792,
+      "expected": 0.20176023626653253,
+      "actual": 0.2017602362662526,
+      "error": 2.799149800836176e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        4,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        4,
+        3
+      ],
+      "temperature": 1.4125598161845374,
+      "expected": -0.0,
+      "actual": 0.0,
+      "error": 0.0
+    },
+    {
+      "reference_counts": [
+        1,
+        1,
+        2
+      ],
+      "perturbed_counts": [
+        4,
+        4,
+        2
+      ],
+      "temperature": 2.3207632114938006,
+      "expected": -2.126493821566269,
+      "actual": -2.126493821566371,
+      "error": 1.0169642905566434e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        1,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        2,
+        3
+      ],
+      "temperature": 0.8722519840630722,
+      "expected": -0.48812598133969193,
+      "actual": -0.4881259813398186,
+      "error": 1.2667644710973036e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        2,
+        2
+      ],
+      "temperature": 0.45482483318103506,
+      "expected": 0.15303592889129292,
+      "actual": 0.15303592889140022,
+      "error": 1.0730305533002138e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        2,
+        3
+      ],
+      "perturbed_counts": [
+        3,
+        4,
+        1
+      ],
+      "temperature": 0.45096597527367566,
+      "expected": -0.0,
+      "actual": 6.176034337022689e-14,
+      "error": 6.176034337022689e-14
+    },
+    {
+      "reference_counts": [
+        4,
+        2,
+        1
+      ],
+      "perturbed_counts": [
+        1,
+        1,
+        3
+      ],
+      "temperature": 0.7882159658572396,
+      "expected": 0.265212788972535,
+      "actual": 0.2652127889723863,
+      "error": 1.4865886299730846e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        2,
+        3
+      ],
+      "perturbed_counts": [
+        4,
+        2,
+        4
+      ],
+      "temperature": 1.2530486578004267,
+      "expected": -0.2796097274710912,
+      "actual": -0.2796097274714089,
+      "error": 3.1769031849648854e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        3,
+        3
+      ],
+      "perturbed_counts": [
+        4,
+        1,
+        4
+      ],
+      "temperature": 1.264934518394739,
+      "expected": -0.14898782748307776,
+      "actual": -0.14898782748358438,
+      "error": 5.066225217120746e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        2,
+        1
+      ],
+      "perturbed_counts": [
+        1,
+        3,
+        4
+      ],
+      "temperature": 1.7717987252549872,
+      "expected": -0.23659075123365228,
+      "actual": -0.23659075123367682,
+      "error": 2.453592884421596e-14
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        2
+      ],
+      "perturbed_counts": [
+        1,
+        4,
+        4
+      ],
+      "temperature": 0.17576033123385132,
+      "expected": -0.10330957891803721,
+      "actual": -0.10330957891798229,
+      "error": 5.492828414332962e-14
+    },
+    {
+      "reference_counts": [
+        3,
+        4,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        1,
+        3
+      ],
+      "temperature": 0.2865582688873898,
+      "expected": 0.11618937947371395,
+      "actual": 0.11618937947367369,
+      "error": 4.025946243046974e-14
+    },
+    {
+      "reference_counts": [
+        4,
+        4,
+        2
+      ],
+      "perturbed_counts": [
+        1,
+        3,
+        1
+      ],
+      "temperature": 0.6094999982192879,
+      "expected": 0.42247320531699106,
+      "actual": 0.42247320531709076,
+      "error": 9.969802761133906e-14
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        2,
+        4
+      ],
+      "temperature": 0.20669479262339013,
+      "expected": -0.03186214279964977,
+      "actual": -0.03186214279967978,
+      "error": 3.0003777240494856e-14
+    },
+    {
+      "reference_counts": [
+        1,
+        3,
+        1
+      ],
+      "perturbed_counts": [
+        2,
+        3,
+        3
+      ],
+      "temperature": 2.8080505093439805,
+      "expected": -1.3197939304970072,
+      "actual": -1.3197939304964872,
+      "error": 5.200284647344233e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        3,
+        1
+      ],
+      "perturbed_counts": [
+        4,
+        3,
+        1
+      ],
+      "temperature": 0.1775057369006128,
+      "expected": -0.08342834055522672,
+      "actual": -0.0834283405552189,
+      "error": 7.813194535799539e-15
+    },
+    {
+      "reference_counts": [
+        2,
+        4,
+        2
+      ],
+      "perturbed_counts": [
+        4,
+        3,
+        4
+      ],
+      "temperature": 0.5749477522322084,
+      "expected": -0.18309425689656153,
+      "actual": -0.18309425689664616,
+      "error": 8.462675005205256e-14
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        2,
+        3,
+        1
+      ],
+      "temperature": 0.22201682436578807,
+      "expected": -0.0,
+      "actual": 0.0,
+      "error": 0.0
+    },
+    {
+      "reference_counts": [
+        3,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        3,
+        4,
+        4
+      ],
+      "temperature": 1.282937727796348,
+      "expected": -0.25744800607152524,
+      "actual": -0.257448006071136,
+      "error": 3.892441924335799e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        3,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        4,
+        2
+      ],
+      "temperature": 2.8990956847935743,
+      "expected": -0.0,
+      "actual": 6.177549099072185e-13,
+      "error": 6.177549099072185e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        4,
+        2,
+        3
+      ],
+      "temperature": 1.2397683701437108,
+      "expected": -0.0,
+      "actual": 3.2432408163627705e-13,
+      "error": 3.2432408163627705e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        4,
+        4
+      ],
+      "perturbed_counts": [
+        1,
+        3,
+        4
+      ],
+      "temperature": 0.1875397207900104,
+      "expected": 0.07604081316469655,
+      "actual": 0.07604081316465656,
+      "error": 3.998190667431345e-14
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        2
+      ],
+      "perturbed_counts": [
+        4,
+        1,
+        3
+      ],
+      "temperature": 1.8988680400314069,
+      "expected": -0.892474870273498,
+      "actual": -0.8924748702737137,
+      "error": 2.1571633368466792e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        4,
+        3
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        4
+      ],
+      "temperature": 1.929207787730004,
+      "expected": -0.43049027697710324,
+      "actual": -0.43049027697718795,
+      "error": 8.471001677889944e-14
+    },
+    {
+      "reference_counts": [
+        3,
+        1,
+        2
+      ],
+      "perturbed_counts": [
+        1,
+        3,
+        2
+      ],
+      "temperature": 1.6241633674764901,
+      "expected": -0.0,
+      "actual": 8.114174462726855e-13,
+      "error": 8.114174462726855e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        4,
+        2,
+        3
+      ],
+      "temperature": 0.20374645578959505,
+      "expected": -0.051204424051023004,
+      "actual": -0.05120442405096081,
+      "error": 6.219330606072049e-14
+    },
+    {
+      "reference_counts": [
+        3,
+        1,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        1,
+        4
+      ],
+      "temperature": 0.8492745114224479,
+      "expected": -0.13091624329573304,
+      "actual": -0.13091624329597654,
+      "error": 2.4349966487591246e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        4,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        3,
+        3
+      ],
+      "temperature": 1.7488168914328013,
+      "expected": 0.390237211752592,
+      "actual": 0.39023721175291604,
+      "error": 3.2401858973685194e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        4
+      ],
+      "perturbed_counts": [
+        4,
+        1,
+        3
+      ],
+      "temperature": 2.634847597736043,
+      "expected": -0.3518348690790717,
+      "actual": -0.3518348690801245,
+      "error": 1.052824494252036e-12
+    },
+    {
+      "reference_counts": [
+        3,
+        3,
+        1
+      ],
+      "perturbed_counts": [
+        4,
+        1,
+        1
+      ],
+      "temperature": 1.8777363322931904,
+      "expected": 0.289454332159338,
+      "actual": 0.28945433215892863,
+      "error": 4.0939474033052647e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        2
+      ],
+      "perturbed_counts": [
+        1,
+        3,
+        1
+      ],
+      "temperature": 1.3341387252105867,
+      "expected": -0.0,
+      "actual": -1.8274063258560336e-13,
+      "error": 1.8274063258560336e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        3,
+        2
+      ],
+      "perturbed_counts": [
+        4,
+        2,
+        4
+      ],
+      "temperature": 0.9927249339150691,
+      "expected": -0.3540801101507391,
+      "actual": -0.35408011015047586,
+      "error": 2.632338791386246e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        3,
+        3,
+        1
+      ],
+      "temperature": 2.045386817396928,
+      "expected": 0.27312335018285194,
+      "actual": 0.2731233501829527,
+      "error": 1.0075273948473296e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        4
+      ],
+      "perturbed_counts": [
+        1,
+        1,
+        1
+      ],
+      "temperature": 1.7606019615783277,
+      "expected": 1.4917542750388308,
+      "actual": 1.4917542750386266,
+      "error": 2.042810365310288e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        4,
+        1
+      ],
+      "perturbed_counts": [
+        1,
+        2,
+        1
+      ],
+      "temperature": 1.9153034051223035,
+      "expected": 1.071834024192916,
+      "actual": 1.0718340241928894,
+      "error": 2.6645352591003757e-14
+    },
+    {
+      "reference_counts": [
+        2,
+        2,
+        3
+      ],
+      "perturbed_counts": [
+        3,
+        3,
+        1
+      ],
+      "temperature": 0.3042189370094448,
+      "expected": -0.0,
+      "actual": -5.834506682724206e-14,
+      "error": 5.834506682724206e-14
+    },
+    {
+      "reference_counts": [
+        3,
+        3,
+        3
+      ],
+      "perturbed_counts": [
+        4,
+        3,
+        1
+      ],
+      "temperature": 2.5530925737821533,
+      "expected": 0.3007109936518313,
+      "actual": 0.30071099365128723,
+      "error": 5.44064793217558e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        1,
+        1
+      ],
+      "perturbed_counts": [
+        1,
+        2,
+        4
+      ],
+      "temperature": 2.9577622281409175,
+      "expected": -0.45594105823530884,
+      "actual": -0.4559410582349658,
+      "error": 3.4305891460917337e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        3,
+        3
+      ],
+      "perturbed_counts": [
+        3,
+        1,
+        4
+      ],
+      "temperature": 1.81360395692372,
+      "expected": -0.0,
+      "actual": -3.4780622795583904e-13,
+      "error": 3.4780622795583904e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        4,
+        4
+      ],
+      "perturbed_counts": [
+        2,
+        3,
+        2
+      ],
+      "temperature": 2.1304449952642486,
+      "expected": 0.5354115659687523,
+      "actual": 0.5354115659692168,
+      "error": 4.645173135031655e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        1,
+        4
+      ],
+      "perturbed_counts": [
+        1,
+        1,
+        1
+      ],
+      "temperature": 1.3051871448552683,
+      "expected": 1.2801657323289004,
+      "actual": 1.2801657323291786,
+      "error": 2.7822188997106423e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        4,
+        2
+      ],
+      "perturbed_counts": [
+        4,
+        1,
+        4
+      ],
+      "temperature": 2.012307074485554,
+      "expected": -0.0,
+      "actual": -3.1714648118861385e-13,
+      "error": 3.1714648118861385e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        4,
+        2
+      ],
+      "perturbed_counts": [
+        3,
+        4,
+        2
+      ],
+      "temperature": 2.070795118525751,
+      "expected": -0.0,
+      "actual": 0.0,
+      "error": 0.0
+    },
+    {
+      "reference_counts": [
+        1,
+        3,
+        3
+      ],
+      "perturbed_counts": [
+        3,
+        4,
+        4
+      ],
+      "temperature": 0.9718590663180618,
+      "expected": -0.43926584035058125,
+      "actual": -0.43926584035037414,
+      "error": 2.0711210524382295e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        1
+      ],
+      "perturbed_counts": [
+        4,
+        4,
+        1
+      ],
+      "temperature": 2.380791853890009,
+      "expected": -1.930656052841099,
+      "actual": -1.9306560528408347,
+      "error": 2.6423307986078726e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        4
+      ],
+      "perturbed_counts": [
+        2,
+        1,
+        2
+      ],
+      "temperature": 1.0205951693886122,
+      "expected": 0.343401939328992,
+      "actual": 0.3434019393292548,
+      "error": 2.6278978992877455e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        2,
+        3,
+        3
+      ],
+      "temperature": 1.9043590996782387,
+      "expected": -0.2542917226372172,
+      "actual": -0.2542917226376278,
+      "error": 4.105604745063829e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        4,
+        4
+      ],
+      "perturbed_counts": [
+        2,
+        2,
+        1
+      ],
+      "temperature": 0.17713439360082345,
+      "expected": 0.10411723445408726,
+      "actual": 0.10411723445403191,
+      "error": 5.5344617777564054e-14
+    },
+    {
+      "reference_counts": [
+        2,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        3,
+        1,
+        2
+      ],
+      "temperature": 2.749368722205092,
+      "expected": 0.7909440919380656,
+      "actual": 0.7909440919376158,
+      "error": 4.497513472756509e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        1,
+        3
+      ],
+      "temperature": 1.5801848736585467,
+      "expected": -0.2881017661876847,
+      "actual": -0.2881017661877767,
+      "error": 9.203748874142548e-14
+    },
+    {
+      "reference_counts": [
+        4,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        1,
+        2,
+        1
+      ],
+      "temperature": 2.084433082268805,
+      "expected": 1.909946714494784,
+      "actual": 1.9099467144948754,
+      "error": 9.14823772291129e-14
+    },
+    {
+      "reference_counts": [
+        3,
+        3,
+        4
+      ],
+      "perturbed_counts": [
+        1,
+        1,
+        1
+      ],
+      "temperature": 1.2082640862191694,
+      "expected": 1.454717100251608,
+      "actual": 1.4547171002517614,
+      "error": 1.5343282200319663e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        4
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        3
+      ],
+      "temperature": 1.9270773586212784,
+      "expected": -0.48430234463498534,
+      "actual": -0.48430234463439714,
+      "error": 5.881961584464079e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        2,
+        2
+      ],
+      "perturbed_counts": [
+        3,
+        4,
+        3
+      ],
+      "temperature": 2.1030429991341015,
+      "expected": -1.0742882518393773,
+      "actual": -1.0742882518390942,
+      "error": 2.831068712794149e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        1,
+        4,
+        1
+      ],
+      "temperature": 2.4653235985447832,
+      "expected": 0.3800313087098613,
+      "actual": 0.380031308710741,
+      "error": 8.796852135617428e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        3,
+        3
+      ],
+      "perturbed_counts": [
+        4,
+        3,
+        2
+      ],
+      "temperature": 2.717967554042139,
+      "expected": -0.0,
+      "actual": 5.792715132344372e-13,
+      "error": 5.792715132344372e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        4,
+        4
+      ],
+      "perturbed_counts": [
+        3,
+        1,
+        3
+      ],
+      "temperature": 0.6223271898969552,
+      "expected": 0.15639980193261616,
+      "actual": 0.15639980193256658,
+      "error": 4.957145804951324e-14
+    },
+    {
+      "reference_counts": [
+        2,
+        4,
+        4
+      ],
+      "perturbed_counts": [
+        1,
+        1,
+        1
+      ],
+      "temperature": 2.5157217795745663,
+      "expected": 3.0288606058582253,
+      "actual": 3.0288606058580783,
+      "error": 1.4699352846037073e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        3,
+        2
+      ],
+      "perturbed_counts": [
+        1,
+        4,
+        2
+      ],
+      "temperature": 2.1778447260534692,
+      "expected": 0.2908106391898917,
+      "actual": 0.2908106391896995,
+      "error": 1.921796055626146e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        4,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        2,
+        2
+      ],
+      "temperature": 1.8431105529591387,
+      "expected": 0.9415080978850321,
+      "actual": 0.9415080978849247,
+      "error": 1.0735856648125264e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        2,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        3,
+        3
+      ],
+      "temperature": 1.8657169890383964,
+      "expected": -0.0,
+      "actual": 3.051236206478652e-13,
+      "error": 3.051236206478652e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        3,
+        2
+      ],
+      "perturbed_counts": [
+        3,
+        2,
+        1
+      ],
+      "temperature": 1.8225473453244012,
+      "expected": -0.0,
+      "actual": -2.4971134066570746e-13,
+      "error": 2.4971134066570746e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        1,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        1,
+        3
+      ],
+      "temperature": 2.660078705506958,
+      "expected": 0.8950426316303869,
+      "actual": 0.8950426316310923,
+      "error": 7.054357098468245e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        2,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        3,
+        3
+      ],
+      "temperature": 0.9022382080198479,
+      "expected": -0.12047712439594398,
+      "actual": -0.12047712439577692,
+      "error": 1.6706080963047043e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        4,
+        3
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        1
+      ],
+      "temperature": 2.5764798708820886,
+      "expected": 0.34404094522793555,
+      "actual": 0.34404094522873174,
+      "error": 7.96196442109931e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        3,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        2
+      ],
+      "temperature": 1.8940347668603699,
+      "expected": -0.2529131000981281,
+      "actual": -0.25291310009785317,
+      "error": 2.7494673204842e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        2,
+        1
+      ],
+      "perturbed_counts": [
+        2,
+        1,
+        4
+      ],
+      "temperature": 0.5446289872656259,
+      "expected": -0.0,
+      "actual": 8.583539214996266e-14,
+      "error": 8.583539214996266e-14
+    },
+    {
+      "reference_counts": [
+        3,
+        3,
+        1
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        1
+      ],
+      "temperature": 2.17192387304419,
+      "expected": -0.0,
+      "actual": 4.627999926960893e-13,
+      "error": 4.627999926960893e-13
+    },
+    {
+      "reference_counts": [
+        3,
+        4,
+        3
+      ],
+      "perturbed_counts": [
+        1,
+        1,
+        3
+      ],
+      "temperature": 2.627625437979455,
+      "expected": 1.8213311639030507,
+      "actual": 1.821331163903879,
+      "error": 8.282263763703668e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        1,
+        4
+      ],
+      "perturbed_counts": [
+        3,
+        3,
+        2
+      ],
+      "temperature": 2.8946760767690054,
+      "expected": -0.3865301277278547,
+      "actual": -0.38653012772874956,
+      "error": 8.948397578478762e-13
+    },
+    {
+      "reference_counts": [
+        2,
+        2,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        2
+      ],
+      "temperature": 2.7621483955539077,
+      "expected": -0.7946205748523095,
+      "actual": -0.7946205748528983,
+      "error": 5.887512699587205e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        1,
+        4
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        4
+      ],
+      "temperature": 0.29575252049828243,
+      "expected": -0.031160638066800896,
+      "actual": -0.03116063806689329,
+      "error": 9.23948417774767e-14
+    },
+    {
+      "reference_counts": [
+        2,
+        2,
+        4
+      ],
+      "perturbed_counts": [
+        3,
+        3,
+        1
+      ],
+      "temperature": 1.627860361523655,
+      "expected": 0.21737046107251254,
+      "actual": 0.21737046107300992,
+      "error": 4.973799150320701e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        2,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        2,
+        4
+      ],
+      "temperature": 2.0137912250629992,
+      "expected": -0.9464891843228257,
+      "actual": -0.9464891843227371,
+      "error": 8.859579736508749e-14
+    },
+    {
+      "reference_counts": [
+        2,
+        4,
+        1
+      ],
+      "perturbed_counts": [
+        1,
+        2,
+        1
+      ],
+      "temperature": 0.7406282302103083,
+      "expected": 0.41446725061635936,
+      "actual": 0.41446725061634904,
+      "error": 1.0325074129013956e-14
+    },
+    {
+      "reference_counts": [
+        2,
+        3,
+        4
+      ],
+      "perturbed_counts": [
+        4,
+        4,
+        2
+      ],
+      "temperature": 2.8948538202037644,
+      "expected": -0.30500329125069714,
+      "actual": -0.3050032912502328,
+      "error": 4.643507800494717e-13
+    },
+    {
+      "reference_counts": [
+        1,
+        3,
+        1
+      ],
+      "perturbed_counts": [
+        4,
+        2,
+        1
+      ],
+      "temperature": 1.8576458088922376,
+      "expected": -0.6250462401679934,
+      "actual": -0.6250462401684252,
+      "error": 4.318767565791859e-13
+    },
+    {
+      "reference_counts": [
+        4,
+        4,
+        2
+      ],
+      "perturbed_counts": [
+        2,
+        4,
+        3
+      ],
+      "temperature": 1.0374048061909726,
+      "expected": 0.10930150532618821,
+      "actual": 0.10930150532638956,
+      "error": 2.0135282330357995e-13
+    }
+  ],
+  "source_audits": [
+    {
+      "case": "exact-root-audit",
+      "source": 49.99990463256836,
+      "native": 0.0,
+      "reason": "source bisection does not return an exact midpoint root"
+    }
+  ]
+}
