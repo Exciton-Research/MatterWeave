@@ -13,6 +13,7 @@ from .special_bonds import SpecialBonds,_pair_weight
 from .mie import Mie
 from .zbl import ZBL
 from .gaussian_pairs import GaussianPair,GaussianBarrier
+from .expanded_lj import ExpandedLennardJones
 from .pair_expression import ExpressionPair,ChargeExpressionPair,SphereExpressionPair
 
 
@@ -47,7 +48,7 @@ class BornMayerHuggins(_RadialPair):
             exponential/self.rho-6*self.dispersion*sixth*inverse+8*self.repulsion*eighth*inverse)
 
 
-_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,
+_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ZBL,GaussianPair,GaussianBarrier,ExpandedLennardJones,
     ExpressionPair,ChargeExpressionPair,SphereExpressionPair)
 
 
@@ -75,7 +76,8 @@ class RadialMixture(_VirialPotential):
             key=tuple(sorted(map(particle_type,row[:2])))
             pair=row[2]
             if isinstance(pair,dict):
-                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier','expression_pair',
+                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born','mie','zbl','gaussian_pair','gaussian_barrier',
+                        'expanded_lj','expression_pair',
                         'charge_expression_pair','sphere_expression_pair'):
                     raise ValueError('radial mixture requires a supported radial pair or expression')
                 from .native import potential_from_spec

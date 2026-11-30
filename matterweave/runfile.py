@@ -151,6 +151,12 @@ def _resolve_system(data,directory):
             if params.get('method',method)!=method:raise ValueError('Gaussian source style and method must agree')
             params['method']=method
             params['coefficients']=imported.pair_coefficients(source_style,params.pop('cutoff',None))
+        if style=='expanded_lj_mixture' and 'lammps_coefficients' in params:
+            if 'coefficients' in params:raise ValueError('choose imported or explicit expanded LJ coefficients')
+            source_style=params.pop('lammps_coefficients')
+            if source_style not in ('lj/expand','lj/expand/coul/long'):
+                raise ValueError('expanded LJ import requires lj/expand or lj/expand/coul/long')
+            params['coefficients']=imported.pair_coefficients(source_style,params.pop('cutoff',None))
         if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid','mie_mixture','zbl_mixture') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
@@ -293,7 +299,7 @@ def _parse(data):
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
-        'gaussian_pair','gaussian_barrier','gaussian_mixture'))
+        'gaussian_pair','gaussian_barrier','gaussian_mixture','expanded_lj','expanded_lj_mixture'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):

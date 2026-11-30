@@ -75,6 +75,7 @@ from .radial_mixture import BornMayerHuggins,RadialMixture
 from .mie import Mie,MieMixture
 from .zbl import ZBL,ZBLMixture
 from .gaussian_pairs import GaussianPair,GaussianBarrier,GaussianMixture
+from .expanded_lj import ExpandedLennardJones,ExpandedLennardJonesMixture
 from .comb import COMB
 from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
@@ -161,6 +162,7 @@ STYLES = {
     'mie': Mie, 'mie_mixture': MieMixture,
     'zbl': ZBL, 'zbl_mixture': ZBLMixture,
     'gaussian_pair': GaussianPair, 'gaussian_barrier': GaussianBarrier, 'gaussian_mixture': GaussianMixture,
+    'expanded_lj': ExpandedLennardJones, 'expanded_lj_mixture': ExpandedLennardJonesMixture,
     'comb': COMB,
     'comb3': COMB3,
     'reactive_polarization': ReactivePolarization,

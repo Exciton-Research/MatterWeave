@@ -243,7 +243,8 @@ class LammpsData:
 
     def pair_coefficients(self,style,cutoff=None):
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
-        if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut'):
+        if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
+                'lj/expand','lj/expand/coul/long'):
             raise ValueError('unsupported source pair coefficient style')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal) == bool(pairs):
@@ -253,6 +254,12 @@ class LammpsData:
             offset = 1 if diagonal else 2
             labels = tuple(_integer(value) for value in row[:offset])
             values = _floats(row[offset:])
+            if style in ('lj/expand','lj/expand/coul/long'):
+                if len(values) not in (3,4):raise ValueError('expanded LJ coefficients require epsilon, sigma, shift and optional core cutoff')
+                radius=values[3] if len(values)==4 else cutoff
+                if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:
+                    raise ValueError('supply a positive core cutoff for expanded LJ coefficient import')
+                result.append((*(labels*2 if diagonal else labels),*values[:3],radius));continue
             if style in ('gauss','gauss/cut'):
                 count=2 if style=='gauss' else 3
                 if len(values) not in (count,count+1):raise ValueError('invalid Gaussian coefficient count')
