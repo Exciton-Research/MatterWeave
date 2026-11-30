@@ -1,0 +1,1527 @@
+{
+  "python": "3.14.4",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "Class2P6Angles-full-nve",
+      "source_style": "class2/p6",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.7755575615628914e-17,
+        "force": 6.661338147750939e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-full-nvt",
+      "source_style": "class2/p6",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.204170427930421e-18,
+        "force": 6.661338147750939e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 8.673617379884035e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-full-npt",
+      "source_style": "class2/p6",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.220446049250313e-15,
+        "velocity": 2.3592239273284576e-16,
+        "force": 4.884981308350689e-15,
+        "energy": 9.159339953157541e-16,
+        "kinetic": 1.2836953722228372e-16,
+        "pressure": 7.806255641895632e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-coefficients-nve",
+      "source_style": "class2/p6",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.071532165918825e-18,
+        "force": 6.661338147750939e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-coefficients-nvt",
+      "source_style": "class2/p6",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.336808689942018e-18,
+        "force": 6.661338147750939e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-coefficients-npt",
+      "source_style": "class2/p6",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.220446049250313e-15,
+        "velocity": 1.5265566588595902e-16,
+        "force": 1.0880185641326534e-14,
+        "energy": 2.0539125955565396e-15,
+        "kinetic": 8.326672684688674e-17,
+        "pressure": 1.5178830414797062e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-bond_bond-nve",
+      "source_style": "class2/p6",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 1.3877787807814457e-17,
+        "energy": 0.0,
+        "kinetic": 3.469446951953614e-18,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-bond_bond-nvt",
+      "source_style": "class2/p6",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.776263578034403e-21,
+        "force": 1.3877787807814457e-17,
+        "energy": 0.0,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-bond_bond-npt",
+      "source_style": "class2/p6",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.4424906541753444e-15,
+        "velocity": 1.5265566588595902e-16,
+        "force": 4.935288289154016e-16,
+        "energy": 1.3053794156725473e-16,
+        "kinetic": 6.245004513516506e-17,
+        "pressure": 4.87890977618477e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-bond_angle-nve",
+      "source_style": "class2/p6",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-19,
+        "force": 1.1102230246251565e-16,
+        "energy": 1.734723475976807e-18,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 1.8973538018496328e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-bond_angle-nvt",
+      "source_style": "class2/p6",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.336808689942018e-19,
+        "force": 8.326672684688674e-17,
+        "energy": 1.734723475976807e-18,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.8973538018496328e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-bond_angle-npt",
+      "source_style": "class2/p6",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 2.498001805406602e-16,
+        "force": 1.3600232051658168e-15,
+        "energy": 1.9081958235744878e-16,
+        "kinetic": 1.3183898417423734e-16,
+        "pressure": 2.4665599424045226e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-stretch-1.001",
+      "source_style": "class2/p6",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.6020852139652106e-18,
+        "force": 6.661338147750939e-16,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 3.469446951953614e-18,
+        "pressure": 2.0328790734103208e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-stretch-2.0",
+      "source_style": "class2/p6",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 7.771561172376096e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2P6Angles-stretch-4.0",
+      "source_style": "class2/p6",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.553649124439119e-18,
+        "force": 7.216449660063518e-16,
+        "energy": 1.249000902703301e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 2.0328790734103208e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-full-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.7755575615628914e-17,
+        "force": 6.661338147750939e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 8.673617379884035e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-full-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-17,
+        "force": 8.881784197001252e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 1.3877787807814457e-17,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-full-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 1.8041124150158794e-16,
+        "force": 6.661338147750939e-15,
+        "energy": 1.2212453270876722e-15,
+        "kinetic": 7.28583859910259e-17,
+        "pressure": 9.107298248878237e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-coefficients-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 6.661338147750939e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-coefficients-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.0357660829594124e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-coefficients-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.1086244689504383e-15,
+        "velocity": 1.1102230246251565e-16,
+        "force": 8.43769498715119e-15,
+        "energy": 1.8596235662471372e-15,
+        "kinetic": 3.122502256758253e-17,
+        "pressure": 1.5612511283791264e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-bond_bond-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.168404344971009e-19,
+        "force": 6.938893903907228e-17,
+        "energy": 4.553649124439119e-18,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.6263032587282567e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-bond_bond-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.168404344971009e-19,
+        "force": 4.163336342344337e-17,
+        "energy": 6.288372600415926e-18,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-bond_bond-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 2.914335439641036e-16,
+        "force": 8.864436962241484e-16,
+        "energy": 1.8648277366750676e-16,
+        "kinetic": 1.4224732503009818e-16,
+        "pressure": 1.5720931501039814e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-bond_angle-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.87890977618477e-19,
+        "force": 9.71445146547012e-17,
+        "energy": 1.3877787807814457e-17,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.3552527156068805e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-bond_angle-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.87890977618477e-19,
+        "force": 8.326672684688674e-17,
+        "energy": 1.0408340855860843e-17,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.3552527156068805e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-bond_angle-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 1.5265566588595902e-16,
+        "force": 7.771561172376096e-16,
+        "energy": 1.214306433183765e-16,
+        "kinetic": 8.673617379884035e-17,
+        "pressure": 8.538092108323347e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-stretch-1.001",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 2.0328790734103208e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-stretch-2.0",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.204170427930421e-18,
+        "force": 6.661338147750939e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 1.3552527156068805e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEAngles-stretch-4.0",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-18,
+        "force": 7.771561172376096e-16,
+        "energy": 1.5265566588595902e-16,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-full-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.673617379884035e-19,
+        "force": 8.743006318923108e-16,
+        "energy": 4.996003610813204e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.8431436932253575e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-full-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.5178830414797062e-18,
+        "force": 1.1102230246251565e-15,
+        "energy": 4.996003610813204e-16,
+        "kinetic": 3.469446951953614e-18,
+        "pressure": 1.734723475976807e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-full-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 2.7755575615628914e-16,
+        "force": 2.886579864025407e-15,
+        "energy": 8.049116928532385e-16,
+        "kinetic": 1.4224732503009818e-16,
+        "pressure": 4.553649124439119e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-coefficients-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 9.75781955236954e-19,
+        "force": 8.881784197001252e-16,
+        "energy": 3.608224830031759e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.1655173354219173e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-coefficients-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.673617379884035e-19,
+        "force": 9.992007221626409e-16,
+        "energy": 4.163336342344337e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 9.486769009248164e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-coefficients-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 1.5265566588595902e-16,
+        "force": 1.7208456881689926e-15,
+        "energy": 7.216449660063518e-16,
+        "kinetic": 7.979727989493313e-17,
+        "pressure": 1.2874900798265365e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-middle_bond_torsion-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 4.336808689942018e-19,
+        "force": 3.0531133177191805e-16,
+        "energy": 4.553649124439119e-18,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 6.776263578034403e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-middle_bond_torsion-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.168404344971009e-19,
+        "force": 2.498001805406602e-16,
+        "energy": 5.637851296924623e-18,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 5.963111948670274e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-middle_bond_torsion-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 2.7755575615628914e-16,
+        "force": 9.853229343548264e-16,
+        "energy": 7.92009687000661e-17,
+        "kinetic": 1.1102230246251565e-16,
+        "pressure": 2.4665599424045226e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-end_bond_torsion-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.963111948670274e-19,
+        "force": 6.487865800153259e-16,
+        "energy": 1.3183898417423734e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-end_bond_torsion-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-19,
+        "force": 6.661338147750939e-16,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.1384122811097797e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-end_bond_torsion-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 1.1102230246251565e-16,
+        "force": 1.582067810090848e-15,
+        "energy": 2.393918396847994e-16,
+        "kinetic": 5.551115123125783e-17,
+        "pressure": 2.1141942363467336e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-angle_torsion-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.5178830414797062e-18,
+        "force": 4.3021142204224816e-16,
+        "energy": 4.85722573273506e-17,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 3.7947076036992655e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-angle_torsion-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 8.673617379884035e-19,
+        "force": 4.163336342344337e-16,
+        "energy": 6.938893903907228e-17,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 3.7947076036992655e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-angle_torsion-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.220446049250313e-15,
+        "velocity": 1.6653345369377348e-16,
+        "force": 8.049116928532385e-16,
+        "energy": 2.0816681711721685e-16,
+        "kinetic": 8.673617379884035e-17,
+        "pressure": 5.082197683525802e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-angle_angle_torsion-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 2.168404344971009e-19,
+        "force": 8.326672684688674e-17,
+        "energy": 1.214306433183765e-17,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 1.3552527156068805e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-angle_angle_torsion-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.2526065174565133e-19,
+        "force": 1.3877787807814457e-16,
+        "energy": 3.122502256758253e-17,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 2.981555974335137e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-angle_angle_torsion-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.220446049250313e-15,
+        "velocity": 2.636779683484747e-16,
+        "force": 4.0245584642661925e-16,
+        "energy": 7.28583859910259e-17,
+        "kinetic": 1.0755285551056204e-16,
+        "pressure": 4.87890977618477e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-bond_bond13-nve",
+      "source_style": "class2xe",
+      "bath": "nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.421010862427522e-20,
+        "force": 2.42861286636753e-17,
+        "energy": 5.204170427930421e-18,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-bond_bond13-nvt",
+      "source_style": "class2xe",
+      "bath": "nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3552527156068805e-19,
+        "force": 2.42861286636753e-17,
+        "energy": 6.071532165918825e-18,
+        "kinetic": 1.0408340855860843e-17,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Class2XEDihedrals-bond_bond13-npt",
+      "source_style": "class2xe",
+      "bath": "npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 1.249000902703301e-16,
+        "force": 1.8041124150158794e-16,
+        "energy": 3.0357660829594124e-17,
+        "kinetic": 5.551115123125783e-17,
+        "pressure": 3.1170812458958252e-19,
+        "cell": 0.0
+      }
+    }
+  ],
+  "analytic_angles": [
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "theta": 0.7,
+      "energy": 0.055368458998053365,
+      "max_error": 9.43689570931383e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "theta": 1.1,
+      "energy": 0.04224940011574583,
+      "max_error": 7.632783294297951e-17
+    },
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "theta": 2.2,
+      "energy": 1.6825719881894008,
+      "max_error": 8.881784197001252e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.2,
+      "theta": 0.7,
+      "energy": 0.024237231353274283,
+      "max_error": 6.661338147750939e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.2,
+      "theta": 1.1,
+      "energy": -0.013982569328744691,
+      "max_error": 1.942890293094024e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.2,
+      "theta": 2.2,
+      "energy": 1.5573129787957039,
+      "max_error": 4.440892098500626e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 3.0,
+      "theta": 0.7,
+      "energy": -0.030851884734829763,
+      "max_error": 4.440892098500626e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 3.0,
+      "theta": 1.1,
+      "energy": -0.12440893658486032,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "r1": 0.8,
+      "r2": 3.0,
+      "theta": 2.2,
+      "energy": 1.2947091708275567,
+      "max_error": 1.1102230246251565e-16
+    },
+    {
+      "r1": 1.0,
+      "r2": 0.9,
+      "theta": 0.7,
+      "energy": 0.02846887718164517,
+      "max_error": 1.6653345369377348e-16
+    },
+    {
+      "r1": 1.0,
+      "r2": 0.9,
+      "theta": 1.1,
+      "energy": 0.03617112281835487,
+      "max_error": 1.3877787807814457e-17
+    },
+    {
+      "r1": 1.0,
+      "r2": 0.9,
+      "theta": 2.2,
+      "energy": 1.7337522983193074,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "r1": 1.0,
+      "r2": 1.2,
+      "theta": 0.7,
+      "energy": 0.041019248081500884,
+      "max_error": 1.6653345369377348e-16
+    },
+    {
+      "r1": 1.0,
+      "r2": 1.2,
+      "theta": 1.1,
+      "energy": 0.023620751918499158,
+      "max_error": 3.3306690738754696e-16
+    },
+    {
+      "r1": 1.0,
+      "r2": 1.2,
+      "theta": 2.2,
+      "energy": 1.652174887470245,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 1.0,
+      "r2": 3.0,
+      "theta": 0.7,
+      "energy": 0.06868787366550669,
+      "max_error": 1.1102230246251565e-16
+    },
+    {
+      "r1": 1.0,
+      "r2": 3.0,
+      "theta": 1.1,
+      "energy": -0.004047873665506636,
+      "max_error": 0.0
+    },
+    {
+      "r1": 1.0,
+      "r2": 3.0,
+      "theta": 2.2,
+      "energy": 1.4723288211742076,
+      "max_error": 0.0
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "theta": 0.7,
+      "energy": -0.04496867900858131,
+      "max_error": 9.71445146547012e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "theta": 1.1,
+      "energy": 0.02881409093406182,
+      "max_error": 6.938893903907228e-18
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "theta": 2.2,
+      "energy": 1.9081167082763313,
+      "max_error": 0.0
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.2,
+      "theta": 0.7,
+      "energy": 0.0746000628738085,
+      "max_error": 8.326672684688674e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.2,
+      "theta": 1.1,
+      "energy": 0.1232820910167402,
+      "max_error": 1.6653345369377348e-16
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.2,
+      "theta": 2.2,
+      "energy": 1.9335576684098033,
+      "max_error": 0.0
+    },
+    {
+      "r1": 2.0,
+      "r2": 3.0,
+      "theta": 0.7,
+      "energy": 0.3050222275915232,
+      "max_error": 8.326672684688674e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 3.0,
+      "theta": 1.1,
+      "energy": 0.29836700456644333,
+      "max_error": 0.0
+    },
+    {
+      "r1": 2.0,
+      "r2": 3.0,
+      "theta": 2.2,
+      "energy": 1.9564651412474743,
+      "max_error": 0.0
+    },
+    {
+      "r1": 20.0,
+      "r2": 0.9,
+      "theta": 0.7,
+      "energy": -0.08706246112006427,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "r1": 20.0,
+      "r2": 0.9,
+      "theta": 1.1,
+      "energy": 0.040639754462448975,
+      "max_error": 1.3877787807814457e-17
+    },
+    {
+      "r1": 20.0,
+      "r2": 0.9,
+      "theta": 2.2,
+      "energy": 2.068220847314361,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 20.0,
+      "r2": 1.2,
+      "theta": 0.7,
+      "energy": 0.07259862878545574,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "r1": 20.0,
+      "r2": 1.2,
+      "theta": 1.1,
+      "energy": 0.17520010256825758,
+      "max_error": 2.220446049250313e-16
+    },
+    {
+      "r1": 20.0,
+      "r2": 1.2,
+      "theta": 2.2,
+      "energy": 2.1337541554709634,
+      "max_error": 0.0
+    },
+    {
+      "r1": 20.0,
+      "r2": 3.0,
+      "theta": 0.7,
+      "energy": 0.3789784573999296,
+      "max_error": 8.673617379884035e-18
+    },
+    {
+      "r1": 20.0,
+      "r2": 3.0,
+      "theta": 1.1,
+      "energy": 0.4262426800147198,
+      "max_error": 3.469446951953614e-18
+    },
+    {
+      "r1": 20.0,
+      "r2": 3.0,
+      "theta": 2.2,
+      "energy": 2.232619292205394,
+      "max_error": 0.0
+    }
+  ],
+  "analytic_torsions": [
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "r3": 0.7,
+      "phi": -1.1,
+      "energy": 0.5829221212288445,
+      "max_error": 1.1102230246251565e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "r3": 0.7,
+      "phi": 0.4,
+      "energy": -0.017243073487472945,
+      "max_error": 1.734723475976807e-17
+    },
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "r3": 0.7,
+      "phi": 2.2,
+      "energy": 0.30597360535278023,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "r3": 2.3,
+      "phi": -1.1,
+      "energy": 0.36749774191596446,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "r3": 2.3,
+      "phi": 0.4,
+      "energy": 0.07375506667264166,
+      "max_error": 1.1102230246251565e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 0.9,
+      "r3": 2.3,
+      "phi": 2.2,
+      "energy": 0.4396560665029247,
+      "max_error": 1.6653345369377348e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.7,
+      "r3": 0.7,
+      "phi": -1.1,
+      "energy": 0.5840575789101641,
+      "max_error": 4.163336342344337e-17
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.7,
+      "r3": 0.7,
+      "phi": 0.4,
+      "energy": 0.11525467935391807,
+      "max_error": 3.3306690738754696e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.7,
+      "r3": 0.7,
+      "phi": 2.2,
+      "energy": 0.3495664913899675,
+      "max_error": 1.1102230246251565e-16
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.7,
+      "r3": 2.3,
+      "phi": -1.1,
+      "energy": 0.368633199597284,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.7,
+      "r3": 2.3,
+      "phi": 0.4,
+      "energy": 0.20625281951403268,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 0.8,
+      "r2": 1.7,
+      "r3": 2.3,
+      "phi": 2.2,
+      "energy": 0.48324895254011196,
+      "max_error": 8.326672684688674e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "r3": 0.7,
+      "phi": -1.1,
+      "energy": 0.5763395539241614,
+      "max_error": 6.938893903907228e-18
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "r3": 0.7,
+      "phi": 0.4,
+      "energy": 0.11714084228412358,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "r3": 0.7,
+      "phi": 2.2,
+      "energy": 0.6041777199667874,
+      "max_error": 0.0
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "r3": 2.3,
+      "phi": -1.1,
+      "energy": 0.17167594056008145,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "r3": 2.3,
+      "phi": 0.4,
+      "energy": 0.01889974839303825,
+      "max_error": 1.0408340855860843e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 0.9,
+      "r3": 2.3,
+      "phi": 2.2,
+      "energy": 0.5486209470657318,
+      "max_error": 1.3877787807814457e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.7,
+      "r3": 0.7,
+      "phi": -1.1,
+      "energy": 0.577475011605481,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.7,
+      "r3": 0.7,
+      "phi": 0.4,
+      "energy": 0.24963859512551462,
+      "max_error": 1.3877787807814457e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.7,
+      "r3": 0.7,
+      "phi": 2.2,
+      "energy": 0.6477706060039746,
+      "max_error": 0.0
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.7,
+      "r3": 2.3,
+      "phi": -1.1,
+      "energy": 0.17281139824140102,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.7,
+      "r3": 2.3,
+      "phi": 0.4,
+      "energy": 0.1513975012344293,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "r1": 2.0,
+      "r2": 1.7,
+      "r3": 2.3,
+      "phi": 2.2,
+      "energy": 0.5922138331029191,
+      "max_error": 0.0
+    }
+  ],
+  "refinement": [
+    {
+      "model": "Class2P6Angles",
+      "max_energy_drifts": [
+        7.359521750349707e-07,
+        1.8398630496907487e-07,
+        4.5996468051034967e-08
+      ],
+      "refinement_ratios": [
+        4.0000378025890155,
+        4.00000940865578
+      ]
+    },
+    {
+      "model": "Class2XEAngles",
+      "max_energy_drifts": [
+        7.46583526389788e-07,
+        1.8664401940649e-07,
+        4.6660888153304825e-08
+      ],
+      "refinement_ratios": [
+        4.000039908933871,
+        4.000010003951686
+      ]
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "max_energy_drifts": [
+        7.573117935533169e-08,
+        1.8932378165192887e-08,
+        4.733066744089243e-09
+      ],
+      "refinement_ratios": [
+        4.000088034083494,
+        4.000023491922241
+      ]
+    }
+  ],
+  "native_ensembles": [
+    {
+      "model": "Class2P6Angles",
+      "kind": "point",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "point",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "point",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "point",
+      "bath": "langevin",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "sphere",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "sphere",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "sphere",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "sphere",
+      "bath": "langevin",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "body",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "body",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "body",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2P6Angles",
+      "kind": "body",
+      "bath": "langevin",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "point",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "point",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "point",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "point",
+      "bath": "langevin",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "sphere",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "sphere",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "sphere",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "sphere",
+      "bath": "langevin",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "body",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "body",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "body",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEAngles",
+      "kind": "body",
+      "bath": "langevin",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "point",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "point",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "point",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "point",
+      "bath": "langevin",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "sphere",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "sphere",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "sphere",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "sphere",
+      "bath": "langevin",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "body",
+      "bath": "nve",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "body",
+      "bath": "nvt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "body",
+      "bath": "npt",
+      "exact_restart": true
+    },
+    {
+      "model": "Class2XEDihedrals",
+      "kind": "body",
+      "bath": "langevin",
+      "exact_restart": true
+    }
+  ],
+  "exact_continuations": 87
+}
