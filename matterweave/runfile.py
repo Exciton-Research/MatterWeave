@@ -215,10 +215,10 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'dipole_cut', 'dipole_ewald', 'dipole_sf', 'periodic_images'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
-               entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald') for entry in entries):
+               entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
             raise ValueError('finite periodic images do not support top-level molecular exclusions')
         spec = data['special_bonds']
         if (not isinstance(spec, dict) or not {'lj', 'coul'} & set(spec)
@@ -239,7 +239,7 @@ def _parse(data):
         params = dict(entry)
         name = params['style']
         for field, value in params.items():
-            if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff','rolling','twisting') and value is None:
+            if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff','rolling','twisting','slab_factor') and value is None:
                 continue
             if field == 'twisting' and value == 'marshall':
                 continue

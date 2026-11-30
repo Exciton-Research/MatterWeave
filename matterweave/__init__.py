@@ -48,6 +48,7 @@ from .class2 import Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,Cla
 from .gayberne import GayBerne
 from .dipoles import DipoleCut,DipoleField
 from .dipole_ewald import DipoleEwald
+from .dipole_mesh import DipolePPPM
 from .dipole_shifted import DipoleShiftedForce
 from .covalent import StillingerWeber, Tersoff, StillingerWeberMixture, TersoffMixture
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
@@ -99,4 +100,5 @@ __all__ += ['Class2LennardJones']
 __all__ += ['GayBerne']
 __all__ += ['DipoleCut','DipoleField']
 __all__ += ['DipoleEwald']
+__all__ += ['DipolePPPM']
 __all__ += ['DipoleShiftedForce']

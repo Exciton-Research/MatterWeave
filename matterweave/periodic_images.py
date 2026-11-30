@@ -10,11 +10,12 @@ from .mesh import PPPM
 from .dipoles import DipoleCut
 from .dipole_shifted import DipoleShiftedForce
 from .dipole_ewald import DipoleEwald
+from .dipole_mesh import DipolePPPM
 
 
 IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
-                    SoftPair,Class2LennardJones,Coulomb,Ewald,PPPM,DipoleCut,DipoleShiftedForce,DipoleEwald)
-EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald)
+                    SoftPair,Class2LennardJones,Coulomb,Ewald,PPPM,DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM)
+EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)
 
 
 class _ImageState:

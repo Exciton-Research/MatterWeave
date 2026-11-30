@@ -3,9 +3,10 @@
 from dataclasses import dataclass
 from itertools import product
 from math import cos,erfc,exp,fsum,pi,sin,sqrt
+from typing import Optional
 
 from .dipoles import _cross,_dot,_moments,_result,_space_dipoles
-from .electrostatics import _ewald_cell,_ewald_state
+from .electrostatics import _ewald_cell,_ewald_geometry,_ewald_state,_validate_slab_factor
 from .interactions import _number
 from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
@@ -14,6 +15,32 @@ from .special_bonds import SpecialBonds
 
 
 _LOWER = ((1,0),(2,0),(2,1))
+
+
+def _polar_slab(state,moments,dielectric,include_charge_charge,forces,torques,tally,lower):
+    # Neutral fixed-normal slabs. Laboratory moments do not dilate with the
+    # cell, unlike the charge-position first moment.
+    center = float(state._original.cell.lengths[2])/2
+    charge_moment = fsum(q*(float(x[2])-center) for q,x in zip(state.charges,state.positions))
+    polarization = tuple(fsum(mu[a] for mu in moments) for a in range(3))
+    total = charge_moment+polarization[2]
+    c = 2*pi/(state.cell.volume*dielectric)
+    energy = c*(total*total if include_charge_charge else
+                polarization[2]*(polarization[2]+2*charge_moment))
+    force_moment = total if include_charge_charge else polarization[2]
+    for i,(q,mu) in enumerate(zip(state.charges,moments)):
+        forces[i][2] -= 2*c*q*force_moment
+        torques[i][0] -= 2*c*total*mu[1]
+        torques[i][1] += 2*c*total*mu[0]
+    if tally is not None:
+        tally[0] += energy
+        tally[1] += energy
+        tally[2] += energy-2*c*charge_moment*force_moment
+        # The continuation of the tensor under a co-deforming slab normal
+        # supplies the antisymmetric work that balances the body torques.
+        tally[4] += 2*c*total*polarization[0]
+        tally[5] += 2*c*total*polarization[1]
+    return energy
 
 
 def _pair(delta,qi,qj,mu_i,mu_j,kernels,include_charge_charge):
@@ -53,6 +80,7 @@ class DipoleEwald(_VirialPotential):
     neutralizing_background: bool = False
     include_charge_charge: bool = True
     special_bonds: SpecialBonds = None
+    slab_factor: Optional[float] = None
     uses_charges = True
 
     def __post_init__(self):
@@ -71,52 +99,15 @@ class DipoleEwald(_VirialPotential):
         if self.special_bonds is not None and not isinstance(self.special_bonds,SpecialBonds):
             raise ValueError('dipole special_bonds requires a SpecialBonds topology')
         object.__setattr__(self,'dipoles',_moments(self.dipoles))
+        _validate_slab_factor(self.slab_factor)
 
     def space_dipoles(self,state):
         return _space_dipoles(state,self.dipoles)
 
-    def _evaluate(self,state,tally):
-        qsum = _ewald_state(state,self.neutralizing_background)
-        moments = self.space_dipoles(state)
-        forces,torques = ([[0.,0.,0.] for _ in state.ids] for _ in range(2))
-        lower = [0.,0.,0.] if tally is not None else None
+    def _reciprocal(self,state,moments,forces,torques,tally,lower):
         terms = []
         a,cell = self.alpha,_ewald_cell(state)
         scale = 1./self.dielectric
-
-        def accumulate(i,j,delta,kernels,weight=1.):
-            qi,qj = state.charges[i],state.charges[j]
-            pair = _pair(delta,qi,qj,moments[i],moments[j],kernels,self.include_charge_charge)
-            energy,force,first,second = pair
-            weight *= scale
-            terms.append(weight*energy)
-            force = tuple(weight*f for f in force)
-            for axis in range(3):
-                if i != j:
-                    forces[i][axis] += force[axis]
-                    forces[j][axis] -= force[axis]
-                torques[i][axis] += weight*first[axis]
-                torques[j][axis] += weight*second[axis]
-            if tally is not None:
-                _add_outer(tally,delta,force)
-                for index,(u,v) in enumerate(_LOWER):
-                    lower[index] += delta[u]*force[v]
-
-        for i,j,delta,squared in neighbor_pairs(state,self.cutoff):
-            if not _active(state.charges[i],state.charges[j],moments[i],moments[j],self.include_charge_charge):
-                continue
-            delta = tuple(map(float,delta))
-            squared = _dot(delta,delta)
-            if squared == 0.:
-                raise ValueError('active electrostatic centers overlap')
-            r = sqrt(squared)
-            gaussian = exp(-(a*r)**2)/sqrt(pi)
-            b0 = erfc(a*r)/r
-            b1 = (b0+2.*a*gaussian)/squared
-            b2 = (3.*b1+4.*a**3*gaussian)/squared
-            b3 = (5.*b2+8.*a**5*gaussian)/squared
-            accumulate(i,j,delta,(b0,b1,b2,b3))
-
         fractional = [tuple(f % 1. for f in cell.fractional(x)) for x in state.positions]
         prefactor = 4.*pi*scale/cell.volume
         for indices in product(range(-self.kmax,self.kmax+1),repeat=3):
@@ -158,6 +149,56 @@ class DipoleEwald(_VirialPotential):
                         tensor[index] += contribution*((1. if u == v else 0.)-
                             2.*k[u]*k[v]*(1./squared+1./(4.*a*a)))-moment_derivative[u]*k[v]
 
+        return terms
+
+    def _evaluate(self,state,tally):
+        state = _ewald_geometry(state,self.slab_factor)
+        qsum = _ewald_state(state,self.neutralizing_background)
+        if self.slab_factor is not None and abs(qsum) > 1e-12*max(1.,fsum(abs(q) for q in state.charges)):
+            raise ValueError('dipolar slab electrostatics require net-neutral charges')
+        moments = self.space_dipoles(state)
+        forces,torques = ([[0.,0.,0.] for _ in state.ids] for _ in range(2))
+        lower = [0.,0.,0.] if tally is not None else None
+        terms = []
+        a,cell = self.alpha,_ewald_cell(state)
+        scale = 1./self.dielectric
+
+        def accumulate(i,j,delta,kernels,weight=1.):
+            qi,qj = state.charges[i],state.charges[j]
+            pair = _pair(delta,qi,qj,moments[i],moments[j],kernels,self.include_charge_charge)
+            energy,force,first,second = pair
+            weight *= scale
+            terms.append(weight*energy)
+            force = tuple(weight*f for f in force)
+            for axis in range(3):
+                if i != j:
+                    forces[i][axis] += force[axis]
+                    forces[j][axis] -= force[axis]
+                torques[i][axis] += weight*first[axis]
+                torques[j][axis] += weight*second[axis]
+            if tally is not None:
+                _add_outer(tally,delta,force)
+                for index,(u,v) in enumerate(_LOWER):
+                    lower[index] += delta[u]*force[v]
+
+        real_state = state._original if self.slab_factor is not None else state
+        for i,j,delta,squared in neighbor_pairs(real_state,self.cutoff):
+            if not _active(state.charges[i],state.charges[j],moments[i],moments[j],self.include_charge_charge):
+                continue
+            delta = tuple(map(float,delta))
+            squared = _dot(delta,delta)
+            if squared == 0.:
+                raise ValueError('active electrostatic centers overlap')
+            r = sqrt(squared)
+            gaussian = exp(-(a*r)**2)/sqrt(pi)
+            b0 = erfc(a*r)/r
+            b1 = (b0+2.*a*gaussian)/squared
+            b2 = (3.*b1+4.*a**3*gaussian)/squared
+            b3 = (5.*b2+8.*a**5*gaussian)/squared
+            accumulate(i,j,delta,(b0,b1,b2,b3))
+
+        terms.extend(self._reciprocal(state,moments,forces,torques,tally,lower))
+
         terms.append(-2.*a**3/(3.*sqrt(pi))*scale*fsum(_dot(mu,mu) for mu in moments))
         if self.include_charge_charge:
             terms.append(-a/sqrt(pi)*scale*fsum(q*q for q in state.charges))
@@ -181,4 +222,7 @@ class DipoleEwald(_VirialPotential):
                     raise ValueError('excluded active electrostatic centers overlap')
                 inverse = 1./sqrt(squared)
                 accumulate(i,j,delta,(inverse,inverse**3,3.*inverse**5,15.*inverse**7),weight-1.)
+        if self.slab_factor is not None:
+            terms.append(_polar_slab(state,moments,self.dielectric,self.include_charge_charge,
+                                     forces,torques,tally,lower))
         return _result(fsum(terms),forces,torques,lower)
