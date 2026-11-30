@@ -9,6 +9,11 @@ from .electrostatics import Coulomb,Ewald
 from .mesh import PPPM
 from .charmm_force_switch import CoulombShiftedForce
 from .charmm_coulomb import CharmmCoulomb
+from .softcore_coulomb import SoftCoreCoulomb
+from .softcore_ewald_real import SoftCoreEwaldReal
+from .gapsys_coulomb import GapsysCoulomb
+from .reciprocal_only import ReciprocalEwald,ReciprocalPPPM
+from .radial_mixture import RadialMixture
 from .interactions import _number
 from .periodic_images import PeriodicImages
 from .potentials import _VirialPotential
@@ -76,11 +81,13 @@ class TIP4PCharges(_VirialPotential):
         if self.bond_length*cos(self.angle/2.)==0.:
             raise ValueError('TIP4P equilibrium geometry is too small to resolve')
         if not isfinite(self.alpha):raise ValueError('TIP4P charge-site factor must remain finite')
-        allowed=(Coulomb,Ewald,PPPM,CoulombShiftedForce,CharmmCoulomb)
+        allowed=(Coulomb,Ewald,PPPM,CoulombShiftedForce,CharmmCoulomb,SoftCoreCoulomb,SoftCoreEwaldReal,GapsysCoulomb,ReciprocalEwald,ReciprocalPPPM)
+        def charge_only(kernel):
+            return type(kernel) in allowed or (type(kernel) is RadialMixture and all(type(row[2]) in allowed for row in kernel.pairs))
         kernel=self.electrostatics
-        if not (type(kernel) in allowed+(ElectricField,) or
-                (type(kernel) is PeriodicImages and type(kernel.pair) in allowed)):
-            raise ValueError('TIP4P requires a charge-only Coulomb, Ewald, PPPM, image or electric-field model')
+        if not (charge_only(kernel) or type(kernel) is ElectricField or
+                (type(kernel) is PeriodicImages and charge_only(kernel.pair))):
+            raise ValueError('TIP4P requires an approved charge-only kernel, complete charge-only table, image or electric-field model')
         waters=[];seen=set()
         for group in self.waters:
             group=tuple(group)
