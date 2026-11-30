@@ -25,7 +25,7 @@ class MinimizationSettings:
     fire: FIRESettings = FIRESettings()
 
     def __post_init__(self):
-        if self.method not in ('cg','sd','quickmin','fire'):raise ValueError('minimization method must be cg, sd, quickmin or fire')
+        if self.method not in ('cg','sd','quickmin','fire','hftn'):raise ValueError('minimization method must be cg, sd, quickmin, fire or hftn')
         if isinstance(self.fire,dict):object.__setattr__(self,'fire',FIRESettings(**self.fire))
         if not isinstance(self.fire,FIRESettings):raise ValueError('fire must contain FIRESettings or a FIRE controls object')
         if self.norm not in ('two','max','inf'):raise ValueError('minimization force norm must be two, max or inf')
@@ -190,8 +190,9 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
     if current.charges is not None:
         state = replace(state, charges=current.charges)
     criterion=_convergence_norm(state,current,settings,constraints,norm)
-    if settings.method in ('quickmin','fire'):
-        if settings.method=='fire':from .fire import relax
+    if settings.method in ('quickmin','fire','hftn'):
+        if settings.method=='hftn':from .hftn import relax
+        elif settings.method=='fire':from .fire import relax
         else:from .quickmin import relax
         return relax(state,settings,constraints,projection,measure,current,norm,criterion,uncertainty,origin)
     iterations, evaluations = 0, 1
