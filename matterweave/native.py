@@ -50,6 +50,7 @@ from .covalent import (StillingerWeber, Tersoff, StillingerWeberMixture, Tersoff
 from .tersoff_modified import TersoffModified,TersoffModifiedMixture
 from .shifted_tersoff import ShiftedTersoff
 from .induced_dipoles import InducedDipoles
+from .polarizable_qeq import PolarizableQEq
 from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImpropers, Morse,
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
@@ -108,6 +109,7 @@ STYLES = {
     'tersoff_modified': TersoffModified, 'tersoff_modified_mixture': TersoffModifiedMixture,
     'shifted_tersoff': ShiftedTersoff,
     'induced_dipoles': InducedDipoles,
+    'qeq_polarizable': PolarizableQEq,
 }
 
 
@@ -123,6 +125,8 @@ def potential_spec(potential):
         if type(potential) in (PeriodicImages,ShiftedTersoff) and f.name == 'pair':
             value = potential_spec(value)
         if type(potential) in (LongRangeQEq,InducedDipoles) and f.name == 'electrostatics':
+            value = potential_spec(value)
+        if type(potential) is PolarizableQEq and f.name == 'polarization':
             value = potential_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
@@ -150,6 +154,8 @@ def potential_from_spec(spec, *, base_directory=None):
         params['pair'] = potential_from_spec(params['pair'],base_directory=base_directory)
     if style in ('qeq_long_range','induced_dipoles') and isinstance(params.get('electrostatics'),dict):
         params['electrostatics'] = potential_from_spec(params['electrostatics'],base_directory=base_directory)
+    if style == 'qeq_polarizable' and isinstance(params.get('polarization'),dict):
+        params['polarization'] = potential_from_spec(params['polarization'],base_directory=base_directory)
     if style == 'region_wall' and isinstance(params.get('wall'),dict):
         if params['wall'].get('style') not in ('planar_wall','tabulated_wall','expression_wall'):
             raise ValueError('region radial law must be a planar, tabulated or expression wall')
@@ -173,7 +179,7 @@ def potential_from_spec(spec, *, base_directory=None):
             return NeuralNetworkPotential.from_file(path)
         if style == 'tabulated_wall':
             return TabulatedWall.from_file(path,**params)
-        if style in ('qeq','qeq_long_range'):
+        if style in ('qeq','qeq_long_range','qeq_polarizable'):
             if params.get('special_bonds') is not None:
                 params['special_bonds'] = SpecialBonds(**params['special_bonds'])
             return STYLES[style].from_file(path,**params)

@@ -47,6 +47,7 @@ class InducedDipoles(_VirialPotential):
     field: tuple = (0.,0.,0.)
     tolerance: float = 1e-11
     _cache: object = dataclass_field(default=None,init=False,repr=False,compare=False)
+    _factor_cache: object = dataclass_field(default=None,init=False,repr=False,compare=False)
     uses_charges = True
     equilibrates_dipoles = True
 
@@ -151,8 +152,12 @@ class InducedDipoles(_VirialPotential):
             tensor = tuple(tuple(scale*(3*delta[a]*delta[b]*inverse**5-(a == b)*inverse**3)
                                  for b in range(3)) for a in range(3))
             for a in range(3):
-                electric[i][a] += scale*state.charges[j]*delta[a]*inverse**3+_dot(tensor[a],permanent[j])
-                electric[j][a] += -scale*state.charges[i]*delta[a]*inverse**3+_dot(tensor[a],permanent[i])
+                if i != j:
+                    electric[i][a] += scale*state.charges[j]*delta[a]*inverse**3+_dot(tensor[a],permanent[j])
+                    electric[j][a] += -scale*state.charges[i]*delta[a]*inverse**3+_dot(tensor[a],permanent[i])
+                else:
+                    electric[i][a] += _dot(tensor[a],permanent[j])
+                    electric[j][a] += _dot(tensor[a],permanent[i])
             for first in by_site[i]:
                 for second in by_site[j]:
                     left,right = variables[first][3],variables[second][3]
@@ -162,16 +167,21 @@ class InducedDipoles(_VirialPotential):
         rhs = [_dot(axis,electric[i]) for i,_,_,axis in variables]
         # Factor the entire quadratic form even when the applied field is zero.
         # A zero-residual stationary point must not hide a polarization saddle.
-        lower = [[0.]*count for _ in variables]
-        for i in range(count):
-            for j in range(i+1):
-                value = matrix[i][j]-fsum(lower[i][k]*lower[j][k] for k in range(j))
-                if i == j:
-                    if value <= 0 or not isfinite(value):
-                        raise ValueError('induced dipoles have no stable polarization minimum')
-                    lower[i][j] = sqrt(value)
-                else:
-                    lower[i][j] = value/lower[j][j]
+        geometry = (state.ids,state.types,state.positions,state.cell,state.quaternions)
+        if self._factor_cache is None or self._factor_cache[0] != geometry:
+            lower = [[0.]*count for _ in variables]
+            for i in range(count):
+                for j in range(i+1):
+                    value = matrix[i][j]-fsum(lower[i][k]*lower[j][k] for k in range(j))
+                    if i == j:
+                        if value <= 0 or not isfinite(value):
+                            raise ValueError('induced dipoles have no stable polarization minimum')
+                        lower[i][j] = sqrt(value)
+                    else:
+                        lower[i][j] = value/lower[j][j]
+            object.__setattr__(self,'_factor_cache',(geometry,lower))
+        else:
+            lower = self._factor_cache[1]
         forward = []
         for i in range(count):
             forward.append((rhs[i]-fsum(lower[i][j]*forward[j] for j in range(i)))/lower[i][i])
