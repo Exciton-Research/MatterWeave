@@ -359,9 +359,23 @@ def _typed_terms(topology, coefficients, arity, constructor):
     return tuple(normalized), tuple((label, *values) for label, values in params.items()), terms
 
 
+class _BondedState:
+    # Only the outer force sum owns and validates contact memory. Pure
+    # bonded children see the same coordinates, radii and integration phase.
+    contact_history=()
+
+    def __init__(self,state):self._original=state
+    def __getattr__(self,name):return getattr(self._original,name)
+
+
+def _bonded_evaluate(state,terms,*,virial=False):
+    if state.contact_history:state=_BondedState(state)
+    return evaluate(state,terms,virial=virial)
+
+
 class _Typed(_VirialPotential):
     def _evaluate(self, state, tally):
-        result = evaluate(state, self._terms, virial=tally is not None)
+        result = _bonded_evaluate(state, self._terms, virial=tally is not None)
         if tally is not None:
             for i, value in enumerate(result.virial):
                 tally[i] += value

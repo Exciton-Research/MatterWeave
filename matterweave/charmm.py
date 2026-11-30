@@ -9,8 +9,8 @@ from dataclasses import dataclass,field
 from math import isfinite,sqrt
 from numbers import Integral
 
-from .core import Evaluation,evaluate,particle_type
-from .interactions import HarmonicImpropers,_number,_typed_terms,_Typed
+from .core import Evaluation,particle_type
+from .interactions import HarmonicImpropers,_number,_typed_terms,_Typed,_bonded_evaluate
 from .neighbors import _check_box,neighbor_pairs
 from .potentials import FourierDihedrals,HarmonicAngles,LennardJonesMixture,_VirialPotential
 from .pressure import _add_outer
@@ -181,7 +181,7 @@ class _UreyAngle(_VirialPotential):
         self.stiffness,self.length = urey_stiffness,length
 
     def _evaluate(self,state,tally):
-        result = evaluate(state,() if self.angular is None else (self.angular,),virial=tally is not None)
+        result = _bonded_evaluate(state,() if self.angular is None else (self.angular,),virial=tally is not None)
         forces,energy = [list(row) for row in result.forces],result.energy
         if tally is not None:
             for i,v in enumerate(result.virial):
@@ -291,7 +291,7 @@ class CharmmDihedrals(_VirialPotential):
         object.__setattr__(self,'_pair',pair)
 
     def _evaluate(self,state,tally):
-        result = evaluate(state,self._terms,virial=tally is not None)
+        result = _bonded_evaluate(state,self._terms,virial=tally is not None)
         forces,energy = [list(row) for row in result.forces],result.energy
         if tally is not None:
             for i,v in enumerate(result.virial):
