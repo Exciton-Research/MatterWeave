@@ -9,10 +9,10 @@ from .minimization import (MinimizationResult,_directions,_directional_force,
     _convergence_norm,_tangent)
 
 
-def _finite(value):
+def _finite(value,label='artificial velocity'):
     try:result=float(value)
-    except OverflowError as exc:raise ValueError('QuickMin artificial velocity exceeds the finite range') from exc
-    if not isfinite(result):raise ValueError('QuickMin artificial velocity exceeds the finite range')
+    except OverflowError as exc:raise ValueError('QuickMin '+label+' exceeds the finite range') from exc
+    if not isfinite(result):raise ValueError('QuickMin '+label+' exceeds the finite range')
     return result
 
 
@@ -25,7 +25,7 @@ def _move(state,velocity,dt,settings,constraints,projection,origin):
         from .rotation import multiply
         rotated=[]
         for q,row in zip(quaternions,velocity[count:]):
-            turn=tuple(dt*v/settings.rotation_scale for v in row);angle=hypot(*turn)
+            turn=tuple(_finite(Fraction(dt)*Fraction(float(v))/Fraction(settings.rotation_scale),'rotation increment') for v in row);angle=hypot(*turn)
             if angle:
                 vector=(cos(angle/2),)+tuple(sin(angle/2)*v/angle for v in turn);q=multiply(vector,q);length=hypot(*q);q=tuple(v/length for v in q)
             rotated.append(q)
@@ -51,8 +51,11 @@ def relax(state,settings,constraints,projection,measure,current,norm,criterion,u
         dt=float(settings.dt);largest=max(abs(v) for row in velocity[:count] for v in row)
         if largest and Fraction(dt)*Fraction(largest)>Fraction(settings.dmax):dt=float(Fraction(settings.dmax)/Fraction(largest))
         if state.semiaxes is not None:
-            angular=max(hypot(*row) for row in velocity[count:])
-            if angular and Fraction(dt)*Fraction(angular)>Fraction(settings.amax)*Fraction(settings.rotation_scale):dt=float(Fraction(settings.amax)*Fraction(settings.rotation_scale)/Fraction(angular))
+            angular=Fraction(0)
+            for row in velocity[count:]:
+                scale=max(map(abs,row))
+                if scale:angular=max(angular,Fraction(scale)*Fraction(hypot(*(v/scale for v in row))))
+            if angular and Fraction(dt)*angular>Fraction(settings.amax)*Fraction(settings.rotation_scale):dt=float(Fraction(settings.amax)*Fraction(settings.rotation_scale)/angular)
         accepted=False
         while evaluations<settings.maxeval and dt>0:
             evaluations+=1
