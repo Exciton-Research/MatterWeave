@@ -24,11 +24,17 @@ class ExtendedXYZData(CoordinateData):
     Header values are strings with enclosing quotes removed. Per-atom values
     retain their declared S/I/R/L types and are sorted with the State IDs.
     Stored forces and energies are reference data, not simulation forces.
+    A marked native extension restores physical particle and charge velocities.
     """
 
     attributes: object = field(default_factory=lambda:MappingProxyType({}))
     property_schema: tuple = ()
     properties: object = field(default_factory=lambda:MappingProxyType({}))
+
+    def run_fields(self):
+        result=super().run_fields()
+        if self.state.charge_velocities is not None:result['charge_velocities']=list(self.state.charge_velocities)
+        return result
 
 
 def _quoted(text,start):
@@ -205,11 +211,30 @@ def _assemble(attributes,schema,columns,comment,mass_by_element,type_by_element,
         if step < 0:
             raise ValueError('extended XYZ Timestep must be nonnegative')
     charges = columns.get('charge',(0.,)*len(ids))
+    physical={}
+    version=attributes.get('Matterweave_state')
+    if version is not None and version!='1':raise ValueError('unsupported native extended XYZ state version')
+    if version=='1':
+        physical['removed_dof']=_value(attributes.get('Matterweave_removed_dof','0'),'I')
+        declared={name:(kind,width) for name,kind,width in schema}
+        expected={'radius':('R',1),'omega':('R',3),'semiaxes':('R',3),'quat':('R',4),'angmom':('R',3),'charge_velocity':('R',1)}
+        for name,shape in expected.items():
+            if name in declared and declared[name]!=shape:raise ValueError('native extended XYZ '+name+' has an unsupported declared type or width')
+        for group in (('radius','omega'),('semiaxes','quat','angmom')):
+            if any(name in columns for name in group) and not all(name in columns for name in group):raise ValueError('native extended XYZ requires complete '+','.join(group)+' fields')
+        if 'radius' in columns:
+            physical.update(radii=tuple(columns['radius'][i] for i in order),angular_velocities=tuple(rotate(rotation,columns['omega'][i]) for i in order))
+        if 'semiaxes' in columns:
+            from .cell_basis import rotation_quaternion
+            from .rotation import multiply
+            quaternions=columns['quat'] if rotation==_IDENTITY else tuple(multiply(rotation_quaternion(rotation),q) for q in columns['quat'])
+            physical.update(semiaxes=tuple(columns['semiaxes'][i] for i in order),quaternions=tuple(quaternions[i] for i in order),angular_momenta=tuple(rotate(rotation,columns['angmom'][i]) for i in order))
+        if 'charge_velocity' in columns:physical['charge_velocities']=tuple(columns['charge_velocity'][i] for i in order)
     state = State(tuple(ids[i] for i in order),tuple(particle_masses[i] for i in order),
         tuple(rotate(rotation,columns['pos'][i]) for i in order),
         tuple(rotate(rotation,velocities[i]) for i in order),cell,step=step,
         types=tuple(particle_types[i] for i in order),
-        charges=tuple(charges[i] for i in order))
+        charges=tuple(charges[i] for i in order),**physical)
     result = ExtendedXYZData(state=state,topology=MappingProxyType(dict(Bonds=(),Angles=(),Dihedrals=(),Impropers=())),
         coefficients=MappingProxyType({}),molecule_ids=(0,)*len(ids),origin=(0.,0.,0.),atom_style='extxyz',
         elements=tuple(symbols[i] for i in order),comment=comment,attributes=MappingProxyType(attributes),
