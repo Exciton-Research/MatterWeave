@@ -92,7 +92,7 @@ def _function(op,args,active):
 class RadialExpression:
     """Compile an acyclic scalar formula into a fixed arithmetic sequence."""
 
-    def __init__(self,expression,parameters=(),*,coordinate='r'):
+    def __init__(self,expression,parameters=(),*,coordinate='r',inputs=()):
         if not isinstance(expression,str) or not expression.strip() or not expression.isascii():
             raise ValueError('expression must be a nonempty ASCII mathematical formula')
         if len(expression) > 32768:
@@ -101,6 +101,11 @@ class RadialExpression:
         if not isinstance(coordinate,str) or not coordinate.isidentifier() or coordinate in _ARITY or coordinate in constants or coordinate == 'rc':
             raise ValueError('invalid expression coordinate name')
         reserved = set(constants)|{coordinate,'rc'}|set(_ARITY)
+        inputs=tuple(inputs)
+        if (any(not isinstance(name,str) or not name.isidentifier() or not name.isascii() or name in reserved for name in inputs)
+                or len(set(inputs))!=len(inputs)):
+            raise ValueError('expression inputs require distinct valid names')
+        reserved.update(inputs)
         normalized = []
         for row in parameters:
             if len(row) != 2:
@@ -149,6 +154,8 @@ class RadialExpression:
                     return defined[name]
                 if name in (coordinate,'rc'):
                     result = append('r' if name == coordinate else 'rc',None)
+                elif name in inputs:
+                    result = append('input',name)
                 elif name in constants:
                     result = append('constant',constants[name])
                 elif name in definitions and name not in visiting:
@@ -178,7 +185,7 @@ class RadialExpression:
             raise ValueError('expression is nested too deeply') from exc
         self.instructions = tuple(instructions[:used_count])
 
-    def at(self,r,cutoff,*,differentiate=True):
+    def at(self,r,cutoff,*,differentiate=True,variables=None):
         values,activity = [],[]
         try:
             for op,indices in self.instructions:
@@ -190,6 +197,10 @@ class RadialExpression:
                     active = differentiate
                 elif op == 'rc':
                     result = cutoff,0.
+                    active = False
+                elif op == 'input':
+                    if variables is None or indices not in variables:raise ValueError('missing expression input '+indices)
+                    result = float(variables[indices]),0.
                     active = False
                 else:
                     args = [values[i] for i in indices]
@@ -216,6 +227,6 @@ class RadialExpression:
                     raise ValueError('expression value or derivative exceeds the finite range')
                 values.append(result)
                 activity.append(active)
-        except (ArithmeticError,ValueError) as exc:
+        except (ArithmeticError,ValueError,KeyError,TypeError) as exc:
             raise ValueError('cannot evaluate mathematical expression: '+str(exc)) from exc
         return values[self.result]

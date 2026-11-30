@@ -22,6 +22,12 @@ class _RadialPair(_VirialPotential):
     def _cutoff_values(self):
         return self.radial(self.cutoff)
 
+    def _particle_radial(self,state,i,j,r):
+        return self.radial(r)
+
+    def _particle_cutoff(self,state,i,j):
+        return self._cutoff_values()
+
     def _validate(self):
         _number(self.cutoff, 'cutoff', positive=True)
         if self.cutoff_mode not in ('none', 'energy_shift', 'force_shift'):
@@ -36,13 +42,15 @@ class _RadialPair(_VirialPotential):
         special = self.special_bonds
         if special is not None:
             special._validate_ids(state.ids)
-        edge, edge_force = self._cutoff_values() if self.cutoff_mode!='none' else (0.,0.)
+        dynamic=getattr(self,'variable_inputs',False)
+        edge, edge_force = self._cutoff_values() if self.cutoff_mode!='none' and not dynamic else (0.,0.)
         for i, j, delta, squared in neighbor_pairs(state, self.cutoff, self.search):
-            weight = _pair_weight(state,special,i,j,delta)
+            weight = _pair_weight(state,special,i,j,delta,coul=getattr(self,'coulomb_weights',False))
             if weight == 0:
                 continue
             radius = sqrt(squared)
-            value, radial = self.radial(radius)
+            value, radial = self._particle_radial(state,i,j,radius)
+            if dynamic and self.cutoff_mode!='none':edge,edge_force=self._particle_cutoff(state,i,j)
             if self.cutoff_mode != 'none':
                 value -= edge
             if self.cutoff_mode == 'force_shift':

@@ -290,15 +290,17 @@ class LammpsData:
             result.append((*(labels*2 if diagonal else labels),epsilon,sigma,radius))
         return tuple(result)
 
-    def radial_pairs(self,style,cutoff=None,*,cutoff_mode='none',kappa=None):
+    def radial_pairs(self,style,cutoff=None,*,cutoff_mode='none',kappa=None,dielectric=None):
         """Explicit source radial coefficient rows as native mixture children."""
         names={'morse':('morse',('depth','alpha','length')),
             'buck':('buckingham',('amplitude','rho','dispersion')),
             'yukawa':('yukawa',('amplitude',)),'soft':('soft',('amplitude',)),
             'born':('born',('amplitude','rho','sigma','dispersion','repulsion')),
-            'lepton':('expression_pair',('expression',))}
+            'lepton':('expression_pair',('expression',)),
+            'lepton/coul':('charge_expression_pair',('expression',)),
+            'lepton/sphere':('sphere_expression_pair',('expression',))}
         if style not in names:
-            raise ValueError('radial pair import supports morse, buck, yukawa, soft, born or lepton')
+            raise ValueError('radial pair import supports morse, buck, yukawa, soft, born or Lepton pair styles')
         if cutoff_mode not in ('none','energy_shift','force_shift'):
             raise ValueError('radial pair import requires a supported cutoff_mode')
         if style=='yukawa':
@@ -306,6 +308,10 @@ class LammpsData:
             _number(kappa,'imported Yukawa kappa',nonnegative=True)
         elif kappa is not None:
             raise ValueError('kappa is only used by imported Yukawa pairs')
+        if dielectric is not None:
+            from .interactions import _number
+            if style!='lepton/coul':raise ValueError('dielectric is only used by imported charge expressions')
+            _number(dielectric,'imported charge-expression dielectric',positive=True)
         diagonal,pairs=self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal)==bool(pairs):
             raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
@@ -314,7 +320,7 @@ class LammpsData:
         for row in diagonal or pairs:
             offset=1 if diagonal else 2
             labels=tuple(_integer(x) for x in row[:offset])
-            if style=='lepton':
+            if style in ('lepton','lepton/coul','lepton/sphere'):
                 try:tokens=shlex.split(' '.join(row[offset:]))
                 except ValueError as exc:raise ValueError('invalid quoted pair expression') from exc
                 if len(tokens) not in (1,2):raise ValueError('Lepton pair coefficients require expression and optional cutoff')
@@ -322,6 +328,7 @@ class LammpsData:
                 if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:
                     raise ValueError('supply a positive cutoff for pair expression import')
                 spec=dict(style=native,expression=tokens[0],cutoff=radius,cutoff_mode=cutoff_mode)
+                if dielectric is not None:spec['dielectric']=dielectric
                 result.append((*(labels*2 if diagonal else labels),spec));continue
             values=_floats(row[offset:])
             if len(values) not in (len(fields),len(fields)+1):

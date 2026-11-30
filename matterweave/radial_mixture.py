@@ -11,7 +11,7 @@ from .potentials import _VirialPotential
 from .pressure import _add_outer
 from .special_bonds import SpecialBonds,_pair_weight
 from .mie import Mie
-from .pair_expression import ExpressionPair
+from .pair_expression import ExpressionPair,ChargeExpressionPair,SphereExpressionPair
 
 
 @dataclass(frozen=True)
@@ -45,7 +45,7 @@ class BornMayerHuggins(_RadialPair):
             exponential/self.rho-6*self.dispersion*sixth*inverse+8*self.repulsion*eighth*inverse)
 
 
-_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ExpressionPair)
+_RADIAL_TYPES=(Morse,Buckingham,Yukawa,SoftPair,BornMayerHuggins,Mie,ExpressionPair,ChargeExpressionPair,SphereExpressionPair)
 
 
 @dataclass(frozen=True)
@@ -72,7 +72,8 @@ class RadialMixture(_VirialPotential):
             key=tuple(sorted(map(particle_type,row[:2])))
             pair=row[2]
             if isinstance(pair,dict):
-                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born','mie','expression_pair'):
+                if pair.get('style') not in ('morse','buckingham','yukawa','soft','born','mie','expression_pair',
+                        'charge_expression_pair','sphere_expression_pair'):
                     raise ValueError('radial mixture requires a supported radial pair or expression')
                 from .native import potential_from_spec
                 pair=potential_from_spec(pair)
@@ -87,7 +88,8 @@ class RadialMixture(_VirialPotential):
             raise ValueError('radial mixture requires explicit pair models')
         normalized=tuple((*key,pair) for key,pair in sorted(parameters.items()))
         parameters.update({(b,a):pair for (a,b),pair in tuple(parameters.items())})
-        edges={key:pair._cutoff_values() for key,pair in parameters.items() if pair.cutoff_mode!='none'}
+        edges={key:pair._cutoff_values() for key,pair in parameters.items()
+            if pair.cutoff_mode!='none' and not getattr(pair,'variable_inputs',False)}
         object.__setattr__(self,'pairs',normalized)
         object.__setattr__(self,'_parameters',MappingProxyType(parameters))
         object.__setattr__(self,'_edges',MappingProxyType(edges))
@@ -99,16 +101,19 @@ class RadialMixture(_VirialPotential):
         present=set(state.types)
         if any((a,b) not in self._parameters for a in present for b in present):
             raise ValueError('radial mixture requires an explicit model for every evaluated type pair')
+        for a,b,pair in self.pairs:
+            if hasattr(pair,'validate_state'):pair.validate_state(state)
         forces,energy=[[0.,0.,0.] for _ in state.ids],0.
         for i,j,delta,squared in neighbor_pairs(state,self.cutoff,self.search):
             pair=self._parameters[state.types[i],state.types[j]]
-            weight=_pair_weight(state,self.special_bonds,i,j,delta)
+            weight=_pair_weight(state,self.special_bonds,i,j,delta,coul=getattr(pair,'coulomb_weights',False))
             if not weight or squared>=pair.cutoff*pair.cutoff:
                 continue
             r=sqrt(squared)
-            val,radial=pair.radial(r)
+            val,radial=pair._particle_radial(state,i,j,r)
             if pair.cutoff_mode!='none':
-                edge,edge_force=self._edges[state.types[i],state.types[j]]
+                edge,edge_force=(pair._particle_cutoff(state,i,j) if getattr(pair,'variable_inputs',False)
+                    else self._edges[state.types[i],state.types[j]])
                 val-=edge
                 if pair.cutoff_mode=='force_shift':
                     val+=(r-pair.cutoff)*edge_force
@@ -125,3 +130,6 @@ class RadialMixture(_VirialPotential):
         if not isfinite(energy) or not all(isfinite(x) for row in forces for x in row):
             raise ValueError('radial mixture energy or force exceeds the finite range')
         return Evaluation(energy,tuple(map(tuple,forces)))
+
+    @property
+    def uses_charges(self):return any(getattr(pair,'uses_charges',False) for a,b,pair in self.pairs)
