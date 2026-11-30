@@ -297,7 +297,7 @@ class MDRContact:
             if type(base) is not PlaneRegion:
                 curvature=(radius/base.radius)*(.5 if type(base) is CylinderRegion else 1.)
                 denominator=1.+(curvature if base.side=='out' else -curvature)
-                if denominator<=0.:raise ValueError('MDR particle must be smaller than a confining curved wall')
+                if denominator<=0.:raise ValueError('curved MDR contact requires a positive effective radius')
                 reff=radius/denominator
                 if not isfinite(reff):raise ValueError('MDR curved effective radius exceeds finite range')
             relative=tuple(v-u for v,u in zip(state.velocities[i],wall_velocity));spin=tuple(radius*w for w in state.angular_velocities[i])

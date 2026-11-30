@@ -24,6 +24,8 @@ class DCDHeader:
     endian: str
     titles: tuple
     unit_cell: bool
+    fixed_atom_count: int = 0
+    free_atom_indices: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -64,8 +66,8 @@ def _header(stream, max_atoms):
         raise ValueError('DCD requires coordinate CORD records')
     words = struct.unpack(endian+'9if10i', payload[4:])
     count, start, interval, last = words[:4]
-    if words[8] or any(words[11:19]) or words[19] <= 0 or words[10] not in (0, 1):
-        raise ValueError('DCD fixed atoms, extra dimensions, and XPlor headers are unsupported')
+    if any(words[11:19]) or words[19] <= 0 or words[10] not in (0, 1):
+        raise ValueError('DCD extra dimensions and XPlor headers are unsupported')
     for value, label in ((count, 'frame count'), (start, 'start'), (last, 'last step')):
         _integer(value, label)
     _integer(interval, 'interval', 1 if count > 1 else 0)
@@ -83,8 +85,13 @@ def _header(stream, max_atoms):
                    for i in range(ntitle))
     atoms = struct.unpack(endian+'i', _record(stream, endian, size=4))[0]
     _integer(atoms, 'atom count', 1, max_atoms)
+    fixed=_integer(words[8],'fixed atom count',0,atoms);free=()
+    if fixed:
+        count_free=atoms-fixed;values=struct.unpack(endian+str(count_free)+'i',_record(stream,endian,size=4*count_free))
+        if len(set(values))!=count_free or any(not 1<=i<=atoms for i in values):raise ValueError('DCD free-atom indices must be distinct one-based file rows')
+        free=tuple(i-1 for i in values)
     return DCDHeader(atoms, count, start, interval, last, words[9],
-                     'little' if endian == '<' else 'big', titles, bool(words[10])), endian
+                     'little' if endian == '<' else 'big', titles, bool(words[10]),fixed,free), endian
 
 
 def read_dcd_header(path, *, max_atoms=1000000):
@@ -183,12 +190,17 @@ def iter_dcd(path, *, template=None, masses=None, mass_by_type=(), types=None, c
             molecules = tuple(molecules[index[pid]] for pid in metadata[0])
         if not header.unit_cell and fallback is None and periodic is not None and any(flags):
             raise ValueError('DCD periodic axes require a recorded or supplied cell')
+        coordinate_axes=None
         for frame in range(header.frame_count):
             geometry = _cell(struct.unpack(endian+'6d', _record(stream, endian, size=48)), flags) if header.unit_cell else (
                 Cell(fallback.lengths, fallback.tilts, flags) if fallback else None)
-            axes = [struct.unpack(endian+str(header.atom_count)+'f',
-                                  _record(stream, endian, size=4*header.atom_count)) for _ in range(3)]
-            positions = tuple(tuple(axes[j][i]-origin[j] for j in range(3)) for i in range(header.atom_count))
+            count=header.atom_count if not frame or not header.fixed_atom_count else len(header.free_atom_indices)
+            axes=[struct.unpack(endian+str(count)+'f',_record(stream,endian,size=4*count)) for _ in range(3)]
+            if frame and header.fixed_atom_count:
+                for axis,values in zip(coordinate_axes,axes):
+                    for i,value in zip(header.free_atom_indices,values):axis[i]=value
+            else:coordinate_axes=[list(axis) for axis in axes]
+            positions = tuple(tuple(coordinate_axes[j][i]-origin[j] for j in range(3)) for i in range(header.atom_count))
             state = State(metadata[0], metadata[1], positions, ((0.,)*3,)*header.atom_count,
                           geometry, header.start+frame*header.interval, types=metadata[2], charges=metadata[3])
             result = DCDData(state, topology, coefficients, molecules, origin, 'dcd', header, frame)
@@ -230,7 +242,7 @@ class DCDWriter:
     unwrapped by default. dt=0 marks unknown physical time (e.g. staged runs).
     """
 
-    def __init__(self, path, *, dt=0., interval=1, unwrap=True, endian='little', title='Written by MatterWeave'):
+    def __init__(self, path, *, dt=0., interval=1, unwrap=True, endian='little', title='Written by MatterWeave',fixed_ids=()):
         _integer(interval, 'interval', 1)
         if isinstance(dt, bool) or not isinstance(dt, Real) or not isfinite(dt) or dt < 0:
             raise ValueError('DCD timestep must be finite and nonnegative')
@@ -250,6 +262,10 @@ class DCDWriter:
             raise ValueError('DCD title must be ASCII text') from exc
         if len(title_bytes) > 80 or any(c < 32 or c > 126 for c in title_bytes):
             raise ValueError('DCD title must be printable ASCII text of at most 80 characters')
+        try:fixed_ids=tuple(fixed_ids)
+        except TypeError as exc:raise ValueError('DCD fixed IDs must be a sequence of integers') from exc
+        if any(type(pid) is not int for pid in fixed_ids) or len(set(fixed_ids))!=len(fixed_ids):raise ValueError('DCD fixed IDs must be distinct integers')
+        self.fixed_ids=tuple(sorted(fixed_ids))
         self.path, self.dt, self.interval, self.unwrap = Path(path), float(dt), interval, unwrap
         self.endian, self.title = '<' if endian == 'little' else '>', title_bytes.ljust(80, b' ')
         self._stream, self._count, self._closed = None, 0, False
@@ -281,6 +297,10 @@ class DCDWriter:
             raise ValueError('DCD requires one distinct ID per particle')
         order = sorted(range(count), key=ids.__getitem__)
         sorted_ids = tuple(ids[i] for i in order)
+        if not set(self.fixed_ids)<=set(sorted_ids):raise ValueError('DCD fixed IDs contain unknown particle IDs')
+        fixed_set=set(self.fixed_ids)
+        fixed_indices=tuple(i for i,pid in enumerate(sorted_ids) if pid in fixed_set) if fixed_set else ()
+        free_indices=tuple(i for i,pid in enumerate(sorted_ids) if pid not in fixed_set) if fixed_set else ()
         settings = getattr(frame, 'settings', None)
         cell = frame.cell if isinstance(frame, State) else getattr(settings, 'cell', None)
         if cell is None and settings is not None and getattr(settings, 'box', None) is not None:
@@ -296,23 +316,31 @@ class DCDWriter:
             positions = [cell.cartesian(tuple(v-floor(v) if flag else v for v, flag in
                                              zip(cell.fractional(p), cell.periodic))) for p in positions]
         records = [_pack_record(self.endian, struct.pack(self.endian+'6d', *_cell_values(cell)))] if cell else []
+        stored=[]
         try:
             for axis in range(3):
                 values = [p[axis] for p in positions]
                 packed = struct.pack(self.endian+str(count)+'f', *values)
-                if not all(map(isfinite, struct.unpack(self.endian+str(count)+'f', packed))):
+                decoded=struct.unpack(self.endian+str(count)+'f',packed)
+                if not all(map(isfinite,decoded)):
                     raise ValueError('DCD coordinates must fit in finite 32-bit floats')
+                stored.append(tuple(decoded[i] for i in fixed_indices))
+                if self._count and self.fixed_ids:packed=struct.pack(self.endian+str(len(free_indices))+'f',*(decoded[i] for i in free_indices))
                 records.append(_pack_record(self.endian, packed))
         except (OverflowError, struct.error) as exc:
             raise ValueError('DCD coordinates must fit in finite 32-bit floats') from exc
+        fixed_reference=tuple(zip(*stored))
+        if self._count and fixed_reference!=self._fixed_reference:raise ValueError('DCD fixed coordinates changed at float32 precision')
         if self._stream is None:
-            words = [0, step, self.interval, step]+[0]*5+[self.dt, int(cell is not None)]+[0]*8+[24]
+            words = [0, step, self.interval, step]+[0]*4+[len(self.fixed_ids),self.dt, int(cell is not None)]+[0]*8+[24]
             header = _pack_record(self.endian, b'CORD'+struct.pack(self.endian+'9if10i', *words))
             header += _pack_record(self.endian, struct.pack(self.endian+'i', 1)+self.title)
             header += _pack_record(self.endian, struct.pack(self.endian+'i', count))
+            if self.fixed_ids:header+=_pack_record(self.endian,struct.pack(self.endian+str(len(free_indices))+'i',*(i+1 for i in free_indices)))
             self._stream = self.path.open('xb')
             self._stream.write(header)
             self._ids, self._start, self._has_cell = sorted_ids, step, cell is not None
+            self._fixed_reference=fixed_reference
         self._stream.write(b''.join(records))
         self._count += 1
         self._stream.seek(8)
