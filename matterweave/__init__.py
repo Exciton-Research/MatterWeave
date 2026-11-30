@@ -70,6 +70,7 @@ from .slater_coulomb import SlaterCoulomb
 from .gromacs import GromacsLennardJones,GromacsCoulomb
 from .coulomb_exclusions import CoulombExclusions
 from .e3b import E3B
+from .vashishta import Vashishta
 from .bond_valence import BondValence,BondValenceVector
 from .relres import RelResLennardJones,RelResPairs
 from .slater_ewald import SlaterEwald
@@ -277,4 +278,5 @@ __all__ += ['GromacsLennardJones','GromacsCoulomb']
 
 __all__ += ['CoulombExclusions']
 __all__ += ['E3B']
+__all__ += ['Vashishta']
 __all__ += ['BondValence','BondValenceVector']

@@ -117,6 +117,7 @@ from .slater_coulomb import SlaterCoulomb
 from .gromacs import GromacsLennardJones,GromacsCoulomb
 from .coulomb_exclusions import CoulombExclusions
 from .e3b import E3B
+from .vashishta import Vashishta
 from .bond_valence import BondValence,BondValenceVector
 from .relres import RelResLennardJones,RelResPairs
 from .slater_ewald import SlaterEwald
@@ -240,6 +241,7 @@ STYLES = {
     'dielectric_correction': DielectricCorrection,
     'coulomb_exclusions': CoulombExclusions,
     'e3b': E3B,
+    'vashishta': Vashishta,
     'bond_valence': BondValence,'bond_valence_vector': BondValenceVector,
     'gromacs_lj': GromacsLennardJones,'gromacs_coulomb': GromacsCoulomb,
     'relres_lj': RelResLennardJones,'relres_pairs': RelResPairs,
@@ -397,6 +399,7 @@ def potential_from_spec(spec, *, base_directory=None):
                 raise ValueError('overlap charge files require a Gaussian exponent file')
             return STYLES[style].from_files(path,Path(base_directory or Path.cwd())/gaussian_file,**params)
         mapping = params.pop('type_elements', ())
+        if style=='vashishta':return Vashishta.from_file(path,type_elements=mapping,**params)
         if style in ('comb','comb3'):
             if style=='comb3' and 'library_file' in params:
                 library=params['library_file']
