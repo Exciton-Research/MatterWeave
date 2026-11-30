@@ -90,15 +90,21 @@ class CanonicalVelocityRescale:
 
     def target(self,step):return self._control.target(step)
 
-    def response(self,state,dt):
+    def response(self,state,dt):return self._response_bias(state,dt)
+
+    def _response_bias(self,state,dt,*,bias_provider=None):
         _number(dt,'canonical rescaling timestep',positive=True);ids=self._control._selector._selection(state)
         if self.region is not None and ids:ids=region_particle_ids(state,self.region,ids=ids,step=state.step+self.step_offset,max_atoms=self.max_atoms)
-        options=dict(ids=ids,axes=self.axes,remove_com=self.remove_com,extra_dof=self.extra_dof,boltzmann=self.boltzmann,max_atoms=self.max_atoms);before=kinetic_analysis(state,**options)
+        options=dict(ids=ids,axes=self.axes,remove_com=self.remove_com,extra_dof=self.extra_dof,boltzmann=self.boltzmann,max_atoms=self.max_atoms)
+        if bias_provider is not None:options['bias']=bias_provider(state,ids)
+        before=kinetic_analysis(state,**options)
         if before.degrees_of_freedom<1:return CanonicalRescaleResponse(state,False,None,1.,before,before,0.,None,None)
         if not before.energy:raise ValueError('canonical rescaling requires nonzero current thermal energy')
         target=self.target(state.step+self.step_offset);rng=Random('matterweave-csvr/'+str(self.seed)+'/'+str(state.step+self.step_offset));gaussian=rng.gauss(0.,1.);dof=Fraction(before.degrees_of_freedom);chi=rng.gammavariate(float((dof-1)/2),2.) if dof>1 else 0.;carry,noise=_decay(Fraction(float(dt))/Fraction(self.damping_time));thermal=noise*Fraction(self.boltzmann)*Fraction(target)/2;first=Fraction(_root(carry*Fraction(before.energy)))+Fraction(_root(thermal))*Fraction(gaussian);energy=first*first+thermal*Fraction(chi);factor=_root(energy/Fraction(before.energy));velocities=list(state.velocities);chosen=set(before.ids);center=before.center_velocity if self.remove_com else (0.,)*3
         for i,pid in enumerate(state.ids):
-            if pid in chosen:velocities[i]=tuple(_velocity(Fraction(float(c))+Fraction(factor)*Fraction(float(u))) if active else old for old,u,c,active in zip(state.velocities[i],before.thermal_velocities[i],center,self.axes))
+            if pid in chosen:
+                prescribed=options['bias'][i] if bias_provider is not None else (0.,)*3
+                velocities[i]=tuple(_velocity(Fraction(float(b))+Fraction(float(c))+Fraction(factor)*Fraction(float(u))) if active else old for old,u,c,b,active in zip(state.velocities[i],before.thermal_velocities[i],center,prescribed,self.axes))
         current=replace(state,velocities=velocities);after=kinetic_analysis(current,**options)
         return CanonicalRescaleResponse(current,True,target,factor,before,after,before.energy-after.energy,gaussian,chi)
 

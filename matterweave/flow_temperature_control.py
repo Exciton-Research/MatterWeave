@@ -1,4 +1,4 @@
-"""Scheduled flow-aware temperature rescaling and Berendsen relaxation."""
+"""Flow-aware deterministic and stochastic translational temperature controls."""
 
 from dataclasses import dataclass,field,replace
 from fractions import Fraction
@@ -6,6 +6,8 @@ from numbers import Integral
 
 from .berendsen import BerendsenTemperature
 from .cell_flow import CellFlow
+from .canonical_rescale import CanonicalVelocityRescale
+from .csld import CSLDTemperature
 from .core import Cell,State,vector
 from .flow_thermal import flow_velocity_bias
 from .interactions import _number
@@ -14,7 +16,7 @@ from .temperature_rescale import TemperatureRescale
 
 @dataclass(frozen=True)
 class FlowTemperatureControl:
-    """Apply a deterministic temperature control to motion relative to CellFlow.
+    """Apply a supported temperature control to motion relative to CellFlow.
 
     The embedded control supplies selection, target, cadence and response
     diagnostics. The flow supplies a current-cell streaming field; it does
@@ -33,7 +35,7 @@ class FlowTemperatureControl:
     velocity_dependent=True
 
     def __post_init__(self):
-        if type(self.control) not in (TemperatureRescale,BerendsenTemperature):raise ValueError('flow temperature control requires TemperatureRescale or BerendsenTemperature')
+        if type(self.control) not in (TemperatureRescale,BerendsenTemperature,CanonicalVelocityRescale,CSLDTemperature):raise ValueError('flow temperature control requires a supported rescaling or velocity-mixing temperature model')
         if not isinstance(self.flow,CellFlow):raise ValueError('flow temperature control requires a CellFlow model')
         if type(self.wrapped) is not bool:raise ValueError('flow temperature control wrapped must be a boolean')
         if isinstance(self.step_offset,bool) or not isinstance(self.step_offset,Integral) or self.step_offset<0:raise ValueError('flow temperature control step_offset must be a nonnegative integer')
@@ -52,7 +54,9 @@ class FlowTemperatureControl:
         if not isinstance(state.cell,Cell):raise ValueError('flow temperature control requires a cell')
         _number(state.cell.volume,'flow temperature cell volume',positive=True)
         control=self._controller
-        if type(control) is BerendsenTemperature:
+        if type(control) in (CanonicalVelocityRescale,CSLDTemperature):
+            result=control._response_bias(state,dt,bias_provider=self._bias)
+        elif type(control) is BerendsenTemperature:
             _number(dt,'flow Berendsen timestep',positive=True);result=control._control._response_fraction(state,Fraction(float(dt))/Fraction(control.damping_time),bias_provider=self._bias)
         else:result=control._response_fraction(state,Fraction(control.fraction),bias_provider=self._bias)
         # Finite-particle checkpoints restore NumPy doubles. Keep end-step
