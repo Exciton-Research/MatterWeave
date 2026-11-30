@@ -1,0 +1,921 @@
+{
+  "python": "3.14.4",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "charge-typed-False-weighted-False-epsilon-1.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-18,
+        "force": 5.898059818321144e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.2197274440461925e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-False-epsilon-1.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.591949208711867e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-False-epsilon-1.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 8.326672684688674e-17,
+        "force": 5.030698080332741e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 1.734723475976807e-17,
+        "pressure": 5.827586677109586e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-False-epsilon-2.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 6.776263578034403e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-False-epsilon-2.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-False-epsilon-2.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.9968028886505635e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 3.3306690738754696e-16,
+        "energy": 3.3306690738754696e-16,
+        "kinetic": 3.469446951953614e-18,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-True-epsilon-1.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.85722573273506e-17,
+        "energy": 1.3877787807814457e-17,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-True-epsilon-1.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-17,
+        "energy": 1.3877787807814457e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 6.776263578034403e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-True-epsilon-1.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 3.469446951953614e-17,
+        "force": 3.95516952522712e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 7.806255641895632e-18,
+        "pressure": 3.1170812458958252e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-True-epsilon-2.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.734723475976807e-18,
+        "force": 2.7755575615628914e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-True-epsilon-2.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.0816681711721685e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-False-weighted-True-epsilon-2.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.220446049250313e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 1.8735013540549517e-16,
+        "energy": 2.7755575615628914e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 2.439454888092385e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-False-epsilon-1.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 3.469446951953614e-18,
+        "force": 5.898059818321144e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.2197274440461925e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-False-epsilon-1.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 6.591949208711867e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-False-epsilon-1.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 8.326672684688674e-17,
+        "force": 5.030698080332741e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 1.734723475976807e-17,
+        "pressure": 5.827586677109586e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-False-epsilon-2.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 6.776263578034403e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-False-epsilon-2.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-False-epsilon-2.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.9968028886505635e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 3.3306690738754696e-16,
+        "energy": 3.3306690738754696e-16,
+        "kinetic": 3.469446951953614e-18,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-True-epsilon-1.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.85722573273506e-17,
+        "energy": 1.3877787807814457e-17,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-True-epsilon-1.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-17,
+        "energy": 1.3877787807814457e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 6.776263578034403e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-True-epsilon-1.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 3.469446951953614e-17,
+        "force": 3.95516952522712e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 7.806255641895632e-18,
+        "pressure": 3.1170812458958252e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-True-epsilon-2.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.734723475976807e-18,
+        "force": 2.7755575615628914e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-True-epsilon-2.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.0816681711721685e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-True-epsilon-2.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.220446049250313e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 1.8735013540549517e-16,
+        "energy": 2.7755575615628914e-16,
+        "kinetic": 6.938893903907228e-18,
+        "pressure": 2.439454888092385e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "sphere-typed-False-weighted-False-epsilon-1.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 3.469446951953614e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "sphere-typed-False-weighted-False-epsilon-1.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.204170427930421e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 5.204170427930421e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "sphere-typed-False-weighted-False-epsilon-1.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.1086244689504383e-15,
+        "velocity": 4.85722573273506e-17,
+        "force": 3.885780586188048e-15,
+        "energy": 5.329070518200751e-15,
+        "kinetic": 1.3010426069826053e-17,
+        "pressure": 1.3877787807814457e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "sphere-typed-True-weighted-False-epsilon-1.0-nve",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 6.938893903907228e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 3.469446951953614e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "sphere-typed-True-weighted-False-epsilon-1.0-nvt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.204170427930421e-18,
+        "force": 8.881784197001252e-16,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 5.204170427930421e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "sphere-typed-True-weighted-False-epsilon-1.0-npt",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.1086244689504383e-15,
+        "velocity": 4.85722573273506e-17,
+        "force": 3.885780586188048e-15,
+        "energy": 5.329070518200751e-15,
+        "kinetic": 1.3010426069826053e-17,
+        "pressure": 1.3877787807814457e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "charge-typed-True-weighted-False-epsilon-2.0-nve-tilted",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 8.881784197001252e-16,
+        "velocity": 1.734723475976807e-18,
+        "force": 9.71445146547012e-17,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 1.6263032587282567e-19,
+        "cell": 1.7763568394002505e-15
+      }
+    },
+    {
+      "case": "sphere-typed-True-weighted-False-epsilon-1.0-nve-tilted",
+      "frames": 17,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 8.881784197001252e-16,
+        "velocity": 6.938893903907228e-18,
+        "force": 2.220446049250313e-15,
+        "energy": 4.440892098500626e-15,
+        "kinetic": 1.734723475976807e-18,
+        "pressure": 6.938893903907228e-18,
+        "cell": 1.7763568394002505e-15
+      }
+    },
+    {
+      "case": "charge-primitive-images",
+      "frames": 1,
+      "source_particles": 64,
+      "max_errors": {
+        "energy": 5.551115123125783e-17,
+        "force": 3.122502256758253e-17,
+        "pressure": 2.6020852139652106e-18
+      }
+    },
+    {
+      "case": "sphere-primitive-images",
+      "frames": 1,
+      "source_particles": 64,
+      "max_errors": {
+        "energy": 3.1086244689504383e-15,
+        "force": 8.881784197001252e-16,
+        "pressure": 5.551115123125783e-17
+      }
+    }
+  ],
+  "independent": [
+    {
+      "model": "charge",
+      "mode": "none",
+      "distance": 0.7,
+      "dielectric": 1.0,
+      "energy": -0.15333790544486733,
+      "force": -0.40382623118447925,
+      "max_error": 0.0
+    },
+    {
+      "model": "charge",
+      "mode": "none",
+      "distance": 0.7,
+      "dielectric": 2.0,
+      "energy": -0.0021811571537222463,
+      "force": -0.12742532002352822,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "model": "charge",
+      "mode": "none",
+      "distance": 1.2,
+      "dielectric": 1.0,
+      "energy": -0.0540245278477722,
+      "force": -0.08771384584610653,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "model": "charge",
+      "mode": "none",
+      "distance": 1.2,
+      "dielectric": 2.0,
+      "energy": 0.01816686786294422,
+      "force": 0.0013222088637770552,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "model": "charge",
+      "mode": "none",
+      "distance": 2.4,
+      "dielectric": 1.0,
+      "energy": -0.017455450710272654,
+      "force": -0.009265797315804982,
+      "max_error": 6.938893903907228e-18
+    },
+    {
+      "model": "charge",
+      "mode": "none",
+      "distance": 2.4,
+      "dielectric": 2.0,
+      "energy": 0.004879967638275549,
+      "force": 0.008974794335509385,
+      "max_error": 6.938893903907228e-18
+    },
+    {
+      "model": "charge",
+      "mode": "energy_shift",
+      "distance": 0.7,
+      "dielectric": 1.0,
+      "energy": -0.1412383028487227,
+      "force": -0.40382623118447925,
+      "max_error": 0.0
+    },
+    {
+      "model": "charge",
+      "mode": "energy_shift",
+      "distance": 0.7,
+      "dielectric": 2.0,
+      "energy": -0.0022456864524048707,
+      "force": -0.12742532002352822,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "model": "charge",
+      "mode": "energy_shift",
+      "distance": 1.2,
+      "dielectric": 1.0,
+      "energy": -0.04192492525162759,
+      "force": -0.08771384584610653,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "model": "charge",
+      "mode": "energy_shift",
+      "distance": 1.2,
+      "dielectric": 2.0,
+      "energy": 0.018102338564261595,
+      "force": 0.0013222088637770552,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "model": "charge",
+      "mode": "energy_shift",
+      "distance": 2.4,
+      "dielectric": 1.0,
+      "energy": -0.00535584811412804,
+      "force": -0.009265797315804982,
+      "max_error": 6.938893903907228e-18
+    },
+    {
+      "model": "charge",
+      "mode": "energy_shift",
+      "distance": 2.4,
+      "dielectric": 2.0,
+      "energy": 0.004815438339592925,
+      "force": 0.008974794335509385,
+      "max_error": 6.938893903907228e-18
+    },
+    {
+      "model": "charge",
+      "mode": "force_shift",
+      "distance": 0.7,
+      "dielectric": 1.0,
+      "energy": -0.12847523595717533,
+      "force": -0.3987210044278603,
+      "max_error": 0.0
+    },
+    {
+      "model": "charge",
+      "mode": "force_shift",
+      "distance": 0.7,
+      "dielectric": 2.0,
+      "energy": -0.011149979498518509,
+      "force": -0.13098703724197366,
+      "max_error": 5.551115123125783e-17
+    },
+    {
+      "model": "charge",
+      "mode": "force_shift",
+      "distance": 1.2,
+      "dielectric": 1.0,
+      "energy": -0.031714471738389684,
+      "force": -0.08260861908948758,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "model": "charge",
+      "mode": "force_shift",
+      "distance": 1.2,
+      "dielectric": 2.0,
+      "energy": 0.010978904127370685,
+      "force": -0.0022395083546684,
+      "max_error": 5.204170427930421e-17
+    },
+    {
+      "model": "charge",
+      "mode": "force_shift",
+      "distance": 2.4,
+      "dielectric": 1.0,
+      "energy": -0.0012716667088328772,
+      "force": -0.00416057055918603,
+      "max_error": 6.938893903907228e-18
+    },
+    {
+      "model": "charge",
+      "mode": "force_shift",
+      "distance": 2.4,
+      "dielectric": 2.0,
+      "energy": 0.00196606456483656,
+      "force": 0.00541307711706393,
+      "max_error": 3.469446951953614e-18
+    },
+    {
+      "model": "sphere",
+      "mode": "none",
+      "distance": 0.7,
+      "dielectric": 1.0,
+      "energy": 0.018999999999999996,
+      "force": -0.10571428571428569,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "none",
+      "distance": 0.7,
+      "dielectric": 2.0,
+      "energy": 0.018999999999999996,
+      "force": -0.10571428571428569,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "none",
+      "distance": 1.2,
+      "dielectric": 1.0,
+      "energy": 0.17483333333333334,
+      "force": -0.5151388888888889,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "model": "sphere",
+      "mode": "none",
+      "distance": 1.2,
+      "dielectric": 2.0,
+      "energy": 0.17483333333333334,
+      "force": -0.5151388888888889,
+      "max_error": 2.7755575615628914e-17
+    },
+    {
+      "model": "sphere",
+      "mode": "none",
+      "distance": 2.4,
+      "dielectric": 1.0,
+      "energy": 1.3719166666666662,
+      "force": -1.478784722222222,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "none",
+      "distance": 2.4,
+      "dielectric": 2.0,
+      "energy": 1.3719166666666662,
+      "force": -1.478784722222222,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "energy_shift",
+      "distance": 0.7,
+      "dielectric": 1.0,
+      "energy": -2.7921875,
+      "force": -0.10571428571428569,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "energy_shift",
+      "distance": 0.7,
+      "dielectric": 2.0,
+      "energy": -2.7921875,
+      "force": -0.10571428571428569,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "energy_shift",
+      "distance": 1.2,
+      "dielectric": 1.0,
+      "energy": -2.6363541666666666,
+      "force": -0.5151388888888889,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "energy_shift",
+      "distance": 1.2,
+      "dielectric": 2.0,
+      "energy": -2.6363541666666666,
+      "force": -0.5151388888888889,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "energy_shift",
+      "distance": 2.4,
+      "dielectric": 1.0,
+      "energy": -1.4392708333333337,
+      "force": -1.478784722222222,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "energy_shift",
+      "distance": 2.4,
+      "dielectric": 2.0,
+      "energy": -1.4392708333333337,
+      "force": -1.478784722222222,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "force_shift",
+      "distance": 0.7,
+      "dielectric": 1.0,
+      "energy": 2.506103515625001,
+      "force": 2.0136021205357144,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "force_shift",
+      "distance": 0.7,
+      "dielectric": 2.0,
+      "energy": 2.506103515625001,
+      "force": 2.0136021205357144,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "force_shift",
+      "distance": 1.2,
+      "dielectric": 1.0,
+      "energy": 1.602278645833334,
+      "force": 1.6041775173611112,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "force_shift",
+      "distance": 1.2,
+      "dielectric": 2.0,
+      "energy": 1.602278645833334,
+      "force": 1.6041775173611112,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "force_shift",
+      "distance": 2.4,
+      "dielectric": 1.0,
+      "energy": 0.2561822916666672,
+      "force": 0.6405316840277784,
+      "max_error": 0.0
+    },
+    {
+      "model": "sphere",
+      "mode": "force_shift",
+      "distance": 2.4,
+      "dielectric": 2.0,
+      "energy": 0.2561822916666672,
+      "force": 0.6405316840277784,
+      "max_error": 0.0
+    }
+  ],
+  "native_ensembles": [
+    {
+      "case": "ensemble-charge-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-charge-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-mixed-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-mixed-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-mixed-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-mixed-sphere-langevin",
+      "exact_restart": true
+    }
+  ],
+  "refinement": [
+    {
+      "model": "charge",
+      "max_energy_drifts": [
+        1.872312027639822e-11,
+        4.680672516244044e-12,
+        1.1703693569842244e-12
+      ],
+      "refinement_ratios": [
+        4.000091912309727,
+        3.9993122584011194
+      ]
+    },
+    {
+      "model": "sphere",
+      "max_energy_drifts": [
+        5.982052009301242e-07,
+        1.4955097693558628e-07,
+        3.7387714257874904e-08
+      ],
+      "refinement_ratios": [
+        4.000008647136953,
+        4.000003207045123
+      ]
+    },
+    {
+      "model": "mixed",
+      "max_energy_drifts": [
+        1.0685098361662426e-08,
+        2.671272092413801e-09,
+        6.678162467466109e-10
+      ],
+      "refinement_ratios": [
+        4.000003740542661,
+        4.000010639794094
+      ]
+    }
+  ],
+  "exact_continuations": 52
+}
