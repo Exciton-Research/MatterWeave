@@ -56,6 +56,7 @@ from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImproper
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 from .angle_models import CosineSquaredAngles,CosineDeltaAngles,FourierAngles
 from .expanded_fene import ExpandedFENEBonds
+from .colloid import Colloid
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -107,6 +108,7 @@ STYLES = {
     'cosine_squared_angles': CosineSquaredAngles, 'cosine_delta_angles': CosineDeltaAngles,
     'fourier_angles': FourierAngles,
     'expanded_fene_bonds': ExpandedFENEBonds,
+    'colloid': Colloid,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,

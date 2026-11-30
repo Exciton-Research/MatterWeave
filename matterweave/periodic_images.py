@@ -15,11 +15,12 @@ from .special_bonds import ImageSpecialBonds
 from .gayberne import GayBerne
 from .charmm import CharmmLennardJones
 from .resquared import RESquared
+from .colloid import Colloid
 
 
 IMAGE_PAIR_TYPES = (LennardJones,LennardJonesMixture,TabulatedPair,Morse,Buckingham,Yukawa,
                     SoftPair,Class2LennardJones,CharmmLennardJones,GayBerne,RESquared,Coulomb,Ewald,PPPM,
-                    DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM)
+                    DipoleCut,DipoleShiftedForce,DipoleEwald,DipolePPPM,Colloid)
 EXCLUSION_TYPES = (Ewald,PPPM,DipoleEwald,DipolePPPM)
 
 
