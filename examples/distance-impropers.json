@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "positions": [[2.2,2.3,2.9], [2,2,2], [3,2,2], [2,3,2]],
+  "velocities": [[0.01,0.02,0.03], [-0.02,0.01,0], [0,0.01,-0.02], [0.01,0,0.01]],
+  "masses": [1,1,1,1],
+  "box": [8,8,8],
+  "potentials": [{"style":"squared_distance_impropers",
+    "impropers":[[0,1,2,3,1]], "coefficients":[[1,0.7,0.2]]}],
+  "dt": 0.001,
+  "steps": 20
+}

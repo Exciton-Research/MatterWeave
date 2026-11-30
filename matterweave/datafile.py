@@ -141,6 +141,8 @@ class LammpsData:
                 result.append((label,k,int(sign),int(n)))
             elif style=='umbrella' and kind=='Impropers' and len(values)==2:
                 result.append((label,values[0],values[1]*pi/180))
+            elif style in ('distance','sqdistharm') and kind=='Impropers' and len(values)==2:
+                result.append((label,*values))
             elif style=='fourier' and kind=='Impropers' and len(values) in (4,5):
                 if len(values)==5 and values[-1] not in (0.,1.):
                     raise ValueError('Fourier improper all flag must be zero or one')

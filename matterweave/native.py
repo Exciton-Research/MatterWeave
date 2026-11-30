@@ -65,6 +65,7 @@ from .reactive_polarization import ReactivePolarization
 from .charge_dynamics import ChargeDynamics
 from .charge_schedule import ScheduledCharges
 from .improper_models import CVFFImpropers,UmbrellaImpropers,FourierImpropers
+from .distance_impropers import DistanceImpropers,SquaredDistanceImpropers
 from .covalent_images import CovalentImages
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
@@ -128,6 +129,7 @@ STYLES = {
     'scheduled_charges': ScheduledCharges,
     'cvff_impropers': CVFFImpropers, 'umbrella_impropers': UmbrellaImpropers,
     'fourier_impropers': FourierImpropers,
+    'distance_impropers': DistanceImpropers, 'squared_distance_impropers': SquaredDistanceImpropers,
     'covalent_images': CovalentImages,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
@@ -356,7 +358,8 @@ def validate_topology(potential, count):
                                   CharmmDihedrals,TypedImpropers,UreyBradleyAngles,
                                   Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,
                                   CosineSquaredAngles,CosineDeltaAngles,FourierAngles,ExpandedFENEBonds,
-                                  CVFFImpropers,UmbrellaImpropers,FourierImpropers))
+                                  CVFFImpropers,UmbrellaImpropers,FourierImpropers,
+                                  DistanceImpropers,SquaredDistanceImpropers))
     for name in ('bonds', 'angles', 'dihedrals', 'impropers'):
         for group in getattr(potential, name, ()):
             ids = group[:-1] if typed else group

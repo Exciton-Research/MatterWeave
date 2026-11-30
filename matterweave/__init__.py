@@ -46,6 +46,7 @@ from .reactive_polarization import ReactivePolarization
 from .charge_dynamics import ChargeDynamics
 from .charge_schedule import ScheduledCharges
 from .improper_models import CVFFImpropers,UmbrellaImpropers,FourierImpropers
+from .distance_impropers import DistanceImpropers,SquaredDistanceImpropers
 from .covalent_images import CovalentImages
 from .dumpfile import read_lammps_dump,iter_lammps_dump
 from .resquared import RESquared
@@ -144,6 +145,7 @@ __all__ += ['ReactivePolarization']
 __all__ += ['ChargeDynamics']
 __all__ += ['ScheduledCharges']
 __all__ += ['CVFFImpropers','UmbrellaImpropers','FourierImpropers']
+__all__ += ['DistanceImpropers','SquaredDistanceImpropers']
 __all__ += ['CovalentImages']
 __all__ += ['read_lammps_dump','iter_lammps_dump']
 __all__ += ['CharmmDihedrals','CharmmLennardJones','TypedImpropers','UreyBradleyAngles']
