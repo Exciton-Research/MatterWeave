@@ -50,14 +50,16 @@ class TemperatureRescale:
     boltzmann: float = 1.
     parameters: tuple = ()
     max_atoms: int = 1000000
+    step_offset: int = 0
     _formula: object = field(init=False,repr=False,compare=False)
     _selector: object = field(init=False,repr=False,compare=False)
+    protocol_absolute_steps=True
     updates_velocities_at_end=True
     dynamics_only=True
     velocity_dependent=True
 
     def __post_init__(self):
-        selector=MomentumControl(every=self.every,particles=self.particles,region=self.region,max_atoms=self.max_atoms);parameters=RadialExpression('0',self.parameters,coordinate='s').parameters;formula=None
+        selector=MomentumControl(every=self.every,particles=self.particles,region=self.region,max_atoms=self.max_atoms,step_offset=self.step_offset);parameters=RadialExpression('0',self.parameters,coordinate='s').parameters;formula=None
         if isinstance(self.temperature,str):
             formula=RadialExpression(self.temperature,parameters,coordinate='s')
             if any(op=='rc' for op,args in formula.instructions):raise ValueError('temperature expressions do not define rc')
@@ -91,12 +93,12 @@ class TemperatureRescale:
 
     def response(self,state):
         ids=self._selector._selection(state)
-        if state.step%self.every:return TemperatureRescaleResponse(state,False,False,None,None,1.,None,None,0.)
-        if self.region is not None and ids:ids=region_particle_ids(state,self.region,ids=ids,max_atoms=self.max_atoms)
+        if (state.step+self.step_offset)%self.every:return TemperatureRescaleResponse(state,False,False,None,None,1.,None,None,0.)
+        if self.region is not None and ids:ids=region_particle_ids(state,self.region,ids=ids,step=state.step+self.step_offset,max_atoms=self.max_atoms)
         options=dict(ids=ids,axes=self.axes,remove_com=self.remove_com,extra_dof=self.extra_dof,boltzmann=self.boltzmann,max_atoms=self.max_atoms);before=kinetic_analysis(state,**options)
         if before.degrees_of_freedom<1:return TemperatureRescaleResponse(state,True,False,None,None,1.,before,before,0.)
         if not before.temperature:raise ValueError('scheduled temperature rescaling requires nonzero current temperature')
-        target=self.target(state.step);current=Fraction(before.temperature)
+        target=self.target(state.step+self.step_offset);current=Fraction(before.temperature)
         if abs(current-Fraction(target))<=Fraction(self.window):return TemperatureRescaleResponse(state,True,False,target,before.temperature,1.,before,before,0.)
         effective=float((1-Fraction(self.fraction))*current+Fraction(self.fraction)*Fraction(target));result=temperature_rescaling(state,effective,**options)
         return TemperatureRescaleResponse(result.state,True,True,target,effective,result.factor,before,result.after,before.energy-result.after.energy)

@@ -110,6 +110,7 @@ from .flow_momentum import FlowMomentumConstraint
 from .one_way import OneWayGate
 from .momentum_control import MomentumControl
 from .temperature_rescale import TemperatureRescale
+from .heat_drive import HeatDrive
 from .particle_springs import ParticleSprings
 from .group_spring import GroupSpring
 from .attraction_field import AttractionField
@@ -264,6 +265,7 @@ STYLES = {'snap': SNAP,
     'one_way_gate': OneWayGate,
     'momentum_control': MomentumControl,
     'temperature_rescale': TemperatureRescale,
+    'heat_drive': HeatDrive,
     'particle_springs': ParticleSprings,
     'group_spring': GroupSpring,
     'attraction_field': AttractionField,
@@ -339,7 +341,7 @@ def potential_spec(potential):
         if ((type(potential) is PolarizableQEq and f.name == 'polarization') or
                 (type(potential) is ReactivePolarization and f.name in ('reactive','polarization'))):
             value = potential_spec(value)
-        if type(potential) in (IntrinsicTorque,TorqueOverride,ForceOverride,AverageForce,MomentumControl,TemperatureRescale) and f.name=='region' and value is not None:value=region_spec(value)
+        if type(potential) in (IntrinsicTorque,TorqueOverride,ForceOverride,AverageForce,MomentumControl,TemperatureRescale,HeatDrive) and f.name=='region' and value is not None:value=region_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
                 value = region_spec(value)

@@ -830,7 +830,10 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                 charge,charge_rate=charge_arrays(charge_motion.kick(charge_snapshot(start_step+step),dt/2,phase=1))
             if step and end_steps:
                 end_cell=cell if general_cell else Cell(tuple(map(float,box)))
-                for operation in end_steps:v=operation.apply_arrays(x,v,end_cell,start_step+step,masses=mass)
+                for operation in end_steps:
+                    options=dict(masses=mass)
+                    if getattr(operation,'requires_end_step_dt',False):options.update(dt=dt,types=types,charges=charge)
+                    v=operation.apply_arrays(x,v,end_cell,start_step+step,**options)
             constraint_tally = np.zeros(6)
             if constraints is not None:
                 v = constraint_solver.velocities(x,v)

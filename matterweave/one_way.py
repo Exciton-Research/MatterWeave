@@ -19,12 +19,15 @@ class OneWayGate:
     every: int = 1
     particles: tuple = None
     max_atoms: int = 1000000
+    step_offset: int = 0
+    protocol_absolute_steps=True
     updates_velocities_at_end=True
     dynamics_only=True
 
     def __post_init__(self):
         region=region_from_spec(self.region) if isinstance(self.region,dict) else self.region;region_spec(region)
         if not isinstance(self.direction,str) or self.direction.lower() not in ('x','y','z','-x','-y','-z'):raise ValueError('one-way direction must be x, y, z, -x, -y or -z')
+        if type(self.step_offset) is not int or self.step_offset<0:raise ValueError('one-way step_offset must be a nonnegative integer')
         limit=_positive_integer(self.max_atoms,'max_atoms');ids=self.particles
         if ids is not None:
             try:ids=tuple(islice(iter(ids),limit+1))
@@ -42,8 +45,8 @@ class OneWayGate:
 
     def _indices(self,state):
         selected=self._selection(state)
-        if state.step%self.every:return ()
-        active=set(region_particle_ids(state,self.region,ids=selected,max_atoms=self.max_atoms));axis='xyz'.index(self.direction[-1]);sign=-1 if self.direction.startswith('-') else 1
+        if (state.step+self.step_offset)%self.every:return ()
+        active=set(region_particle_ids(state,self.region,ids=selected,step=state.step+self.step_offset,max_atoms=self.max_atoms));axis='xyz'.index(self.direction[-1]);sign=-1 if self.direction.startswith('-') else 1
         return tuple(i for i,pid in enumerate(state.ids) if pid in active and sign*state.velocities[i][axis]<0.)
 
     def apply(self,state):
@@ -69,7 +72,8 @@ class OneWayGate:
         return Evaluation(0.,((0.,)*3,)*len(state.ids),(0.,)*6)
 
 
-def end_step_state(state,potentials):
+def end_step_state(state,potentials,*,dt=None):
     for potential in potentials:
-        if getattr(potential,'updates_velocities_at_end',False):state=potential.apply(state)
+        if getattr(potential,'updates_velocities_at_end',False):
+            state=potential.apply(state,dt=dt) if getattr(potential,'requires_end_step_dt',False) else potential.apply(state)
     return state

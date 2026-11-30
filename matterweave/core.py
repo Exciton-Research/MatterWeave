@@ -543,7 +543,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
                             state.masses,state.cell,dt,state.ids))
         if end_steps and _apply_end_steps:
             from .one_way import end_step_state
-            state=end_step_state(state,end_steps)
+            state=end_step_state(state,end_steps,dt=dt)
         if not isfinite(state.kinetic_energy) or not isfinite(result.energy+state.kinetic_energy):
             raise ValueError("kinetic or total energy exceeds the finite range")
         yield state, reported(state, result)

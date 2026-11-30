@@ -72,10 +72,10 @@ def _advance(spec, state, index, offset, global_step, budget, workers, pressure,
         name, run = stages[i]
         local_offset = offset if i == index else 0
         # Temperature/pressure ramps use the stage-local clock. Periodic
-        # charge updates retain the protocol's absolute step instead.
-        if any(type(p) is ScheduledCharges for p in run.potentials):
+        # charge updates and scheduled velocity operations retain absolute steps.
+        if any(type(p) is ScheduledCharges or getattr(p,'protocol_absolute_steps',False) for p in run.potentials):
             run=replace(run,potentials=tuple(replace(p,step_offset=p.step_offset+global_step-local_offset)
-                if type(p) is ScheduledCharges else p for p in run.potentials))
+                if type(p) is ScheduledCharges or getattr(p,'protocol_absolute_steps',False) else p for p in run.potentials))
         if run.minimize is not None and not (resumed is not None and i == index):
             result = minimize(state, run.potentials, run.minimize,constraints=run.constraints)
             if not result.converged:

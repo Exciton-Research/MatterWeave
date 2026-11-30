@@ -27,11 +27,14 @@ class MomentumControl:
     region: object = None
     eigen_tolerance: float = 1e-12
     max_atoms: int = 1000000
+    step_offset: int = 0
+    protocol_absolute_steps=True
     updates_velocities_at_end=True
     dynamics_only=True
     velocity_dependent=True
 
     def __post_init__(self):
+        if type(self.step_offset) is not int or self.step_offset<0:raise ValueError('momentum step_offset must be a nonnegative integer')
         try:linear=tuple(islice(iter(self.linear),4))
         except TypeError as exc:raise ValueError('momentum control needs three linear flags') from exc
         if len(linear)!=3 or any(not isinstance(v,Integral) or v not in (0,1) for v in linear):raise ValueError('momentum control linear flags must be booleans or integer zero/one values')
@@ -57,8 +60,8 @@ class MomentumControl:
 
     def apply(self,state):
         ids=self._selection(state)
-        if state.step%self.every or not ids:return state
-        if self.region is not None:ids=region_particle_ids(state,self.region,ids=ids,max_atoms=self.max_atoms)
+        if (state.step+self.step_offset)%self.every or not ids:return state
+        if self.region is not None:ids=region_particle_ids(state,self.region,ids=ids,step=state.step+self.step_offset,max_atoms=self.max_atoms)
         return momentum_correction(state,ids=ids,linear=self.linear,angular=self.angular,
             rescale=self.rescale,eigen_tolerance=self.eigen_tolerance,max_atoms=self.max_atoms).state
 
