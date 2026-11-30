@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "positions": [[0.1, 0.2, 0.3]],
+  "velocities": [[0.01, -0.02, 0.03]],
+  "masses": [0.00124485234959],
+  "box": [1.85, 1.85, 1.85],
+  "potentials": [{"style": "rebo_images", "model": {
+    "style": "rebo", "file": "../../potentials/CH.rebo",
+    "type_elements": [[1, "C"], [2, "H"]]}}],
+  "dt": 0.000002,
+  "steps": 20,
+  "npt": {"temperature": 0.005, "pressure": 0.0001,
+          "tdamp": 0.1, "pdamp": 1.0}
+}

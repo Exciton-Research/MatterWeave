@@ -262,10 +262,10 @@ class _Environment:
                 result += coefficient*self.dihedral_sum(i,j)
         return result
 
-    def energy(self):
+    def energy(self,pairs=None):
         energy = 0.
         p = self.p
-        for i,j in self.pairs:
+        for i,j in self.pairs if pairs is None else pairs:
             a,b = self.labels[i],self.labels[j]
             r,w = self.radii[i,j],self.weights[i,j]
             repulsive = w*(1.+p.p('Q',a,b)/r)*p.p('A',a,b)*exp(-p.p('alpha',a,b)*r)

@@ -84,19 +84,22 @@ def neighbor_pairs(state: State, cutoff: float, method: Search = "auto"
     yield from _within(state, _candidates(state, cutoff, method), cutoff)
 
 
-def image_pairs(state,cutoff,*,limit=100000):
+def image_pairs(state,cutoff,*,limit=100000,with_shifts=False):
     """All finite-cutoff images, including one representative of each self pair.
 
     Distinct particles use i<j and every translation. A self pair uses
     the half lattice whose first nonzero integer component is positive.
     Reciprocal-face bounds cover skewed and partly periodic cells.
+    With shifts, append the integer translation of particle j, so that
+    delta=position[i]-(position[j]+cell.cartesian(shift)).
     """
     _check_search(cutoff,'all')
     if type(limit) is not int or limit <= 0:
         raise ValueError('periodic image limit must be a positive integer')
     cell = state.cell
     if cell is None or not any(cell.periodic):
-        yield from _within(state,combinations(range(len(state.ids)),2),cutoff)
+        for row in _within(state,combinations(range(len(state.ids)),2),cutoff):
+            yield (*row,(0,0,0)) if with_shifts else row
         return
     from .core import Cell
     cell = Cell(tuple(map(float,cell.lengths)),tuple(map(float,cell.tilts)),cell.periodic)
@@ -118,7 +121,8 @@ def image_pairs(state,cutoff,*,limit=100000):
                 raise ValueError('periodic image fractional displacement exceeds the finite range')
             # Component wrapping supplies a bounded lattice representative;
             # it need not be the closest vector because all images are tested.
-            fractional = tuple(v-round(v) if periodic else v for v,periodic in zip(fractional,cell.periodic))
+            offset = tuple(round(v) if periodic else 0 for v,periodic in zip(fractional,cell.periodic))
+            fractional = tuple(v-k if periodic else v for v,k,periodic in zip(fractional,offset,cell.periodic))
             axes = []
             candidates = 1
             for f,bound,periodic in zip(fractional,bounds,cell.periodic):
@@ -137,7 +141,8 @@ def image_pairs(state,cutoff,*,limit=100000):
                 delta = cell.cartesian(tuple(f+k for f,k in zip(fractional,image)))
                 squared = sum(d*d for d in delta)
                 if squared < squared_cutoff:
-                    yield i,j,delta,squared
+                    if with_shifts:yield i,j,delta,squared,tuple(k-n for k,n in zip(offset,image))
+                    else:yield i,j,delta,squared
 
 
 @dataclass(frozen=True)
