@@ -1,0 +1,604 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "linear-linear_history-none",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.881784197001252e-16,
+        "angular_velocity": 0.0,
+        "torque": 8.326672684688674e-17,
+        "kinetic_energy": 3.8163916471489756e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-linear_history-velocity",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7763568394002505e-15,
+        "angular_velocity": 1.1102230246251565e-16,
+        "torque": 2.220446049250313e-16,
+        "kinetic_energy": 3.8163916471489756e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-linear_history-mass_velocity",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7763568394002505e-15,
+        "angular_velocity": 0.0,
+        "torque": 2.7755575615628914e-16,
+        "kinetic_energy": 4.163336342344337e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-linear_history-viscoelastic",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.881784197001252e-16,
+        "angular_velocity": 0.0,
+        "torque": 1.6653345369377348e-16,
+        "kinetic_energy": 4.163336342344337e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-mindlin-none",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.881784197001252e-16,
+        "angular_velocity": 0.0,
+        "torque": 1.0408340855860843e-17,
+        "kinetic_energy": 4.163336342344337e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-mindlin-velocity",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7763568394002505e-15,
+        "angular_velocity": 0.0,
+        "torque": 8.326672684688674e-17,
+        "kinetic_energy": 3.8163916471489756e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-mindlin-mass_velocity",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7763568394002505e-15,
+        "angular_velocity": 0.0,
+        "torque": 4.163336342344337e-17,
+        "kinetic_energy": 2.7755575615628914e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-mindlin-viscoelastic",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.881784197001252e-16,
+        "angular_velocity": 0.0,
+        "torque": 1.0408340855860843e-17,
+        "kinetic_energy": 4.163336342344337e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-adhesive-impact",
+      "frames": 1001,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 8.881784197001252e-16,
+        "angular_velocity": 0.0,
+        "torque": 0.0,
+        "kinetic_energy": 1.3877787807814457e-17,
+        "pressure": 3.469446951953614e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-linear_history-none",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-17,
+        "angular_velocity": 0.0,
+        "torque": 1.0408340855860843e-17,
+        "kinetic_energy": 3.8163916471489756e-17,
+        "pressure": 2.168404344971009e-19
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-linear_history-velocity",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.881784197001252e-16,
+        "angular_velocity": 0.0,
+        "torque": 5.724587470723463e-17,
+        "kinetic_energy": 3.8163916471489756e-17,
+        "pressure": 2.6020852139652106e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-linear_history-mass_velocity",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 4.440892098500626e-16,
+        "angular_velocity": 0.0,
+        "torque": 4.336808689942018e-17,
+        "kinetic_energy": 3.469446951953614e-17,
+        "pressure": 8.673617379884035e-19
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-linear_history-viscoelastic",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "angular_velocity": 0.0,
+        "torque": 1.3877787807814457e-17,
+        "kinetic_energy": 3.8163916471489756e-17,
+        "pressure": 1.0842021724855044e-19
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-mindlin-none",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.163336342344337e-17,
+        "angular_velocity": 0.0,
+        "torque": 8.673617379884035e-18,
+        "kinetic_energy": 3.8163916471489756e-17,
+        "pressure": 1.0842021724855044e-19
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-mindlin-velocity",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.881784197001252e-16,
+        "angular_velocity": 0.0,
+        "torque": 5.551115123125783e-17,
+        "kinetic_energy": 4.163336342344337e-17,
+        "pressure": 2.6020852139652106e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-mindlin-mass_velocity",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "angular_velocity": 0.0,
+        "torque": 7.025630077706069e-17,
+        "kinetic_energy": 4.163336342344337e-17,
+        "pressure": 8.673617379884035e-19
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-mindlin-viscoelastic",
+      "frames": 81,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "angular_velocity": 0.0,
+        "torque": 3.469446951953614e-18,
+        "kinetic_energy": 4.163336342344337e-17,
+        "pressure": 2.168404344971009e-19
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-adhesive-impact",
+      "frames": 1001,
+      "particles": 2,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 5.551115123125783e-17,
+        "force": 2.6645352591003757e-15,
+        "angular_velocity": 0.0,
+        "torque": 0.0,
+        "kinetic_energy": 4.163336342344337e-17,
+        "pressure": 5.204170427930421e-18
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-plane-xlo",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "angular_velocity": 0.0,
+        "torque": 5.551115123125783e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-plane-xlo",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "angular_velocity": 0.0,
+        "torque": 2.7755575615628914e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-plane-xhi",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "angular_velocity": 0.0,
+        "torque": 1.1102230246251565e-16,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-plane-xhi",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "angular_velocity": 0.0,
+        "torque": 1.5178830414797062e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-plane-ylo",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "angular_velocity": 0.0,
+        "torque": 1.1102230246251565e-16,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-plane-ylo",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "angular_velocity": 0.0,
+        "torque": 2.710505431213761e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-plane-yhi",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "angular_velocity": 0.0,
+        "torque": 5.551115123125783e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-plane-yhi",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "angular_velocity": 0.0,
+        "torque": 1.214306433183765e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-plane-zlo",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "angular_velocity": 0.0,
+        "torque": 5.551115123125783e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-plane-zlo",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "angular_velocity": 0.0,
+        "torque": 1.2576745200831851e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "linear-plane-zhi",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "angular_velocity": 0.0,
+        "torque": 5.551115123125783e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    },
+    {
+      "case": "nonlinear-plane-zhi",
+      "frames": 81,
+      "particles": 1,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-16,
+        "angular_velocity": 0.0,
+        "torque": 2.7755575615628914e-17,
+        "kinetic_energy": 3.469446951953614e-18,
+        "pressure": 0.0
+      },
+      "exact_restart": true,
+      "peak_contacts": 1
+    }
+  ],
+  "cyclic_loading": [
+    {
+      "case": "linear-cycle",
+      "frames": 801,
+      "max_source_force_difference": 1.7763568394002505e-15,
+      "peak_overlap": 0.1200000000000001,
+      "exact_plastic_work": 0.36000000000000065,
+      "source_integrated_work": 0.3600000000000012,
+      "work_error": 5.551115123125783e-16,
+      "contact_reset": true
+    },
+    {
+      "case": "nonlinear-cycle",
+      "frames": 801,
+      "max_source_force_difference": 5.329070518200751e-15,
+      "peak_overlap": 0.1200000000000001,
+      "exact_plastic_work": 0.3273504570040839,
+      "source_integrated_work": 0.3273497347293233,
+      "work_error": 7.222747605561963e-07,
+      "contact_reset": true
+    }
+  ],
+  "restitution": [
+    {
+      "model": "linear",
+      "exact_restitution": 0.7071067811865476,
+      "refinement": [
+        {
+          "dt": 0.0004,
+          "restitution": 0.7071096947378852,
+          "error": 2.9135513376354893e-06
+        },
+        {
+          "dt": 0.0002,
+          "restitution": 0.7071072580752816,
+          "error": 4.768887340578232e-07
+        },
+        {
+          "dt": 0.0001,
+          "restitution": 0.7071070185558422,
+          "error": 2.3736929466444678e-07
+        }
+      ]
+    },
+    {
+      "model": "nonlinear",
+      "exact_restitution": 0.7368062997280774,
+      "refinement": [
+        {
+          "dt": 0.0004,
+          "restitution": 0.7368059234007326,
+          "error": 3.7632734484205344e-07
+        },
+        {
+          "dt": 0.0002,
+          "restitution": 0.7368065449731159,
+          "error": 2.452450384993199e-07
+        },
+        {
+          "dt": 0.0001,
+          "restitution": 0.736806289973612,
+          "error": 9.754465457589845e-09
+        }
+      ]
+    }
+  ],
+  "ensembles": [
+    {
+      "model": "linear",
+      "bath": "nve",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "model": "linear",
+      "bath": "nvt",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "model": "linear",
+      "bath": "npt",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "model": "linear",
+      "bath": "langevin",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "model": "nonlinear",
+      "bath": "nve",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "model": "nonlinear",
+      "bath": "nvt",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "model": "nonlinear",
+      "bath": "npt",
+      "frames": 21,
+      "exact_restart": true
+    },
+    {
+      "model": "nonlinear",
+      "bath": "langevin",
+      "frames": 21,
+      "exact_restart": true
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial GRANULAR",
+  "conventions": "Source EPA/linear and EPA/nonlinear normal forces, maximum-overlap memory and source nonlinear contact radius sqrt(2*delta_p*Reff). Source force/work comparisons cover compression with friction and complete adhesive normal impacts without friction. Native uses a nonnegative magnitude of critical friction loading where source EPA can return a negative limit on tensile unloading; such tangential source behavior is not copied. Contact energy is a native frozen-memory branch integral, not a conserved state function during plastic loading. Source reports zero pair energy. Cyclic work and frictionless restitution are independently analytic; maximum overlap updates only during force advancement and resets at separation."
+}
