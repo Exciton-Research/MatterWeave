@@ -113,7 +113,8 @@ def _resolve_system(data,directory):
                'distance_impropers':'Impropers','squared_distance_impropers':'Impropers',
                'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals',
                'class2_bonds':'Bonds','class2_angles':'Angles','class2_dihedrals':'Dihedrals',
-               'class2_impropers':'Impropers','cmap':'CMAP'}
+               'class2_impropers':'Impropers','cmap':'CMAP','class2_p6_angles':'Angles',
+               'class2xe_angles':'Angles','class2xe_dihedrals':'Dihedrals'}
     entries = ([dict(params,style=style) for style,params in potentials.items()]
                if isinstance(potentials,dict) else potentials)
     if not isinstance(entries,list):
@@ -164,7 +165,7 @@ def _resolve_system(data,directory):
                             'fourier_angles':'fourier'}
             improper_styles={'cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
-            typed = style.startswith(('typed_','class2_')) or style in ('charmm_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles
+            typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles
             params[field] = rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
@@ -176,10 +177,11 @@ def _resolve_system(data,directory):
                     raise ValueError('imported improper coefficient style must match the selected potential')
                 if style == 'expanded_fene_bonds' and coefficient_style != 'fene/expand':
                     raise ValueError('expanded FENE import requires fene/expand coefficients')
-                if style.startswith('class2_'):
-                    if coefficient_style != 'class2':
-                        raise ValueError('Class II potentials require class2 coefficient import')
-                    converted = imported.class2_parameters(kind)
+                if style.startswith(('class2_','class2xe_')):
+                    expected='class2xe' if style.startswith('class2xe_') else 'class2/p6' if style=='class2_p6_angles' else 'class2'
+                    if coefficient_style != expected:
+                        raise ValueError('Class II coefficient style must match the selected potential')
+                    converted = imported.class2_parameters(kind,expected)
                     if converted.keys() & params.keys():
                         raise ValueError('choose imported or explicit Class II cross coefficients')
                     params.update(converted)

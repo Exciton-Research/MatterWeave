@@ -37,6 +37,7 @@ from .granular import GranularContact, GranularPlane
 from .granular_sds import GranularSDS,GranularSDSPlane
 from .mdr import MDRContact
 from .cmap import CMAP
+from .class2_extended import Class2P6Angles,Class2XEAngles,Class2XEDihedrals
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -91,6 +92,8 @@ STYLES = {
     'granular_sds': GranularSDS, 'granular_sds_plane': GranularSDSPlane,
     'mdr': MDRContact,
     'cmap': CMAP,
+    'class2_p6_angles': Class2P6Angles, 'class2xe_angles': Class2XEAngles,
+    'class2xe_dihedrals': Class2XEDihedrals,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
     'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,
@@ -382,6 +385,7 @@ def validate_topology(potential, count):
     typed = isinstance(potential, (TypedBonds, TypedAngles, TypedDihedrals,
                                   CharmmDihedrals,TypedImpropers,UreyBradleyAngles,
                                   Class2Bonds,Class2Angles,Class2Dihedrals,Class2Impropers,
+                                  Class2P6Angles,Class2XEAngles,Class2XEDihedrals,
                                   CosineSquaredAngles,CosineDeltaAngles,FourierAngles,ExpandedFENEBonds,
                                   CVFFImpropers,UmbrellaImpropers,FourierImpropers,
                                   DistanceImpropers,SquaredDistanceImpropers))

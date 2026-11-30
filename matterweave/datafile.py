@@ -114,9 +114,12 @@ class LammpsData:
         for row in rows:
             label = _integer(row[0])
             values = _floats(row[1:])
-            if style == 'class2':
+            if style in ('class2','class2xe','class2/p6'):
+                if (style=='class2xe' and kind not in ('Angles','Dihedrals')) or (style=='class2/p6' and kind!='Angles'):
+                    raise ValueError('Class II extension coefficient style does not match topology')
                 count,angles = {'Bonds':(4,()),'Angles':(4,(0,)),
                                 'Dihedrals':(6,(1,3,5)),'Impropers':(2,(1,))}[kind]
+                if style=='class2/p6':count=6
                 if len(values) != count:
                     raise ValueError(f'invalid Class II {kind} coefficient count')
                 result.append((label,*(v*pi/180 if i in angles else v for i,v in enumerate(values))))
@@ -171,9 +174,11 @@ class LammpsData:
                 raise ValueError(f'unsupported {kind} coefficient style or row: {style}')
         return tuple(result)
 
-    def class2_parameters(self,kind):
+    def class2_parameters(self,kind,style='class2'):
         """Main and cross coefficients for an explicitly selected Class II style."""
-        result = dict(coefficients=self.typed_coefficients(kind,'class2'))
+        if style not in ('class2','class2xe','class2/p6'):
+            raise ValueError('unknown Class II coefficient style')
+        result = dict(coefficients=self.typed_coefficients(kind,style))
         groups = {
             'Bonds':(),
             'Angles':(('bond_bond','BondBond',3,()),('bond_angle','BondAngle',4,())),
@@ -181,6 +186,11 @@ class LammpsData:
                 ('end_bond_torsion','EndBondTorsion',8,()),('angle_torsion','AngleTorsion',8,(6,7)),
                 ('angle_angle_torsion','AngleAngleTorsion',3,(1,2)),('bond_bond13','BondBond13',3,())),
             'Impropers':(('angle_angle','AngleAngle',6,(3,4,5)),)}
+        if style=='class2xe':
+            groups['Angles']=(('bond_bond','BondBond',4,()),('bond_angle','BondAngle',6,()))
+            groups['Dihedrals']=(('middle_bond_torsion','MiddleBondTorsion',5,()),
+                ('end_bond_torsion','EndBondTorsion',10,()),('angle_torsion','AngleTorsion',8,(6,7)),
+                ('angle_angle_torsion','AngleAngleTorsion',3,(1,2)),('bond_bond13','BondBond13',4,()))
         for name,section,count,angles in groups[kind]:
             rows = []
             for row in self.coefficients.get(section+' Coeffs',()):
