@@ -566,11 +566,12 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                            integrator.name if integrator is not None else None, nvt, potentials,
                            cell if general_cell else None, constraints)
     native_terms = potentials
-    if general_cell:
+    native_primary = general_cell or any(getattr(term,'force_modifier',False) for term in potentials)
+    if native_primary:
         native_terms = tuple(p for p in (model, bonds, angles, dihedrals) if p is not None)+potentials
     conservative = not any(getattr(term,'velocity_dependent',False) for term in native_terms)
     measure_virial = measure_virial or not conservative
-    fast_model = model is not None and not general_cell
+    fast_model = model is not None and not native_primary
     mass = mass.reshape(-1, 1)
     from .charge_dynamics import charge_propagator
     charge_motion=charge_propagator(native_terms)
@@ -726,11 +727,11 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                         tally += block_tally
                     forces[owners] = local
                     energy += contribution
-            if bonds is not None and not general_cell:
+            if bonds is not None and not native_primary:
                 energy += _bond_forces(x, box, bonds, endpoints, forces, tally)
-            if angles is not None and not general_cell:
+            if angles is not None and not native_primary:
                 energy += _angle_forces(x, box, angles, triplets, forces, tally)
-            if dihedrals is not None and not general_cell:
+            if dihedrals is not None and not native_primary:
                 i, j, k, l = quartets
                 arms = (x[i] - x[j], x[k] - x[j], x[l] - x[k])
                 for arm in arms:

@@ -114,6 +114,7 @@ from .viscous_drag import ViscousDrag
 from .nonlinear_sphere_drag import NonlinearSphereDrag
 from .cundall_damping import CundallDamping
 from .torque_override import TorqueOverride
+from .force_override import ForceOverride
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -259,6 +260,7 @@ STYLES = {'snap': SNAP,
     'nonlinear_sphere_drag': NonlinearSphereDrag,
     'cundall_damping': CundallDamping,
     'torque_override': TorqueOverride,
+    'force_override': ForceOverride,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
@@ -318,7 +320,7 @@ def potential_spec(potential):
         if ((type(potential) is PolarizableQEq and f.name == 'polarization') or
                 (type(potential) is ReactivePolarization and f.name in ('reactive','polarization'))):
             value = potential_spec(value)
-        if type(potential) in (IntrinsicTorque,TorqueOverride) and f.name=='region' and value is not None:value=region_spec(value)
+        if type(potential) in (IntrinsicTorque,TorqueOverride,ForceOverride) and f.name=='region' and value is not None:value=region_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
                 value = region_spec(value)
