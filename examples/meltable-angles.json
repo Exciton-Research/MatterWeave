@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "system": {"format": "lammps_data", "file": "meltable-angles.data"},
+  "potentials": {
+    "meltable_wormlike_angles": {
+      "topology": "system",
+      "lammps_coefficients": "mwlc",
+      "boltzmann": 1.0
+    }
+  },
+  "dt": 0.0002,
+  "steps": 20
+}

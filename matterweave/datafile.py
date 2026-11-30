@@ -147,6 +147,9 @@ class LammpsData:
                 result.append((label,k,int(n),phase*pi/180,weight))
             elif style == 'opls' and kind == 'Dihedrals' and len(values) == 4:
                 result.append((label,tuple((k/2,n,0. if n%2 else pi) for n,k in enumerate(values,1))))
+            elif style=='mwlc' and kind=='Angles':
+                if len(values)!=4:raise ValueError('meltable angles require k1, k2, melting energy and temperature')
+                result.append((label,*values))
             elif style=='gaussian' and kind=='Angles':
                 if len(values)<5 or values[1]!=int(values[1]) or values[1]<1 or len(values)!=2+3*int(values[1]):
                     raise ValueError('Gaussian angles require temperature, positive count and amplitude/width/center triples')

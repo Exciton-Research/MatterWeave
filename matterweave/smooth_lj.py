@@ -31,15 +31,15 @@ class SmoothLennardJones(_RadialPair):
         _number(self.inner, 'smooth LJ inner cutoff', positive=True)
         if self.inner > self.cutoff:
             raise ValueError('smooth LJ inner cutoff must not exceed its outer cutoff')
-        energy, force, slope = self._core(self.inner)
         width = self.cutoff-self.inner
+        energy, force, slope = self._core(self.inner, with_slope=bool(width))
         integral = width*(force/2+width*slope/12)
         edge = energy-integral
         if not all(map(isfinite, (energy, force, slope, integral, edge))):
             raise ValueError('smooth LJ switching coefficients exceed the finite range')
         object.__setattr__(self, '_join', (energy, force, slope, integral, edge))
 
-    def _core(self, r):
+    def _core(self, r, *, with_slope=False):
         if not self.epsilon:
             return 0., 0., 0.
         if not r:
@@ -48,7 +48,7 @@ class SmoothLennardJones(_RadialPair):
             sixth = (self.sigma/r)**6
             energy = 4*self.epsilon*sixth*(sixth-1.)
             force = 24*self.epsilon*sixth*(2*sixth-1.)/r
-            slope = 24*self.epsilon*sixth*(7.-26*sixth)/r/r
+            slope = 24*self.epsilon*sixth*(7.-26*sixth)/r/r if with_slope else 0.
         except OverflowError as exc:
             raise ValueError('smooth LJ energy or force exceeds the finite range') from exc
         if not all(map(isfinite, (energy, force, slope))):
