@@ -152,8 +152,8 @@ class LammpsData:
 
     def pair_coefficients(self,style,cutoff=None):
         """Import explicit LJ, CHARMM, Class II or colloid diagonal/PairIJ rows."""
-        if style not in ('lj/cut','lj/charmm','lj/class2','colloid'):
-            raise ValueError('pair coefficient import supports lj/cut, lj/charmm, lj/class2 or colloid')
+        if style not in ('lj/cut','lj/charmm','lj/class2','colloid','yukawa/colloid'):
+            raise ValueError('pair coefficient import supports lj/cut, lj/charmm, lj/class2, colloid or yukawa/colloid')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal) == bool(pairs):
             raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
@@ -162,6 +162,14 @@ class LammpsData:
             offset = 1 if diagonal else 2
             labels = tuple(_integer(value) for value in row[:offset])
             values = _floats(row[offset:])
+            if style == 'yukawa/colloid':
+                if len(values) not in (1,2):
+                    raise ValueError('surface screening coefficients require A and optional cutoff')
+                radius = values[1] if len(values)==2 else cutoff
+                if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:
+                    raise ValueError('supply a positive cutoff for surface screening coefficient import')
+                result.append((*(labels*2 if diagonal else labels),values[0],radius))
+                continue
             if style == 'colloid':
                 if len(values) not in (4,5):
                     raise ValueError('colloid coefficients require A, sigma, two diameters and optional cutoff')

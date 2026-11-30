@@ -126,11 +126,12 @@ def _resolve_system(data,directory):
             if 'coefficients' in params or 'well_depths' in params or params.pop('lammps_coefficients') != 'gayberne':
                 raise ValueError('choose imported Gay-Berne parameters or explicit pair and well-depth rows')
             params.update(imported.gayberne_parameters(params.pop('cutoff',None)))
-        if style in ('lennard_jones_mixture','class2_lj','colloid') and 'lammps_coefficients' in params:
+        if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
             coefficient_style = params.pop('lammps_coefficients')
-            expected = {'class2_lj':'lj/class2','lennard_jones_mixture':'lj/cut','colloid':'colloid'}[style]
+            expected = {'class2_lj':'lj/class2','lennard_jones_mixture':'lj/cut','colloid':'colloid',
+                        'yukawa_colloid':'yukawa/colloid'}[style]
             if coefficient_style != expected:
                 raise ValueError('pair coefficient style must match the selected potential')
             params['coefficients'] = imported.pair_coefficients(coefficient_style,params.pop('cutoff',None))
@@ -244,7 +245,7 @@ def _parse(data):
         raise ValueError('expected parameters for a supported potential')
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
-                   'morse', 'buckingham', 'yukawa', 'soft', 'colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
+                   'morse', 'buckingham', 'yukawa', 'soft', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
