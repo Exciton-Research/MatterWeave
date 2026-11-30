@@ -244,7 +244,7 @@ class LammpsData:
     def pair_coefficients(self,style,cutoff=None):
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
         if style not in ('lj/cut','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
-                'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic'):
+                'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','cosine/squared'):
             raise ValueError('unsupported source pair coefficient style')
         diagonal,pairs = self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
         if bool(diagonal) == bool(pairs):
@@ -253,6 +253,13 @@ class LammpsData:
         for row in diagonal or pairs:
             offset = 1 if diagonal else 2
             labels = tuple(_integer(value) for value in row[:offset])
+            if style=='cosine/squared':
+                raw=row[offset:];wca=bool(raw and raw[-1]=='wca');values=_floats(raw[:-1] if wca else raw)
+                if len(values) not in (2,3):raise ValueError('cosine-squared source rows require epsilon, sigma, optional cutoff and optional wca')
+                radius=values[2] if len(values)==3 else cutoff
+                if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:
+                    raise ValueError('supply a positive cosine-squared cutoff for coefficient import')
+                result.append((*(labels*2 if diagonal else labels),*values[:2],radius,wca));continue
             values = _floats(row[offset:])
             if style=='lj/cubic':
                 if len(values)!=2 or cutoff is not None:raise ValueError('cubic LJ coefficients require epsilon and sigma with no independent cutoff')

@@ -89,6 +89,7 @@ from .rebo_images import REBOImages
 from .airebo_images import AIREBOImages
 from .meam_images import MEAMImages
 from .cubic_lj import CubicLennardJones,CubicLennardJonesMixture
+from .cosine_pair import CosineSquaredPair,CosineSquaredMixture
 from .potentials import (FourierDihedrals, HarmonicAngles, HarmonicBonds, LennardJones,
                          LennardJonesMixture, TabulatedPair)
 from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
@@ -182,6 +183,7 @@ STYLES = {
     'airebo_images': AIREBOImages,
     'meam_images': MEAMImages,
     'cubic_lj': CubicLennardJones,'cubic_lj_mixture': CubicLennardJonesMixture,
+    'cosine_squared_pair': CosineSquaredPair,'cosine_squared_mixture': CosineSquaredMixture,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,
     'eam': EAM, 'adp': ADP, 'meam_spline': SplineMEAM, 'meam': MEAM, 'meam_ms': MSMEAM,
     'stillinger_weber': StillingerWeber, 'tersoff': Tersoff,

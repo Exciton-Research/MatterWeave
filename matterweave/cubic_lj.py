@@ -16,7 +16,7 @@ _CUTOFF=1.5475372709146737
 
 @dataclass(frozen=True)
 class CubicLennardJones(_RadialPair):
-    """Ordinary LJ through its inflection point, then a C2 cubic to zero."""
+    """LJ through its inflection point; C2 splice, zero cutoff energy/force."""
     epsilon: float = 1.
     sigma: float = 1.
     cutoff_mode: str = 'none'

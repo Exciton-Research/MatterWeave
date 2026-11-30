@@ -162,12 +162,13 @@ def _resolve_system(data,directory):
             if params.pop('lammps_coefficients')!='lj/expand/sphere':
                 raise ValueError('sphere-expanded LJ import requires lj/expand/sphere')
             params['coefficients']=imported.pair_coefficients('lj/expand/sphere',params.pop('cutoff',None))
-        if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid','mie_mixture','zbl_mixture','cubic_lj_mixture') and 'lammps_coefficients' in params:
+        if style in ('lennard_jones_mixture','class2_lj','colloid','yukawa_colloid','mie_mixture','zbl_mixture','cubic_lj_mixture','cosine_squared_mixture') and 'lammps_coefficients' in params:
             if 'coefficients' in params:
                 raise ValueError('choose imported or explicit pair coefficients')
             coefficient_style = params.pop('lammps_coefficients')
             expected = {'class2_lj':'lj/class2','lennard_jones_mixture':'lj/cut','colloid':'colloid',
-                        'yukawa_colloid':'yukawa/colloid','mie_mixture':'mie/cut','zbl_mixture':'zbl','cubic_lj_mixture':'lj/cubic'}[style]
+                        'yukawa_colloid':'yukawa/colloid','mie_mixture':'mie/cut','zbl_mixture':'zbl','cubic_lj_mixture':'lj/cubic',
+                        'cosine_squared_mixture':'cosine/squared'}[style]
             if coefficient_style != expected:
                 raise ValueError('pair coefficient style must match the selected potential')
             radius=params.get('cutoff') if style=='zbl_mixture' else params.pop('cutoff',None)
@@ -305,7 +306,7 @@ def _parse(data):
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
         'gaussian_pair','gaussian_barrier','gaussian_mixture','expanded_lj','expanded_lj_mixture',
-        'sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture'))
+        'sphere_expanded_lj','sphere_expanded_lj_mixture','cubic_lj','cubic_lj_mixture','cosine_squared_pair','cosine_squared_mixture'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -337,6 +338,8 @@ def _parse(data):
                     (name in ('charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images','meam_images') and field in ('model','total_charge'))):
                 continue
             if name == 'radial_mixture' and field == 'pairs':
+                continue
+            if (name=='cosine_squared_pair' and field=='wca') or (name=='cosine_squared_mixture' and field=='coefficients'):
                 continue
             if field in ('particles','tangential_stiffness','cutoff_min','resolution','force_derivatives','cutoff','rolling','twisting','slab_factor','coulomb_cutoff') and value is None:
                 continue
