@@ -20,12 +20,13 @@ class MinimizationSettings:
     method: str = 'cg'
     norm: str = 'two'
     line_search: str = 'backtrack'
+    dt: float = .005
 
     def __post_init__(self):
-        if self.method not in ('cg','sd'):raise ValueError('minimization method must be cg or sd')
+        if self.method not in ('cg','sd','quickmin'):raise ValueError('minimization method must be cg, sd or quickmin')
         if self.norm not in ('two','max','inf'):raise ValueError('minimization force norm must be two, max or inf')
         if self.line_search not in ('backtrack','quadratic'):raise ValueError('minimization line search must be backtrack or quadratic')
-        for name in ("ftol", "etol", "dmax", "amax", "rotation_scale"):
+        for name in ("ftol", "etol", "dmax", "amax", "rotation_scale", "dt"):
             value = getattr(self, name)
             try:valid=not isinstance(value,bool) and isinstance(value,Real) and isfinite(value) and value>=0
             except (OverflowError,ValueError,TypeError):valid=False
@@ -33,6 +34,7 @@ class MinimizationSettings:
                 raise ValueError(f"{name} must be a finite nonnegative number")
         if self.dmax == 0:
             raise ValueError("dmax must be positive")
+        if self.dt == 0:raise ValueError('minimization dt must be positive')
         if self.amax == 0 or self.rotation_scale == 0:
             raise ValueError('amax and rotation_scale must be positive')
         if type(self.maxiter) is not int or self.maxiter < 0:
@@ -184,6 +186,9 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
     if current.charges is not None:
         state = replace(state, charges=current.charges)
     criterion=_convergence_norm(state,current,settings,constraints,norm)
+    if settings.method=='quickmin':
+        from .quickmin import relax
+        return relax(state,settings,constraints,projection,measure,current,norm,criterion,uncertainty,origin)
     iterations, evaluations = 0, 1
     direction = None
     while True:
