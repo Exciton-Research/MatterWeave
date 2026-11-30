@@ -394,6 +394,8 @@ from .core_shell_kinetics import CoreShellKinetics,core_shell_kinetics,core_shel
 __all__ += ["CoreShellKinetics","core_shell_kinetics","core_shell_temperature_rescaling","rescale_core_shell_temperature"]
 from .heat_flux import HeatFlux,heat_flux
 __all__ += ["HeatFlux","heat_flux"]
+from .time_correlations import SeriesCorrelations,CorrelationIntegral,ThermalConductivity,time_correlations,correlation_integral,green_kubo_conductivity
+__all__ += ["SeriesCorrelations","CorrelationIntegral","ThermalConductivity","time_correlations","correlation_integral","green_kubo_conductivity"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]
