@@ -4,7 +4,7 @@ from dataclasses import dataclass,field,replace
 from math import fsum
 
 from .comb import COMB
-from .comb_energy import Environment as COMBEnvironment
+from .comb3 import COMB3
 from .core import Evaluation
 from .induced_dipoles import InducedDipoles,_state
 from .interactions import _number
@@ -36,8 +36,8 @@ class ReactivePolarization:
     uses_charges=True
 
     def __post_init__(self):
-        if type(self.reactive) not in (COMB,ReaxFF):
-            raise ValueError('reactive polarization requires a COMB or ReaxFF energy')
+        if type(self.reactive) not in (COMB,COMB3,ReaxFF):
+            raise ValueError('reactive polarization requires a COMB, COMB3 or ReaxFF energy')
         if type(self.reactive) is ReaxFF and self.reactive.charge_method=='acks2':
             raise ValueError('reactive polarization currently requires qeq, qtpie or qeq_relative charge energy')
         if type(self.polarization) is not InducedDipoles:
@@ -77,8 +77,8 @@ class ReactivePolarization:
 
     def _reactive_measure(self,state):
         model=self.reactive
-        if type(model) is COMB:
-            env=COMBEnvironment(model,state)
+        if type(model) in (COMB,COMB3):
+            env=model._environment(state)
             def measure(charges):
                 energy,gradient=model._charge_measure(env,charges)
                 return model.energy_scale*energy,tuple(model.energy_scale*x for x in gradient)

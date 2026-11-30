@@ -121,7 +121,7 @@ class COMB(_VirialPotential):
             raise ValueError('COMB includes its complete charge energy; remove additional charge-dependent models')
 
     def charge_gradient(self,state,charges=None):
-        env=Environment(self,state)
+        env=self._environment(state)
         return tuple(self.energy_scale*x for x in self._charge_measure(env,
             tuple(state.charges if charges is None else charges))[1])
 
@@ -134,6 +134,9 @@ class COMB(_VirialPotential):
             reverse(energy)
             return value(energy),tuple(q.gradient for q in leaves)
         finally:tape.clear()
+
+    def _environment(self,state,geometry=False):
+        return Environment(self,state,geometry=geometry)
 
     def solve(self,state):
         if not self.equilibrate_charges:
@@ -149,7 +152,7 @@ class COMB(_VirialPotential):
         selected=set(indices)
         key=(state.ids,state.types,state.positions,state.cell,tuple(q for i,q in enumerate(state.charges) if i not in selected))
         if self._cache is not None and self._cache[0]==key:return self._cache[1]
-        env=Environment(self,state)
+        env=self._environment(state)
         solution=minimize_charges(lambda q:self._charge_measure(env,q),state.charges,indices,self.total_charge,
             self.tolerance,self.max_iterations)
         object.__setattr__(self,'_cache',(key,solution))
@@ -170,7 +173,7 @@ class COMB(_VirialPotential):
         return self.evaluate_equilibrated(replace(state,charges=self.equilibrate(state)),virial=True)
 
     def _evaluate(self,state,tally):
-        env=Environment(self,state,geometry=True)
+        env=self._environment(state,geometry=True)
         energy=env.energy(state.charges)
         reverse(energy)
         env.tape.clear()

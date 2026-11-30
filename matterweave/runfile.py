@@ -283,7 +283,7 @@ def _parse(data):
         params = dict(entry)
         name = params['style']
         for field, value in params.items():
-            if ((name == 'comb' and field in ('coulomb_mode','reduced_elements')) or
+            if ((name in ('comb','comb3') and field in ('coulomb_mode','reduced_elements')) or
                     (name == 'reactive_polarization' and field in ('reactive','total_charge')) or
                     (name in ('charge_dynamics','scheduled_charges','covalent_images') and field in ('model','total_charge'))):
                 continue
@@ -380,15 +380,19 @@ def read_run(path):
         sources = [Path(path).resolve()]
         if isinstance(data,dict):
             specs = data.get('potentials',())
-            entries = list(specs.values()) if isinstance(specs,dict) else specs if isinstance(specs,list) else []
+            entries = ([dict(params,style=style) if isinstance(params,dict) else params for style,params in specs.items()]
+                       if isinstance(specs,dict) else specs if isinstance(specs,list) else [])
             entries = [data.get('system')]+list(entries)
             for entry in entries:
                 if isinstance(entry,dict):
                     entries.extend(entry[name] for name in ('wall','pair','reactive','polarization','electrostatics','model')
                         if isinstance(entry.get(name),dict))
-                    for name in ('file','parameter_file','control_file','gaussian_file'):
+                    for name in ('file','parameter_file','control_file','gaussian_file','library_file'):
                         if isinstance(entry.get(name),str):
                             sources.append((directory/entry[name]).resolve())
+                    if entry.get('style')=='comb3' and isinstance(entry.get('file'),str) and 'library_file' not in entry:
+                        library=(directory/entry['file']).parent/'lib.comb3'
+                        if library.is_file():sources.append(library.resolve())
                     if entry.get('format')=='funcfl_alloy':
                         for row in entry.get('files',()):
                             if isinstance(row,(tuple,list)) and len(row)==2 and isinstance(row[1],str):

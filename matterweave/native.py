@@ -62,6 +62,7 @@ from .colloid import Colloid
 from .yukawa_colloid import YukawaColloid
 from .radial_mixture import BornMayerHuggins,RadialMixture
 from .comb import COMB
+from .comb3 import COMB3
 from .reactive_polarization import ReactivePolarization
 from .charge_dynamics import ChargeDynamics
 from .charge_schedule import ScheduledCharges
@@ -125,6 +126,7 @@ STYLES = {
     'yukawa_colloid': YukawaColloid,
     'born': BornMayerHuggins, 'radial_mixture': RadialMixture,
     'comb': COMB,
+    'comb3': COMB3,
     'reactive_polarization': ReactivePolarization,
     'charge_dynamics': ChargeDynamics,
     'scheduled_charges': ScheduledCharges,
@@ -257,8 +259,12 @@ def potential_from_spec(spec, *, base_directory=None):
                 raise ValueError('overlap charge files require a Gaussian exponent file')
             return STYLES[style].from_files(path,Path(base_directory or Path.cwd())/gaussian_file,**params)
         mapping = params.pop('type_elements', ())
-        if style == 'comb':
-            return COMB.from_file(path,type_elements=mapping,**params)
+        if style in ('comb','comb3'):
+            if style=='comb3' and 'library_file' in params:
+                library=params['library_file']
+                if not isinstance(library,str) or not library:raise ValueError('COMB3 library_file requires a local path')
+                params['library_file']=Path(base_directory or Path.cwd())/library
+            return (COMB3 if style=='comb3' else COMB).from_file(path,type_elements=mapping,**params)
         if style == 'reaxff':
             gaussian_file = params.pop('gaussian_file',None)
             if gaussian_file is not None:

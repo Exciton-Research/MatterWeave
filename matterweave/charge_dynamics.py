@@ -4,6 +4,7 @@ from dataclasses import dataclass,replace
 from math import fsum,isfinite
 
 from .comb import COMB
+from .comb3 import COMB3
 from .core import particle_type
 from .induced_dipoles import _state
 from .interactions import _number
@@ -18,7 +19,7 @@ from .ctip import CTIP
 
 
 CHARGE_ENERGIES=(ChargeEquilibration,LongRangeQEq,QTPIE,RelativeQEq,StreitzMintmire,
-    SlaterQEq,CTIP,COMB,ReaxFF,PolarizableQEq,ReactivePolarization)
+    SlaterQEq,CTIP,COMB,COMB3,ReaxFF,PolarizableQEq,ReactivePolarization)
 
 
 def charge_propagator(potentials,state=None):
