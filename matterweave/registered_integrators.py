@@ -8,6 +8,9 @@ class RegisteredIntegrator(CustomIntegrator):
 
 
 def builtin_from_spec(spec):
+    if isinstance(spec,dict) and spec.get('style') in ('force_free','displacement_limited'):
+        from .verlet_integrators import verlet_from_spec
+        return verlet_from_spec(spec)
     if isinstance(spec,dict) and spec.get('style')=='isokinetic':
         from .isokinetic import isokinetic_from_spec
         return isokinetic_from_spec(spec)
@@ -28,6 +31,9 @@ def builtin_from_spec(spec):
 
 
 def builtin_from_phase(name,state):
+    if name in ('matterweave.force-free-v1','matterweave.displacement-limit-v1'):
+        from .verlet_integrators import verlet_from_phase
+        return verlet_from_phase(name,state)
     if name=='matterweave.isokinetic-v1':
         from .isokinetic import isokinetic_from_phase
         return isokinetic_from_phase(name,state)
