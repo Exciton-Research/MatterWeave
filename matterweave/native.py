@@ -101,6 +101,7 @@ from .dipole_angles import DipoleAngles
 from .polynomial_bonds import GromosBonds,QuarticExponentialBonds
 from .cosine_impropers import CosineSquaredImpropers,RingImpropers
 from .initial_bonds import InitialLengthBonds
+from .spherical_dihedrals import SphericalDihedrals
 from .interactions import _Typed
 from .dreiding_hbond import DreidingHydrogenBonds
 from .charmm_coulomb import CharmmCoulomb,CharmmImplicitDihedrals
@@ -209,6 +210,7 @@ STYLES = {
     'gromos_bonds': GromosBonds,'quartic_exp_bonds': QuarticExponentialBonds,
     'cosine_squared_impropers': CosineSquaredImpropers,'ring_impropers': RingImpropers,
     'initial_length_bonds': InitialLengthBonds,
+    'spherical_dihedrals': SphericalDihedrals,
     'dreiding_hydrogen_bonds': DreidingHydrogenBonds,
     'charmm_coulomb': CharmmCoulomb,'charmm_implicit_dihedrals': CharmmImplicitDihedrals,
     'opls_dihedrals': OPLSDihedrals, 'harmonic_impropers': HarmonicImpropers,

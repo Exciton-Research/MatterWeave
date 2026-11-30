@@ -131,6 +131,7 @@ def _resolve_system(data,directory):
                'cosine_periodic_angles':'Angles','cosine_shift_angles':'Angles',
                'cosine_shift_exp_angles':'Angles','cosine_squared_restricted_angles':'Angles',
                'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
+               'spherical_dihedrals':'Dihedrals',
                'multi_harmonic_dihedrals':'Dihedrals','nharmonic_dihedrals':'Dihedrals',
                'quadratic_dihedrals':'Dihedrals','helix_dihedrals':'Dihedrals',
                'cosine_squared_restricted_dihedrals':'Dihedrals','cosine_shift_exp_dihedrals':'Dihedrals',
@@ -226,7 +227,7 @@ def _resolve_system(data,directory):
                             'cosine_squared_restricted_angles':'cosine/squared/restricted','expression_angles':'lepton'}
             improper_styles={'cosine_squared_impropers':'cossq','ring_impropers':'ring','cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
-            dihedral_styles={'multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
+            dihedral_styles={'spherical_dihedrals':'spherical','multi_harmonic_dihedrals':'multi/harmonic','nharmonic_dihedrals':'nharmonic',
                 'quadratic_dihedrals':'quadratic','helix_dihedrals':'helix',
                 'cosine_squared_restricted_dihedrals':'cosine/squared/restricted','cosine_shift_exp_dihedrals':'cosine/shift/exp',
                 'expression_dihedrals':'lepton'}

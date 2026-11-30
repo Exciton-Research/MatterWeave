@@ -166,6 +166,15 @@ class LammpsData:
             elif style in ('gromos','quartic/exp') and kind=='Bonds':
                 if len(values)!=(2 if style=='gromos' else 6):raise ValueError('invalid polynomial bond coefficient count')
                 result.append((label,*values))
+            elif style=='spherical' and kind=='Dihedrals':
+                if not values or values[0]!=int(values[0]) or values[0]<1 or len(values)!=1+10*int(values[0]):
+                    raise ValueError('spherical dihedrals require a positive term count and ten values per term')
+                terms=[]
+                for start in range(1,len(values),10):
+                    term=list(values[start:start+10])
+                    for angle in (2,5,8):term[angle]*=pi/180
+                    terms.append(tuple(term))
+                result.append((label,tuple(terms)))
             elif style=='cross' and kind=='Angles':
                 if len(values)!=6:raise ValueError('cross angles require three couplings, two lengths and an equilibrium angle')
                 result.append((label,*values[:5],values[5]*pi/180))
