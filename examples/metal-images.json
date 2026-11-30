@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "positions": [[0.2, 0.3, 0.4]],
+  "velocities": [[0.01, -0.02, 0.03]],
+  "masses": [1],
+  "box": [1.2, 4, 4],
+  "potentials": [{"style": "periodic_images", "pair": {
+    "style": "adp", "elements": ["X"],
+    "embedding": [[0,0,0,0,0]], "density": [[0,0,0,0,0]],
+    "pair": [[0,0,0,0,0]], "dipole": [[0.7,0.7,0.7,0.7,0.7]],
+    "quadrupole": [[0.2,0.2,0.2,0.2,0.2]],
+    "drho": 1, "dr": 0.5, "cutoff": 1.6}}],
+  "dt": 0.001,
+  "steps": 20
+}

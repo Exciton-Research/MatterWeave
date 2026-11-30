@@ -4,11 +4,26 @@ from dataclasses import dataclass
 from collections import deque
 from math import floor, isfinite, sqrt
 
-from .core import Evaluation, particle_type
+from .core import Evaluation, State, particle_type
 from .interactions import _number
 from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
 from .pressure import _add_outer
+
+
+def _metal_state(state, labels, name):
+    if any(t not in labels for t in state.types):
+        raise ValueError('particle type has no '+name+' element mapping; use an explicit NULL mapping to exclude it')
+    included = [i for i,t in enumerate(state.types) if labels[t] is not None]
+    if len(included) == len(state.ids) or not included:
+        return state,included
+    active = State(tuple(state.ids[i] for i in included),tuple(state.masses[i] for i in included),
+        tuple(state.positions[i] for i in included),tuple(state.velocities[i] for i in included),
+        cell=state.cell,step=state.step,types=tuple(state.types[i] for i in included))
+    if getattr(state,'_sum_periodic_images',False):
+        from .periodic_images import _ImageState
+        active = _ImageState(active,state._image_limit)
+    return active,included
 
 
 class _Table:
@@ -91,6 +106,7 @@ class EAM(_VirialPotential):
     density contains one emitter-density table per element. pair contains
     r*phi tables in lower-triangular order (0,0),(1,0),(1,1),... . File values
     are retained in their original energy/length units, normally eV/Angstrom.
+    Explicit None or NULL type mappings exclude sites from every environment.
     """
     elements: tuple
     embedding: tuple
@@ -121,10 +137,14 @@ class EAM(_VirialPotential):
         labels,normalized = {},[]
         for label,element in mapping:
             label = particle_type(label)
-            if label in labels or element not in elements:
+            if element == 'NULL':
+                element = None
+            if label in labels or (element is not None and element not in elements):
                 raise ValueError('EAM type mapping must name each particle type once using a table element')
-            labels[label] = elements.index(element)
+            labels[label] = None if element is None else elements.index(element)
             normalized.append((label,element))
+        if all(value is None for value in labels.values()):
+            raise ValueError('EAM type mapping requires at least one table element')
         masses = tuple(self.masses) or (1.,)*n
         if len(masses) != n:
             raise ValueError('EAM requires one reference mass per table element')
@@ -190,8 +210,10 @@ class EAM(_VirialPotential):
                    (float(metadata[1].replace('D','e').replace('d','e')),))
 
     def _evaluate(self,state,tally):
-        if any(t not in self._labels for t in state.types):
-            raise ValueError('particle type has no EAM element mapping')
+        original = state
+        state,included = _metal_state(state,self._labels,'EAM')
+        if not included:
+            return Evaluation(0.,((0.,0.,0.),)*len(original.ids))
         types = [self._labels[t] for t in state.types]
         density,forces = [0.]*len(state.ids),[[0.,0.,0.] for _ in state.ids]
         pairs = []
@@ -221,9 +243,13 @@ class EAM(_VirialPotential):
             energy += phi
             radial = -(derivatives[i]*dfj+derivatives[j]*dfi+(derivative-phi)/r)
             addition = tuple(radial*d/r for d in delta)
-            for axis in range(3):
-                forces[i][axis] += addition[axis]
-                forces[j][axis] -= addition[axis]
+            if i != j:
+                for axis in range(3):
+                    forces[i][axis] += addition[axis]
+                    forces[j][axis] -= addition[axis]
             if tally is not None:
                 _add_outer(tally,delta,addition)
-        return Evaluation(energy,tuple(map(tuple,forces)))
+        complete = [(0.,0.,0.)]*len(original.ids)
+        for i,row in zip(included,forces):
+            complete[i] = tuple(row)
+        return Evaluation(energy,tuple(complete))

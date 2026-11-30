@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from math import fsum, isfinite, sqrt
 
-from .core import Evaluation, State, particle_type
-from .eam import EAM, _Table, _floats, _DynamoTokens
+from .core import Evaluation, particle_type
+from .eam import EAM, _Table, _floats, _DynamoTokens, _metal_state
 from .neighbors import neighbor_pairs
 from .potentials import _VirialPotential
 from .pressure import _add_outer
@@ -100,17 +100,9 @@ class ADP(_VirialPotential):
                    type_elements=type_elements,masses=masses)
 
     def _evaluate(self, state, tally):
-        if any(t not in self._labels for t in state.types):
-            raise ValueError('particle type has no ADP element mapping; use an explicit NULL mapping to exclude it')
-        included = [i for i,t in enumerate(state.types) if self._labels[t] is not None]
+        active,included = _metal_state(state,self._labels,'ADP')
         if not included:
             return Evaluation(0.,((0.,0.,0.),)*len(state.ids))
-        if len(included) == len(state.ids):
-            active = state
-        else:
-            active = State(tuple(state.ids[i] for i in included),tuple(state.masses[i] for i in included),
-                tuple(state.positions[i] for i in included),tuple(state.velocities[i] for i in included),
-                cell=state.cell,step=state.step,types=tuple(state.types[i] for i in included))
         base = self._base._evaluate(active,tally)
         types = [self._labels[t] for t in active.types]
         n = len(active.ids)
@@ -124,8 +116,9 @@ class ADP(_VirialPotential):
             u,du = self._dipole[k].at(r)
             w,dw = self._quadrupole[k].at(r)
             for axis,d in enumerate(delta):
-                mu[i][axis] += u*d
-                mu[j][axis] -= u*d
+                if i != j:
+                    mu[i][axis] += u*d
+                    mu[j][axis] -= u*d
                 for other,e in enumerate(delta):
                     value = w*d*e
                     lam[i][axis][other] += value
@@ -148,9 +141,10 @@ class ADP(_VirialPotential):
             radial = (du*fsum(a*b for a,b in zip(difference,delta))+
                       dw*fsum(a*b for a,b in zip(tensor_delta,delta)))/r
             addition = tuple(-u*d-2*w*t-radial*x for d,t,x in zip(difference,tensor_delta,delta))
-            for axis,value in enumerate(addition):
-                forces[i][axis] += value
-                forces[j][axis] -= value
+            if i != j:
+                for axis,value in enumerate(addition):
+                    forces[i][axis] += value
+                    forces[j][axis] -= value
             if tally is not None:
                 _add_outer(tally,delta,addition)
         energy = base.energy+angular_energy
