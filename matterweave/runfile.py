@@ -424,6 +424,7 @@ def _parse(data):
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(ParticleSprings.from_state(state,**arguments))
         for field, value in params.items():
+            if name=='group_spring' and (field=='point' or (field=='second_particles' and value is None)):continue
             if name=='particle_springs' and field=='direction':continue
             if name=='chunk_springs' and field=='reference':continue
             if name=='eim' and field=='pairs':continue

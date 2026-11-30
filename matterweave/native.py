@@ -105,6 +105,7 @@ from .initial_bonds import InitialLengthBonds
 from .chunk_springs import ChunkSprings
 from .gyration_spring import GyrationSpring
 from .particle_springs import ParticleSprings
+from .group_spring import GroupSpring
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -241,6 +242,7 @@ STYLES = {'snap': SNAP,
     'chunk_springs': ChunkSprings,
     'gyration_spring': GyrationSpring,
     'particle_springs': ParticleSprings,
+    'group_spring': GroupSpring,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
