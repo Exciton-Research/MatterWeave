@@ -1,0 +1,705 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial RIGID ASPHERE",
+  "comparisons": [
+    {
+      "case": "ellipsoid-free",
+      "bath": "nve",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 2.66496893996937e-16,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 1.3877787807814457e-16,
+      "max_rotational_kinetic": 3.1884217488453714e-15,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 9.9288445659651e-09,
+      "source_force_difference_after_initial": 9.9288445659651e-09,
+      "source_pressure_difference": 1.985768900659643e-11,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "ellipsoid-free",
+      "bath": "nvt",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 1.4988010832439613e-14,
+      "max_velocity": 4.496403249731884e-15,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 2.6367796834847468e-15,
+      "max_rotational_kinetic": 3.1797481314654874e-15,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 7.843248630706734e-07,
+      "source_force_difference_after_initial": 7.843248630706734e-07,
+      "source_pressure_difference": 1.5686485994425691e-09,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "ellipsoid-free",
+      "bath": "nve",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 1.7763568394002505e-15,
+      "max_velocity": 3.885780586188048e-16,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 2.7755575615628914e-16,
+      "max_rotational_kinetic": 7.91033905045424e-16,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 8.887803183699194e-08,
+      "source_force_difference_after_initial": 8.887803183699194e-08,
+      "source_pressure_difference": 1.777560521736346e-10,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "ellipsoid-free",
+      "bath": "nvt",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 2.4424906541753444e-15,
+      "max_velocity": 8.326672684688674e-16,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 4.579669976578771e-16,
+      "max_rotational_kinetic": 7.962380754733545e-16,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 4.366842105835156e-07,
+      "source_force_difference_after_initial": 4.366842105835156e-07,
+      "source_pressure_difference": 8.733679122247505e-10,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "sphere-free",
+      "bath": "nve",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 2.6655110410556127e-16,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 1.1102230246251565e-16,
+      "max_rotational_kinetic": 3.469446951953614e-18,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 9.9288445659651e-09,
+      "source_force_difference_after_initial": 9.9288445659651e-09,
+      "source_pressure_difference": 1.985768900659643e-11,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "sphere-free",
+      "bath": "nvt",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 1.554312234475219e-14,
+      "max_velocity": 4.718447854656915e-15,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 2.8033131371785203e-15,
+      "max_rotational_kinetic": 6.938893903907228e-18,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 7.926609815467334e-07,
+      "source_force_difference_after_initial": 7.926609815467334e-07,
+      "source_pressure_difference": 1.5853208244580568e-09,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "sphere-free",
+      "bath": "nve",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 1.7763568394002505e-15,
+      "max_velocity": 3.885780586188048e-16,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 2.498001805406602e-16,
+      "max_rotational_kinetic": 3.469446951953614e-18,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 8.887803183699194e-08,
+      "source_force_difference_after_initial": 8.887803183699194e-08,
+      "source_pressure_difference": 1.777560521736346e-10,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "sphere-free",
+      "bath": "nvt",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 3.3306690738754696e-15,
+      "max_velocity": 7.771561172376096e-16,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 4.718447854656915e-16,
+      "max_rotational_kinetic": 1.0408340855860843e-17,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 4.436815005948169e-07,
+      "source_force_difference_after_initial": 4.436815005948169e-07,
+      "source_pressure_difference": 8.87362424886089e-10,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "mixed-free",
+      "bath": "nve",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 2.66496893996937e-16,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 1.249000902703301e-16,
+      "max_rotational_kinetic": 3.191891195797325e-15,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 9.9288445659651e-09,
+      "source_force_difference_after_initial": 9.9288445659651e-09,
+      "source_pressure_difference": 1.985768900659643e-11,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "mixed-free",
+      "bath": "nve",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 1.7763568394002505e-15,
+      "max_velocity": 3.885780586188048e-16,
+      "max_torque": 0.0,
+      "max_energy": 0.0,
+      "max_translational_kinetic": 2.636779683484747e-16,
+      "max_rotational_kinetic": 7.927686285214008e-16,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 8.887803183699194e-08,
+      "source_force_difference_after_initial": 8.887803183699194e-08,
+      "source_pressure_difference": 1.777560521736346e-10,
+      "same_state_torque_difference": 0.0
+    },
+    {
+      "case": "ellipsoid-gb",
+      "bath": "nve",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 4.440892098500626e-16,
+      "max_torque": 1.6229337881338586e-16,
+      "max_energy": 3.7947076036992655e-19,
+      "max_translational_kinetic": 3.3306690738754696e-16,
+      "max_rotational_kinetic": 3.174543961037557e-15,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 2.6570938990722048e-08,
+      "source_force_difference_after_initial": 2.6570938990722048e-08,
+      "source_pressure_difference": 5.314187450007092e-11,
+      "same_state_torque_difference": 1.7205356741102976e-22
+    },
+    {
+      "case": "ellipsoid-gb",
+      "bath": "nvt",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 1.4765966227514582e-14,
+      "max_velocity": 4.3298697960381105e-15,
+      "max_torque": 1.6230877099022425e-16,
+      "max_energy": 5.89534931288993e-18,
+      "max_translational_kinetic": 2.55351295663786e-15,
+      "max_rotational_kinetic": 3.1814828549414642e-15,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 7.77850509128819e-07,
+      "source_force_difference_after_initial": 7.77850509128819e-07,
+      "source_pressure_difference": 1.5556999008513404e-09,
+      "same_state_torque_difference": 3.1763735522036263e-22
+    },
+    {
+      "case": "ellipsoid-gb",
+      "bath": "nve",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 2.1094237467877974e-15,
+      "max_velocity": 6.106226635438361e-16,
+      "max_torque": 4.055483901868243e-17,
+      "max_energy": 2.710505431213761e-19,
+      "max_translational_kinetic": 3.191891195797325e-16,
+      "max_rotational_kinetic": 7.979727989493313e-16,
+      "max_distance_error": 2.220446049250313e-16,
+      "source_total_force_difference": 9.531954470176629e-08,
+      "source_force_difference_after_initial": 9.531954470176629e-08,
+      "source_pressure_difference": 1.906389782363807e-10,
+      "same_state_torque_difference": 2.3822801641527197e-22
+    },
+    {
+      "case": "ellipsoid-gb",
+      "bath": "nvt",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 3.1086244689504383e-15,
+      "max_velocity": 9.992007221626409e-16,
+      "max_torque": 4.0568828297201927e-17,
+      "max_energy": 1.0299920638612292e-18,
+      "max_translational_kinetic": 5.551115123125783e-16,
+      "max_rotational_kinetic": 8.049116928532385e-16,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 4.173735969614789e-07,
+      "source_force_difference_after_initial": 4.173735969614789e-07,
+      "source_pressure_difference": 8.347466519550116e-10,
+      "same_state_torque_difference": 3.970466940254533e-22
+    },
+    {
+      "case": "mixed-gb",
+      "bath": "nve",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.3341107732434132e-16,
+      "max_torque": 4.017558583990083e-15,
+      "max_energy": 9.324138683375338e-18,
+      "max_translational_kinetic": 1.1102230246251565e-16,
+      "max_rotational_kinetic": 3.183217578417441e-15,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 2.724975213530545e-08,
+      "source_force_difference_after_initial": 2.724975213530545e-08,
+      "source_pressure_difference": 5.449950077817886e-11,
+      "same_state_torque_difference": 2.541098841762901e-21
+    },
+    {
+      "case": "mixed-gb",
+      "bath": "nve",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 1.887379141862766e-15,
+      "max_velocity": 6.106226635438361e-16,
+      "max_torque": 1.0043443297348426e-15,
+      "max_energy": 1.214306433183765e-17,
+      "max_translational_kinetic": 3.0531133177191805e-16,
+      "max_rotational_kinetic": 7.892991815694472e-16,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 1.074695280545157e-07,
+      "source_force_difference_after_initial": 1.074695280545157e-07,
+      "source_pressure_difference": 2.1493899078650104e-10,
+      "same_state_torque_difference": 7.623296525288703e-21
+    },
+    {
+      "case": "mixed-re2",
+      "bath": "nve",
+      "dt": 0.0002,
+      "frames": 21,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 2.220446049250313e-16,
+      "max_torque": 1.3375591568682488e-17,
+      "max_energy": 3.218725199566341e-20,
+      "max_translational_kinetic": 1.942890293094024e-16,
+      "max_rotational_kinetic": 3.1814828549414642e-15,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 1.7031866778038918e-08,
+      "source_force_difference_after_initial": 1.7031866778038918e-08,
+      "source_pressure_difference": 3.406372967441722e-11,
+      "same_state_torque_difference": 1.075334796318936e-23
+    },
+    {
+      "case": "mixed-re2",
+      "bath": "nve",
+      "dt": 0.0001,
+      "frames": 41,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-15,
+      "max_velocity": 3.885780586188048e-16,
+      "max_torque": 3.3438329584925365e-18,
+      "max_energy": 2.710505431213761e-20,
+      "max_translational_kinetic": 2.7755575615628914e-16,
+      "max_rotational_kinetic": 7.927686285214008e-16,
+      "max_distance_error": 4.440892098500626e-16,
+      "source_total_force_difference": 8.612739861579843e-08,
+      "source_force_difference_after_initial": 8.612739861579843e-08,
+      "source_pressure_difference": 1.7225472754450223e-10,
+      "same_state_torque_difference": 1.4889251025954498e-23
+    }
+  ],
+  "energy_refinement": [
+    {
+      "case": "ellipsoid-gb",
+      "mode": "nve",
+      "dt": [
+        0.002,
+        0.001,
+        0.0005
+      ],
+      "duration": 0.04,
+      "energy_drift": [
+        2.5284205285025507e-11,
+        6.322622980725612e-12,
+        1.5800694086465228e-12
+      ],
+      "potential": {
+        "style": "gayberne",
+        "coefficients": [
+          [
+            1,
+            1,
+            300.0,
+            0.35,
+            4.0
+          ],
+          [
+            1,
+            2,
+            200.0,
+            0.35,
+            4.0
+          ],
+          [
+            2,
+            2,
+            400.0,
+            0.35,
+            4.0
+          ]
+        ],
+        "well_depths": [
+          [
+            1,
+            0.8,
+            1.1,
+            0.6
+          ],
+          [
+            2,
+            1.2,
+            0.7,
+            0.9
+          ]
+        ],
+        "gamma": 1.0,
+        "nu": 1.0,
+        "mu": 2.0,
+        "mix": "geometric",
+        "cutoff_mode": "none",
+        "special_bonds": null
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "ellipsoid-gb",
+      "mode": "nvt",
+      "dt": [
+        0.002,
+        0.001,
+        0.0005
+      ],
+      "duration": 0.04,
+      "energy_drift": [
+        5.06951565032443e-08,
+        1.2673817113839636e-08,
+        3.1684565041101287e-09
+      ],
+      "potential": {
+        "style": "gayberne",
+        "coefficients": [
+          [
+            1,
+            1,
+            300.0,
+            0.35,
+            4.0
+          ],
+          [
+            1,
+            2,
+            200.0,
+            0.35,
+            4.0
+          ],
+          [
+            2,
+            2,
+            400.0,
+            0.35,
+            4.0
+          ]
+        ],
+        "well_depths": [
+          [
+            1,
+            0.8,
+            1.1,
+            0.6
+          ],
+          [
+            2,
+            1.2,
+            0.7,
+            0.9
+          ]
+        ],
+        "gamma": 1.0,
+        "nu": 1.0,
+        "mu": 2.0,
+        "mix": "geometric",
+        "cutoff_mode": "none",
+        "special_bonds": null
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "mixed-gb",
+      "mode": "nve",
+      "dt": [
+        0.002,
+        0.001,
+        0.0005
+      ],
+      "duration": 0.04,
+      "energy_drift": [
+        5.515009116052738e-09,
+        1.3787997410474873e-09,
+        3.4470049037338413e-10
+      ],
+      "potential": {
+        "style": "gayberne",
+        "coefficients": [
+          [
+            1,
+            1,
+            300.0,
+            0.35,
+            4.0
+          ],
+          [
+            1,
+            2,
+            200.0,
+            0.35,
+            4.0
+          ],
+          [
+            2,
+            2,
+            400.0,
+            0.35,
+            4.0
+          ]
+        ],
+        "well_depths": [
+          [
+            1,
+            0.8,
+            1.1,
+            0.6
+          ],
+          [
+            2,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "gamma": 1.0,
+        "nu": 1.0,
+        "mu": 1.0,
+        "mix": "geometric",
+        "cutoff_mode": "none",
+        "special_bonds": null
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "mixed-gb",
+      "mode": "nvt",
+      "dt": [
+        0.002,
+        0.001,
+        0.0005
+      ],
+      "duration": 0.04,
+      "energy_drift": [
+        2.792374531601638e-08,
+        6.980913402898636e-09,
+        1.7452255196559463e-09
+      ],
+      "potential": {
+        "style": "gayberne",
+        "coefficients": [
+          [
+            1,
+            1,
+            300.0,
+            0.35,
+            4.0
+          ],
+          [
+            1,
+            2,
+            200.0,
+            0.35,
+            4.0
+          ],
+          [
+            2,
+            2,
+            400.0,
+            0.35,
+            4.0
+          ]
+        ],
+        "well_depths": [
+          [
+            1,
+            0.8,
+            1.1,
+            0.6
+          ],
+          [
+            2,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "gamma": 1.0,
+        "nu": 1.0,
+        "mu": 1.0,
+        "mix": "geometric",
+        "cutoff_mode": "none",
+        "special_bonds": null
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "mixed-re2",
+      "mode": "nve",
+      "dt": [
+        0.002,
+        0.001,
+        0.0005
+      ],
+      "duration": 0.04,
+      "energy_drift": [
+        7.48674733319632e-12,
+        1.8715723415496655e-12,
+        4.678618603648488e-13
+      ],
+      "potential": {
+        "style": "resquared",
+        "coefficients": [
+          [
+            1,
+            1,
+            300.0,
+            0.35,
+            4.0
+          ],
+          [
+            1,
+            2,
+            200.0,
+            0.35,
+            4.0
+          ],
+          [
+            2,
+            2,
+            400.0,
+            0.35,
+            4.0
+          ]
+        ],
+        "well_depths": [
+          [
+            1,
+            0.8,
+            1.1,
+            0.6
+          ],
+          [
+            2,
+            1.2,
+            0.7,
+            0.9
+          ]
+        ],
+        "special_bonds": null,
+        "cutoff_mode": "none"
+      },
+      "exact_restart": true
+    },
+    {
+      "case": "mixed-re2",
+      "mode": "nvt",
+      "dt": [
+        0.002,
+        0.001,
+        0.0005
+      ],
+      "duration": 0.04,
+      "energy_drift": [
+        3.347744212400805e-08,
+        8.369383103223882e-09,
+        2.0923468652123134e-09
+      ],
+      "potential": {
+        "style": "resquared",
+        "coefficients": [
+          [
+            1,
+            1,
+            300.0,
+            0.35,
+            4.0
+          ],
+          [
+            1,
+            2,
+            200.0,
+            0.35,
+            4.0
+          ],
+          [
+            2,
+            2,
+            400.0,
+            0.35,
+            4.0
+          ]
+        ],
+        "well_depths": [
+          [
+            1,
+            0.8,
+            1.1,
+            0.6
+          ],
+          [
+            2,
+            1.2,
+            0.7,
+            0.9
+          ]
+        ],
+        "special_bonds": null,
+        "cutoff_mode": "none"
+      },
+      "exact_restart": true
+    }
+  ],
+  "analytic_minimum": {
+    "expected_energy": -2.2,
+    "energy_error": 4.440892098500626e-16,
+    "projected_force_norm": 9.670888712065563e-09,
+    "iterations": 96,
+    "distance": 2.0
+  },
+  "conventions": "Distances constrain centers while spin evolves independently. Source RATTLE uses hybrid ellipsoid/bond storage and disjoint point/asphere NVE groups; full-body NVT is also compared. Native continuous constraint force/work is a completed-state observable, while source reports finite-step constraint impulses; their force/pressure differences are retained separately. Native integration caches keep conservative/bath forces and work separate from constraint diagnostics. Mixed global NVT uses 3N+3N_body-N_constraints DOF. Source mixed GB comparisons use mu=1."
+}
