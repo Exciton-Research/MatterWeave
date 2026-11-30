@@ -207,6 +207,10 @@ def _resolve_system(data,directory):
             if source_style not in ('lj/expand','lj/expand/coul/long'):
                 raise ValueError('expanded LJ import requires lj/expand or lj/expand/coul/long')
             params['coefficients']=imported.pair_coefficients(source_style,params.pop('cutoff',None))
+        if style=='zero_pair' and 'lammps_coefficients' in params:
+            coefficient_style=params.pop('lammps_coefficients')
+            if coefficient_style not in ('zero','zero/nocoeff') or 'coefficients' in params:raise ValueError('zero pair import requires zero or zero/nocoeff without explicit coefficients')
+            params['coefficients']=imported.pair_coefficients(coefficient_style,params.get('cutoff'))
         if style=='sphere_expanded_lj_mixture' and 'lammps_coefficients' in params:
             if 'coefficients' in params:raise ValueError('choose imported or explicit sphere-expanded LJ coefficients')
             if params.pop('lammps_coefficients')!='lj/expand/sphere':
@@ -377,7 +381,7 @@ def _parse(data):
            or entry['style'] not in STYLES for entry in entries):
         raise ValueError('expected parameters for a supported potential')
     special = None
-    pair_styles = {'snap','nm','nm_split','coulomb_exclusions','gromacs_lj','gromacs_coulomb','relres_lj','relres_pairs','slater_ewald','slater_coulomb','momb','mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+    pair_styles = {'zero_pair','snap','nm','nm_split','coulomb_exclusions','gromacs_lj','gromacs_coulomb','relres_lj','relres_pairs','slater_ewald','slater_coulomb','momb','mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',
@@ -446,6 +450,7 @@ def _parse(data):
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(ParticleSprings.from_state(state,**arguments))
         for field, value in params.items():
+            if name=='zero_pair' and field=='full':continue
             if name=='density_mode_bias' and field=='coordinates':continue
             if name=='group_torque_drive' and field=='torque':continue
             if name=='flow_momentum_constraint' and field=='directions':continue

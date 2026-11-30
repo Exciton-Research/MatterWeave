@@ -303,6 +303,17 @@ class LammpsData:
         """Import LJ, CHARMM, Class II, colloid, Mie, ZBL or Gaussian rows."""
         if inner is not None and style not in ('lj/smooth','lj/mdf','lennard/mdf','buck/mdf'):
             raise ValueError('an inner cutoff applies only to smooth LJ or MDF coefficient import')
+        if style in ('zero','zero/nocoeff'):
+            diagonal,pairs=self.coefficients.get('Pair Coeffs',()),self.coefficients.get('PairIJ Coeffs',())
+            if bool(diagonal)==bool(pairs):raise ValueError('choose one nonempty Pair Coeffs or PairIJ Coeffs section')
+            result=[]
+            for row in diagonal or pairs:
+                offset=1 if diagonal else 2;labels=tuple(_integer(value) for value in row[:offset]);values=() if style=='zero/nocoeff' else _floats(row[offset:])
+                if len(values)>1:raise ValueError('zero pair coefficients allow only an optional cutoff')
+                radius=values[0] if values else cutoff
+                if radius is None or isinstance(radius,bool) or not isfinite(radius) or radius<=0:raise ValueError('zero pair coefficient import requires a positive cutoff')
+                result.append((*(labels*2 if diagonal else labels),float(radius)))
+            return tuple(result)
         if style not in ('lj/cut/sphere','bondval','bondval/vec','lj/mdf','lennard/mdf','buck/mdf','lj/switch3/coulgauss/long','mm3/switch3/coulgauss/long','buck6d/coul/gauss/dsf','buck6d/coul/gauss/long','lj/cut','lj/smooth/linear','lj/charmm','lj/charmmfsw','lj/class2','colloid','yukawa/colloid','mie/cut','zbl','gauss','gauss/cut',
                 'lj/expand','lj/expand/coul/long','lj/expand/sphere','lj/cubic','lj/smooth','cosine/squared',
                 'lj/charmm/coul/charmm','lj/charmm/coul/charmm/implicit'):
@@ -819,7 +830,7 @@ def _read(path,atom_style,periodic,mass_by_type):
         kind=_COEFFICIENT_KINDS[name];width=2 if name=='PairIJ Coeffs' else 1
         converted=[]
         for row in sections[name]:
-            if len(row)<width or (len(row)==width and name not in ('Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs')):raise ValueError('coefficient rows require type fields and coefficient values')
+            if len(row)<width or (len(row)==width and name not in ('Pair Coeffs','PairIJ Coeffs','Bond Coeffs','Angle Coeffs','Dihedral Coeffs','Improper Coeffs')):raise ValueError('coefficient rows require type fields and coefficient values')
             numbers=tuple(_type_number(v,kind,maps) for v in row[:width])
             if any(n>header.get(kind+' types',0) for n in numbers):
                 raise ValueError('coefficient type exceeds declared '+kind+' type count')
