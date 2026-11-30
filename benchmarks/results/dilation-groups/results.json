@@ -1,0 +1,498 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "IsotropicNPT-0-ramp-False",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.3306690738754696e-16,
+      "max_force": 1.5543122344752192e-15,
+      "max_energy": 2.6645352591003757e-15,
+      "max_pressure": 1.0110185258427329e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "IsotropicNPT-0-ramp-True",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 2.220446049250313e-16,
+      "max_force": 1.7763568394002505e-15,
+      "max_energy": 1.7763568394002505e-15,
+      "max_pressure": 7.948557177034354e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "IsotropicNPT-3-ramp-False",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 4.884981308350689e-15,
+      "max_velocity": 2.220446049250313e-16,
+      "max_force": 3.175237850427948e-14,
+      "max_energy": 2.5757174171303632e-14,
+      "max_pressure": 8.153200337090993e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "IsotropicNPT-3-ramp-True",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 3.1086244689504383e-15,
+      "max_velocity": 2.220446049250313e-16,
+      "max_force": 1.687538997430238e-14,
+      "max_energy": 1.0658141036401503e-14,
+      "max_pressure": 4.336808689942018e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "IsotropicNPT-8-ramp-False",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-15,
+      "max_velocity": 1.942890293094024e-16,
+      "max_force": 1.887379141862766e-14,
+      "max_energy": 2.220446049250313e-14,
+      "max_pressure": 5.898059818321144e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "IsotropicNPT-8-ramp-True",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 6.217248937900877e-15,
+      "max_velocity": 1.942890293094024e-16,
+      "max_force": 2.7533531010703882e-14,
+      "max_energy": 3.552713678800501e-14,
+      "max_pressure": 1.1449174941446927e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AnisotropicNPT-0-ramp-False",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 4.996003610813204e-16,
+      "max_force": 1.3322676295501878e-15,
+      "max_energy": 2.6645352591003757e-15,
+      "max_pressure": 1.214306433183765e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AnisotropicNPT-0-ramp-True",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.661338147750939e-16,
+      "max_force": 1.7763568394002505e-15,
+      "max_energy": 8.881784197001252e-16,
+      "max_pressure": 1.0276203716089172e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AnisotropicNPT-3-ramp-False",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 3.552713678800501e-15,
+      "max_velocity": 3.885780586188048e-16,
+      "max_force": 2.375877272697835e-14,
+      "max_energy": 3.552713678800501e-15,
+      "max_pressure": 3.469446951953614e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AnisotropicNPT-3-ramp-True",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-15,
+      "max_velocity": 3.885780586188048e-16,
+      "max_force": 1.8207657603852567e-14,
+      "max_energy": 1.0658141036401503e-14,
+      "max_pressure": 4.336808689942018e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AnisotropicNPT-8-ramp-False",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 3.552713678800501e-15,
+      "max_velocity": 5.551115123125783e-16,
+      "max_force": 2.1316282072803006e-14,
+      "max_energy": 1.1546319456101628e-14,
+      "max_pressure": 5.204170427930421e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AnisotropicNPT-8-ramp-True",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 6.217248937900877e-15,
+      "max_velocity": 3.0531133177191805e-16,
+      "max_force": 2.531308496145357e-14,
+      "max_energy": 1.2434497875801753e-14,
+      "max_pressure": 6.591949208711867e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AxisNPT-0-ramp-False",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.661338147750939e-16,
+      "max_force": 1.5543122344752192e-15,
+      "max_energy": 2.6645352591003757e-15,
+      "max_pressure": 1.3877787807814457e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AxisNPT-0-ramp-True",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 7.771561172376096e-16,
+      "max_force": 1.7763568394002505e-15,
+      "max_energy": 1.7763568394002505e-15,
+      "max_pressure": 8.673617379884035e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AxisNPT-3-ramp-False",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 7.549516567451064e-15,
+      "max_velocity": 3.885780586188048e-16,
+      "max_force": 4.529709940470639e-14,
+      "max_energy": 3.907985046680551e-14,
+      "max_pressure": 1.457167719820518e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AxisNPT-3-ramp-True",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 5.329070518200751e-15,
+      "max_velocity": 6.106226635438361e-16,
+      "max_force": 3.175237850427948e-14,
+      "max_energy": 2.7533531010703882e-14,
+      "max_pressure": 1.2836953722228372e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AxisNPT-8-ramp-False",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-15,
+      "max_velocity": 4.440892098500626e-16,
+      "max_force": 3.552713678800501e-14,
+      "max_energy": 3.907985046680551e-14,
+      "max_pressure": 1.3877787807814457e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "AxisNPT-8-ramp-True",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-15,
+      "max_velocity": 3.885780586188048e-16,
+      "max_force": 2.531308496145357e-14,
+      "max_energy": 7.993605777301127e-15,
+      "max_pressure": 5.551115123125783e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "TriclinicNPT-0-ramp-False",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 2.220446049250313e-16,
+      "max_force": 4.218847493575595e-15,
+      "max_energy": 5.329070518200751e-15,
+      "max_pressure": 2.949029909160572e-17,
+      "max_cell": 4.307856534704604e-14
+    },
+    {
+      "case": "TriclinicNPT-0-ramp-True",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 2.7755575615628914e-16,
+      "max_force": 4.440892098500626e-15,
+      "max_energy": 5.329070518200751e-15,
+      "max_pressure": 2.949029909160572e-17,
+      "max_cell": 4.4200516786905577e-14
+    },
+    {
+      "case": "TriclinicNPT-3-ramp-False",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 2.6201263381153694e-14,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 1.4077627952246985e-13,
+      "max_energy": 7.904787935331115e-14,
+      "max_pressure": 2.5847379792054426e-16,
+      "max_cell": 4.3057188088341917e-14
+    },
+    {
+      "case": "TriclinicNPT-3-ramp-True",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 2.2648549702353193e-14,
+      "max_velocity": 1.1102230246251565e-16,
+      "max_force": 1.2101430968414206e-13,
+      "max_energy": 7.815970093361102e-14,
+      "max_pressure": 2.2724877535296173e-16,
+      "max_cell": 4.417820509204195e-14
+    },
+    {
+      "case": "TriclinicNPT-8-ramp-False",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 2.930988785010413e-14,
+      "max_velocity": 1.3877787807814457e-16,
+      "max_force": 2.4868995751603507e-14,
+      "max_energy": 2.042810365310288e-14,
+      "max_pressure": 6.938893903907228e-17,
+      "max_cell": 4.3078700792908265e-14
+    },
+    {
+      "case": "TriclinicNPT-8-ramp-True",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 2.842170943040401e-14,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 4.973799150320701e-14,
+      "max_energy": 3.730349362740526e-14,
+      "max_pressure": 1.3183898417423734e-16,
+      "max_cell": 4.420069053453888e-14
+    },
+    {
+      "case": "StressNPT-0-ramp-False",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 2.220446049250313e-16,
+      "max_force": 4.218847493575595e-15,
+      "max_energy": 7.993605777301127e-15,
+      "max_pressure": 2.949029909160572e-17,
+      "max_cell": 3.455703050938003e-14
+    },
+    {
+      "case": "StressNPT-0-ramp-True",
+      "dilate_particles": [],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 4.440892098500626e-16,
+      "max_velocity": 1.1102230246251565e-16,
+      "max_force": 4.440892098500626e-15,
+      "max_energy": 4.440892098500626e-15,
+      "max_pressure": 2.949029909160572e-17,
+      "max_cell": 3.545782027028293e-14
+    },
+    {
+      "case": "StressNPT-3-ramp-False",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 2.4424906541753444e-14,
+      "max_velocity": 3.3306690738754696e-16,
+      "max_force": 1.2234657731369225e-13,
+      "max_energy": 6.483702463810914e-14,
+      "max_pressure": 2.0469737016526324e-16,
+      "max_cell": 3.45357200868694e-14
+    },
+    {
+      "case": "StressNPT-3-ramp-True",
+      "dilate_particles": [
+        0,
+        2,
+        4
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 2.6201263381153694e-14,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 1.4011014570769476e-13,
+      "max_energy": 6.217248937900877e-14,
+      "max_pressure": 2.671474153004283e-16,
+      "max_cell": 3.543554798892113e-14
+    },
+    {
+      "case": "StressNPT-8-ramp-False",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 2.930988785010413e-14,
+      "max_velocity": 1.6653345369377348e-16,
+      "max_force": 3.175237850427948e-14,
+      "max_energy": 3.8191672047105385e-14,
+      "max_pressure": 1.196959198423997e-16,
+      "max_cell": 3.4557207089279754e-14
+    },
+    {
+      "case": "StressNPT-8-ramp-True",
+      "dilate_particles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": 13,
+      "exact_restart": true,
+      "max_position": 3.375077994860476e-14,
+      "max_velocity": 2.7755575615628914e-16,
+      "max_force": 4.8183679268731794e-14,
+      "max_energy": 2.842170943040401e-14,
+      "max_pressure": 1.6479873021779667e-16,
+      "max_cell": 3.5457984674084033e-14
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026",
+  "conventions": "LAMMPS fix npt dilate chosen, all-particle integration and global pressure/temperature. MTK disabled; origin fixedpoint; no flips. Empty/subset/full selections with constant/ramped targets and three-element chains in all five native pressure modes. Triclinic native symmetric shear splitting intentionally differs at finite timestep."
+}

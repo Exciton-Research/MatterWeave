@@ -1,0 +1,128 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "GayBerne-single-False-tilted-False",
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 5.854691731421724e-18,
+      "max_energy": 8.673617379884035e-19,
+      "max_pressure": 1.6263032587282567e-18,
+      "max_torque": 5.759824041329242e-19,
+      "same_state_energy_force_torque": [
+        6.505213034913027e-19,
+        3.903127820947816e-18,
+        3.2526065174565133e-19
+      ]
+    },
+    {
+      "case": "CharmmLennardJones-single-False-tilted-False",
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 7.37257477290143e-18,
+      "max_energy": 5.421010862427522e-19,
+      "max_pressure": 8.673617379884035e-19,
+      "max_torque": 0.0,
+      "same_state_energy_force_torque": [
+        5.421010862427522e-19,
+        7.37257477290143e-18,
+        0.0
+      ]
+    },
+    {
+      "case": "GayBerne-single-False-tilted-True",
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 1.1102230246251565e-16,
+      "max_force": 5.854691731421724e-18,
+      "max_energy": 1.5178830414797062e-18,
+      "max_pressure": 2.2768245622195593e-18,
+      "max_torque": 5.692061405548898e-19,
+      "same_state_energy_force_torque": [
+        1.3010426069826053e-18,
+        6.938893903907228e-18,
+        4.743384504624082e-19
+      ]
+    },
+    {
+      "case": "CharmmLennardJones-single-False-tilted-True",
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 1.1102230246251565e-16,
+      "max_force": 1.214306433183765e-17,
+      "max_energy": 9.75781955236954e-19,
+      "max_pressure": 1.0842021724855044e-18,
+      "max_torque": 0.0,
+      "same_state_energy_force_torque": [
+        6.505213034913027e-19,
+        6.5052130349130266e-18,
+        0.0
+      ]
+    },
+    {
+      "case": "GayBerne-single-True-tilted-False",
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.6940658945086007e-21,
+      "max_energy": 2.202285662861181e-20,
+      "max_pressure": 2.710505431213761e-20,
+      "max_torque": 8.046812998915853e-21,
+      "same_state_energy_force_torque": [
+        1.1858461261560205e-20,
+        1.6940658945086007e-21,
+        5.505714157152952e-21
+      ]
+    },
+    {
+      "case": "CharmmLennardJones-single-True-tilted-False",
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_force": 1.4823076576950256e-21,
+      "max_energy": 4.235164736271502e-21,
+      "max_pressure": 2.710505431213761e-20,
+      "max_torque": 0.0,
+      "same_state_energy_force_torque": [
+        4.235164736271502e-21,
+        1.4823076576950256e-21,
+        0.0
+      ]
+    },
+    {
+      "case": "GayBerne-single-True-tilted-True",
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 5.551115123125783e-17,
+      "max_force": 3.3881317890172014e-21,
+      "max_energy": 2.879912020664621e-20,
+      "max_pressure": 3.3881317890172014e-20,
+      "max_torque": 8.046812998915853e-21,
+      "same_state_energy_force_torque": [
+        2.0328790734103208e-20,
+        3.3881317890172014e-21,
+        5.929230630780102e-21
+      ]
+    },
+    {
+      "case": "CharmmLennardJones-single-True-tilted-True",
+      "frames": 7,
+      "exact_restart": true,
+      "max_position": 5.551115123125783e-17,
+      "max_force": 3.3881317890172014e-21,
+      "max_energy": 1.6940658945086007e-21,
+      "max_pressure": 1.3552527156068805e-20,
+      "max_torque": 0.0,
+      "same_state_energy_force_torque": [
+        1.6940658945086007e-21,
+        3.3881317890172014e-21,
+        0.0
+      ]
+    }
+  ],
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026",
+  "conventions": "Source gayberne and lj/charmm/coul/charmm, no charges. One/two-site cells with multiple images, zero/finite tilt. Gay-Berne raw trajectories retain the source/native rotor integration difference; same-state energy, force and torque are checked separately. Independent native tests check spherical LJ reduction and all center/orientation/cell derivatives."
+}
