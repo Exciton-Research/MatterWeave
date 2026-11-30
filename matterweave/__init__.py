@@ -434,3 +434,6 @@ __all__ += ["ViscousDrag"]
 
 from .nonlinear_sphere_drag import NonlinearSphereDrag
 __all__ += ["NonlinearSphereDrag"]
+
+from .cundall_damping import CundallDamping,CundallResponse,cundall_damping
+__all__ += ["CundallDamping","CundallResponse","cundall_damping"]
