@@ -6,6 +6,7 @@ from itertools import combinations
 from math import fsum,hypot,isfinite,pi
 from numbers import Integral
 import re
+from sys import float_info
 
 from .core import particle_type
 from .interactions import _number
@@ -54,7 +55,7 @@ def _edges(state,cutoff,images,special_bonds,search,max_images,max_pairs):
     if images:
         from .periodic_images import _ImageState
         view=_ImageState(state,max_images,special_bonds if isinstance(special_bonds,ImageSpecialBonds) else None)
-    if (not images or state.cell is None or not any(state.cell.periodic)) and not 0.<cutoff*cutoff<float('inf'):
+    if (not images or state.cell is None or not any(state.cell.periodic)) and not float_info.min<=cutoff*cutoff<float('inf'):
         _check_box(state,cutoff)
         candidates=((i,j,state.displacement(i,j),None) for i,j in combinations(range(len(state.ids)),2))
     else:candidates=neighbor_pairs(view,cutoff,search)
