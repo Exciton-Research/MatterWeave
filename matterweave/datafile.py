@@ -7,6 +7,8 @@ import re
 from types import MappingProxyType
 
 from .core import Cell,State
+from .cell_basis import canonical_cell,rotate,rotation_quaternion
+from .rotation import multiply,quaternion
 
 
 _ARITY = {'Bonds':2,'Angles':3,'Dihedrals':4,'Impropers':4}
@@ -240,6 +242,11 @@ def _read(path,atom_style,periodic,mass_by_type):
                 name,values = 'tilts',_floats(fields[:-3])
                 if len(values) != 3:
                     raise ValueError('cell tilts require three values')
+            elif fields[-1] in ('avec','bvec','cvec') or fields[-2:] == ['abc','origin']:
+                name = fields[-1] if fields[-1] != 'origin' else 'abc origin'
+                values = _floats(fields[:-1] if name != 'abc origin' else fields[:-2])
+                if len(values) != 3:
+                    raise ValueError('general cell vectors and origin require three values')
             elif ' '.join(fields[1:]) in ('atoms','bonds','angles','dihedrals','impropers','ellipsoids',
                     'atom types','bond types','angle types','dihedral types','improper types'):
                 name,values = ' '.join(fields[1:]),_integer(fields[0],0)
@@ -249,10 +256,19 @@ def _read(path,atom_style,periodic,mass_by_type):
                 raise ValueError(f'duplicate data header {name}')
             header[name] = values
     bounds = [header.get(f'{a}lo {a}hi') for a in 'xyz']
-    if any(b is None for b in bounds) or header.get('atoms',0) < 1 or header.get('atom types',0) < 1:
+    general = any(name in header for name in ('avec','bvec','cvec','abc origin'))
+    if (not general and any(b is None for b in bounds)) or header.get('atoms',0) < 1 or header.get('atom types',0) < 1:
         raise ValueError('data file requires atoms, atom types and all three cell bounds')
-    origin = tuple(b[0] for b in bounds)
-    cell = Cell([b[1]-b[0] for b in bounds],header.get('tilts',(0,0,0)),periodic)
+    rotation = None
+    if general:
+        if any(b is not None for b in bounds) or 'tilts' in header:
+            raise ValueError('choose general cell vectors or restricted cell bounds/tilts')
+        cell,rotation = canonical_cell(tuple(header.get(name,default) for name,default in
+            zip(('avec','bvec','cvec'),((1.,0.,0.),(0.,1.,0.),(0.,0.,1.)))),periodic)
+        origin = header.get('abc origin',(0.,0.,0.))
+    else:
+        origin = tuple(b[0] for b in bounds)
+        cell = Cell([b[1]-b[0] for b in bounds],header.get('tilts',(0,0,0)),periodic)
     comment_style = comments.get('Atoms',[])
     if atom_style is None:
         atom_style = comment_style[0] if comment_style else None
@@ -301,7 +317,10 @@ def _read(path,atom_style,periodic,mass_by_type):
         if any(image and not p for image,p in zip(images,cell.periodic)):
             raise ValueError('nonperiodic directions cannot have nonzero image flags')
         shift = cell.cartesian(images)
-        atoms[pid] = (label,charge,tuple(a-o+b for a,o,b in zip(x,origin,shift)),molecule)
+        relative = tuple(a-o for a,o in zip(x,origin))
+        if rotation is not None:
+            relative = rotate(rotation,relative)
+        atoms[pid] = (label,charge,tuple(a+b for a,b in zip(relative,shift)),molecule)
     if len(atoms) != header['atoms'] or len(image_sizes) > 1:
         raise ValueError('atom count or image-flag columns do not match the data header')
     semiaxes,orientations = {},{}
@@ -317,7 +336,10 @@ def _read(path,atom_style,periodic,mass_by_type):
         a,b,c = (v/2 for v in values[:3])
         if min(a,b,c) <= 0:
             raise ValueError('ellipsoid diameters must be positive')
-        semiaxes[pid],orientations[pid] = (a,b,c),values[3:]
+        orientation = values[3:]
+        if rotation is not None:
+            orientation = multiply(rotation_quaternion(rotation),quaternion(orientation))
+        semiaxes[pid],orientations[pid] = (a,b,c),orientation
         particle_masses[pid] = densities[pid]*(4*pi/3)*a*b*c
     if atom_style == 'ellipsoid' and (header.get('ellipsoids',0) != sum(ellipsoid_flags.values()) or len(semiaxes) != sum(ellipsoid_flags.values())):
         raise ValueError('ellipsoid header and shape section must contain every finite-size particle')
@@ -356,9 +378,9 @@ def _read(path,atom_style,periodic,mass_by_type):
         if pid not in atoms or pid in velocities:
             raise ValueError('unknown or duplicate velocity atom ID')
         values = _floats(row[1:])
-        velocities[pid] = values[:3]
+        velocities[pid] = rotate(rotation,values[:3]) if rotation is not None else values[:3]
         if atom_style in ('sphere','ellipsoid'):
-            angular[pid] = values[3:]
+            angular[pid] = rotate(rotation,values[3:]) if rotation is not None else values[3:]
     if 'Velocities' in sections and len(velocities) != len(atoms):
         raise ValueError('Velocities section must contain every atom')
     topology = {}
@@ -390,5 +412,8 @@ def _read(path,atom_style,periodic,mass_by_type):
                   semiaxes=[semiaxes[i] for i in ids] if atom_style == 'ellipsoid' else None,
                   quaternions=[orientations[i] for i in ids] if atom_style == 'ellipsoid' else None,
                   angular_momenta=[angular.get(i,(0.,0.,0.)) for i in ids] if atom_style == 'ellipsoid' else None)
-    return LammpsData(state,MappingProxyType(topology),MappingProxyType(coefficients),
-                      tuple(atoms[i][3] for i in ids),origin,atom_style)
+    imported = LammpsData(state,MappingProxyType(topology),MappingProxyType(coefficients),
+                         tuple(atoms[i][3] for i in ids),origin,atom_style)
+    if rotation is not None:
+        object.__setattr__(imported,'source_to_native',rotation)
+    return imported
