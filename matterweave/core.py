@@ -393,7 +393,7 @@ def _spin_kick(state, torques, dt):
 
 def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, steps: int, *,
                     thermostat: Langevin | None = None, virial=False, constraints=None,
-                    _restart_evaluation=None):
+                    _restart_evaluation=None,_report_constraints=True):
     """Yield (state, evaluation) at step zero and each complete timestep.
 
     Potentials supply conservative forces. With a Langevin bath the evaluation
@@ -405,10 +405,6 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     reflecting = any(getattr(p,'reflects_particles',False) for p in potentials)
     if constraints is not None and reflecting:
         raise ValueError('hard reflections do not support RATTLE constraints')
-    if state.radii is not None and constraints is not None:
-        raise ValueError('sphere dynamics does not support RATTLE')
-    if state.semiaxes is not None and constraints is not None:
-        raise ValueError('ellipsoid dynamics does not support RATTLE')
     if constraints is not None:
         from .constraints import Rattle
         if not isinstance(constraints, Rattle):
@@ -455,7 +451,7 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
     if result.contact_history is not None:
         state = replace(state,contact_history=result.contact_history)
     def reported(current, result):
-        if constraints is None:
+        if constraints is None or not _report_constraints:
             return result
         _, tally = constraints.forces(current.positions, current.velocities, result.forces,
                                       current.masses, current.cell, current.ids)

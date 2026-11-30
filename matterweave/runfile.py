@@ -327,12 +327,8 @@ def _parse(data):
         constraints.rows(state.ids)
         if npt is not None:
             raise ValueError('constraints support fixed-cell dynamics and minimization, without NPT')
-    if state.radii is not None and constraints is not None:
-        raise ValueError('sphere dynamics does not support RATTLE')
     if any(getattr(p,'reflects_particles',False) for p in terms) and (constraints is not None or minimization is not None):
         raise ValueError('hard reflecting boundaries require unconstrained dynamics')
-    if state.semiaxes is not None and constraints is not None:
-        raise ValueError('ellipsoid dynamics does not support RATTLE')
     if any(getattr(term,'velocity_dependent',False) for term in terms):
         if state.radii is None:
             raise ValueError('granular contacts require sphere radii')

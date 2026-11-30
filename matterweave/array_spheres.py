@@ -6,7 +6,8 @@ from dataclasses import replace
 import numpy as np
 
 from .core import Cell, Evaluation, State, _history_models
-from .finite_thermostats import steps as finite_steps
+from .finite_thermostats import steps as finite_steps,constrained_observables
+from .constraints import Rattle
 from .native import potential_spec
 from .nhchains import NoseHoover,_NVTIntegrator
 from .potentials import LennardJones, LennardJonesMixture, TabulatedPair
@@ -23,7 +24,7 @@ def _readonly(values):
 def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers,bonds,angles,
                   dihedrals,start_step,charges,potentials,radii,angular_velocities,pressure,
                   restart_forces=None,restart_torques=None,restart_virial=None,restart_energy=None,contact_history=(),
-                  nvt=None,thermostat=None,chain_state=None,npt=None,npt_rates=None,restart_virial_lower=None):
+                  nvt=None,thermostat=None,chain_state=None,npt=None,npt_rates=None,restart_virial_lower=None,constraints=None):
     from .array_md import Frame,RunSettings
     if type(workers) is not int or workers < 1 or type(start_step) is not int or start_step < 0:
         raise ValueError('sphere dynamics requires positive integer workers and a nonnegative integer start_step')
@@ -41,6 +42,8 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
         raise ValueError('sphere thermostat chain state requires NVT or NPT')
     if npt_rates is not None and npt is None:
         raise ValueError('sphere pressure rates require NPT')
+    if constraints is not None and (not isinstance(constraints,Rattle) or npt is not None):
+        raise ValueError('sphere center constraints require Rattle and a fixed cell')
     if model is not None and not isinstance(model,(LennardJones,LennardJonesMixture,TabulatedPair)):
         raise ValueError('expected an LJ or tabulated primary pair model')
     if radii is None:
@@ -58,6 +61,8 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
     state = State(range(n),np.broadcast_to(mass,(n,)),positions,velocities,cell,
         step=start_step,types=types,charges=charges,radii=radii,angular_velocities=angular_velocities,
         contact_history=contact_history)
+    if constraints is not None:
+        constraints.rows(state.ids)
     potentials = tuple(potentials)
     terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
     for potential in terms:
@@ -76,19 +81,21 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
     lengths = _readonly(cell.lengths)
     settings = RunSettings(lengths,mass,model,bonds,dt,angles=angles,dihedrals=dihedrals,
         potentials=potentials,cell=cell if npt is not None or any(cell.tilts) or not all(cell.periodic) else None,
-        nvt=nvt,npt=npt,thermostat=thermostat)
+        nvt=nvt,npt=npt,thermostat=thermostat,constraints=constraints)
     radius = _readonly(state.radii)
     labels = np.array(state.types,dtype=np.int64)
     labels.flags.writeable = False
-    ensemble = _NVTIntegrator(nvt,n,dt,chain_state,start_step,dof=6*n) if nvt is not None else None
+    dof = 6*n-(len(constraints.bonds) if constraints is not None else 0)
+    ensemble = _NVTIntegrator(nvt,n,dt,chain_state,start_step,dof=dof) if nvt is not None else None
     conservative = not any(getattr(term,'velocity_dependent',False) for term in terms)
     if npt is not None:
         from .finite_npt import _FiniteParticleNPT,pressure_steps
         ensemble = _FiniteParticleNPT(npt,state,dt,npt_rates,chain_state)
         frames = pressure_steps(state,terms,dt,steps,saved,ensemble)
     else:
-        frames = finite_steps(state,terms,dt,steps,saved,ensemble,thermostat)
+        frames = finite_steps(state,terms,dt,steps,saved,ensemble,thermostat,constraints)
     for state,result in frames:
+        reported,constraint_forces = constrained_observables(state,result,constraints)
         if npt is not None:
             settings = replace(settings,box=_readonly(state.cell.lengths),cell=state.cell)
         rotation = state.rotational_kinetic_energy
@@ -99,7 +106,8 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
             raise ValueError('sphere extended energy exceeds the finite range')
         yield Frame(state.step,_readonly(state.positions),_readonly(state.velocities),_readonly(result.forces),
             result.energy,state.kinetic_energy,settings=settings,types=labels,
-            pressure_tensor=pressure_tensor(state,result) if pressure else None,
+            pressure_tensor=pressure_tensor(state,reported) if pressure else None,
+            removed_dof=state.removed_dof,constraint_forces=(_readonly(constraint_forces) if constraint_forces is not None else None),
             charges=_readonly(state.charges),radii=radius,angular_velocities=_readonly(state.angular_velocities),
             torques=_readonly(result.torques),rotational_kinetic_energy=rotation,integration_virial=result.virial,
             contact_history=state.contact_history,chain_state=ensemble.chain_state if ensemble is not None else None,

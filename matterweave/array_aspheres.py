@@ -6,7 +6,8 @@ from math import isfinite
 
 from .array_spheres import _readonly
 from .core import Cell,Evaluation,State,evaluate,_rotational_dof
-from .finite_thermostats import steps as _steps
+from .finite_thermostats import steps as _steps,constrained_observables
+from .constraints import Rattle
 from .native import potential_spec
 from .nhchains import NoseHoover,_NVTIntegrator
 from .potentials import LennardJones,LennardJonesMixture,TabulatedPair
@@ -17,7 +18,7 @@ from .thermostat import Langevin
 def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers,bonds,angles,
                      dihedrals,start_step,charges,potentials,semiaxes,quaternions,angular_momenta,pressure,
                      restart_forces=None,restart_torques=None,restart_virial=None,restart_energy=None,
-                     nvt=None,npt=None,npt_rates=None,chain_state=None,restart_virial_lower=None,thermostat=None):
+                     nvt=None,npt=None,npt_rates=None,chain_state=None,restart_virial_lower=None,thermostat=None,constraints=None):
     from .array_md import Frame,RunSettings
 
     if type(workers) is not int or workers < 1 or type(start_step) is not int or start_step < 0:
@@ -36,6 +37,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         raise ValueError('ellipsoid chain state requires NVT or NPT')
     if npt_rates is not None and npt is None:
         raise ValueError('ellipsoid pressure rates require NPT')
+    if constraints is not None and (not isinstance(constraints,Rattle) or npt is not None):
+        raise ValueError('ellipsoid center constraints require Rattle and a fixed cell')
     if model is not None and not isinstance(model,(LennardJones,LennardJonesMixture,TabulatedPair)):
         raise ValueError('expected an LJ or tabulated primary pair model')
     if semiaxes is None:
@@ -54,6 +57,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
         # Rotation contains scalar sums. Keep the same NumPy momentum
         # arithmetic for default zeros, Python-list input and loaded arrays.
         angular_momenta=np.zeros((n,3),dtype=float) if angular_momenta is None else np.asarray(angular_momenta,dtype=float))
+    if constraints is not None:
+        constraints.rows(state.ids)
     potentials = tuple(potentials)
     terms = tuple(p for p in (model,bonds,angles,dihedrals) if p is not None)+potentials
     for term in terms:
@@ -74,18 +79,20 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
                            virial_lower=tuple(restart_virial_lower) if restart_virial_lower is not None else None)
     settings = RunSettings(_readonly(cell.lengths),mass,model,bonds,dt,angles=angles,dihedrals=dihedrals,
         potentials=potentials,cell=cell if npt is not None or any(cell.tilts) or not all(cell.periodic) else None,
-        nvt=nvt,npt=npt,thermostat=thermostat)
+        nvt=nvt,npt=npt,thermostat=thermostat,constraints=constraints)
     axes = _readonly(state.semiaxes)
     labels = np.array(state.types,dtype=np.int64)
     labels.flags.writeable = False
-    ensemble = _NVTIntegrator(nvt,n,dt,chain_state,start_step,dof=3*n+_rotational_dof(state)) if nvt is not None else None
+    dof = 3*n+_rotational_dof(state)-(len(constraints.bonds) if constraints is not None else 0)
+    ensemble = _NVTIntegrator(nvt,n,dt,chain_state,start_step,dof=dof) if nvt is not None else None
     if npt is not None:
         from .asphere_npt import _EllipsoidNPT,pressure_steps
         ensemble = _EllipsoidNPT(npt,state,dt,npt_rates,chain_state)
         frames = pressure_steps(state,terms,dt,steps,saved,ensemble)
     else:
-        frames = _steps(state,terms,dt,steps,saved,ensemble,thermostat)
+        frames = _steps(state,terms,dt,steps,saved,ensemble,thermostat,constraints)
     for state,result in frames:
+        reported,constraint_forces = constrained_observables(state,result,constraints)
         if npt is not None:
             settings = replace(settings,box=_readonly(state.cell.lengths),cell=state.cell)
         extended = ensemble.energy(result.energy+state.kinetic_energy,state.cell.lengths) if ensemble is not None else None
@@ -94,7 +101,8 @@ def ellipsoid_frames(positions,velocities,box,*,masses,types,model,dt,steps,work
             raise ValueError('ellipsoid kinetic or extended energy exceeds the finite range')
         yield Frame(state.step,_readonly(state.positions),_readonly(state.velocities),_readonly(result.forces),
             result.energy,state.kinetic_energy,settings=settings,types=labels,
-            pressure_tensor=pressure_tensor(state,result) if pressure else None,charges=_readonly(state.charges),
+            pressure_tensor=pressure_tensor(state,reported) if pressure else None,charges=_readonly(state.charges),
+            removed_dof=state.removed_dof,constraint_forces=(_readonly(constraint_forces) if constraint_forces is not None else None),
             semiaxes=axes,quaternions=_readonly(state.quaternions),angular_momenta=_readonly(state.angular_momenta),
             torques=_readonly(result.torques),rotational_kinetic_energy=state.rotational_kinetic_energy,
             integration_virial=result.virial,chain_state=ensemble.chain_state if ensemble is not None else None,

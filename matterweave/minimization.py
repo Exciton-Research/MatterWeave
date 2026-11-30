@@ -65,7 +65,7 @@ def _tangent(state,forces,constraints):
 def _directions(state,result,settings,constraints=None):
     if state.semiaxes is None:
         return _tangent(state,result.forces,constraints)
-    return result.forces+tuple(tuple(t/settings.rotation_scale for t in row) for row in result.torques)
+    return _tangent(state,result.forces,constraints)+tuple(tuple(t/settings.rotation_scale for t in row) for row in result.torques)
 
 
 def _measure(state, potentials,settings,constraints=None):
@@ -88,8 +88,6 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
         from .constraints import Rattle
         if not isinstance(constraints,Rattle):
             raise ValueError('constrained minimization requires a Rattle distance topology')
-        if state.radii is not None or state.semiaxes is not None:
-            raise ValueError('constrained minimization currently requires point particles')
         positions,_ = constraints.positions(state.positions,state.positions,((0.,)*3,)*len(state.ids),
             (1.,)*len(state.ids),state.cell,1.,state.ids)
         state = replace(state,positions=positions,removed_dof=len(constraints.bonds))
@@ -129,7 +127,8 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
             if not all(isfinite(x) for row in direction for x in row):
                 direction = unit
         if constraints is not None:
-            direction = _tangent(state,direction,constraints)
+            count = len(state.ids)
+            direction = _tangent(state,direction[:count],constraints)+direction[count:]
         slope = _dot(unit, direction)
         if slope <= 0:
             direction, slope = unit, 1.
@@ -165,7 +164,7 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
                 if constraints is not None:
                     positions,_ = constraints.positions(state.positions,positions,((0.,)*3,)*count,
                         (1.,)*count,state.cell,1.,state.ids)
-                    if positions == state.positions:
+                    if positions == state.positions and quaternions == state.quaternions:
                         break
                     if max(abs(a-b) for row,old in zip(positions,state.positions) for a,b in zip(row,old)) > settings.dmax:
                         distance *= .5

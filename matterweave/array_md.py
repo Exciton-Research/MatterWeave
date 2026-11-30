@@ -404,9 +404,9 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     if isinstance(npt,AxisNPT) and isinstance(box,Cell):
         box = Cell(tuple(map(float,box.lengths)),tuple(map(float,box.tilts)),box.periodic)
     if semiaxes is not None or quaternions is not None or angular_momenta is not None:
-        if (any(p is not None for p in (radii,angular_velocities,integrator,constraints))
+        if (any(p is not None for p in (radii,angular_velocities,integrator))
                 or extra_potentials or contact_history):
-            raise ValueError('ellipsoid dynamics requires native potentials without RATTLE')
+            raise ValueError('ellipsoid dynamics requires native potentials and its ordinary integrator')
         from .array_aspheres import ellipsoid_frames
         yield from ellipsoid_frames(positions,velocities,box,masses=masses,types=types,model=model,
             dt=dt,steps=steps,workers=workers,bonds=bonds,angles=angles,dihedrals=dihedrals,
@@ -414,11 +414,11 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             quaternions=quaternions,angular_momenta=angular_momenta,pressure=pressure,
             restart_forces=_restart_forces,restart_torques=_restart_torques,
             restart_virial=_restart_virial,restart_energy=_restart_energy,nvt=nvt,npt=npt,npt_rates=_npt_rates,
-            chain_state=_chain_state,restart_virial_lower=_restart_virial_lower,thermostat=thermostat)
+            chain_state=_chain_state,restart_virial_lower=_restart_virial_lower,thermostat=thermostat,constraints=constraints)
         return
     if radii is not None or angular_velocities is not None:
-        if any(p is not None for p in (integrator,constraints)) or extra_potentials:
-            raise ValueError('sphere array dynamics requires native potentials without RATTLE')
+        if integrator is not None or extra_potentials:
+            raise ValueError('sphere array dynamics requires native potentials and its ordinary integrator')
         from .array_spheres import sphere_frames
         yield from sphere_frames(positions,velocities,box,masses=masses,types=types,model=model,
             dt=dt,steps=steps,workers=workers,bonds=bonds,angles=angles,dihedrals=dihedrals,
@@ -426,7 +426,7 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             angular_velocities=angular_velocities,pressure=pressure,restart_forces=_restart_forces,
             restart_torques=_restart_torques,restart_virial=_restart_virial,restart_energy=_restart_energy,
             contact_history=contact_history,nvt=nvt,thermostat=thermostat,chain_state=_chain_state,
-            npt=npt,npt_rates=_npt_rates,restart_virial_lower=_restart_virial_lower)
+            npt=npt,npt_rates=_npt_rates,restart_virial_lower=_restart_virial_lower,constraints=constraints)
         return
     if contact_history or any(v is not None for v in (_restart_torques,_restart_virial,_restart_energy)):
         raise ValueError('saved sphere integration values require sphere radii')

@@ -276,9 +276,18 @@ def _validate_frame(frame):
         charges = np.asarray(frame.charges)
         if charges.shape != (n,) or charges.dtype.kind not in 'fiu' or not np.isfinite(charges).all():
             raise ValueError('checkpoint charges must be finite with one entry per particle')
+    constraint_count = 0
+    if frame.settings.constraints is not None:
+        from .constraints import Rattle
+        if not isinstance(frame.settings.constraints,Rattle) or frame.settings.npt is not None:
+            raise ValueError('constraint checkpoints require Rattle and a fixed cell')
+        frame.settings.constraints.rows(range(n))
+        constraint_count = len(frame.settings.constraints.bonds)
+        if frame.removed_dof != constraint_count:
+            raise ValueError('checkpoint removed degrees of freedom do not match its constraints')
     if frame.radii is not None:
-        if any(v is not None for v in (frame.settings.constraints,frame.settings.integrator_name)):
-            raise ValueError('sphere checkpoints require native dynamics without RATTLE')
+        if frame.settings.integrator_name is not None:
+            raise ValueError('sphere checkpoints require native dynamics')
         if frame.settings.npt is not None:
             from .core import State
             from .finite_npt import _FiniteParticleNPT
@@ -294,7 +303,7 @@ def _validate_frame(frame):
             from .nhchains import _NVTIntegrator
             if frame.settings.thermostat is not None or frame.chain_state is None:
                 raise ValueError('sphere NVT checkpoint requires exclusive NVT and its thermostat state')
-            _NVTIntegrator(frame.settings.nvt,n,frame.settings.dt,frame.chain_state,frame.step,dof=6*n)
+            _NVTIntegrator(frame.settings.nvt,n,frame.settings.dt,frame.chain_state,frame.step,dof=6*n-constraint_count)
         elif frame.chain_state is not None and frame.settings.npt is None:
             raise ValueError('sphere thermostat chain state requires NVT')
         if frame.settings.thermostat is not None and (not isinstance(frame.settings.thermostat,Langevin)
@@ -322,9 +331,8 @@ def _validate_frame(frame):
     if frame.semiaxes is not None:
         from .core import State
         if (frame.radii is not None or frame.contact_history or any(v is not None for v in
-                (frame.settings.constraints,
-                 frame.settings.integrator_name))):
-            raise ValueError('ellipsoid checkpoints require native dynamics without RATTLE')
+                (frame.settings.integrator_name,))):
+            raise ValueError('ellipsoid checkpoints require native dynamics')
         if frame.settings.thermostat is not None and (not isinstance(frame.settings.thermostat,Langevin)
                 or frame.settings.nvt is not None or frame.settings.npt is not None or frame.chain_state is not None):
             raise ValueError('ellipsoid Langevin checkpoints require exclusive thermostat control')
@@ -343,7 +351,7 @@ def _validate_frame(frame):
             if frame.chain_state is None:
                 raise ValueError('ellipsoid NVT checkpoint requires its thermostat state')
             from .core import _rotational_dof
-            _NVTIntegrator(frame.settings.nvt,n,frame.settings.dt,frame.chain_state,frame.step,dof=3*n+_rotational_dof(frame))
+            _NVTIntegrator(frame.settings.nvt,n,frame.settings.dt,frame.chain_state,frame.step,dof=3*n+_rotational_dof(frame)-constraint_count)
         for name,width in (('semiaxes',3),('quaternions',4),('angular_momenta',3),('torques',3)):
             values = np.asarray(getattr(frame,name))
             if values.shape != (n,width) or values.dtype.kind not in 'fiu' or not np.isfinite(values).all():
