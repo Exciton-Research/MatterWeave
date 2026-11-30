@@ -1,0 +1,2355 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "comparisons": [
+    {
+      "case": "triclinic-synthetic-0",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 4.686400363097549e-17,
+      "max_energy": 3.066259269060567e-19,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.904130065427667e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-1",
+      "style": "tersoff",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 2.2412627309620348e-15,
+      "max_energy": 8.881784197001252e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 8.326672684688674e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-2",
+      "style": "tersoff/zbl",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 8.770761894538737e-15,
+      "max_energy": 1.1102230246251565e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 4.371503159461554e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-3",
+      "style": "tersoff/mod/c",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 6.106226635438361e-15,
+      "max_energy": 7.771561172376096e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 6.800116025829084e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-4",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 4.684558066437271e-17,
+      "max_energy": 3.066259269060567e-19,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.8973538018496328e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-5",
+      "style": "tersoff",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 6.522560269672795e-16,
+      "max_energy": 2.498001805406602e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.168404344971009e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-6",
+      "style": "tersoff/zbl",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 5.0411064211886014e-15,
+      "max_energy": 3.0531133177191805e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.612561638721701e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-7",
+      "style": "tersoff/mod/c",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 6.106226635438361e-15,
+      "max_energy": 7.771561172376096e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 6.800116025829084e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-8",
+      "style": "tersoff shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 3.3861802251067274e-15,
+      "max_energy": 6.661338147750939e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.1102230246251565e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-9",
+      "style": "tersoff shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 2.518818487118324e-15,
+      "max_energy": 8.881784197001252e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.3877787807814457e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-10",
+      "style": "tersoff/zbl shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.0158540675320182e-14,
+      "max_energy": 1.1102230246251565e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.2959746043559335e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-11",
+      "style": "tersoff/zbl shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 7.605027718682322e-15,
+      "max_energy": 4.440892098500626e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 5.689893001203927e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-12",
+      "style": "tersoff/mod/c shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 4.6629367034256575e-15,
+      "max_energy": 1.5543122344752192e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 9.992007221626409e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-13",
+      "style": "tersoff/mod/c shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 3.9968028886505635e-15,
+      "max_energy": 8.881784197001252e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.7755575615628914e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-14",
+      "style": "tersoff shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 6.245004513516506e-16,
+      "max_energy": 2.7755575615628914e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.553296116203363e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-15",
+      "style": "tersoff shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 4.579669976578771e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.688821387764051e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-16",
+      "style": "tersoff/zbl shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 8.673617379884035e-15,
+      "max_energy": 3.608224830031759e-16,
+      "max_kinetic": 6.505213034913027e-19,
+      "max_pressure": 2.4519232130759683e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-17",
+      "style": "tersoff/zbl shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 4.605690828718423e-15,
+      "max_energy": 1.942890293094024e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.5916087892087205e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-18",
+      "style": "tersoff/mod/c shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 4.6629367034256575e-15,
+      "max_energy": 1.5543122344752192e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 9.992007221626409e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "triclinic-synthetic-19",
+      "style": "tersoff/mod/c shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 2.220446049250313e-16,
+      "max_velocity": 0.0,
+      "max_force": 3.9968028886505635e-15,
+      "max_energy": 8.881784197001252e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.7755575615628914e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-0",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.5418859543841245e-17,
+      "max_energy": 4.480804290975249e-19,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.761327408049019e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-1",
+      "style": "tersoff",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 2.040034807748725e-15,
+      "max_energy": 1.1102230246251565e-15,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 9.71445146547012e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-2",
+      "style": "tersoff/zbl",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 8.659739592076221e-15,
+      "max_energy": 8.881784197001252e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 4.371503159461554e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-3",
+      "style": "tersoff/mod/c",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 3.774758283725532e-15,
+      "max_energy": 3.3306690738754696e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.185751579730777e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-4",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.5335532677655103e-17,
+      "max_energy": 4.489274620447792e-19,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.761327408049019e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-5",
+      "style": "tersoff",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.7816971776294395e-16,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.6479873021779667e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-6",
+      "style": "tersoff/zbl",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 4.9439619065339e-15,
+      "max_energy": 2.220446049250313e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.5778671692021646e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-7",
+      "style": "tersoff/mod/c",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 3.774758283725532e-15,
+      "max_energy": 3.3306690738754696e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.185751579730777e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-8",
+      "style": "tersoff shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 1.5543122344752192e-15,
+      "max_energy": 6.661338147750939e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.249000902703301e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-9",
+      "style": "tersoff shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 1.734723475976807e-18,
+      "max_force": 3.698430450782553e-15,
+      "max_energy": 1.6653345369377348e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.1102230246251565e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-10",
+      "style": "tersoff/zbl shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.021405182655144e-14,
+      "max_energy": 1.1102230246251565e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.642919299551295e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-11",
+      "style": "tersoff/zbl shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 7.882583474838611e-15,
+      "max_energy": 4.440892098500626e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 4.163336342344337e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-12",
+      "style": "tersoff/mod/c shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 6.5503158452884236e-15,
+      "max_energy": 6.661338147750939e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 3.885780586188048e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-13",
+      "style": "tersoff/mod/c shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 3.774758283725532e-15,
+      "max_energy": 6.106226635438361e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.0816681711721685e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-14",
+      "style": "tersoff shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 7.216449660063518e-16,
+      "max_energy": 3.885780586188048e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.810970636286548e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-15",
+      "style": "tersoff shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.484260185400046e-16,
+      "max_energy": 2.220446049250313e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.361026734705064e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-16",
+      "style": "tersoff/zbl shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 8.784639682346551e-15,
+      "max_energy": 1.6653345369377348e-16,
+      "max_kinetic": 6.505213034913027e-19,
+      "max_pressure": 2.5473330042546927e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-17",
+      "style": "tersoff/zbl shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 4.5944151261245736e-15,
+      "max_energy": 1.942890293094024e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.6523241108679088e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-18",
+      "style": "tersoff/mod/c shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 6.5503158452884236e-15,
+      "max_energy": 6.661338147750939e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 3.885780586188048e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "slab-synthetic-19",
+      "style": "tersoff/mod/c shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 3.774758283725532e-15,
+      "max_energy": 6.106226635438361e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.0816681711721685e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-0",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 2.5045070184415152e-17,
+      "max_energy": 2.956144985917508e-19,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.8092623753351855e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-1",
+      "style": "tersoff",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 1.519617764955683e-15,
+      "max_energy": 6.661338147750939e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 9.71445146547012e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-2",
+      "style": "tersoff/zbl",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 7.098488463697095e-15,
+      "max_energy": 4.440892098500626e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 4.3368086899420177e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-3",
+      "style": "tersoff/mod/c",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 3.802263137588774e-16,
+      "max_energy": 3.0531133177191805e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.5847379792054426e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-4",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 2.4936649967166602e-17,
+      "max_energy": 2.964615315390051e-19,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 1.8092623753351855e-18,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-5",
+      "style": "tersoff",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.872770160118222e-16,
+      "max_energy": 2.7755575615628914e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.3877787807814457e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-6",
+      "style": "tersoff/zbl",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 1.734723475976807e-18,
+      "max_force": 5.023759186428833e-15,
+      "max_energy": 8.326672684688674e-17,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.625572064791527e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-7",
+      "style": "tersoff/mod/c",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 3.802263137588774e-16,
+      "max_energy": 3.0531133177191805e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.5847379792054426e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-8",
+      "style": "tersoff shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 1.8041124150158794e-15,
+      "max_energy": 8.881784197001252e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.249000902703301e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-9",
+      "style": "tersoff shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 1.734723475976807e-18,
+      "max_force": 3.923944502659538e-15,
+      "max_energy": 1.6653345369377348e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.1102230246251565e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-10",
+      "style": "tersoff/zbl shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 8.165343401422831e-15,
+      "max_energy": 8.881784197001252e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.5388358909926865e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-11",
+      "style": "tersoff/zbl shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 6.3178628995075314e-15,
+      "max_energy": 4.440892098500626e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.498001805406602e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-12",
+      "style": "tersoff/mod/c shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 7.771561172376096e-16,
+      "max_energy": 9.159339953157541e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 3.885780586188048e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-13",
+      "style": "tersoff/mod/c shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.388850394221322e-16,
+      "max_energy": 3.0531133177191805e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.7755575615628914e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-14",
+      "style": "tersoff shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 5.646524914304507e-16,
+      "max_energy": 4.440892098500626e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.4882439858542327e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-15",
+      "style": "tersoff shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.718447854656915e-16,
+      "max_energy": 4.996003610813204e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 3.469446951953614e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-16",
+      "style": "tersoff/zbl shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 7.56035858917592e-15,
+      "max_energy": 3.885780586188048e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.338624086051233e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-17",
+      "style": "tersoff/zbl shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 3.989430313877662e-15,
+      "max_energy": 1.1102230246251565e-16,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 1.8735013540549517e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-18",
+      "style": "tersoff/mod/c shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 7.771561172376096e-16,
+      "max_energy": 9.159339953157541e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 3.885780586188048e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "wire-synthetic-19",
+      "style": "tersoff/mod/c shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 2,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.388850394221322e-16,
+      "max_energy": 3.0531133177191805e-16,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 2.7755575615628914e-17,
+      "max_cell": 0.0
+    },
+    {
+      "case": "one-atom-0-nve",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 1,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 6.158268339717665e-17,
+      "max_energy": 1.3877787807814457e-16,
+      "max_kinetic": 1.0842021724855044e-19,
+      "max_pressure": 1.942890293094024e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "one-atom-0-nvt",
+      "style": "sw",
+      "bath": "nvt",
+      "particles": 1,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 6.158268339717665e-17,
+      "max_energy": 1.3877787807814457e-16,
+      "max_kinetic": 1.0842021724855044e-19,
+      "max_pressure": 1.942890293094024e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "one-atom-0-npt",
+      "style": "sw",
+      "bath": "npt",
+      "particles": 1,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 1.6653345369377348e-16,
+      "max_velocity": 2.42861286636753e-17,
+      "max_force": 1.1102230246251565e-16,
+      "max_energy": 8.326672684688674e-17,
+      "max_kinetic": 7.589415207398531e-19,
+      "max_pressure": 2.220446049250313e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "one-atom-1-nve",
+      "style": "tersoff",
+      "bath": "nve",
+      "particles": 1,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 1.1934897514720433e-15,
+      "max_energy": 4.579669976578771e-16,
+      "max_kinetic": 1.0842021724855044e-19,
+      "max_pressure": 4.440892098500626e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "one-atom-1-nvt",
+      "style": "tersoff",
+      "bath": "nvt",
+      "particles": 1,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 1.2732870313669764e-15,
+      "max_energy": 4.579669976578771e-16,
+      "max_kinetic": 1.0842021724855044e-19,
+      "max_pressure": 4.996003610813204e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "one-atom-1-npt",
+      "style": "tersoff",
+      "bath": "npt",
+      "particles": 1,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 1.1102230246251565e-16,
+      "max_velocity": 1.734723475976807e-17,
+      "max_force": 5.204170427930421e-16,
+      "max_energy": 3.885780586188048e-16,
+      "max_kinetic": 5.421010862427522e-19,
+      "max_pressure": 6.661338147750939e-16,
+      "max_cell": 0.0
+    },
+    {
+      "case": "Si.sw-base",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 5.204170427930421e-18,
+      "max_force": 9.769962616701378e-15,
+      "max_energy": 7.105427357601002e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.8449465006019636e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "GaN.sw-base",
+      "style": "sw",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 3.469446951953614e-18,
+      "max_force": 3.9968028886505635e-15,
+      "max_energy": 2.6645352591003757e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 6.938893903907228e-17,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "SiC.tersoff-base",
+      "style": "tersoff",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.3877787807814457e-17,
+      "max_force": 4.973799150320701e-14,
+      "max_energy": 1.1546319456101628e-14,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 8.326672684688674e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "SiC.tersoff-shift-minus",
+      "style": "tersoff shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 6.128431095930864e-14,
+      "max_energy": 7.105427357601002e-15,
+      "max_kinetic": 8.673617379884035e-19,
+      "max_pressure": 9.298117831235686e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "SiC.tersoff-shift-plus",
+      "style": "tersoff shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.734723475976807e-17,
+      "max_force": 6.394884621840902e-14,
+      "max_energy": 1.554312234475219e-14,
+      "max_kinetic": 1.3010426069826053e-18,
+      "max_pressure": 1.0547118733938987e-15,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "SiC.tersoff.zbl-base",
+      "style": "tersoff/zbl",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.734723475976807e-17,
+      "max_force": 4.440892098500626e-14,
+      "max_energy": 1.021405182655144e-14,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 8.326672684688674e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "SiC.tersoff.zbl-shift-minus",
+      "style": "tersoff/zbl shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.9081958235744878e-17,
+      "max_force": 7.105427357601002e-14,
+      "max_energy": 5.329070518200751e-15,
+      "max_kinetic": 8.673617379884035e-19,
+      "max_pressure": 1.061650767297806e-15,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "SiC.tersoff.zbl-shift-plus",
+      "style": "tersoff/zbl shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.3877787807814457e-17,
+      "max_force": 5.773159728050814e-14,
+      "max_energy": 1.0658141036401503e-14,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 8.326672684688674e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "Si.tersoff.mod-base",
+      "style": "tersoff/mod",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 2.6201263381153694e-14,
+      "max_energy": 8.881784197001252e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 6.661338147750939e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "Si.tersoff.mod-shift-minus",
+      "style": "tersoff/mod shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.0408340855860843e-17,
+      "max_force": 1.6431300764452317e-14,
+      "max_energy": 6.217248937900877e-15,
+      "max_kinetic": 2.168404344971009e-19,
+      "max_pressure": 5.100087019371813e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "Si.tersoff.mod-shift-plus",
+      "style": "tersoff/mod shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.9081958235744878e-17,
+      "max_force": 3.275157922644212e-14,
+      "max_energy": 4.440892098500626e-15,
+      "max_kinetic": 8.673617379884035e-19,
+      "max_pressure": 6.938893903907228e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "Si.tersoff.modc-base",
+      "style": "tersoff/mod/c",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 2.7755575615628914e-17,
+      "max_force": 4.04121180963557e-14,
+      "max_energy": 4.440892098500626e-15,
+      "max_kinetic": 1.5178830414797062e-18,
+      "max_pressure": 8.534839501805891e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "Si.tersoff.modc-shift-minus",
+      "style": "tersoff/mod/c shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 2.168404344971009e-17,
+      "max_force": 5.950795411990839e-14,
+      "max_energy": 6.217248937900877e-15,
+      "max_kinetic": 8.673617379884035e-19,
+      "max_pressure": 1.1657341758564144e-15,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "Si.tersoff.modc-shift-plus",
+      "style": "tersoff/mod/c shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 6.938893903907228e-18,
+      "max_force": 1.3961054534661343e-14,
+      "max_energy": 6.217248937900877e-15,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 2.949029909160572e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "GaN.streitz+tersoff.mod-base",
+      "style": "tersoff/mod",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.3877787807814457e-17,
+      "max_force": 4.4297898682543746e-14,
+      "max_energy": 8.881784197001252e-15,
+      "max_kinetic": 1.734723475976807e-18,
+      "max_pressure": 1.1171619185290638e-15,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "GaN.streitz+tersoff.mod-shift-minus",
+      "style": "tersoff/mod shift -0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.3877787807814457e-17,
+      "max_force": 5.5067062021407764e-14,
+      "max_energy": 1.9095836023552692e-14,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 7.355227538141662e-16,
+      "max_cell": 8.881784197001252e-16
+    },
+    {
+      "case": "GaN.streitz+tersoff.mod-shift-plus",
+      "style": "tersoff/mod shift 0.10000000000000001",
+      "bath": "nve",
+      "particles": 4,
+      "frames": 9,
+      "exact_restart": true,
+      "max_position": 6.661338147750939e-16,
+      "max_velocity": 1.0408340855860843e-17,
+      "max_force": 3.3084646133829665e-14,
+      "max_energy": 1.2878587085651816e-14,
+      "max_kinetic": 4.336808689942018e-19,
+      "max_pressure": 5.828670879282072e-16,
+      "max_cell": 8.881784197001252e-16
+    }
+  ],
+  "analytic_cubic_stars": [
+    {
+      "model": "StillingerWeber",
+      "energy": -0.15715242584817307,
+      "virial": [
+        -0.34372633615940656,
+        -0.34372633615940656,
+        -0.34372633615940656,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_energy": -0.15715242584817302,
+      "reference_diagonal": -0.3437263361594067,
+      "max_error": 1.1102230246251565e-16,
+      "force_exact_zero": true
+    },
+    {
+      "model": "Tersoff",
+      "energy": -0.0969180961285001,
+      "virial": [
+        0.5221767745225777,
+        0.5221767745225778,
+        0.5221767745225777,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_energy": -0.09691809612850026,
+      "reference_diagonal": 0.5221767745225774,
+      "max_error": 4.440892098500626e-16,
+      "force_exact_zero": true
+    }
+  ],
+  "replica_checks": [
+    {
+      "model": 0,
+      "particles": 54,
+      "energy_error": 1.6347735882007997e-19,
+      "virial_error": 4.445228907190568e-17,
+      "force_error": 1.366196895146932e-16
+    },
+    {
+      "model": 1,
+      "particles": 54,
+      "energy_error": 3.3306690738754696e-16,
+      "virial_error": 4.440892098500626e-15,
+      "force_error": 3.0808688933348094e-15
+    },
+    {
+      "model": 2,
+      "particles": 54,
+      "energy_error": 2.220446049250313e-16,
+      "virial_error": 6.661338147750939e-15,
+      "force_error": 3.9968028886505635e-15
+    },
+    {
+      "model": 3,
+      "particles": 54,
+      "energy_error": 3.885780586188048e-16,
+      "virial_error": 1.787459069646502e-14,
+      "force_error": 2.165628787409446e-14
+    },
+    {
+      "model": 4,
+      "particles": 54,
+      "energy_error": 1.6601845766184287e-19,
+      "virial_error": 4.3151246464923076e-17,
+      "force_error": 1.366106282456013e-16
+    },
+    {
+      "model": 5,
+      "particles": 54,
+      "energy_error": 5.551115123125783e-17,
+      "virial_error": 6.522560269672795e-16,
+      "force_error": 9.922618282587337e-16
+    },
+    {
+      "model": 6,
+      "particles": 54,
+      "energy_error": 1.3877787807814457e-16,
+      "virial_error": 5.273559366969494e-16,
+      "force_error": 9.8879238130678e-16
+    },
+    {
+      "model": 7,
+      "particles": 54,
+      "energy_error": 3.885780586188048e-16,
+      "virial_error": 1.787459069646502e-14,
+      "force_error": 2.165628787409446e-14
+    },
+    {
+      "model": 8,
+      "particles": 54,
+      "energy_error": 1.1102230246251565e-15,
+      "virial_error": 2.220446049250313e-15,
+      "force_error": 7.78543896018391e-15
+    },
+    {
+      "model": 9,
+      "particles": 54,
+      "energy_error": 1.1102230246251565e-16,
+      "virial_error": 6.8833827526759706e-15,
+      "force_error": 5.35682609381638e-15
+    },
+    {
+      "model": 10,
+      "particles": 54,
+      "energy_error": 8.881784197001252e-16,
+      "virial_error": 1.3100631690576847e-14,
+      "force_error": 1.2434497875801753e-14
+    },
+    {
+      "model": 11,
+      "particles": 54,
+      "energy_error": 6.661338147750939e-16,
+      "virial_error": 1.0658141036401503e-14,
+      "force_error": 1.2129186544029835e-14
+    },
+    {
+      "model": 12,
+      "particles": 54,
+      "energy_error": 9.992007221626409e-16,
+      "virial_error": 1.1191048088221578e-13,
+      "force_error": 4.4297898682543746e-14
+    },
+    {
+      "model": 13,
+      "particles": 54,
+      "energy_error": 6.661338147750939e-16,
+      "virial_error": 1.509903313490213e-14,
+      "force_error": 1.0880185641326534e-14
+    },
+    {
+      "model": 14,
+      "particles": 54,
+      "energy_error": 5.551115123125783e-17,
+      "virial_error": 4.527628272299467e-16,
+      "force_error": 6.765421556309548e-16
+    },
+    {
+      "model": 15,
+      "particles": 54,
+      "energy_error": 2.220446049250313e-16,
+      "virial_error": 2.7582103268031233e-16,
+      "force_error": 5.842765507524383e-16
+    },
+    {
+      "model": 16,
+      "particles": 54,
+      "energy_error": 2.7755575615628914e-17,
+      "virial_error": 5.134781488891349e-16,
+      "force_error": 7.216449660063518e-16
+    },
+    {
+      "model": 17,
+      "particles": 54,
+      "energy_error": 5.551115123125783e-17,
+      "virial_error": 8.604228440844963e-16,
+      "force_error": 5.102255423716784e-16
+    },
+    {
+      "model": 18,
+      "particles": 54,
+      "energy_error": 9.992007221626409e-16,
+      "virial_error": 1.1191048088221578e-13,
+      "force_error": 4.4297898682543746e-14
+    },
+    {
+      "model": 19,
+      "particles": 54,
+      "energy_error": 6.661338147750939e-16,
+      "virial_error": 1.509903313490213e-14,
+      "force_error": 1.0880185641326534e-14
+    }
+  ],
+  "energy_refinements": [
+    {
+      "model": 0,
+      "dt": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.04,
+      "energy_drifts": [
+        2.7043060499276628e-11,
+        6.760786808862607e-12,
+        1.6901991958806484e-12
+      ],
+      "refinement_ratios": [
+        3.9999871706982852,
+        3.999994098529918
+      ]
+    },
+    {
+      "model": 1,
+      "dt": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.04,
+      "energy_drifts": [
+        6.833611021495045e-08,
+        1.7084286541013682e-08,
+        4.271086817553282e-09
+      ],
+      "refinement_ratios": [
+        3.999939362460247,
+        3.999985781324042
+      ]
+    },
+    {
+      "model": 2,
+      "dt": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.04,
+      "energy_drifts": [
+        3.868420783703641e-08,
+        9.670150236118502e-09,
+        2.4174806600996135e-09
+      ],
+      "refinement_ratios": [
+        4.0003729924018065,
+        4.000094145828674
+      ]
+    },
+    {
+      "model": 3,
+      "dt": [
+        0.004,
+        0.002,
+        0.001
+      ],
+      "duration": 0.04,
+      "energy_drifts": [
+        3.9395905815364785e-08,
+        9.849385362858953e-09,
+        2.4623726946337854e-09
+      ],
+      "refinement_ratios": [
+        3.9998339352141508,
+        3.999957189390372
+      ]
+    }
+  ],
+  "ensemble_continuations": [
+    {
+      "model": 0,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 0,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 1,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 2,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 3,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 4,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 5,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 6,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 7,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 8,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "point",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "point",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "point",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "point",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "sphere",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "sphere",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "sphere",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "sphere",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "body",
+      "bath": "nve",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "body",
+      "bath": "nvt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "body",
+      "bath": "npt",
+      "frames": 9,
+      "exact_restart": true
+    },
+    {
+      "model": 9,
+      "kind": "body",
+      "bath": "langevin",
+      "frames": 9,
+      "exact_restart": true
+    }
+  ],
+  "legacy_exact_controls": 20,
+  "potential_sha256": {
+    "Si.sw": "c6d3a7d26db28ee8e3feaf2f8059607de9a4accb45d9719fcabe59488ecf1cad",
+    "GaN.sw": "06ca569a1e74db865af87c5620614057bfe0bd65a16d80ede3f5bcf0c2c28b13",
+    "SiC.tersoff": "157a155a3fc263d43b30dbdf4ccc28f0d633ce7112c68de42fc09b5ad070ce64",
+    "SiC.tersoff.zbl": "76e39de737ec43ca1d2846bc8f068b82fe13f73d6e79655921b7072529144bc9",
+    "Si.tersoff.mod": "529288c9b422c16ea4521aee40153c1e055c5c57fed83e430669a62bacec73d9",
+    "Si.tersoff.modc": "ceb76294acb819e0cf02befa7195ebfda63f03f520a2a2df5366f5dd7aba59b8",
+    "GaN.streitz+tersoff.mod": "0605b419a20e59fef4d7bedd6f8027a5b6c9c03bb58305e4447aab35f90eeb3f"
+  },
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial MANYBODY",
+  "conventions": "Complete primary-center SW/Tersoff image stars. Distinct images retain separate angular identities, including different images of the same atom. Forces share physical owners and self-image edges retain cell work with exact zero translation force. SW pair energy uses half each directed edge; angular stars and directed Tersoff environments are primary-center terms. Source controls use metal units with explicit native mass/temperature/pressure conversions, full 3N temperature and selected-axis MTK-off pressure. Synthetic coefficients are explicit; published material files are unchanged and hashed. GaN MOD is the short-range component only. No molecular graph exclusions are implied. NULL species are absent from every star. Ordinary nearest-image controls retain exact pre-change energies, forces and cell work. Additional charge/reactive image families are outside this wrapper."
+}
