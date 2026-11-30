@@ -5,6 +5,7 @@ from math import fsum,isfinite,sqrt
 
 from .core import particle_type
 from .dipoles import _dot
+from .dipoles import DipoleCut
 from .induced_dipoles import InducedDipoles,_state
 from .interactions import _number
 from .neighbors import neighbor_pairs
@@ -19,6 +20,9 @@ def _charge_potential(state,polarization):
     if type(model) is PeriodicImages:
         view = _ImageState(state,model.max_images,model.image_special_bonds)
         model = model.pair
+    if type(model) is not DipoleCut:
+        potential = polarization._longrange_cache[1].potentials(state.charges,moments)
+        return [phi-_dot(x,polarization.field) for phi,x in zip(potential,state.positions)]
     potential = [-_dot(x,polarization.field) for x in state.positions]
     for i,j,delta,squared in neighbor_pairs(view,model.cutoff):
         weight = _pair_weight(view,model.special_bonds,i,j,delta,coul=True)

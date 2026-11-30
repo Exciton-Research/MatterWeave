@@ -6,6 +6,10 @@ from typing import NamedTuple
 
 from .core import Cell,State,particle_type
 from .dipoles import DipoleCut,DipoleField,_dot
+from .dipole_ewald import DipoleEwald
+from .dipole_mesh import DipolePPPM
+from .dipole_response import DipoleResponse
+from .electrostatics import _ewald_geometry,_ewald_state
 from .interactions import _number
 from .neighbors import neighbor_pairs
 from .periodic_images import PeriodicImages,_ImageState
@@ -48,13 +52,16 @@ class InducedDipoles(_VirialPotential):
     tolerance: float = 1e-11
     _cache: object = dataclass_field(default=None,init=False,repr=False,compare=False)
     _factor_cache: object = dataclass_field(default=None,init=False,repr=False,compare=False)
+    _longrange_cache: object = dataclass_field(default=None,init=False,repr=False,compare=False)
     uses_charges = True
     equilibrates_dipoles = True
 
     def __post_init__(self):
         model = self.electrostatics.pair if type(self.electrostatics) is PeriodicImages else self.electrostatics
-        if type(model) is not DipoleCut:
-            raise ValueError('induced dipoles require DipoleCut or its periodic-image wrapper')
+        if type(model) not in (DipoleCut,DipoleEwald,DipolePPPM):
+            raise ValueError('induced dipoles require a supported dipolar electrostatic model')
+        if type(model) is DipolePPPM and model.differentiation != 'analytic':
+            raise ValueError('induced dipoles require analytic mesh differentiation')
         rows,seen = [],set()
         for row in self.polarizabilities:
             row = tuple(row)
@@ -118,6 +125,8 @@ class InducedDipoles(_VirialPotential):
                 model.image_special_bonds._validate_state(state)
             view = _ImageState(state,model.max_images,model.image_special_bonds)
             model = model.pair
+        if type(model) is not DipoleCut:
+            _ewald_state(_ewald_geometry(view,model.slab_factor),model.neutralizing_background)
         permanent = model.space_dipoles(state)
         lookup = {row[0]:row[1:] for row in self.polarizabilities}
         try:
@@ -138,7 +147,8 @@ class InducedDipoles(_VirialPotential):
         electric = [list(self.field) for _ in state.ids]
         if model.special_bonds is not None:
             model.special_bonds._validate_ids(state.ids)
-        for i,j,delta,squared in neighbor_pairs(view,model.cutoff):
+        pairs = neighbor_pairs(view,model.cutoff) if type(model) is DipoleCut else ()
+        for i,j,delta,squared in pairs:
             weight = _pair_weight(view,model.special_bonds,i,j,delta,coul=True)
             if weight == 0:
                 continue
@@ -164,6 +174,24 @@ class InducedDipoles(_VirialPotential):
                     coupling = -fsum(left[a]*tensor[a][b]*right[b] for a in range(3) for b in range(3))
                     matrix[first][second] += coupling
                     matrix[second][first] += coupling
+        if type(model) is not DipoleCut:
+            geometry = (state.ids,state.types,state.positions,state.cell,state.quaternions)
+            if self._longrange_cache is None or self._longrange_cache[0] != geometry:
+                response = DipoleResponse(state,self.electrostatics)
+                for col,(j,_,_,axis) in enumerate(variables):
+                    moments = [(0.,)*3 for _ in state.ids]
+                    moments[j] = axis
+                    induced_field = response.fields((0.,)*len(state.ids),moments)
+                    for row,(i,_,_,direction) in enumerate(variables):
+                        matrix[row][col] -= _dot(direction,induced_field[i])
+                for i in range(count):
+                    for j in range(i):
+                        matrix[i][j] = matrix[j][i] = .5*(matrix[i][j]+matrix[j][i])
+                object.__setattr__(self,'_longrange_cache',(geometry,response,matrix))
+            else:
+                _,response,matrix = self._longrange_cache
+            electric = [tuple(a+b for a,b in zip(self.field,row))
+                        for row in response.fields(state.charges,permanent)]
         rhs = [_dot(axis,electric[i]) for i,_,_,axis in variables]
         # Factor the entire quadratic form even when the applied field is zero.
         # A zero-residual stationary point must not hide a polarization saddle.
