@@ -338,3 +338,6 @@ __all__ += ["DipoleMoment","dipole_moment"]
 
 from .kinetic_analysis import KineticAnalysis,kinetic_analysis
 __all__ += ["KineticAnalysis","kinetic_analysis"]
+
+from .velocity_bias import ramp_velocity_bias,deformation_velocity_bias
+__all__ += ["ramp_velocity_bias","deformation_velocity_bias"]
