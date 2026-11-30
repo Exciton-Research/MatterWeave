@@ -506,8 +506,8 @@ def _parse(data):
         if not isinstance(data["minimize"], dict):
             raise ValueError("minimize must be an object containing convergence and search settings")
         minimization = MinimizationSettings(**data["minimize"])
-        if any(getattr(p,'dynamics_only',False) for p in terms):
-            raise ValueError('this force model requires dynamics rather than minimization')
+        from .minimization import _validate_models
+        _validate_models(terms,data.get('constraints'))
     npt = None
     if "npt" in data:
         if not isinstance(data["npt"], dict) or cell is None or thermostat is not None:
@@ -538,7 +538,7 @@ def _parse(data):
         if state.radii is None and any(getattr(term,'requires_spheres',False) for term in terms):
             raise ValueError('velocity-dependent sphere models require sphere radii')
         if minimization is not None:
-            raise ValueError('velocity-dependent models require dynamics rather than minimization')
+            _validate_models(terms,constraints)
     return Run(state, tuple(terms), dt, steps, thermostat, minimization, npt, nvt, constraints=constraints)
 
 

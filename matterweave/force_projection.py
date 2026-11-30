@@ -59,9 +59,10 @@ class ForceProjection:
         except TypeError as exc:raise ValueError('force projection requires three direction components') from exc
         if len(direction)!=3:raise ValueError('force projection requires three direction components')
         for value in direction:_number(value,'projection direction')
-        if not any(direction):raise ValueError('force projection direction must be nonzero')
         if self.mode not in ('line','plane'):raise ValueError('force projection mode must be line or plane')
-        direction=tuple(map(float,direction));exact=tuple(map(Fraction,direction));limit=_positive_integer(self.max_atoms,'max_atoms');object.__setattr__(self,'direction',direction);object.__setattr__(self,'_direction',exact);object.__setattr__(self,'_squared',sum(v*v for v in exact));object.__setattr__(self,'max_atoms',limit);object.__setattr__(self,'max_operations',_positive_integer(self.max_operations,'max_operations'));object.__setattr__(self,'particles',_particles(self.particles,limit))
+        direction=tuple(map(float,direction))
+        if not any(direction):raise ValueError('force projection direction must be nonzero')
+        exact=tuple(map(Fraction,direction));limit=_positive_integer(self.max_atoms,'max_atoms');object.__setattr__(self,'direction',direction);object.__setattr__(self,'_direction',exact);object.__setattr__(self,'_squared',sum(v*v for v in exact));object.__setattr__(self,'max_atoms',limit);object.__setattr__(self,'max_operations',_positive_integer(self.max_operations,'max_operations'));object.__setattr__(self,'particles',_particles(self.particles,limit))
 
     def _arrays(self,state,forces):
         if len(state.ids)>self.max_atoms:raise ValueError('force projection particle count exceeds max_atoms')

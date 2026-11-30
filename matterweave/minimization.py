@@ -1,6 +1,7 @@
 """Fixed-cell nonlinear conjugate-gradient minimization of conservative energy."""
 
 from dataclasses import dataclass, replace
+from fractions import Fraction
 from math import cos,fsum,hypot,isfinite,sin,ulp
 from numbers import Real
 
@@ -20,7 +21,9 @@ class MinimizationSettings:
     def __post_init__(self):
         for name in ("ftol", "etol", "dmax", "amax", "rotation_scale"):
             value = getattr(self, name)
-            if isinstance(value, bool) or not isinstance(value, Real) or not isfinite(value) or value < 0:
+            try:valid=not isinstance(value,bool) and isinstance(value,Real) and isfinite(value) and value>=0
+            except (OverflowError,ValueError,TypeError):valid=False
+            if not valid:
                 raise ValueError(f"{name} must be a finite nonnegative number")
         if self.dmax == 0:
             raise ValueError("dmax must be positive")
@@ -76,6 +79,46 @@ def _measure(state, potentials,settings,constraints=None):
     return result, norm
 
 
+
+
+def _projected_measure(state,potentials,settings,projection):
+    # Preserve the unprojected reaction for a coordinate-rounding work bound.
+    # Prefix energy/forces are evaluated once, as in ordinary evaluation.
+    original=evaluate(state,potentials[:-1]);forces,torques=projection._modify_forces(state,original.forces,original.torques);result=replace(original,forces=tuple(forces),torques=torques);norm=_norm(_directions(state,result,settings))
+    if not isfinite(result.energy) or not isfinite(norm):raise ValueError('total energy or force norm exceeds finite range')
+    work=sum((abs(Fraction(float(a))-Fraction(float(b)))*Fraction(ulp(float(x))) for old,new,position in zip(original.forces,result.forces,state.positions) for a,b,x in zip(old,new,position)),Fraction(0))
+    try:uncertainty=float(4*work)
+    except OverflowError:uncertainty=float('inf')
+    return result,norm,uncertainty
+
+
+def _validate_models(potentials,constraints=None):
+    """Allow one final constant orthogonal projection of conservative forces."""
+    from .force_override import ForceOverride
+    from .average_force import AverageForce
+    from .force_projection import ForceProjection
+    candidates=[]
+    for index,model in enumerate(potentials):
+        eligible=type(model) is ForceProjection
+        if type(model) in (ForceOverride,AverageForce):
+            eligible=model.region is None and all(value is None or value==0. for value in model.force)
+        if eligible:candidates.append((index,model))
+    projection=None
+    if candidates:
+        if len(candidates)!=1 or candidates[0][0]!=len(potentials)-1 or sum(bool(getattr(p,'force_modifier',False)) for p in potentials)!=1:
+            raise ValueError('projected minimization requires one final static force modifier')
+        if constraints is not None:raise ValueError('projected minimization cannot combine with distance constraints')
+        projection=candidates[0][1]
+    ordinary=tuple(p for p in potentials if p is not projection)
+    if any(getattr(p,'dynamics_only',False) for p in ordinary):
+        raise ValueError('this force model requires dynamics rather than energy minimization')
+    if any(getattr(p,'reflects_particles',False) for p in ordinary):
+        raise ValueError('hard reflecting boundaries require dynamics rather than minimization')
+    if any(getattr(p,'velocity_dependent',False) for p in ordinary):
+        raise ValueError('velocity-dependent models require dynamics rather than energy minimization')
+    return projection
+
+
 def minimize(state: State, potentials, settings=MinimizationSettings(),*,constraints=None):
     """Relax coordinates at fixed cell, preserving velocities and the MD step.
 
@@ -84,6 +127,7 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
     """
     if not isinstance(settings, MinimizationSettings):
         raise ValueError("expected MinimizationSettings")
+    potentials=tuple(potentials);projection=_validate_models(potentials,constraints)
     if constraints is not None:
         from .constraints import Rattle
         if not isinstance(constraints,Rattle):
@@ -91,14 +135,12 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
         positions,_ = constraints.positions(state.positions,state.positions,((0.,)*3,)*len(state.ids),
             (1.,)*len(state.ids),state.cell,1.,state.ids)
         state = replace(state,positions=positions,removed_dof=len(constraints.bonds))
-    potentials = tuple(potentials)
-    if any(getattr(p,'dynamics_only',False) for p in potentials):
-        raise ValueError('this force model requires dynamics rather than energy minimization')
-    if any(getattr(p,'reflects_particles',False) for p in potentials):
-        raise ValueError('hard reflecting boundaries require dynamics rather than minimization')
-    if any(getattr(p,'velocity_dependent',False) for p in potentials):
-        raise ValueError('velocity-dependent models require dynamics rather than energy minimization')
-    current, norm = _measure(state, potentials,settings,constraints)
+    origin=state.positions
+    def measure(current):
+        if projection is not None:return _projected_measure(current,potentials,settings,projection)
+        result,norm=_measure(current,potentials,settings,constraints)
+        return result,norm,0.
+    current,norm,uncertainty=measure(state)
     if current.charges is not None:
         state = replace(state, charges=current.charges)
     iterations, evaluations = 0, 1
@@ -131,6 +173,12 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
         if constraints is not None:
             count = len(state.ids)
             direction = _tangent(state,direction[:count],constraints)+direction[count:]
+        if projection is not None:
+            count=len(state.ids)
+            try:translations,_=projection._modify_forces(state,direction[:count],None)
+            except (ValueError,OverflowError):
+                direction=unit;translations,_=projection._modify_forces(state,direction[:count],None)
+            direction=tuple(translations)+direction[count:]
         slope = _dot(unit, direction)
         if slope <= 0:
             direction, slope = unit, 1.
@@ -145,6 +193,8 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
 
         while evaluations < settings.maxeval:
             positions = _advance(state.positions,translations,distance)
+            if projection is not None:
+                displacement=tuple(tuple(x-before for x,before in zip(row,reference)) for row,reference in zip(positions,origin));displacement,_=projection._modify_forces(state,displacement,None);positions=_advance(origin,displacement,1.)
             quaternions = state.quaternions
             if state.semiaxes is not None:
                 from .rotation import multiply
@@ -172,17 +222,24 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
                         distance *= .5
                         continue
                 trial_state = replace(state,positions=positions,quaternions=quaternions)
-                trial, trial_norm = _measure(trial_state,potentials,settings,constraints)
+                trial,trial_norm,trial_uncertainty=measure(trial_state)
             except (ValueError, OverflowError, ZeroDivisionError):
                 # Shorten invalid trial moves, e.g. into a table's inner core.
                 distance *= .5
                 continue
             change = trial.energy - current.energy
             decrease = .4 * distance * slope * norm
-            # Near a minimum even the true energy decrease can round to zero.
-            tied = (change == 0 and decrease <= ulp(current.energy) and trial_norm < norm)
-            if (change < 0 and change <= -decrease) or tied:
-                break
+            # A frozen reaction can couple to rounded coordinates even when
+            # the true allowed-direction energy change is below resolution.
+            if projection is not None:
+                resolution=uncertainty+trial_uncertainty+4*(ulp(current.energy)+ulp(trial.energy))
+                resolved=change < 0 and change <= -decrease and abs(change)>resolution
+                uncertain=abs(change)<=resolution and decrease<=resolution and trial_norm<norm
+                accepted=resolved or uncertain
+            else:
+                tied = (change == 0 and decrease <= ulp(current.energy) and trial_norm < norm)
+                accepted=(change < 0 and change <= -decrease) or tied
+            if accepted:break
             distance *= .5
         else:
             reason = "evaluation limit"
@@ -193,7 +250,7 @@ def minimize(state: State, potentials, settings=MinimizationSettings(),*,constra
             break
         previous_unit, previous_norm = unit, norm
         average_energy = .5*abs(current.energy) + .5*abs(trial.energy)
-        state, current, norm = trial_state, trial, trial_norm
+        state,current,norm,uncertainty=trial_state,trial,trial_norm,trial_uncertainty
         if current.charges is not None:
             state = replace(state, charges=current.charges)
         iterations += 1

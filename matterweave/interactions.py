@@ -12,8 +12,9 @@ from .special_bonds import SpecialBonds,_pair_weight
 
 
 def _number(value, name, *, positive=False, nonnegative=False):
-    if (isinstance(value, bool) or not isinstance(value, Real) or not isfinite(value)
-            or (positive and value <= 0) or (nonnegative and value < 0)):
+    try:finite=not isinstance(value,bool) and isinstance(value,Real) and isfinite(value)
+    except (OverflowError,ValueError,TypeError):finite=False
+    if (not finite or (positive and value <= 0) or (nonnegative and value < 0)):
         raise ValueError(f'{name} must be finite' + (' and positive' if positive else
                          ' and nonnegative' if nonnegative else ''))
 
