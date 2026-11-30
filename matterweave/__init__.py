@@ -491,3 +491,5 @@ from .brownian_body import BrownianBodyIntegrator
 __all__ += ['BrownianBodyIntegrator']
 from .brownian_sphere import BrownianSphereIntegrator
 __all__ += ['BrownianSphereIntegrator']
+from .canonical_rescale import CanonicalVelocityRescale,CanonicalRescaleResponse
+__all__ += ['CanonicalVelocityRescale','CanonicalRescaleResponse']

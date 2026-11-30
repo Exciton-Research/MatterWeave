@@ -115,6 +115,7 @@ from .self_alignment import SelfAlignment
 from .temperature_rescale import TemperatureRescale
 from .heat_drive import HeatDrive
 from .berendsen import BerendsenTemperature
+from .canonical_rescale import CanonicalVelocityRescale
 from .particle_springs import ParticleSprings
 from .group_spring import GroupSpring
 from .attraction_field import AttractionField
@@ -274,6 +275,7 @@ STYLES = {'snap': SNAP,
     'temperature_rescale': TemperatureRescale,
     'heat_drive': HeatDrive,
     'berendsen_temperature': BerendsenTemperature,
+    'canonical_velocity_rescale': CanonicalVelocityRescale,
     'particle_springs': ParticleSprings,
     'group_spring': GroupSpring,
     'attraction_field': AttractionField,
@@ -349,7 +351,7 @@ def potential_spec(potential):
         if ((type(potential) is PolarizableQEq and f.name == 'polarization') or
                 (type(potential) is ReactivePolarization and f.name in ('reactive','polarization'))):
             value = potential_spec(value)
-        if type(potential) in (IntrinsicTorque,TorqueOverride,ForceOverride,AverageForce,MomentumControl,TemperatureRescale,HeatDrive,BerendsenTemperature,Recenter,SelfPropulsion,SelfAlignment) and f.name=='region' and value is not None:value=region_spec(value)
+        if type(potential) in (IntrinsicTorque,TorqueOverride,ForceOverride,AverageForce,MomentumControl,TemperatureRescale,HeatDrive,BerendsenTemperature,CanonicalVelocityRescale,Recenter,SelfPropulsion,SelfAlignment) and f.name=='region' and value is not None:value=region_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
                 value = region_spec(value)
