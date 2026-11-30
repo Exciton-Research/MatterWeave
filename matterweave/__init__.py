@@ -524,3 +524,6 @@ __all__ += ['CFGWriter','write_cfg']
 
 from .cfg_reader import CFGData,read_cfg
 __all__ += ['CFGData','read_cfg']
+
+from .yaml_writer import YAMLWriter,write_yaml
+__all__ += ['YAMLWriter','write_yaml']

@@ -207,6 +207,9 @@ def _write_run(args, run):
                             timestep = 0. if staged else getattr(getattr(state,'settings',None),'dt',args.dt)
                             dump = outputs.enter_context(DCDWriter(args.dump,dt=timestep,interval=args.dump_every or 1))
                             first_dump_step = state.step
+                        elif args.dump_format == 'yaml':
+                            from .yaml_writer import YAMLWriter
+                            dump=outputs.enter_context(YAMLWriter(args.dump,units='lj'))
                         elif args.dump_format == 'cfg':
                             from .cfg_writer import CFGWriter
                             dump=outputs.enter_context(CFGWriter(args.dump,type_elements=dump_labels))
@@ -248,7 +251,7 @@ def _write_run(args, run):
                         dump.write(state)
                     elif args.dump_format in ('xyz','pdb','gro','cfg'):
                         dump.write(state)
-                    elif args.dump_format == 'extxyz':
+                    elif args.dump_format in ('extxyz','yaml'):
                         dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
                     elif args.dump_format == 'binary':
                         dump.write(state,forces=forces,box=box)
@@ -286,8 +289,8 @@ def _write_run(args, run):
                 if args.stop_file and args.stop_file.exists():
                     break
             if last_step is not None:
-                if args.dump and args.dump_format in ('lammps','binary','extxyz','xyz','pdb','gro','cfg') and dumped_state is not state:
-                    if args.dump_format=='extxyz':dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
+                if args.dump and args.dump_format in ('lammps','binary','extxyz','xyz','pdb','gro','cfg','yaml') and dumped_state is not state:
+                    if args.dump_format in ('extxyz','yaml'):dump.write(state,forces=forces,box=box,potential_energy=potential,pressure=tensor)
                     elif args.dump_format=='binary':dump.write(state,forces=forces,box=box)
                     elif args.dump_format in ('xyz','pdb','gro','cfg'):dump.write(state)
                     else:write_dump_frame(dump, state, forces, box)
@@ -314,7 +317,7 @@ def main():
     parser.add_argument("--stop-file", metavar="FILE", type=Path,
                         help="stop after a completed frame when this file exists")
     parser.add_argument("--dump", metavar="FILE", type=Path, help="create a trajectory")
-    parser.add_argument("--dump-format", choices=('lammps','dcd','binary','extxyz','xyz','pdb','gro','cfg'), default='lammps', help="trajectory format (default lammps)")
+    parser.add_argument("--dump-format", choices=('lammps','dcd','binary','extxyz','xyz','pdb','gro','cfg','yaml'), default='lammps', help="trajectory format (default lammps)")
     parser.add_argument("--dump-elements", nargs="+", metavar="NAME", help="XYZ/extxyz/PDB/GRO/CFG names for types 1,2,...")
     parser.add_argument("--dump-every", type=int, metavar="N", help="trajectory interval (default 1)")
     parser.add_argument("--steps", type=int, help="steps to advance (overrides the input file)")
