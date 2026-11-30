@@ -114,7 +114,7 @@ def _resolve_system(data,directory):
                'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals','charmm_force_switch_dihedrals':'Dihedrals',
                'class2_bonds':'Bonds','class2_angles':'Angles','class2_dihedrals':'Dihedrals',
                'class2_impropers':'Impropers','cmap':'CMAP','class2_p6_angles':'Angles',
-               'class2xe_angles':'Angles','class2xe_dihedrals':'Dihedrals'}
+               'class2xe_angles':'Angles','class2xe_dihedrals':'Dihedrals','tip4p_charges':'Angles'}
     entries = ([dict(params,style=style) for style,params in potentials.items()]
                if isinstance(potentials,dict) else potentials)
     if not isinstance(entries,list):
@@ -158,7 +158,7 @@ def _resolve_system(data,directory):
             rows = imported.rows(kind,source.get('types') if isinstance(source,dict) else None)
             if not rows:
                 raise ValueError(f'system has no selected {kind}')
-            field = 'crossterms' if kind=='CMAP' else kind.lower()
+            field = 'waters' if style=='tip4p_charges' else 'crossterms' if kind=='CMAP' else kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
             angle_styles = {'cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
@@ -166,7 +166,7 @@ def _resolve_system(data,directory):
             improper_styles={'cvff_impropers':'cvff','umbrella_impropers':'umbrella','fourier_impropers':'fourier',
                 'distance_impropers':'distance','squared_distance_impropers':'sqdistharm'}
             typed = style.startswith(('typed_','class2_','class2xe_')) or style in ('charmm_dihedrals','charmm_force_switch_dihedrals','urey_bradley_angles','expanded_fene_bonds','cmap') or style in angle_styles or style in improper_styles
-            params[field] = rows if typed else tuple(row[:-1] for row in rows)
+            params[field] = tuple((row[1],row[0],row[2]) for row in rows) if style=='tip4p_charges' else rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
                     raise ValueError('LAMMPS coefficient conversion requires a typed potential without explicit coefficients')
@@ -260,7 +260,7 @@ def _parse(data):
     special = None
     pair_styles = {'lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
-    pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force'))
+    pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges'))
     if 'special_bonds' in data:
         if any(entry['style'] == 'periodic_images' and
                entry.get('pair',{}).get('style') not in ('ewald','pppm','dipole_ewald','dipole_pppm') for entry in entries):
@@ -299,14 +299,23 @@ def _parse(data):
                              'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'charge_method', 'summation', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'face', 'allow_periodic', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')
         if special is not None and name in pair_styles:
-            target = dict(params['pair']) if name == 'periodic_images' else params
+            nested = dict(params['electrostatics']) if name=='tip4p_charges' else None
+            if nested is not None and nested.get('style')=='electric_field':
+                terms.append(potential_from_spec(params))
+                validate_topology(terms[-1],n)
+                continue
+            image = name=='periodic_images' or (nested is not None and nested.get('style')=='periodic_images')
+            parent = nested if nested is not None else params
+            target = dict(parent['pair']) if image else parent
+            if nested is not None and image and target.get('style') not in ('ewald','pppm'):
+                raise ValueError('finite TIP4P image sums require image-resolved molecular exclusions')
             if target.get('special_bonds') is not None:
                 raise ValueError('choose top-level or per-interaction special_bonds')
             target['special_bonds'] = dict(bonds=special.bonds, lj=special.lj, coul=special.coul)
             if isinstance(special,DrudeSpecialBonds):
                 target['special_bonds']['pairs'] = special.pairs
-            if name == 'periodic_images':
-                params['pair'] = target
+            if image:parent['pair']=target
+            if nested is not None:params['electrostatics']=parent
         term = potential_from_spec(params)
         validate_topology(term, n)
         terms.append(term)

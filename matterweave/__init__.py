@@ -33,6 +33,7 @@ from .mdr import MDRContact
 from .cmap import CMAP
 from .class2_extended import Class2P6Angles,Class2XEAngles,Class2XEDihedrals
 from .charmm_force_switch import CharmmForceSwitch,CharmmForceSwitchDihedrals,CoulombShiftedForce
+from .charge_sites import ElectricField,TIP4PCharges
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -136,6 +137,7 @@ __all__ += ['MDRContact']
 __all__ += ['CMAP']
 __all__ += ['Class2P6Angles','Class2XEAngles','Class2XEDihedrals']
 __all__ += ['CharmmForceSwitch','CharmmForceSwitchDihedrals','CoulombShiftedForce']
+__all__ += ['ElectricField','TIP4PCharges']
 __all__ += ['MaterialContact','MaterialPlane']
 __all__ += ['JKRContact','JKRPlane']
 __all__ += ['LinearPlasticContact','LinearPlasticPlane','NonlinearPlasticContact','NonlinearPlasticPlane']

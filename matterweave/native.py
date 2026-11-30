@@ -39,6 +39,7 @@ from .mdr import MDRContact
 from .cmap import CMAP
 from .class2_extended import Class2P6Angles,Class2XEAngles,Class2XEDihedrals
 from .charmm_force_switch import CharmmForceSwitch,CharmmForceSwitchDihedrals,CoulombShiftedForce
+from .charge_sites import ElectricField,TIP4PCharges
 from .granular_material import MaterialContact,MaterialPlane
 from .granular_jkr import JKRContact,JKRPlane
 from .granular_plastic import LinearPlasticContact,LinearPlasticPlane,NonlinearPlasticContact,NonlinearPlasticPlane
@@ -97,6 +98,7 @@ STYLES = {
     'class2xe_dihedrals': Class2XEDihedrals,
     'charmm_force_switch': CharmmForceSwitch, 'charmm_force_switch_dihedrals': CharmmForceSwitchDihedrals,
     'coulomb_shifted_force': CoulombShiftedForce,
+    'electric_field': ElectricField, 'tip4p_charges': TIP4PCharges,
     'material_contact': MaterialContact, 'material_plane': MaterialPlane,
     'jkr_contact': JKRContact, 'jkr_plane': JKRPlane,
     'linear_plastic': LinearPlasticContact, 'linear_plastic_plane': LinearPlasticPlane,
@@ -171,7 +173,7 @@ def potential_spec(potential):
         if type(potential) in (ChargeDynamics,ScheduledCharges,CovalentImages) and f.name=='model':value=potential_spec(value)
         if type(potential) in (PeriodicImages,ShiftedTersoff) and f.name == 'pair':
             value = potential_spec(value)
-        if type(potential) in (LongRangeQEq,InducedDipoles) and f.name == 'electrostatics':
+        if type(potential) in (LongRangeQEq,InducedDipoles,TIP4PCharges) and f.name == 'electrostatics':
             value = potential_spec(value)
         if ((type(potential) is PolarizableQEq and f.name == 'polarization') or
                 (type(potential) is ReactivePolarization and f.name in ('reactive','polarization'))):
@@ -229,6 +231,8 @@ def potential_from_spec(spec, *, base_directory=None):
         params['electrostatics'] = potential_from_spec(params['electrostatics'],base_directory=base_directory)
     if style == 'qeq_polarizable' and isinstance(params.get('polarization'),dict):
         params['polarization'] = potential_from_spec(params['polarization'],base_directory=base_directory)
+    if style=='tip4p_charges' and isinstance(params.get('electrostatics'),dict):
+        params['electrostatics']=potential_from_spec(params['electrostatics'],base_directory=base_directory)
     if style == 'reactive_polarization':
         for name in ('reactive','polarization'):
             if isinstance(params.get(name),dict):
@@ -378,6 +382,9 @@ def split_potentials(potentials):
 
 
 def validate_topology(potential, count):
+    if type(potential) is TIP4PCharges:
+        if any(not 0<=i<count for water in potential.waters for i in water):
+            raise ValueError('TIP4P water rows must refer to the imported system')
     if type(potential) is CMAP:
         if any(not 0<=i<count for row in potential.crossterms for i in row[:5]):
             raise ValueError('CMAP particle rows must refer to the imported system')
