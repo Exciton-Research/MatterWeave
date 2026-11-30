@@ -108,6 +108,7 @@ from .particle_springs import ParticleSprings
 from .group_spring import GroupSpring
 from .attraction_field import AttractionField
 from .cosine_acceleration import CosineAcceleration
+from .intrinsic_torque import IntrinsicTorque
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -247,6 +248,7 @@ STYLES = {'snap': SNAP,
     'group_spring': GroupSpring,
     'attraction_field': AttractionField,
     'cosine_acceleration': CosineAcceleration,
+    'intrinsic_torque': IntrinsicTorque,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
@@ -306,6 +308,7 @@ def potential_spec(potential):
         if ((type(potential) is PolarizableQEq and f.name == 'polarization') or
                 (type(potential) is ReactivePolarization and f.name in ('reactive','polarization'))):
             value = potential_spec(value)
+        if type(potential) is IntrinsicTorque and f.name=='region' and value is not None:value=region_spec(value)
         if type(potential) is RegionWall:
             if f.name == 'region':
                 value = region_spec(value)

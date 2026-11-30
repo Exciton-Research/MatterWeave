@@ -422,3 +422,6 @@ __all__ += ["CosineFlowKinetics","cosine_flow_kinetics","cosine_viscosity"]
 
 from .cosine_acceleration import CosineAcceleration
 __all__ += ["CosineAcceleration"]
+
+from .intrinsic_torque import IntrinsicTorque
+__all__ += ["IntrinsicTorque"]
