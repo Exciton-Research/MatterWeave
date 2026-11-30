@@ -104,6 +104,10 @@ class LammpsData:
                 result.append((label,k,int(n),phase*pi/180,weight))
             elif style == 'opls' and kind == 'Dihedrals' and len(values) == 4:
                 result.append((label,tuple((k/2,n,0. if n%2 else pi) for n,k in enumerate(values,1))))
+            elif style in ('cosine/squared','cosine/delta') and kind == 'Angles' and len(values) == 2:
+                result.append((label,values[0],values[1]*pi/180))
+            elif style == 'fourier' and kind == 'Angles' and len(values) == 4:
+                result.append((label,*values))
             elif style == 'harmonic' and kind == 'Dihedrals' and len(values) == 3:
                 k,sign,n = values
                 if sign not in (-1.,1.) or n != int(n):

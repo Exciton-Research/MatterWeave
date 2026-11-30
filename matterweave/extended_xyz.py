@@ -227,6 +227,10 @@ def iter_extxyz(path,*,mass_by_element=(),type_by_element=None,cell=None):
     """
     if cell is not None and not isinstance(cell,Cell):
         raise ValueError('extended XYZ cell must be a Cell')
+    # Element mappings can be generators; reuse them across streamed frames.
+    mass_by_element = tuple(_mapping(mass_by_element,'mass_by_element',_mass).items())
+    if type_by_element is not None:
+        type_by_element = tuple(_mapping(type_by_element,'type_by_element',particle_type).items())
     with Path(path).open(encoding='ascii') as stream:
         while True:
             first = next((line for line in stream if line.strip()),None)

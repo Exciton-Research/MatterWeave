@@ -105,6 +105,7 @@ def _resolve_system(data,directory):
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',
                'angles':'Angles','typed_angles':'Angles','cosine_angles':'Angles',
+               'cosine_squared_angles':'Angles','cosine_delta_angles':'Angles','fourier_angles':'Angles',
                'dihedrals':'Dihedrals','typed_dihedrals':'Dihedrals','opls_dihedrals':'Dihedrals',
                'harmonic_impropers':'Impropers','typed_impropers':'Impropers',
                'urey_bradley_angles':'Angles','charmm_dihedrals':'Dihedrals',
@@ -149,12 +150,16 @@ def _resolve_system(data,directory):
             field = kind.lower()
             if field in params:
                 raise ValueError('choose system topology or explicit particle rows')
-            typed = style.startswith(('typed_','class2_')) or style in ('charmm_dihedrals','urey_bradley_angles')
+            angle_styles = {'cosine_squared_angles':'cosine/squared','cosine_delta_angles':'cosine/delta',
+                            'fourier_angles':'fourier'}
+            typed = style.startswith(('typed_','class2_')) or style in ('charmm_dihedrals','urey_bradley_angles') or style in angle_styles
             params[field] = rows if typed else tuple(row[:-1] for row in rows)
             if 'lammps_coefficients' in params:
                 if not typed or 'coefficients' in params:
                     raise ValueError('LAMMPS coefficient conversion requires a typed potential without explicit coefficients')
                 coefficient_style = params.pop('lammps_coefficients')
+                if style in angle_styles and coefficient_style != angle_styles[style]:
+                    raise ValueError('imported angle coefficient style must match the selected potential')
                 if style.startswith('class2_'):
                     if coefficient_style != 'class2':
                         raise ValueError('Class II potentials require class2 coefficient import')
