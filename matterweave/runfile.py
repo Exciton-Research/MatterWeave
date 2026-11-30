@@ -91,6 +91,11 @@ def _resolve_system(data,directory):
         if spec.keys()-{'file','format','frame','mass_by_type','orientation_frame'}:
             raise ValueError('LAMMPS dump import accepts frame, mass_by_type and orientation_frame')
         imported = read_lammps_dump(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
+    elif kind == 'lammps_binary_dump':
+        from .binary_dump import read_lammps_binary_dump
+        allowed={'file','format','frame','columns','endian','bigint_bytes','mass_by_type','orientation_frame','max_atoms','max_values','max_columns','max_chunks','max_header_bytes'}
+        if spec.keys()-allowed:raise ValueError('binary LAMMPS dump import contains unsupported options')
+        imported=read_lammps_binary_dump(path,**{k:v for k,v in spec.items() if k not in ('file','format')})
     elif kind == 'dcd':
         from .dcd import read_dcd
         allowed = {'file','format','frame','template_file','masses','mass_by_type','types','charges',
@@ -112,7 +117,7 @@ def _resolve_system(data,directory):
         params.setdefault('mass_by_element',())
         imported = {'xyz':read_xyz,'extxyz':read_extxyz,'pdb':read_pdb}[kind](path,**params)
     else:
-        raise ValueError('system format must be lammps_data, lammps_dump, dcd, xyz, extxyz or pdb')
+        raise ValueError('system format must be lammps_data, lammps_dump, lammps_binary_dump, dcd, xyz, extxyz or pdb')
     result = dict(imported.run_fields(),**{k:v for k,v in data.items() if k != 'system'})
     potentials = result.get('potentials',{})
     mapping = {'bonds':'Bonds','typed_bonds':'Bonds','fene_bonds':'Bonds','morse_bonds':'Bonds',

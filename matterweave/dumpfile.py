@@ -64,13 +64,7 @@ def _cell(stream,header):
     return Cell(tuple(b-a for a,b in zip(origin,high)),(xy,xz,yz),tuple(f == 'pp' for f in flags)),origin,None
 
 
-def iter_lammps_dump(path,*,mass_by_type=(),orientation_frame='restricted'):
-    """Yield LammpsData snapshots from an uncompressed text custom dump.
-
-    Sort positive atom IDs, subtract the source cell origin, retain absolute
-    timesteps and unwrap wrapped coordinates when image columns are present.
-    Explicit mass_by_type values override per-atom mass columns.
-    """
+def _dump_options(mass_by_type,orientation_frame):
     if orientation_frame not in ('restricted','general'):
         raise ValueError('dump orientation_frame must be restricted or general')
     masses = {}
@@ -81,95 +75,113 @@ def iter_lammps_dump(path,*,mass_by_type=(),orientation_frame='restricted'):
             raise ValueError('mass_by_type repeats a particle type')
         _number(value,'dump mass',positive=True)
         masses[label] = float(value)
-    with Path(path).open() as stream:
-        while True:
-            header = stream.readline()
-            if not header:
-                return
-            if not header.strip():
-                continue
-            if header.strip() != 'ITEM: TIMESTEP':
-                raise ValueError('custom dump frame must start with ITEM: TIMESTEP')
-            step = _integer(_line(stream,'timestep'),'timestep')
-            if _line(stream,'atom count header') != 'ITEM: NUMBER OF ATOMS':
-                raise ValueError('custom dump requires ITEM: NUMBER OF ATOMS')
-            count = _integer(_line(stream,'atom count'),'atom count',1)
-            header = _line(stream,'box header')
-            if not header.startswith('ITEM: BOX BOUNDS '):
-                raise ValueError('custom dump requires ITEM: BOX BOUNDS')
-            cell,origin,rotation = _cell(stream,header)
-            header = _line(stream,'atom columns').split()
-            if header[:2] != ['ITEM:','ATOMS']:
-                raise ValueError('custom dump requires ITEM: ATOMS column names')
-            columns = header[2:]
-            if len(set(columns)) != len(columns) or 'id' not in columns:
-                raise ValueError('custom dump requires distinct columns including id')
-            position = next((names for names in (('xu','yu','zu'),('xsu','ysu','zsu'),('x','y','z'),('xs','ys','zs'))
-                             if all(name in columns for name in names)),None)
-            if position is None:
-                raise ValueError('custom dump requires a complete Cartesian or scaled position triplet')
-            scaled = position[0] in ('xs','xsu')
-            wrapped = position[0] in ('x','xs')
-            images = _group(columns,('ix','iy','iz'))
-            velocities = _group(columns,('vx','vy','vz'))
-            spin = _group(columns,('omegax','omegay','omegaz'))
-            shape = _group(columns,('shapex','shapey','shapez'))
-            orientation = _group(columns,('quatw','quati','quatj','quatk'))
-            angular = _group(columns,('angmomx','angmomy','angmomz'))
-            radii = 'radius' in columns or 'diameter' in columns
-            if (shape != orientation or (angular and not shape) or (spin and not radii) or (shape and radii)):
-                raise ValueError('custom dump finite particles require consistent radius/spin or shape/quaternion columns')
-            records = []
-            for _ in range(count):
-                values = _line(stream,'atom row').split()
-                if len(values) != len(columns):
-                    raise ValueError('custom dump atom row does not match its column header')
-                row = dict(zip(columns,values))
-                pid = _integer(row['id'],'atom ID',1)
-                label = _integer(row.get('type','1'),'particle type',1)
-                mass = masses.get(label)
-                if mass is None:
-                    if 'mass' not in row:
-                        raise ValueError('custom dump requires mass columns or mass_by_type for every type')
-                    mass = _float(row['mass'])
-                coordinates = tuple(_float(row[name]) for name in position)
-                x = cell.cartesian(coordinates) if scaled else tuple(a-b for a,b in zip(coordinates,origin))
-                if rotation is not None and not scaled:
-                    x = rotate(rotation,x)
-                if wrapped and images:
-                    image = tuple(_integer(row[name],'image flag',None) for name in ('ix','iy','iz'))
-                    if any(n and not p for n,p in zip(image,cell.periodic)):
-                        raise ValueError('dump image flags must be zero along open directions')
-                    x = tuple(a+b for a,b in zip(x,cell.cartesian(image)))
-                v = tuple(_float(row[n]) for n in ('vx','vy','vz')) if velocities else (0.,)*3
-                if rotation is not None:
-                    v = rotate(rotation,v)
-                radius = (_float(row['radius']) if 'radius' in row else _float(row['diameter'])/2) if radii else None
-                omega = tuple(_float(row[n]) for n in ('omegax','omegay','omegaz')) if spin else (0.,)*3
-                axes = tuple(_float(row[n])/2 for n in ('shapex','shapey','shapez')) if shape else None
-                q = tuple(_float(row[n]) for n in ('quatw','quati','quatj','quatk')) if orientation else None
-                if shape and not any(axes) and not any(q):
-                    # Source point rows have no stored quaternion. Preserve a
-                    # valid identity placeholder without assigning a rotor.
-                    q = (1.,0.,0.,0.)
-                moment = tuple(_float(row[n]) for n in ('angmomx','angmomy','angmomz')) if angular else (0.,)*3
-                if rotation is not None:
-                    omega,moment = rotate(rotation,omega),rotate(rotation,moment)
-                    if shape and any(axes) and orientation_frame == 'general':
-                        q = multiply(rotation_quaternion(rotation),quaternion(q))
-                records.append((pid,label,mass,x,v,_float(row.get('q','0')),radius,omega,axes,q,moment,
-                                _integer(row.get('mol','0'),'molecule ID')))
-            records.sort(key=lambda row:row[0])
-            data = tuple(zip(*records))
-            state = State(data[0],data[2],data[3],data[4],cell,step=step,types=data[1],charges=data[5],
-                radii=data[6] if radii else None,angular_velocities=data[7] if radii else None,
-                semiaxes=data[8] if shape else None,quaternions=data[9] if shape else None,
-                angular_momenta=data[10] if shape else None)
-            topology = MappingProxyType(dict(Bonds=(),Angles=(),Dihedrals=(),Impropers=()))
-            imported = LammpsData(state,topology,MappingProxyType({}),data[11],origin,'custom_dump')
+    return masses
+
+
+def _iter_lammps_dump_stream(stream,*,mass_by_type=(),orientation_frame='restricted'):
+    """Yield LammpsData snapshots from an uncompressed text custom dump.
+
+    Sort positive atom IDs, subtract the source cell origin, retain absolute
+    timesteps and unwrap wrapped coordinates when image columns are present.
+    Explicit mass_by_type values override per-atom mass columns.
+    """
+    masses=_dump_options(mass_by_type,orientation_frame)
+    while True:
+        header = stream.readline()
+        if not header:
+            return
+        if not header.strip():
+            continue
+        if header.strip() != 'ITEM: TIMESTEP':
+            raise ValueError('custom dump frame must start with ITEM: TIMESTEP')
+        step = _integer(_line(stream,'timestep'),'timestep')
+        if _line(stream,'atom count header') != 'ITEM: NUMBER OF ATOMS':
+            raise ValueError('custom dump requires ITEM: NUMBER OF ATOMS')
+        count = _integer(_line(stream,'atom count'),'atom count',1)
+        header = _line(stream,'box header')
+        if not header.startswith('ITEM: BOX BOUNDS '):
+            raise ValueError('custom dump requires ITEM: BOX BOUNDS')
+        cell,origin,rotation = _cell(stream,header)
+        header = _line(stream,'atom columns').split()
+        if header[:2] != ['ITEM:','ATOMS']:
+            raise ValueError('custom dump requires ITEM: ATOMS column names')
+        columns = header[2:]
+        if len(set(columns)) != len(columns) or 'id' not in columns:
+            raise ValueError('custom dump requires distinct columns including id')
+        position = next((names for names in (('xu','yu','zu'),('xsu','ysu','zsu'),('x','y','z'),('xs','ys','zs'))
+                         if all(name in columns for name in names)),None)
+        if position is None:
+            raise ValueError('custom dump requires a complete Cartesian or scaled position triplet')
+        scaled = position[0] in ('xs','xsu')
+        wrapped = position[0] in ('x','xs')
+        images = _group(columns,('ix','iy','iz'))
+        velocities = _group(columns,('vx','vy','vz'))
+        spin = _group(columns,('omegax','omegay','omegaz'))
+        shape = _group(columns,('shapex','shapey','shapez'))
+        orientation = _group(columns,('quatw','quati','quatj','quatk'))
+        angular = _group(columns,('angmomx','angmomy','angmomz'))
+        radii = 'radius' in columns or 'diameter' in columns
+        if (shape != orientation or (angular and not shape) or (spin and not radii) or (shape and radii)):
+            raise ValueError('custom dump finite particles require consistent radius/spin or shape/quaternion columns')
+        records = []
+        for _ in range(count):
+            values = _line(stream,'atom row').split()
+            if len(values) != len(columns):
+                raise ValueError('custom dump atom row does not match its column header')
+            row = dict(zip(columns,values))
+            pid = _integer(row['id'],'atom ID',1)
+            label = _integer(row.get('type','1'),'particle type',1)
+            mass = masses.get(label)
+            if mass is None:
+                if 'mass' not in row:
+                    raise ValueError('custom dump requires mass columns or mass_by_type for every type')
+                mass = _float(row['mass'])
+            coordinates = tuple(_float(row[name]) for name in position)
+            x = cell.cartesian(coordinates) if scaled else tuple(a-b for a,b in zip(coordinates,origin))
+            if rotation is not None and not scaled:
+                x = rotate(rotation,x)
+            if wrapped and images:
+                image = tuple(_integer(row[name],'image flag',None) for name in ('ix','iy','iz'))
+                if any(n and not p for n,p in zip(image,cell.periodic)):
+                    raise ValueError('dump image flags must be zero along open directions')
+                x = tuple(a+b for a,b in zip(x,cell.cartesian(image)))
+            v = tuple(_float(row[n]) for n in ('vx','vy','vz')) if velocities else (0.,)*3
             if rotation is not None:
-                object.__setattr__(imported,'source_to_native',rotation)
-            yield imported
+                v = rotate(rotation,v)
+            radius = (_float(row['radius']) if 'radius' in row else _float(row['diameter'])/2) if radii else None
+            omega = tuple(_float(row[n]) for n in ('omegax','omegay','omegaz')) if spin else (0.,)*3
+            axes = tuple(_float(row[n])/2 for n in ('shapex','shapey','shapez')) if shape else None
+            q = tuple(_float(row[n]) for n in ('quatw','quati','quatj','quatk')) if orientation else None
+            if shape and not any(axes) and not any(q):
+                # Source point rows have no stored quaternion. Preserve a
+                # valid identity placeholder without assigning a rotor.
+                q = (1.,0.,0.,0.)
+            moment = tuple(_float(row[n]) for n in ('angmomx','angmomy','angmomz')) if angular else (0.,)*3
+            if rotation is not None:
+                omega,moment = rotate(rotation,omega),rotate(rotation,moment)
+                if shape and any(axes) and orientation_frame == 'general':
+                    q = multiply(rotation_quaternion(rotation),quaternion(q))
+            records.append((pid,label,mass,x,v,_float(row.get('q','0')),radius,omega,axes,q,moment,
+                            _integer(row.get('mol','0'),'molecule ID')))
+        records.sort(key=lambda row:row[0])
+        data = tuple(zip(*records))
+        state = State(data[0],data[2],data[3],data[4],cell,step=step,types=data[1],charges=data[5],
+            radii=data[6] if radii else None,angular_velocities=data[7] if radii else None,
+            semiaxes=data[8] if shape else None,quaternions=data[9] if shape else None,
+            angular_momenta=data[10] if shape else None)
+        topology = MappingProxyType(dict(Bonds=(),Angles=(),Dihedrals=(),Impropers=()))
+        imported = LammpsData(state,topology,MappingProxyType({}),data[11],origin,'custom_dump')
+        if rotation is not None:
+            object.__setattr__(imported,'source_to_native',rotation)
+        yield imported
+
+
+
+def iter_lammps_dump(path,*,mass_by_type=(),orientation_frame='restricted'):
+    """Yield sorted, unwrapped snapshots from a text custom dump."""
+    masses=_dump_options(mass_by_type,orientation_frame)
+    with Path(path).open() as stream:
+        yield from _iter_lammps_dump_stream(stream,mass_by_type=masses,orientation_frame=orientation_frame)
 
 
 def read_lammps_dump(path,*,frame=0,mass_by_type=(),orientation_frame='restricted'):

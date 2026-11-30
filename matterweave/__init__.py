@@ -467,3 +467,5 @@ from .temperature_rescale import TemperatureRescale,TemperatureRescaleResponse
 __all__ += ['TemperatureRescale','TemperatureRescaleResponse']
 from .heat_drive import HeatDrive,HeatDriveResponse
 __all__ += ['HeatDrive','HeatDriveResponse']
+from .binary_dump import BinaryDumpHeader,BinaryDumpData,read_lammps_binary_dump,iter_lammps_binary_dump
+__all__ += ['BinaryDumpHeader','BinaryDumpData','read_lammps_binary_dump','iter_lammps_binary_dump']

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "system": {
+    "format": "lammps_binary_dump",
+    "file": "../benchmarks/results/binary-dump/point-orthogonal-False/unwrapped.bin",
+    "frame": 4
+  },
+  "potentials": [
+    {"style": "heat_drive", "rate": 0.001, "every": 3}
+  ],
+  "dt": 0.001,
+  "steps": 12
+}
