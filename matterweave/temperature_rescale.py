@@ -91,7 +91,9 @@ class TemperatureRescale:
         weight=Fraction(min(max(elapsed,0),self.ramp_steps),self.ramp_steps)
         return float((1-weight)*Fraction(self.temperature)+weight*Fraction(self.final_temperature))
 
-    def response(self,state):
+    def response(self,state):return self._response_fraction(state,Fraction(self.fraction))
+
+    def _response_fraction(self,state,weight):
         ids=self._selector._selection(state)
         if (state.step+self.step_offset)%self.every:return TemperatureRescaleResponse(state,False,False,None,None,1.,None,None,0.)
         if self.region is not None and ids:ids=region_particle_ids(state,self.region,ids=ids,step=state.step+self.step_offset,max_atoms=self.max_atoms)
@@ -100,7 +102,11 @@ class TemperatureRescale:
         if not before.temperature:raise ValueError('scheduled temperature rescaling requires nonzero current temperature')
         target=self.target(state.step+self.step_offset);current=Fraction(before.temperature)
         if abs(current-Fraction(target))<=Fraction(self.window):return TemperatureRescaleResponse(state,True,False,target,before.temperature,1.,before,before,0.)
-        effective=float((1-Fraction(self.fraction))*current+Fraction(self.fraction)*Fraction(target));result=temperature_rescaling(state,effective,**options)
+        value=(1-weight)*current+weight*Fraction(target)
+        if value<0:raise ValueError('temperature coupling would make thermal temperature negative')
+        try:effective=float(value)
+        except OverflowError as exc:raise ValueError('coupled thermal temperature exceeds the finite range') from exc
+        _number(effective,'coupled thermal temperature',nonnegative=True);result=temperature_rescaling(state,effective,**options)
         return TemperatureRescaleResponse(result.state,True,True,target,effective,result.factor,before,result.after,before.energy-result.after.energy)
 
     def apply(self,state):return self.response(state).state

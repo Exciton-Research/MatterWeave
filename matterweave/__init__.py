@@ -471,3 +471,5 @@ from .binary_dump import BinaryDumpHeader,BinaryDumpData,read_lammps_binary_dump
 __all__ += ['BinaryDumpHeader','BinaryDumpData','read_lammps_binary_dump','iter_lammps_binary_dump']
 from .binary_dump_writer import BinaryDumpWriter,write_lammps_binary_dump
 __all__ += ['BinaryDumpWriter','write_lammps_binary_dump']
+from .berendsen import BerendsenTemperature
+__all__ += ['BerendsenTemperature']
