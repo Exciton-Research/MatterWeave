@@ -382,6 +382,8 @@ from .property_chunks import PropertyChunks,property_chunks
 __all__ += ["PropertyChunks","property_chunks"]
 from .chunk_springs import ChunkSprings
 __all__ += ["ChunkSprings"]
+from .gyration_spring import GyrationSpring
+__all__ += ["GyrationSpring"]
 __all__ += ["ChunkReduction","chunk_reduce","spread_chunk_values"]
 __all__ += ["ChunkReferenceEntry","ChunkReference","ChunkCorrelations","chunk_reference","chunk_correlations"]
 __all__ += ["ChunkMechanicalState","ChunkMechanics","chunk_mechanics"]

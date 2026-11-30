@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "positions": [[2, 2, 2], [3, 2.5, 2], [2.5, 3.5, 2.25], [4.25, 3, 2.75]],
+  "masses": [1, 2, 3, 4],
+  "velocities": [[0.1, 0.2, 0], [-0.1, 0, 0.1], [0, -0.1, 0], [0.1, 0.1, 0]],
+  "box": [8, 8, 8],
+  "potentials": [{"style": "gyration_spring", "stiffness": 0.4, "target_radius": 0.8, "virial_mode": "position"}],
+  "dt": 0.001,
+  "steps": 100
+}

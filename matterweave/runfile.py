@@ -413,6 +413,11 @@ def _parse(data):
             from .native import potential_spec
             arguments={key:value for key,value in params.items() if key!='style'}
             params=potential_spec(ChunkSprings.from_state(state,**arguments))
+        if name=='gyration_spring' and params.get('target_radius') is None:
+            from .gyration_spring import GyrationSpring
+            from .native import potential_spec
+            arguments={key:value for key,value in params.items() if key not in ('style','target_radius')}
+            params=potential_spec(GyrationSpring.from_state(state,**arguments))
         for field, value in params.items():
             if name=='chunk_springs' and field=='reference':continue
             if name=='eim' and field=='pairs':continue

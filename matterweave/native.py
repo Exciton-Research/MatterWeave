@@ -103,6 +103,7 @@ from .polynomial_bonds import GromosBonds,QuarticExponentialBonds
 from .cosine_impropers import CosineSquaredImpropers,RingImpropers
 from .initial_bonds import InitialLengthBonds
 from .chunk_springs import ChunkSprings
+from .gyration_spring import GyrationSpring
 from .spherical_dihedrals import SphericalDihedrals
 from .dihedral_tables import TabulatedDihedrals
 from .bend_weighted_dihedrals import BendWeightedDihedrals
@@ -237,6 +238,7 @@ STYLES = {'snap': SNAP,
     'cosine_squared_impropers': CosineSquaredImpropers,'ring_impropers': RingImpropers,
     'initial_length_bonds': InitialLengthBonds,
     'chunk_springs': ChunkSprings,
+    'gyration_spring': GyrationSpring,
     'spherical_dihedrals': SphericalDihedrals,
     'tabulated_dihedrals': TabulatedDihedrals,
     'bend_weighted_dihedrals': BendWeightedDihedrals,
