@@ -148,11 +148,11 @@ source values are retained separately from matched controls. Source files
 are unchanged.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[`pair_beck.rst`](../../doc/src/pair_beck.rst),
-[`pair_lj_pirani.rst`](../../doc/src/pair_lj_pirani.rst),
-[`pair_wf_cut.rst`](../../doc/src/pair_wf_cut.rst), and the corresponding
-[`Beck`](../../src/EXTRA-PAIR/pair_beck.cpp),
-[`Pirani`](../../src/EXTRA-PAIR/pair_lj_pirani.cpp) and
-[`Wang-Frenkel`](../../src/EXTRA-PAIR/pair_wf_cut.cpp) source files.
+[`pair_beck.rst`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_beck.rst),
+[`pair_lj_pirani.rst`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_lj_pirani.rst),
+[`pair_wf_cut.rst`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_wf_cut.rst), and the corresponding
+[`Beck`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_beck.cpp),
+[`Pirani`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lj_pirani.cpp) and
+[`Wang-Frenkel`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_wf_cut.cpp) source files.
 The matching accelerator force expressions were inspected; numerical
 comparisons use the serial base styles with Verlet integration.

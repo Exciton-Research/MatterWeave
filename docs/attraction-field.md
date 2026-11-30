@@ -93,10 +93,10 @@ python3 -m matterweave --input examples/attraction_field.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [drag manual](../../doc/src/fix_drag.rst)
-- [base implementation](../../src/EXTRA-FIX/fix_drag.cpp)
-- [minimum-image conventions](../../src/domain.cpp)
-- [KOKKOS implementation](../../src/KOKKOS/fix_drag_kokkos.cpp)
+- [drag manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_drag.rst)
+- [base implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_drag.cpp)
+- [minimum-image conventions](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/domain.cpp)
+- [KOKKOS implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_drag_kokkos.cpp)
 
 Source drag supplies forces and their global three-vector, but no energy,
 virial or minimization force. Native conservative energy and minimization

@@ -149,9 +149,9 @@ coordinate trajectory omits the hidden integration velocity and random state;
 use a native checkpoint for complete continuation.
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026)
-are the [manual](../../doc/src/fix_gjf.rst),
-[implementation](../../src/EXTRA-FIX/fix_gjf.cpp) and
-[interface](../../src/EXTRA-FIX/fix_gjf.h). Native follows the source coefficient
+are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_gjf.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_gjf.cpp) and
+[interface](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_gjf.h). Native follows the source coefficient
 families, shared-noise splitting, velocity definitions and target clock.
 Native uses Python Random while source uses Marsaglia. Warm paths are compared
 through analytic laws; their individual random trajectories differ. Native

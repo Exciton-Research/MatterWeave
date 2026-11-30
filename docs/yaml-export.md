@@ -73,11 +73,11 @@ checkpoint continuation use the same native format.
 ## Source conventions and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[dump manual](../../doc/src/dump.rst),
-[dump_modify manual](../../doc/src/dump_modify.rst),
-[dump_yaml.cpp](../../src/EXTRA-DUMP/dump_yaml.cpp),
-[dump.cpp](../../src/dump.cpp), and
-[dump_custom.cpp](../../src/dump_custom.cpp). Native uses creator MatterWeave
+[dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst),
+[dump_modify manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump_modify.rst),
+[dump_yaml.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-DUMP/dump_yaml.cpp),
+[dump.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump.cpp), and
+[dump_custom.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.cpp). Native uses creator MatterWeave
 and JSON flow syntax rather than source block/flow formatting. Parsed field
 names, values, boundary flags, box layout and thermo layout follow the source
 schema. YAML 1.2 tools can parse both layouts as document streams.

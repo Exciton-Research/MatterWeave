@@ -139,10 +139,10 @@ Matched primitive controls use length 1.73 to keep images away from this
 discontinuous cutoff tie. Source files are unchanged.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[`pair_lj_switch3_coulgauss_long.rst`](../../doc/src/pair_lj_switch3_coulgauss_long.rst),
-[`pair_lj_switch3_coulgauss_long.cpp`](../../src/YAFF/pair_lj_switch3_coulgauss_long.cpp),
-[`pair_mm3_switch3_coulgauss_long.cpp`](../../src/YAFF/pair_mm3_switch3_coulgauss_long.cpp),
-and [`ewald.cpp`](../../src/KSPACE/ewald.cpp). The matching OPENMP and
+[`pair_lj_switch3_coulgauss_long.rst`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_lj_switch3_coulgauss_long.rst),
+[`pair_lj_switch3_coulgauss_long.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/YAFF/pair_lj_switch3_coulgauss_long.cpp),
+[`pair_mm3_switch3_coulgauss_long.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/YAFF/pair_mm3_switch3_coulgauss_long.cpp),
+and [`ewald.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KSPACE/ewald.cpp). The matching OPENMP and
 KOKKOS copies use the same switching and charge-width conventions;
 reference numerical runs use serial base styles with source Coulomb
 tables disabled.

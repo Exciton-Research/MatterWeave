@@ -54,8 +54,8 @@ box, flip no and primary-cell representatives without boundary crossings.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[deformation manual](../../doc/src/fix_deform.rst) and
-[fix_deform.cpp](../../src/fix_deform.cpp), including ONE_FROM_ONE,
+[deformation manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_deform.rst) and
+[fix_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_deform.cpp), including ONE_FROM_ONE,
 ONE_FROM_TWO and TWO_FROM_ONE in apply_volume. Native uses the same initial
 volume/aspect definitions with explicit embedded references and fractional
 contractions before floating conversion.

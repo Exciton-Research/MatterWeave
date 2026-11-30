@@ -134,9 +134,9 @@ calculus within `2.09e-14` relatively. Audit decks and raw dumps are
 separate from matched controls; nonfinite values are strings in valid JSON.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_gromacs.rst),
-[LJ implementation](../../src/EXTRA-PAIR/pair_lj_gromacs.cpp), and
-[combined implementation](../../src/EXTRA-PAIR/pair_lj_gromacs_coul_gromacs.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_gromacs.rst),
+[LJ implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lj_gromacs.cpp), and
+[combined implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lj_gromacs_coul_gromacs.cpp).
 Matching OPENMP, KOKKOS and GPU expressions and inherited coefficient
 initialization were inspected. Numerical comparisons use serial base
 styles with Verlet integration. Source files are unchanged.

@@ -60,9 +60,9 @@ retains its zero force and nonzero energy, while native rejects the
 nonstationary cusp.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[`bond_mm3.rst`](../../doc/src/bond_mm3.rst),
-[`bond_mm3.cpp`](../../src/YAFF/bond_mm3.cpp), and unit constants in
-[`update.cpp`](../../src/update.cpp). The corresponding OPENMP and KOKKOS
+[`bond_mm3.rst`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/bond_mm3.rst),
+[`bond_mm3.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/YAFF/bond_mm3.cpp), and unit constants in
+[`update.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/update.cpp). The corresponding OPENMP and KOKKOS
 copies use the same quartic law and Angstrom conversion; source numerical
 controls use the serial base style. This bond feature does not imply
 complete MM3 nonbonded force-field assignment.

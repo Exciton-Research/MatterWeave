@@ -125,9 +125,9 @@ point and body checkpoints keep their original numerical conventions.
 ## References and validation
 
 The source references at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026) are the [manual](../../doc/src/fix_brownian.rst),
-[sphere implementation](../../src/BROWNIAN/fix_brownian_sphere.cpp) and
-[coefficient/RNG base](../../src/BROWNIAN/fix_brownian_base.cpp). The sphere
+(13 Nov 2026) are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_brownian.rst),
+[sphere implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/BROWNIAN/fix_brownian_sphere.cpp) and
+[coefficient/RNG base](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/BROWNIAN/fix_brownian_base.cpp). The sphere
 source removes the director-parallel increment for 3D geometric rotation;
 its planar geometric branch uses a laboratory z rotation. The projection
 branch retains all deterministic torques even with planar_rotation.

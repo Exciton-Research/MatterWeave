@@ -89,8 +89,8 @@ PYTHONPATH=. python3 examples/thermal_swap.py --axis x --bins 4 --swaps 2
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [thermal/conductivity manual](../../doc/src/fix_thermal_conductivity.rst)
-- [implementation](../../src/fix_thermal_conductivity.cpp)
+- [thermal/conductivity manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_thermal_conductivity.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_thermal_conductivity.cpp)
 
 Native follows the code's requirement bins>2; the manual states only that
 the count is even. Source reports a cumulative energy tally and makes it

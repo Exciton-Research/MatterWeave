@@ -74,11 +74,11 @@ read_yaml closes the stream immediately after its selected document.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[dump manual](../../doc/src/dump.rst),
-[dump_modify manual](../../doc/src/dump_modify.rst),
-[dump_yaml.cpp](../../src/EXTRA-DUMP/dump_yaml.cpp),
-[dump.cpp](../../src/dump.cpp), and
-[dump_custom.cpp](../../src/dump_custom.cpp). This reader implements source
+[dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst),
+[dump_modify manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump_modify.rst),
+[dump_yaml.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-DUMP/dump_yaml.cpp),
+[dump.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump.cpp), and
+[dump_custom.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.cpp). This reader implements source
 output conventions; it does not claim source read_dump itself accepts YAML.
 
 The [benchmark](../benchmarks/yaml_import.py) recreates matched source/native

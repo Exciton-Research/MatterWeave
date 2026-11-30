@@ -131,9 +131,9 @@ at the restart frame.
 ## References and validation
 
 At source revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026),
-references are the [manual](../../doc/src/fix_brownian.rst),
-[asphere implementation](../../src/BROWNIAN/fix_brownian_asphere.cpp) and
-[coefficient/RNG base](../../src/BROWNIAN/fix_brownian_base.cpp).
+references are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_brownian.rst),
+[asphere implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/BROWNIAN/fix_brownian_asphere.cpp) and
+[coefficient/RNG base](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/BROWNIAN/fix_brownian_base.cpp).
 The source orientation is updated before positions, while retaining its
 old rotation matrix for translational mobility. Its angular momentum is
 not integrated. Native point rows and zero-temperature values extend the

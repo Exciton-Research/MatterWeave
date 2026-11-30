@@ -80,12 +80,12 @@ and does not define a conserved extended energy.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[temp/rescale manual](../../doc/src/fix_temp_rescale.rst),
-[fix_temp_rescale.cpp](../../src/fix_temp_rescale.cpp),
-[temp/berendsen manual](../../doc/src/fix_temp_berendsen.rst),
-[fix_temp_berendsen.cpp](../../src/fix_temp_berendsen.cpp),
-[temp/deform manual](../../doc/src/compute_temp_deform.rst) and
-[compute_temp_deform.cpp](../../src/compute_temp_deform.cpp).
+[temp/rescale manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_temp_rescale.rst),
+[fix_temp_rescale.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_temp_rescale.cpp),
+[temp/berendsen manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_temp_berendsen.rst),
+[fix_temp_berendsen.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_temp_berendsen.cpp),
+[temp/deform manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_temp_deform.rst) and
+[compute_temp_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_temp_deform.cpp).
 
 The [benchmark](../benchmarks/flow_temperature_control.py) and
 [raw controls](../benchmarks/results/flow-temperature-control/README.md) contain

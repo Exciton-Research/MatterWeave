@@ -65,12 +65,12 @@ PYTHONPATH=. python3 -m matterweave --input examples/mdr_boolean.json \
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [granular region wall manual](../../doc/src/fix_wall_gran_region.rst)
-- [union surfaces and child velocities](../../src/region_union.cpp)
-- [intersection surfaces and child velocities](../../src/region_intersect.cpp)
-- [primitive transforms](../../src/region.cpp)
-- [wall history](../../src/GRANULAR/fix_wall_gran_region.cpp)
-- [MDR particle response](../../src/GRANULAR/fix_granular_mdr.cpp)
+- [granular region wall manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_wall_gran_region.rst)
+- [union surfaces and child velocities](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_union.cpp)
+- [intersection surfaces and child velocities](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_intersect.cpp)
+- [primitive transforms](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region.cpp)
+- [wall history](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_wall_gran_region.cpp)
+- [MDR particle response](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_granular_mdr.cpp)
 
 The same exposed-primitive construction has the source manual's limitations
 at new convex edges formed by Boolean operations. It does not construct

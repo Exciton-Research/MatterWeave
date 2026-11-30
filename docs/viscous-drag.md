@@ -100,9 +100,9 @@ PYTHONPATH=. python3 -m matterweave --input examples/viscous_drag.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [viscous manual](../../doc/src/fix_viscous.rst)
-- [implementation](../../src/fix_viscous.cpp)
-- [velocity-Verlet integration](../../src/fix_nve.cpp)
+- [viscous manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_viscous.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_viscous.cpp)
+- [velocity-Verlet integration](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve.cpp)
 - [rotational counterpart](sphere-rotational-drag.md)
 
 Native follows signed gamma, per-type defaults and force/velocity units.

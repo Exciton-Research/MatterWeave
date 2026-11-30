@@ -111,7 +111,7 @@ Distributed execution and the source accelerator implementations are
 outside this native implementation.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[`pair_uf3.rst`](../../doc/src/pair_uf3.rst),
-[`pair_uf3.cpp`](../../src/ML-UF3/pair_uf3.cpp), and its cubic basis helpers
+[`pair_uf3.rst`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_uf3.rst),
+[`pair_uf3.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/ML-UF3/pair_uf3.cpp), and its cubic basis helpers
 in `src/ML-UF3/`. The matching OPENMP and KOKKOS selection/counting paths
 were inspected; numerical reference runs use the serial base style.

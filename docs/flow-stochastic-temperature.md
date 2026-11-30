@@ -61,11 +61,11 @@ thermostatting or SLLOD. Existing end-operation/RATTLE restrictions remain.
 ## Source comparisons and audits
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[CSVR/CSLD manual](../../doc/src/fix_temp_csvr.rst),
-[fix_temp_csvr.cpp](../../src/EXTRA-FIX/fix_temp_csvr.cpp),
-[fix_temp_csld.cpp](../../src/EXTRA-FIX/fix_temp_csld.cpp),
-[temp/deform manual](../../doc/src/compute_temp_deform.rst) and
-[compute_temp_deform.cpp](../../src/compute_temp_deform.cpp).
+[CSVR/CSLD manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_temp_csvr.rst),
+[fix_temp_csvr.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_temp_csvr.cpp),
+[fix_temp_csld.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_temp_csld.cpp),
+[temp/deform manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_temp_deform.rst) and
+[compute_temp_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_temp_deform.cpp).
 
 The [benchmark](../benchmarks/flow_stochastic.py) and
 [raw controls](../benchmarks/results/flow-stochastic/README.md) contain

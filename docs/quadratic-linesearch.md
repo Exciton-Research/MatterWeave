@@ -73,9 +73,9 @@ and [static subspaces](projected-minimization.md) remain available together.
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [min_modify manual](../../doc/src/min_modify.rst), line quadratic
-- [line-search implementation](../../src/min_linesearch.cpp), linemin_quadratic
-- [cg](../../src/min_cg.cpp) and [sd](../../src/min_sd.cpp) outer iteration
+- [min_modify manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_modify.rst), line quadratic
+- [line-search implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_linesearch.cpp), linemin_quadratic
+- [cg](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_cg.cpp) and [sd](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_sd.cpp) outer iteration
 
 Both implementations use directional-force secants and local energy
 consistency. LAMMPS can interpolate trials that already satisfy decrease,

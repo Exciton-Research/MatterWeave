@@ -88,10 +88,10 @@ selection is left to the caller.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[dump manual](../../doc/src/dump.rst),
-[dump_modify manual](../../doc/src/dump_modify.rst),
-[dump_cfg.cpp](../../src/dump_cfg.cpp), and
-[dump_custom.cpp](../../src/dump_custom.cpp). The reader imports that emitted
+[dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst),
+[dump_modify manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump_modify.rst),
+[dump_cfg.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_cfg.cpp), and
+[dump_custom.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.cpp). The reader imports that emitted
 format; it is not a claim that source read_dump itself supports CFG.
 The output's six-decimal masses and default cell precision limit information
 available on import. Native [CFG export](cfg-export.md) writes 17 digits.

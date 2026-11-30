@@ -114,7 +114,7 @@ spin and Langevin. Two NVE timestep series have energy-drift ratios
 `3.99989` to `3.99999`.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_lj_cut_sphere.rst),
-[serial implementation](../../src/EXTRA-PAIR/pair_lj_cut_sphere.cpp),
-[OPENMP variant](../../src/OPENMP/pair_lj_cut_sphere_omp.cpp), and
-[KOKKOS variant](../../src/KOKKOS/pair_lj_cut_sphere_kokkos.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_lj_cut_sphere.rst),
+[serial implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lj_cut_sphere.cpp),
+[OPENMP variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/pair_lj_cut_sphere_omp.cpp), and
+[KOKKOS variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/pair_lj_cut_sphere_kokkos.cpp).

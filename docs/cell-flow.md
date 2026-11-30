@@ -90,10 +90,10 @@ unchanged; the audit is separate from the ordinary agreement gates.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[fix deform manual](../../doc/src/fix_deform.rst), erate/rescale vector-flow
-equations and split order; [fix_deform.cpp](../../src/fix_deform.cpp),
-apply_strain and update_domain; [KOKKOS delegate](../../src/KOKKOS/fix_deform_kokkos.cpp);
-and [deform/pressure](../../src/EXTRA-FIX/fix_deform_pressure.cpp).
+[fix deform manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_deform.rst), erate/rescale vector-flow
+equations and split order; [fix_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_deform.cpp),
+apply_strain and update_domain; [KOKKOS delegate](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_deform_kokkos.cpp);
+and [deform/pressure](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_deform_pressure.cpp).
 
 The [benchmark](../benchmarks/cell_flow.py) and
 [raw controls](../benchmarks/results/cell-flow/README.md) contain 192 matched

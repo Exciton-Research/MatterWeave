@@ -96,9 +96,9 @@ PYTHONPATH=. python3 examples/particle_heat.py --rates .1 -.05 --dt .001 --every
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [heat manual](../../doc/src/fix_heat.rst)
-- [atom-style implementation](../../src/fix_heat.cpp)
-- [KOKKOS scope](../../src/KOKKOS/fix_heat_kokkos.cpp)
+- [heat manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_heat.rst)
+- [atom-style implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_heat.cpp)
+- [KOKKOS scope](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_heat_kokkos.cpp)
 
 Native follows the implementation's common group-energy denominator and
 mass-mean correction. It does not assume the manual's per-owner energy

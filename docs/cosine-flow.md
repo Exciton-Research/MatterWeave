@@ -98,10 +98,10 @@ PYTHONPATH=. python3 examples/cosine_flow.py --acceleration .01 --density .5
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [viscosity/cos manual](../../doc/src/compute_viscosity_cos.rst)
-- [implementation](../../src/MISC/compute_viscosity_cos.cpp)
-- [periodic-drive definition](../../doc/src/fix_accelerate_cos.rst)
-- [drive implementation](../../src/MISC/fix_accelerate_cos.cpp)
+- [viscosity/cos manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_viscosity_cos.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MISC/compute_viscosity_cos.cpp)
+- [periodic-drive definition](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_accelerate_cos.rst)
+- [drive implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MISC/fix_accelerate_cos.cpp)
 
 Source temperature uses 3N-extra_dof-fix_dof, including its default three
 extra removals, despite the manual's displayed dim*N expression. Benchmarks

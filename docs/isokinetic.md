@@ -110,9 +110,9 @@ particle springs. Its potential energy can change while K stays fixed.
 ## References and validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026)
-are the [manual](../../doc/src/fix_nvk.rst),
-[implementation](../../src/EXTRA-FIX/fix_nvk.cpp) and
-[interface](../../src/EXTRA-FIX/fix_nvk.h). Global group scope, captured K,
+are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nvk.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_nvk.cpp) and
+[interface](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_nvk.h). Global group scope, captured K,
 force-flow/drift order and mass factors follow source. Exact target capture,
 rounding projection, safe force limits, explicit numerical bounds and portable
 continuation are intentional native conventions. Source recalculates its

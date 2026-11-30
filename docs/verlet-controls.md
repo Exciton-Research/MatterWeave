@@ -117,10 +117,10 @@ retain actual field and spring forces. The force-free example keeps its
 supplied velocities; the limited example records its velocity reset count.
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026)
-are the source [nve/noforce manual](../../doc/src/fix_nve_noforce.rst) and
-[implementation](../../src/fix_nve_noforce.cpp), plus the
-[nve/limit manual](../../doc/src/fix_nve_limit.rst) and
-[implementation](../../src/fix_nve_limit.cpp). Drift/kick order, selection,
+are the source [nve/noforce manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nve_noforce.rst) and
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve_noforce.cpp), plus the
+[nve/limit manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_nve_limit.rst) and
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve_limit.cpp). Drift/kick order, selection,
 preserved force output, speed cutoff and per-half-kick count follow source.
 Native extends numerical range and portable parameter/count continuation.
 

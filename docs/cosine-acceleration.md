@@ -93,9 +93,9 @@ A short example trajectory does not establish those conditions.
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [accelerate/cos manual](../../doc/src/fix_accelerate_cos.rst)
-- [implementation](../../src/MISC/fix_accelerate_cos.cpp)
-- [companion kinetic analysis](../../src/MISC/compute_viscosity_cos.cpp)
+- [accelerate/cos manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_accelerate_cos.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MISC/fix_accelerate_cos.cpp)
+- [companion kinetic analysis](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MISC/compute_viscosity_cos.cpp)
 
 Source applies acceleration along x, varies it with Cartesian z, uses
 per-owner masses, adds no potential energy/virial and is not invoked in

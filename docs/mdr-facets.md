@@ -72,12 +72,12 @@ PYTHONPATH=. python3 -m matterweave --input examples/mdr_facets.json \
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [wall/gran/region manual](../../doc/src/fix_wall_gran_region.rst)
-- [contact mapping](../../src/GRANULAR/fix_wall_gran_region.cpp), update_contacts
-- [nonlocal wall-history use](../../src/GRANULAR/fix_granular_mdr.cpp)
-- [adhesive Newton solve](../../src/GRANULAR/gran_sub_mod_normal.cpp)
-- [block](../../src/region_block.cpp), [prism](../../src/region_prism.cpp) and
-  [cylinder](../../src/region_cylinder.cpp) face geometry
+- [wall/gran/region manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_wall_gran_region.rst)
+- [contact mapping](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_wall_gran_region.cpp), update_contacts
+- [nonlocal wall-history use](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_granular_mdr.cpp)
+- [adhesive Newton solve](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/gran_sub_mod_normal.cpp)
+- [block](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_block.cpp), [prism](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_prism.cpp) and
+  [cylinder](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_cylinder.cpp) face geometry
 
 In the pinned source, c2r is filled from history slot to geometric contact
 index, then consumed in the reverse direction. These maps differ for a

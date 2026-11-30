@@ -90,9 +90,9 @@ PYTHONPATH=. python3 -m matterweave --input examples/torque_fields.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [addtorque/atom manual](../../doc/src/fix_addtorque_atom.rst)
-- [constant/equal/atom-style implementation](../../src/GRANULAR/fix_addtorque_atom.cpp)
-- [source variable language](../../doc/src/variable.rst)
+- [addtorque/atom manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_addtorque_atom.rst)
+- [constant/equal/atom-style implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_addtorque_atom.cpp)
+- [source variable language](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/variable.rst)
 
 The source evaluates equal/atom-style variables during scheduled force
 evaluations. Matched controls exercise all-equal, all-atom and mixed

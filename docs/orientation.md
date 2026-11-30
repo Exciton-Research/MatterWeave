@@ -118,10 +118,10 @@ invariant and reproducible after exact checkpoint continuation.
 ## Source reporting and audited differences
 
 References are the manuals for
-[bond order](../../doc/src/compute_orientorder_atom.rst) and
-[connected coordination](../../doc/src/compute_coord_atom.rst), and the
-[bond-order source](../../src/compute_orientorder_atom.cpp) and
-[coordination source](../../src/compute_coord_atom.cpp). Base, OPENMP and
+[bond order](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_orientorder_atom.rst) and
+[connected coordination](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_coord_atom.rst), and the
+[bond-order source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_orientorder_atom.cpp) and
+[coordination source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_coord_atom.cpp). Base, OPENMP and
 KOKKOS paths were inspected. No parent source was changed.
 
 The source reports its raw W_l column divided by sqrt(2*l+1), while its

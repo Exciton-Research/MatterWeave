@@ -82,11 +82,11 @@ PYTHONPATH=. python3 -m matterweave --input examples/breathing_regions.json \
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [variable region shapes](../../doc/src/region.rst)
-- [sphere shape and velocity](../../src/region_sphere.cpp)
-- [cylinder shape and velocity](../../src/region_cylinder.cpp)
-- [contact velocity assembly](../../src/region.cpp)
-- [granular region wall](../../src/GRANULAR/fix_wall_gran_region.cpp)
+- [variable region shapes](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/region.rst)
+- [sphere shape and velocity](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_sphere.cpp)
+- [cylinder shape and velocity](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_cylinder.cpp)
+- [contact velocity assembly](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region.cpp)
+- [granular region wall](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_wall_gran_region.cpp)
 
 Source Region::velocity_contact assigns its local contact-coordinate
 array only in the rotation branch before passing it to shape velocity.

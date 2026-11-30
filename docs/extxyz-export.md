@@ -106,10 +106,10 @@ See the [input](../examples/extxyz_export.json) and
 ## Source and independent validation
 
 At revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026),
-references are the [dump manual](../../doc/src/dump.rst),
-[output controls](../../doc/src/dump_modify.rst),
-[extxyz implementation](../../src/EXTRA-DUMP/dump_extxyz.cpp) and
-[XYZ base writer](../../src/dump_xyz.cpp).
+references are the [dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst),
+[output controls](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump_modify.rst),
+[extxyz implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-DUMP/dump_extxyz.cpp) and
+[XYZ base writer](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_xyz.cpp).
 
 The [archive](../benchmarks/results/extxyz-export/README.md) compares all
 eight source velocity/force/mass options across periodic, partial, open

@@ -101,9 +101,9 @@ Ordered native integration has a [separate archive](cundall-dynamics.md).
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [damping/cundall manual](../../doc/src/fix_damping_cundall.rst)
-- [implementation](../../src/GRANULAR/fix_damping_cundall.cpp)
-- [sphere integration](../../src/fix_nve_sphere.cpp)
+- [damping/cundall manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_damping_cundall.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_damping_cundall.cpp)
+- [sphere integration](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve_sphere.cpp)
 
 Native follows component signs, zero-product handling, group selection and
 signed type/particle scaling. Explicit ordering, power diagnostics, bounded

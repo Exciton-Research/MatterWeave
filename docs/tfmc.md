@@ -117,9 +117,9 @@ See the [input](../examples/tfmc.json) and
 [configuration/attempt runner](../examples/tfmc.py).
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026)
-are the [manual](../../doc/src/fix_tfmc.rst),
-[implementation](../../src/MC/fix_tfmc.cpp) and
-[interface](../../src/MC/fix_tfmc.h). Native follows selected mass scaling,
+are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_tfmc.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MC/fix_tfmc.cpp) and
+[interface](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MC/fix_tfmc.h). Native follows selected mass scaling,
 force bias, component order, retained velocities and geometric correction
 order. It adds portable state, bounded arithmetic, explicit resource limits
 and the relative inertia convention described above.

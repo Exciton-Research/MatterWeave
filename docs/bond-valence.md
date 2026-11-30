@@ -114,10 +114,10 @@ continuations. NVE timestep refinement gives drift ratios `4.00000` to
 `4.00046` for the two models.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_bondval.rst),
-[scalar source](../../src/EXTRA-PAIR/pair_bondval.cpp),
-[vector source](../../src/EXTRA-PAIR/pair_bondval_vec.cpp),
-[scalar OPENMP](../../src/OPENMP/pair_bondval_omp.cpp),
-[vector OPENMP](../../src/OPENMP/pair_bondval_vec_omp.cpp),
-[scalar KOKKOS](../../src/KOKKOS/pair_bondval_kokkos.cpp) and
-[vector KOKKOS](../../src/KOKKOS/pair_bondval_vec_kokkos.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_bondval.rst),
+[scalar source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_bondval.cpp),
+[vector source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_bondval_vec.cpp),
+[scalar OPENMP](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/pair_bondval_omp.cpp),
+[vector OPENMP](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/pair_bondval_vec_omp.cpp),
+[scalar KOKKOS](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/pair_bondval_kokkos.cpp) and
+[vector KOKKOS](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/pair_bondval_vec_kokkos.cpp).

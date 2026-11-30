@@ -78,9 +78,9 @@ energy and minimization.
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [spring/self manual](../../doc/src/fix_spring_self.rst)
-- [base implementation](../../src/fix_spring_self.cpp)
-- [KOKKOS implementation](../../src/KOKKOS/fix_spring_self_kokkos.cpp)
+- [spring/self manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_spring_self.rst)
+- [base implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_spring_self.cpp)
+- [KOKKOS implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_spring_self_kokkos.cpp)
 
 This model implements a constant stiffness. Time/position-dependent
 source equal/atom variables are not provided by this class. Stiffness

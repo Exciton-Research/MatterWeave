@@ -104,10 +104,10 @@ The format follows the primary wwPDB 3.3
 [CRYST1 records](https://www.wwpdb.org/documentation/file-format-content/format33/sect8.html)
 and [connectivity records](https://www.wwpdb.org/documentation/file-format-content/format33/sect10.html).
 LAMMPS revision 06428256f980b63d014d81b9ad973a6141976a1b supplies the
-[molfile manual](../../doc/src/dump_molfile.rst),
-[interface implementation](../../src/MOLFILE/dump_molfile.cpp),
-[converter](../../tools/python/dump2pdb.py) and
-[converter implementation](../../tools/python/pizza/pdbfile.py).
+[molfile manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump_molfile.rst),
+[interface implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MOLFILE/dump_molfile.cpp),
+[converter](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/tools/python/dump2pdb.py) and
+[converter implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/tools/python/pizza/pdbfile.py).
 The molfile path requires an external VMD plugin and is not counted as a
 native PDB-output comparison. Its interface also converts coordinates to
 single precision. The unchanged Python converter is run directly with

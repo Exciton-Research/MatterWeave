@@ -105,12 +105,12 @@ list management are not represented by this snapshot observer.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[pair_style zero manual](../../doc/src/pair_zero.rst),
-[pair_zero.cpp](../../src/pair_zero.cpp), and the distance mixing rules in
-[pair.cpp](../../src/pair.cpp). Actual source neighbor observations use
-[compute pair/local](../../doc/src/compute_pair_local.rst),
-[compute_pair_local.cpp](../../src/compute_pair_local.cpp) and
-[compute property/local](../../doc/src/compute_property_local.rst).
+[pair_style zero manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_zero.rst),
+[pair_zero.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_zero.cpp), and the distance mixing rules in
+[pair.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair.cpp). Actual source neighbor observations use
+[compute pair/local](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_pair_local.rst),
+[compute_pair_local.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_pair_local.cpp) and
+[compute property/local](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_property_local.rst).
 
 The [benchmark](../benchmarks/zero_pair.py) and
 [raw results](../benchmarks/results/zero-pair/results.json) include 72 matched

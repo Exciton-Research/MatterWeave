@@ -81,11 +81,11 @@ PYTHONPATH=. python3 -m matterweave --input examples/mdr_rotation.json \
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [region rotate manual](../../doc/src/region.rst)
-- [region pose, velocity and remapping](../../src/region.cpp), rotate,
+- [region rotate manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/region.rst)
+- [region pose, velocity and remapping](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region.cpp), rotate,
   set_velocity, surface and velocity_contact
-- [granular region walls](../../src/GRANULAR/fix_wall_gran_region.cpp)
-- [particle spin and slip](../../src/GRANULAR/granular_model.cpp)
+- [granular region walls](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_wall_gran_region.cpp)
+- [particle spin and slip](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/granular_model.cpp)
 
 Source pose rotation normalizes its axis, while set_velocity multiplies
 the angular rate by the raw axis vector. Native consistently normalizes

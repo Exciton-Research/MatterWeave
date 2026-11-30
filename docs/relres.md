@@ -131,8 +131,8 @@ additional native particle/bath/mode controls all continue exactly. Three
 NVE refinement series have drift ratios `3.99998` to `4.0000`.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_lj_relres.rst) and
-[serial implementation](../../src/EXTRA-PAIR/pair_lj_relres.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_lj_relres.rst) and
+[serial implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lj_relres.cpp).
 Numerical comparisons use the serial base style with Verlet integration.
 Source accelerator kernels and cluster parameter fitting are outside this
 native pair feature.

@@ -105,13 +105,13 @@ PYTHONPATH=. python3 -m matterweave --input examples/force_projection.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [lineforce manual](../../doc/src/fix_lineforce.rst) and
-  [implementation](../../src/fix_lineforce.cpp)
-- [planeforce manual](../../doc/src/fix_planeforce.rst) and
-  [implementation](../../src/fix_planeforce.cpp)
+- [lineforce manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_lineforce.rst) and
+  [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_lineforce.cpp)
+- [planeforce manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_planeforce.rst) and
+  [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_planeforce.cpp)
 - Benchmark pre-projection samples use
-  [store/force](../../doc/src/fix_store_force.rst) and its
-  [implementation](../../src/fix_store_force.cpp).
+  [store/force](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_store_force.rst) and its
+  [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_store_force.cpp).
 
 Native follows fixed directions, selected groups, component projection
 and force-stage ordering. Source normalizes direction with a bare squared

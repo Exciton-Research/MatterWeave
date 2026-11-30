@@ -86,8 +86,8 @@ unchanged and hashed in the benchmark record.
 
 References checked at LAMMPS revision
 `06428256f980b63d014d81b9ad973a6141976a1b`:
-[HDNNP manual](../../doc/src/pair_hdnnp.rst),
-[neighbor transfer and source interface](../../src/ML-HDNNP/pair_hdnnp.cpp),
+[HDNNP manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_hdnnp.rst),
+[neighbor transfer and source interface](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/ML-HDNNP/pair_hdnnp.cpp),
 and n2p2 v2.2.0 `SymFncExpRad`, `SymFncExpAngn`, `SymFncExpAngw`,
 `SymFncCompRad`, `SymFncCompAngn`, `SymFncCompAngw` and their weighted
 implementations. The pinned n2p2 source archive has SHA256

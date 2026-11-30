@@ -56,8 +56,8 @@ flips and general source variable/pressure expressions remain unsupported.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[fix deform manual](../../doc/src/fix_deform.rst) and
-[fix_deform.cpp](../../src/fix_deform.cpp), VARIABLE branches of apply_strain,
+[fix deform manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_deform.rst) and
+[fix_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_deform.cpp), VARIABLE branches of apply_strain,
 apply_volume and source's separate displacement/rate variables. The native
 operator does not change velocities and does not consume a streaming-rate
 variable. Matched source rate variables are analytic polynomial derivatives.

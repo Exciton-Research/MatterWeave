@@ -85,10 +85,10 @@ ValueError.
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [spring/rg manual](../../doc/src/fix_spring_rg.rst)
-- [base implementation](../../src/EXTRA-FIX/fix_spring_rg.cpp)
-- [mass center and gyration](../../src/group.cpp)
-- [KOKKOS implementation](../../src/KOKKOS/fix_spring_rg_kokkos.cpp)
+- [spring/rg manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_spring_rg.rst)
+- [base implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_spring_rg.cpp)
+- [mass center and gyration](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/group.cpp)
+- [KOKKOS implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_spring_rg_kokkos.cpp)
 
 The source subtracts the force term, supplying the restoring sign missing
 from the manual's displayed force equation. Its global scalar is the

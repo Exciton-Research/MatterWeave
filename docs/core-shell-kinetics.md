@@ -108,11 +108,11 @@ PYTHONPATH=. python3 examples/core_shell_kinetics.py --pair 0 1 --pair 2 3 --tar
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [temp/cs manual](../../doc/src/compute_temp_cs.rst)
-- [implementation](../../src/CORESHELL/compute_temp_cs.cpp)
-- [adiabatic core/shell model](../../doc/src/Howto_coreshell.rst)
-- [velocity bias options](../../doc/src/velocity.rst)
-- [velocity rescaling](../../src/velocity.cpp)
+- [temp/cs manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_temp_cs.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/CORESHELL/compute_temp_cs.cpp)
+- [adiabatic core/shell model](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/Howto_coreshell.rst)
+- [velocity bias options](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/velocity.rst)
+- [velocity rescaling](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/velocity.cpp)
 
 Source scalar temperature removes internal pair motion. Its vector
 instead uses raw particle velocities, despite the manual's description

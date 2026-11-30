@@ -118,8 +118,8 @@ Native retains energy `-7.29329433527e-301` and force
 raw dumps and decks are retained separately from matched controls.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_coul_slater.rst),
-[serial pair law](../../src/EXTRA-PAIR/pair_coul_slater_cut.cpp), and
-[inherited cutoff coefficients/mixing](../../src/pair_coul_cut.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_coul_slater.rst),
+[serial pair law](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_coul_slater_cut.cpp), and
+[inherited cutoff coefficients/mixing](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_coul_cut.cpp).
 Matching accelerator expressions were inspected; numerical comparisons
 use the serial base style with Verlet integration. Source files are unchanged.

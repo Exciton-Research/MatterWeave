@@ -128,10 +128,10 @@ PYTHONPATH=. python3 examples/time_correlations.py --input currents.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [ave/correlate manual](../../doc/src/fix_ave_correlate.rst)
-- [implementation](../../src/fix_ave_correlate.cpp)
-- [trapezoidal variable integration](../../src/variable.cpp)
-- [heat-flux and Green-Kubo definitions](../../doc/src/compute_heat_flux.rst)
+- [ave/correlate manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_ave_correlate.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_ave_correlate.cpp)
+- [trapezoidal variable integration](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/variable.cpp)
+- [heat-flux and Green-Kubo definitions](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_heat_flux.rst)
 
 Native named-pair order follows the implementation and printed file
 headers. The manual's displayed inequalities for auto/upper and auto/lower

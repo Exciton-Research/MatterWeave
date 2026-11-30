@@ -82,9 +82,9 @@ remaining protocol independently of its original XYZ or JSON files.
 ## Source and independent checks
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [dump manual](../../doc/src/dump.rst),
-[label/time controls](../../doc/src/dump_modify.rst) and
-[XYZ implementation](../../src/dump_xyz.cpp). Source default formatting
+(13 Nov 2026): [dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst),
+[label/time controls](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump_modify.rst) and
+[XYZ implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_xyz.cpp). Source default formatting
 uses six significant digits; a user-selected 17-digit line format supplies
 the independent full-precision comparison. Buffered and direct source
 writes are both checked. Numeric types, explicit element names, arbitrary

@@ -113,7 +113,7 @@ ratios `4.00000` to `4.00004`. Tests check Cartesian gradients and all nine
 affine cell changes, typed imports, both JSON forms and exact persistence.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_coul_diel.rst) and
-[serial implementation](../../src/EXTRA-PAIR/pair_coul_diel.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_coul_diel.rst) and
+[serial implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_coul_diel.cpp).
 Matching OPENMP, KOKKOS and GPU expressions were inspected; numerical
 comparisons use the serial base style. Source files are unchanged.

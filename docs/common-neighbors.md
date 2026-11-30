@@ -100,9 +100,9 @@ Increase the relevant bound explicitly for larger analyses. Invalid
 cutoffs, groups and limits fail clearly. Ordinary extreme distance
 scales use Cartesian norms when squared cutoffs underflow or overflow.
 
-References are the [CNA manual](../../doc/src/compute_cna_atom.rst),
-[base source](../../src/compute_cna_atom.cpp) and
-[OPENMP source](../../src/OPENMP/compute_cna_atom_omp.cpp).
+References are the [CNA manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_cna_atom.rst),
+[base source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_cna_atom.cpp) and
+[OPENMP source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/compute_cna_atom_omp.cpp).
 The source stores at most 16 nearest and eight common neighbors and
 warns when these buffers fill. Native retains complete signatures within
 its stated comparison limits. Dense noncrystal shells still classify as

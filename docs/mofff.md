@@ -139,11 +139,11 @@ matching source trajectories in the affected transition regions. Source
 files are unchanged.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[`pair_buck6d_coul_gauss.rst`](../../doc/src/pair_buck6d_coul_gauss.rst),
-[`angle_cosine_buck6d.rst`](../../doc/src/angle_cosine_buck6d.rst),
-[`pair_buck6d_coul_gauss_dsf.cpp`](../../src/MOFFF/pair_buck6d_coul_gauss_dsf.cpp),
-[`pair_buck6d_coul_gauss_long.cpp`](../../src/MOFFF/pair_buck6d_coul_gauss_long.cpp),
-and [`angle_cosine_buck6d.cpp`](../../src/MOFFF/angle_cosine_buck6d.cpp).
+[`pair_buck6d_coul_gauss.rst`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_buck6d_coul_gauss.rst),
+[`angle_cosine_buck6d.rst`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/angle_cosine_buck6d.rst),
+[`pair_buck6d_coul_gauss_dsf.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MOFFF/pair_buck6d_coul_gauss_dsf.cpp),
+[`pair_buck6d_coul_gauss_long.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MOFFF/pair_buck6d_coul_gauss_long.cpp),
+and [`angle_cosine_buck6d.cpp`](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MOFFF/angle_cosine_buck6d.cpp).
 The OPENMP angle copy shares the endpoint smoothing expression; OPENMP
 and KOKKOS Gaussian-long copies share the rounded force coefficient and
 switched special correction. Numerical reference runs use the serial base

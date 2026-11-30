@@ -109,10 +109,10 @@ give energy-drift ratios between `3.9996` and `4.0000`. Both JSON forms and
 staged runs continue exactly after original inputs are deleted.
 
 Conventions were checked against the
-[manual](../../doc/src/pair_mdf.rst) and the
-[LJ](../../src/EXTRA-PAIR/pair_lj_mdf.cpp),
-[A/B](../../src/EXTRA-PAIR/pair_lennard_mdf.cpp) and
-[Buckingham](../../src/EXTRA-PAIR/pair_buck_mdf.cpp) implementations at
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_mdf.rst) and the
+[LJ](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lj_mdf.cpp),
+[A/B](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_lennard_mdf.cpp) and
+[Buckingham](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_buck_mdf.cpp) implementations at
 LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`.
 The native implementation uses analytic serial forces, including with
 NumPy integration. Source accelerator implementations and statistical

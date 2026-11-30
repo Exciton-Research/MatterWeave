@@ -124,10 +124,10 @@ runtime and settings; independent checks verify the noise law and drift.
 ## Source and independent validation
 
 At source revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026),
-references are the [manual](../../doc/src/fix_brownian.rst),
-[point integrator](../../src/BROWNIAN/fix_brownian.cpp),
-[coefficient and RNG initialization](../../src/BROWNIAN/fix_brownian_base.cpp)
-and [KOKKOS implementation](../../src/KOKKOS/fix_brownian_kokkos.cpp).
+references are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_brownian.rst),
+[point integrator](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/BROWNIAN/fix_brownian.cpp),
+[coefficient and RNG initialization](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/BROWNIAN/fix_brownian_base.cpp)
+and [KOKKOS implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_brownian_kokkos.cpp).
 The KOKKOS variant was inspected but not executed. Its displacement/velocity
 convention matches the base path, with its own device random generator.
 Source does not store this fix's random state in restart files; native

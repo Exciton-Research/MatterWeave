@@ -88,10 +88,10 @@ Command-line export omits unknown physical time and unit labels.
 ## Independent source validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [dump manual](../../doc/src/dump.rst),
-[header/chunk writer](../../src/dump_custom.cpp),
-[format constants](../../src/dump_custom.h) and
-[unchanged converter](../../tools/binary2txt.cpp).
+(13 Nov 2026): [dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst),
+[header/chunk writer](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.cpp),
+[format constants](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.h) and
+[unchanged converter](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/tools/binary2txt.cpp).
 
 The [builder](../benchmarks/binary_export_reference.py) compiles the unchanged
 source converter with an out-of-source CMake project:

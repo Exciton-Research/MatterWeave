@@ -82,10 +82,10 @@ and [body input](../examples/cfg_body.json) show the Python and finite-body
 flows.
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[dump manual](../../doc/src/dump.rst),
-[dump_modify manual](../../doc/src/dump_modify.rst),
-[dump_cfg.cpp](../../src/dump_cfg.cpp), and
-[dump_custom.cpp](../../src/dump_custom.cpp). Native preserves more printed
+[dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst),
+[dump_modify manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump_modify.rst),
+[dump_cfg.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_cfg.cpp), and
+[dump_custom.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.cpp). Native preserves more printed
 precision than source CFG's fixed-six-decimal mass and default cell header.
 The source tenfold unwrapped display expansion is retained. Native ordinal
 filenames preserve duplicate native protocol steps; source uses step numbers.

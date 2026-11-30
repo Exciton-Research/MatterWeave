@@ -129,6 +129,6 @@ energy equality, arbitrary IDs, cutoff tails, unused overlaps, both JSON
 forms and continued staged runs after deleting the input.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_e3b.rst),
-[serial implementation](../../src/EXTRA-PAIR/pair_e3b.cpp), and
-[OPENMP implementation](../../src/OPENMP/pair_e3b_omp.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_e3b.rst),
+[serial implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_e3b.cpp), and
+[OPENMP implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/pair_e3b_omp.cpp).

@@ -96,10 +96,10 @@ restart claims.
 ## Source and independent validation
 
 At revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026),
-references are the [fix manual](../../doc/src/fix_recenter.rst),
-[implementation](../../src/fix_recenter.cpp),
-[mass-center calculation](../../src/group.cpp) and
-[KOKKOS variant](../../src/KOKKOS/fix_recenter_kokkos.cpp).
+references are the [fix manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_recenter.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_recenter.cpp),
+[mass-center calculation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/group.cpp) and
+[KOKKOS variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_recenter_kokkos.cpp).
 The KOKKOS implementation was inspected but not run. It shares the raw
 center contractions and squared displacement magnitude with the base path.
 

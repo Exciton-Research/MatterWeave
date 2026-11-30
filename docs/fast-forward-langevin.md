@@ -128,9 +128,9 @@ order, including when loading an external coordinate format.
 ## References and validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026)
-are the [manual](../../doc/src/fix_ffl.rst),
-[implementation](../../src/EXTRA-FIX/fix_ffl.cpp) and
-[interface](../../src/EXTRA-FIX/fix_ffl.h). The half-bath/Verlet order, four
+are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_ffl.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_ffl.cpp) and
+[interface](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_ffl.h). The half-bath/Verlet order, four
 flip meanings, group integration and lagged target clock follow source.
 Native extends its restart behavior with complete random/heat state; source
 does not save its RNG for exact restart. Native zero-direction rescaling,

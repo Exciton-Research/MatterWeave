@@ -107,9 +107,9 @@ and active MDR contact retain their existing physical checkpoint phases.
 ## References and validation
 
 At source revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026),
-references are the [manual](../../doc/src/fix_propel_self.rst),
-[implementation](../../src/BROWNIAN/fix_propel_self.cpp) and
-[KOKKOS implementation](../../src/KOKKOS/fix_propel_self_kokkos.cpp).
+references are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_propel_self.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/BROWNIAN/fix_propel_self.cpp) and
+[KOKKOS implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_propel_self_kokkos.cpp).
 The base reference is built without source edits with BROWNIAN, ASPHERE
 and DIPOLE enabled. The KOKKOS implementation shares the raw squared-speed
 normalization and was inspected but not executed. There is no source

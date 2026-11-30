@@ -59,14 +59,14 @@ explicit translated connection.
 ## Source conventions and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[Coulomb manual](../../doc/src/pair_coul.rst),
-[dipole manual](../../doc/src/pair_dipole.rst),
-[kspace manual](../../doc/src/kspace_style.rst),
-[neighbor developer manual](../../doc/src/Developer_par_neigh.rst),
-[pair_coul_long.cpp](../../src/KSPACE/pair_coul_long.cpp),
-[pair_lj_cut_dipole_long.cpp](../../src/DIPOLE/pair_lj_cut_dipole_long.cpp),
-[kspace_zero.cpp](../../src/kspace_zero.cpp), and
-[npair_nsq.cpp](../../src/npair_nsq.cpp). Source ghost lists include self
+[Coulomb manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_coul.rst),
+[dipole manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_dipole.rst),
+[kspace manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/kspace_style.rst),
+[neighbor developer manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/Developer_par_neigh.rst),
+[pair_coul_long.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KSPACE/pair_coul_long.cpp),
+[pair_lj_cut_dipole_long.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/DIPOLE/pair_lj_cut_dipole_long.cpp),
+[kspace_zero.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/kspace_zero.cpp), and
+[npair_nsq.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/npair_nsq.cpp). Source ghost lists include self
 images at long cutoffs. Native counts explicit lattice pairs instead and
 retains the documented library/series screening convention.
 

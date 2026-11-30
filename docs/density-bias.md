@@ -102,8 +102,8 @@ There is no extra mutable phase or checkpoint format.
 ## References and validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [fix rhok manual](../../doc/src/fix_rhok.rst) and
-[source implementation](../../src/EXTRA-FIX/fix_rhok.cpp), including its
+(13 Nov 2026): [fix rhok manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_rhok.rst) and
+[source implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_rhok.cpp), including its
 captured wavevector, normalized complex mode, force and omitted virial.
 The source registers minimization force callbacks despite the manual's
 sentence saying it is not invoked during minimization. Native minimization

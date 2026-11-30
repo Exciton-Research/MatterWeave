@@ -98,11 +98,11 @@ PYTHONPATH=. python3 -m matterweave --input examples/temperature_rescale.json \
 ```
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [manual](../../doc/src/fix_temp_rescale.rst),
-[rescaling implementation](../../src/fix_temp_rescale.cpp),
-[temperature](../../src/compute_temp.cpp),
-[COM bias](../../src/compute_temp_com.cpp) and
-[partial temperature](../../src/compute_temp_partial.cpp).
+(13 Nov 2026): [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_temp_rescale.rst),
+[rescaling implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_temp_rescale.cpp),
+[temperature](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_temp.cpp),
+[COM bias](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_temp_com.cpp) and
+[partial temperature](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_temp_partial.cpp).
 Source accepts fractions above one despite its manual's stated (0,1]
 range; native enforces the documented fractional interpolation range.
 Native numeric ramps have an explicit embedded duration and clamp beyond

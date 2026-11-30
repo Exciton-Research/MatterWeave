@@ -130,10 +130,10 @@ PYTHONPATH=. python3 -m matterweave --input examples/fire.json \
 ## Validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [style manual](../../doc/src/min_style.rst),
-[controls manual](../../doc/src/min_modify.rst),
-[FIRE source](../../src/min_fire.cpp) and
-[KOKKOS source](../../src/KOKKOS/min_fire_kokkos.cpp).
+(13 Nov 2026): [style manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_style.rst),
+[controls manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_modify.rst),
+[FIRE source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_fire.cpp) and
+[KOKKOS source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/min_fire_kokkos.cpp).
 The [archive](../benchmarks/results/fire/README.md) reports matched source
 endpoints in 800 controls (1600 initial/final configurations) for all four integrators and ABC switches, different adaptation
 settings, point/sphere systems, static groups, tilted cells and timesteps.

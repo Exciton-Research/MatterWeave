@@ -69,15 +69,15 @@ than an integrator's hidden continuation state.
 ## Source conventions and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[temp/deform manual](../../doc/src/compute_temp_deform.rst),
-[compute_temp_deform.cpp](../../src/compute_temp_deform.cpp),
-[fix deform](../../doc/src/fix_deform.rst) and
-[fix_deform.cpp](../../src/fix_deform.cpp),
-[velocity manual](../../doc/src/velocity.rst) and
-[velocity.cpp](../../src/velocity.cpp).
+[temp/deform manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_temp_deform.rst),
+[compute_temp_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_temp_deform.cpp),
+[fix deform](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_deform.rst) and
+[fix_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_deform.cpp),
+[velocity manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/velocity.rst) and
+[velocity.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/velocity.cpp).
 The KOKKOS and electron-model temperature bias expressions were inspected
-in [KOKKOS](../../src/KOKKOS/compute_temp_deform_kokkos.cpp) and
-[EFF](../../src/EFF/compute_temp_deform_eff.cpp).
+in [KOKKOS](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/compute_temp_deform_kokkos.cpp) and
+[EFF](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EFF/compute_temp_deform_eff.cpp).
 
 The [benchmark](../benchmarks/flow_thermal.py) and
 [raw controls](../benchmarks/results/flow-thermal/README.md) compare 384

@@ -143,9 +143,9 @@ initialization, stream and memory are embedded in native checkpoints; no
 original input is required for continuation.
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026)
-are the [manual](../../doc/src/fix_gld.rst),
-[implementation](../../src/EXTRA-FIX/fix_gld.cpp) and
-[interface](../../src/EXTRA-FIX/fix_gld.h). Native follows the source memory
+are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_gld.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_gld.cpp) and
+[interface](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_gld.h). Native follows the source memory
 units, splitting, uniform default, draw order, combined noise projection and
 lagged target. Native adds explicit auxiliaries, Gaussian choice, expression
 targets and portable parameters. The consulted source saves per-owner memory

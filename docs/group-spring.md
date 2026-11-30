@@ -101,10 +101,10 @@ python3 -m matterweave --input examples/group_spring.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [fix spring manual](../../doc/src/fix_spring.rst)
-- [base implementation](../../src/fix_spring.cpp)
-- [mass-center calculation](../../src/group.cpp)
-- [KOKKOS implementation](../../src/KOKKOS/fix_spring_kokkos.cpp)
+- [fix spring manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_spring.rst)
+- [base implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_spring.cpp)
+- [mass-center calculation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/group.cpp)
+- [KOKKOS implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_spring_kokkos.cpp)
 
 Both source variants replace distance by max(distance,1e-10) in energy
 and force. Below that floor their force is not the Cartesian derivative

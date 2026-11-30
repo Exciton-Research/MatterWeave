@@ -103,11 +103,11 @@ need no original inputs. See the [point input](../examples/berendsen_pressure.js
 ## Source conventions and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[pressure-coupling manual](../../doc/src/fix_press_berendsen.rst),
-[temperature manual](../../doc/src/compute_temp.rst),
-[fix_press_berendsen.cpp](../../src/fix_press_berendsen.cpp),
-[compute_temp.cpp](../../src/compute_temp.cpp), and
-[KOKKOS pressure fix](../../src/KOKKOS/fix_press_berendsen_kokkos.cpp).
+[pressure-coupling manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_press_berendsen.rst),
+[temperature manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_temp.rst),
+[fix_press_berendsen.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_press_berendsen.cpp),
+[compute_temp.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_temp.cpp), and
+[KOKKOS pressure fix](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_press_berendsen_kokkos.cpp).
 The KOKKOS variant derives its settings from the same base fix. Parent source
 was not changed.
 

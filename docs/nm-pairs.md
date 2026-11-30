@@ -69,9 +69,9 @@ and staged protocols embed resolved coefficients in checkpoints.
 
 ## Source conventions and deliberate differences
 
-References are the [N-M manual](../../doc/src/pair_nm.rst),
-[base implementation](../../src/EXTRA-PAIR/pair_nm_cut.cpp) and
-[split implementation](../../src/EXTRA-PAIR/pair_nm_cut_split.cpp).
+References are the [N-M manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_nm.rst),
+[base implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_nm_cut.cpp) and
+[split implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_nm_cut_split.cpp).
 The plain, finite-cutoff N-M energy and force match the source, including
 its energy shift. The source divides by n-m at equal powers and produces
 nonfinite forces; native evaluates the analytic limit above.

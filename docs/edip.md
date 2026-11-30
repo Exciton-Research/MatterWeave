@@ -172,8 +172,8 @@ A separate energy/length covariance check has maximum scaled energy,
 force and virial error `2.67e-15`, bringing the independent total to 74.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_edip.rst),
-[analytic source](../../src/MANYBODY/pair_edip_multi.cpp),
-[grid source](../../src/MANYBODY/pair_edip.cpp),
-[analytic OPENMP variant](../../src/OPENMP/pair_edip_multi_omp.cpp), and
-[analytic KOKKOS variant](../../src/KOKKOS/pair_edip_multi_kokkos.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_edip.rst),
+[analytic source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_edip_multi.cpp),
+[grid source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_edip.cpp),
+[analytic OPENMP variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/pair_edip_multi_omp.cpp), and
+[analytic KOKKOS variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/pair_edip_multi_kokkos.cpp).

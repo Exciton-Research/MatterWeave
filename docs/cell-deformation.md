@@ -86,9 +86,9 @@ The [point input](../examples/cell_deformation.json),
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[deformation manual](../../doc/src/fix_deform.rst),
-[fix_deform.cpp](../../src/fix_deform.cpp), and
-[domain.cpp](../../src/domain.cpp). Source controls explicitly use units box,
+[deformation manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_deform.rst),
+[fix_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_deform.cpp), and
+[domain.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/domain.cpp). Source controls explicitly use units box,
 remap x/none, every-step updates and flip no. Native uses the documented
 incremental constant-rate laws and continuous-unwrapped owner convention;
 this is not general fix deform command compatibility.

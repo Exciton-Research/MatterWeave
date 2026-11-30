@@ -73,11 +73,11 @@ PYTHONPATH=. python3 -m matterweave --input examples/momentum_control.json \
 ```
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [manual](../../doc/src/fix_momentum.rst),
-[group implementation](../../src/fix_momentum.cpp),
-[chunk implementation](../../src/EXTRA-FIX/fix_momentum_chunk.cpp),
-[orbital solve](../../src/group.cpp) and
-[thermostat chain](../../src/fix_nh.cpp).
+(13 Nov 2026): [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_momentum.rst),
+[group implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_momentum.cpp),
+[chunk implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_momentum_chunk.cpp),
+[orbital solve](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/group.cpp) and
+[thermostat chain](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nh.cpp).
 Source orbital thresholds, energy-ratio arithmetic and chunk rescaling
 differences remain documented in the [snapshot](momentum.md) and
 [chunk](chunk-momentum.md) references.

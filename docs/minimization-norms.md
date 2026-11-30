@@ -76,10 +76,10 @@ unchanged.
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [min_modify manual](../../doc/src/min_modify.rst)
-- [norm reductions](../../src/min.cpp): fnorm_sqr, fnorm_max and fnorm_inf
-- [cg stopping tests](../../src/min_cg.cpp)
-- [sd stopping tests](../../src/min_sd.cpp)
+- [min_modify manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_modify.rst)
+- [norm reductions](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min.cpp): fnorm_sqr, fnorm_max and fnorm_inf
+- [cg stopping tests](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_cg.cpp)
+- [sd stopping tests](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_sd.cpp)
 
 Native follows global, per-vector and component norm definitions. Source
 forms squared forces and compares to ftol squared using a strict less-than

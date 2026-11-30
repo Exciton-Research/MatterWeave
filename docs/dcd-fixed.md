@@ -81,8 +81,8 @@ The existing max_atoms limit also applies before allocating index arrays.
 The fixed-index and first/full versus later/partial layout follows the
 [VMD DCD reader](https://www.ks.uiuc.edu/Research/vmd/plugins/doxygen/dcdplugin_8c-source.html),
 revision 1.88, read_dcdheader, read_fixed_atoms and read_dcdstep. The pinned
-LAMMPS [dump manual](../../doc/src/dump.rst) and
-[writer](../../src/EXTRA-DUMP/dump_dcd.cpp) at revision
+LAMMPS [dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst) and
+[writer](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-DUMP/dump_dcd.cpp) at revision
 06428256f980b63d014d81b9ad973a6141976a1b write full coordinate frames;
 fixed-row compression is the native extension here. The VMD executable was
 not run.

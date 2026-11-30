@@ -112,9 +112,9 @@ PYTHONPATH=. python3 -m matterweave --input examples/force_override.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [setforce manual](../../doc/src/fix_setforce.rst)
-- [implementation](../../src/fix_setforce.cpp)
-- [Verlet integration](../../src/fix_nve.cpp)
+- [setforce manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_setforce.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_setforce.cpp)
+- [Verlet integration](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve.cpp)
 
 Native follows replacement, NULL-preservation, equal/particle expressions,
 regions, later additive forces and original-force vector semantics.

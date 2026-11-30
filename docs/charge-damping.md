@@ -105,10 +105,10 @@ remain separate extensions.
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [viscous manual](../../doc/src/fix_viscous.rst) and
-  [implementation](../../src/fix_viscous.cpp), force=-gamma*velocity
-- [QEq manual](../../doc/src/fix_qeq.rst) and
-  [dynamic inner solver](../../src/QEQ/fix_qeq_dynamic.cpp)
+- [viscous manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_viscous.rst) and
+  [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_viscous.cpp), force=-gamma*velocity
+- [QEq manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_qeq.rst) and
+  [dynamic inner solver](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/QEQ/fix_qeq_dynamic.cpp)
 - Complete native [charge-energy conventions](dynamic-charge-families.md)
 
 LAMMPS qeq/dynamic damps an inner iterative minimization, rather than

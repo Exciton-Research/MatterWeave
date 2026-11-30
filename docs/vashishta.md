@@ -147,8 +147,8 @@ Twenty-four additional native particle/bath controls continue exactly.
 Two NVE timestep series have energy-drift ratios `3.9913` to `4.0002`.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_vashishta.rst),
-[serial implementation](../../src/MANYBODY/pair_vashishta.cpp),
-[OPENMP variant](../../src/OPENMP/pair_vashishta_omp.cpp),
-[KOKKOS variant](../../src/KOKKOS/pair_vashishta_kokkos.cpp), and
-[source unit constants](../../src/update.cpp).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_vashishta.rst),
+[serial implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_vashishta.cpp),
+[OPENMP variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/pair_vashishta_omp.cpp),
+[KOKKOS variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/pair_vashishta_kokkos.cpp), and
+[source unit constants](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/update.cpp).

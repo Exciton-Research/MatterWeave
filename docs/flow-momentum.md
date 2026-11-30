@@ -102,8 +102,8 @@ PYTHONPATH=. python3 -m matterweave --input examples/flow_momentum.json \
 ## Source references and validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [flow/gauss manual](../../doc/src/fix_flow_gauss.rst) and
-[force, mass and work implementation](../../src/EXTRA-FIX/fix_flow_gauss.cpp).
+(13 Nov 2026): [flow/gauss manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_flow_gauss.rst) and
+[force, mass and work implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_flow_gauss.cpp).
 The source caches its static group mass during setup. Native uses the
 current supplied masses at each snapshot; benchmark runs keep group
 membership and masses fixed.

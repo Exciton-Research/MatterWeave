@@ -91,6 +91,6 @@ leaving active EAM diagonal pairs available for source off-diagonal mixing.
 An all-pair zero overlay would alter that source mixing selection.
 
 References checked at revision `06428256f980b63d014d81b9ad973a6141976a1b`:
-[EAM manual](../../doc/src/pair_eam.rst),
-[funcfl reading, common grids and mixing](../../src/MANYBODY/pair_eam.cpp),
-and [hybrid mixing selection](../../src/pair_hybrid.cpp).
+[EAM manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_eam.rst),
+[funcfl reading, common grids and mixing](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_eam.cpp),
+and [hybrid mixing selection](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_hybrid.cpp).

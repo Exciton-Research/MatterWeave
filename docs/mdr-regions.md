@@ -95,13 +95,13 @@ periodic directions that leave the boundary invariant.
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [wall/gran/region manual](../../doc/src/fix_wall_gran_region.rst) and
-  [force/contact implementation](../../src/GRANULAR/fix_wall_gran_region.cpp)
-- [MDR nonlocal wall updates](../../src/GRANULAR/fix_granular_mdr.cpp)
-- [MDR normal response](../../src/GRANULAR/gran_sub_mod_normal.cpp)
-- [effective radius and torque geometry](../../src/GRANULAR/granular_model.cpp)
-- [sphere](../../src/region_sphere.cpp), [cylinder](../../src/region_cylinder.cpp)
-  and [moving-region velocity](../../src/region.cpp) implementations
+- [wall/gran/region manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_wall_gran_region.rst) and
+  [force/contact implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_wall_gran_region.cpp)
+- [MDR nonlocal wall updates](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_granular_mdr.cpp)
+- [MDR normal response](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/gran_sub_mod_normal.cpp)
+- [effective radius and torque geometry](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/granular_model.cpp)
+- [sphere](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_sphere.cpp), [cylinder](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region_cylinder.cpp)
+  and [moving-region velocity](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region.cpp) implementations
 
 The [archive](../benchmarks/results/mdr-regions/README.md) retains 240 matched
 source trajectories and 38640 frames, 33 independent elastic-foundation

@@ -89,16 +89,16 @@ its distance solver.
 The conventions were checked at LAMMPS revision
 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
 
-- [min_style manual](../../doc/src/min_style.rst),
-  [conjugate-gradient implementation](../../src/min_cg.cpp)
-- [setforce](../../doc/src/fix_setforce.rst) and
-  [implementation](../../src/fix_setforce.cpp)
-- [aveforce](../../doc/src/fix_aveforce.rst) and
-  [implementation](../../src/fix_aveforce.cpp)
-- [lineforce](../../doc/src/fix_lineforce.rst) and
-  [implementation](../../src/fix_lineforce.cpp)
-- [planeforce](../../doc/src/fix_planeforce.rst) and
-  [implementation](../../src/fix_planeforce.cpp)
+- [min_style manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_style.rst),
+  [conjugate-gradient implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_cg.cpp)
+- [setforce](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_setforce.rst) and
+  [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_setforce.cpp)
+- [aveforce](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_aveforce.rst) and
+  [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_aveforce.cpp)
+- [lineforce](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_lineforce.rst) and
+  [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_lineforce.cpp)
+- [planeforce](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_planeforce.rst) and
+  [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_planeforce.cpp)
 
 The [archive](../benchmarks/results/projected-minimization/README.md)
 contains 351 matched final minima, complete source iteration output,

@@ -101,10 +101,10 @@ PYTHONPATH=. python3 -m matterweave --input examples/charge_bath.json \
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [Langevin manual](../../doc/src/fix_langevin.rst) and
-  [force implementation](../../src/fix_langevin.cpp), friction and noise scaling
-- [QEq manual](../../doc/src/fix_qeq.rst) and
-  [dynamic inner solver](../../src/QEQ/fix_qeq_dynamic.cpp)
+- [Langevin manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_langevin.rst) and
+  [force implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_langevin.cpp), friction and noise scaling
+- [QEq manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_qeq.rst) and
+  [dynamic inner solver](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/QEQ/fix_qeq_dynamic.cpp)
 - Native [charge energies and constrained masses](charge-dynamics.md)
 
 LAMMPS Langevin acts through velocity-Verlet forces and uniform random

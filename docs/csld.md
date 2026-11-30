@@ -126,8 +126,8 @@ interpretation as combined operations.
 ## References and validation
 
 References at source revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026) are the [manual](../../doc/src/fix_temp_csvr.rst) and
-[CSLD implementation](../../src/EXTRA-FIX/fix_temp_csld.cpp). The normalized
+(13 Nov 2026) are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_temp_csvr.rst) and
+[CSLD implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_temp_csld.cpp). The normalized
 Gaussian mix, old coefficient and end-of-step placement follow source;
 native bias projection, absolute-step randomness, per-action heat and
 range handling are the explicit conventions above.

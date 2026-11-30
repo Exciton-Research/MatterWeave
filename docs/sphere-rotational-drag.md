@@ -106,9 +106,9 @@ final rotational energy, current torque and instantaneous removed power.
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [viscous/sphere manual](../../doc/src/fix_viscous_sphere.rst)
-- [implementation](../../src/EXTRA-FIX/fix_viscous_sphere.cpp)
-- [sphere integration](../../src/fix_nve_sphere.cpp)
+- [viscous/sphere manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_viscous_sphere.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_viscous_sphere.cpp)
+- [sphere integration](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve_sphere.cpp)
 
 Native follows torque -gamma*scale*omega, signed coefficients, source
 per-type defaults and the explicit integration schedule. Source combines

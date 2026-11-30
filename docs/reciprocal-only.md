@@ -106,11 +106,11 @@ explicit parameters. The examples intentionally evaluate a partial energy.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[pair_style zero/coul](../../doc/src/pair_zero.rst),
-[pair_zero_coul.cpp](../../src/pair_zero_coul.cpp),
-[kspace_style](../../doc/src/kspace_style.rst),
-[ewald.cpp](../../src/KSPACE/ewald.cpp), and
-[pppm.cpp](../../src/KSPACE/pppm.cpp). Native retains the documented native
+[pair_style zero/coul](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_zero.rst),
+[pair_zero_coul.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/pair_zero_coul.cpp),
+[kspace_style](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/kspace_style.rst),
+[ewald.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KSPACE/ewald.cpp), and
+[pppm.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KSPACE/pppm.cpp). Native retains the documented native
 Fourier/mesh discretization and adds portable parameters and consistent
 background/slab cell work. Source zero/coul supplies the Coulomb cutoff and
 compatibility flags while computing no pair interactions.

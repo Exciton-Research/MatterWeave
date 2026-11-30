@@ -104,10 +104,10 @@ PYTHONPATH=. python3 -m matterweave --input examples/torque_override.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [settorque/atom manual](../../doc/src/fix_settorque_atom.rst)
-- [implementation](../../src/GRANULAR/fix_settorque_atom.cpp)
-- [sphere integrator](../../src/fix_nve_sphere.cpp)
-- [asphere integrator](../../src/ASPHERE/fix_nve_asphere.cpp)
+- [settorque/atom manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_settorque_atom.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_settorque_atom.cpp)
+- [sphere integrator](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve_sphere.cpp)
+- [asphere integrator](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/ASPHERE/fix_nve_asphere.cpp)
 
 Native follows replacement, NULL-preservation, equal/particle expression
 semantics, regions, ordered later additions and the original-torque vector.

@@ -107,8 +107,8 @@ have energy-drift ratios `3.99995` to `4.00001`. Both JSON forms and deleted-
 input staged continuation are covered.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[Coulomb manual, coul/exclude section](../../doc/src/pair_coul.rst),
-[serial implementation](../../src/EXTRA-PAIR/pair_coul_exclude.cpp), and
-[OPENMP implementation](../../src/OPENMP/pair_coul_exclude_omp.cpp).
+[Coulomb manual, coul/exclude section](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_coul.rst),
+[serial implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_coul_exclude.cpp), and
+[OPENMP implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/pair_coul_exclude_omp.cpp).
 Numerical comparisons use the serial base style with Verlet integration.
 Source distributed/accelerated kernels are outside this native correction.

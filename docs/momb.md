@@ -93,8 +93,8 @@ damping audit, source reports energy zero and NaN forces. Native energy
 unchanged raw dumps are retained separately from matched controls;
 nonfinite values are strings in valid JSON.
 
-Conventions were checked against the [manual](../../doc/src/pair_momb.rst)
-and [serial implementation](../../src/EXTRA-PAIR/pair_momb.cpp) at LAMMPS
+Conventions were checked against the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_momb.rst)
+and [serial implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_momb.cpp) at LAMMPS
 revision `06428256f980b63d014d81b9ad973a6141976a1b`. Matching OPENMP and
 KOKKOS expressions and inherited offset initialization were inspected.
 Numerical comparisons use the serial base style with Verlet integration.

@@ -80,10 +80,10 @@ Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
 
 | Interaction | Manual | Implementation |
 | --- | --- | --- |
-| Bonds | [bond_style zero](../../doc/src/bond_zero.rst) | [bond_zero.cpp](../../src/bond_zero.cpp) |
-| Angles | [angle_style zero](../../doc/src/angle_zero.rst) | [angle_zero.cpp](../../src/angle_zero.cpp) |
-| Dihedrals | [dihedral_style zero](../../doc/src/dihedral_zero.rst) | [dihedral_zero.cpp](../../src/dihedral_zero.cpp) |
-| Impropers | [improper_style zero](../../doc/src/improper_zero.rst) | [improper_zero.cpp](../../src/improper_zero.cpp) |
+| Bonds | [bond_style zero](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/bond_zero.rst) | [bond_zero.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/bond_zero.cpp) |
+| Angles | [angle_style zero](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/angle_zero.rst) | [angle_zero.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/angle_zero.cpp) |
+| Dihedrals | [dihedral_style zero](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dihedral_zero.rst) | [dihedral_zero.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dihedral_zero.cpp) |
+| Impropers | [improper_style zero](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/improper_zero.rst) | [improper_zero.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/improper_zero.cpp) |
 
 Native follows the zero energy/force/virial behavior, optional bond/angle
 references, degree conversion and nocoeff semantics. Native enforces the

@@ -97,8 +97,8 @@ PYTHONPATH=. python3 examples/momentum_swap.py --axis z --velocity-axis x \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [viscosity manual](../../doc/src/fix_viscosity.rst)
-- [implementation](../../src/EXTRA-FIX/fix_viscosity.cpp)
+- [viscosity manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_viscosity.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_viscosity.cpp)
 
 Native follows the code's bins>2 requirement and includes zero velocity
 components despite the manual's strictly positive/negative wording.

@@ -63,8 +63,8 @@ See the [point input](../examples/engineering_deformation.json),
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[deformation manual](../../doc/src/fix_deform.rst) and
-[fix_deform.cpp](../../src/fix_deform.cpp). Source erate uses initial axial
+[deformation manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_deform.rst) and
+[fix_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_deform.cpp). Source erate uses initial axial
 lengths, and shear erate uses the initial perpendicular length. The target
 helper is compared to centered axial final and tilt final source settings.
 Source controls use units box, remap x/none and flip no. These helpers do

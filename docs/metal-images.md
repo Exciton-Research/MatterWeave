@@ -90,12 +90,12 @@ restart after deleting its imported coefficient file.
 Manual and source references at revision
 `06428256f980b63d014d81b9ad973a6141976a1b`:
 
-- [EAM manual](../../doc/src/pair_eam.rst) and
-  [source](../../src/MANYBODY/pair_eam.cpp), including
-  [alloy mappings](../../src/MANYBODY/pair_eam_alloy.cpp) and
-  [FS densities](../../src/MANYBODY/pair_eam_fs.cpp).
-- [ADP manual](../../doc/src/pair_adp.rst) and
-  [source](../../src/MANYBODY/pair_adp.cpp).
+- [EAM manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_eam.rst) and
+  [source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_eam.cpp), including
+  [alloy mappings](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_eam_alloy.cpp) and
+  [FS densities](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_eam_fs.cpp).
+- [ADP manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_adp.rst) and
+  [source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_adp.cpp).
 
 LAMMPS sums environments over local and ghost image neighbors and returns
 their forces to physical owners. The native half-edge sum gives the same

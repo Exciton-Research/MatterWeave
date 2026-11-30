@@ -133,9 +133,9 @@ native checkpoint for complete continuation.
 ## Source conventions and validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026)
-are the [manual](../../doc/src/fix_gle.rst),
-[implementation](../../src/EXTRA-FIX/fix_gle.cpp) and
-[interface](../../src/EXTRA-FIX/fix_gle.h). Bath order, matrix units, stride
+are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_gle.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_gle.cpp) and
+[interface](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_gle.h). Bath order, matrix units, stride
 placement, selected integration and lagged target clock follow this source.
 Native uses Python Random and symmetric covariance roots; source uses
 Marsaglia and its stabilized triangular factorization. Positive-temperature

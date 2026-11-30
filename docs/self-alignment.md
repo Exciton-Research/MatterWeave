@@ -90,8 +90,8 @@ timestep change. Region membership is checked at the model's force phase.
 ## Source and independent validation
 
 At revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026),
-references are the [manual](../../doc/src/fix_align_self.rst) and
-[implementation](../../src/BROWNIAN/fix_align_self.cpp), including their
+references are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_align_self.rst) and
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/BROWNIAN/fix_align_self.cpp), including their
 explicit torque storage, raw cross products and quaternion normalization.
 The unchanged source reference enables BROWNIAN, ASPHERE and DIPOLE.
 

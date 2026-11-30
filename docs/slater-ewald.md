@@ -114,8 +114,8 @@ particle/bath controls all continue exactly. Three NVE refinement series
 have energy-drift ratios between `3.99998` and `4.0010`.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[Slater manual](../../doc/src/pair_coul_slater.rst),
-[long-range implementation](../../src/EXTRA-PAIR/pair_coul_slater_long.cpp),
-[Ewald manual](../../doc/src/kspace_style.rst), and
-[Ewald implementation](../../src/KSPACE/ewald.cpp). Numerical comparisons
+[Slater manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_coul_slater.rst),
+[long-range implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_coul_slater_long.cpp),
+[Ewald manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/kspace_style.rst), and
+[Ewald implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KSPACE/ewald.cpp). Numerical comparisons
 use the serial base style with Verlet integration. Source files are unchanged.

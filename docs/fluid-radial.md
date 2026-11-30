@@ -182,12 +182,12 @@ gradients, all nine affine cell changes, imports, NumPy scalar parameters,
 JSON forms and continued protocols.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-manuals for [Born/Gaussian](../../doc/src/pair_born_gauss.rst),
-[Pedone](../../doc/src/pair_pedone.rst), [UFM](../../doc/src/pair_ufm.rst)
-and [harmonic/cut](../../doc/src/pair_harmonic_cut.rst), with corresponding
-[Born/Gaussian](../../src/EXTRA-PAIR/pair_born_gauss.cpp),
-[Pedone](../../src/EXTRA-PAIR/pair_pedone.cpp),
-[UFM](../../src/EXTRA-PAIR/pair_ufm.cpp) and
-[harmonic/cut](../../src/EXTRA-PAIR/pair_harmonic_cut.cpp) implementations.
+manuals for [Born/Gaussian](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_born_gauss.rst),
+[Pedone](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_pedone.rst), [UFM](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_ufm.rst)
+and [harmonic/cut](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_harmonic_cut.rst), with corresponding
+[Born/Gaussian](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_born_gauss.cpp),
+[Pedone](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_pedone.cpp),
+[UFM](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_ufm.cpp) and
+[harmonic/cut](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-PAIR/pair_harmonic_cut.cpp) implementations.
 Matching accelerator expressions were inspected; numerical comparisons
 use serial base styles with Verlet integration. Source files are unchanged.

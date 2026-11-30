@@ -111,9 +111,9 @@ number of Gaussian draws per step; odd completed steps retain a cached
 Gaussian that must survive a checkpoint.
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026)
-are the [manual](../../doc/src/fix_baoab.rst),
-[implementation](../../src/EXTRA-FIX/fix_baoab.cpp) and
-[interface](../../src/EXTRA-FIX/fix_baoab.h). Splitting order, mass-weighted
+are the [manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_baoab.rst),
+[implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_baoab.cpp) and
+[interface](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_baoab.h). Splitting order, mass-weighted
 noise projection, selected integration and destination-step target follow
 source. Source uses Marsaglia while native uses Python Random, so warm paths
 are checked by their probability laws. Native restart additionally saves

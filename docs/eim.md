@@ -196,7 +196,7 @@ reduces maximum radial-value error from `1.57e-9` to `3.50e-13` and
 derivative error from `5.32e-7` to `1.20e-9` in the recorded controls.
 
 References: LAMMPS revision `06428256f980b63d014d81b9ad973a6141976a1b`,
-[manual](../../doc/src/pair_eim.rst),
-[serial implementation and reader](../../src/MANYBODY/pair_eim.cpp),
-[OPENMP variant](../../src/OPENMP/pair_eim_omp.cpp), and
-[published potential file](../../potentials/ffield.eim).
+[manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_eim.rst),
+[serial implementation and reader](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_eim.cpp),
+[OPENMP variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/pair_eim_omp.cpp), and
+[published potential file](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/potentials/ffield.eim).

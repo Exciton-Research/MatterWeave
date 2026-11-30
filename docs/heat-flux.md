@@ -105,12 +105,12 @@ PYTHONPATH=. python3 examples/heat_flux.py --input run.json --fields particle-fi
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [heat/flux manual](../../doc/src/compute_heat_flux.rst)
-- [implementation](../../src/compute_heat_flux.cpp)
-- [stress and centroid definitions](../../doc/src/compute_stress_atom.rst)
-- [centroid stress implementation](../../src/compute_centroid_stress_atom.cpp)
-- [particle kinetic energy](../../src/compute_ke_atom.cpp)
-- [unit conversion constants](../../src/update.cpp)
+- [heat/flux manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_heat_flux.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_heat_flux.cpp)
+- [stress and centroid definitions](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_stress_atom.rst)
+- [centroid stress implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_centroid_stress_atom.cpp)
+- [particle kinetic energy](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_ke_atom.cpp)
+- [unit conversion constants](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/update.cpp)
 
 The source receives its particle fields from separate computes and sums
 (KE+PE)*v and stress*v before applying its stress conversion. Native

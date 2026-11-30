@@ -93,10 +93,10 @@ have the same undefined xy direction as any other vertical bond.
 
 ## Source references and validation
 
-References are the [hexatic manual](../../doc/src/compute_hexorder_atom.rst),
-[base source](../../src/EXTRA-COMPUTE/compute_hexorder_atom.cpp),
-[OPENMP source](../../src/OPENMP/compute_hexorder_atom_omp.cpp) and
-[KOKKOS source](../../src/KOKKOS/compute_hexorder_atom_kokkos.cpp).
+References are the [hexatic manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_hexorder_atom.rst),
+[base source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-COMPUTE/compute_hexorder_atom.cpp),
+[OPENMP source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/OPENMP/compute_hexorder_atom_omp.cpp) and
+[KOKKOS source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/compute_hexorder_atom_kokkos.cpp).
 The reference executable enables EXTRA-COMPUTE. No parent source was
 changed.
 

@@ -109,9 +109,9 @@ PYTHONPATH=. python3 -m matterweave --input examples/nonlinear_sphere_drag.json 
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [viscous/nonlinear manual](../../doc/src/fix_viscous_nonlinear.rst)
-- [implementation](../../src/GRANULAR/fix_viscous_nonlinear.cpp)
-- [sphere integration](../../src/fix_nve_sphere.cpp)
+- [viscous/nonlinear manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_viscous_nonlinear.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/GRANULAR/fix_viscous_nonlinear.cpp)
+- [sphere integration](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve_sphere.cpp)
 
 Native follows positive fluid parameters, radius-based Reynolds number,
 uniform fluid motion and the complete uncut correlation. Source forms

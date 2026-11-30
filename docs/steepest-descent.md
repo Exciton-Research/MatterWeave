@@ -70,9 +70,9 @@ choose the same intermediate steps.
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
 (13 Nov 2026):
 
-- [min_style manual](../../doc/src/min_style.rst)
-- [steepest-descent implementation](../../src/min_sd.cpp)
-- [conjugate-gradient implementation](../../src/min_cg.cpp)
+- [min_style manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_style.rst)
+- [steepest-descent implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_sd.cpp)
+- [conjugate-gradient implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_cg.cpp)
 
 The [archive](../benchmarks/results/steepest-descent/README.md) retains
 351 matched final minima and their complete source iteration records,

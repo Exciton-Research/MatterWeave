@@ -111,10 +111,10 @@ Union and path compression find the exact component minimum. Native has
 no communication-iteration or recursion-depth limit. The independent
 archive includes a 10000-site reverse-ID chain and IDs above 2^60.
 
-References are the combined [source manual](../../doc/src/compute_cluster_atom.rst)
-and the implementations for [clusters](../../src/compute_cluster_atom.cpp),
-[fragments](../../src/compute_fragment_atom.cpp) and
-[aggregates](../../src/compute_aggregate_atom.cpp).
+References are the combined [source manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_cluster_atom.rst)
+and the implementations for [clusters](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_cluster_atom.cpp),
+[fragments](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_fragment_atom.cpp) and
+[aggregates](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_aggregate_atom.cpp).
 The inspected source tree has no OPENMP/KOKKOS variants for these three
 computes. The source propagates labels using floating-point arrays and
 up to 100 distributed communication iterations. Native is a single-node

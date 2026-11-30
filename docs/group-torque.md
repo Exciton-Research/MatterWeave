@@ -86,9 +86,9 @@ PYTHONPATH=. python3 -m matterweave --input examples/group_torque.json \
 ## Source and validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [group-torque manual](../../doc/src/fix_addtorque_group.rst),
-[force implementation](../../src/EXTRA-FIX/fix_addtorque_group.cpp) and
-[group inertia/angular solve](../../src/group.cpp).
+(13 Nov 2026): [group-torque manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_addtorque_group.rst),
+[force implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_addtorque_group.cpp) and
+[group inertia/angular solve](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/group.cpp).
 Comparisons use consistent reduced units, where the source mass/velocity
 energy conversion is one.
 

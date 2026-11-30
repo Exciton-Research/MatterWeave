@@ -94,8 +94,8 @@ first-center value. The manual's fourth-center geometry instead gives
 
 Both manuals and source were checked at revision
 `06428256f980b63d014d81b9ad973a6141976a1b`:
-[distance manual](../../doc/src/improper_distance.rst),
-[distance source](../../src/EXTRA-MOLECULE/improper_distance.cpp),
-[squared-distance manual](../../doc/src/improper_sqdistharm.rst),
-[squared-distance source](../../src/YAFF/improper_sqdistharm.cpp), and
-[global improper virial](../../src/improper.cpp).
+[distance manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/improper_distance.rst),
+[distance source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-MOLECULE/improper_distance.cpp),
+[squared-distance manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/improper_sqdistharm.rst),
+[squared-distance source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/YAFF/improper_sqdistharm.cpp), and
+[global improper virial](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/improper.cpp).

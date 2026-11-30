@@ -82,10 +82,10 @@ PYTHONPATH=. python3 -m matterweave --input examples/one_way.json \
 ## Source references and validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [oneway manual](../../doc/src/fix_oneway.rst),
-[end-of-step implementation](../../src/EXTRA-FIX/fix_oneway.cpp),
-[region membership/remapping](../../src/region.cpp) and
-[source thermostat/pressure order](../../src/fix_nh.cpp).
+(13 Nov 2026): [oneway manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_oneway.rst),
+[end-of-step implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/EXTRA-FIX/fix_oneway.cpp),
+[region membership/remapping](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/region.cpp) and
+[source thermostat/pressure order](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nh.cpp).
 
 The [archive](../benchmarks/results/one-way/README.md) contains 428 directly
 matched source controls and 13268 frames, 24 independent accelerated

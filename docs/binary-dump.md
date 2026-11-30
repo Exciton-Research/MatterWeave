@@ -94,10 +94,10 @@ PYTHONPATH=. python3 -m matterweave --input examples/binary_dump.json \
 ## Source references and validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [dump manual](../../doc/src/dump.rst),
-[format constants](../../src/dump_custom.h),
-[headers and numeric chunks](../../src/dump_custom.cpp) and
-[reference converter](../../tools/binary2txt.cpp).
+(13 Nov 2026): [dump manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/dump.rst),
+[format constants](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.h),
+[headers and numeric chunks](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/dump_custom.cpp) and
+[reference converter](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/tools/binary2txt.cpp).
 
 ```sh
 PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.binary_dump \

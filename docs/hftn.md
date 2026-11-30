@@ -93,10 +93,10 @@ A protocol minimization stage embeds the method and convergence settings,
 and completed-relaxation continuation works after deleting the source input.
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [style manual](../../doc/src/min_style.rst),
-[controls manual](../../doc/src/min_modify.rst),
-[HFTN implementation](../../src/min_hftn.cpp),
-[base minimization](../../src/min.cpp). There is no separate HFTN
+(13 Nov 2026): [style manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_style.rst),
+[controls manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_modify.rst),
+[HFTN implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_hftn.cpp),
+[base minimization](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min.cpp). There is no separate HFTN
 accelerator loop; KOKKOS uses the base implementation with restrictions
 on extra degrees of freedom.
 

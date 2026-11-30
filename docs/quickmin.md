@@ -104,11 +104,11 @@ PYTHONPATH=. python3 -m matterweave --input examples/quickmin.json \
 ## Source and independent validation
 
 References at revision 06428256f980b63d014d81b9ad973a6141976a1b
-(13 Nov 2026): [style manual](../../doc/src/min_style.rst),
-[control manual](../../doc/src/min_modify.rst),
-[explicit Euler implementation](../../src/min_quickmin.cpp),
-[base minimization](../../src/min.cpp) and
-[KOKKOS variant](../../src/KOKKOS/min_quickmin_kokkos.cpp).
+(13 Nov 2026): [style manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_style.rst),
+[control manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/min_modify.rst),
+[explicit Euler implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min_quickmin.cpp),
+[base minimization](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/min.cpp) and
+[KOKKOS variant](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/min_quickmin_kokkos.cpp).
 The KOKKOS source was inspected but not executed.
 
 The [archive](../benchmarks/results/quickmin/README.md) records 409 directly

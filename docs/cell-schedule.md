@@ -59,10 +59,10 @@ box flips and general source variable/pressure expressions remain unsupported.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[fix deform manual](../../doc/src/fix_deform.rst),
-[fix_deform.cpp](../../src/fix_deform.cpp), VARIABLE and volume branches,
-[variable manual](../../doc/src/variable.rst), and
-[variable.cpp](../../src/variable.cpp), selected-branch ternary evaluation.
+[fix deform manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_deform.rst),
+[fix_deform.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_deform.cpp), VARIABLE and volume branches,
+[variable manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/variable.rst), and
+[variable.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/variable.cpp), selected-branch ternary evaluation.
 Matched source variables express the same interpolation using nested ternary
 functions in step*dt; their separate rate variables contain the corresponding
 segment slopes and zero after the last time. Native remap x/none leaves

@@ -138,9 +138,9 @@ resumed after deleting its coefficient and library files.
 
 Both manual and implementation were checked at revision
 `06428256f980b63d014d81b9ad973a6141976a1b`:
-[COMB/COMB3 manual](../../doc/src/pair_comb.rst),
-[COMB3 source](../../src/MANYBODY/pair_comb3.cpp),
-[parameter declarations](../../src/MANYBODY/pair_comb3.h),
-[charge-fix source](../../src/MANYBODY/fix_qeq_comb.cpp),
-[parameter file](../../potentials/ffield.comb3), and
-[C/O/H library](../../potentials/lib.comb3).
+[COMB/COMB3 manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_comb.rst),
+[COMB3 source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_comb3.cpp),
+[parameter declarations](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/pair_comb3.h),
+[charge-fix source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/MANYBODY/fix_qeq_comb.cpp),
+[parameter file](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/potentials/ffield.comb3), and
+[C/O/H library](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/potentials/lib.comb3).

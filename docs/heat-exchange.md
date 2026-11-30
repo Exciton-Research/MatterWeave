@@ -85,10 +85,10 @@ PYTHONPATH=. python3 examples/heat_exchange.py --rate .1 --dt .001 --every 10
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [heat manual](../../doc/src/fix_heat.rst)
-- [scalar and atom-style implementation](../../src/fix_heat.cpp)
-- [KOKKOS implementation](../../src/KOKKOS/fix_heat_kokkos.cpp)
-- [eHEX scope](../../doc/src/fix_ehex.rst)
+- [heat manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_heat.rst)
+- [scalar and atom-style implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_heat.cpp)
+- [KOKKOS implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KOKKOS/fix_heat_kokkos.cpp)
+- [eHEX scope](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_ehex.rst)
 
 Source scalar heat is rate*Nevery*dt; its reported global scalar is the
 most recent velocity scale, rather than energy. Constant and evaluated

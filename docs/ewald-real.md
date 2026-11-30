@@ -122,12 +122,12 @@ use partial electrostatic energies.
 ## References and verification
 
 Consulted at revision 06428256f980b63d014d81b9ad973a6141976a1b (13 Nov 2026):
-[Coulomb pair manual](../../doc/src/pair_coul.rst),
-[dipole pair manual](../../doc/src/pair_dipole.rst),
-[kspace zero manual](../../doc/src/kspace_style.rst),
-[pair_coul_long.cpp](../../src/KSPACE/pair_coul_long.cpp),
-[pair_lj_cut_dipole_long.cpp](../../src/DIPOLE/pair_lj_cut_dipole_long.cpp),
-and [kspace_zero.cpp](../../src/kspace_zero.cpp). Native uses library/series
+[Coulomb pair manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_coul.rst),
+[dipole pair manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/pair_dipole.rst),
+[kspace zero manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/kspace_style.rst),
+[pair_coul_long.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/KSPACE/pair_coul_long.cpp),
+[pair_lj_cut_dipole_long.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/DIPOLE/pair_lj_cut_dipole_long.cpp),
+and [kspace_zero.cpp](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/kspace_zero.cpp). Native uses library/series
 error functions and analytic limits rather than the source polynomial
 approximation and separately canceled singular terms.
 

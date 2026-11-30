@@ -111,9 +111,9 @@ PYTHONPATH=. python3 -m matterweave --input examples/average_force.json \
 References at revision `06428256f980b63d014d81b9ad973a6141976a1b`
 (13 Nov 2026):
 
-- [aveforce manual](../../doc/src/fix_aveforce.rst)
-- [implementation](../../src/fix_aveforce.cpp)
-- [Verlet integration](../../src/fix_nve.cpp)
+- [aveforce manual](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/fix_aveforce.rst)
+- [implementation](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_aveforce.cpp)
+- [Verlet integration](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/fix_nve.cpp)
 
 Native follows arithmetic averaging, NULL-preservation, group/region
 intersection, equal offsets, empty-group early return and original-force

@@ -137,12 +137,12 @@ fractions require representable finite intermediate geometry.
 
 ## Source references and audited differences
 
-References are the manuals for [coordination](../../doc/src/compute_coord_atom.rst),
-[centrosymmetry](../../doc/src/compute_centro_atom.rst) and
-[RDF](../../doc/src/compute_rdf.rst), and the corresponding
-[coordination source](../../src/compute_coord_atom.cpp),
-[centrosymmetry source](../../src/compute_centro_atom.cpp) and
-[RDF source](../../src/compute_rdf.cpp). OPENMP versions and the available
+References are the manuals for [coordination](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_coord_atom.rst),
+[centrosymmetry](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_centro_atom.rst) and
+[RDF](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/doc/src/compute_rdf.rst), and the corresponding
+[coordination source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_coord_atom.cpp),
+[centrosymmetry source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_centro_atom.cpp) and
+[RDF source](https://github.com/lammps/lammps/blob/06428256f980b63d014d81b9ad973a6141976a1b/src/compute_rdf.cpp). OPENMP versions and the available
 KOKKOS coordination/centrosymmetry implementations were inspected.
 
 Two separate audits retain behavior outside the matched controls:
