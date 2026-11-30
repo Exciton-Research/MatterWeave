@@ -431,6 +431,7 @@ def _parse(data):
             params=potential_spec(ParticleSprings.from_state(state,**arguments))
         for field, value in params.items():
             if name=='density_mode_bias' and field=='coordinates':continue
+            if name=='group_torque_drive' and field=='torque':continue
             if name=='charge_dynamics' and field in ('damping_time','bath_seed'):continue
             if name=='mdr' and field in ('region_walls','wall_dt'):continue
             if name in ('intrinsic_torque','torque_override') and field=='torque':continue
