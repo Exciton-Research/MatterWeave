@@ -1,0 +1,3379 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "born-gaussian-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 1.3877787807814457e-17,
+        "force": 3.774758283725532e-15,
+        "energy": 1.5543122344752192e-15,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.445228907190568e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 3.469446951953614e-18,
+        "force": 3.774758283725532e-15,
+        "energy": 1.3322676295501878e-15,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 4.9873299934333204e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 3.8163916471489756e-17,
+        "force": 2.858824288409778e-15,
+        "energy": 1.6653345369377348e-15,
+        "kinetic": 4.336808689942018e-18,
+        "pressure": 6.0173220572945496e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-scan-0.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 6.938893903907228e-18,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-scan-1.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-scan-1.2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-17,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-scan-1.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 0.0,
+        "pressure": 2.168404344971009e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-scan-2.3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3877787807814457e-17,
+        "energy": 2.168404344971009e-18,
+        "kinetic": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-scan-2.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 8.673617379884035e-19,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-scan-3.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-shifted-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 3.164135620181696e-15,
+        "energy": 1.5543122344752192e-15,
+        "kinetic": 0.0,
+        "pressure": 4.445228907190568e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 1.3877787807814457e-17,
+        "force": 2.3314683517128287e-15,
+        "energy": 7.771561172376096e-16,
+        "kinetic": 1.3010426069826053e-18,
+        "pressure": 2.8731357570865868e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 2.609024107869118e-15,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 3.415236843329339e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 5.204170427930421e-17,
+        "force": 5.1209037010835345e-15,
+        "energy": 5.551115123125783e-16,
+        "kinetic": 8.673617379884035e-18,
+        "pressure": 8.294146619514109e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-scan-0.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "energy": 6.938893903907228e-18,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-scan-1.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-scan-1.2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-scan-1.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.1102230246251565e-16,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 0.0,
+        "pressure": 1.6263032587282567e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-scan-2.3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3877787807814457e-17,
+        "energy": 8.673617379884035e-19,
+        "kinetic": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-scan-2.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-18,
+        "energy": 4.336808689942018e-19,
+        "kinetic": 0.0,
+        "pressure": 6.776263578034403e-21,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-scan-3.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-signed-shifted-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 2.3314683517128287e-15,
+        "energy": 9.992007221626409e-16,
+        "kinetic": 0.0,
+        "pressure": 2.7647155398380363e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 5.204170427930421e-16,
+        "energy": 0.0,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 6.911788849595091e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 4.85722573273506e-16,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 6.098637220230962e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 3.469446951953614e-17,
+        "force": 1.4155343563970746e-15,
+        "energy": 0.0,
+        "kinetic": 6.071532165918825e-18,
+        "pressure": 1.748276003132876e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-scan-0.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.326672684688674e-17,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-scan-1.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.163336342344337e-17,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 4.0657581468206416e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-scan-1.2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.734723475976807e-17,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 2.0328790734103208e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-scan-1.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3552527156068805e-19,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 2.117582368135751e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-scan-2.3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 7.411538288475128e-22,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 1.8611563782443123e-24,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-scan-2.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.101927297073854e-25,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 9.087677628146056e-28,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-scan-3.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "born-gaussian-even-shifted-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 4.163336342344337e-16,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 0.0,
+        "pressure": 4.87890977618477e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 3.469446951953614e-18,
+        "force": 2.9004576518332215e-15,
+        "energy": 3.3306690738754696e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.445228907190568e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 1.0408340855860843e-17,
+        "force": 3.1363800445660672e-15,
+        "energy": 4.440892098500626e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 4.662069341687669e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.220446049250313e-15,
+        "velocity": 4.5102810375396984e-17,
+        "force": 2.123301534595612e-15,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 5.204170427930421e-18,
+        "pressure": 3.2526065174565133e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-scan-0.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-15,
+        "energy": 9.71445146547012e-17,
+        "kinetic": 0.0,
+        "pressure": 1.3010426069826053e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-scan-1.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-scan-1.2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-17,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-scan-1.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-scan-2.3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3877787807814457e-17,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-scan-2.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 3.469446951953614e-18,
+        "kinetic": 0.0,
+        "pressure": 1.3552527156068805e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-scan-3.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 2.3592239273284576e-15,
+        "energy": 3.3306690738754696e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 3.577867169202165e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 2.3175905639050143e-15,
+        "energy": 4.440892098500626e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 3.577867169202165e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 3.122502256758253e-17,
+        "force": 9.43689570931383e-16,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 3.0357660829594124e-18,
+        "pressure": 2.4936649967166602e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-scan-0.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-scan-1.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3877787807814457e-16,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 0.0,
+        "pressure": 1.6263032587282567e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-scan-1.2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3877787807814457e-17,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-scan-1.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 1.3877787807814457e-17,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-scan-2.3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3877787807814457e-17,
+        "energy": 6.938893903907228e-18,
+        "kinetic": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-scan-2.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 3.469446951953614e-18,
+        "kinetic": 0.0,
+        "pressure": 1.3552527156068805e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-scan-3.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "pedone-morse-shifted-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 2.220446049250313e-15,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 0.0,
+        "pressure": 3.469446951953614e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 7.771561172376096e-16,
+        "energy": 2.7755575615628914e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 7.771561172376096e-16,
+        "energy": 3.0531133177191805e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 7.047314121155779e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 3.469446951953614e-17,
+        "force": 8.049116928532385e-16,
+        "energy": 3.608224830031759e-16,
+        "kinetic": 4.336808689942018e-18,
+        "pressure": 8.131516293641283e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-scan-0.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.6653345369377348e-16,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-scan-1.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 0.0,
+        "pressure": 5.421010862427522e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-scan-1.2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "energy": 6.938893903907228e-18,
+        "kinetic": 0.0,
+        "pressure": 8.131516293641283e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-scan-1.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3877787807814457e-17,
+        "energy": 1.3877787807814457e-17,
+        "kinetic": 0.0,
+        "pressure": 2.0328790734103208e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-scan-2.3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 3.469446951953614e-18,
+        "energy": 1.0408340855860843e-17,
+        "kinetic": 0.0,
+        "pressure": 1.0164395367051604e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-scan-2.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.168404344971009e-19,
+        "energy": 3.97089045672816e-18,
+        "kinetic": 0.0,
+        "pressure": 6.352747104407253e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-scan-3.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-shifted-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 7.494005416219807e-16,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 0.0,
+        "pressure": 3.2526065174565133e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 4.440892098500626e-16,
+        "energy": 1.3877787807814457e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 5.692061405548898e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 4.996003610813204e-16,
+        "energy": 1.2836953722228372e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 5.692061405548898e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.1086244689504383e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 3.3306690738754696e-16,
+        "energy": 1.3530843112619095e-16,
+        "kinetic": 4.336808689942018e-18,
+        "pressure": 5.421010862427522e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-scan-0.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 6.938893903907228e-18,
+        "kinetic": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-scan-1.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-17,
+        "energy": 1.0408340855860843e-17,
+        "kinetic": 0.0,
+        "pressure": 2.710505431213761e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-scan-1.2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-17,
+        "energy": 8.673617379884035e-18,
+        "kinetic": 0.0,
+        "pressure": 3.3881317890172014e-20,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-scan-1.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 4.336808689942018e-19,
+        "energy": 1.214306433183765e-17,
+        "kinetic": 0.0,
+        "pressure": 8.470329472543003e-22,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-scan-2.3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.3552527156068805e-20,
+        "energy": 8.098270250461552e-18,
+        "kinetic": 0.0,
+        "pressure": 3.3087224502121107e-23,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-scan-2.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 1.7205356741102976e-22,
+        "energy": 6.4737905113936685e-18,
+        "kinetic": 0.0,
+        "pressure": 4.782137916322191e-25,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-scan-3.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "ufm-narrow-shifted-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 4.163336342344337e-16,
+        "energy": 1.0061396160665481e-16,
+        "kinetic": 0.0,
+        "pressure": 3.7947076036992655e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 6.661338147750939e-16,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 2.168404344971009e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 6.661338147750939e-16,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.168404344971009e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 1.9984014443252818e-15,
+        "energy": 4.440892098500626e-15,
+        "kinetic": 5.204170427930421e-18,
+        "pressure": 5.637851296924623e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-scan-0.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-scan-1.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-scan-1.2-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-scan-1.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "energy": 2.7755575615628914e-17,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-scan-2.3-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 2.7755575615628914e-17,
+        "energy": 1.3877787807814457e-17,
+        "kinetic": 0.0,
+        "pressure": 1.0842021724855044e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-scan-2.8-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 1.0842021724855044e-19,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-scan-3.0-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 0.0,
+        "energy": 0.0,
+        "kinetic": 0.0,
+        "pressure": 0.0,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "harmonic-shifted-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-16,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 0.0,
+        "pressure": 2.168404344971009e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "BornGaussian-weighted-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 1.1102230246251565e-15,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.1926223897340549e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "BornGaussian-weighted-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 1.0408340855860843e-17,
+        "force": 1.1379786002407855e-15,
+        "energy": 6.106226635438361e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.1926223897340549e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "BornGaussian-weighted-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 5.329070518200751e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 1.429412144204889e-15,
+        "energy": 1.3877787807814457e-15,
+        "kinetic": 3.0357660829594124e-18,
+        "pressure": 3.686287386450715e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "BornGaussian-primitive-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 0.0,
+        "pressure": 6.938893903907228e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Pedone-weighted-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 9.228728892196614e-16,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 1.4094628242311558e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Pedone-weighted-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 1.0269562977782698e-15,
+        "energy": 1.6653345369377348e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.4094628242311558e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Pedone-weighted-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.1086244689504383e-15,
+        "velocity": 4.163336342344337e-17,
+        "force": 1.0547118733938987e-15,
+        "energy": 4.996003610813204e-16,
+        "kinetic": 5.637851296924623e-18,
+        "pressure": 1.1926223897340549e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "Pedone-primitive-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "energy": 5.551115123125783e-17,
+        "kinetic": 0.0,
+        "pressure": 6.938893903907228e-17,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-weighted-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 2.2898349882893854e-16,
+        "energy": 1.249000902703301e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.1006417091906648e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-weighted-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 2.498001805406602e-16,
+        "energy": 1.1102230246251565e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 1.8973538018496328e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-weighted-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 4.440892098500626e-15,
+        "velocity": 4.163336342344337e-17,
+        "force": 6.106226635438361e-16,
+        "energy": 4.163336342344337e-16,
+        "kinetic": 5.637851296924623e-18,
+        "pressure": 7.860465750519907e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-primitive-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 8.239936510889834e-18,
+        "energy": 6.245004513516506e-17,
+        "kinetic": 0.0,
+        "pressure": 6.938893903907228e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-weighted-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 3.885780586188048e-16,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 1.0842021724855044e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-weighted-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 3.469446951953614e-18,
+        "force": 3.885780586188048e-16,
+        "energy": 3.3306690738754696e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 9.75781955236954e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-weighted-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 5.204170427930421e-17,
+        "force": 9.992007221626409e-16,
+        "energy": 1.1102230246251565e-15,
+        "kinetic": 6.071532165918825e-18,
+        "pressure": 2.3852447794681098e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-primitive-static",
+      "frames": 1,
+      "exact_restart": false,
+      "max_errors": {
+        "position": 0.0,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-17,
+        "energy": 2.220446049250313e-16,
+        "kinetic": 0.0,
+        "pressure": 1.1102230246251565e-16,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-geometric-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 7.771561172376096e-16,
+        "energy": 2.7755575615628914e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-geometric-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 7.771561172376096e-16,
+        "energy": 3.0531133177191805e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 7.047314121155779e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-geometric-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 3.469446951953614e-17,
+        "force": 8.049116928532385e-16,
+        "energy": 3.608224830031759e-16,
+        "kinetic": 4.336808689942018e-18,
+        "pressure": 8.131516293641283e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-arithmetic-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 8.049116928532385e-16,
+        "energy": 3.0531133177191805e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-arithmetic-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 8.049116928532385e-16,
+        "energy": 3.0531133177191805e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 3.7947076036992655e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-arithmetic-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 2.6645352591003757e-15,
+        "velocity": 3.122502256758253e-17,
+        "force": 7.840950111415168e-16,
+        "energy": 2.7755575615628914e-16,
+        "kinetic": 3.469446951953614e-18,
+        "pressure": 1.2061749168901237e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-sixthpower-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 7.494005416219807e-16,
+        "energy": 3.3306690738754696e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 4.336808689942018e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-sixthpower-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 3.469446951953614e-18,
+        "force": 8.326672684688674e-16,
+        "energy": 3.3306690738754696e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 6.505213034913027e-19,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "UhlenbeckFord-mixed-sixthpower-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.9968028886505635e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 1.27675647831893e-15,
+        "energy": 5.828670879282072e-16,
+        "kinetic": 3.0357660829594124e-18,
+        "pressure": 1.1926223897340549e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-geometric-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 6.661338147750939e-16,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 2.168404344971009e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-geometric-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 6.661338147750939e-16,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.168404344971009e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-geometric-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 2.7755575615628914e-17,
+        "force": 1.9984014443252818e-15,
+        "energy": 4.440892098500626e-15,
+        "kinetic": 5.204170427930421e-18,
+        "pressure": 5.637851296924623e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-arithmetic-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 6.938893903907228e-18,
+        "force": 7.771561172376096e-16,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 4.336808689942018e-19,
+        "pressure": 2.168404344971009e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-arithmetic-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 6.661338147750939e-16,
+        "energy": 8.881784197001252e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.6020852139652106e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-arithmetic-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 3.552713678800501e-15,
+        "velocity": 3.122502256758253e-17,
+        "force": 1.4432899320127035e-15,
+        "energy": 1.3322676295501878e-15,
+        "kinetic": 2.6020852139652106e-18,
+        "pressure": 2.8189256484623115e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-sixthpower-nve",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 5.551115123125783e-16,
+        "energy": 4.440892098500626e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 2.6020852139652106e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-sixthpower-nvt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.3322676295501878e-15,
+        "velocity": 0.0,
+        "force": 6.661338147750939e-16,
+        "energy": 6.661338147750939e-16,
+        "kinetic": 8.673617379884035e-19,
+        "pressure": 1.951563910473908e-18,
+        "cell": 0.0
+      }
+    },
+    {
+      "case": "HarmonicRepulsion-mixed-sixthpower-npt",
+      "frames": 13,
+      "exact_restart": true,
+      "max_errors": {
+        "position": 1.7763568394002505e-15,
+        "velocity": 2.42861286636753e-17,
+        "force": 1.0547118733938987e-15,
+        "energy": 1.9984014443252818e-15,
+        "kinetic": 1.3010426069826053e-18,
+        "pressure": 2.4936649967166602e-18,
+        "cell": 0.0
+      }
+    }
+  ],
+  "independent": [
+    {
+      "case": "born-gaussian",
+      "distance": 0.01,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 0.2,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 0.5,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 0.9,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 1.1,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 1.2,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 1.8,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 2.3,
+      "max_relative_error": 2.220446049250313e-15
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 2.999999,
+      "max_relative_error": 5.551115123125783e-16
+    },
+    {
+      "case": "born-gaussian",
+      "distance": 30.0,
+      "max_relative_error": 1.9984014443252818e-15
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 0.01,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 0.2,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 0.5,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 0.9,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 1.1,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 1.2,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 1.8,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 2.3,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 2.999999,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "born-gaussian-signed",
+      "distance": 30.0,
+      "max_relative_error": 2.6645352591003757e-15
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 0.01,
+      "max_relative_error": 6.661338147750939e-16
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 0.2,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 0.5,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 0.9,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 1.1,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 1.2,
+      "max_relative_error": 6.661338147750939e-16
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 1.8,
+      "max_relative_error": 9.992007221626409e-16
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 2.3,
+      "max_relative_error": 1.2212453270876722e-15
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 2.999999,
+      "max_relative_error": 3.3306690738754696e-15
+    },
+    {
+      "case": "born-gaussian-even",
+      "distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "pedone",
+      "distance": 0.01,
+      "max_relative_error": 3.9968028886505635e-15
+    },
+    {
+      "case": "pedone",
+      "distance": 0.2,
+      "max_relative_error": 1.1102230246251565e-15
+    },
+    {
+      "case": "pedone",
+      "distance": 0.5,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "pedone",
+      "distance": 0.9,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "pedone",
+      "distance": 1.1,
+      "max_relative_error": 8.881784197001252e-16
+    },
+    {
+      "case": "pedone",
+      "distance": 1.2,
+      "max_relative_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "pedone",
+      "distance": 1.8,
+      "max_relative_error": 6.661338147750939e-16
+    },
+    {
+      "case": "pedone",
+      "distance": 2.3,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "pedone",
+      "distance": 2.999999,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "pedone",
+      "distance": 30.0,
+      "max_relative_error": 2.9976021664879227e-15
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 0.01,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 0.2,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 0.5,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 0.9,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 1.1,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 1.2,
+      "max_relative_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 1.8,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 2.3,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 2.999999,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "pedone-morse",
+      "distance": 30.0,
+      "max_relative_error": 3.552713678800501e-15
+    },
+    {
+      "case": "ufm",
+      "distance": 0.01,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "ufm",
+      "distance": 0.2,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm",
+      "distance": 0.5,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "ufm",
+      "distance": 0.9,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "ufm",
+      "distance": 1.1,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "ufm",
+      "distance": 1.2,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "ufm",
+      "distance": 1.8,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "ufm",
+      "distance": 2.3,
+      "max_relative_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "ufm",
+      "distance": 2.999999,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "ufm",
+      "distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 0.01,
+      "max_relative_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 0.2,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 0.5,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 0.9,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 1.1,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 1.2,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 1.8,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 2.3,
+      "max_relative_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 2.999999,
+      "max_relative_error": 4.6629367034256575e-15
+    },
+    {
+      "case": "ufm-narrow",
+      "distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "harmonic",
+      "distance": 0.01,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "harmonic",
+      "distance": 0.2,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "harmonic",
+      "distance": 0.5,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "harmonic",
+      "distance": 0.9,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "harmonic",
+      "distance": 1.1,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "harmonic",
+      "distance": 1.2,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "harmonic",
+      "distance": 1.8,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "harmonic",
+      "distance": 2.3,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "harmonic",
+      "distance": 2.999999,
+      "max_relative_error": 1.7763568394002505e-15
+    },
+    {
+      "case": "harmonic",
+      "distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 0.01,
+      "max_relative_error": 8.093525849517391e-14
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 0.2,
+      "max_relative_error": 2.3092638912203256e-14
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 0.5,
+      "max_relative_error": 1.8496315590255108e-13
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 0.9,
+      "max_relative_error": 5.5067062021407764e-14
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 1.1,
+      "max_relative_error": 1.4455103780619538e-13
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 1.2,
+      "max_relative_error": 6.761258219967203e-14
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 1.8,
+      "max_relative_error": 3.9745984281580604e-14
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 2.3,
+      "max_relative_error": 7.760458942129844e-14
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 2.999999,
+      "max_relative_error": 1.4765966227514582e-13
+    },
+    {
+      "case": "ufm-scaled-tail",
+      "distance": 30.0,
+      "max_relative_error": 1.4765966227514582e-13
+    },
+    {
+      "case": "ufm-core",
+      "distance": 1e-200,
+      "max_relative_error": 2.398081733190338e-14
+    },
+    {
+      "case": "ufm-core",
+      "distance": 1e-160,
+      "max_relative_error": 8.215650382226158e-15
+    },
+    {
+      "case": "ufm-core",
+      "distance": 1e-154,
+      "max_relative_error": 8.659739592076221e-15
+    },
+    {
+      "case": "ufm-core",
+      "distance": 1e-10,
+      "max_relative_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "ufm-core",
+      "distance": 1e-08,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e-100,
+      "scaled_distance": 0.01,
+      "max_relative_error": 2.2315482794965646e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e-100,
+      "scaled_distance": 0.5,
+      "max_relative_error": 1.2989609388114332e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e-100,
+      "scaled_distance": 1.0,
+      "max_relative_error": 2.5868196473766147e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e-100,
+      "scaled_distance": 1.001,
+      "max_relative_error": 5.3179682879545e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e-100,
+      "scaled_distance": 3.0,
+      "max_relative_error": 6.927791673660977e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e-100,
+      "scaled_distance": 10.0,
+      "max_relative_error": 8.659739592076221e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e-100,
+      "scaled_distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 0.9,
+      "scaled_distance": 0.01,
+      "max_relative_error": 3.8191672047105385e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 0.9,
+      "scaled_distance": 0.5,
+      "max_relative_error": 2.886579864025407e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 0.9,
+      "scaled_distance": 1.0,
+      "max_relative_error": 1.509903313490213e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 0.9,
+      "scaled_distance": 1.001,
+      "max_relative_error": 1.0147438445073931e-13
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 0.9,
+      "scaled_distance": 3.0,
+      "max_relative_error": 6.994405055138486e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 0.9,
+      "scaled_distance": 10.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 0.9,
+      "scaled_distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e+100,
+      "scaled_distance": 0.01,
+      "max_relative_error": 1.2989609388114332e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e+100,
+      "scaled_distance": 0.5,
+      "max_relative_error": 1.1102230246251565e-15
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e+100,
+      "scaled_distance": 1.0,
+      "max_relative_error": 1.3877787807814457e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e+100,
+      "scaled_distance": 1.001,
+      "max_relative_error": 4.1744385725905886e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e+100,
+      "scaled_distance": 3.0,
+      "max_relative_error": 7.061018436615996e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e+100,
+      "scaled_distance": 10.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e-300,
+      "sigma": 1e+100,
+      "scaled_distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e-100,
+      "scaled_distance": 0.01,
+      "max_relative_error": 1.0103029524088925e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e-100,
+      "scaled_distance": 0.5,
+      "max_relative_error": 2.731148640577885e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e-100,
+      "scaled_distance": 1.0,
+      "max_relative_error": 1.4432899320127035e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e-100,
+      "scaled_distance": 1.001,
+      "max_relative_error": 1.2878587085651816e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e-100,
+      "scaled_distance": 3.0,
+      "max_relative_error": 1.554312234475219e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e-100,
+      "scaled_distance": 10.0,
+      "max_relative_error": 1.7763568394002505e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e-100,
+      "scaled_distance": 30.0,
+      "max_relative_error": 8.43769498715119e-15
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 0.9,
+      "scaled_distance": 0.01,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 0.9,
+      "scaled_distance": 0.5,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 0.9,
+      "scaled_distance": 1.0,
+      "max_relative_error": 2.220446049250313e-16
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 0.9,
+      "scaled_distance": 1.001,
+      "max_relative_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 0.9,
+      "scaled_distance": 3.0,
+      "max_relative_error": 4.440892098500626e-16
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 0.9,
+      "scaled_distance": 10.0,
+      "max_relative_error": 1.1879386363489175e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 0.9,
+      "scaled_distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e+100,
+      "scaled_distance": 0.01,
+      "max_relative_error": 4.107825191113079e-15
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e+100,
+      "scaled_distance": 0.5,
+      "max_relative_error": 5.329070518200751e-15
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e+100,
+      "scaled_distance": 1.0,
+      "max_relative_error": 7.66053886991358e-15
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e+100,
+      "scaled_distance": 1.001,
+      "max_relative_error": 6.5503158452884236e-15
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e+100,
+      "scaled_distance": 3.0,
+      "max_relative_error": 5.440092820663267e-15
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e+100,
+      "scaled_distance": 10.0,
+      "max_relative_error": 1.9206858326015208e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 0.3,
+      "sigma": 1e+100,
+      "scaled_distance": 30.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-explicit-overflow",
+      "epsilon": 1e+300,
+      "sigma": 1e-100,
+      "scaled_distance": 0.01,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-explicit-overflow",
+      "epsilon": 1e+300,
+      "sigma": 1e-100,
+      "scaled_distance": 0.5,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-explicit-overflow",
+      "epsilon": 1e+300,
+      "sigma": 1e-100,
+      "scaled_distance": 1.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-explicit-overflow",
+      "epsilon": 1e+300,
+      "sigma": 1e-100,
+      "scaled_distance": 1.001,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-explicit-overflow",
+      "epsilon": 1e+300,
+      "sigma": 1e-100,
+      "scaled_distance": 3.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-explicit-overflow",
+      "epsilon": 1e+300,
+      "sigma": 1e-100,
+      "scaled_distance": 10.0,
+      "max_relative_error": 0.0
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 1e-100,
+      "scaled_distance": 30.0,
+      "max_relative_error": 7.960299086562372e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 0.9,
+      "scaled_distance": 0.01,
+      "max_relative_error": 8.570921750106208e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 0.9,
+      "scaled_distance": 0.5,
+      "max_relative_error": 7.616129948928574e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 0.9,
+      "scaled_distance": 1.0,
+      "max_relative_error": 6.128431095930864e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 0.9,
+      "scaled_distance": 1.001,
+      "max_relative_error": 5.417888360170764e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 0.9,
+      "scaled_distance": 3.0,
+      "max_relative_error": 5.895284260759581e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 0.9,
+      "scaled_distance": 10.0,
+      "max_relative_error": 9.803269307440132e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 0.9,
+      "scaled_distance": 30.0,
+      "max_relative_error": 1.9673151996357774e-13
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 1e+100,
+      "scaled_distance": 0.01,
+      "max_relative_error": 6.061817714453355e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 1e+100,
+      "scaled_distance": 0.5,
+      "max_relative_error": 8.248957072964913e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 1e+100,
+      "scaled_distance": 1.0,
+      "max_relative_error": 9.559020242022598e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 1e+100,
+      "scaled_distance": 1.001,
+      "max_relative_error": 1.2279066652354231e-13
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 1e+100,
+      "scaled_distance": 3.0,
+      "max_relative_error": 6.472600233564663e-14
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 1e+100,
+      "scaled_distance": 10.0,
+      "max_relative_error": 1.0702549957386509e-13
+    },
+    {
+      "case": "ufm-unit-scales",
+      "epsilon": 1e+300,
+      "sigma": 1e+100,
+      "scaled_distance": 30.0,
+      "max_relative_error": 1.7152945730458669e-13
+    }
+  ],
+  "source_audits": [
+    {
+      "case": "born-gaussian-pair-cutoff",
+      "source_energy": -0.025666449750370843,
+      "source_radial_force": -0.17448274769023578,
+      "native_energy": 0.0,
+      "native_radial_force": 0.0,
+      "independent_source_residual": 2.7755575615628914e-17
+    },
+    {
+      "case": "pedone-energy-shift",
+      "source_energy": -0.18041011367776333,
+      "source_radial_force": -0.1075129001554125,
+      "native_energy": -0.18041018332304115,
+      "native_radial_force": -0.10751290015541239,
+      "predicted_energy_difference": 6.964527788490963e-08,
+      "independent_source_residual": 6.230430252867811e-17
+    },
+    {
+      "case": "ufm-small-core",
+      "source_energy": "inf",
+      "source_radial_force": "inf",
+      "native_energy": 9.624704174350894,
+      "native_radial_force": 464758001.5448894,
+      "independent_native_relative_error": 1.3322676295501878e-15
+    },
+    {
+      "case": "ufm-far-tail",
+      "source_energy": 0.0,
+      "source_radial_force": 4.1206124011067175e-19,
+      "native_energy": 3.080950195288994e-20,
+      "native_radial_force": 4.12061240110668e-19,
+      "independent_native_relative_error": 7.438494264988549e-15
+    }
+  ],
+  "native_ensembles": [
+    {
+      "case": "ensemble-BornGaussian-none-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-none-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-energy_shift-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-BornGaussian-force_shift-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-none-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-energy_shift-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-Pedone-force_shift-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-none-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-energy_shift-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-UhlenbeckFord-force_shift-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-none-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-energy_shift-body-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-point-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-point-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-point-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-point-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-sphere-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-sphere-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-sphere-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-sphere-langevin",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-body-nve",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-body-nvt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-body-npt",
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-HarmonicRepulsion-force_shift-body-langevin",
+      "exact_restart": true
+    }
+  ],
+  "refinement": [
+    {
+      "case": "BornGaussian-none",
+      "max_energy_drifts": [
+        3.3721684333798407e-09,
+        8.441902732414519e-10,
+        2.1119705984062875e-10
+      ],
+      "ratios": [
+        3.994559686682562,
+        3.997168681602318
+      ]
+    },
+    {
+      "case": "BornGaussian-energy_shift",
+      "max_energy_drifts": [
+        3.3721683223575383e-09,
+        8.441901622191494e-10,
+        2.1119705984062875e-10
+      ],
+      "ratios": [
+        3.9945600805072314,
+        3.9971681559212193
+      ]
+    },
+    {
+      "case": "BornGaussian-force_shift",
+      "max_energy_drifts": [
+        3.022554873055583e-09,
+        7.58520468657764e-10,
+        1.8962753589590875e-10
+      ],
+      "ratios": [
+        3.984803308477791,
+        4.000054449234286
+      ]
+    },
+    {
+      "case": "Pedone-none",
+      "max_energy_drifts": [
+        8.925695738071227e-10,
+        2.2314394776401514e-10,
+        5.5786375519062403e-11
+      ],
+      "ratios": [
+        3.999972137945034,
+        3.9999721381391065
+      ]
+    },
+    {
+      "case": "Pedone-energy_shift",
+      "max_energy_drifts": [
+        8.925695738071227e-10,
+        2.2314383674171268e-10,
+        5.578626449675994e-11
+      ],
+      "ratios": [
+        3.999974128078945,
+        3.999978108494302
+      ]
+    },
+    {
+      "case": "Pedone-force_shift",
+      "max_energy_drifts": [
+        1.4844891982335184e-10,
+        3.711497775782391e-11,
+        9.278577906002283e-12
+      ],
+      "ratios": [
+        3.999703860581151,
+        4.00007179266279
+      ]
+    },
+    {
+      "case": "UhlenbeckFord-none",
+      "max_energy_drifts": [
+        3.6390445101730506e-09,
+        9.0975785238534e-10,
+        2.2743923411283617e-10
+      ],
+      "ratios": [
+        4.000014400130382,
+        4.000004027159162
+      ]
+    },
+    {
+      "case": "UhlenbeckFord-energy_shift",
+      "max_energy_drifts": [
+        3.6390445101730506e-09,
+        9.097578246297644e-10,
+        2.2743923411283617e-10
+      ],
+      "ratios": [
+        4.000014522165828,
+        4.000003905124036
+      ]
+    },
+    {
+      "case": "UhlenbeckFord-force_shift",
+      "max_energy_drifts": [
+        3.6381530288398523e-09,
+        9.095349196019953e-10,
+        2.27383500917e-10
+      ],
+      "ratios": [
+        4.0000146783060035,
+        4.000004028146245
+      ]
+    },
+    {
+      "case": "HarmonicRepulsion-none",
+      "max_energy_drifts": [
+        1.1966885704595143e-08,
+        2.9917086585840025e-09,
+        7.483373920535996e-10
+      ],
+      "ratios": [
+        4.0000170705991,
+        3.99780725960266
+      ]
+    },
+    {
+      "case": "HarmonicRepulsion-energy_shift",
+      "max_energy_drifts": [
+        1.1966885704595143e-08,
+        2.9917086585840025e-09,
+        7.483373920535996e-10
+      ],
+      "ratios": [
+        4.0000170705991,
+        3.99780725960266
+      ]
+    },
+    {
+      "case": "HarmonicRepulsion-force_shift",
+      "max_energy_drifts": [
+        1.1966885704595143e-08,
+        2.9917086585840025e-09,
+        7.483373920535996e-10
+      ],
+      "ratios": [
+        4.0000170705991,
+        3.99780725960266
+      ]
+    }
+  ],
+  "exact_continuations": 198
+}
