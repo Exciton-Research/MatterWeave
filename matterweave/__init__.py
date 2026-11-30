@@ -314,3 +314,6 @@ __all__ += ["PairEntropy","pair_entropy"]
 
 from .gyration import Gyration,gyration,center_of_mass,center_of_mass_velocity
 __all__ += ["Gyration","gyration","center_of_mass","center_of_mass_velocity"]
+
+from .correlations import (Displacements,DisplacementTracker,displacements,mean_squared_displacement,non_gaussian_displacement,velocity_autocorrelation)
+__all__ += ["Displacements","DisplacementTracker","displacements","mean_squared_displacement","non_gaussian_displacement","velocity_autocorrelation"]
