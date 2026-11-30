@@ -10,9 +10,16 @@ from unittest.mock import patch
 
 from devtools.ci import archive_fixtures
 from devtools import check_docs
+from devtools.generate_api import type_name
 
 
 class ToolChecks(unittest.TestCase):
+    def test_parameter_types_preserve_union_and_literal_details(self):
+        from typing import Optional,Literal
+        self.assertEqual(type_name(Optional[float]),'float | None')
+        self.assertEqual(type_name(Literal['auto','all']),"Literal['auto', 'all']")
+        self.assertEqual(type_name(tuple[float,...]),'tuple[float, ...]')
+
     def test_archive_rejects_escape_and_links(self):
         for name, kind in [('root/tests/../../escape', tarfile.REGTYPE),
                            ('root/tests/link', tarfile.SYMTYPE)]:

@@ -393,7 +393,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 
 | Parameter | Type | Default |
 |---|---|---|
-| `angles` | `tuple` | required |
+| `angles` | `tuple[tuple[int, int, int], ...]` | required |
 | `stiffness` | `float` | required |
 | `theta0` | `float` | required |
 
@@ -525,7 +525,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 
 | Parameter | Type | Default |
 |---|---|---|
-| `bonds` | `tuple` | required |
+| `bonds` | `tuple[tuple[int, int], ...]` | required |
 | `stiffness` | `float` | required |
 | `length` | `float` | required |
 
@@ -573,7 +573,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `cutoff` | `float` | `2.5` |
 | `cutoff_mode` | `str` | `'none'` |
 | `search` | `str` | `'auto'` |
-| `special_bonds` | `Union` | `None` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
 
 ## canonical_velocity_rescale
 
@@ -1101,7 +1101,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `dielectric` | `float` | `1.0` |
 | `kappa` | `float` | `0.0` |
 | `alpha` | `float` | `0.2` |
-| `special_bonds` | `Union` | `None` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
 
 ## coulomb_exclusions
 
@@ -1289,8 +1289,8 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 
 | Parameter | Type | Default |
 |---|---|---|
-| `dihedrals` | `tuple` | required |
-| `terms` | `tuple` | required |
+| `dihedrals` | `tuple[tuple[int, int, int, int], ...]` | required |
+| `terms` | `tuple[tuple[float, int, float], ...]` | required |
 
 ## dipole_angles
 
@@ -1328,7 +1328,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `neutralizing_background` | `bool` | `False` |
 | `include_charge_charge` | `bool` | `True` |
 | `special_bonds` | `SpecialBonds` | `None` |
-| `slab_factor` | `Union` | `None` |
+| `slab_factor` | `float &#124; None` | `None` |
 
 ## dipole_ewald_real
 
@@ -1370,7 +1370,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `neutralizing_background` | `bool` | `False` |
 | `include_charge_charge` | `bool` | `True` |
 | `special_bonds` | `SpecialBonds` | `None` |
-| `slab_factor` | `Union` | `None` |
+| `slab_factor` | `float &#124; None` | `None` |
 | `mesh` | `tuple` | `(32, 32, 32)` |
 | `order` | `int` | `6` |
 | `differentiation` | `str` | `'analytic'` |
@@ -1499,8 +1499,8 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `kmax` | `int` | `7` |
 | `dielectric` | `float` | `1.0` |
 | `neutralizing_background` | `bool` | `False` |
-| `special_bonds` | `Union` | `None` |
-| `slab_factor` | `Union` | `None` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
+| `slab_factor` | `float &#124; None` | `None` |
 
 ## ewald_real
 
@@ -2137,9 +2137,9 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `epsilon` | `float` | `1.0` |
 | `sigma` | `float` | `1.0` |
 | `cutoff` | `float` | `2.5` |
-| `search` | `Literal` | `'auto'` |
+| `search` | `Literal['auto', 'all', 'cell']` | `'auto'` |
 | `skin` | `float` | `0.0` |
-| `special_bonds` | `Union` | `None` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
 | `cutoff_mode` | `str` | `'energy_shift'` |
 
 ## lennard_jones_mixture
@@ -2148,11 +2148,11 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 
 | Parameter | Type | Default |
 |---|---|---|
-| `coefficients` | `tuple` | required |
+| `coefficients` | `tuple[tuple[int, int, float, float, float], ...]` | required |
 | `mix` | `str` | `'geometric'` |
 | `skin` | `float` | `0.0` |
-| `search` | `Literal` | `'auto'` |
-| `special_bonds` | `Union` | `None` |
+| `search` | `Literal['auto', 'all', 'cell']` | `'auto'` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
 | `cutoff_mode` | `str` | `'energy_shift'` |
 
 ## linear_plastic
@@ -2455,7 +2455,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `cutoff` | `float` | `2.5` |
 | `cutoff_mode` | `str` | `'none'` |
 | `search` | `str` | `'auto'` |
-| `special_bonds` | `Union` | `None` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
 
 ## morse_bonds
 
@@ -2733,7 +2733,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `special_bonds` | `object` | `None` |
 | `differentiation` | `str` | `'analytic'` |
 | `skin` | `float` | `0.3` |
-| `slab_factor` | `Union` | `None` |
+| `slab_factor` | `float &#124; None` | `None` |
 
 ## qeq
 
@@ -2942,7 +2942,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `neutralizing_background` | `bool` | `False` |
 | `include_charge_charge` | `bool` | `True` |
 | `special_bonds` | `SpecialBonds` | `None` |
-| `slab_factor` | `Union` | `None` |
+| `slab_factor` | `float &#124; None` | `None` |
 
 ## reciprocal_dipole_pppm
 
@@ -2957,7 +2957,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `neutralizing_background` | `bool` | `False` |
 | `include_charge_charge` | `bool` | `True` |
 | `special_bonds` | `SpecialBonds` | `None` |
-| `slab_factor` | `Union` | `None` |
+| `slab_factor` | `float &#124; None` | `None` |
 | `mesh` | `tuple` | `(32, 32, 32)` |
 | `order` | `int` | `6` |
 | `differentiation` | `str` | `'analytic'` |
@@ -2973,8 +2973,8 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `kmax` | `int` | `7` |
 | `dielectric` | `float` | `1.0` |
 | `neutralizing_background` | `bool` | `False` |
-| `special_bonds` | `Union` | `None` |
-| `slab_factor` | `Union` | `None` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
+| `slab_factor` | `float &#124; None` | `None` |
 
 ## reciprocal_pppm
 
@@ -2991,7 +2991,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `special_bonds` | `object` | `None` |
 | `differentiation` | `str` | `'analytic'` |
 | `skin` | `float` | `0.3` |
-| `slab_factor` | `Union` | `None` |
+| `slab_factor` | `float &#124; None` | `None` |
 
 ## reflecting_walls
 
@@ -3249,7 +3249,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `cutoff` | `float` | `2.5` |
 | `cutoff_mode` | `str` | `'none'` |
 | `search` | `str` | `'auto'` |
-| `special_bonds` | `Union` | `None` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
 
 ## softcore_charmm_lj
 
@@ -3564,12 +3564,12 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 
 | Parameter | Type | Default |
 |---|---|---|
-| `radii` | `tuple` | required |
-| `energies` | `tuple` | required |
-| `forces` | `tuple` | required |
+| `radii` | `tuple[float, ...]` | required |
+| `energies` | `tuple[float, ...]` | required |
+| `forces` | `tuple[float, ...]` | required |
 | `skin` | `float` | `0.0` |
-| `search` | `Literal` | `'auto'` |
-| `special_bonds` | `Union` | `None` |
+| `search` | `Literal['auto', 'all', 'cell']` | `'auto'` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
 | `interpolation` | `str` | `'linear'` |
 
 ## tabulated_wall
@@ -3936,7 +3936,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `cutoff` | `float` | `2.5` |
 | `cutoff_mode` | `str` | `'none'` |
 | `search` | `str` | `'auto'` |
-| `special_bonds` | `Union` | `None` |
+| `special_bonds` | `SpecialBonds &#124; None` | `None` |
 
 ## yukawa_colloid
 

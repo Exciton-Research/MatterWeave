@@ -6,6 +6,8 @@ import inspect
 from pathlib import Path
 import re
 import sys
+import types
+import typing
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,20 @@ sys.path.insert(0,str(ROOT))
 
 def cell(value):
     return str(value).replace('|','&#124;').replace('\n',' ')
+
+
+def type_name(annotation):
+    """Render typing aliases consistently across supported Python versions."""
+    if isinstance(annotation,str):return annotation
+    if annotation is type(None):return 'None'
+    if annotation is Ellipsis:return '...'
+    origin=typing.get_origin(annotation);arguments=typing.get_args(annotation)
+    if origin in (typing.Union,getattr(types,'UnionType',typing.Union)):
+        return ' | '.join(type_name(value) for value in arguments)
+    if origin is typing.Literal:return 'Literal['+', '.join(repr(value) for value in arguments)+']'
+    if origin is not None:
+        return getattr(origin,'__name__',str(origin))+'['+', '.join(type_name(value) for value in arguments)+']'
+    return getattr(annotation,'__name__',str(annotation))
 
 
 def generate():
@@ -36,7 +52,7 @@ def generate():
                 '| Parameter | Type | Default |','|---|---|---|']
         for name,param in signature.parameters.items():
             annotation=param.annotation if param.annotation is not inspect.Parameter.empty else annotations.get(name,'unspecified')
-            kind=annotation if isinstance(annotation,str) else getattr(annotation,'__name__',str(annotation))
+            kind=type_name(annotation)
             default='required' if param.default is inspect.Parameter.empty else '`'+cell(repr(param.default))+'`'
             if re.search(r' at 0x[0-9a-fA-F]+',default):raise ValueError('unstable default representation: '+style+'.'+name)
             mode=' (keyword only)' if param.kind is inspect.Parameter.KEYWORD_ONLY else ''
