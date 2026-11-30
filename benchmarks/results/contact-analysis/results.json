@@ -1,0 +1,5698 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "lammps_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "source_controls": [
+    {
+      "case": "core-radius-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-radius-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-radius-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-radius-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-radius-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-radius-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-radius-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 4,
+      "native_rounds": 1,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-radius-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-radius-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-radius-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-radius-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-radius-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-uniform-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-uniform-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-uniform-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-uniform-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-uniform-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-uniform-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-uniform-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-uniform-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-uniform-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-uniform-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-uniform-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-uniform-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-typed-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-typed-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-typed-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-typed-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-typed-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-typed-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-typed-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 4,
+      "native_rounds": 1,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-typed-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-typed-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-typed-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "core-typed-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-typed-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 5,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-radius-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-radius-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-radius-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-radius-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-radius-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 4,
+      "native_rounds": 2,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-radius-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-radius-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-radius-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-radius-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-radius-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-radius-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-radius-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-uniform-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-uniform-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-uniform-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-uniform-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-uniform-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 4,
+      "native_rounds": 2,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-uniform-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-uniform-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-uniform-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-uniform-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-uniform-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-uniform-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-uniform-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-typed-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-typed-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-typed-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-typed-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-typed-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 4,
+      "native_rounds": 2,
+      "native_converged": false,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-typed-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-typed-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-typed-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-typed-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-typed-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "chain-typed-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-typed-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 8,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": true
+    },
+    {
+      "case": "cube-radius-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 8,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-radius-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 8,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-uniform-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-1-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-1-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-1-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-2-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-2-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-2-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-3-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-3-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-3-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 3,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-4-tries-1",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 1,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-4-tries-2",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 2,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "cube-typed-minimum-4-tries-10",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-radius-False-all",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-radius-False-half",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-radius-False-empty",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-radius-True-all",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-radius-True-half",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-radius-True-empty",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-uniform-False-all",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-uniform-False-half",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-uniform-False-empty",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-uniform-True-all",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-uniform-True-half",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-uniform-True-empty",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-typed-False-all",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-typed-False-half",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-typed-False-empty",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-typed-True-all",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-typed-True-half",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "contact-groups-typed-True-empty",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-skew-radius",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-skew-uniform",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-skew-typed",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-unwrapped-radius",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-unwrapped-uniform",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "core-unwrapped-typed",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 2,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-skew-radius",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-skew-uniform",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-skew-typed",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-unwrapped-radius",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-unwrapped-uniform",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "chain-unwrapped-typed",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 9,
+      "native_rounds": 5,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "primitive-radius-4",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "primitive-radius-7",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "primitive-uniform-4",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "primitive-uniform-7",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "primitive-typed-4",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "primitive-typed-7",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 1,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "mixed-primitive-radius-4",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "mixed-primitive-radius-7",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "mixed-primitive-uniform-4",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "mixed-primitive-uniform-7",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "mixed-primitive-typed-4",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "mixed-primitive-typed-7",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 2,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "supercell-radius-4",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "supercell-radius-7",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 27,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "supercell-uniform-4",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "supercell-uniform-7",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 27,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "supercell-typed-4",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 27,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "supercell-typed-7",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 7,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 27,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "exact-touching-radius-1",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 3,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "exact-touching-radius-2",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 3,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "exact-touching-uniform-1",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 1,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 3,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    },
+    {
+      "case": "exact-touching-uniform-2",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": true,
+      "native_removed": 3,
+      "native_rounds": 1,
+      "native_converged": true,
+      "source_convergence_warning": false
+    }
+  ],
+  "source_audits": [
+    {
+      "case": "audit-outside-group-radius",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": false,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false,
+      "audit": "outside-group",
+      "source_flags": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_flags": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_removed": 2
+    },
+    {
+      "case": "audit-outside-group-uniform",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": false,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false,
+      "audit": "outside-group",
+      "source_flags": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_flags": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_removed": 2
+    },
+    {
+      "case": "audit-outside-group-typed",
+      "frames": 2,
+      "mode": "typed",
+      "minimum_contacts": 2,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": false,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false,
+      "audit": "outside-group",
+      "source_flags": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "native_flags": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source_removed": 2
+    },
+    {
+      "case": "audit-newton-off-radius",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": false,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false,
+      "audit": "newton-off",
+      "source_flags": [
+        1
+      ],
+      "native_flags": [
+        0
+      ],
+      "source_removed": 1
+    },
+    {
+      "case": "audit-newton-off-uniform",
+      "frames": 2,
+      "mode": "uniform",
+      "minimum_contacts": 4,
+      "max_iterations": 10,
+      "exact_contacts": true,
+      "exact_rattler_flags": false,
+      "native_removed": 0,
+      "native_rounds": 0,
+      "native_converged": true,
+      "source_convergence_warning": false,
+      "audit": "newton-off",
+      "source_flags": [
+        1
+      ],
+      "native_flags": [
+        0
+      ],
+      "source_removed": 1
+    },
+    {
+      "case": "audit-final-wave-warning",
+      "frames": 2,
+      "mode": "radius",
+      "minimum_contacts": 2,
+      "max_iterations": 3,
+      "exact_contacts": true,
+      "exact_rattler_flags": false,
+      "native_removed": 5,
+      "native_rounds": 3,
+      "native_converged": true,
+      "source_convergence_warning": true,
+      "audit": "final-wave",
+      "source_flags": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_flags": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_removed": 5
+    }
+  ],
+  "independent": [
+    {
+      "case": "direct-contact-count",
+      "sample": 0,
+      "selected": null,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 8,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 4,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 0,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 1,
+      "selected": null,
+      "counts": [
+        0,
+        1,
+        3,
+        0,
+        3,
+        0,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 7,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 7,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 8,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 7,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 1,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 2,
+      "selected": null,
+      "counts": [
+        4,
+        1,
+        0,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 4,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 7,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 4,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 4,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 2,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 3,
+      "selected": null,
+      "counts": [
+        2,
+        4,
+        2,
+        1,
+        1,
+        3,
+        0,
+        4,
+        3,
+        6
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 3,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 7,
+      "rounds": 2,
+      "converged": false
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 3,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 4,
+      "selected": null,
+      "counts": [
+        6,
+        5,
+        6,
+        0,
+        4,
+        6,
+        4,
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        4,
+        0,
+        4,
+        0,
+        3,
+        0,
+        3,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 0,
+      "rounds": 0,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 4,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 5,
+      "selected": null,
+      "counts": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 9,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 5,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 6,
+      "selected": null,
+      "counts": [
+        2,
+        2,
+        0,
+        1,
+        2,
+        2,
+        3,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 7,
+      "rounds": 3,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 4,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 9,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 1,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 6,
+      "rounds": 2,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 4,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 6,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 7,
+      "selected": null,
+      "counts": [
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 4,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 9,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 7,
+      "rounds": 2,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 4,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 2,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 7,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 8,
+      "selected": null,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 4,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 4,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 4,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 8,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 9,
+      "selected": null,
+      "counts": [
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 9,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 9,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 10,
+      "selected": null,
+      "counts": [
+        2,
+        0,
+        3,
+        4,
+        0,
+        2,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 4,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 4,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 8,
+      "rounds": 1,
+      "converged": false
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 4,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 2,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 10,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 11,
+      "selected": null,
+      "counts": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 7,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 7,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 3,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 7,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": null,
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 10,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "direct-contact-count",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": null,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 1,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 1,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 2,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "rebuilt-graph-pruning",
+      "sample": 11,
+      "selected": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "minimum_contacts": 3,
+      "max_iterations": 2,
+      "count": 5,
+      "rounds": 1,
+      "converged": true
+    },
+    {
+      "case": "closed-chain",
+      "atoms": 3,
+      "rounds": 2,
+      "removal_rounds": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "case": "closed-chain",
+      "atoms": 9,
+      "rounds": 5,
+      "removal_rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "case": "closed-chain",
+      "atoms": 21,
+      "rounds": 11,
+      "removal_rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "case": "length-unit-covariance",
+      "scale": 1e-200,
+      "flags": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case": "length-unit-covariance",
+      "scale": 1e-160,
+      "flags": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case": "length-unit-covariance",
+      "scale": 1e+200,
+      "flags": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  ],
+  "native_continuations": [
+    {
+      "case": "ensemble-point-nve",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-point-nvt",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-point-npt",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-point-langevin",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-nve",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-nvt",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-npt",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-sphere-langevin",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-body-nve",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-body-nvt",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-body-npt",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    },
+    {
+      "case": "ensemble-body-langevin",
+      "frames": 9,
+      "fixed_observation_radii": 0.5,
+      "exact_restart": true
+    }
+  ]
+}
