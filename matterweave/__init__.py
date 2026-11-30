@@ -341,3 +341,6 @@ __all__ += ["KineticAnalysis","kinetic_analysis"]
 
 from .velocity_bias import ramp_velocity_bias,deformation_velocity_bias
 __all__ += ["ramp_velocity_bias","deformation_velocity_bias"]
+
+from .profile_kinetics import ProfileKinetics,profile_kinetics
+__all__ += ["ProfileKinetics","profile_kinetics"]
