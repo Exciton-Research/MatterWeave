@@ -356,3 +356,6 @@ __all__ += ["TemperatureRescaling","temperature_rescaling","rescale_temperature"
 
 from .velocity_initialization import VelocityInitialization,velocity_initialization,initialize_velocities
 __all__ += ["VelocityInitialization","velocity_initialization","initialize_velocities"]
+
+from .displacement import displace_particles,translate_particles,displace_ramp,displace_random,rotate_particles
+__all__ += ["displace_particles","translate_particles","displace_ramp","displace_random","rotate_particles"]
