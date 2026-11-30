@@ -562,6 +562,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             integrator.validate_rows(len(x))
             try:phase=builtin_from_phase(integrator.name,json.loads(integration_state))
             except (TypeError,ValueError) as exc:raise ValueError('invalid built-in integration phase: '+str(exc)) from exc
+            if phase is None:raise ValueError('unknown registered integration phase')
+            phase.validate_rows(len(x))
             if phase.to_dict()!=integrator.to_dict():raise ValueError('built-in integration phase does not match its settings')
     else:
         integration_state = None
@@ -815,6 +817,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     update_bath(forces, v, start_step + step)
             if not np.isfinite(forces).all() or not isfinite(energy):
                 raise ValueError("force or potential energy exceeds the finite range")
+            if step==0 and isinstance(integrator,RegisteredIntegrator) and callable(getattr(integrator,'prepare_phase',None)):
+                integration_state=integrator.prepare_phase(context(start_step),integration_state)
             # Cell evolution is h_dot=G*h, so upper-triangular G_ab does
             # coordinate work against W_ba. Keep the pressure observable's
             # upper tensor and the integration tensor distinct when an
