@@ -435,6 +435,7 @@ def _parse(data):
             if name=='flow_momentum_constraint' and field=='directions':continue
             if name=='one_way_gate' and field=='direction':continue
             if name=='momentum_control' and field in ('linear','angular','rescale'):continue
+            if name=='temperature_rescale' and field in ('temperature','axes','remove_com'):continue
             if name=='charge_dynamics' and field in ('damping_time','bath_seed'):continue
             if name=='mdr' and field in ('region_walls','wall_dt'):continue
             if name in ('intrinsic_torque','torque_override') and field=='torque':continue
