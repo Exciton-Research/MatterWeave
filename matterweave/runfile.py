@@ -381,7 +381,7 @@ def _parse(data):
            or entry['style'] not in STYLES for entry in entries):
         raise ValueError('expected parameters for a supported potential')
     special = None
-    pair_styles = {'zero_pair','snap','nm','nm_split','coulomb_exclusions','gromacs_lj','gromacs_coulomb','relres_lj','relres_pairs','slater_ewald','slater_coulomb','momb','mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
+    pair_styles = {'ewald_real','dipole_ewald_real','zero_pair','snap','nm','nm_split','coulomb_exclusions','gromacs_lj','gromacs_coulomb','relres_lj','relres_pairs','slater_ewald','slater_coulomb','momb','mdf_pairs','born_gaussian','pedone','uhlenbeck_ford','harmonic_repulsion','dielectric_correction','beck','pirani','wang_frenkel','yaff_pairs','damped_buckingham','mofff_pairs','lennard_jones', 'lennard_jones_mixture', 'tabulated_pair',
                    'morse', 'buckingham', 'yukawa', 'soft', 'born', 'radial_mixture', 'colloid', 'yukawa_colloid', 'coulomb', 'ewald', 'pppm', 'charmm_lj', 'qeq', 'qeq_long_range', 'thole', 'granular', 'granular_sds', 'material_contact', 'jkr_contact', 'class2_lj', 'gayberne', 'resquared', 'dipole_cut', 'dipole_ewald', 'dipole_pppm', 'dipole_sf', 'periodic_images'}
     pair_styles.update(('linear_plastic','nonlinear_plastic','charmm_force_switch','coulomb_shifted_force','tip4p_charges','mie','mie_mixture',
         'expression_pair','charge_expression_pair','sphere_expression_pair','zbl','zbl_mixture',

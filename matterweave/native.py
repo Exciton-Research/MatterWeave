@@ -4,6 +4,8 @@ No source code or import path from an input file is executed. Only classes
 listed here may be reconstructed from a run file or checkpoint.
 """
 
+from .ewald_real import EwaldReal,DipoleEwaldReal
+
 from .reciprocal_dipoles import ReciprocalDipoleEwald,ReciprocalDipolePPPM
 
 from .reciprocal_only import ReciprocalEwald,ReciprocalPPPM
@@ -171,6 +173,7 @@ from .special_bonds import SpecialBonds,DrudeSpecialBonds,ImageSpecialBonds
 
 
 STYLES = {
+    'ewald_real':EwaldReal,'dipole_ewald_real':DipoleEwaldReal,
     'reciprocal_dipole_ewald':ReciprocalDipoleEwald,'reciprocal_dipole_pppm':ReciprocalDipolePPPM,
     'reciprocal_ewald':ReciprocalEwald,'reciprocal_pppm':ReciprocalPPPM,
     'zero_pair':ZeroPair,

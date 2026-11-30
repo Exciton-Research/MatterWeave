@@ -1,3 +1,4 @@
+from .ewald_real import EwaldReal,DipoleEwaldReal
 from .reciprocal_dipoles import ReciprocalDipoleEwald,ReciprocalDipolePPPM
 from .reciprocal_only import ReciprocalEwald,ReciprocalPPPM
 from .zero_pair import ZeroPair,ZeroPairNeighbor
@@ -153,6 +154,7 @@ from .interactions import (Buckingham, CosineAngles, FENEBonds, HarmonicImproper
                            MorseBonds, OPLSDihedrals, SoftPair, TypedAngles, TypedBonds, TypedDihedrals, Yukawa)
 
 __all__ = [
+    'EwaldReal','DipoleEwaldReal',
     'ReciprocalDipoleEwald','ReciprocalDipolePPPM',
     'ReciprocalEwald','ReciprocalPPPM',
     'ZeroPair','ZeroPairNeighbor',
