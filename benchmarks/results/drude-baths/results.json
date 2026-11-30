@@ -1,0 +1,232 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "reference_revision": "06428256f980b63d014d81b9ad973a6141976a1b, 13 Nov 2026, serial DRUDE",
+  "deterministic": [
+    {
+      "case": "all-free",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 2.220446049250313e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "core-free",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 2.220446049250313e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "drude-free",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 0.0,
+      "max_pressure": 5.421010862427522e-20
+    },
+    {
+      "case": "nonpolar-free",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 0.0,
+      "max_energy": 0.0,
+      "max_kinetic": 1.1102230246251565e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "all-zero-free",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.881784197001252e-16,
+      "max_energy": 0.0,
+      "max_kinetic": 1.1102230246251565e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "core-zero-free",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 4.440892098500626e-16,
+      "max_energy": 0.0,
+      "max_kinetic": 2.220446049250313e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "all-spring",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.881784197001252e-16,
+      "max_energy": 8.673617379884035e-19,
+      "max_kinetic": 1.1102230246251565e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "core-spring",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.881784197001252e-16,
+      "max_energy": 8.673617379884035e-19,
+      "max_kinetic": 2.220446049250313e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "drude-spring",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 0.0,
+      "max_energy": 8.673617379884035e-19,
+      "max_kinetic": 2.220446049250313e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "nonpolar-spring",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 0.0,
+      "max_energy": 8.673617379884035e-19,
+      "max_kinetic": 1.1102230246251565e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "all-zero-spring",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.881784197001252e-16,
+      "max_energy": 8.673617379884035e-19,
+      "max_kinetic": 2.220446049250313e-16,
+      "max_pressure": 1.0842021724855044e-19
+    },
+    {
+      "case": "core-zero-spring",
+      "frames": 21,
+      "source_setup_alignment": "initial conservative force",
+      "exact_restart": true,
+      "max_position": 0.0,
+      "max_velocity": 0.0,
+      "max_force": 8.881784197001252e-16,
+      "max_energy": 8.673617379884035e-19,
+      "max_kinetic": 1.1102230246251565e-16,
+      "max_pressure": 1.0842021724855044e-19
+    }
+  ],
+  "analytic_cooling": {
+    "duration": 0.04,
+    "timesteps": [
+      0.0002,
+      0.0001,
+      5e-05
+    ],
+    "exact_kinetic": [
+      0.4255643739066058,
+      0.0005930778306828212
+    ],
+    "kinetic_errors": [
+      [
+        3.774845794968229e-05,
+        1.1792463136988448e-05
+      ],
+      [
+        1.8894106542377553e-05,
+        5.91349256488479e-06
+      ],
+      [
+        9.452020423628138e-06,
+        2.9610661723909184e-06
+      ]
+    ]
+  },
+  "thermal": {
+    "pairs": 512,
+    "nonpolar": 256,
+    "steps": 1000,
+    "dt": 0.0005,
+    "com_target": 0.3,
+    "internal_target": 0.01,
+    "source_kinetic_transform_error": 5.684341886080802e-14,
+    "measurements": [
+      {
+        "engine": "native",
+        "kinetics": [
+          0.298283896067363,
+          0.010453593888262704,
+          2304,
+          1536,
+          343.6230482696022,
+          8.028360106185756
+        ],
+        "com": {
+          "components": 2304,
+          "normalized_temperature": 0.9942796535578766,
+          "kurtosis": 3.078058097686637
+        },
+        "internal": {
+          "components": 1536,
+          "normalized_temperature": 1.0453593888262704,
+          "kurtosis": 2.9050147642924498
+        }
+      },
+      {
+        "engine": "source",
+        "kinetics": [
+          0.2873755711865799,
+          0.010084943612813846,
+          2304,
+          1536,
+          331.05665800694004,
+          7.745236694641033
+        ],
+        "com": {
+          "components": 2304,
+          "normalized_temperature": 0.9579185706219333,
+          "kurtosis": 3.08009382393672
+        },
+        "internal": {
+          "components": 1536,
+          "normalized_temperature": 1.0084943612813846,
+          "kurtosis": 3.064011443309442
+        }
+      }
+    ],
+    "exact_restart": true
+  },
+  "conventions": "Source Gaussian force baths act on COM and reduced internal velocity. Native random streams are independent and keyed by absolute timestep, so thermal source comparison is statistical. Source setup skips initial drag; deterministic source controls explicitly align that initial conservative force. Native normal runs apply their bath at the initial frame. Source zero=yes removes total COM bath force, including drag. Kinetic partitions use explicit 3N COM/3N internal counts, with no hidden translational subtraction."
+}
