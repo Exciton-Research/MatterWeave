@@ -568,5 +568,9 @@ __all__ += ["SoftCoreClass2LennardJones"]
 from .gapsys_coulomb import GapsysCoulomb
 __all__ += ["GapsysCoulomb"]
 
+from .softcore_morse import SoftCoreMorse
 from .gapsys_lj import GapsysLennardJones,GapsysClass2LennardJones
-__all__ += ["GapsysLennardJones","GapsysClass2LennardJones"]
+__all__ += ["SoftCoreMorse","GapsysLennardJones","GapsysClass2LennardJones"]
+
+from .free_energy import PerturbationObservation,energy_perturbation,free_energy_difference
+__all__ += ["PerturbationObservation","energy_perturbation","free_energy_difference"]
