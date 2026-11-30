@@ -1,0 +1,176 @@
+{
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+    "cpu_affinity": [
+      0
+    ],
+    "openblas_threads": "1",
+    "omp_threads": "1",
+    "steps": 3,
+    "repeats": 3,
+    "dt": 0.0002,
+    "pressure": true,
+    "initialization_excluded": true,
+    "scope": "single-host measurements; matched activation-one limits; no LAMMPS throughput comparison"
+  },
+  "cases": [
+    {
+      "family": "lj",
+      "particles": 64,
+      "trials_seconds": {
+        "ordinary": [
+          0.00042192800901830196,
+          0.00037860102020204067,
+          0.00034189701545983553
+        ],
+        "softcore": [
+          0.6463417080231011,
+          0.6467374060302973,
+          0.6456723910523579
+        ]
+      },
+      "ordinary_steps_per_second": 7923.9089170944335,
+      "softcore_steps_per_second": 4.641507677379805,
+      "softcore_time_ratio": 1707.184274564766,
+      "maximum_absolute_errors": {
+        "position": 1.6940658945086007e-21,
+        "velocity": 3.469446951953614e-18,
+        "force": 9.617144320489546e-16,
+        "energy": 7.105427357601002e-15,
+        "pressure": 6.661338147750939e-16
+      }
+    },
+    {
+      "family": "charmm",
+      "particles": 64,
+      "trials_seconds": {
+        "ordinary": [
+          0.001280372031033039,
+          0.0013167670695111156,
+          0.001209335052408278
+        ],
+        "softcore": [
+          0.6507724930997938,
+          0.6492981479968876,
+          0.6493401949992403
+        ]
+      },
+      "ordinary_steps_per_second": 2343.0689887684584,
+      "softcore_steps_per_second": 4.62007438181693,
+      "softcore_time_ratio": 507.1496246878612,
+      "maximum_absolute_errors": {
+        "position": 0.0,
+        "velocity": 1.3877787807814457e-17,
+        "force": 7.815335835090198e-16,
+        "energy": 0.0,
+        "pressure": 6.106226635438361e-16
+      }
+    },
+    {
+      "family": "lj",
+      "particles": 216,
+      "trials_seconds": {
+        "ordinary": [
+          0.0007129380246624351,
+          0.0007124490803107619,
+          0.0006974160205572844
+        ],
+        "softcore": [
+          5.109503065934405,
+          5.1225298759527504,
+          5.121374243986793
+        ]
+      },
+      "ordinary_steps_per_second": 4210.827247740197,
+      "softcore_steps_per_second": 0.5857802724576159,
+      "softcore_time_ratio": 7188.40740415148,
+      "maximum_absolute_errors": {
+        "position": 8.470329472543003e-22,
+        "velocity": 1.3877787807814457e-17,
+        "force": 1.2671890294214559e-15,
+        "energy": 2.842170943040401e-14,
+        "pressure": 1.3322676295501878e-15
+      }
+    },
+    {
+      "family": "charmm",
+      "particles": 216,
+      "trials_seconds": {
+        "ordinary": [
+          0.0031532879220321774,
+          0.003125700051896274,
+          0.003008515923283994
+        ],
+        "softcore": [
+          5.101602186099626,
+          5.119481506990269,
+          5.110923566040583
+        ]
+      },
+      "ordinary_steps_per_second": 959.7849922227773,
+      "softcore_steps_per_second": 0.5869780600777191,
+      "softcore_time_ratio": 1635.1292450278233,
+      "maximum_absolute_errors": {
+        "position": 6.776263578034403e-21,
+        "velocity": 2.7755575615628914e-17,
+        "force": 1.0460382560140147e-15,
+        "energy": 2.842170943040401e-14,
+        "pressure": 8.326672684688674e-16
+      }
+    },
+    {
+      "family": "lj",
+      "particles": 512,
+      "trials_seconds": {
+        "ordinary": [
+          0.0014425120316445827,
+          0.0013957780320197344,
+          0.0013343669706955552
+        ],
+        "softcore": [
+          23.94655337894801,
+          23.548338109976612,
+          23.541403735987842
+        ]
+      },
+      "ordinary_steps_per_second": 2149.338885681491,
+      "softcore_steps_per_second": 0.12739752529411,
+      "softcore_time_ratio": 16871.119597649373,
+      "maximum_absolute_errors": {
+        "position": 6.776263578034403e-21,
+        "velocity": 2.7755575615628914e-17,
+        "force": 1.1846263987119743e-15,
+        "energy": 5.684341886080802e-14,
+        "pressure": 2.7755575615628914e-15
+      }
+    },
+    {
+      "family": "charmm",
+      "particles": 512,
+      "trials_seconds": {
+        "ordinary": [
+          0.009968209080398083,
+          0.006430831970646977,
+          0.006285757990553975
+        ],
+        "softcore": [
+          23.484280140022747,
+          23.46106497605797,
+          23.552471279981546
+        ]
+      },
+      "ordinary_steps_per_second": 466.50262574006945,
+      "softcore_steps_per_second": 0.12774502697603632,
+      "softcore_time_ratio": 3651.8261163119923,
+      "maximum_absolute_errors": {
+        "position": 6.617444900424222e-24,
+        "velocity": 1.3877787807814457e-17,
+        "force": 1.054379836478575e-15,
+        "energy": 5.684341886080802e-14,
+        "pressure": 1.4432899320127035e-15
+      }
+    }
+  ]
+}

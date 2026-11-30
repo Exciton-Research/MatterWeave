@@ -1,0 +1,17 @@
+F..
+======================================================================
+FAIL: test_charged_constrained_cli_restart (test_native_runfile.Execution.test_charged_constrained_cli_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/build/scope-audit/unpacked/matterweave-0.2.0/tests/test_native_runfile.py", line 73, in test_charged_constrained_cli_restart
+    full = cli('--input',example,'--extended-energy','--pressure','--temperature')
+  File "/home/tshi/lammps/matterweave/build/scope-audit/unpacked/matterweave-0.2.0/tests/test_native_runfile.py", line 71, in cli
+    self.assertEqual(result.returncode,0,result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : python3 -m matterweave: [Errno 2] No such file or directory: '/home/tshi/lammps/matterweave/build/scope-audit/unpacked/matterweave-0.2.0/examples/native-charged-chain.json'
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.274s
+
+FAILED (failures=1)

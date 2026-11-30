@@ -1,0 +1,135 @@
+{
+  "audit_date": "2026-11-30",
+  "status": "audit_complete_open_findings",
+  "production_implementation_changed": false,
+  "baseline_modules_byte_exact_with_tested_wheel": 307,
+  "baseline_wheel_sha256": "e635421dd9a1fa5b43274a7a2869876f4d24800d4e74bab8ac6d30315a473bb0",
+  "baseline_test_count": 2379,
+  "baseline_full_suite_rerun_during_audit": false,
+  "fresh_python314_focused_tests": 37,
+  "fresh_python314_focused_tests_passed": true,
+  "python310_test_entries": 2373,
+  "python310_failures": 3,
+  "python310_errors": 1,
+  "python310_skips": 755,
+  "sdist_test_count": 3,
+  "sdist_test_failures": 1,
+  "sdist_sha256": "73666917b0663a248f8cc5989686928d4b2b8e50beb471b4b704cc7dd0d3f609",
+  "inventory": {
+    "modules": 307,
+    "styles": 272,
+    "exports": 578,
+    "missing_exports": [],
+    "duplicate_exports": [],
+    "registry_classes_not_exported": [],
+    "examples": 275,
+    "example_passed": 275,
+    "example_failures": [],
+    "documents": 317,
+    "broken_local_links": []
+  },
+  "mbar_cases": 2,
+  "lost_virial_controls": 11,
+  "performance_cases": 6,
+  "performance_cpu": "12th Gen Intel(R) Core(TM) i9-12900K",
+  "findings": [
+    {
+      "id": "A01",
+      "severity": "P1",
+      "category": "correctness",
+      "title": "MBAR can silently report a wrong converged solution",
+      "location": "matterweave/multistate.py:87",
+      "evidence": "For u=((0,0),(1000,-800)) and counts=(1,1), MBAR returns f1=0 in one iteration with residual=0; both the exact two-state solution and stable BAR give 100.",
+      "cause": "Self-consistent update size is used as the convergence gate. Weak overlap and finite log-sum precision can make an unresolved update round to zero.",
+      "action": "Use a conditioning-aware convergence method or explicitly reject unresolved overlap. Add this analytic case and multi-state weak-overlap cases before trusting returned convergence.",
+      "reproduction": "PYTHONPATH=. python3 -m benchmarks.scope_audit --out /tmp/mw-audit"
+    },
+    {
+      "id": "A02",
+      "severity": "P2",
+      "category": "correctness",
+      "title": "Premature radial-force rounding loses finite virial and pressure",
+      "location": "matterweave/softcore_lj.py:99",
+      "additional_locations": [
+        "matterweave/softcore_coulomb.py:103",
+        "matterweave/radial_mixture.py"
+      ],
+      "evidence": "All nine soft-core/Gapsys leaves and typed/image representatives return zero xx virial in the saved controls, although exact dimensional formulas and affine energy differences are nonzero and finite. Coulomb at r=1e200 gives energy=1e-200, radial force rounding to zero, and expected xx virial=1e-200; the finite-volume fixture has expected pxx=2.5e-201 but reports zero.",
+      "cause": "The radial force is converted to float before contraction with the displacement for cell work. Fraction accumulation cannot recover an already underflowed force.",
+      "action": "Retain sufficient range through independent force and virial contractions, or explicitly reject unsupported cases. Test affine work across all siblings, typed tables and images.",
+      "scope": "Extreme valid dimensional inputs; not evidence of wrong pressure at ordinary simulation scales."
+    },
+    {
+      "id": "A03",
+      "severity": "P2",
+      "category": "packaging",
+      "title": "Source distribution includes tests without their required examples",
+      "location": "pyproject.toml:19",
+      "additional_locations": [
+        "tests/test_native_runfile.py:65"
+      ],
+      "evidence": "The setuptools 78.1.1 sdist contains 307 runtime modules and 341 test files, but zero docs/examples/benchmark files and no tests package initializer. Unpacking it and running test_native_runfile.py gives one failure out of three because examples/native-charged-chain.json is missing.",
+      "action": "Define an explicit source-archive manifest. Include required internal test fixtures and intended docs/examples, or omit development tests and document the checkout requirement. Add an unpacked-sdist test gate.",
+      "reproduction": "Build an sdist with setuptools.build_meta.build_sdist, unpack it, then run python3 -m unittest discover -s tests -p test_native_runfile.py from its root with NumPy."
+    },
+    {
+      "id": "A04",
+      "severity": "P2",
+      "category": "compatibility",
+      "title": "The verification suite does not pass on the declared Python 3.10 floor",
+      "location": "tests/test_lifted_image_exclusions.py:35",
+      "additional_locations": [
+        "pyproject.toml:9",
+        "tests/test_cosine_acceleration.py:60",
+        "tests/test_induced_dipoles.py:67",
+        "tests/test_zbl.py:115"
+      ],
+      "evidence": "Python 3.10.12 without site-packages ran 2373 discovered entries, with 755 skips, three failures and one import error. A starred subscript prevents one seven-test module from loading. Three other assertions assume newer summation or rounding. All 307 production modules compile under 3.10.",
+      "action": "Keep tests valid at the declared floor, replace summation-dependent exact oracles with sound independent expectations, and run a supported-version matrix. This audit does not establish a production syntax incompatibility.",
+      "reproduction": "python3.10 -S -m unittest discover -s tests"
+    },
+    {
+      "id": "A05",
+      "severity": "P2",
+      "category": "performance",
+      "title": "New high-precision reference paths have a substantial practical throughput gap",
+      "location": "matterweave/softcore_lj.py:93",
+      "evidence": "At 512 particles, three-step, three-repeat matched activation-one measurements give about 0.127 soft-core LJ steps/s versus 2149 optimized ordinary LJ steps/s, and 0.128 soft-core CHARMM steps/s versus 467 ordinary CHARMM steps/s. Force errors are at most about 1.3e-15 across these runs. Exact fractional arithmetic dominates the profile; pressure adds about 2.8x at 64 particles.",
+      "action": "State per-feature reference/optimized backend expectations and practical sizes. Prioritize guarded ordinary-range kernels, bounded accumulation cost, neighbor reuse and cutoff caching while preserving the validated limiting cases.",
+      "scope": "Single-host short microbenchmarks, not production-scale predictions or comparisons with LAMMPS.",
+      "reproduction": "PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.scope_audit --out /tmp/mw-audit --performance"
+    },
+    {
+      "id": "A06",
+      "severity": "P3",
+      "category": "documentation",
+      "title": "README onboarding is buried below the feature feed",
+      "location": "README.md:512",
+      "additional_locations": [
+        "README.md:750"
+      ],
+      "evidence": "The project explanation starts at line 512 and installation at line 750. Local links across README and 316 guides resolve, but the entry point makes the supported scope and first working run hard to find.",
+      "action": "Put project purpose, support/backend boundaries, installation and a short working example first; move the detailed feature feed into a linked index."
+    }
+  ],
+  "process_notes": [
+    "No CI workflow files are present in this checkout under .github/workflows; external CI configuration was not assessed.",
+    "Existing Python 3.14 source/wheel green tests do not cover these adverse numeric cases or establish support-floor/source-archive validation."
+  ],
+  "limitations": [
+    "JSON examples were parsed, not all integrated end-to-end.",
+    "No exhaustive audit of every interaction or physics combination.",
+    "No fresh complete 2379-case NumPy suite; production byte identity to the tested wheel was verified and 37 relevant cases rerun.",
+    "No MPI/multi-host run, accelerator validation or minimum-NumPy-version matrix.",
+    "No performance claim beyond the saved single-host, short, matched-limit measurements."
+  ],
+  "recommended_order": [
+    "Correct MBAR convergence.",
+    "Preserve finite dimensional virial and pressure across all affected siblings.",
+    "Repair support-floor and source-archive verification and add automatic package checks.",
+    "Optimize measured reference-path bottlenecks without losing numerical controls.",
+    "Reorganize the README and document backend/scale expectations."
+  ],
+  "collector_sha256": "7f7ef2aa417155fd6198fcbc71129aba7f12d13a4be617e95fd4835f8e138368",
+  "artifact_ascii_json_checks_passed": true
+}

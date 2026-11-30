@@ -1,0 +1,211 @@
+[
+  {
+    "model": {
+      "style": "softcore_lj",
+      "epsilon": 1.0,
+      "sigma": 1e+100,
+      "activation": 1.0,
+      "exponent": 2.0,
+      "softness": 0.5,
+      "cutoff": 1.4999999999999999e+150,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000
+    },
+    "distance": 1e+150,
+    "energy": -4.000000000000001e-300,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": -2.4000000000000007e-299,
+    "finite_cell_work_lost": true
+  },
+  {
+    "model": {
+      "style": "softcore_class2",
+      "epsilon": 1.0,
+      "sigma": 1e+100,
+      "activation": 1.0,
+      "exponent": 2.0,
+      "softness": 0.5,
+      "cutoff": 1.4999999999999999e+150,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000
+    },
+    "distance": 1e+150,
+    "energy": -3.000000000000001e-300,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": -1.8000000000000003e-299,
+    "finite_cell_work_lost": true
+  },
+  {
+    "model": {
+      "style": "softcore_charmm_lj",
+      "epsilon": 1.0,
+      "sigma": 1e+100,
+      "activation": 1.0,
+      "exponent": 2.0,
+      "softness": 0.5,
+      "cutoff": 1.4999999999999999e+150,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000,
+      "inner": 1.1e+150
+    },
+    "distance": 1e+150,
+    "energy": -4.000000000000001e-300,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": -2.4000000000000007e-299,
+    "finite_cell_work_lost": true
+  },
+  {
+    "model": {
+      "style": "gapsys_lj",
+      "epsilon": 1.0,
+      "sigma": 1e+100,
+      "activation": 0.0,
+      "smoothing": 0.85,
+      "cutoff": 1.4999999999999999e+150,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000
+    },
+    "distance": 1e+150,
+    "energy": -4.000000000000001e-300,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": -2.4000000000000007e-299,
+    "finite_cell_work_lost": true
+  },
+  {
+    "model": {
+      "style": "gapsys_class2",
+      "epsilon": 1.0,
+      "sigma": 1e+100,
+      "activation": 0.0,
+      "smoothing": 0.85,
+      "cutoff": 1.4999999999999999e+150,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000
+    },
+    "distance": 1e+150,
+    "energy": -3.000000000000001e-300,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": -1.8000000000000003e-299,
+    "finite_cell_work_lost": true
+  },
+  {
+    "model": {
+      "style": "softcore_coulomb",
+      "activation": 1.0,
+      "exponent": 2.0,
+      "softness": 10.0,
+      "dielectric": 1.0,
+      "coupling": 1.0,
+      "cutoff": 1.5e+200,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000
+    },
+    "distance": 1e+200,
+    "energy": 1e-200,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": 1e-200,
+    "finite_cell_work_lost": true
+  },
+  {
+    "model": {
+      "style": "softcore_ewald_real",
+      "activation": 1.0,
+      "exponent": 2.0,
+      "softness": 10.0,
+      "dielectric": 1.0,
+      "coupling": 1.0,
+      "cutoff": 1.5e+200,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000,
+      "screening": 0.0
+    },
+    "distance": 1e+200,
+    "energy": 1e-200,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": 1e-200,
+    "finite_cell_work_lost": true
+  },
+  {
+    "model": {
+      "style": "gapsys_coulomb",
+      "activation": 0.0,
+      "radius_scale": 0.75,
+      "charge_scale": 1.0,
+      "dielectric": 1.0,
+      "coupling": 1.0,
+      "cutoff": 1.5e+200,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000
+    },
+    "distance": 1e+200,
+    "energy": 1e-200,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": 1e-200,
+    "finite_cell_work_lost": true
+  },
+  {
+    "model": {
+      "style": "softcore_morse",
+      "depth": 1e-200,
+      "alpha": 1e-200,
+      "length": 0.0,
+      "activation": 1.0,
+      "exponent": 4,
+      "transition_activation": 0.9,
+      "cutoff": 1.5e+200,
+      "cutoff_mode": "none",
+      "search": "auto",
+      "special_bonds": null,
+      "max_atoms": 1000000,
+      "max_pairs": 1000000
+    },
+    "distance": 1e+200,
+    "energy": -6.0042359910627194e-201,
+    "force": 0.0,
+    "virial": 0.0,
+    "expected_xx_virial": -4.6508831586965926e-201,
+    "finite_cell_work_lost": true
+  },
+  {
+    "composition": "typed",
+    "virial": 0.0,
+    "expected_xx_virial": -2.4000000000000007e-299
+  },
+  {
+    "composition": "images",
+    "virial": 0.0,
+    "expected_xx_virial": -2.4000000000000007e-299
+  }
+]

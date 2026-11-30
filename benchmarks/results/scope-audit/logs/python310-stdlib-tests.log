@@ -1,0 +1,55 @@
+s.....sss.......ss..............ss......ss.......ss.....ss..s...ss...s.....sssssss.ssssssssss...ssssssssssssssss....ss......sss........ss..sssssss.ssssssssss...ss.........ss.....ssss.........s.....ss......ss......ss.s.......ssss............s.s......sssssssss...sssssssssss...sssssssss............ssss....ss...ss...ss...ss.......ss.....s...........ss....ssssssss.........sss..s............ss....ssssss......s..................s......ss.............ss.............ss....ss.s...s.s..........sss.....s..s......s...ssss.s..ssss..s...........ss......s.....ss......Fs.......ss..........ss...ss........ss.s....ssss........sss.........ss........sss......s......sss.......s......................ssssss....ss.....ssss......s..sss.s.......ss.....sssss.......sssss.....sssss...sss.......s...........ss.....ss....s.....s...sss..............sss.........ss.....sssss.sss..s...sss........s.......s.....ss.....sssss.s...ss........s......sssssssss...s..s.s.......s.................ssss...ss...s........sss......sss........sss........s...............sss....ss.........ss......ss..s...s..sssssssssssssssssssssss.......ss.........ss....ssss....s.....ss..............sss.....ss.............sssss.......s......s....s............ss.......ssssFs....ss....ssss.ss.......sssssssssss..ss....s......s....Es.......ss...sss....s.........ss..........ss.s.s.......ss....s.........s..ss............ss......sss..........sssssssssss.......ss.....ss.............sss....sss..ss........ss...sss...........ssss..........ss.....s...ss..........ss............ss....sss......ssss.......sssss........ssss....ss......s..ssss......s...........ssssss..........ssss.......ss......ss..........ss........ssss.....sssss..s.....ss.....ss.....s................ssssssssssss...s......ssss.ssss.................ss.............s.s............ss......s.......ss......ssssss......sssss......s.......sss....s..........sss........sss............s.s.s.ss..sss........sssssss..........s..s.sss........ss.....ss.....ss......ss.........ssss....ss........ssss....ss....ss....s......ss.........ss......s.....sssssssssss.......ssssss..ssss..........s......ss...........ss........ssss....sssssss........ssss......s.........s.s..s....ssssssssssss...s...........sss.......ss......ss........ssssss.....s......ss....ss......s.....s......sssssssssss..ssss.......ss..ss......s.....s.....ss.........s....sss....ss......s...F.ss.....ssss.....ss.......
+======================================================================
+ERROR: test_lifted_image_exclusions (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lifted_image_exclusions
+Traceback (most recent call last):
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/home/tshi/lammps/matterweave/tests/test_lifted_image_exclusions.py", line 35
+    self.assertEqual(graph._weights[b,a,*(-n for n in shift)],w)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+
+
+======================================================================
+FAIL: test_position_force_moment_order_phase_periods_and_permutation (test_cosine_acceleration.CosineAccelerationPhysics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/tests/test_cosine_acceleration.py", line 60, in test_position_force_moment_order_phase_periods_and_permutation
+    s=fixture();p=CosineAcceleration(.1,virial_mode='position');actual=evaluate(s,(p,),virial=True);moment=tuple(sum(row[k]*force[0] for row,force in zip(s.positions,actual.forces)) for k in range(3));self.assertEqual(actual.virial,(moment[0],0.,0.,0.,0.,0.));self.assertEqual(actual.virial_lower,(moment[1],moment[2],0.));order=(2,0,3,1);other=evaluate(permuted(s,order),(p,),virial=True);self.assertEqual(other.forces,tuple(actual.forces[i] for i in order));self.assertEqual(other.virial,actual.virial)
+AssertionError: Tuples differ: (0.03632850763316822, 0.0, 0.0, 0.0, 0.0, 0.0) != (0.036328507633168194, 0.0, 0.0, 0.0, 0.0, 0.0)
+
+First differing element 0:
+0.03632850763316822
+0.036328507633168194
+
+- (0.03632850763316822, 0.0, 0.0, 0.0, 0.0, 0.0)
+?                   ^^
+
++ (0.036328507633168194, 0.0, 0.0, 0.0, 0.0, 0.0)
+?                   ^^^
+
+
+======================================================================
+FAIL: test_anisotropic_body_field_closed_energy_and_relaxed_torque (test_induced_dipoles.MutualPolarization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/tests/test_induced_dipoles.py", line 67, in test_anisotropic_body_field_closed_energy_and_relaxed_torque
+    self.assertAlmostEqual(a,b,delta=1e-18)
+AssertionError: 0.014238095238095234 != 0.014238095238095235 within 1e-18 delta (1.734723475976807e-18 difference)
+
+======================================================================
+FAIL: test_primitive_self_images_and_resolved_exclusions (test_zbl.CollisionPairPhysics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/tests/test_zbl.py", line 115, in test_primitive_self_images_and_resolved_exclusions
+    self.assertAlmostEqual(actual.energy,3*energy,delta=5e-17);self.assertEqual(actual.forces,((0.,)*3,))
+AssertionError: 0.1072132110825928 != 0.10721321108259285 within 5e-17 delta (5.551115123125783e-17 difference)
+
+----------------------------------------------------------------------
+Ran 2373 tests in 153.468s
+
+FAILED (failures=3, errors=1, skipped=755)

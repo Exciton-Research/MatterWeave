@@ -1,0 +1,29 @@
+         736825 function calls in 0.340 seconds
+
+   Ordered by: internal time
+   List reduced from 111 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    86329    0.104    0.000    0.104    0.000 {built-in method math.gcd}
+     9984    0.058    0.000    0.140    0.000 fractions.py:794(_add)
+    37378    0.020    0.000    0.041    0.000 fractions.py:206(__new__)
+     1664    0.014    0.000    0.112    0.000 softcore_lj.py:60(_values)
+   124072    0.014    0.000    0.028    0.000 {built-in method builtins.isinstance}
+    38272    0.012    0.000    0.207    0.000 fractions.py:697(forward)
+    53248    0.012    0.000    0.016    0.000 fractions.py:361(_from_coprime_ints)
+    20800    0.012    0.000    0.030    0.000 fractions.py:826(_mul)
+        1    0.009    0.009    0.340    0.340 softcore_lj.py:93(_evaluate)
+     3328    0.008    0.000    0.008    0.000 softcore_lj.py:66(decimal)
+     7488    0.008    0.000    0.020    0.000 fractions.py:842(_div)
+    91459    0.007    0.000    0.007    0.000 {built-in method __new__ of type object at 0xa99760}
+    51747    0.006    0.000    0.014    0.000 <frozen abc>:117(__instancecheck__)
+    51747    0.006    0.000    0.008    0.000 {built-in method _abc._abc_instancecheck}
+     8320    0.005    0.000    0.011    0.000 fractions.py:810(_sub)
+     6656    0.005    0.000    0.009    0.000 fractions.py:885(__pow__)
+     8320    0.004    0.000    0.018    0.000 fractions.py:711(reverse)
+    28160    0.004    0.000    0.004    0.000 {method 'as_integer_ratio' of 'float' objects}
+     2016    0.003    0.000    0.017    0.000 zero_pair.py:61(cutoff_for)
+     3328    0.003    0.000    0.021    0.000 softcore_lj.py:103(<genexpr>)
+
+
+{"particles": 64, "steps": 3, "trials_seconds": {"False": [0.22837974806316197, 0.2274522460065782, 0.2278203530004248], "True": [0.6378220439655706, 0.6402273059356958, 0.6356062589911744]}, "pressure_on_to_off_ratio": 2.7996710371367977}
