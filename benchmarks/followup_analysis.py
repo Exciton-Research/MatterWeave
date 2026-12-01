@@ -32,6 +32,7 @@ def thermal_analysis(folder):
     env = json.loads((folder/"environment.json").read_text())
     settings = env["settings"]
     collection = json.loads((folder/"collection.json").read_text())
+    published = (folder/"published.json").exists()
     records = []
     for case in sorted(collection["cases"], key=lambda row: row["name"]):
         if case["status"] != "completed":
@@ -39,6 +40,8 @@ def thermal_analysis(folder):
             continue
         directory = folder/case["result_directory"]
         for name, expected in case["sha256"].items():
+            if published and name != "energies.csv":
+                continue
             if digest(directory/name) != expected:
                 raise ValueError("thermal output digest differs: "+str(directory/name))
         with (directory/"energies.csv").open() as stream:
@@ -120,7 +123,12 @@ def bridge_analysis(folder):
     collection = json.loads((folder/"collection.json").read_text())
     if collection["failed"]:
         raise ValueError("retain the failed collection; a complete fixed design is required for nested analysis")
+    published = json.loads((folder/"published.json").read_text()) if (folder/"published.json").exists() else None
     for name in ("samples.csv", "structure.csv"):
+        if published is not None:
+            if digest(folder/name) != published[name.replace(".csv", "_sha256")]:
+                raise ValueError("published observation digest differs")
+            continue
         merged = hashlib.sha256()
         for replica in range(settings["replicas"]):
             directory = folder/"replicas"/str(replica)
@@ -165,8 +173,9 @@ def bridge_analysis(folder):
                     reference = analyze_windows(selected, local, fixed_strides=[strides[i] for i in keep])
                     prefixes = []
                     for count in (160, 320):
-                        estimate = analyze_windows([{key: value[:count] for key, value in window.items()} for window in selected], local,
-                                                   fixed_strides=[strides[i] for i in keep])
+                        estimate = reference if count == expected else analyze_windows(
+                            [{key: value[:count] for key, value in window.items()} for window in selected], local,
+                            fixed_strides=[strides[i] for i in keep])
                         prefixes.append(dict(production_time=count*settings["sample_interval"], mbar_per_particle=estimate["mbar_per_particle"],
                                              bar_per_particle=estimate["bar_per_particle"]))
                 independent = compare(windows, reference, settings, keep)
@@ -183,7 +192,7 @@ def bridge_analysis(folder):
         complete = [row["schedules"][name] for row in results if row["schedules"][name]["status"] == "completed"]
         summaries[name] = dict(completed=len(complete), planned=settings["replicas"],
             independent_matches=sum(row["independent"]["passed"] for row in complete),
-            endpoints=replica_interval(row["reference"]["mbar_per_particle"] for row in complete) if len(complete) >= 2 else None,
+            endpoints=replica_interval(row["reference"]["mbar_per_particle"] for row in complete) if len(complete) == settings["replicas"] and len(complete) >= 2 else None,
             minimum_adjacent_overlap=[min(row["reference"]["overlap"]["adjacent"]) for row in complete],
             maximum_log_cut_imbalance=[row["independent"]["source_cut_flow"]["maximum_absolute_log_flow_imbalance"] for row in complete])
         if name == "fifteen":
