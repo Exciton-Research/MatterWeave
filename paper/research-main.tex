@@ -10,31 +10,37 @@
 \renewcommand{\textfraction}{.1}
 \renewcommand{\floatpagefraction}{.85}
 \input{generated/research-numbers}
-\title{Intermediate-coupling sampling bottlenecks in the\\alchemical free energy of a Lennard-Jones fluid}
+\input{generated/confirmation-numbers}
+\title{Local structure and particle-count dependence of\\alchemical overlap in a Lennard-Jones fluid}
 \author{Author names and affiliations to be supplied}
 \date{Working manuscript, 1 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Soft-core interactions regularize alchemical transformations, but structural
-changes at intermediate coupling can still limit configurational overlap.
-We examine this problem in a periodic 32-particle Lennard-Jones fluid at
-$\rho\sigma^3=0.2$ and $k_BT/\epsilon=1.5$. Eight independent replicas compare
-seven- and eight-window protocols at two integration timesteps. A pilot
-overlap diagnostic identifies the interval $\lambda=0.2$--$0.4$; a subsequent
-exploratory calculation inserts its midpoint while retaining matched samples
-from the existing windows. Pair distributions and short-range coordination
-connect this interval to the development of excluded-volume structure.
-At the finer timestep, the refined estimate of excess Helmholtz free energy
-is $\Delta F/(N\epsilon)=\FluidFineF\pm\FluidFineError$, with an approximate
-95\% interval across replicas. The paired change from the coarse protocol
-is $\FluidPairedChange\pm\FluidPairedChangeError$. The ratio of variance
-times per-schedule evaluator-call cost is \FluidCostRatio{}, with paired bootstrap
-interval $[\FluidCostLower,\FluidCostUpper]$.
-The calculations provide a controlled study of overlap, local structure and
-finite-sample precision; they motivate checking intermediate coupling states
-together with endpoint and timestep controls.
+Soft-core pair interactions permit continuous alchemical coupling, but a
+locally smooth structural response need not preserve overlap between
+ensembles of whole configurations. We examine this distinction in a
+force-shifted Lennard-Jones fluid at $\rho\sigma^3=0.2$ and
+$k_BT/\epsilon=1.5$. A 32-particle pilot identifies a weak interval between
+activation 0.2 and 0.4 and motivates an added midpoint. A fixed follow-up
+then collects 192 fresh trajectories at $N=32$, 108 and 256, with eight
+replicas per size and doubled equilibration and production durations.
+Coordination, reweighting-energy fluctuations, multistate free energies
+and paired variance-times-work ratios assess the refinement.
+At $N=32$, the primary ratio is $\ConfirmRSmall$, with interval
+$[\ConfirmRLowerSmall,\ConfirmRUpperSmall]$, leaving the pilot precision
+gain unresolved in the fresh sample. At $N=108$, the corresponding ratio is
+$\ConfirmRMedium$; at $N=256$ it is $\ConfirmRLarge$.
+However, including structural correlation in thinning gives a largest-system
+interval $[\ConfirmStructureRLowerLarge,\ConfirmStructureRUpperLarge]$,
+which includes equal cost-normalized variance. The coarse path develops
+extremely weak configurational overlap, accompanied by initialization
+sensitivity in the independent numerical analysis. These results distinguish
+local structural change, global information overlap and observed precision.
+They motivate reassessing state spacing and uncertainty when increasing
+particle count, without treating a precise finite-data estimate as evidence
+of absolute thermodynamic accuracy.
 \end{abstract}
 
 \section{Introduction}
@@ -58,23 +64,24 @@ endpoint. Increasing the numerical accuracy of the estimator cannot supply
 the missing configurations. Window placement therefore has to be evaluated
 alongside the precision of the resulting thermodynamic estimate.
 
-Here we ask whether one additional intermediate state, selected from a pilot
-overlap diagnostic, improves the precision of an excess free-energy estimate
-after accounting for the added sampling cost. We use a finite Lennard-Jones
-fluid so that the interaction, thermodynamic endpoints and local structural
-observables are explicit. Two timesteps distinguish protocol sensitivity
-from a resolvable integration trend, and independent replicas quantify
-uncertainty. The comparison is exploratory: the inserted state is chosen
-after examining the pilot, and the retained trajectories are shared between
-the two analysis protocols. The scientific target is this controlled
-structure--overlap--precision relationship in one model fluid.
+Here we first identify a weak interval in a small-fluid pilot and test a
+single added state. We then fix the schedules before collecting fresh
+trajectories at three particle counts. The question is how local structure,
+full-configuration energy fluctuations, overlap and observed precision
+change as the system grows. Independent replicas, a structural thinning
+sensitivity and a separate analysis implementation address different
+sources of uncertainty. The pilot determines the midpoint choice; the
+subsequent fixed follow-up tests that choice without selecting favorable
+new trajectories. The scientific target is the structure--overlap--precision
+relationship in one explicitly specified model fluid.
 
 \section{Model and computational methods}
 
 \subsection{Hamiltonian and thermodynamic endpoints}
 
-The system contains $N=32$ identical particles in a cubic periodic cell,
-with $\epsilon=\sigma=m=k_B=1$. The number density is
+Each system contains $N$ identical particles in a cubic periodic cell,
+with $\epsilon=\sigma=m=k_B=1$. The pilot uses $N=32$, and the fixed
+follow-up uses $N=32$, 108 and 256. The number density is
 $\rho^*=N\sigma^3/V=0.2$ and the target temperature is $T^*=1.5$.
 Every pair uses the Beutler form
 \begin{align}
@@ -213,7 +220,13 @@ independent high-precision force/virial checks and matched LAMMPS
 controls~\cite{thompson2022}. Numerical implementation details and software
 validation are supplied as Supporting Information.
 
+\input{confirmation-methods}
+
 \section{Results and discussion}
+
+The initial results describe the exploratory 32-particle pilot. The fixed
+follow-up then tests fresh trajectories and particle-count dependence with
+the same state sets.
 
 \subsection{Local structure changes across the weak-overlap interval}
 
@@ -324,17 +337,23 @@ $\FluidIdealPressure\pm\FluidIdealPressureError$, compared with the analytic
 value 0.3. The ideal and fully coupled controls assess different aspects of
 the calculation from the overlap and replica-precision analysis.
 
+\input{confirmation-results}
+
 \subsection{Scope and remaining uncertainty}
 
-The midpoint was selected after a pilot diagnostic, so the study is an
-exploratory test of one targeted refinement. It does not establish a
-globally optimal schedule. Reusing common observations strengthens the
-paired comparison but makes the protocols statistically dependent.
+The midpoint was selected after an exploratory pilot diagnostic. The
+subsequent fixed follow-up uses fresh trajectories and unchanged schedules;
+it is a repository protocol rather than an external preregistration. These
+tests do not establish a globally optimal schedule. Reusing common
+observations strengthens the paired comparison but makes the protocols
+statistically dependent.
 Correlation estimates from a short trajectory can miss slow modes, and a
 fixed burn-in is not a proof of equilibration~\cite{klimovich2015}.
 Longer independent trajectories and additional state points are needed to
 assess interval coverage, finite-sample bias and the generality of the
 observed precision tradeoff.
+Only the pilot compares two timesteps. The larger-system follow-up at one
+timestep does not separately bound its integration bias.
 
 The model specifies force shifting and a finite particle count. These
 results do not determine bulk free energies, phase boundaries or
@@ -344,24 +363,26 @@ interval controls a molecular solvation or binding calculation.
 
 \section{Conclusions}
 
-This study connects intermediate-coupling structure, configurational
-overlap and replica uncertainty in a soft-core LJ fluid. A pilot identifies
-a weak link between $\lambda=0.2$ and 0.4, where the short-range core becomes
-more excluding. A matched midpoint calculation then tests the information
-provided by a sampled intermediate ensemble. At the finer timestep, the
-ratio of variance times per-schedule work is \FluidCostRatio{}, with a
-paired bootstrap interval below unity. The endpoint mean change remains
-unresolved within the paired uncertainty. Thus the demonstrated benefit
-is improved precision in this exploratory finite-system comparison;
-absolute free-energy accuracy and generalization to other fluids require
-further evidence.
+The fluid calculations connect local contact structure to the information
+needed to reweight whole configurations. A pilot locates a weak interval
+between activation 0.2 and 0.4; a fixed follow-up then tests an added midpoint
+at three particle counts with independent fresh replicas.
+\input{generated/confirmation-interpretation}
+At the largest size, sensitivity to structural thinning and weak-connectivity
+initialization prevents interpreting a primary variance reduction as
+established thermodynamic accuracy. Particle count, trajectory length and
+state connectivity must be assessed together when extending this alchemical
+path. The supplied observations and numerical controls make those distinct
+questions testable without substituting solver tolerance for sampling
+uncertainty.
 
 \section*{Data and software availability}
 
 The supplied calculation records contain cross-state energies, pair-shell
 counts, independent-replica results, seed rules and numerical environments.
-The evidence map, \path{paper/research-evidence.json}, identifies input hashes
-and generated results. The software and numerical validation report is
+The evidence maps, \path{paper/research-evidence.json} and
+\path{paper/confirmation-evidence.json}, identify input hashes and generated
+results. The software and numerical validation report is
 supplied separately as Supporting Information. The development repository is
 \url{https://github.com/Exciton-Research/matterweave}; public release,
 archival accession and license metadata remain to be confirmed.
@@ -371,7 +392,6 @@ archival accession and license metadata remain to be confirmed.
 Author names, affiliations, contributions, funding and competing-interest
 declarations are to be supplied by the authors. This is a working manuscript.
 
-\clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}

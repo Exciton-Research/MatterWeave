@@ -1,0 +1,114 @@
+\subsection{Fixed follow-up: local structure and global overlap}
+
+The follow-up contains 192 fresh trajectories and 61,440 observations.
+Figure~\ref{fig:mechanism} compares short-range coordination with the
+standard deviation of the forward reweighting energy $\beta\Delta U$.
+The latter is calculated within each generating ensemble before averaging
+across replicas. The two panels distinguish a local structural observable
+from fluctuations in the energy of the full configuration.
+At $\lambda=0.2$, the mean coordination is \ConfirmCoordLowSmall{} at
+$N=32$ and \ConfirmCoordLowLarge{} at $N=256$. Across the same size range,
+the standard deviation of the forward $0.2\to0.4$ reduced energy change
+increases from \ConfirmWorkCoarseSmall{} to \ConfirmWorkCoarseLarge{}.
+This separation is consistent with a loss of whole-configuration overlap
+despite comparatively small changes in local coordination.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.99\linewidth]{fluid-mechanism-figure.pdf}
+\caption{Fixed follow-up at three particle counts. (a) Mean coordination
+within one sigma for the three intermediate states. (b) Standard deviation
+of forward reduced energy changes, sampled in the state on the left of
+each indicated interval. Error bars are approximate pointwise 95\%
+intervals across eight replica values. Lines connect observations and are
+not fitted scaling laws.}
+\label{fig:mechanism}
+\end{figure}
+
+For the coarse protocol, the smallest adjacent entry of the mean overlap
+matrix changes from $\ConfirmCoarseOverlapSmall$ at $N=32$ to
+$\ConfirmCoarseOverlapLarge$ at $N=256$. The corresponding minimum with the
+midpoint is $\ConfirmRefinedOverlapLarge$ at the largest size.
+Local contact structure alone therefore cannot certify connectivity in
+the space of whole configurations. A state spacing that is useful in the
+small pilot must be assessed again when the number of interacting particles
+increases.
+
+\subsection{Independent precision and protocol sensitivity}
+
+\begin{table}[!htbp]
+\centering\small\input{generated/confirmation-results}
+\caption{Fixed follow-up estimates of $\Delta F_{\rm ex}/(N\epsilon)$.
+Half-widths are approximate pointwise 95\% Student intervals across eight
+fresh replicas. The final column gives the variance-times-work ratio and
+paired percentile bootstrap interval. Work counts one execution of each
+schedule. The weakly connected coarse estimates require the sampling and
+numerical cautions discussed in the text.}
+\label{tab:confirmation}
+\end{table}
+
+At $N=32$, the refined follow-up estimate is
+$\ConfirmFSmall\pm\ConfirmFErrorSmall$ per particle, with primary
+cost-normalized variance ratio $\ConfirmRSmall$.
+Its interval $[\ConfirmRLowerSmall,\ConfirmRUpperSmall]$ does not
+independently establish the original small-system precision gain at these
+durations and replica counts.
+\input{generated/confirmation-interpretation}
+The result is conditional on the fixed schedule, durations, observable-based
+thinning and small replica count. The structure-sensitive analysis in
+Fig.~\ref{fig:size} assesses one dependence on those choices.
+At $N=256$, its ratio is $\ConfirmStructureRLarge$, with interval
+$[\ConfirmStructureRLowerLarge,\ConfirmStructureRUpperLarge]$; this interval
+includes equal cost-normalized variance.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.99\linewidth]{fluid-size-figure.pdf}
+\caption{Particle-count dependence in the fixed follow-up. (a) Paired
+seven- and eight-state endpoint estimates with approximate Student intervals.
+(b) Variance times per-schedule call cost, with paired bootstrap intervals;
+the dashed line is one. The second analysis includes structural correlation
+in the thinning stride. All estimates use the retained fresh replicas.
+Precision is distinct from absolute free-energy accuracy.}
+\label{fig:size}
+\end{figure}
+
+At $N=256$, adding the midpoint changes the endpoint by
+$\ConfirmChangeLarge\pm\ConfirmChangeErrorLarge$ per particle in the
+paired comparison. A variance ratio below one cannot establish that either
+protocol is unbiased when the estimated overlap is so small. The endpoint
+separation is a measure of protocol sensitivity, with no exact interacting
+free energy available here to assign absolute error. Nested trajectory
+prefixes and production-half diagnostics are supplied with the Supporting
+Information; they do not prove that all slow modes have equilibrated.
+
+The refined estimates also differ between $N=108$ and 256:
+$\ConfirmFMedium\pm\ConfirmFErrorMedium$ and
+$\ConfirmFLarge\pm\ConfirmFErrorLarge$, respectively.
+With unresolved sampling and protocol sensitivity, this difference cannot
+be assigned solely to finite-system thermodynamics. No bulk extrapolation
+is made from these three particle counts.
+
+\subsection{Numerical consequences of weak connectivity}
+
+The independent comparison preserves every initialization discrepancy.
+At the unchanged tolerances, \ConfirmDefaultMismatches{} of
+\ConfirmDefaultChecks{} follow-up protocol/replica comparisons differ
+from the reference under PyMBAR's default initialization. The archived
+results also retain independent BAR initialization and reference-initialized
+diagnostics. The latter is a consistency test and is not independent
+confirmation. The full mismatch pattern is reported with the data.
+
+These comparisons use the original reduced energies and counts. A separate
+logarithmic count-flow diagnostic across ordered state cuts avoids subtracting
+nearly saturated state counts. It distinguishes a small absolute count
+residual from a resolved offset between weakly connected components.
+Definitions, observed imbalances and initialization tests are supplied as
+Supporting Information. The conditioning transformation agrees with the
+32 original pilot roots to within $2.6\times10^{-12}$ per particle and
+preserves the original statistical estimators.
+
+This numerical sensitivity accompanies the small global overlap, while
+statistical uncertainty remains a separate issue. Certifying a finite-data
+MBAR root cannot supply configurations absent from the sampled ensembles.
+Both the protocol comparison and the numerical checks therefore support
+examining overlap throughout the path when extending an alchemical fluid
+calculation to larger particle counts.

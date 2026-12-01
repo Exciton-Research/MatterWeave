@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+\begin{axis}[name=free,width=7.1cm,height=6.3cm,title={(a) Endpoint},
+ xlabel={Particles $N$},ylabel={$\Delta F_{\rm ex}/(N\epsilon)$},
+ xmin=15,xmax=275,xtick={32,108,256},
+ tick label style={font=\small},label style={font=\small},
+ legend style={at={(.98,.02)},anchor=south east,font=\scriptsize}]
+\addplot+[orange!85!black,mark=triangle*,error bars/.cd,y dir=both,y explicit]
+ table[x=particles,y=coarse,y error=coarse_error,col sep=comma]{generated/confirmation-endpoints.csv};
+\addlegendentry{Seven windows}
+\addplot+[blue!70!black,mark=*,error bars/.cd,y dir=both,y explicit]
+ table[x=particles,y=refined,y error=refined_error,col sep=comma]{generated/confirmation-endpoints.csv};
+\addlegendentry{Eight windows}
+\end{axis}
+\begin{axis}[at={(free.east)},anchor=west,xshift=1.5cm,width=7.1cm,height=6.3cm,title={(b) Work-normalized variance},
+ xlabel={Particles $N$},ylabel={$R$},ymode=log,xmin=15,xmax=275,xtick={32,108,256},
+ unbounded coords=jump,tick label style={font=\small},label style={font=\small},
+ legend style={at={(.98,.98)},anchor=north east,font=\scriptsize}]
+\addplot[gray,dashed,forget plot,domain=15:275] {1};
+\addplot+[blue!70!black,mark=*,error bars/.cd,y dir=both,y explicit]
+ table[x=particles,y=primary,y error minus=primary_lower,y error plus=primary_upper,col sep=comma]{generated/confirmation-costs.csv};
+\addlegendentry{Primary thinning}
+\addplot+[red!70!black,mark=square*,error bars/.cd,y dir=both,y explicit]
+ table[x=particles,y=structural,y error minus=structural_lower,y error plus=structural_upper,col sep=comma]{generated/confirmation-costs.csv};
+\addlegendentry{Including structure}
+\end{axis}
+\end{tikzpicture}

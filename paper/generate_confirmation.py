@@ -30,6 +30,7 @@ def generate(historical=False):
     tex=[r'\begin{tabular}{rrrr}',r'\toprule',r'$N$ & Seven windows & Eight windows & $R$ [bootstrap interval] \\',r'\midrule']
     diag=[r'\begin{tabular}{rrrrr}',r'\toprule',r'$N$ & Coarse minimum $O$ & Refined minimum $O$ & Selected frames & Structure $R$ \\',r'\midrule']
     numerics=[r'\begin{tabular}{rrrrr}',r'\toprule',r'$N$ & Failed (8/7 states) & Max. $|\delta F|/N$ & Reference log flow & Default log flow \\',r'\midrule']
+    controls=[r'\begin{tabular}{rrr}',r'\toprule',r'$N$ & Ideal pressure & Ordinary-LJ endpoint discrepancy \\',r'\midrule']
     all_errors=[]
     for position,n in enumerate(protocol['particle_counts']):
         folder=ROOT/f'benchmarks/results/fluid-confirmation-{n}'
@@ -57,6 +58,8 @@ def generate(historical=False):
         failures={name:sum(not item[name]['passed'] for item in independent['cases'][0]['replicas']) for name in ('refined','coarse')}
         numerics.append(f"{n} & {failures['refined']}/{failures['coarse']} & ${sci(max(item['maximum_profile_error'] for item in checks))}$ & ${sci(max(item['source_cut_flow']['maximum_absolute_log_flow_imbalance'] for item in checks))}$ & ${sci(max(item['independent_cut_flow']['maximum_absolute_log_flow_imbalance'] for item in checks))}$ " + r'\\')
         old=case['paired_coarse_mbar'];new=case['mbar_per_particle'];ratio=case['cost_normalized_variance']
+        pressure=case['ideal_pressure'];endpoint_error=max(row['maximum_absolute_error'] for row in report['environment']['ordinary_endpoint_controls'])
+        controls.append(f"{n} & ${pressure['mean']:.4f} \\pm {uncertainty(pressure):.4f}$ & ${sci(endpoint_error)}$ " + r'\\')
         lower,upper=ratio['paired_bootstrap_interval'];struct=sensitivity['summary']['structural_cost']
         endpoints.append(dict(particles=n,coarse=old['mean'],coarse_error=uncertainty(old),refined=new['mean'],refined_error=uncertainty(new)))
         has_structure=struct['status']=='complete'
@@ -110,7 +113,7 @@ def generate(historical=False):
     for n in protocol['particle_counts']:
         rows=[row for row in prefix if row['particles']==n]
         if rows:table(GENERATED/f'confirmation-prefix-{n}.csv',rows)
-    for name,lines in [('confirmation-results.tex',tex),('confirmation-diagnostics.tex',diag),('confirmation-numerics.tex',numerics)]:
+    for name,lines in [('confirmation-results.tex',tex),('confirmation-diagnostics.tex',diag),('confirmation-numerics.tex',numerics),('confirmation-controls.tex',controls)]:
         lines.extend((r'\bottomrule',r'\end{tabular}'));(GENERATED/name).write_text('\n'.join(lines)+'\n')
     max_profile=max(r['maximum_profile_error'] for r in all_errors);max_overlap=max(r['maximum_overlap_error'] for r in all_errors)
     macros['ConfirmIndependentProfileError']=sci(max_profile);macros['ConfirmIndependentOverlapError']=sci(max_overlap)

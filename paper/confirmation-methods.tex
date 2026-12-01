@@ -1,0 +1,56 @@
+\subsection{Fixed follow-up with fresh seeds and larger systems}
+
+A subsequent protocol fixes both state sets before collecting independent
+follow-up trajectories. The repository plan was committed as
+\texttt{1a98c6b}; its SHA256 and original commit are retained with every
+replica. This is a frozen repository protocol, not an external
+preregistration. The pilot motivated the protocol; no follow-up trajectory
+or intermediate-state choice was selected using follow-up outcomes.
+
+The follow-up uses $N=32$, 108 and 256 at the same density, temperature and
+cutoff convention. Initial FCC arrays contain $4m^3$ particles with
+$m=2$, 3 and 4. Eight replicas per size use fresh nonoverlapping seed ranges.
+All use $\Delta t^*=0.002$, discard $8\tau$ and record a further $32\tau$
+at spacing $0.1\tau$. Equilibration and production are each twice the
+pilot duration. The refined schedule is unchanged, and the paired
+seven-state control retains identical selected configurations in common
+windows. Every replica is retained; solver failures or inadequate overlap
+are reported rather than replaced by different seeds or schedules.
+
+The primary thinning rule and estimators follow the pilot. A prespecified
+sensitivity analysis also includes the structural statistical inefficiency
+when choosing each stride. Fixed-stride production prefixes of 8, 16 and
+32 time units assess length dependence. These nested estimates are
+correlated. Energy and structure differences between production halves
+provide further diagnostics, without treating a fixed burn-in or a
+confidence interval containing zero as proof of equilibration.
+
+\subsection{Independent analysis implementation}
+
+PyMBAR 4.0.3 independently analyzes the same selected reduced potentials
+and state counts~\cite{shirts2008,pymbar403}. The check compares full
+free-energy profiles, information-overlap matrices and adjacent BAR
+increments for both schedules. Its robust solver uses relative tolerance
+$10^{-12}$ and at most 10,000 iterations. SciPy separately forms Student
+intervals across the independent implementation's replica endpoints.
+Matching interval arithmetic does not establish calibrated coverage.
+
+Recorded acceptance tolerances are $2\times10^{-8}$ per particle for
+profiles, BAR endpoints and replica intervals, and $10^{-7}$ for matrix
+entries. The archived comparisons retain observed differences, input
+hashes, software versions and PyMBAR source hashes. Estimator agreement
+checks implementation; the fresh trajectories, structural diagnostics and
+particle-count dependence assess distinct sampling questions.
+
+The reference calculation uses state-constant invariance to condition its
+numerical initialization. With constants $a_i$ obtained from adjacent BAR,
+we solve using $u'_i(x)=u_i(x)-a_i$ and restore
+\begin{equation}
+ f_i-f_0=(f'_i-f'_0)+(a_i-a_0).
+\end{equation}
+This computational conditioning was introduced after collection began;
+it changes no samples, state counts, statistical estimator or stopping
+tolerance. Analytic constant-state controls and the original pilot roots
+check the transformation. The independent PyMBAR comparison always uses
+the original unshifted reduced potentials. Input hashes and conditioning
+source hashes are retained with the results.

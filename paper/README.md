@@ -12,28 +12,49 @@ author review, not a submitted or accepted publication.
   numerical audit, harmonic control and historical reference timings.
 - [Bibliography](references.bib), [research evidence map](research-evidence.json),
   [document verification](verification.json).
-- [Fluid study and reproduction guide](../docs/fluid-free-energy.md).
+- [Exploratory fluid study](../docs/fluid-free-energy.md) and
+  [fixed follow-up and independent analysis](../docs/fluid-confirmation.md).
 
-## Scientific question and result
+## Scientific question and results
 
-Does a midpoint selected from a pilot overlap diagnostic improve endpoint
-precision after accounting for added sampling work? The finite model has
-32 particles, density 0.2 and temperature 1.5 in LJ units, with force-shifted
-soft-core interactions. Eight independent replicas at each of two timesteps
-compare seven windows with eight windows.
+How do local structure, full-configuration overlap and the precision of an
+alchemical free energy change with particle count? The specified finite
+model uses density 0.2, temperature 1.5 and force-shifted soft-core LJ.
+The pilot identifies a weak interval from activation 0.2 to 0.4 and motivates
+an added 0.3 state.
 
-The pilot identifies the weak interval from activation 0.2 to 0.4. Adding
-0.3 increases overlap through this interval and lowers observed
-cost-normalized variance. At timestep 0.002 the refined excess Helmholtz
-free energy per particle is -0.2930 +/- 0.0314, an approximate pointwise
-95% Student interval. The variance-times-call-cost ratio is 0.308, with
-paired bootstrap interval [0.138, 0.642]. Pair distributions and coordination
-describe the accompanying local structural change.
+A protocol committed before follow-up collection fixes both schedules,
+fresh seeds and the analysis definitions. Eight replicas at each of
+32, 108 and 256 particles give 192 trajectories and 61,440 observations.
+Equilibration and production are each twice the pilot duration.
 
-The midpoint choice is exploratory. Shared configurations make the protocol
-comparison paired. Eight replicas do not establish interval coverage,
-equilibration or absolute free-energy accuracy. This study does not predict
-a particular material's property, a bulk phase boundary or a chemical potential.
+| N | Primary variance-times-cost ratio [bootstrap interval] | Including structural correlation |
+| --- | --- | --- |
+| 32 | 0.654 [0.292, 5.069] | 0.912 [0.185, 4.052] |
+| 108 | 0.064 [0.015, 0.191] | 0.215 [0.103, 0.350] |
+| 256 | 0.243 [0.030, 0.765] | 0.769 [0.271, 3.525] |
+
+The fresh small-system sample does not establish the original pilot's
+precision gain at this uncertainty. The 108-particle comparison supports
+observed variance reduction under both thinning rules. At 256 particles,
+the conclusion depends on thinning, and the coarse path is nearly
+disconnected. These are per-schedule call-cost comparisons, not wall times
+or measures of absolute free-energy accuracy.
+
+Coordination at activation 0.2 changes from 0.673 to 0.686 between 32 and
+256 particles, while the standard deviation of the full forward 0.2-to-0.4
+reweighting energy grows from 11.7 to 34.1. Local contact structure therefore
+does not certify whole-configuration overlap.
+
+Independent PyMBAR checks retain eight default coarse-protocol mismatches
+at N=256. All refined comparisons and the smaller-system comparisons pass
+the unchanged tolerances. Alternate initialization, solver warnings and
+logarithmic count-flow checks are archived. Reference initialization is a
+consistency diagnostic, not independent confirmation.
+
+The study tests one state point and fixed schedules. It does not establish
+a global optimum, calibrated interval coverage, equilibration of every slow
+mode, a bulk free energy or a prediction for a particular material.
 
 ## Evidence and provenance
 
@@ -47,7 +68,10 @@ Paths below are relative to the repository root.
 | Finite-N shell distributions: 6,400 rows | Refined `structure.csv` |
 | All 179,200 retained pilot values identical | Refined `environment.json`, `matched_pilot` |
 | Paired MBAR, BAR, prefix, overlap and uncertainty analyses | Refined `results.json` |
-| 309 runtime module hashes and scientific input digests | `paper/research-evidence.json` |
+| Fixed follow-up: 192 trajectories at three sizes | `benchmarks/results/fluid-confirmation-{32,108,256}/` |
+| Frozen plan and follow-up evidence | `paper/confirmation-protocol.json`, `paper/confirmation-evidence.json` |
+| Independent pilot analysis and conditioning controls | `benchmarks/results/fluid-independent/`, `benchmarks/results/fluid-conditioning/` |
+| 309 runtime module hashes and pilot input digests | `paper/research-evidence.json` |
 | Kernel source controls and installed validation | `benchmarks/results/softcore-numpy/validation.json` |
 | Original frozen software audit | `paper/evidence.json`, `benchmarks/results/audit-fixes/` |
 | Historical harmonic and timing evidence | `paper/workflow-evidence.json`, `paper/throughput-evidence.json` |
@@ -63,13 +87,17 @@ From the repository root, using Python 3.10 or newer:
 
 ```sh
 python3 paper/generate_research.py
+python3 paper/generate_confirmation.py
 tectonic paper/fluid-structure-figure.tex
 tectonic paper/fluid-overlap-figure.tex
 tectonic paper/fluid-free-energy-figure.tex
+tectonic paper/fluid-mechanism-figure.tex
+tectonic paper/fluid-size-figure.tex
+tectonic paper/fluid-length-figure.tex
 tectonic paper/manuscript.tex
 ```
 
-The three figures have editable TikZ/PGFPlots sources in `paper/figures/`.
+The figures have editable TikZ/PGFPlots sources in `paper/figures/`.
 Tectonic runs bibliography and reference passes automatically. A conventional
 TeX installation can use `pdflatex` for the figures and then
 `pdflatex manuscript.tex`, `bibtex manuscript`, and two further `pdflatex`

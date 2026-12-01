@@ -1,13 +1,13 @@
 {
   "date": "2026-12-01",
   "pdf": {
-    "pages": 11,
-    "words": 4333,
-    "embedded_fonts": 19,
+    "pages": 13,
+    "words": 5022,
+    "embedded_fonts": 27,
     "undefined_references": false,
     "bibtex_warnings": false,
     "overfull_boxes": false,
-    "pdf_sha256": "d5d2a50367186f58c892be350e48c328e8f02aa355432eb207aad7e299190976"
+    "pdf_sha256": "2f2819801a14c81992dcd12be39b42c47a16055d55281d50464e3c5d04bc2789"
   },
   "user_guide": {
     "python_blocks": [
@@ -53,7 +53,7 @@
     "doi_fields": 6,
     "documentation_url": 1
   },
-  "scope": "Historical software audit retained as Supporting Information, with a separately identified current NumPy validation section.",
+  "scope": "Historical software validation retained with separately identified current kernel and fixed-follow-up diagnostics; all original input hashes remain historical.",
   "sampled_workflow": {
     "trajectories": 48,
     "observations": 5760,
@@ -90,5 +90,26 @@
       "maximum": 1.000059891472584
     },
     "limits": "Single-host interleaved timings of fixed states and repeated short batches; no long-trajectory or LAMMPS throughput claim."
+  },
+  "fixed_followup": {
+    "protocol_commit": "1a98c6b5328ce5a357d52555a263de8136efa11e",
+    "particles": [
+      32,
+      108,
+      256
+    ],
+    "replicas_per_size": 8,
+    "trajectories": 192,
+    "observations": 61440,
+    "all_data_digests_verified": true,
+    "independent_checks": {
+      "estimates": 48,
+      "mismatches": 8,
+      "maximum_profile_error": 0.21772268534260616,
+      "maximum_overlap_error": 6.385670843211955e-07,
+      "maximum_bar_error": 1.9331758416285538e-13,
+      "maximum_source_cut_log_flow_imbalance": 7.535749801945713e-11,
+      "maximum_independent_cut_log_flow_imbalance": 74.31566374320707
+    }
   }
 }
