@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "study": "Data-informed paired refinement of the remaining 0.4-to-0.6 overlap bottleneck",
+  "design_timing": "Chosen after the completed eleven-state follow-up. This is an explicitly adaptive second experiment; earlier data, failures and analysis remain unchanged.",
+  "source_analysis_sha256": "f57b6f402a3be8fda340a1068861d4c0c95fe68d51092a0803ea2fe1fe6377aa",
+  "activations": [0.0, 0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "window_seed_offsets": [0, 11, 1, 12, 7, 13, 2, 14, 15, 16, 3, 17, 4, 5, 6],
+  "replicas": 4,
+  "fixed_common_strides": [
+    [34, 31, 30, 19, 17, 35, 31, 33, 32, 38, 49],
+    [18, 29, 53, 20, 36, 22, 22, 22, 18, 30, 59],
+    [18, 31, 22, 55, 24, 25, 27, 57, 22, 45, 53],
+    [26, 24, 34, 19, 77, 22, 23, 37, 17, 36, 47]
+  ],
+  "sampling": "Retain the prior N=256, rho=0.2, T=1.5, dt=0.002, burn=8, production=32 and sample interval=0.1 settings. Add four trajectories per replica at 0.45,0.5,0.55,0.7 (16 new trajectories). Replay all 44 common trajectories with exactly their original seeds to evaluate added cross-state energies. Require every retained energy, kinetic, pressure, structure and coordination value to match byte for byte. Record replay overhead separately; do not call it new independent sampling.",
+  "analysis": "Preserve the prior selected strides in every common window. New windows use the same maximum energy/kinetic/adjacent-work/structure correlation rule. Compare nested 15/11/8/7 schedules on identical retained frames. Keep profile tolerance 2e-8 per particle and overlap tolerance 1e-7. Report reference and independently initialized PyMBAR estimates, all failures, log cut-flow checks and fixed-stride production prefixes.",
+  "operational_target": "Minimum symmetrized adjacent MBAR overlap at least 0.01 in each of four full fifteen-state replicas. This is a diagnostic target selected before the expanded collection, not an absolute accuracy or equilibration criterion. Keep outcomes if it is missed.",
+  "failure_policy": "No seed replacement, tolerance changes or outcome-dependent extension. This paired adaptive experiment does not independently validate grid optimization or calibrated confidence coverage."
+}
