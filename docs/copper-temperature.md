@@ -38,6 +38,18 @@ fractions are retained. Using zero center momentum with a 3N thermostat
 without accounting for the constrained degrees of freedom would change
 the finite-system temperature interpretation.
 
+The completed NPT cohort has mean COM kinetic fractions of 2.50% and 6.71%
+at 108 atoms (300 and 600 K), and 3.04% and 1.04% at 256 atoms. Individual
+roots differ widely and remain nearly fixed across the primary blocks.
+The canonical Maxwell expectation with all 3N components is 1/N: 0.93%
+and 0.39% at these sizes. Four roots and agreement of total temperature
+do not certify the velocity distribution or thermalization of internal
+motion. These observations limit the canonical interpretation of the
+reference volumes and expansion comparison. All roots are retained, with
+no post hoc COM projection or temperature correction. A longer independent
+confirmation with explicitly controlled momentum and consistent thermal
+degrees of freedom remains a scientific follow-up.
+
 NPT uses MTK and three-link particle and piston thermostat chains, damping
 times 0.1 and 1 ps, and an origin fixed point. NVT uses Langevin temperature
 control with damping 0.1 ps. Opposite strains, modes and secondary amplitudes
@@ -87,7 +99,15 @@ independent error distribution.
 The 300-K stiffness context is the present-measurement row in Table III of
 [Overton and Gaffney (1955)](https://doi.org/10.1103/PhysRev.98.969).
 Its ultrasonic adiabatic response differs thermodynamically from simulated
-isothermal stress slopes. No unverified 600-K experimental elastic numbers
+isothermal normal stress slopes. In the cubic linear-response limit the
+thermal conversion leaves C44 unchanged; see equation 2 of
+[Li et al. (2021)](https://doi.org/10.1016/j.matdes.2020.109282).
+The native 300-K C44 means, 69.18 and 69.15 GPa at the two sizes, are about
+8.3% below the measured 75.4 GPa. That shear difference cannot be assigned
+to the adiabatic correction alone. Finite strain, sampling and model limits
+remain. Converting the normal stiffnesses also needs heat capacity and
+differential expansion; the finite-interval expansion coefficient is
+insufficient. No unverified 600-K experimental elastic numbers
 are introduced. The [potential paper](https://doi.org/10.1103/PhysRevB.33.7983)
 lists static elastic constants and vacancy formation energies among fitting
 targets. Finite-temperature comparisons do not create a new parameterization
@@ -96,7 +116,19 @@ temperature effects, larger sizes and longer sampling remain limitations.
 
 ## Reproduce
 
-Install the arrays and research dependencies, then use fresh output paths:
+Run from the engine repository root so the benchmark modules resolve. Install
+the arrays extra for collection and analysis, Matplotlib for the figures,
+and the sibling desktop's media extra for movie publication and verification:
+
+```sh
+python3 -m pip install -e '.[arrays]'
+python3 -m pip install matplotlib
+python3 -m pip install -e '../matterweave-gui[media]'
+```
+
+The collection, figure and media environment records identify the versions
+used for the archived results. The LAMMPS executable and potential must also
+be available at the paths below. Use fresh output paths:
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature pilot --out build/cu-temperature-pilot --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 2
@@ -121,6 +153,23 @@ the ten-step observation cadence. Native all-step maxima are also retained.
 This checks deterministic integration; it does not bound thermostat-induced
 bias in NPT or NVT statistics.
 
+All six pairs completed. Maximum absolute energy deviations from the initial
+energy, in eV/atom over 2 ps, are:
+
+| Atoms | Timestep (fs) | Native recorded | Native every step | LAMMPS recorded |
+| --- | --- | --- | --- | --- |
+| 108 | 1 | 2.430e-6 | 2.520e-6 | 2.430e-6 |
+| 108 | 2 | 7.244e-6 | 7.244e-6 | 7.244e-6 |
+| 108 | 4 | 2.821e-5 | 2.974e-5 | 2.821e-5 |
+| 256 | 1 | 2.001e-6 | 2.027e-6 | 2.001e-6 |
+| 256 | 2 | 5.604e-6 | 6.928e-6 | 5.604e-6 |
+| 256 | 4 | 1.837e-5 | 2.331e-5 | 1.837e-5 |
+
+The recorded physical cadence changes with timestep. An observed maximum
+need not equal an all-step or continuous-time maximum. These are deterministic
+saved-phase diagnostics, without statistical error bars or a long-time drift
+guarantee.
+
 Isolated timings run after production workers finish. Each engine uses one
 process/thread and the same pinned CPU, initial phase, potential and 2-fs
 timestep. Three 2,000-step (4-ps) trials per size alternate engine order.
@@ -133,6 +182,9 @@ recorded. Process peak RSS includes the executable/interpreter and model
 setup. The pinned CPU is not reserved, and unrelated host workloads remain
 uncontrolled. These measurements do not establish larger-system scaling or
 universal engine performance.
+The six source integration loops last 0.10-0.28 s. Their short duration and
+the unreserved host limit precision of speed comparisons; retain all trials
+and their observed ranges.
 
 ## Published observations and desktop inspection
 

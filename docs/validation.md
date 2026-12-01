@@ -48,6 +48,8 @@ derivative-route convergence and experimental temperature context under one
 fitted material potential. These are additional scoped scientific studies,
 not replacements for the original failed checks or blanket model validation.
 
+The [finite-temperature copper study](copper-temperature.md) retains 16 NPT roots and 108 paired NVT branches per implementation, all 16 short deterministic source controls, six timestep pairs and six isolated timing pairs. Complete scalar reanalysis and recorded-video/checkpoint checks are archived with the data. The material comparisons retain independent-root uncertainty, strain/size/window sensitivity and experimental response conventions. These observations exercise the same recorded physics runtime; archive integrity is distinct from physical accuracy.
+
 ## Historical audited snapshot
 
 The [2026-11-30 audit-fix record](../benchmarks/results/audit-fixes/README.md)

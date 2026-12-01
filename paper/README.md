@@ -19,6 +19,11 @@ author review, not a submitted or accepted publication.
   numbers recorded in `followup-evidence.json`.
 - Material-specific working article: [copper elasticity PDF](copper-elasticity.pdf),
   [scientific source](copper-elasticity.tex), and [study guide](../docs/copper-elasticity.md).
+- [Finite-temperature copper design and reproduction](../docs/copper-temperature.md)
+  extends the material article with matched-temperature expansion, paired
+  isothermal strain measurements, independent replicas and isolated trajectory
+  costs. Its figures and tables use `generate_copper_temperature.py` and
+  `copper-temperature-evidence.json`.
 
 ## Additional completed studies
 
@@ -36,7 +41,7 @@ grid or calibrated interval coverage.
 
 The Supporting Information adds 48 extended thermal controls and continuation
 of the original three cold-start runs. Their continued mean is 1.5924, with
-an interval including the target 1.6. The material article studies static FCC
+an interval including the target 1.6. The material article includes static FCC
 copper: equilibrium structure, cubic stiffness, directional Young moduli,
 94 matched source calculations and experimental temperature context.
 Elastic constants were fitting targets for the potential family, so the
@@ -47,6 +52,15 @@ recorded-coordinate videos and desktop study summaries are under
 `benchmarks/results/research-followup/`. The desktop reads compressed records
 directly. Static copper coordinate series are labeled as configuration indices,
 not elapsed molecular-dynamics time.
+
+The copper companion now includes the completed finite-temperature matrix: 124 native and 124 source trajectories, matched-temperature expansion, paired isothermal stiffness, all source controls and isolated 2,000-step trajectory trials. Full compressed observations and two recorded NPT movies are under `benchmarks/results/copper-temperature/`. Each pointwise uncertainty estimate uses four independent roots per size/temperature; branch and frame counts are not replica counts.
+
+The 256-atom native C44 decreases from 69.15 to 61.85 GPa between 300
+and 600 K; the independent-group difference interval is [-7.66,-6.94] GPa.
+Finite-size and window sensitivity remain visible. Matching the expansion
+reference does not establish canonical sampling: appreciable center-of-mass
+kinetic fractions limit interpretation of the NPT volumes. The article
+reports these fractions for every root and retains all observations.
 
 ## Scientific question and results
 
@@ -122,6 +136,7 @@ From the repository root, using Python 3.10 or newer:
 python3 paper/generate_research.py
 python3 paper/generate_confirmation.py
 python3 paper/generate_followup.py
+python3 paper/generate_copper_temperature.py
 tectonic paper/fluid-structure-figure.tex
 tectonic paper/fluid-overlap-figure.tex
 tectonic paper/fluid-free-energy-figure.tex
