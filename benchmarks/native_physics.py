@@ -103,7 +103,9 @@ def configuration(term):
 
 def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj',
               data_file=None,special='special_bonds lj/coul 1 1 1',pre_commands=(),charges=False,record_boxes=False,
-              record_cells=False,independent_thermo=False,atom_style='full',read_data_options=(),post_commands=(),neighbor_check=True):
+              record_cells=False,independent_thermo=False,atom_style='full',read_data_options=(),post_commands=(),neighbor_check=True,extra_dof=0):
+    if type(extra_dof) is not int or extra_dof < 0:
+        raise ValueError('extra_dof must be a nonnegative integer')
     if data_file is None:
         write_data(directory/'system.data',state,topology)
     else:
@@ -112,13 +114,13 @@ def reference(directory,lmp,state,topology,commands,dt,steps,fixes=(),units='lj'
     read_data = 'read_data system.data'+(' '+' '.join(read_data_options) if read_data_options else '')
     lines = [f'units {units}',f'atom_style {atom_style}',f'boundary {boundary}',*pre_commands,read_data]+commands
     lines += [special,'neighbor .3 bin','neigh_modify every 1 delay 0 check '+('yes' if neighbor_check else 'no'),
-              'compute full all temp','compute_modify full extra/dof 0','compute tensor all pressure full',
+              'compute full all temp',f'compute_modify full extra/dof {extra_dof}','compute tensor all pressure full',
               'fix integrate all nve',*fixes]
     if independent_thermo:
         # A pressure compute also used by the piston can cache a kinetic
         # tensor before the final thermostat half-step. Measure completed
         # thermo with separate computes rather than comparing that cache.
-        lines += ['compute completed_temp all temp','compute_modify completed_temp extra/dof 0',
+        lines += ['compute completed_temp all temp',f'compute_modify completed_temp extra/dof {extra_dof}',
                   'compute completed_pressure all pressure completed_temp']
     temp,press = ('completed_temp','completed_pressure') if independent_thermo else ('full','tensor')
     lines += [f'timestep {dt}',
