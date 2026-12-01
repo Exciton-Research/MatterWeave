@@ -558,6 +558,8 @@ __all__ += ["GroupPull","GroupPullResponse"]
 
 from .softcore_lj import SoftCoreLennardJones
 __all__ += ["SoftCoreLennardJones"]
+from .softcore_numpy import NumpySoftCoreLennardJones
+__all__ += ["NumpySoftCoreLennardJones"]
 
 from .softcore_coulomb import SoftCoreCoulomb
 __all__ += ["SoftCoreCoulomb"]

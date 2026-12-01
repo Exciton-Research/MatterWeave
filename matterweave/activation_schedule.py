@@ -17,10 +17,11 @@ from .softcore_class2 import SoftCoreClass2LennardJones
 from .softcore_coulomb import SoftCoreCoulomb
 from .softcore_ewald_real import SoftCoreEwaldReal
 from .softcore_lj import SoftCoreLennardJones
+from .softcore_numpy import NumpySoftCoreLennardJones
 from .softcore_morse import SoftCoreMorse
 
 
-_MODELS=(SoftCoreCharmmLennardJones,SoftCoreClass2LennardJones,SoftCoreLennardJones,
+_MODELS=(SoftCoreCharmmLennardJones,SoftCoreClass2LennardJones,SoftCoreLennardJones,NumpySoftCoreLennardJones,
     SoftCoreCoulomb,SoftCoreEwaldReal,SoftCoreMorse,GapsysCoulomb,
     GapsysLennardJones,GapsysClass2LennardJones)
 

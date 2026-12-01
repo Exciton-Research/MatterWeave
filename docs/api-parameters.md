@@ -233,6 +233,7 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `softcore_coulomb` | [SoftCoreCoulomb](#softcore_coulomb) |
 | `softcore_ewald_real` | [SoftCoreEwaldReal](#softcore_ewald_real) |
 | `softcore_lj` | [SoftCoreLennardJones](#softcore_lj) |
+| `softcore_lj_numpy` | [NumpySoftCoreLennardJones](#softcore_lj_numpy) |
 | `softcore_morse` | [SoftCoreMorse](#softcore_morse) |
 | `sphere_expanded_lj` | [SphereExpandedLennardJones](#sphere_expanded_lj) |
 | `sphere_expanded_lj_mixture` | [SphereExpandedLennardJonesMixture](#sphere_expanded_lj_mixture) |
@@ -3328,6 +3329,24 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 ## softcore_lj
 
 `SoftCoreLennardJones` in `matterweave.softcore_lj`.
+
+| Parameter | Type | Default |
+|---|---|---|
+| `epsilon` | `float` | `1.0` |
+| `sigma` | `float` | `1.0` |
+| `activation` | `float` | `0.5` |
+| `exponent` | `float` | `2.0` |
+| `softness` | `float` | `0.5` |
+| `cutoff` | `float` | `2.5` |
+| `cutoff_mode` | `str` | `'none'` |
+| `search` | `str` | `'auto'` |
+| `special_bonds` | `object` | `None` |
+| `max_atoms` | `int` | `1000000` |
+| `max_pairs` | `int` | `1000000` |
+
+## softcore_lj_numpy
+
+`NumpySoftCoreLennardJones` in `matterweave.softcore_numpy`.
 
 | Parameter | Type | Default |
 |---|---|---|

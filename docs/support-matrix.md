@@ -10,6 +10,7 @@ tested families, not all possible combinations of the native registry.
 | Ordinary LJ fluids and mixtures | Yes | Optimized pair paths | Selected LJ fluids | [MPI limits](mpi.md); [array tests](../tests/test_array_md.py) |
 | Molecular bonded interactions | Yes | Native adapters and selected array paths | No general molecular backend | [Topology and units](reference.md); [bond tests](../tests/test_zero_bonded.py) |
 | Soft-core and Gapsys pairs | Yes | Reference kernels through adapters | No | [Free-energy workflow](free-energy-workflows.md); [range controls](../tests/test_softcore_cell_work.py) |
+| Uniform NumPy soft-core LJ | Requires NumPy | Explicit vectorized model with reference fallback | No | [Geometry, range and restart scope](softcore-numpy.md) |
 | Direct Ewald electrostatics | Yes | Native adapters | No | [Electrostatics](mesh-electrostatics.md); charge, cell and exclusion rules are model specific |
 | PPPM and mesh dipoles | Requires NumPy | Yes, selected compositions | No | [Mesh conventions](mesh-electrostatics.md), [dipoles](polar-mesh.md) |
 | Metals, covalent and reactive models | Selected native models | Native adapters | No | [Feature catalog](native-coverage.md); each guide specifies parameterization and image limits |
