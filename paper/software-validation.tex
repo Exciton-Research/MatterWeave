@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,listings,tikz,pgfplots}
+\usepackage{placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \pgfplotsset{compat=1.17}
@@ -8,6 +9,7 @@
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,frame=single}
 \setlength{\emergencystretch}{2em}
 \input{generated/numbers}
+\input{generated/followup-numbers}
 \title{Supporting Information: MatterWeave software\\and numerical validation}
 \author{Author names and affiliations to be supplied}
 \date{Working manuscript, 1 December 2026}
@@ -547,6 +549,59 @@ reference force controls without full reference throughput. These
 implementation costs are separate from the evaluator-call work proxy used
 in the scientific article.
 
+\FloatBarrier
+\section{Subsequent thermal controls and recorded desktop analysis}
+
+A separate 48-case model-fluid collection initially found a mean temperature
+of $\ThermalOriginalMean$ in three cold-start LJ trajectories targeting 1.6.
+That finite-duration observation motivates a committed extended design:
+108 particles at density 0.5, initial temperatures 0.2 and 3.0, timesteps
+0.001 and 0.002, LJ and ideal-gas forces, and six independent replicas per
+condition. Runs last 100 time units. The primary late interval is $[20,100)$,
+with eight ten-unit blocks; all $3N$ kinetic degrees are measured.
+
+\begin{table}[ht]
+\centering
+\input{generated/thermal-table}
+\caption{Extended thermal control. Approximate pointwise 95\% Student
+intervals use six independent replica means. They do not treat correlated
+frames or time blocks as independent replicas, and interval coverage is not
+established. The target temperature is 1.6.}
+\end{table}
+
+The four late LJ group means range from $\ThermalFreshLowest$ to
+$\ThermalFreshHighest$; their intervals include the target. Paired hot/cold
+and timestep contrasts remain explicit. The original three offset-producing
+checkpoints are also continued without changing their physical phase, giving
+a late mean of $\ThermalContinuedMean$ with interval
+$[\ThermalContinuedLower,\ThermalContinuedUpper]$.
+Because the initial offset motivated that cohort's selection, early/late
+contrasts are conditional diagnostics rather than confirmatory significance
+tests. They do not support a persistent offset at this experiment's precision.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{followup-thermal-figure.pdf}
+\caption{Thermal diagnosis. (A) Continuation of the exact original three
+runs. (B) Six-replica late LJ means with pointwise Student intervals.
+(C) Ideal-gas temperature variance relative to the canonical value
+$2T^2/(3N)$, showing individual replica estimates. The finite-step
+uniform-noise integrator need not have an exactly Gaussian invariant
+distribution. (D) Late block means averaged across replicas; blocks are not
+additional independent runs.}
+\end{figure}
+
+The desktop provides synchronized selection of saved coordinates and scalar
+measurements. A sparse CSV index retains exact recorded cursor values without
+holding every row. User-selected discard/end steps and complete time blocks
+support diagnostic inspection. Block standard errors explicitly assume
+independent blocks; replica intervals instead require distinct replica
+identifiers, matched conditions, matched analysis bounds and an identified
+protocol. Neither interface certifies equilibration or calibrated coverage.
+Recorded movies retain their source steps and hashes; static copper
+configuration views are explicitly distinguished from molecular-dynamics time.
+
+\FloatBarrier
 \section{Conclusion}
 
 MatterWeave connects explicit particle models, accessible Python methods
