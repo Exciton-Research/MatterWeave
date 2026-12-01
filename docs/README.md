@@ -29,6 +29,7 @@ documentation by task.
 - [Free-energy workflows](free-energy-workflows.md)
 - [NumPy soft-core LJ and checkpoint behavior](softcore-numpy.md)
 - [Sampled harmonic free energy and replica uncertainty](scientific-example.md)
+- [Interacting-fluid free energy, overlap and local structure](fluid-free-energy.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability

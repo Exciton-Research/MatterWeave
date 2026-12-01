@@ -13,7 +13,25 @@ Keep the distinction when evaluating a new model or publishing results.
 | Installed-package tests | Runtime modules and required archived fixtures work outside the checkout | Remote CI completion or MPI cluster behavior |
 | Performance measurement | Cost for the recorded model, system and environment | Throughput for another model, host or production duration |
 
-## Verified snapshot
+## Current explicit NumPy soft-core kernel
+
+The added NumPy model has a separate
+[validation record](../benchmarks/results/softcore-numpy/validation.json):
+2,398 tests pass on Python 3.10 with NumPy 1.24.4 and in an isolated installed
+Python 3.14 wheel with NumPy 2.5.5. A Python 3.14 standard-library run passes
+with 764 optional-dependency skips. The record identifies all 309 runtime
+modules and the tested wheel digest.
+
+Thirty-two matched LAMMPS controls cover 352 frames. Four new continuation
+cases preserve the selected standalone or scheduled kernel, with and without
+Langevin forces. The 80 original reference continuations still preserve all
+511 blocks byte for byte. See [kernel conventions](softcore-numpy.md).
+
+The [interacting-fluid study](fluid-free-energy.md) separately examines
+sampling, local structure, overlap and independent-replica uncertainty.
+Its physical conclusions are not implied by package tests.
+
+## Historical audited snapshot
 
 The [2026-11-30 audit-fix record](../benchmarks/results/audit-fixes/README.md)
 contains five passing complete-suite runs with 2,387 discovered tests each.

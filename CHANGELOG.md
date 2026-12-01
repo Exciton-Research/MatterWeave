@@ -6,7 +6,7 @@
   with and without NumPy. Installed tests use source-archive fixtures.
 - Complete tutorials and local documentation links have committed checks.
   LAMMPS references work outside the parent source checkout.
-- Native model constructor parameters are generated from all 272 registered
+- Native model constructor parameters are generated from all 273 registered
   styles. A backend support matrix identifies selected composition limits.
 - Neighbor searches reuse type-pair cutoffs within each evaluation. Exact
   rational force sums are retained: a trial bounded-force accumulator
@@ -16,6 +16,14 @@
   runtime provenance.
 - A sampled harmonic free-energy example compares independent replicas,
   sample counts and timesteps against an analytic partition ratio.
+- An explicit NumPy soft-core LJ model accelerates ordinary float64 cells
+  while retaining a reference fallback and the selected checkpoint model.
+  Its validation includes 2,398 tests and 32 matched LAMMPS controls.
+- An interacting-fluid study connects local pair structure, overlap and
+  paired replica precision. The scientific manuscript centers this study;
+  the software audit is retained as Supporting Information.
+- Final release verification requires a successful twelve-job CI receipt
+  for the exact commit, along with confirmed license and citation metadata.
 
 ## Audited 0.2.0 development snapshot - 2026-11-30
 

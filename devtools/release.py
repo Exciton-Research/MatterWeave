@@ -63,7 +63,13 @@ def verify(distributions,final=False,ci_report=None):
         for name,data in modules.items():
             if wheel.read('matterweave/'+name)!=data:raise ValueError('wheel differs: '+name)
             if archive.extractfile(root+'/matterweave/'+name).read()!=data:raise ValueError('archive differs: '+name)
-        for path in ('README.md','CHANGELOG.md','release/metadata.json','docs/examples.json','devtools/check_docs.py','tests/fixtures/reaxff-acks2-water.json','paper/manuscript.tex','paper/manuscript.pdf'):
+        required=('README.md','CHANGELOG.md','release/metadata.json','docs/examples.json','docs/fluid-free-energy.md',
+                  'devtools/check_docs.py','tests/fixtures/reaxff-acks2-water.json','paper/manuscript.tex',
+                  'paper/research-main.tex','paper/manuscript.pdf','paper/research-evidence.json',
+                  'paper/software-validation.tex','paper/software-validation.pdf',
+                  'benchmarks/results/fluid-free-energy/results.json','benchmarks/results/fluid-free-energy/samples.csv',
+                  'benchmarks/results/fluid-free-energy/structure.csv')
+        for path in required:
             if archive.extractfile(root+'/'+path).read()!=(ROOT/path).read_bytes():raise ValueError('archive documentation/fixture differs: '+path)
     dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip())
     if final and dirty:raise ValueError('final release requires a clean committed tree')
