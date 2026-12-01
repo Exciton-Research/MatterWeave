@@ -1,0 +1,2082 @@
+{
+  "dataset": "benchmarks/results/fluid-confirmation-32",
+  "results_sha256": "620f400f413105ec8ce5a531f6b2e1df47e8b6ae248fcbce6fffe1e5bd88fe02",
+  "samples_sha256": "dc31ee0696c2147263d44774932e64ac724f8e9c7784fefec13e1cc081c91e66",
+  "settings": {
+    "study": "Fixed-schedule independent fluid confirmation and particle-count sensitivity",
+    "status": "Frozen in a Git commit before collection; not an external preregistration",
+    "pilot_commit": "8e2c79cb67593cbcc75791d861e2a921f4d62b52",
+    "runtime_commit": "29ac2484c969dcf9b3a0c0a09d79d1496598ab0d",
+    "particle_counts": [
+      32,
+      108,
+      256
+    ],
+    "density": 0.2,
+    "temperature": 1.5,
+    "activations": [
+      0.0,
+      0.2,
+      0.3,
+      0.4,
+      0.6,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "coarse_activations": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "timesteps": [
+      0.002
+    ],
+    "replicas": 8,
+    "burn_time": 8.0,
+    "production_time": 32.0,
+    "sample_interval": 0.1,
+    "window_seed_offsets": [
+      0,
+      1,
+      7,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seed_base": 710001,
+    "particle_seed_spacing": 1000000,
+    "thermostat_seed_offset": 10000000,
+    "seed_rule": "710001 + 1000000*particle_count_index + 100*replica + window_seed_offsets[window]; thermostat adds 10000000",
+    "initialization": "4*m^3 FCC particles, coordinate jitter uniform [-0.02,0.02], Maxwell velocities; retain COM momentum",
+    "thermostat": "Langevin(T=1.5, damp=0.5); all 3N degrees; no COM removal",
+    "potential": "NumpySoftCoreLennardJones(epsilon=1,sigma=1,exponent=2,softness=0.5,cutoff=2.5,cutoff_mode=force_shift)",
+    "primary_analysis": "Unchanged pilot thinning: ceil(max initial-positive-sum g for own potential energy, kinetic energy and next refined neighbor acceptance work; final state uses previous neighbor). Coarse control retains exactly the same selected configurations in common windows. MBAR endpoint estimates and paired variance-times-per-schedule-call-cost ratio across all eight replicas.",
+    "secondary_analysis": "Repeat primary MBAR/BAR with stride also including structural statistical inefficiency; report fixed-stride production prefixes of 8,16,32 time units, energy half means, local coordination and pair distributions.",
+    "independent_check": "Pinned PyMBAR 4.0.3 on identical reduced potentials and counts, including full free-energy profiles, overlap matrices and adjacent BAR increments. Solver agreement is an implementation check, not absolute statistical accuracy.",
+    "uncertainty": "Approximate pointwise Student intervals with 7 degrees of freedom; paired percentile bootstrap of variance-times-cost with 10000 draws, seed 20261201. Intervals are descriptive with unestablished coverage. No family-wise correction or guaranteed equivalence claim.",
+    "failure_policy": "Retain every replica and all observations. Report solver failures or disconnected/weak overlap; do not replace seeds, retune windows or extend selected trajectories based on outcomes. Summarize variance ratios only if all eight paired estimates are finite.",
+    "cost_scope": "One execution of each schedule, including equilibration and all cross-state energy calls; excludes pilot design, validation, structure and analysis overhead. No wall-clock comparison.",
+    "scope": "One density and temperature, fixed force-shifted finite-system model. This tests independent reproduction and particle-count dependence, not bulk extrapolation, a new force field, material specificity or interval coverage. The protocol was chosen after the pilot; new trajectories are independent of it.",
+    "particles": 32,
+    "refined": true,
+    "smoke": false,
+    "radial_distribution": {
+      "bins": 50,
+      "radius_range": [
+        0.0,
+        2.5
+      ],
+      "coordination_radius": 1.0,
+      "normalization": "finite N: ideal-gas g(r)=1 with N(N-1)/2 pair counts and spherical shell volume/V"
+    }
+  },
+  "cases": [
+    {
+      "dt": 0.002,
+      "replicas": [
+        {
+          "replica": 0,
+          "refined": {
+            "endpoint_per_particle": -0.35880418126097907,
+            "bar_per_particle": -0.35241288165574436,
+            "profile_per_particle": [
+              0.0,
+              0.08802001923583963,
+              0.19771115208433454,
+              0.23587263579163892,
+              0.17297162792719217,
+              -0.031826371682741446,
+              -0.17900824462487455,
+              -0.35880418126097907
+            ],
+            "selected_counts": [
+              27,
+              54,
+              64,
+              64,
+              64,
+              64,
+              40,
+              36
+            ],
+            "maximum_profile_error": 3.608224830031759e-16,
+            "maximum_overlap_error": 4.440892098500626e-16,
+            "bar_endpoint_error": 1.149080830487037e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.4848825368832266,
+                  "log_outgoing": 2.4848825368832266,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.1809026879008897,
+                  "log_outgoing": 2.18090268790089,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.768052037753621,
+                  "log_outgoing": 2.7680520377536206,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.3827411733280828,
+                  "log_outgoing": 2.3827411733280828,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.076759240486446,
+                  "log_outgoing": 3.0767592404864454,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.3511452578993053,
+                  "log_outgoing": 3.3511452578993053,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.011816027662288,
+                  "log_outgoing": 3.011816027662287,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 8.881784197001252e-16
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.484882536883228,
+                  "log_outgoing": 2.4848825368832257,
+                  "log_flow_imbalance": 2.220446049250313e-15
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.1809026879008915,
+                  "log_outgoing": 2.180902687900889,
+                  "log_flow_imbalance": 2.6645352591003757e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.7680520377536224,
+                  "log_outgoing": 2.7680520377536197,
+                  "log_flow_imbalance": 2.6645352591003757e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.3827411733280845,
+                  "log_outgoing": 2.382741173328081,
+                  "log_flow_imbalance": 3.552713678800501e-15
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.076759240486446,
+                  "log_outgoing": 3.0767592404864454,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.351145257899305,
+                  "log_outgoing": 3.3511452578993053,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.011816027662288,
+                  "log_outgoing": 3.011816027662287,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 3.552713678800501e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.08715648286490074,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.154976638921208
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.3426532275741774,
+            "bar_per_particle": -0.3424045976905079,
+            "profile_per_particle": [
+              0.0,
+              0.08804387093307955,
+              0.2484698391158873,
+              0.1887945979646375,
+              -0.015472837491749658,
+              -0.16281128080870805,
+              -0.3426532275741774
+            ],
+            "selected_counts": [
+              27,
+              54,
+              64,
+              64,
+              64,
+              40,
+              36
+            ],
+            "maximum_profile_error": 2.0816681711721685e-14,
+            "maximum_overlap_error": 1.432187701766452e-14,
+            "bar_endpoint_error": 1.715294573045867e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.4841516473828884,
+                  "log_outgoing": 2.484151647382859,
+                  "log_flow_imbalance": 2.930988785010413e-14
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.5630662143403495,
+                  "log_outgoing": 0.5630662143397618,
+                  "log_flow_imbalance": 5.877520692365579e-13
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.2815279420797774,
+                  "log_outgoing": 2.2815279420797165,
+                  "log_flow_imbalance": 6.084022174945858e-14
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 3.058634623707345,
+                  "log_outgoing": 3.0586346237073316,
+                  "log_flow_imbalance": 1.3322676295501878e-14
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.3510659725007583,
+                  "log_outgoing": 3.351065972500754,
+                  "log_flow_imbalance": 4.440892098500626e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.0124046645384728,
+                  "log_outgoing": 3.0124046645384697,
+                  "log_flow_imbalance": 3.1086244689504383e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 5.877520692365579e-13
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.4841516473828698,
+                  "log_outgoing": 2.484151647382869,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.5630662143399965,
+                  "log_outgoing": 0.5630662143399818,
+                  "log_flow_imbalance": 1.4654943925052066e-14
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.2815279420797414,
+                  "log_outgoing": 2.2815279420797414,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 3.058634623707338,
+                  "log_outgoing": 3.058634623707338,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.351065972500756,
+                  "log_outgoing": 3.3510659725007566,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.0124046645384728,
+                  "log_outgoing": 3.0124046645384723,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.4654943925052066e-14
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.03703349578932469,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.04126101200440743
+          }
+        },
+        {
+          "replica": 1,
+          "refined": {
+            "endpoint_per_particle": -0.2734048272088259,
+            "bar_per_particle": -0.2782626186405749,
+            "profile_per_particle": [
+              0.0,
+              0.08097268356135784,
+              0.20211549138842166,
+              0.25591659069739986,
+              0.2200322275427164,
+              0.03818681862913677,
+              -0.10104974174247662,
+              -0.2734048272088259
+            ],
+            "selected_counts": [
+              54,
+              54,
+              54,
+              30,
+              54,
+              46,
+              36,
+              64
+            ],
+            "maximum_profile_error": 1.1102230246251565e-16,
+            "maximum_overlap_error": 9.43689570931383e-16,
+            "bar_endpoint_error": 6.17284001691587e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.870249600159157,
+                  "log_outgoing": 2.8702496001591573,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.1972098453660998,
+                  "log_outgoing": 2.197209845366101,
+                  "log_flow_imbalance": -1.3322676295501878e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.2230057094799043,
+                  "log_outgoing": 2.223005709479903,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 1.8295961607638755,
+                  "log_outgoing": 1.829596160763875,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.7151508508397773,
+                  "log_outgoing": 2.7151508508397777,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.248008142629401,
+                  "log_outgoing": 3.2480081426294016,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.2669519083688874,
+                  "log_outgoing": 3.2669519083688883,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.3322676295501878e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.870249600159157,
+                  "log_outgoing": 2.8702496001591573,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.1972098453660998,
+                  "log_outgoing": 2.197209845366101,
+                  "log_flow_imbalance": -1.3322676295501878e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.2230057094799043,
+                  "log_outgoing": 2.223005709479903,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 1.8295961607638755,
+                  "log_outgoing": 1.829596160763875,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.7151508508397786,
+                  "log_outgoing": 2.715150850839777,
+                  "log_flow_imbalance": 1.7763568394002505e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.248008142629401,
+                  "log_outgoing": 3.2480081426294016,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.266951908368887,
+                  "log_outgoing": 3.2669519083688874,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.7763568394002505e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.051477662564018756,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.15661611688487836
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.3109347212224978,
+            "bar_per_particle": -0.31651647743396005,
+            "profile_per_particle": [
+              0.0,
+              0.08121729229540256,
+              0.22546875803759744,
+              0.18251741250686326,
+              0.0006450765148192511,
+              -0.138580803768521,
+              -0.3109347212224978
+            ],
+            "selected_counts": [
+              54,
+              54,
+              30,
+              54,
+              46,
+              36,
+              64
+            ],
+            "maximum_profile_error": 1.6653345369377348e-16,
+            "maximum_overlap_error": 3.885780586188048e-16,
+            "bar_endpoint_error": 5.1736392947532295e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.8676008538155373,
+                  "log_outgoing": 2.8676008538155378,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.6068210856421574,
+                  "log_outgoing": 0.6068210856421563,
+                  "log_flow_imbalance": 1.1102230246251565e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 1.8016885355023624,
+                  "log_outgoing": 1.8016885355023629,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.7159319544690437,
+                  "log_outgoing": 2.7159319544690437,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.248010419938197,
+                  "log_outgoing": 3.2480104199381974,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.266928386858119,
+                  "log_outgoing": 3.266928386858119,
+                  "log_flow_imbalance": 0.0
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.1102230246251565e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.8676008538155373,
+                  "log_outgoing": 2.8676008538155378,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.6068210856421579,
+                  "log_outgoing": 0.6068210856421563,
+                  "log_flow_imbalance": 1.5543122344752192e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 1.8016885355023642,
+                  "log_outgoing": 1.801688535502362,
+                  "log_flow_imbalance": 2.220446049250313e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.715931954469045,
+                  "log_outgoing": 2.7159319544690432,
+                  "log_flow_imbalance": 1.7763568394002505e-15
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.248010419938197,
+                  "log_outgoing": 3.2480104199381965,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.266928386858119,
+                  "log_outgoing": 3.266928386858118,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 2.220446049250313e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.027344161350683183,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.054378566464295675
+          }
+        },
+        {
+          "replica": 2,
+          "refined": {
+            "endpoint_per_particle": -0.24017387870213291,
+            "bar_per_particle": -0.23420464230943372,
+            "profile_per_particle": [
+              0.0,
+              0.09103646277009945,
+              0.2281946894538125,
+              0.3028560600046612,
+              0.27658089537414554,
+              0.08482705158213803,
+              -0.06062429509001219,
+              -0.24017387870213291
+            ],
+            "selected_counts": [
+              64,
+              46,
+              64,
+              54,
+              54,
+              40,
+              64,
+              46
+            ],
+            "maximum_profile_error": 1.1102230246251565e-16,
+            "maximum_overlap_error": 6.106226635438361e-16,
+            "bar_endpoint_error": 6.222800053024002e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.8020677486928602,
+                  "log_outgoing": 2.8020677486928607,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.3619168118431553,
+                  "log_outgoing": 2.361916811843155,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.3712360270862995,
+                  "log_outgoing": 2.3712360270863,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.024887638146002,
+                  "log_outgoing": 2.0248876381460024,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.762308454058182,
+                  "log_outgoing": 2.7623084540581813,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.2749767743737506,
+                  "log_outgoing": 3.2749767743737497,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.184402548356269,
+                  "log_outgoing": 3.1844025483562675,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.3322676295501878e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.8020677486928607,
+                  "log_outgoing": 2.8020677486928602,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.361916811843156,
+                  "log_outgoing": 2.361916811843154,
+                  "log_flow_imbalance": 2.220446049250313e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.3712360270862995,
+                  "log_outgoing": 2.3712360270862995,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.024887638146002,
+                  "log_outgoing": 2.0248876381460024,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.7623084540581817,
+                  "log_outgoing": 2.7623084540581813,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.2749767743737506,
+                  "log_outgoing": 3.27497677437375,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.1844025483562675,
+                  "log_outgoing": 3.1844025483562692,
+                  "log_flow_imbalance": -1.7763568394002505e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 2.220446049250313e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.053185027049692746,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.15382812347312327
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.20646015196214068,
+            "bar_per_particle": -0.20211567841904476,
+            "profile_per_particle": [
+              0.0,
+              0.09146930226031252,
+              0.3378208257645625,
+              0.3104248783475476,
+              0.11852438481109437,
+              -0.02691300767870536,
+              -0.20646015196214068
+            ],
+            "selected_counts": [
+              64,
+              46,
+              54,
+              54,
+              40,
+              64,
+              46
+            ],
+            "maximum_profile_error": 5.585809592645319e-16,
+            "maximum_overlap_error": 6.661338147750939e-16,
+            "bar_endpoint_error": 4.8905324234738146e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.797824319243845,
+                  "log_outgoing": 2.7978243192438454,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": -0.31415204373821903,
+                  "log_outgoing": -0.3141520437382188,
+                  "log_flow_imbalance": -2.220446049250313e-16
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 1.9757741089843854,
+                  "log_outgoing": 1.9757741089843859,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.763414025111325,
+                  "log_outgoing": 2.7634140251113246,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.275115917746021,
+                  "log_outgoing": 3.2751159177460205,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.1843868291246054,
+                  "log_outgoing": 3.1843868291246062,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 8.881784197001252e-16
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.797824319243845,
+                  "log_outgoing": 2.7978243192438454,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": -0.31415204373821126,
+                  "log_outgoing": -0.3141520437382259,
+                  "log_flow_imbalance": 1.4654943925052066e-14
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 1.9757741089843885,
+                  "log_outgoing": 1.9757741089843837,
+                  "log_flow_imbalance": 4.884981308350689e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.763414025111325,
+                  "log_outgoing": 2.7634140251113246,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.27511591774602,
+                  "log_outgoing": 3.2751159177460205,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.1843868291246054,
+                  "log_outgoing": 3.1843868291246062,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.4654943925052066e-14
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.014795232459447694,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.021144382594559346
+          }
+        },
+        {
+          "replica": 3,
+          "refined": {
+            "endpoint_per_particle": -0.31471255322443975,
+            "bar_per_particle": -0.3181719890410843,
+            "profile_per_particle": [
+              0.0,
+              0.07984766524860615,
+              0.19770677156583705,
+              0.2400000759114729,
+              0.19913508707117755,
+              0.006129432122831985,
+              -0.13882086020284753,
+              -0.31471255322443975
+            ],
+            "selected_counts": [
+              30,
+              46,
+              64,
+              80,
+              54,
+              17,
+              46,
+              32
+            ],
+            "maximum_profile_error": 8.31279489688086e-13,
+            "maximum_overlap_error": 6.855072065548029e-13,
+            "bar_endpoint_error": 8.354428260304303e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.446879995062629,
+                  "log_outgoing": 2.446879995060642,
+                  "log_flow_imbalance": 1.9872992140790302e-12
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.2568461639483766,
+                  "log_outgoing": 2.2568461639423565,
+                  "log_flow_imbalance": 6.020073328727449e-12
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.797090441399768,
+                  "log_outgoing": 2.797090441394285,
+                  "log_flow_imbalance": 5.483169474018723e-12
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.406968265595809,
+                  "log_outgoing": 2.4069682655866598,
+                  "log_flow_imbalance": 9.14912590133099e-12
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.5797223865791157,
+                  "log_outgoing": 2.579722386573206,
+                  "log_flow_imbalance": 5.909495115474783e-12
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 2.859413606457909,
+                  "log_outgoing": 2.85941360645418,
+                  "log_flow_imbalance": 3.729017095110976e-12
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 2.874762456412426,
+                  "log_outgoing": 2.8747624564108802,
+                  "log_flow_imbalance": 1.545874539488068e-12
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 9.14912590133099e-12
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.4468799950611766,
+                  "log_outgoing": 2.4468799950611757,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.2568461639449517,
+                  "log_outgoing": 2.2568461639449477,
+                  "log_flow_imbalance": 3.9968028886505635e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.7970904413963003,
+                  "log_outgoing": 2.797090441396299,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.4069682655906885,
+                  "log_outgoing": 2.40696826559069,
+                  "log_flow_imbalance": -1.3322676295501878e-15
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.57972238657579,
+                  "log_outgoing": 2.57972238657579,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 2.85941360645617,
+                  "log_outgoing": 2.8594136064561706,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 2.8747624564120917,
+                  "log_outgoing": 2.874762456412091,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 3.9968028886505635e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.09601298099380529,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.16749170153763385
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.3302880819128902,
+            "bar_per_particle": -0.3360628370873272,
+            "profile_per_particle": [
+              0.0,
+              0.07925621522999698,
+              0.22545655692151118,
+              0.1838856948540768,
+              -0.009480811806541686,
+              -0.1544070939820229,
+              -0.3302880819128902
+            ],
+            "selected_counts": [
+              30,
+              46,
+              80,
+              54,
+              17,
+              46,
+              32
+            ],
+            "maximum_profile_error": 1.1102230246251565e-16,
+            "maximum_overlap_error": 6.106226635438361e-16,
+            "bar_endpoint_error": 1.1762812945903534e-13,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.434921376030548,
+                  "log_outgoing": 2.434921376030548,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.9440736027952323,
+                  "log_outgoing": 0.9440736027952294,
+                  "log_flow_imbalance": 2.886579864025407e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.346067961239513,
+                  "log_outgoing": 2.3460679612395148,
+                  "log_flow_imbalance": -1.7763568394002505e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.581734671749242,
+                  "log_outgoing": 2.5817346717492424,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.8602594978738383,
+                  "log_outgoing": 2.8602594978738383,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 2.874801071143835,
+                  "log_outgoing": 2.874801071143835,
+                  "log_flow_imbalance": 0.0
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 2.886579864025407e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.434921376030548,
+                  "log_outgoing": 2.434921376030548,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.9440736027952323,
+                  "log_outgoing": 0.9440736027952294,
+                  "log_flow_imbalance": 2.886579864025407e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.3460679612395134,
+                  "log_outgoing": 2.346067961239514,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.581734671749243,
+                  "log_outgoing": 2.581734671749242,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.8602594978738383,
+                  "log_outgoing": 2.8602594978738383,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 2.8748010711438354,
+                  "log_outgoing": 2.8748010711438337,
+                  "log_flow_imbalance": 1.7763568394002505e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 2.886579864025407e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.05208524356745048,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.053599465925968905
+          }
+        },
+        {
+          "replica": 4,
+          "refined": {
+            "endpoint_per_particle": -0.33417949060309793,
+            "bar_per_particle": -0.32589649258338704,
+            "profile_per_particle": [
+              0.0,
+              0.08940580452146435,
+              0.2124000686901922,
+              0.25566733464056035,
+              0.18176571935566055,
+              -0.014908042533784367,
+              -0.15842398633351015,
+              -0.33417949060309793
+            ],
+            "selected_counts": [
+              36,
+              40,
+              64,
+              46,
+              36,
+              54,
+              40,
+              54
+            ],
+            "maximum_profile_error": 3.0531133177191805e-16,
+            "maximum_overlap_error": 6.106226635438361e-16,
+            "bar_endpoint_error": 2.930988785010413e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.3812038725417466,
+                  "log_outgoing": 2.381203872541746,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.2125670558693606,
+                  "log_outgoing": 2.2125670558693598,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.4234256742301463,
+                  "log_outgoing": 2.423425674230147,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.2488888701265832,
+                  "log_outgoing": 2.2488888701265837,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.70430254564244,
+                  "log_outgoing": 2.7043025456424408,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.2936454413533367,
+                  "log_outgoing": 3.2936454413533376,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.228370872439904,
+                  "log_outgoing": 3.228370872439905,
+                  "log_flow_imbalance": -1.3322676295501878e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.3322676295501878e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.381203872541748,
+                  "log_outgoing": 2.3812038725417457,
+                  "log_flow_imbalance": 2.220446049250313e-15
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.212567055869363,
+                  "log_outgoing": 2.212567055869358,
+                  "log_flow_imbalance": 4.884981308350689e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.4234256742301468,
+                  "log_outgoing": 2.423425674230147,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.2488888701265846,
+                  "log_outgoing": 2.2488888701265837,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.704302545642441,
+                  "log_outgoing": 2.70430254564244,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.2936454413533367,
+                  "log_outgoing": 3.2936454413533367,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.228370872439904,
+                  "log_outgoing": 3.228370872439905,
+                  "log_flow_imbalance": -1.3322676295501878e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 4.884981308350689e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.07807655376128864,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.18334264036124295
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.326079028770196,
+            "bar_per_particle": -0.33011005885119293,
+            "profile_per_particle": [
+              0.0,
+              0.09006387304071373,
+              0.2651472938718795,
+              0.1889144245719962,
+              -0.00682910288844276,
+              -0.15030374384606432,
+              -0.326079028770196
+            ],
+            "selected_counts": [
+              36,
+              40,
+              46,
+              36,
+              54,
+              40,
+              54
+            ],
+            "maximum_profile_error": 1.4432899320127035e-15,
+            "maximum_overlap_error": 1.2212453270876722e-15,
+            "bar_endpoint_error": 8.171241461241152e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.3836648061200534,
+                  "log_outgoing": 2.3836648061200534,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": -0.09304967313579526,
+                  "log_outgoing": -0.09304967313580349,
+                  "log_flow_imbalance": 8.229528170033973e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.20278221567561,
+                  "log_outgoing": 2.202782215675611,
+                  "log_flow_imbalance": -1.3322676295501878e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.684976402224393,
+                  "log_outgoing": 2.684976402224394,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.290396737027356,
+                  "log_outgoing": 3.290396737027357,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.2277849249344737,
+                  "log_outgoing": 3.2277849249344737,
+                  "log_flow_imbalance": 0.0
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 8.229528170033973e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.3836648061200525,
+                  "log_outgoing": 2.383664806120054,
+                  "log_flow_imbalance": -1.3322676295501878e-15
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": -0.09304967313582146,
+                  "log_outgoing": -0.09304967313579707,
+                  "log_flow_imbalance": -2.4397150966137815e-14
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.202782215675609,
+                  "log_outgoing": 2.2027822156756116,
+                  "log_flow_imbalance": -2.6645352591003757e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.6849764022243923,
+                  "log_outgoing": 2.684976402224395,
+                  "log_flow_imbalance": -2.6645352591003757e-15
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.290396737027357,
+                  "log_outgoing": 3.290396737027357,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.2277849249344737,
+                  "log_outgoing": 3.2277849249344737,
+                  "log_flow_imbalance": 0.0
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 2.4397150966137815e-14
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.01741034124362706,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.021527020921841524
+          }
+        },
+        {
+          "replica": 5,
+          "refined": {
+            "endpoint_per_particle": -0.30259597475027966,
+            "bar_per_particle": -0.2971445455235697,
+            "profile_per_particle": [
+              0.0,
+              0.08787635297844973,
+              0.20243387312524783,
+              0.25453585609789475,
+              0.2108705674468812,
+              0.016361091229717496,
+              -0.1272765737891297,
+              -0.30259597475027966
+            ],
+            "selected_counts": [
+              46,
+              54,
+              64,
+              64,
+              80,
+              46,
+              54,
+              40
+            ],
+            "maximum_profile_error": 1.1102230246251565e-16,
+            "maximum_overlap_error": 6.106226635438361e-16,
+            "bar_endpoint_error": 1.709743457922741e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.6373252049816363,
+                  "log_outgoing": 2.6373252049816363,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.3842625126789048,
+                  "log_outgoing": 2.3842625126789043,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.6504765533101944,
+                  "log_outgoing": 2.650476553310195,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.361872121245276,
+                  "log_outgoing": 2.3618721212452733,
+                  "log_flow_imbalance": 2.6645352591003757e-15
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.07746241442915,
+                  "log_outgoing": 3.0774624144291525,
+                  "log_flow_imbalance": -2.6645352591003757e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.350736494038343,
+                  "log_outgoing": 3.350736494038343,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.12254191977139,
+                  "log_outgoing": 3.1225419197713897,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 2.6645352591003757e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.637325204981637,
+                  "log_outgoing": 2.6373252049816363,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.384262512678907,
+                  "log_outgoing": 2.384262512678902,
+                  "log_flow_imbalance": 4.884981308350689e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.650476553310193,
+                  "log_outgoing": 2.6504765533101957,
+                  "log_flow_imbalance": -2.6645352591003757e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.3618721212452747,
+                  "log_outgoing": 2.361872121245275,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.0774624144291503,
+                  "log_outgoing": 3.0774624144291516,
+                  "log_flow_imbalance": -1.3322676295501878e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.350736494038342,
+                  "log_outgoing": 3.3507364940383426,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.1225419197713897,
+                  "log_outgoing": 3.1225419197713897,
+                  "log_flow_imbalance": 0.0
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 4.884981308350689e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.07531116599500254,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.16083151259921688
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.2591522642908113,
+            "bar_per_particle": -0.2642217212309379,
+            "profile_per_particle": [
+              0.0,
+              0.08891694765595776,
+              0.29359470814642247,
+              0.2544770709311009,
+              0.05986427899167352,
+              -0.0838236020202181,
+              -0.2591522642908113
+            ],
+            "selected_counts": [
+              46,
+              54,
+              64,
+              80,
+              46,
+              54,
+              40
+            ],
+            "maximum_profile_error": 6.38378239159465e-16,
+            "maximum_overlap_error": 9.992007221626409e-16,
+            "bar_endpoint_error": 4.546363285840016e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.6486278534530885,
+                  "log_outgoing": 2.648627853453089,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.5897158252607253,
+                  "log_outgoing": 0.5897158252607229,
+                  "log_flow_imbalance": 2.4424906541753444e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.2384554716614544,
+                  "log_outgoing": 2.2384554716614584,
+                  "log_flow_imbalance": -3.9968028886505635e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 3.0737126214911057,
+                  "log_outgoing": 3.073712621491105,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.3508280732379614,
+                  "log_outgoing": 3.3508280732379596,
+                  "log_flow_imbalance": 1.7763568394002505e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.1227357955584214,
+                  "log_outgoing": 3.1227357955584187,
+                  "log_flow_imbalance": 2.6645352591003757e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 3.9968028886505635e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.64862785345309,
+                  "log_outgoing": 2.6486278534530885,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.5897158252607335,
+                  "log_outgoing": 0.5897158252607178,
+                  "log_flow_imbalance": 1.5765166949677223e-14
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.2384554716614575,
+                  "log_outgoing": 2.238455471661456,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 3.0737126214911052,
+                  "log_outgoing": 3.0737126214911057,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.3508280732379605,
+                  "log_outgoing": 3.35082807323796,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.1227357955584196,
+                  "log_outgoing": 3.1227357955584214,
+                  "log_flow_imbalance": -1.7763568394002505e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.5765166949677223e-14
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.029525144388064084,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.038232881237452755
+          }
+        },
+        {
+          "replica": 6,
+          "refined": {
+            "endpoint_per_particle": -0.33195246520131966,
+            "bar_per_particle": -0.33124380303853795,
+            "profile_per_particle": [
+              0.0,
+              0.08552099239871869,
+              0.19690961407104315,
+              0.25105707570556934,
+              0.19151536852924503,
+              -0.0077553933121629545,
+              -0.15280701689101292,
+              -0.33195246520131966
+            ],
+            "selected_counts": [
+              46,
+              46,
+              64,
+              64,
+              64,
+              64,
+              54,
+              40
+            ],
+            "maximum_profile_error": 2.0197177263980848e-12,
+            "maximum_overlap_error": 1.5128454045054696e-12,
+            "bar_endpoint_error": 7.771561172376096e-16,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.571531168858459,
+                  "log_outgoing": 2.5715311688534976,
+                  "log_flow_imbalance": 4.9613646524448995e-12
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.347454594179773,
+                  "log_outgoing": 2.3474545941668366,
+                  "log_flow_imbalance": 1.2936318682932324e-11
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.5944327254288577,
+                  "log_outgoing": 2.5944327254114823,
+                  "log_flow_imbalance": 1.737543442459355e-11
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.366026602364577,
+                  "log_outgoing": 2.366026602338191,
+                  "log_flow_imbalance": 2.638600449245132e-11
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.09414929552276,
+                  "log_outgoing": 3.0941492955128496,
+                  "log_flow_imbalance": 9.910294807013997e-12
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.4397404692560603,
+                  "log_outgoing": 3.439740469251828,
+                  "log_flow_imbalance": 4.232170169871097e-12
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.1160891615700517,
+                  "log_outgoing": 3.116089161567552,
+                  "log_flow_imbalance": 2.4997781622460025e-12
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 2.638600449245132e-11
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.571531168855015,
+                  "log_outgoing": 2.5715311688550146,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.347454594171997,
+                  "log_outgoing": 2.3474545941719986,
+                  "log_flow_imbalance": -1.7763568394002505e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.5944327254182546,
+                  "log_outgoing": 2.5944327254182555,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.366026602348383,
+                  "log_outgoing": 2.3660266023483825,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.094149295517477,
+                  "log_outgoing": 3.0941492955174787,
+                  "log_flow_imbalance": -1.7763568394002505e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.439740469254575,
+                  "log_outgoing": 3.439740469254576,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 3.116089161569534,
+                  "log_outgoing": 3.116089161569536,
+                  "log_flow_imbalance": -2.220446049250313e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 2.220446049250313e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.07459811388018323,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.15659123099860314
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.360820474410514,
+            "bar_per_particle": -0.3669033957114693,
+            "profile_per_particle": [
+              0.0,
+              0.08456984303144853,
+              0.2229028830375861,
+              0.16303644178127563,
+              -0.036656098469333404,
+              -0.18168371121935806,
+              -0.360820474410514
+            ],
+            "selected_counts": [
+              46,
+              46,
+              64,
+              64,
+              64,
+              54,
+              40
+            ],
+            "maximum_profile_error": 5.551115123125783e-17,
+            "maximum_overlap_error": 7.216449660063518e-16,
+            "bar_endpoint_error": 2.5146551507759796e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.553988119167836,
+                  "log_outgoing": 2.5539881191678364,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 1.110117648916801,
+                  "log_outgoing": 1.1101176489167999,
+                  "log_flow_imbalance": 1.1102230246251565e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.2965433380608946,
+                  "log_outgoing": 2.296543338060895,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 3.096609378937017,
+                  "log_outgoing": 3.0966093789370164,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.440063385249956,
+                  "log_outgoing": 3.440063385249954,
+                  "log_flow_imbalance": 1.7763568394002505e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.1160680331587884,
+                  "log_outgoing": 3.116068033158787,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.7763568394002505e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.553988119167836,
+                  "log_outgoing": 2.5539881191678364,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 1.110117648916801,
+                  "log_outgoing": 1.1101176489167999,
+                  "log_flow_imbalance": 1.1102230246251565e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.296543338060894,
+                  "log_outgoing": 2.2965433380608946,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 3.096609378937016,
+                  "log_outgoing": 3.0966093789370177,
+                  "log_flow_imbalance": -1.7763568394002505e-15
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.440063385249955,
+                  "log_outgoing": 3.440063385249955,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.1160680331587876,
+                  "log_outgoing": 3.116068033158788,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.7763568394002505e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.04885038072076053,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.070547209168219
+          }
+        },
+        {
+          "replica": 7,
+          "refined": {
+            "endpoint_per_particle": -0.2920817162199496,
+            "bar_per_particle": -0.29291243697315417,
+            "profile_per_particle": [
+              0.0,
+              0.08340702615573878,
+              0.21382241831072862,
+              0.2774948029502202,
+              0.22782150310391194,
+              0.030516715349446888,
+              -0.11405710802028554,
+              -0.2920817162199496
+            ],
+            "selected_counts": [
+              54,
+              54,
+              54,
+              54,
+              40,
+              54,
+              30,
+              30
+            ],
+            "maximum_profile_error": 7.327471962526033e-15,
+            "maximum_overlap_error": 5.995204332975845e-15,
+            "bar_endpoint_error": 3.0531133177191805e-15,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.8621765417294918,
+                  "log_outgoing": 2.862176541729481,
+                  "log_flow_imbalance": 1.0658141036401503e-14
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.3015483014744302,
+                  "log_outgoing": 2.3015483014743907,
+                  "log_flow_imbalance": 3.952393967665557e-14
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.3481988062731176,
+                  "log_outgoing": 2.3481988062730568,
+                  "log_flow_imbalance": 6.084022174945858e-14
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.033149234024607,
+                  "log_outgoing": 2.0331492340245036,
+                  "log_flow_imbalance": 1.0347278589506459e-13
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.7033050651487693,
+                  "log_outgoing": 2.703305065148727,
+                  "log_flow_imbalance": 4.218847493575595e-14
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.0790809668597756,
+                  "log_outgoing": 3.0790809668597596,
+                  "log_flow_imbalance": 1.5987211554602254e-14
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 2.789495362903051,
+                  "log_outgoing": 2.7894953629030397,
+                  "log_flow_imbalance": 1.1102230246251565e-14
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.0347278589506459e-13
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.8621765417294847,
+                  "log_outgoing": 2.8621765417294838,
+                  "log_flow_imbalance": 8.881784197001252e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 2.3015483014744076,
+                  "log_outgoing": 2.301548301474408,
+                  "log_flow_imbalance": -4.440892098500626e-16
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.348198806273082,
+                  "log_outgoing": 2.3481988062730808,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.033149234024547,
+                  "log_outgoing": 2.0331492340245454,
+                  "log_flow_imbalance": 1.7763568394002505e-15
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 2.703305065148746,
+                  "log_outgoing": 2.703305065148746,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 3.0790809668597707,
+                  "log_outgoing": 3.0790809668597707,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 6,
+                  "log_incoming": 2.7894953629030486,
+                  "log_outgoing": 2.7894953629030494,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 1.7763568394002505e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.0636070269895872,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.1596157641118714
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.318456237153167,
+            "bar_per_particle": -0.32351249195226,
+            "profile_per_particle": [
+              0.0,
+              0.08255597333575622,
+              0.2533872526021502,
+              0.20159131626364457,
+              0.0041276974019818224,
+              -0.14043438801271074,
+              -0.318456237153167
+            ],
+            "selected_counts": [
+              54,
+              54,
+              54,
+              40,
+              54,
+              30,
+              30
+            ],
+            "maximum_profile_error": 6.38378239159465e-16,
+            "maximum_overlap_error": 1.4988010832439613e-15,
+            "bar_endpoint_error": 6.666889262874065e-14,
+            "passed": true,
+            "initialization": "zeros",
+            "source_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.84571887411554,
+                  "log_outgoing": 2.8457188741155397,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.6084764343763611,
+                  "log_outgoing": 0.6084764343763513,
+                  "log_flow_imbalance": 9.769962616701378e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.008585352137223,
+                  "log_outgoing": 2.0085853521372203,
+                  "log_flow_imbalance": 2.6645352591003757e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.704474633648176,
+                  "log_outgoing": 2.704474633648177,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.079148087145882,
+                  "log_outgoing": 3.0791480871458816,
+                  "log_flow_imbalance": 4.440892098500626e-16
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 2.7894825032940873,
+                  "log_outgoing": 2.789482503294088,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 9.769962616701378e-15
+            },
+            "independent_cut_flow": {
+              "cuts": [
+                {
+                  "after_state": 0,
+                  "log_incoming": 2.8457188741155393,
+                  "log_outgoing": 2.84571887411554,
+                  "log_flow_imbalance": -8.881784197001252e-16
+                },
+                {
+                  "after_state": 1,
+                  "log_incoming": 0.6084764343763518,
+                  "log_outgoing": 0.6084764343763567,
+                  "log_flow_imbalance": -4.884981308350689e-15
+                },
+                {
+                  "after_state": 2,
+                  "log_incoming": 2.008585352137221,
+                  "log_outgoing": 2.0085853521372226,
+                  "log_flow_imbalance": -1.7763568394002505e-15
+                },
+                {
+                  "after_state": 3,
+                  "log_incoming": 2.704474633648177,
+                  "log_outgoing": 2.704474633648177,
+                  "log_flow_imbalance": 0.0
+                },
+                {
+                  "after_state": 4,
+                  "log_incoming": 3.0791480871458834,
+                  "log_outgoing": 3.079148087145882,
+                  "log_flow_imbalance": 1.3322676295501878e-15
+                },
+                {
+                  "after_state": 5,
+                  "log_incoming": 2.7894825032940878,
+                  "log_outgoing": 2.789482503294086,
+                  "log_flow_imbalance": 1.7763568394002505e-15
+                }
+              ],
+              "maximum_absolute_log_flow_imbalance": 4.884981308350689e-15
+            },
+            "initialization_diagnostics": {},
+            "overlap_gap": 0.030610219550478934,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.04130844984783022
+          }
+        }
+      ],
+      "refined_replica_interval": {
+        "mean": -0.3059881358963781,
+        "lower": -0.33748014105589436,
+        "upper": -0.2744961307368618,
+        "maximum_saved_difference": 5.969336136502079e-12,
+        "passed": true
+      },
+      "coarse_replica_interval": {
+        "mean": -0.3068555234120493,
+        "lower": -0.3487976993653952,
+        "upper": -0.26491334745870343,
+        "maximum_saved_difference": 7.227607401461e-12,
+        "passed": true
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pymbar": "4.0.3",
+    "pymbar_source_sha256": {
+      "__init__.py": "6b4ada627cf523255c2c0dc25d18a85b365f7920e4b3afb175587bebd7ebd59e",
+      "_version.py": "f3ff98b834674c1adcce419dd73c58fde1a82428d7ed0c41ab4a5ab91d3a08a0",
+      "confidenceintervals.py": "764f6740691c9c8bed29770b1c5c712739d8dc78596738825531bdf430fcee5e",
+      "fes.py": "1032fc43f2ea6b46215b378c30cc76ea352272eb47264bf77f2e5835a200f639",
+      "mbar.py": "59eeca0df21805694559d3c1a14c7b223f3b077850e45015bcaa965500d34ef2",
+      "mbar_solvers.py": "8d6253910ca5704bfa8ade23fe06768b309b8c5eda9563656b76fc3afbf58632",
+      "other_estimators.py": "c3c65de80e99f35c0aa56e45ff46e98710559562fc8a1caba5644140b02d8d8e",
+      "timeseries.py": "40b2a58bd5f89bcbfc7dc03c927deabcf8b4ae200de41deb05a123066b40cfec",
+      "utils.py": "cbd4a65de60ab4e581d8aba83d9f90f0d7bd08ac535a4738bdede24428cf33a6",
+      "utils_for_testing.py": "f0f9b08ad7cd38bf4f4fb63796364222d0d2c40cef817b796e7b4685c1cd408b",
+      "version.py": "1433c28143668148b72b658949a943405a1039c958c29724ccab72d127731436"
+    }
+  },
+  "program_sha256": "680814a09fcd332b528161f85aebecbf2156279e64399ca3045d02eadb25b9c6",
+  "solver": {
+    "protocol": "robust",
+    "relative_tolerance": 1e-12,
+    "maximum_iterations": 10000
+  },
+  "tolerances": {
+    "profile_and_bar_per_particle": 2e-08,
+    "overlap": 1e-07,
+    "replica_interval": 2e-08
+  },
+  "passed": true,
+  "interpretation": "Identical selected configurations, energy columns and state counts. Fixed tolerances are retained. Initialization discrepancies are saved, including BAR and reference-initialized diagnostics; reference initialization is not independent confirmation. Cut-flow balance in logs diagnoses weakly connected offsets. Numerical agreement does not establish equilibration, coverage or absolute physical accuracy.",
+  "references": [
+    "https://pymbar.readthedocs.io/en/4.0.3/mbar.html",
+    "https://pymbar.readthedocs.io/en/4.0.3/other_estimators.html"
+  ],
+  "solver_messages": "Warning on use of the timeseries module: If the inherent timescales of the system are long compared to those being analyzed, this statistical inefficiency may be an underestimate.  The estimate presumes the use of many statistically independent samples.  Tests should be performed to assess whether this condition is satisfied.   Be cautious in the interpretation of the data.\n\n********* JAX NOT FOUND *********\n PyMBAR can run faster with JAX  \n But will work fine without it   \nEither install with pip or conda:\n      pip install pybar[jax]     \n               OR                \n      conda install pymbar       \n*********************************\n"
+}
