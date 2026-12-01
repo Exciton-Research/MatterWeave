@@ -1,0 +1,84 @@
+{
+  "protocol_sha256": "49477cc962ed6867f85548074e292d1bcb88112e531463dd7c9e7a79c9bf4f7a",
+  "cases": [
+    {
+      "name": "bridge-eleven-replica-0",
+      "replica": 0,
+      "family": "free_energy",
+      "status": "completed",
+      "result_directory": "raw/replica-0-lambda0.3",
+      "dt": 0.002,
+      "activation": 0.3,
+      "primary_metric": {
+        "label": "MBAR F_ex/N",
+        "value": -0.2964764425693573,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 4000,
+        "end_step": 20001,
+        "block_steps": 2000
+      }
+    },
+    {
+      "name": "bridge-eleven-replica-1",
+      "replica": 1,
+      "family": "free_energy",
+      "status": "completed",
+      "result_directory": "raw/replica-1-lambda0.3",
+      "dt": 0.002,
+      "activation": 0.3,
+      "primary_metric": {
+        "label": "MBAR F_ex/N",
+        "value": -0.270635134890855,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 4000,
+        "end_step": 20001,
+        "block_steps": 2000
+      }
+    },
+    {
+      "name": "bridge-eleven-replica-2",
+      "replica": 2,
+      "family": "free_energy",
+      "status": "completed",
+      "result_directory": "raw/replica-2-lambda0.3",
+      "dt": 0.002,
+      "activation": 0.3,
+      "primary_metric": {
+        "label": "MBAR F_ex/N",
+        "value": -0.32440658517888193,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 4000,
+        "end_step": 20001,
+        "block_steps": 2000
+      }
+    },
+    {
+      "name": "bridge-eleven-replica-3",
+      "replica": 3,
+      "family": "free_energy",
+      "status": "completed",
+      "result_directory": "raw/replica-3-lambda0.3",
+      "dt": 0.002,
+      "activation": 0.3,
+      "primary_metric": {
+        "label": "MBAR F_ex/N",
+        "value": -0.29493410535725956,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 4000,
+        "end_step": 20001,
+        "block_steps": 2000
+      }
+    }
+  ],
+  "count": 4,
+  "failed": 0,
+  "limitations": "Four independent replicas. Opened curves show lambda=0.3 scalar sampling observations; the free-energy endpoint combines all windows. Solver agreement is separate from sampling accuracy."
+}
