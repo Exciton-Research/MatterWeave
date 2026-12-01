@@ -38,6 +38,34 @@ class ScientificDiagnostics(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'digest'):
                 bridge_analysis(folder)
 
+    @unittest.skipUnless(importlib.util.find_spec('pymbar') is not None and importlib.util.find_spec('scipy') is not None,'published independent analysis needs research dependencies')
+    def test_published_harmonic_archive_has_known_endpoint_free_energy(self):
+        import csv
+        from benchmarks.followup_analysis import bridge_analysis
+        from benchmarks.research_followup import digest
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary);grid=[0.,.5,1.]
+            settings=dict(activations=grid,retained_eight=grid,retained_seven=grid,particles=108,
+                          temperature=1.5,replicas=2,production_time=32.,sample_interval=.1)
+            (folder/'environment.json').write_text(json.dumps(dict(settings=settings,protocol_sha256='analytic-toy')))
+            (folder/'collection.json').write_text(json.dumps(dict(failed=0)))
+            with (folder/'samples.csv').open('w',newline='') as stream:
+                writer=csv.writer(stream);writer.writerow(['timestep_index','replica','window','step','kinetic','pressure','structure','coordination','energy_0','energy_1','energy_2'])
+                rng=np.random.default_rng(9183)
+                for r in range(2):
+                    # Endpoints differ by exactly 3 energy units; the shifted
+                    # middle well gives BAR nonconstant work observations.
+                    for w,center in enumerate((0.,1.,0.)):
+                        for i,x in enumerate(rng.normal(center,1.,320)):
+                            energies=[.75*x*x,.75*(x-1.)**2+1.5,.75*x*x+3.]
+                            writer.writerow([0,r,w,i,1.,.3,1.,.5,*energies])
+            (folder/'structure.csv').write_text('analytic shifted-harmonic control\n')
+            (folder/'published.json').write_text(json.dumps(dict(samples_sha256=digest(folder/'samples.csv'),structure_sha256=digest(folder/'structure.csv'))))
+            result=bridge_analysis(folder)
+            for label in ('eleven','eight','seven'):
+                self.assertEqual(result['summary'][label]['independent_matches'],2)
+                self.assertAlmostEqual(result['summary'][label]['endpoints']['mean'],3/108,places=12)
+
     def test_elastic_curvatures_and_engineering_shear_match_isotropic_hooke_solid(self):
         from benchmarks.copper_elasticity import elastic_constants,young_modulus,GPA
         lam,mu=100/GPA,60/GPA
