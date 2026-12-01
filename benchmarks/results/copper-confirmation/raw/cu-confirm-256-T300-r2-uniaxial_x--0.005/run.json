@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "dt": 0.002,
+  "time_unit": "ps",
+  "ensemble": "NVT",
+  "case": {
+    "side": 4,
+    "particles": 256,
+    "target": 300,
+    "replica": 2,
+    "seed": 843119,
+    "name": "cu-confirm-256-T300-r2-uniaxial_x--0.005",
+    "root_name": "cu-confirm-256-T300-r2",
+    "reference": "own_npt_volume",
+    "mode": "uniaxial_x",
+    "amount": -0.005,
+    "amplitude": 0.005,
+    "bath_seed": 1743119
+  },
+  "units": {
+    "temperature": "K",
+    "internal_temperature": "K",
+    "full_temperature": "K",
+    "potential": "eV",
+    "kinetic": "eV",
+    "total": "eV",
+    "pressure": "GPa",
+    "lattice": "angstrom",
+    "volume": "angstrom^3",
+    "com_kinetic_fraction": "fraction",
+    "pxx": "GPa",
+    "pyy": "GPa",
+    "pzz": "GPa",
+    "pxy": "GPa",
+    "pxz": "GPa",
+    "pyz": "GPa",
+    "com_px": "eV ps/angstrom",
+    "com_py": "eV ps/angstrom",
+    "com_pz": "eV ps/angstrom"
+  },
+  "thermal_dof": 765,
+  "extra_dof": 3,
+  "particles": 256,
+  "target_temperature": 300,
+  "sampling": {
+    "momentum": "initial mass-weighted projection; zero net Langevin random force in NVT",
+    "thermal_dof": 765,
+    "temperature_kind": "3N-3 velocity degrees of freedom",
+    "independent_root": "cu-confirm-256-T300-r2"
+  },
+  "observables": {
+    "internal_temperature": "Internal temperature",
+    "full_temperature": "Full 3N temperature",
+    "com_kinetic_fraction": "COM kinetic fraction"
+  },
+  "video_title": "FCC copper | target 300 K | 256 atoms | NVT",
+  "note": "Classical Cu_u3.eam, zero initial center momentum, 3N-3 thermal degrees. Bounds do not certify equilibration.",
+  "elapsed_seconds": 84.92616287991405
+}
