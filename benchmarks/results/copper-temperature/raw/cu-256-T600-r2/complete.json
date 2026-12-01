@@ -1,0 +1,58 @@
+{
+  "side": 4,
+  "particles": 256,
+  "target": 600,
+  "replica": 2,
+  "seed": 8320403,
+  "name": "cu-256-T600-r2",
+  "status": "completed",
+  "source_control": {
+    "case": {
+      "side": 4,
+      "particles": 256,
+      "target": 600,
+      "replica": 2,
+      "seed": 8320403,
+      "name": "cu-256-T600-r2"
+    },
+    "fields": [
+      "positions_A",
+      "velocities_A_per_ps",
+      "forces_eV_per_A",
+      "box_A",
+      "potential_eV",
+      "kinetic_eV",
+      "pressure_eV_per_A3"
+    ],
+    "errors": [
+      3.552713678800501e-14,
+      9.410250356722827e-13,
+      2.7333690866271354e-13,
+      0.0,
+      2.887645678129047e-11,
+      8.881784197001252e-14,
+      2.202665133621551e-15
+    ],
+    "passed": true
+  },
+  "mean_lattice_A": 3.651580370973764,
+  "native_seconds": 2306.3272737700026,
+  "source_seconds": 1.8352147010155022,
+  "pilot": false,
+  "sha256": {
+    "branch-state.npz": "31ce7ad3769244c083e0726b8569bea1c4c598272ee8507e77e9079de3618acf",
+    "checkpoint.npz": "3f459187d4af8542049c36a1e83f4b09d4df33ffd0c4db63bb609891bbbc77b4",
+    "energies.csv.gz": "93e87117628b20bafbc02432f9ec84d6e87e98ead91eb2e879bc229fa7d0bed6",
+    "initial.json": "2604da8acf46e2e6f92f5ac7705b0fc09fba6803df0c3136e0495bb5f2aed7f0",
+    "lammps/energies.csv.gz": "fa245143a7b63176431e6045bb4f3d70c70e4eb4714d34ef88e28bf5b61b9920",
+    "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+    "lammps/screen.txt": "66ef26f89deca33d7198751cf62a49b6c868097e18d688c685c9cd9ab2df9648",
+    "lammps/system.data": "55b7814b79796724d68f4321c7e372b823385ee6261ef240ca3a63f684368668",
+    "run.json": "abcbcd6dd4660b63cec230a288f80ff301edee313cb9a95eb832ced24eb39467",
+    "source-control/comparison.json": "d4b90f00f21adbf34e229531d6cc94ce397ff9f35e1360ce752487de4da6e475",
+    "source-control/dump": "eedd434d0c31b52d224b4a611523e7905c820906ba07096a6456a00361ccd2dd",
+    "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+    "source-control/screen.txt": "7b910bd95f10a88b2e2dc2ba3b12115ad3a564c1aa88eac800289037e5c68603",
+    "source-control/system.data": "55b7814b79796724d68f4321c7e372b823385ee6261ef240ca3a63f684368668"
+  }
+}

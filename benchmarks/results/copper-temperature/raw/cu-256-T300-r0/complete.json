@@ -1,0 +1,59 @@
+{
+  "side": 4,
+  "particles": 256,
+  "target": 300,
+  "replica": 0,
+  "seed": 8310401,
+  "name": "cu-256-T300-r0",
+  "status": "completed",
+  "source_control": {
+    "case": {
+      "side": 4,
+      "particles": 256,
+      "target": 300,
+      "replica": 0,
+      "seed": 8310401,
+      "name": "cu-256-T300-r0"
+    },
+    "fields": [
+      "positions_A",
+      "velocities_A_per_ps",
+      "forces_eV_per_A",
+      "box_A",
+      "potential_eV",
+      "kinetic_eV",
+      "pressure_eV_per_A3"
+    ],
+    "errors": [
+      3.197442310920451e-14,
+      9.621609065035841e-13,
+      2.5576762929802044e-13,
+      3.552713678800501e-15,
+      2.887645678129047e-11,
+      1.3145040611561853e-13,
+      2.2039661762285334e-15
+    ],
+    "passed": true
+  },
+  "mean_lattice_A": 3.6326020853459267,
+  "native_seconds": 2244.8019997560186,
+  "source_seconds": 1.7776918690651655,
+  "pilot": false,
+  "sha256": {
+    "branch-state.npz": "6b80ccf3a9edf4c9f05fd72b7932a14c50588e4e2cd412fda45d952fee3f9e31",
+    "checkpoint.npz": "8c4cc1c9a1932cf3752f2be6f5bdea22a89804a90f89039693b84f82d7563c30",
+    "energies.csv.gz": "ee995b6af598017e3a6d02f4edb4d3b01745c21a631aae487894f8a7415f3916",
+    "initial.json": "ee8ac769ec051f3aef01180d4e9b569035496c05ab8a80143d62a07c2ccf0a27",
+    "lammps/energies.csv.gz": "7d73c0bfddbe03a3ee5eddb660e9731d2decde5f93d51ae0eaf904ae2c81ae49",
+    "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+    "lammps/screen.txt": "37e1fdcae2259796335fffd6e96bbf0551c8a881d7db1b367a9a8a3b0d4105da",
+    "lammps/system.data": "53514fc22232f591b777be0bdd537958a90ab12ff829c3c79ea3eccbae26835e",
+    "run.json": "e53ed656076797db80a55781b091c938974789fd6460bc1401f54d08cc9d5df5",
+    "source-control/comparison.json": "9b39b1f59adf58625ba9463dff2828ffeed25655466896ffc47b7b3db139d386",
+    "source-control/dump": "23d1ef73d5270d5c8ff71a321259827b4e39a33efa5af285fa76c6f969d2122f",
+    "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+    "source-control/screen.txt": "3253001cfda54fabbe8149a18f21ba6b3fc34bde264a4173f8a13d149bd16380",
+    "source-control/system.data": "53514fc22232f591b777be0bdd537958a90ab12ff829c3c79ea3eccbae26835e",
+    "trajectory.dump.gz": "548508e1353db964d506e679fa2443c354354ee6af975d3c3d8635250590b528"
+  }
+}
