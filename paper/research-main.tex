@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
@@ -11,6 +12,7 @@
 \renewcommand{\floatpagefraction}{.85}
 \input{generated/research-numbers}
 \input{generated/confirmation-numbers}
+\input{generated/followup-numbers}
 \title{Local structure and particle-count dependence of\\alchemical overlap in a Lennard-Jones fluid}
 \author{Author names and affiliations to be supplied}
 \date{Working manuscript, 1 December 2026}
@@ -41,6 +43,10 @@ local structural change, global information overlap and observed precision.
 They motivate reassessing state spacing and uncertainty when increasing
 particle count, without treating a precise finite-data estimate as evidence
 of absolute thermodynamic accuracy.
+A later paired adaptive expansion tests the remaining activation bottleneck
+with four replicas and additional windows, retaining exact common-trajectory
+replays and independent-analysis failures. It distinguishes a remedy for the
+observed connectivity problem from independent validation of an optimized grid.
 \end{abstract}
 
 \section{Introduction}
@@ -361,6 +367,69 @@ predictions for a particular material. Pair structure explains a sampling
 mechanism in this model; it does not establish that the same activation
 interval controls a molecular solvation or binding calculation.
 
+\subsection{A paired expansion exposes a second overlap bottleneck}
+
+A separate follow-up collects four fresh $N=256$ replicas on an eleven-state
+grid, adding activation 0.1, 0.25 and 0.35 to the eight-state schedule.
+Each window retains eight equilibration and 32 production time units.
+Thinning includes the structural diagnostic in this experiment. All four
+eight- and eleven-state default independent comparisons agree within the
+unchanged tolerance, while the nested seven-state comparisons reproduce
+the initialization sensitivity. Nevertheless, the eleven-state grid exposes
+a weak interval from 0.4 to 0.6. Solver agreement therefore does not imply
+that the remaining sampling connections are adequate.
+
+After inspecting that result, a separately committed adaptive design adds
+0.45, 0.5, 0.55 and 0.7. Sixteen new window trajectories supplement exact
+replays of the 44 common trajectories, needed to evaluate the added
+cross-state energies. Retained observations are verified byte for byte.
+Replays are not additional independent replicas. Common-window selection
+strides remain fixed to the eleven-state analysis; only new windows receive
+new correlation estimates under the same rule. The expanded data provide
+nested 15/11/8/7-state comparisons on identical retained common frames.
+
+\begin{table}[ht]
+\centering
+\input{generated/bridge-table}
+\caption{Paired adaptive follow-up at $N=256$. Approximate pointwise Student
+intervals use four independent replica endpoints, not individual frames or
+replays. Independent matches use the original $2\times10^{-8}$ profile
+tolerance per particle. These intervals have unestablished coverage.}
+\label{tab:bridge-followup}
+\end{table}
+
+The fifteen-state endpoint mean is $\BridgeFifteenMean$, with interval
+$[\BridgeFifteenLower,\BridgeFifteenUpper]$; the corresponding eleven-state
+mean is $\BridgeElevenMean$. Default independent matches are
+$\BridgeFifteenMatches/4$ for the fifteen-state set and
+$\BridgeSevenMatches/4$ for its seven-state subset. The predeclared expanded-grid
+diagnostic target, minimum symmetrized adjacent overlap of at least 0.01 in
+each replica, is \BridgeTargetStatus. Figure~\ref{fig:bridge-followup}
+retains the replica differences and residuals rather than reducing this
+comparison to a solver pass/fail value.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{followup-bridge-figure.pdf}
+\caption{Adaptive refinement with common retained observations. (A) Minimum
+adjacent overlap in four replicas; the dashed line is the prespecified
+diagnostic target for the expanded grid. (B) Reference endpoint estimates.
+(C) Independent default-initialization profile differences and the unchanged
+numerical tolerance. (D) Location of the eleven-state bottleneck and the
+expanded connections; shading is the range across replicas, not a confidence
+interval. The design of the second expansion uses the first expansion's data.}
+\label{fig:bridge-followup}
+\end{figure}
+
+This adaptive comparison has a different status from the original frozen
+confirmation study. Its selection responds to observed overlap, and its
+four replicas do not independently confirm a globally optimized grid.
+Fixed-stride 16- and 32-unit prefixes remain in the record, along with all
+numerical mismatches. No additional wall-time or cost-normalized efficiency
+claim is made. The result provides a concrete remedy for the tested
+connectivity problem while retaining finite-sampling and selection limits.
+
+\FloatBarrier
 \section{Conclusions}
 
 The fluid calculations connect local contact structure to the information
@@ -375,6 +444,10 @@ state connectivity must be assessed together when extending this alchemical
 path. The supplied observations and numerical controls make those distinct
 questions testable without substituting solver tolerance for sampling
 uncertainty.
+The subsequent paired expansion additionally shows how addressing one
+activation interval can expose another. Numerical agreement, state
+connectivity and independent sampling uncertainty remain separate controls,
+including after adding more intermediate states.
 
 \section*{Data and software availability}
 
@@ -386,6 +459,13 @@ results. The software and numerical validation report is
 supplied separately as Supporting Information. The development repository is
 \url{https://github.com/Exciton-Research/matterweave}; public release,
 archival accession and license metadata remain to be confirmed.
+The later thermal and adaptive-grid data, including complete compressed
+scalar observations and replay verification, are under
+\path{benchmarks/results/research-followup/}. Their generated numbers and
+figures are mapped by \path{paper/followup-evidence.json}. A separate copper
+elasticity working manuscript provides a material-specific static case with
+experimental temperature context; it does not make the model-fluid free
+energies material predictions.
 
 \section*{Author information and declarations}
 
