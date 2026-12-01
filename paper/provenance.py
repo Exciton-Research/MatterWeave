@@ -11,8 +11,8 @@ import subprocess
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def verify_runtime(hashes,*,historical=False):
-    commit=json.loads((ROOT/'benchmarks/results/reference-throughput/validation.json').read_text())['runtime_commits']['optimized']
+def verify_runtime(hashes,*,historical=False,commit=None):
+    if commit is None:commit=json.loads((ROOT/'benchmarks/results/reference-throughput/validation.json').read_text())['runtime_commits']['optimized']
     if not re.fullmatch('[0-9a-f]{40}',commit):raise ValueError('historical runtime requires a complete recorded commit')
     if not historical and set(hashes)!={path.name for path in (ROOT/'matterweave').glob('*.py')}:
         raise ValueError('runtime inventory differs from the frozen evidence; use --historical-snapshot for its recorded commit')
