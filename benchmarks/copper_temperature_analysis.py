@@ -38,7 +38,15 @@ def describe(rows, dt, discard, end):
         part = interval_rows(rows, dt, float(start), min(float(start)+2., end))
         if part:
             blocks.append(dict(start_ps=float(start), means={key: float(np.mean([row[key] for row in part])) for key in keys}))
-    correlation = {key: inefficiency([row[key] for row in selected]) for key in ("lattice", "temperature", "pressure")}
+    correlation = {}
+    for key in ("lattice", "temperature", "pressure"):
+        values = [row[key] for row in selected]
+        # Subtracting a rounded mean can give an exactly constant decimal
+        # series a spurious nonzero variance. Detect the imposed constant
+        # before estimating a time correlation; it supplies no uncertainty.
+        correlation[key] = (dict(g=1., effective_samples=float(len(values)), constant=True,
+            interpretation="Exactly constant recorded observable; this diagnostic is not a sample-count basis for uncertainty.")
+            if min(values) == max(values) else inefficiency(values))
     return dict(observations=len(selected), means=means, halves=halves, blocks=blocks, correlation=correlation)
 
 

@@ -7,6 +7,14 @@ import unittest
 
 @unittest.skipUnless(importlib.util.find_spec("numpy") is not None, "research analysis requires NumPy")
 class CopperTemperature(unittest.TestCase):
+    def test_constant_decimal_lattice_is_not_reported_as_a_slow_fluctuation(self):
+        from benchmarks.copper_temperature_analysis import describe
+        rows = [dict(step=i, lattice=.1, temperature=300.+(-1)**i, pressure=.01*(-1)**i) for i in range(40)]
+        result = describe(rows, .1, 0., 4.)
+        self.assertTrue(result["correlation"]["lattice"]["constant"])
+        self.assertEqual(result["correlation"]["lattice"]["g"], 1.)
+        self.assertFalse(result["correlation"]["temperature"]["constant"])
+
     def test_control_archive_preserves_all_trial_receipts_and_rejects_changed_bytes(self):
         import hashlib
         import json
