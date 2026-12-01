@@ -10,7 +10,7 @@
 \input{generated/numbers}
 \title{MatterWeave: composable Python particle dynamics\\with explicit numerical validation}
 \author{Author names and affiliations to be supplied}
-\date{Working manuscript, 30 November 2026}
+\date{Working manuscript, 1 December 2026}
 \begin{document}
 \maketitle
 
@@ -28,7 +28,7 @@ convergence, and an underflowed radial force can discard finite virial.
 A bracketed count equation, conditioning-aware multistate checks and
 range-preserving contractions address these cases. A bounded rational-sum
 enclosure accelerates cell-work accumulation while retaining an exact fallback.
-At 512 particles, short matched-limit soft-core LJ and CHARMM measurements
+In the original audit, short 512-particle matched-limit soft-core LJ and CHARMM measurements
 improve by factors of 10.27 and 7.83, respectively; these reference kernels
 remain substantially slower than optimized ordinary interactions. Complete
 NumPy suites pass 2,387 tests on Python 3.10 and 3.14, and 80 selected
@@ -262,7 +262,7 @@ matched reference calculations, phase continuation and package validation.
 The original November 2026 audit snapshot is identified by hashes in the
 accompanying evidence manifest. Its tables and figures are regenerated from
 frozen observations. A separate sampled harmonic experiment below uses the
-subsequent force-accumulation implementation and records its own runtime hashes.
+subsequent neighbor-cache implementation and records its own runtime hashes.
 
 The multistate benchmark evaluates explicit LJ activation, nonlinear Morse
 parameters and physical-charge changes. It covers two temperatures, compact
@@ -377,6 +377,32 @@ Maximum matched-limit force differences are approximately
 $1.3\times10^{-15}$. Certified accumulation and cutoff caching therefore
 improve this cost substantially without making the reference path a
 substitute for an optimized large-system kernel.
+
+A subsequent optimization caches each observed type-pair cutoff within a
+neighbor search. Cartesian forces retain exact rational accumulation.
+A trial enclosure for forces caused exact retries at symmetric configurations
+and was removed after separate initialization and force timers exposed the cost. A new experiment records an Intel Core i9-12900K,
+CPU affinity zero, Python 3.14.4 and NumPy 2.5.5, with one BLAS/OpenMP thread.
+Five trials of 12 steps compare the already-corrected audit runtime with this
+extension. Initialization, fixed-state reference force calls, integration
+with and without pressure, JSON serialization during integration and
+serialization-only costs are timed separately. Matched trajectories are
+checked before timing. Table~\ref{tab:recent-throughput} reports pressure-enabled
+integration; the full reports retain all trials and the remaining cost categories.
+The final runtime passes 2,389 tests with NumPy on Python 3.10 source and
+Python 3.14 installed-wheel paths, and all applicable tests without NumPy.
+Its repeated 80 continuation checks preserve the same 511 blocks byte for byte.
+
+\begin{table}[htbp]
+\centering
+\input{generated/recent-throughput-table}
+\caption{Longer matched-limit pressure-enabled measurements, in steps per
+second from median elapsed time. Baseline denotes the already-corrected
+runtime, not the original pre-audit implementation. These are sequential
+single-host runs with other validation processes active; trial variation
+and ordering limit the strength of a performance comparison.}
+\label{tab:recent-throughput}
+\end{table}
 
 \subsection{A sampled free-energy workflow}
 

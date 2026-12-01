@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "pdf": {
     "manuscript_pages": 10,
-    "words": 3719,
+    "words": 3945,
     "standalone_figure_pages": 1,
     "embedded_fonts": 19,
     "undefined_references": false,
     "bibtex_warnings": false,
     "overfull_boxes": false,
-    "pdf_sha256": "22dc533dddb251568ea0b153cb429b907b0f69ad7ba86937fc887b8d18518cb9"
+    "pdf_sha256": "813cbfeeb8a6d9dc7a1849358d7ca7b63042422f60308189692f647a8cc08339"
   },
   "user_guide": {
     "python_blocks": [
@@ -69,5 +69,13 @@
     "full_sample_intervals_total": 6,
     "pointwise_student_intervals": true
   },
-  "documentation_check": "python devtools/check_docs.py; all six declared scenarios passed with NumPy"
+  "documentation_check": "python devtools/check_docs.py; all six declared scenarios passed with NumPy",
+  "longer_benchmark": {
+    "cases": 6,
+    "repeats": 5,
+    "steps_per_trial": 12,
+    "changed_runtime_module": "zero_pair.py",
+    "force_strategy": "exact rational force sums retained; bounded-force trial rejected",
+    "test_cases": 2389
+  }
 }
