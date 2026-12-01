@@ -1,0 +1,1101 @@
+{
+  "dataset": "benchmarks/results/fluid-free-energy",
+  "results_sha256": "7e17bd3f8ce82c828f8be8c4daa186df91f4d6f603b724e6ee37d204f72b4ab5",
+  "samples_sha256": "0ca7c5ce61daac321ef459faa6e93382df1b3bd1a3cc2d57d9187cb83e70b422",
+  "settings": {
+    "particles": 32,
+    "density": 0.2,
+    "temperature": 1.5,
+    "activations": [
+      0.0,
+      0.2,
+      0.3,
+      0.4,
+      0.6,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "timesteps": [
+      0.004,
+      0.002
+    ],
+    "replicas": 8,
+    "burn_time": 4.0,
+    "production_time": 16.0,
+    "sample_interval": 0.1,
+    "thermostat": "Langevin(T=1.5, damp=0.5); all 3N degrees; no COM removal",
+    "potential": "NumpySoftCoreLennardJones(epsilon=1,sigma=1,exponent=2,softness=0.5,cutoff=2.5,cutoff_mode=force_shift)",
+    "radial_distribution": {
+      "bins": 50,
+      "radius_range": [
+        0.0,
+        2.5
+      ],
+      "coordination_radius": 1.0,
+      "normalization": "finite N: ideal-gas g(r)=1 with N(N-1)/2 pair counts and spherical shell volume/V"
+    },
+    "window_seed_offsets": [
+      0,
+      1,
+      7,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seed_rule": "310001 + 10000*timestep_index + 100*replica + window_seed_offsets[window]",
+    "smoke": false,
+    "refined": true,
+    "refinement_basis": "Insert the midpoint of the weakest pilot overlap interval (0.2,0.4). Retain original window seeds. This is an exploratory, diagnostic-informed refinement, not an independently preregistered test."
+  },
+  "cases": [
+    {
+      "dt": 0.004,
+      "replicas": [
+        {
+          "replica": 0,
+          "refined": {
+            "endpoint_per_particle": -0.27711224747618346,
+            "bar_per_particle": -0.27324415601897917,
+            "profile_per_particle": [
+              0.0,
+              0.09098726599577597,
+              0.22552490676389464,
+              0.28372095324723,
+              0.24459287567862337,
+              0.04658008139490517,
+              -0.099534332134265,
+              -0.27711224747618346
+            ],
+            "selected_counts": [
+              23,
+              23,
+              32,
+              40,
+              27,
+              32,
+              27,
+              27
+            ],
+            "maximum_profile_error": 1.7208456881689926e-14,
+            "maximum_overlap_error": 1.1379786002407855e-14,
+            "bar_endpoint_error": 9.547918011776346e-15,
+            "overlap_gap": 0.06841704578248597,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.1578138706998955
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.2526641551021521,
+            "bar_per_particle": -0.25407474799802915,
+            "profile_per_particle": [
+              0.0,
+              0.09173001843417208,
+              0.312216683506254,
+              0.2689204107759705,
+              0.07102928143432877,
+              -0.07508547349827882,
+              -0.2526641551021521
+            ],
+            "selected_counts": [
+              23,
+              23,
+              40,
+              27,
+              32,
+              27,
+              27
+            ],
+            "maximum_profile_error": 9.992007221626409e-16,
+            "maximum_overlap_error": 6.106226635438361e-16,
+            "bar_endpoint_error": 3.597122599785507e-14,
+            "overlap_gap": 0.021141713075742863,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.02441661377325908
+          }
+        },
+        {
+          "replica": 1,
+          "refined": {
+            "endpoint_per_particle": -0.3038502848476583,
+            "bar_per_particle": -0.3047984996520786,
+            "profile_per_particle": [
+              0.0,
+              0.09660409510794002,
+              0.2113115438721752,
+              0.26083221364774706,
+              0.2128364689134942,
+              0.01581961216828604,
+              -0.12740197810554327,
+              -0.3038502848476583
+            ],
+            "selected_counts": [
+              16,
+              32,
+              40,
+              32,
+              27,
+              18,
+              20,
+              23
+            ],
+            "maximum_profile_error": 1.4432899320127035e-15,
+            "maximum_overlap_error": 1.609823385706477e-15,
+            "bar_endpoint_error": 1.4988010832439613e-15,
+            "overlap_gap": 0.07956583116400318,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.14912572066967045
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.289458528683214,
+            "bar_per_particle": -0.28068342232380483,
+            "profile_per_particle": [
+              0.0,
+              0.09690673482746166,
+              0.27808497052562503,
+              0.22753859941836385,
+              0.03017365790146541,
+              -0.11301952798877012,
+              -0.289458528683214
+            ],
+            "selected_counts": [
+              16,
+              32,
+              32,
+              27,
+              18,
+              20,
+              23
+            ],
+            "maximum_profile_error": 2.0261570199409107e-14,
+            "maximum_overlap_error": 1.4654943925052066e-14,
+            "bar_endpoint_error": 8.343326030058051e-14,
+            "overlap_gap": 0.04526252584500057,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.057015657249195266
+          }
+        },
+        {
+          "replica": 2,
+          "refined": {
+            "endpoint_per_particle": -0.3087165055428113,
+            "bar_per_particle": -0.3141128674492959,
+            "profile_per_particle": [
+              0.0,
+              0.09525925166942152,
+              0.20567327339115893,
+              0.24932675315452307,
+              0.19682149505364183,
+              0.005361611809809597,
+              -0.13528277647437592,
+              -0.3087165055428113
+            ],
+            "selected_counts": [
+              23,
+              23,
+              18,
+              40,
+              23,
+              23,
+              10,
+              8
+            ],
+            "maximum_profile_error": 2.220446049250313e-16,
+            "maximum_overlap_error": 5.551115123125783e-16,
+            "bar_endpoint_error": 1.0408340855860843e-13,
+            "overlap_gap": 0.08151152618585322,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.17173620976719262
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.2919145985204321,
+            "bar_per_particle": -0.3003975783617059,
+            "profile_per_particle": [
+              0.0,
+              0.09265341327275277,
+              0.25835051977642587,
+              0.20822497608127905,
+              0.019858477627027193,
+              -0.11959875531136971,
+              -0.2919145985204321
+            ],
+            "selected_counts": [
+              23,
+              23,
+              40,
+              23,
+              23,
+              10,
+              8
+            ],
+            "maximum_profile_error": 1.6653345369377348e-16,
+            "maximum_overlap_error": 5.551115123125783e-16,
+            "bar_endpoint_error": 5.934142066621462e-14,
+            "overlap_gap": 0.0497160607622662,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.055365954041041915
+          }
+        },
+        {
+          "replica": 3,
+          "refined": {
+            "endpoint_per_particle": -0.2832233778802834,
+            "bar_per_particle": -0.28627709088048914,
+            "profile_per_particle": [
+              0.0,
+              0.08384512001699393,
+              0.22287798025707406,
+              0.2789878633379466,
+              0.22929703614151709,
+              0.03584425624114185,
+              -0.10762440122682068,
+              -0.2832233778802834
+            ],
+            "selected_counts": [
+              23,
+              14,
+              40,
+              32,
+              40,
+              27,
+              32,
+              32
+            ],
+            "maximum_profile_error": 2.4369395390522186e-14,
+            "maximum_overlap_error": 2.0261570199409107e-14,
+            "bar_endpoint_error": 4.0245584642661925e-14,
+            "overlap_gap": 0.0769863093659302,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.17649729842627945
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.3391200054661828,
+            "bar_per_particle": -0.34934486498399825,
+            "profile_per_particle": [
+              0.0,
+              0.08051203516865624,
+              0.22662284498050242,
+              0.17351133789144454,
+              -0.020074238039041542,
+              -0.16352462923516456,
+              -0.3391200054661828
+            ],
+            "selected_counts": [
+              23,
+              14,
+              32,
+              40,
+              27,
+              32,
+              32
+            ],
+            "maximum_profile_error": 2.220446049250313e-16,
+            "maximum_overlap_error": 9.992007221626409e-16,
+            "bar_endpoint_error": 4.163336342344337e-14,
+            "overlap_gap": 0.03949893185406872,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.056677238375049156
+          }
+        },
+        {
+          "replica": 4,
+          "refined": {
+            "endpoint_per_particle": -0.2749509273959877,
+            "bar_per_particle": -0.27017570060716634,
+            "profile_per_particle": [
+              0.0,
+              0.08480558467392069,
+              0.22204681775849328,
+              0.2972155520190912,
+              0.24222928215799958,
+              0.04901600687307878,
+              -0.09569297980274977,
+              -0.2749509273959877
+            ],
+            "selected_counts": [
+              32,
+              20,
+              40,
+              40,
+              27,
+              20,
+              27,
+              18
+            ],
+            "maximum_profile_error": 1.8041124150158794e-16,
+            "maximum_overlap_error": 6.661338147750939e-16,
+            "bar_endpoint_error": 1.2895240431021193e-13,
+            "overlap_gap": 0.07442089166998844,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.17738079156272613
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.18451342894731626,
+            "bar_per_particle": -0.15610613684528218,
+            "profile_per_particle": [
+              0.0,
+              0.08549179189716483,
+              0.38188740425514767,
+              0.33167517782217437,
+              0.13952571141698403,
+              -0.0051905859739882765,
+              -0.18451342894731626
+            ],
+            "selected_counts": [
+              32,
+              20,
+              40,
+              27,
+              20,
+              27,
+              18
+            ],
+            "maximum_profile_error": 5.039371697712625e-16,
+            "maximum_overlap_error": 6.661338147750939e-16,
+            "bar_endpoint_error": 1.0269562977782698e-15,
+            "overlap_gap": 0.019925897221319322,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.022787664545320163
+          }
+        },
+        {
+          "replica": 5,
+          "refined": {
+            "endpoint_per_particle": -0.2845148716731789,
+            "bar_per_particle": -0.27866197868585696,
+            "profile_per_particle": [
+              0.0,
+              0.09357830662653482,
+              0.22473163227246845,
+              0.27922178635909756,
+              0.23102196525522847,
+              0.04333152961955994,
+              -0.10263252344549795,
+              -0.2845148716731789
+            ],
+            "selected_counts": [
+              23,
+              23,
+              32,
+              32,
+              40,
+              40,
+              15,
+              27
+            ],
+            "maximum_profile_error": 2.3703261575747092e-14,
+            "maximum_overlap_error": 1.8596235662471372e-14,
+            "bar_endpoint_error": 4.4575454438700035e-14,
+            "overlap_gap": 0.07334574648956438,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.17313321811416338
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.14660857367755664,
+            "bar_per_particle": -0.123310731895447,
+            "profile_per_particle": [
+              0.0,
+              0.09509076995807586,
+              0.41575106221235514,
+              0.36938590015366074,
+              0.18119988531281428,
+              0.03526492680997205,
+              -0.14660857367755664
+            ],
+            "selected_counts": [
+              23,
+              23,
+              32,
+              40,
+              40,
+              15,
+              27
+            ],
+            "maximum_profile_error": 1.2212453270876722e-15,
+            "maximum_overlap_error": 1.5543122344752192e-15,
+            "bar_endpoint_error": 7.21922521762508e-14,
+            "overlap_gap": 0.004500405228673343,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.0051891480621033955
+          }
+        },
+        {
+          "replica": 6,
+          "refined": {
+            "endpoint_per_particle": -0.32239773640599123,
+            "bar_per_particle": -0.32092274009711824,
+            "profile_per_particle": [
+              0.0,
+              0.07951503436307361,
+              0.205223044726721,
+              0.26151866653285205,
+              0.20114117964752476,
+              0.007774792891949871,
+              -0.13928473863063476,
+              -0.32239773640599123
+            ],
+            "selected_counts": [
+              32,
+              23,
+              40,
+              32,
+              32,
+              20,
+              23,
+              23
+            ],
+            "maximum_profile_error": 2.7755575615628914e-15,
+            "maximum_overlap_error": 3.2751579226442118e-15,
+            "bar_endpoint_error": 8.248957072964913e-14,
+            "overlap_gap": 0.07469403515252049,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.17297882287314412
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.36211459134020135,
+            "bar_per_particle": -0.33476491736096187,
+            "profile_per_particle": [
+              0.0,
+              0.07654891417558685,
+              0.22546683420546984,
+              0.1615922987408071,
+              -0.03197404447353028,
+              -0.17900712501221266,
+              -0.36211459134020135
+            ],
+            "selected_counts": [
+              32,
+              23,
+              32,
+              32,
+              20,
+              23,
+              23
+            ],
+            "maximum_profile_error": 1.6653345369377348e-16,
+            "maximum_overlap_error": 9.992007221626409e-16,
+            "bar_endpoint_error": 5.723199691942682e-14,
+            "overlap_gap": 0.04225142146475391,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.06022733725594787
+          }
+        },
+        {
+          "replica": 7,
+          "refined": {
+            "endpoint_per_particle": -0.28654353924284964,
+            "bar_per_particle": -0.2962114856552315,
+            "profile_per_particle": [
+              0.0,
+              0.07809479558061624,
+              0.2113273414247029,
+              0.2609268132375341,
+              0.21835526297223512,
+              0.03147732205957492,
+              -0.11017089664083629,
+              -0.28654353924284964
+            ],
+            "selected_counts": [
+              20,
+              23,
+              40,
+              40,
+              54,
+              23,
+              27,
+              23
+            ],
+            "maximum_profile_error": 1.3877787807814457e-16,
+            "maximum_overlap_error": 8.881784197001252e-16,
+            "bar_endpoint_error": 1.509903313490213e-14,
+            "overlap_gap": 0.08984472958089884,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.16885967607232708
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.187845230029649,
+            "bar_per_particle": -0.19821796084684593,
+            "profile_per_particle": [
+              0.0,
+              0.0785475848023525,
+              0.36156636914965545,
+              0.3172386658868951,
+              0.13014343183007115,
+              -0.011479286708034525,
+              -0.187845230029649
+            ],
+            "selected_counts": [
+              20,
+              23,
+              40,
+              54,
+              23,
+              27,
+              23
+            ],
+            "maximum_profile_error": 3.5901837058816e-14,
+            "maximum_overlap_error": 3.552713678800501e-15,
+            "bar_endpoint_error": 9.095502129241595e-14,
+            "overlap_gap": 0.009288859865424826,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.00922274820213355
+          }
+        }
+      ],
+      "refined_replica_interval": {
+        "mean": -0.292663686308118,
+        "lower": -0.3068497237269814,
+        "upper": -0.27847764888925464,
+        "maximum_saved_difference": 2.447542168937389e-12
+      },
+      "coarse_replica_interval": {
+        "mean": -0.25677988897083803,
+        "lower": -0.32177382138789035,
+        "upper": -0.1917859565537857,
+        "maximum_saved_difference": 1.1197043292554554e-11
+      }
+    },
+    {
+      "dt": 0.002,
+      "replicas": [
+        {
+          "replica": 0,
+          "refined": {
+            "endpoint_per_particle": -0.2443460772471585,
+            "bar_per_particle": -0.24842409923085673,
+            "profile_per_particle": [
+              0.0,
+              0.10572310851816424,
+              0.2557327071729638,
+              0.33851283294655593,
+              0.28345730594372776,
+              0.07891927732135097,
+              -0.06662374972894101,
+              -0.2443460772471585
+            ],
+            "selected_counts": [
+              16,
+              27,
+              10,
+              32,
+              20,
+              32,
+              32,
+              13
+            ],
+            "maximum_profile_error": 1.0172418463127997e-13,
+            "maximum_overlap_error": 5.934142066621462e-14,
+            "bar_endpoint_error": 5.540012892879531e-14,
+            "overlap_gap": 0.0500226742679023,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.13904999071766727
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.18066277637993616,
+            "bar_per_particle": -0.17893787964844565,
+            "profile_per_particle": [
+              0.0,
+              0.10627668289148112,
+              0.4029741810049503,
+              0.347133304416782,
+              0.14260120053900455,
+              -0.0029406059126613412,
+              -0.18066277637993616
+            ],
+            "selected_counts": [
+              16,
+              27,
+              32,
+              20,
+              32,
+              32,
+              13
+            ],
+            "maximum_profile_error": 7.743250485248154e-13,
+            "maximum_overlap_error": 1.9384494009955233e-13,
+            "bar_endpoint_error": 2.4313884239290928e-14,
+            "overlap_gap": 0.01651409332815057,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.018264309472016974
+          }
+        },
+        {
+          "replica": 1,
+          "refined": {
+            "endpoint_per_particle": -0.2375366178786218,
+            "bar_per_particle": -0.24827551268061224,
+            "profile_per_particle": [
+              0.0,
+              0.08601940166903391,
+              0.21941711735743155,
+              0.2782876647561129,
+              0.26136995354413234,
+              0.08201464403116268,
+              -0.059524669548548424,
+              -0.2375366178786218
+            ],
+            "selected_counts": [
+              23,
+              23,
+              32,
+              20,
+              40,
+              32,
+              40,
+              18
+            ],
+            "maximum_profile_error": 1.6375789613221059e-15,
+            "maximum_overlap_error": 9.992007221626409e-16,
+            "bar_endpoint_error": 3.5360603334311236e-14,
+            "overlap_gap": 0.05446925663834856,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.12769524523728193
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.17671912385677238,
+            "bar_per_particle": -0.1832960487195299,
+            "profile_per_particle": [
+              0.0,
+              0.08702574240308275,
+              0.34559532851759983,
+              0.3221883668074842,
+              0.14282668953058253,
+              0.0012924816724809718,
+              -0.17671912385677238
+            ],
+            "selected_counts": [
+              23,
+              23,
+              20,
+              40,
+              32,
+              40,
+              18
+            ],
+            "maximum_profile_error": 9.409140133698202e-15,
+            "maximum_overlap_error": 2.1094237467877974e-15,
+            "bar_endpoint_error": 2.3453461395206432e-14,
+            "overlap_gap": 0.009780102656162803,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.01462721392985628
+          }
+        },
+        {
+          "replica": 2,
+          "refined": {
+            "endpoint_per_particle": -0.33096807178031473,
+            "bar_per_particle": -0.33149132114737756,
+            "profile_per_particle": [
+              0.0,
+              0.08510260560218909,
+              0.21023604747099184,
+              0.2597773259945413,
+              0.19226711325650878,
+              0.004951200193642674,
+              -0.14379404632525117,
+              -0.33096807178031473
+            ],
+            "selected_counts": [
+              27,
+              27,
+              23,
+              14,
+              40,
+              27,
+              23,
+              27
+            ],
+            "maximum_profile_error": 2.6714186418530517e-12,
+            "maximum_overlap_error": 2.0536905509516146e-12,
+            "bar_endpoint_error": 1.9539925233402755e-14,
+            "overlap_gap": 0.05606053765626895,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.19388755245228834
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.36948841216386324,
+            "bar_per_particle": -0.369509532284061,
+            "profile_per_particle": [
+              0.0,
+              0.0845032202445406,
+              0.22691863094963663,
+              0.1538388769730542,
+              -0.0335855834153837,
+              -0.18231696067008551,
+              -0.36948841216386324
+            ],
+            "selected_counts": [
+              27,
+              27,
+              14,
+              40,
+              27,
+              23,
+              27
+            ],
+            "maximum_profile_error": 3.885780586188048e-16,
+            "maximum_overlap_error": 5.551115123125783e-16,
+            "bar_endpoint_error": 1.27675647831893e-14,
+            "overlap_gap": 0.023185631757540626,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.04210331537403057
+          }
+        },
+        {
+          "replica": 3,
+          "refined": {
+            "endpoint_per_particle": -0.3362002765682218,
+            "bar_per_particle": -0.32424530933614815,
+            "profile_per_particle": [
+              0.0,
+              0.07853632520392838,
+              0.20481858812726492,
+              0.2506049391045217,
+              0.18769385128881455,
+              -0.008711375989820191,
+              -0.1561212245592038,
+              -0.3362002765682218
+            ],
+            "selected_counts": [
+              16,
+              27,
+              40,
+              27,
+              40,
+              40,
+              32,
+              32
+            ],
+            "maximum_profile_error": 7.740474927686591e-13,
+            "maximum_overlap_error": 6.141753772226366e-13,
+            "bar_endpoint_error": 4.118927421359331e-14,
+            "overlap_gap": 0.0786459415940135,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.18728062912594926
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.308018048315478,
+            "bar_per_particle": -0.3123461889221505,
+            "profile_per_particle": [
+              0.0,
+              0.08030671745998563,
+              0.2650035687462531,
+              0.2154872055490099,
+              0.019632983071303844,
+              -0.12790010834181215,
+              -0.308018048315478
+            ],
+            "selected_counts": [
+              16,
+              27,
+              27,
+              40,
+              40,
+              32,
+              32
+            ],
+            "maximum_profile_error": 8.326672684688674e-17,
+            "maximum_overlap_error": 4.996003610813204e-16,
+            "bar_endpoint_error": 7.949196856316121e-14,
+            "overlap_gap": 0.023770359728949586,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.03045001203274121
+          }
+        },
+        {
+          "replica": 4,
+          "refined": {
+            "endpoint_per_particle": -0.30700851909141297,
+            "bar_per_particle": -0.3176398833003388,
+            "profile_per_particle": [
+              0.0,
+              0.07913320454339662,
+              0.19051319334096573,
+              0.2484829025569915,
+              0.2092809969670707,
+              0.018461179349778575,
+              -0.1267020984267568,
+              -0.30700851909141297
+            ],
+            "selected_counts": [
+              27,
+              23,
+              27,
+              27,
+              40,
+              27,
+              27,
+              27
+            ],
+            "maximum_profile_error": 3.835820550079916e-14,
+            "maximum_overlap_error": 2.864375403532904e-14,
+            "bar_endpoint_error": 1.1818324097134791e-13,
+            "overlap_gap": 0.06433507547700246,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.1713260084924879
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.22855690607105042,
+            "bar_per_particle": -0.23960775148181324,
+            "profile_per_particle": [
+              0.0,
+              0.08090062468369055,
+              0.325144751177336,
+              0.28804673430220284,
+              0.09687923148421554,
+              -0.048257650301421394,
+              -0.22855690607105042
+            ],
+            "selected_counts": [
+              27,
+              23,
+              27,
+              40,
+              27,
+              27,
+              27
+            ],
+            "maximum_profile_error": 8.049116928532385e-16,
+            "maximum_overlap_error": 6.106226635438361e-16,
+            "bar_endpoint_error": 1.4119261315670428e-13,
+            "overlap_gap": 0.020466688328179994,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.027764341559069372
+          }
+        },
+        {
+          "replica": 5,
+          "refined": {
+            "endpoint_per_particle": -0.2955530370965346,
+            "bar_per_particle": -0.29042215747881417,
+            "profile_per_particle": [
+              0.0,
+              0.08917451340305918,
+              0.2257941245293044,
+              0.2883405422662632,
+              0.22686104208013375,
+              0.02707504787275434,
+              -0.11775292425550013,
+              -0.2955530370965346
+            ],
+            "selected_counts": [
+              14,
+              23,
+              27,
+              32,
+              23,
+              27,
+              15,
+              40
+            ],
+            "maximum_profile_error": 6.498135363131041e-13,
+            "maximum_overlap_error": 3.968492201522622e-13,
+            "bar_endpoint_error": 8.337774914934926e-14,
+            "overlap_gap": 0.0697826479850211,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.1760111411207949
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.3481037727882835,
+            "bar_per_particle": -0.3496049581040702,
+            "profile_per_particle": [
+              0.0,
+              0.08959486167595204,
+              0.2390023263707951,
+              0.17423282861057118,
+              -0.02547948063491358,
+              -0.17030391579672544,
+              -0.3481037727882835
+            ],
+            "selected_counts": [
+              14,
+              23,
+              32,
+              23,
+              27,
+              15,
+              40
+            ],
+            "maximum_profile_error": 3.400058012914542e-16,
+            "maximum_overlap_error": 1.5543122344752192e-15,
+            "bar_endpoint_error": 1.3283818489639998e-13,
+            "overlap_gap": 0.0347329282484794,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.03893720060860295
+          }
+        },
+        {
+          "replica": 6,
+          "refined": {
+            "endpoint_per_particle": -0.3175895916301563,
+            "bar_per_particle": -0.32047917894286876,
+            "profile_per_particle": [
+              0.0,
+              0.08827714681274462,
+              0.2219132089495099,
+              0.2794934391283723,
+              0.22001748327533716,
+              0.015815249012450183,
+              -0.13481078990097245,
+              -0.3175895916301563
+            ],
+            "selected_counts": [
+              23,
+              20,
+              32,
+              32,
+              54,
+              32,
+              27,
+              20
+            ],
+            "maximum_profile_error": 1.3100631690576847e-14,
+            "maximum_overlap_error": 9.880984919163893e-15,
+            "bar_endpoint_error": 1.1196599203344704e-13,
+            "overlap_gap": 0.07446596471224265,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.1543259747421018
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.2945439801881764,
+            "bar_per_particle": -0.29954948426027156,
+            "profile_per_particle": [
+              0.0,
+              0.08964586371106614,
+              0.3069914810349451,
+              0.2430156638492269,
+              0.03885819837954109,
+              -0.11176506481194114,
+              -0.2945439801881764
+            ],
+            "selected_counts": [
+              23,
+              20,
+              32,
+              54,
+              32,
+              27,
+              20
+            ],
+            "maximum_profile_error": 1.071365218763276e-14,
+            "maximum_overlap_error": 3.885780586188048e-15,
+            "bar_endpoint_error": 1.0652589921278377e-13,
+            "overlap_gap": 0.01925942496774169,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.024147618676030727
+          }
+        },
+        {
+          "replica": 7,
+          "refined": {
+            "endpoint_per_particle": -0.27502700485729226,
+            "bar_per_particle": -0.27234975204119216,
+            "profile_per_particle": [
+              0.0,
+              0.08349771971869448,
+              0.2027242138585811,
+              0.27281661758807535,
+              0.24218764333510226,
+              0.052905532858817,
+              -0.09318090934653164,
+              -0.27502700485729226
+            ],
+            "selected_counts": [
+              12,
+              32,
+              54,
+              40,
+              40,
+              32,
+              27,
+              23
+            ],
+            "maximum_profile_error": 1.1268763699945339e-14,
+            "maximum_overlap_error": 9.547918011776346e-15,
+            "bar_endpoint_error": 5.845324224651449e-14,
+            "overlap_gap": 0.07790173610187645,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.1461494666155635
+          },
+          "coarse": {
+            "endpoint_per_particle": -0.303182366441153,
+            "bar_per_particle": -0.29775971328425266,
+            "profile_per_particle": [
+              0.0,
+              0.0839221972067105,
+              0.24977604823600108,
+              0.21394390413982778,
+              0.024751508841419162,
+              -0.12133552451870733,
+              -0.303182366441153
+            ],
+            "selected_counts": [
+              12,
+              32,
+              40,
+              40,
+              32,
+              27,
+              23
+            ],
+            "maximum_profile_error": 1.6653345369377348e-16,
+            "maximum_overlap_error": 5.551115123125783e-16,
+            "bar_endpoint_error": 1.212363542890671e-13,
+            "overlap_gap": 0.04440375715975586,
+            "maximum_eigenvalue_imaginary": 0.0,
+            "minimum_adjacent_overlap": 0.04809937627523348
+          }
+        }
+      ],
+      "refined_replica_interval": {
+        "mean": -0.2930286495187141,
+        "lower": -0.32443973828237205,
+        "upper": -0.26161756075505616,
+        "maximum_saved_difference": 6.3616889534046095e-12
+      },
+      "coarse_replica_interval": {
+        "mean": -0.2761594232755892,
+        "lower": -0.33714023848624775,
+        "upper": -0.2151786080649306,
+        "maximum_saved_difference": 1.0478506951017152e-11
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pymbar": "4.0.3",
+    "pymbar_source_sha256": {
+      "__init__.py": "6b4ada627cf523255c2c0dc25d18a85b365f7920e4b3afb175587bebd7ebd59e",
+      "_version.py": "f3ff98b834674c1adcce419dd73c58fde1a82428d7ed0c41ab4a5ab91d3a08a0",
+      "confidenceintervals.py": "764f6740691c9c8bed29770b1c5c712739d8dc78596738825531bdf430fcee5e",
+      "fes.py": "1032fc43f2ea6b46215b378c30cc76ea352272eb47264bf77f2e5835a200f639",
+      "mbar.py": "59eeca0df21805694559d3c1a14c7b223f3b077850e45015bcaa965500d34ef2",
+      "mbar_solvers.py": "8d6253910ca5704bfa8ade23fe06768b309b8c5eda9563656b76fc3afbf58632",
+      "other_estimators.py": "c3c65de80e99f35c0aa56e45ff46e98710559562fc8a1caba5644140b02d8d8e",
+      "timeseries.py": "40b2a58bd5f89bcbfc7dc03c927deabcf8b4ae200de41deb05a123066b40cfec",
+      "utils.py": "cbd4a65de60ab4e581d8aba83d9f90f0d7bd08ac535a4738bdede24428cf33a6",
+      "utils_for_testing.py": "f0f9b08ad7cd38bf4f4fb63796364222d0d2c40cef817b796e7b4685c1cd408b",
+      "version.py": "1433c28143668148b72b658949a943405a1039c958c29724ccab72d127731436"
+    }
+  },
+  "program_sha256": "a3dcc00d3ac6c3bcdabb66c37513a2cc8f670781d4ef831f303da2a56edd547b",
+  "solver": {
+    "protocol": "robust",
+    "relative_tolerance": 1e-12,
+    "maximum_iterations": 10000
+  },
+  "tolerances": {
+    "profile_and_bar_per_particle": 2e-08,
+    "overlap": 1e-07,
+    "replica_interval": 2e-08
+  },
+  "passed": true,
+  "interpretation": "Identical selected configurations, energy columns and state counts. PyMBAR checks full profiles, overlap and adjacent BAR; SciPy independently forms Student intervals across replica endpoints. Numerical agreement does not establish equilibration, coverage or absolute physical accuracy.",
+  "references": [
+    "https://pymbar.readthedocs.io/en/4.0.3/mbar.html",
+    "https://pymbar.readthedocs.io/en/4.0.3/other_estimators.html"
+  ]
+}
