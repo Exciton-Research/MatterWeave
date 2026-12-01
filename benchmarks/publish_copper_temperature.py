@@ -13,6 +13,22 @@ from benchmarks.copper_temperature_analysis import analyze
 from benchmarks.research_followup import digest, write_json
 
 
+def verify_controls(folder):
+    report = json.loads((folder/"results.json").read_text())
+    if report["failed"] or report["planned"] != 6 or len(report["cases"]) != 6:
+        raise ValueError("incomplete control collection")
+    local = []
+    for path in sorted(folder.glob("*/result.json")):
+        record = json.loads(path.read_text())
+        for name, expected in record["source_sha256"].items():
+            if digest(path.parent/name) != expected:
+                raise ValueError("control observation or measurement changed")
+        local.append(record)
+    canonical = lambda rows: sorted(json.dumps(row, sort_keys=True) for row in rows)
+    if len(local) != 6 or canonical(local) != canonical(report["cases"]):
+        raise ValueError("aggregate controls differ from the six trial receipts")
+
+
 def verify(out):
     evidence = json.loads((out/"evidence.json").read_text())
     for name, expected in evidence["artifacts"].items():
@@ -23,6 +39,12 @@ def verify(out):
     for key in original:
         if key != "analysis_sha256" and original[key] != repeated[key]:
             raise ValueError("published reanalysis differs: "+key)
+    source_controls = [json.loads((out/"raw"/case["name"]/"source-control/comparison.json").read_text()) for case in cases(original["settings"])]
+    if len(source_controls) != 16 or not all(row["passed"] for row in source_controls):
+        raise ValueError("a short deterministic source control did not pass")
+    for name in ("timestep", "throughput"):
+        verify_controls(out/"controls"/name)
+    maxima = {key: max(row["errors"][index] for row in source_controls) for index, key in enumerate(source_controls[0]["fields"])}
     from matterweave_gui.trajectory import Trajectory
     from matterweave_gui.media import render_frame
     from matterweave.checkpoint import restart
@@ -56,6 +78,7 @@ def verify(out):
     if len(movies) != 2:
         raise ValueError("the two selected temperature movies are required")
     report = dict(passed=True, artifacts=len(evidence["artifacts"]), exact_reanalysis=True, npt_replicas=16, paired_nvt_branches=108,
+                  short_source_controls=16, maximum_short_source_errors=maxima,
                   independent_roots_per_size_temperature=4, movies=movies,
                   interpretation="File, observation, source-phase and video integrity; not proof of equilibration, interval coverage or material accuracy.")
     write_json(out/"verification.json", report)
@@ -91,9 +114,7 @@ def publish(data, out, drift, timing):
         published[case["name"]] = {name: digest(target/name) for name in ("complete.json", "energies.csv.gz", "lammps/energies.csv.gz")}
     write_json(out/"published.json", dict(cases=published, interpretation="Complete scalar observations and original receipts. Large source screens/inputs and unselected coordinates remain local; original hashes are retained. Reanalysis verifies the published observation bytes and receipts."))
     for source, name in ((drift, "timestep"), (timing, "throughput")):
-        results = json.loads((source/"results.json").read_text())
-        if results["failed"] or results["planned"] != 6 or len(results["cases"]) != 6:
-            raise ValueError("incomplete control collection")
+        verify_controls(source)
         shutil.copytree(source, out/"controls"/name)
     from matterweave_gui.media import export_movie, render_frame
     from matterweave_gui.trajectory import Trajectory
@@ -101,7 +122,7 @@ def publish(data, out, drift, timing):
         name = f"cu-108-T{temperature}-r0"
         source = out/"raw"/name/"trajectory.dump.gz"
         movie = out/(name+".mp4")
-        title = f"FCC copper | {temperature} K | 108 atoms | recorded NPT"
+        title = f"FCC copper | target {temperature} K | 108 atoms | recorded NPT"
         receipt = export_movie(source, movie, dt=settings["dt_ps"], fps=12, title=title, time_unit="ps")
         receipt["source"] = str(source.relative_to(out)); write_json(movie.with_suffix(".mp4.json"), receipt)
         render_frame(Trajectory(source)[-1], dt=settings["dt_ps"], title=title, time_unit="ps").save(movie.with_suffix(".png"))

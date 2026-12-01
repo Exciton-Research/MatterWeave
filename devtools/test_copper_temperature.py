@@ -7,6 +7,28 @@ import unittest
 
 @unittest.skipUnless(importlib.util.find_spec("numpy") is not None, "research analysis requires NumPy")
 class CopperTemperature(unittest.TestCase):
+    def test_control_archive_preserves_all_trial_receipts_and_rejects_changed_bytes(self):
+        import hashlib
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from benchmarks.publish_copper_temperature import verify_controls
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            records = []
+            for index in range(6):
+                case = folder/str(index); case.mkdir()
+                payload = f"step,total\n0,{index}\n".encode("ascii")
+                (case/"observations.csv").write_bytes(payload)
+                record = dict(trial=index, source_sha256={"observations.csv": hashlib.sha256(payload).hexdigest()})
+                records.append(record)
+                (case/"result.json").write_text(json.dumps(record))
+            (folder/"results.json").write_text(json.dumps(dict(planned=6, failed=0, cases=records)))
+            verify_controls(folder)
+            (folder/"2/observations.csv").write_text("changed measurement\n")
+            with self.assertRaisesRegex(ValueError, "changed"):
+                verify_controls(folder)
+
     def test_stress_slopes_recover_cubic_hooke_response_and_pressure_sign(self):
         from benchmarks.copper_temperature_analysis import stiffness
         h = .005
