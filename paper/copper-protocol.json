@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "study": "Static FCC copper elasticity: numerical convergence, source agreement and experimental context",
+  "potential": "Cu_u3.eam, Foiles-Baskes-Daw 1986 universal-3 funcfl",
+  "potential_sha256": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+  "temperature_K": 0,
+  "supercells": [3, 4],
+  "particles": [108, 256],
+  "lattice_scan_A": {"lower": 3.45, "upper": 3.80, "points": 21},
+  "equilibrium": "Bracket zero hydrostatic native pressure at a=3.55..3.70 A, bisection until bracket width <1e-9 A. Retain every probe; fail if not bracketed. Use this equilibrium lattice for both cell sizes and all small-strain controls.",
+  "strain_amplitudes": [0.0001, 0.0005, 0.001, 0.002],
+  "strains": ["isotropic", "uniaxial_x", "simple_xy_shear"],
+  "deformation": "Affine positions and cell; isotropic F=(1+e)I, uniaxial F=diag(1+e,1,1), simple shear Fxy=e with diagonal 1. Symmetry leaves perfect FCC internal coordinates stationary; no additional atomic relaxation is needed for these homogeneous strains.",
+  "analysis": "C11=-dPxx/de_x, C12=-dPyy/de_x, C44=-dPxy/dgamma, B=-dP_iso/(3de_iso). Independent central energy curvatures C11=d2E/(Vde_x2), C44=d2E/(Vdgamma2), B=d2E/(9Vde_iso2), C12=(3B-C11)/2. Use both strain signs and all amplitudes. Primary constants use h=1e-4, report convergence and 108/256 agreement. Report cubic anisotropy and directional Young moduli derived from compliance. EOS cubic fit within 0.04 A of a0 is an additional B diagnostic, not a statistical uncertainty estimate.",
+  "source_controls": "Compare every scan/strain state with pinned LAMMPS on the identical potential file, positions and cell. Add seeded jittered states at each size and central force derivatives at coordinates of rows 0 and N/2, all three axes, h=1e-5 A, absolute gradient control 1e-6 eV/A. Source controls: energy per particle 1e-8 eV; forces 1e-7 eV/A; pressure 1e-8 eV/A^3. Retain raw residuals. LAMMPS metal pressure conversion follows its pinned 1.6021765e6 bar/(eV/A^3); reported SI moduli use 160.2176634 GPa/(eV/A^3).",
+  "experiment": {
+    "citation": "W. C. Overton Jr. and J. Gaffney, Physical Review 98, 969 (1955), Table III, present measurements P",
+    "doi": "10.1103/PhysRev.98.969",
+    "source": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRev.98.969/fulltext",
+    "original_units": "10^11 dyn/cm^2; multiply by 10 for GPa",
+    "rows": [
+      {"temperature_K": 4.2, "C11_GPa": 176.2, "C12_GPa": 124.9, "C44_GPa": 81.8, "B_GPa": 142.0},
+      {"temperature_K": 300, "C11_GPa": 168.4, "C12_GPa": 121.4, "C44_GPa": 75.4, "B_GPa": 137.1}
+    ],
+    "interpretation": "Ultrasonic adiabatic measurements; compare 0-K static predictions primarily with 4.2-K context, retaining temperature, zero-point and thermodynamic-response differences. The 300-K row is context, not a same-temperature simulation. Values are rounded source point values, not digitized uncertainty distributions. Elastic constants were used in fitting this potential family: comparison is not held-out material validation."
+  },
+  "references": ["https://doi.org/10.1103/PhysRevB.33.7983", "https://docs.lammps.org/pair_eam.html", "https://www.ctcms.nist.gov/potentials/entry/1986--Foiles-S-M-Baskes-M-I-Daw-M-S--Cu/"],
+  "limitations": "One classical potential and static defect-free copper. No finite-temperature MD, quantum nuclei, new parameterization or general material accuracy claim. This distinguishes implementation agreement from model discrepancy. Freeze protocol and program before collection."
+}
