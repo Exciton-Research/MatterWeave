@@ -8,7 +8,7 @@ from unittest import TestCase
 from matterweave import (StillingerWeber, StillingerWeberMixture, Tersoff,
                          TersoffMixture, evaluate)
 from matterweave.native import potential_from_spec, potential_spec
-from test_native import system
+from tests.test_native import system
 
 
 def mixture(single, heterogeneous=False):
