@@ -21,7 +21,7 @@ class ScientificDiagnostics(unittest.TestCase):
         from benchmarks.fluid_confirmation_analysis import analyze_replica
         settings=dict(particles=108,temperature=1.5,activations=[0.,.2,.3,.4,.6,.8,.9,1.],sample_interval=.1)
         windows=[dict(energy=[[1.5*i for i in range(8)] for _ in range(20)],kinetic=[1.]*20,structure=[1.]*20,pressure=[.3]*20,coordination=[.5]*20) for _ in range(8)]
-        with patch('os.sched_getaffinity',return_value={0}):result=analyze_replica(0,windows,settings)
+        with patch('os.sched_getaffinity',return_value={0},create=True):result=analyze_replica(0,windows,settings)
         self.assertEqual(result['status'],'complete')
         self.assertAlmostEqual(result['mbar_per_particle'],10.5/108,places=12)
         self.assertAlmostEqual(result['paired_coarse']['mbar_per_particle'],10.5/108,places=12)
