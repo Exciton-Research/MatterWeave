@@ -1,0 +1,32 @@
+{
+  "protocol_sha256": "6b42b6ab929056837686c05d5044d2fda37afce675071cdd528646baf395d320",
+  "cases": [
+    {
+      "name": "fcc-copper-108",
+      "family": "material",
+      "status": "completed",
+      "particles": 108,
+      "result_directory": "raw/fcc-108",
+      "primary_metric": {
+        "label": "Bulk modulus",
+        "value": 138.5237454410989,
+        "unit": "GPa"
+      }
+    },
+    {
+      "name": "fcc-copper-256",
+      "family": "material",
+      "status": "completed",
+      "particles": 256,
+      "result_directory": "raw/fcc-256",
+      "primary_metric": {
+        "label": "Bulk modulus",
+        "value": 138.52374544105584,
+        "unit": "GPa"
+      }
+    }
+  ],
+  "count": 2,
+  "failed": 0,
+  "limitations": "Static FCC copper under one fitted EAM model. Configuration indices are not elapsed time. Experimental comparisons retain temperature and calibration limitations."
+}
