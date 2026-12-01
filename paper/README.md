@@ -1,4 +1,4 @@
-# MatterWeave fluid free-energy manuscript
+# MatterWeave scientific working papers
 
 The main article, `manuscript.pdf`, studies an intermediate-coupling sampling
 bottleneck in a Lennard-Jones fluid. It connects local excluded-volume
@@ -14,6 +14,39 @@ author review, not a submitted or accepted publication.
   [document verification](verification.json).
 - [Exploratory fluid study](../docs/fluid-free-energy.md) and
   [fixed follow-up and independent analysis](../docs/fluid-confirmation.md).
+- [Adaptive overlap expansion](../docs/bridge-refinement.md) and
+  [thermal diagnosis](../docs/thermal-followup.md), with generated figures and
+  numbers recorded in `followup-evidence.json`.
+- Material-specific working article: [copper elasticity PDF](copper-elasticity.pdf),
+  [scientific source](copper-elasticity.tex), and [study guide](../docs/copper-elasticity.md).
+
+## Additional completed studies
+
+The original 192-trajectory frozen confirmation remains intact. A separate
+eleven-state experiment uses four fresh N=256 replicas. Its adaptive
+fifteen-state expansion adds 16 new window trajectories and replays 44 common
+trajectories solely to evaluate additional cross-state energies. All 217,800
+retained values match exactly. Replays are not additional independent replicas.
+All four full fifteen-state independent comparisons pass; the seven-state
+subset retains four default-initialization failures. Minimum full-grid
+adjacent overlaps exceed the prespecified 0.01 diagnostic target. The endpoint
+mean is -0.3064 per particle, with a descriptive four-replica interval
+[-0.3171,-0.2957]. This adaptive result does not establish a globally optimal
+grid or calibrated interval coverage.
+
+The Supporting Information adds 48 extended thermal controls and continuation
+of the original three cold-start runs. Their continued mean is 1.5924, with
+an interval including the target 1.6. The material article studies static FCC
+copper: equilibrium structure, cubic stiffness, directional Young moduli,
+94 matched source calculations and experimental temperature context.
+Elastic constants were fitting targets for the potential family, so the
+comparison is not held-out validation of a new force field.
+
+Complete compressed scalar observations, multistate energies, selected
+recorded-coordinate videos and desktop study summaries are under
+`benchmarks/results/research-followup/`. The desktop reads compressed records
+directly. Static copper coordinate series are labeled as configuration indices,
+not elapsed molecular-dynamics time.
 
 ## Scientific question and results
 
@@ -88,16 +121,36 @@ From the repository root, using Python 3.10 or newer:
 ```sh
 python3 paper/generate_research.py
 python3 paper/generate_confirmation.py
+python3 paper/generate_followup.py
 tectonic paper/fluid-structure-figure.tex
 tectonic paper/fluid-overlap-figure.tex
 tectonic paper/fluid-free-energy-figure.tex
 tectonic paper/fluid-mechanism-figure.tex
 tectonic paper/fluid-size-figure.tex
 tectonic paper/fluid-length-figure.tex
-tectonic paper/manuscript.tex
+tectonic --keep-logs paper/manuscript.tex
+tectonic --keep-logs paper/software-validation.tex
+tectonic --keep-logs paper/copper-elasticity.tex
+python3 paper/verify_documents.py --regenerate
 ```
 
-The figures have editable TikZ/PGFPlots sources in `paper/figures/`.
+The follow-up generator uses NumPy and Matplotlib; install
+`benchmarks/requirements-science.txt` for the research environment. The data
+publisher's optional video step additionally uses the separate desktop's
+media extra. Simulations and package imports install no dependencies at runtime.
+
+The original fluid figures have editable TikZ/PGFPlots sources in `paper/figures/`.
+The new thermal, bridge and copper figures use `paper/generate_followup.py`.
+The document verifier needs the optional PyMuPDF package. It checks embedded
+fonts, final TeX/BibTeX diagnostics, all follow-up input and output hashes, and
+byte-identical figure/table regeneration. It writes separate verification
+records for the three PDFs. Pre-extension records remain in
+`historical-verification.json` and
+`historical-software-validation-verification.json`; their test counts and
+document sizes describe their original revisions. Optional `--docs-report`,
+`--tools-log`, `--development-tools-log`, `--gui-log` and `--desktop-log` arguments attach completed local
+checks to the current records.
+
 Tectonic runs bibliography and reference passes automatically. A conventional
 TeX installation can use `pdflatex` for the figures and then
 `pdflatex manuscript.tex`, `bibtex manuscript`, and two further `pdflatex`

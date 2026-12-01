@@ -1,105 +1,22 @@
 {
   "date": "2026-12-01",
-  "pdf": {
-    "pages": 11,
-    "words": 4242,
-    "embedded_fonts": 46,
-    "undefined_references": false,
-    "bibtex_warnings": false,
-    "overfull_boxes": false,
-    "pdf_sha256": "9ba1f13a4b81187a531d798136888419b8ffb623c61519eadec67bcac5619b2c"
+  "verifier_sha256": "c149e270a27deb665bb5e4fc87571af86c6067db76fec5142c7af6bebab5f80b",
+  "followup_evidence_sha256": "4e9b8fb8e9bfefddc510234e9100fab54dc49b91749ec395c54a1929b8cd62e9",
+  "artifact_integrity": {
+    "passed": true,
+    "artifacts": 168
   },
-  "figures": {
-    "fluid-free-energy-figure": {
-      "pages": 1,
-      "words": 26,
-      "embedded_fonts": 4,
-      "undefined_references": false,
-      "bibtex_warnings": false,
-      "overfull_boxes": false,
-      "pdf_sha256": "953d255014d2869857963587a64210160bfad58d4b03dbb9123e2b2363964ba6"
-    },
-    "fluid-structure-figure": {
-      "pages": 1,
-      "words": 33,
-      "embedded_fonts": 3,
-      "undefined_references": false,
-      "bibtex_warnings": false,
-      "overfull_boxes": false,
-      "pdf_sha256": "286486e1b9eb45f4269a2b9724cdaed9d7eeb7a051bb53337cd7ca2d810e9534"
-    },
-    "fluid-overlap-figure": {
-      "pages": 1,
-      "words": 50,
-      "embedded_fonts": 7,
-      "undefined_references": false,
-      "bibtex_warnings": false,
-      "overfull_boxes": false,
-      "pdf_sha256": "15c6d734ba3769b7e5c12d1ab7760d0408bc0c9e67fbff90d8e0adf2a094e16e"
-    },
-    "fluid-size-figure": {
-      "pages": 1,
-      "words": 31,
-      "embedded_fonts": 7,
-      "undefined_references": false,
-      "bibtex_warnings": false,
-      "overfull_boxes": false,
-      "pdf_sha256": "15b348ab5d2a4d96838fbd394134c08921372728a1a8d5346f5bd07440a06319"
-    },
-    "fluid-mechanism-figure": {
-      "pages": 1,
-      "words": 42,
-      "embedded_fonts": 6,
-      "undefined_references": false,
-      "bibtex_warnings": false,
-      "overfull_boxes": false,
-      "pdf_sha256": "b51fedc1bdbddd1ef9a3d26408a8dbf1b26e04a8f7298160060ae3b2c0ba3862"
-    },
-    "fluid-length-figure": {
-      "pages": 1,
-      "words": 19,
-      "embedded_fonts": 6,
-      "undefined_references": false,
-      "bibtex_warnings": false,
-      "overfull_boxes": false,
-      "pdf_sha256": "44ed1a0ad4267b438d7d033b307cd1dc0143eb5d73623df3f37614365779de2b"
-    }
-  },
+  "followup_verification_sha256": "951d3dce63ea6ba2aba8e752a16d12c1e00fa5da66894f64b638f433facabd7c",
   "generator": {
-    "python314": true,
-    "python310": true,
-    "deterministic": true,
-    "plot_and_derived_evidence_significant_digits": 12,
-    "current_and_historical_runtime_verified": true,
-    "runtime_modules": 309,
-    "runtime_commit": "29ac2484c969dcf9b3a0c0a09d79d1496598ab0d",
-    "program_sha256": "a3f69776f84953a05290ee37664393cb54df89f6911182b2c5e363ff4bb64f84"
+    "outputs_verified": 12,
+    "deterministic": true
   },
-  "fixed_followup": {
-    "protocol_commit": "1a98c6b5328ce5a357d52555a263de8136efa11e",
-    "particles": [
-      32,
-      108,
-      256
-    ],
-    "replicas_per_size": 8,
-    "trajectories": 192,
-    "observations": 61440,
-    "all_data_digests_verified": true,
-    "independent_checks": {
-      "estimates": 48,
-      "mismatches": 8,
-      "maximum_profile_error": 0.21772268534260616,
-      "maximum_overlap_error": 6.385670843211955e-07,
-      "maximum_bar_error": 1.9331758416285538e-13,
-      "maximum_source_cut_log_flow_imbalance": 7.535749801945713e-11,
-      "maximum_independent_cut_log_flow_imbalance": 74.31566374320707
-    }
-  },
+  "author_metadata": "pending",
+  "scope": "Document and evidence integrity; no claim of calibrated uncertainty or absolute physical accuracy.",
   "documentation": {
-    "documents": 332,
-    "local_links": 3060,
-    "complete_examples": [
+    "documents": 335,
+    "local_links": 3075,
+    "examples": [
       {
         "name": "harmonic-bond",
         "passed": true
@@ -130,20 +47,83 @@
       }
     ]
   },
+  "published_thermal_reanalysis": {
+    "passed": true,
+    "exact_fields": [
+      "settings",
+      "cases",
+      "groups",
+      "contrasts",
+      "protocol_sha256",
+      "interpretation"
+    ],
+    "original_sha256": "7ca1627fe748d78ff1f9d7cd8b7b31f951a2acca887d4bbaf6a9fdcda294b853",
+    "repeated_sha256": "7eb79dd59b233124921a2ede37fa3108da064ff2d1a7118b08be90b3a3b337e5"
+  },
   "scientific_tools": {
-    "python314": {
-      "tests": 19,
-      "skips": 0,
-      "passed": true
+    "tests": 18,
+    "skips": 0,
+    "passed": true,
+    "log_sha256": "5ebfd2e1ab675ddf68ae3c1b75974dd24a3c776a3dbfe89c7435309a7efe9b65"
+  },
+  "development_tools": {
+    "tests": 3,
+    "skips": 0,
+    "passed": true,
+    "log_sha256": "5a8e787e351632fe7139317c93cc7123c87ddde032f81c0a815c1c04cb328cce"
+  },
+  "gui_tests": {
+    "tests": 18,
+    "skips": 2,
+    "passed": true,
+    "log_sha256": "083b41913a92d6d2f2b96a39adc7b6bd8ee573c7abbfcca1376c5f5793474e57"
+  },
+  "desktop_tests": {
+    "tests": 2,
+    "skips": 0,
+    "passed": true,
+    "log_sha256": "f1dff9c5996f2ef2d514466f8bc2efb58693a8fec602c1b38aa4dbe7792a72cb"
+  },
+  "pdf": {
+    "pages": 14,
+    "words": 4916,
+    "embedded_fonts": 48,
+    "pdf_sha256": "de152cee97415c72e7d08831981dcb74a0214f2b273d4b431729ea313f5204e4",
+    "undefined_references": false,
+    "bibtex_warnings": false,
+    "overfull_boxes": false
+  },
+  "figures": {
+    "followup-thermal-figure": {
+      "pages": 1,
+      "words": 85,
+      "embedded_fonts": 1,
+      "pdf_sha256": "6a05ccac41adcebbb261d18f0966cb3e553d95e069d933afd690a21d2de60f84"
     },
-    "python310": {
-      "tests": 19,
-      "skips": 2,
-      "passed": true,
-      "skips_reason": "optional PyMBAR and SciPy not installed in this environment"
+    "followup-bridge-figure": {
+      "pages": 1,
+      "words": 94,
+      "embedded_fonts": 2,
+      "pdf_sha256": "68f937bbe69b9de53d80eb542d01cd025a6f26ad615a70075f7f621c796b2edc"
+    },
+    "copper-response-figure": {
+      "pages": 1,
+      "words": 104,
+      "embedded_fonts": 2,
+      "pdf_sha256": "1d582b0247de36b7df6e6de0b56d2bb1479532db724988d53a49994095361560"
+    },
+    "copper-convergence-figure": {
+      "pages": 1,
+      "words": 39,
+      "embedded_fonts": 2,
+      "pdf_sha256": "d4bb2bed12d7c7361fdf0812e2bfc30daf317789b3df6763d345afac1890d01f"
     }
   },
-  "author_metadata": "pending",
-  "scope": "Document assembly, full input/runtime digests, reproducible derived outputs, endpoint controls and retained independent-analysis discrepancies. No assertion of calibrated uncertainty or absolute physical accuracy.",
-  "visual_review": "Standalone figures and changed manuscript pages reviewed; legends and page flow corrected."
+  "source_sha256": "203e074cbf1994a18f894172455f3ab155c51898d901efb61081fc3f95a6df5d",
+  "bibliography_sha256": "d0be069bc778358e5e85a9640fdd24389e5213a61f839a7116d7cdba7328a574",
+  "historical_validation": {
+    "file": "historical-verification.json",
+    "sha256": "810c2cb07009fc18312bd4e13eb0b03b6e6dba1352fa1d8e1d31b164222896a5",
+    "interpretation": "Original experiments and historical validation remain separately identified."
+  }
 }

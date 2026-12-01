@@ -1,115 +1,129 @@
 {
   "date": "2026-12-01",
+  "verifier_sha256": "c149e270a27deb665bb5e4fc87571af86c6067db76fec5142c7af6bebab5f80b",
+  "followup_evidence_sha256": "4e9b8fb8e9bfefddc510234e9100fab54dc49b91749ec395c54a1929b8cd62e9",
+  "artifact_integrity": {
+    "passed": true,
+    "artifacts": 168
+  },
+  "followup_verification_sha256": "951d3dce63ea6ba2aba8e752a16d12c1e00fa5da66894f64b638f433facabd7c",
+  "generator": {
+    "outputs_verified": 12,
+    "deterministic": true
+  },
+  "author_metadata": "pending",
+  "scope": "Document and evidence integrity; no claim of calibrated uncertainty or absolute physical accuracy.",
+  "documentation": {
+    "documents": 335,
+    "local_links": 3075,
+    "examples": [
+      {
+        "name": "harmonic-bond",
+        "passed": true
+      },
+      {
+        "name": "pressure",
+        "passed": true
+      },
+      {
+        "name": "cli-continuation",
+        "passed": true
+      },
+      {
+        "name": "checkpoint-api",
+        "passed": true
+      },
+      {
+        "name": "analytic-mbar",
+        "passed": true
+      },
+      {
+        "name": "first-simulation",
+        "passed": true
+      },
+      {
+        "name": "numpy-softcore-lj",
+        "passed": true
+      }
+    ]
+  },
+  "published_thermal_reanalysis": {
+    "passed": true,
+    "exact_fields": [
+      "settings",
+      "cases",
+      "groups",
+      "contrasts",
+      "protocol_sha256",
+      "interpretation"
+    ],
+    "original_sha256": "7ca1627fe748d78ff1f9d7cd8b7b31f951a2acca887d4bbaf6a9fdcda294b853",
+    "repeated_sha256": "7eb79dd59b233124921a2ede37fa3108da064ff2d1a7118b08be90b3a3b337e5"
+  },
+  "scientific_tools": {
+    "tests": 18,
+    "skips": 0,
+    "passed": true,
+    "log_sha256": "5ebfd2e1ab675ddf68ae3c1b75974dd24a3c776a3dbfe89c7435309a7efe9b65"
+  },
+  "development_tools": {
+    "tests": 3,
+    "skips": 0,
+    "passed": true,
+    "log_sha256": "5a8e787e351632fe7139317c93cc7123c87ddde032f81c0a815c1c04cb328cce"
+  },
+  "gui_tests": {
+    "tests": 18,
+    "skips": 2,
+    "passed": true,
+    "log_sha256": "083b41913a92d6d2f2b96a39adc7b6bd8ee573c7abbfcca1376c5f5793474e57"
+  },
+  "desktop_tests": {
+    "tests": 2,
+    "skips": 0,
+    "passed": true,
+    "log_sha256": "f1dff9c5996f2ef2d514466f8bc2efb58693a8fec602c1b38aa4dbe7792a72cb"
+  },
   "pdf": {
-    "pages": 13,
-    "words": 5022,
-    "embedded_fonts": 27,
+    "pages": 15,
+    "words": 5495,
+    "embedded_fonts": 28,
+    "pdf_sha256": "ec431d766e222adba0817564e1a7e5e563aa3b87e95a53c4f7f3bdfad28bf034",
     "undefined_references": false,
     "bibtex_warnings": false,
-    "overfull_boxes": false,
-    "pdf_sha256": "2f2819801a14c81992dcd12be39b42c47a16055d55281d50464e3c5d04bc2789"
+    "overfull_boxes": false
   },
-  "user_guide": {
-    "python_blocks": [
-      {
-        "block": 3,
-        "passed": true,
-        "stdout": "0 1.2 0.03999999999999998\n25 1.1755157132934564 0.03999908057656132\n50 1.1080576561291071 0.039997167645704726\n75 1.014142452629737 0.039996020000896644\n100 0.9167645704811649 0.0399966928136727\n"
-      },
-      {
-        "block": 6,
-        "passed": true,
-        "stdout": "-0.0017267135486117812 -0.005183656270835344 0.0\n"
-      },
-      {
-        "block": 7,
-        "passed": true,
-        "stdout": ""
-      },
-      {
-        "block": 8,
-        "passed": true,
-        "stdout": "0.0\n"
-      }
-    ],
-    "json_cli_initial_final_steps": [
-      0,
-      20
-    ],
-    "json_cli_resume_steps": [
-      20,
-      30
-    ],
-    "checkpoint_api": true
-  },
-  "generator": {
-    "python314": true,
-    "python310": true,
-    "deterministic": true,
-    "audited_runtime_modules_verified": 308
-  },
-  "references": {
-    "entries": 7,
-    "doi_fields": 6,
-    "documentation_url": 1
-  },
-  "scope": "Historical software validation retained with separately identified current kernel and fixed-follow-up diagnostics; all original input hashes remain historical.",
-  "sampled_workflow": {
-    "trajectories": 48,
-    "observations": 5760,
-    "replicas_per_timestep": 8,
-    "timesteps": [
-      0.2,
-      0.1,
-      0.05
-    ],
-    "exact_free_energy": 2.0794415416798357,
-    "full_sample_intervals_containing_analytic": 4,
-    "full_sample_intervals_total": 6,
-    "pointwise_student_intervals": true
-  },
-  "documentation_check": "python devtools/check_docs.py; all six declared scenarios passed with NumPy",
-  "longer_benchmark": {
-    "cases": 6,
-    "repeats": 5,
-    "steps_per_trial": 12,
-    "changed_runtime_module": "zero_pair.py",
-    "force_strategy": "exact rational force sums retained; bounded-force trial rejected",
-    "test_cases": 2389
-  },
-  "calibrated_benchmark": {
-    "input_sha256": "da53ed4945618a24a5a3371290fdcfa046fc9c5c25ebf36e386040ae61923dc7",
-    "runtime_commit": "29ac2484c969dcf9b3a0c0a09d79d1496598ab0d",
-    "runtime_modules": 309,
-    "cases": 60,
-    "matched_cases": 27,
-    "trial_count": 644,
-    "process_cpu_wall_fraction": {
-      "median": 0.9997870051758764,
-      "minimum": 0.9973768952812505,
-      "maximum": 1.000059891472584
+  "figures": {
+    "followup-thermal-figure": {
+      "pages": 1,
+      "words": 85,
+      "embedded_fonts": 1,
+      "pdf_sha256": "6a05ccac41adcebbb261d18f0966cb3e553d95e069d933afd690a21d2de60f84"
     },
-    "limits": "Single-host interleaved timings of fixed states and repeated short batches; no long-trajectory or LAMMPS throughput claim."
-  },
-  "fixed_followup": {
-    "protocol_commit": "1a98c6b5328ce5a357d52555a263de8136efa11e",
-    "particles": [
-      32,
-      108,
-      256
-    ],
-    "replicas_per_size": 8,
-    "trajectories": 192,
-    "observations": 61440,
-    "all_data_digests_verified": true,
-    "independent_checks": {
-      "estimates": 48,
-      "mismatches": 8,
-      "maximum_profile_error": 0.21772268534260616,
-      "maximum_overlap_error": 6.385670843211955e-07,
-      "maximum_bar_error": 1.9331758416285538e-13,
-      "maximum_source_cut_log_flow_imbalance": 7.535749801945713e-11,
-      "maximum_independent_cut_log_flow_imbalance": 74.31566374320707
+    "followup-bridge-figure": {
+      "pages": 1,
+      "words": 94,
+      "embedded_fonts": 2,
+      "pdf_sha256": "68f937bbe69b9de53d80eb542d01cd025a6f26ad615a70075f7f621c796b2edc"
+    },
+    "copper-response-figure": {
+      "pages": 1,
+      "words": 104,
+      "embedded_fonts": 2,
+      "pdf_sha256": "1d582b0247de36b7df6e6de0b56d2bb1479532db724988d53a49994095361560"
+    },
+    "copper-convergence-figure": {
+      "pages": 1,
+      "words": 39,
+      "embedded_fonts": 2,
+      "pdf_sha256": "d4bb2bed12d7c7361fdf0812e2bfc30daf317789b3df6763d345afac1890d01f"
     }
+  },
+  "source_sha256": "f7364b7d5bf67852f0e2b257406b0cb32e4e8164dab0fda87522f3829de6c00c",
+  "bibliography_sha256": "d0be069bc778358e5e85a9640fdd24389e5213a61f839a7116d7cdba7328a574",
+  "historical_validation": {
+    "file": "historical-software-validation-verification.json",
+    "sha256": "b1d45fc452b72bc0550dea9b61f1cb260da9f76efc50fbb1f71554cf42039aea",
+    "interpretation": "Original experiments and historical validation remain separately identified."
   }
 }

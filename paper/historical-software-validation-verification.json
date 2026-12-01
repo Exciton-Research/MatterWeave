@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-01",
+  "pdf": {
+    "pages": 13,
+    "words": 5022,
+    "embedded_fonts": 27,
+    "undefined_references": false,
+    "bibtex_warnings": false,
+    "overfull_boxes": false,
+    "pdf_sha256": "2f2819801a14c81992dcd12be39b42c47a16055d55281d50464e3c5d04bc2789"
+  },
+  "user_guide": {
+    "python_blocks": [
+      {
+        "block": 3,
+        "passed": true,
+        "stdout": "0 1.2 0.03999999999999998\n25 1.1755157132934564 0.03999908057656132\n50 1.1080576561291071 0.039997167645704726\n75 1.014142452629737 0.039996020000896644\n100 0.9167645704811649 0.0399966928136727\n"
+      },
+      {
+        "block": 6,
+        "passed": true,
+        "stdout": "-0.0017267135486117812 -0.005183656270835344 0.0\n"
+      },
+      {
+        "block": 7,
+        "passed": true,
+        "stdout": ""
+      },
+      {
+        "block": 8,
+        "passed": true,
+        "stdout": "0.0\n"
+      }
+    ],
+    "json_cli_initial_final_steps": [
+      0,
+      20
+    ],
+    "json_cli_resume_steps": [
+      20,
+      30
+    ],
+    "checkpoint_api": true
+  },
+  "generator": {
+    "python314": true,
+    "python310": true,
+    "deterministic": true,
+    "audited_runtime_modules_verified": 308
+  },
+  "references": {
+    "entries": 7,
+    "doi_fields": 6,
+    "documentation_url": 1
+  },
+  "scope": "Historical software validation retained with separately identified current kernel and fixed-follow-up diagnostics; all original input hashes remain historical.",
+  "sampled_workflow": {
+    "trajectories": 48,
+    "observations": 5760,
+    "replicas_per_timestep": 8,
+    "timesteps": [
+      0.2,
+      0.1,
+      0.05
+    ],
+    "exact_free_energy": 2.0794415416798357,
+    "full_sample_intervals_containing_analytic": 4,
+    "full_sample_intervals_total": 6,
+    "pointwise_student_intervals": true
+  },
+  "documentation_check": "python devtools/check_docs.py; all six declared scenarios passed with NumPy",
+  "longer_benchmark": {
+    "cases": 6,
+    "repeats": 5,
+    "steps_per_trial": 12,
+    "changed_runtime_module": "zero_pair.py",
+    "force_strategy": "exact rational force sums retained; bounded-force trial rejected",
+    "test_cases": 2389
+  },
+  "calibrated_benchmark": {
+    "input_sha256": "da53ed4945618a24a5a3371290fdcfa046fc9c5c25ebf36e386040ae61923dc7",
+    "runtime_commit": "29ac2484c969dcf9b3a0c0a09d79d1496598ab0d",
+    "runtime_modules": 309,
+    "cases": 60,
+    "matched_cases": 27,
+    "trial_count": 644,
+    "process_cpu_wall_fraction": {
+      "median": 0.9997870051758764,
+      "minimum": 0.9973768952812505,
+      "maximum": 1.000059891472584
+    },
+    "limits": "Single-host interleaved timings of fixed states and repeated short batches; no long-trajectory or LAMMPS throughput claim."
+  },
+  "fixed_followup": {
+    "protocol_commit": "1a98c6b5328ce5a357d52555a263de8136efa11e",
+    "particles": [
+      32,
+      108,
+      256
+    ],
+    "replicas_per_size": 8,
+    "trajectories": 192,
+    "observations": 61440,
+    "all_data_digests_verified": true,
+    "independent_checks": {
+      "estimates": 48,
+      "mismatches": 8,
+      "maximum_profile_error": 0.21772268534260616,
+      "maximum_overlap_error": 6.385670843211955e-07,
+      "maximum_bar_error": 1.9331758416285538e-13,
+      "maximum_source_cut_log_flow_imbalance": 7.535749801945713e-11,
+      "maximum_independent_cut_log_flow_imbalance": 74.31566374320707
+    }
+  },
+  "record_source_commit": "bf7c9ad",
+  "record_status": "Historical verification before the extended thermal, adaptive bridge and copper additions."
+}
