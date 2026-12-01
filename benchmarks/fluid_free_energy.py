@@ -52,11 +52,13 @@ def overlap(reduced,counts,free_energies):
                 adjacent=[float((matrix[i,i+1]+matrix[i+1,i])/2) for i in range(len(counts)-1)])
 
 
-def initial(seed,temperature,density):
+def initial(seed,temperature,density,particles=32):
     import numpy as np
-    rng=np.random.default_rng(seed);box=(32/density)**(1/3)
+    cells=round((particles/4)**(1/3))
+    if particles!=4*cells**3:raise ValueError('FCC particle count must equal 4 times an integer cube')
+    rng=np.random.default_rng(seed);box=(particles/density)**(1/3)
     basis=np.asarray(((0.,0.,0.),(0.,.5,.5),(.5,0.,.5),(.5,.5,0.)))
-    positions=np.concatenate([(basis+cell)*box/2 for cell in np.ndindex((2,)*3)])
+    positions=np.concatenate([(basis+cell)*box/cells for cell in np.ndindex((cells,)*3)])
     positions+=rng.uniform(-.02,.02,positions.shape)
     return positions,rng.normal(0,sqrt(temperature),positions.shape),(box,)*3
 
@@ -65,7 +67,7 @@ def sample(settings,out):
     import numpy as np
     from matterweave import Cell,Langevin,LennardJones,NumpySoftCoreLennardJones,State,evaluate
     from matterweave.array_md import periodic_md
-    grid=settings['activations'];temperature=settings['temperature'];n=32
+    grid=settings['activations'];temperature=settings['temperature'];n=settings.get('particles',32)
     models=[NumpySoftCoreLennardJones(activation=value,cutoff_mode='force_shift') for value in grid]
     columns=['timestep_index','replica','window','step','kinetic','pressure','structure','coordination']+['energy_'+str(i) for i in range(len(grid))]
     pair_indices=np.triu_indices(n,1);edges=np.linspace(0.,2.5,51)
@@ -77,12 +79,12 @@ def sample(settings,out):
             burn=round(settings['burn_time']/dt);stride=round(settings['sample_interval']/dt)
             total=round((settings['burn_time']+settings['production_time'])/dt)
             if stride<1:raise ValueError('sample interval must be at least the timestep')
-            for replica in range(settings['replicas']):
+            for replica in settings.get('replica_indices',range(settings['replicas'])):
                 for window,model in enumerate(models):
-                    seed=310001+10000*index+100*replica+settings['window_seed_offsets'][window]
-                    positions,velocities,box=initial(seed,temperature,settings['density']);cell=Cell(box)
+                    seed=settings.get('seed_base',310001)+10000*index+100*replica+settings['window_seed_offsets'][window]
+                    positions,velocities,box=initial(seed,temperature,settings['density'],n);cell=Cell(box)
                     frames=periodic_md(positions,velocities,box,potentials=[model],dt=dt,steps=total,
-                                       thermostat=Langevin(temperature,.5,seed+1000000),pressure=True)
+                                       thermostat=Langevin(temperature,.5,seed+settings.get('thermostat_seed_offset',1000000)),pressure=True)
                     count=0;histogram=np.zeros(50,dtype=int);coordination=[]
                     for frame in frames:
                         if frame.step<=burn or (frame.step-burn)%stride:continue
@@ -123,7 +125,7 @@ def sample(settings,out):
 def analyze_windows(windows,settings,*,mbar=True,fixed_strides=None):
     import numpy as np
     from matterweave import bennett_free_energy,multistate_free_energy
-    temperature=settings['temperature'];energy=[np.asarray(w['energy']) for w in windows]
+    temperature=settings['temperature'];n=settings.get('particles',32);energy=[np.asarray(w['energy']) for w in windows]
     diagnostics=[];indices=[];strides=[]
     for i,(window,values) in enumerate(zip(windows,energy)):
         neighbor=i+1 if i<len(windows)-1 else i-1
@@ -136,19 +138,19 @@ def analyze_windows(windows,settings,*,mbar=True,fixed_strides=None):
         strides.append(stride);indices.append(np.arange(0,len(values),stride))
     selected=[values[index] for values,index in zip(energy,indices)];counts=[len(v) for v in selected]
     increments=[bennett_free_energy(selected[i][:,i+1]-selected[i][:,i],selected[i+1][:,i]-selected[i+1][:,i+1],temperature) for i in range(len(windows)-1)]
-    result=dict(bar_per_particle=sum(increments)/32,bar_increments=increments,selected_counts=counts,selected_strides=strides,correlation=diagnostics)
+    result=dict(bar_per_particle=sum(increments)/n,bar_increments=increments,selected_counts=counts,selected_strides=strides,correlation=diagnostics)
     if mbar:
         reduced=np.concatenate(selected,axis=0).T/temperature
         estimate=multistate_free_energy(reduced,counts,temperature=temperature)
-        result.update(mbar_per_particle=estimate.free_energies[-1]/32,mbar_iterations=estimate.iterations,
-                      mbar_profile_per_particle=[value/32 for value in estimate.free_energies],
+        result.update(mbar_per_particle=estimate.free_energies[-1]/n,mbar_iterations=estimate.iterations,
+                      mbar_profile_per_particle=[value/n for value in estimate.free_energies],
                       mbar_solver_residual=estimate.residual,overlap=overlap(reduced,counts,estimate.reduced_free_energies))
     return result
 
 
 def analyze(out):
     import numpy as np
-    environment=json.loads((out/'environment.json').read_text());settings=environment['settings'];k=len(settings['activations'])
+    environment=json.loads((out/'environment.json').read_text());settings=environment['settings'];k=len(settings['activations']);n=settings.get('particles',32)
     data={}
     with (out/'samples.csv').open() as stream:
         for row in csv.DictReader(stream):
@@ -166,7 +168,7 @@ def analyze(out):
             if any(len(w['energy'])!=expected for w in windows):raise ValueError('sample file is incomplete for the declared production duration')
             result=analyze_windows(windows,settings)
             result['replica']=replica
-            result['mean_energy_per_particle']=[mean(np.asarray(w['energy'])[:,j])/32 for j,w in enumerate(windows)]
+            result['mean_energy_per_particle']=[mean(np.asarray(w['energy'])[:,j])/n for j,w in enumerate(windows)]
             result['mean_pressure_by_window']=[mean(w['pressure']) for w in windows]
             if 'coordination' in windows[0]:result['mean_coordination_by_window']=[mean(w['coordination']) for w in windows]
             if settings.get('refined'):
@@ -180,11 +182,11 @@ def analyze(out):
                     counts=[result['selected_counts'][i] if i in keep else 0 for i in range(k)]
                     retained=np.concatenate([np.asarray(windows[i]['energy'])[::result['selected_strides'][i]] for i in keep],axis=0).T/settings['temperature']
                     control=multistate_free_energy(retained,counts,temperature=settings['temperature'])
-                    difference=abs(control.free_energies[-1]/32-coarse['mbar_per_particle'])
+                    difference=abs(control.free_energies[-1]/n-coarse['mbar_per_particle'])
                     assert difference<1e-8
                     result['unsampled_midpoint_endpoint_difference']=difference
             result['ideal_pressure']=mean(windows[0]['pressure'])
-            result['temperature_by_window']=[2*mean(w['kinetic'])/(3*32) for w in windows]
+            result['temperature_by_window']=[2*mean(w['kinetic'])/(3*n) for w in windows]
             result['energy_half_means']=[[mean(np.asarray(w['energy'])[:len(w['energy'])//2,j]),mean(np.asarray(w['energy'])[len(w['energy'])//2:,j])] for j,w in enumerate(windows)]
             result['prefixes']=[]
             count=len(windows[0]['energy'])
