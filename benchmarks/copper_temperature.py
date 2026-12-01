@@ -120,12 +120,12 @@ def run_lammps(folder, state, case, settings, lmp, potential, ensemble, steps=No
         fixes = [bath, "fix_modify bath temp full press tensor"]
     else:
         fixes = ["fix move all nve", f"fix bath all langevin {case['target']} {case['target']} .1 {case['seed']+900000}"]
-    columns = "step pe ke etotal c_completed_temp c_completed_pressure vol lx ly lz c_completed_pressure[1] c_completed_pressure[2] c_completed_pressure[3] c_completed_pressure[4] c_completed_pressure[5] c_completed_pressure[6]"
+    columns = "step pe ke etotal c_completed_temp c_completed_pressure vol lx ly lz c_completed_pressure[1] c_completed_pressure[2] c_completed_pressure[3] c_completed_pressure[4] c_completed_pressure[5] c_completed_pressure[6] c_velocity_sum[1] c_velocity_sum[2] c_velocity_sum[3]"
     commands = ["units metal", "atom_style full", "boundary p p p", "atom_modify sort 0 0", "read_data system.data",
                 "pair_style eam", f'pair_coeff * * "{potential}"', "neighbor .3 bin", "neigh_modify every 1 delay 0 check yes",
                 "compute full all temp", "compute_modify full extra/dof 0", "compute tensor all pressure full", *fixes,
                 "compute completed_temp all temp", "compute_modify completed_temp extra/dof 0",
-                "compute completed_pressure all pressure completed_temp", f"timestep {dt}",
+                "compute completed_pressure all pressure completed_temp", "compute velocity_sum all reduce sum vx vy vz", f"timestep {dt}",
                 "thermo_style custom "+columns, "thermo_modify norm no format float %.17g", f"thermo {round(settings['observation_ps']/dt)}",
                 f"run {steps}"]
     (folder/"in.run").write_text("\n".join(commands)+"\n", encoding="ascii")
@@ -137,10 +137,12 @@ def run_lammps(folder, state, case, settings, lmp, potential, ensemble, steps=No
     rows = []
     for line in run.stdout.splitlines():
         fields = line.split()
-        if len(fields) == 16 and fields[0].isdigit():
-            values = list(map(float, fields)); step, pe, ke, total, temperature, pressure, volume, lx, ly, lz, *tensor = values
+        if len(fields) == 19 and fields[0].isdigit():
+            values = list(map(float, fields)); step, pe, ke, total, temperature, pressure, volume, lx, ly, lz = values[:10]
+            tensor, velocity_sum = values[10:16], np.array(values[16:19])
+            com = .5*63.55*AMU_TO_EV_PS2_PER_A2*float(velocity_sum@velocity_sum)/len(state.ids)
             rows.append((int(step), pe, ke, total, temperature, pressure/LAMMPS_PRESSURE*GPA,
-                         (lx*ly*lz)**(1/3)/case["side"], volume, *(np.array(tensor)/LAMMPS_PRESSURE*GPA), 0.))
+                         (lx*ly*lz)**(1/3)/case["side"], volume, *(np.array(tensor)/LAMMPS_PRESSURE*GPA), com/ke if ke else 0.))
     expected = steps//round(settings["observation_ps"]/dt)+1
     if len(rows) != expected:
         raise ValueError("source observation count differs from design")
