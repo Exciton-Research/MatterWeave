@@ -1,0 +1,57 @@
+.............EE..................................................................
+======================================================================
+ERROR: test_protocol_checkpoint_embeds_external_tables (tests.test_native_runfile.Execution.test_protocol_checkpoint_embeds_external_tables)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 655, in read_run
+    return replace(_parse(_resolve_files(data,directory)),source_paths=tuple(sources))
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 353, in _parse
+    parse_stages(data)
+    ~~~~~~~~~~~~^^^^^^
+  File "/home/tshi/lammps/matterweave/matterweave/protocol.py", line 35, in parse_stages
+    stages.append((name, _parse(dict(base, **params))))
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 516, in _parse
+    _numbers(value, f'{name}.{field}')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 50, in _numbers
+    raise ValueError(f"{name} requires finite numbers")
+ValueError: eam.array_backend requires finite numbers
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/tests/test_native_runfile.py", line 54, in test_protocol_checkpoint_embeds_external_tables
+    run = read_run(source)
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 657, in read_run
+    raise ValueError(f"{path}: {exc}") from exc
+ValueError: /tmp/tmp81l9rhfh/run.json: eam.array_backend requires finite numbers
+
+======================================================================
+ERROR: test_relative_potential_file_resolution (tests.test_native_runfile.RunFiles.test_relative_potential_file_resolution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 655, in read_run
+    return replace(_parse(_resolve_files(data,directory)),source_paths=tuple(sources))
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 516, in _parse
+    _numbers(value, f'{name}.{field}')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 50, in _numbers
+    raise ValueError(f"{name} requires finite numbers")
+ValueError: eam.array_backend requires finite numbers
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/tests/test_native_runfile.py", line 35, in test_relative_potential_file_resolution
+    run = read_run(source)
+  File "/home/tshi/lammps/matterweave/matterweave/runfile.py", line 657, in read_run
+    raise ValueError(f"{path}: {exc}") from exc
+ValueError: /tmp/tmpq9c9jxzv/run.json: eam.array_backend requires finite numbers
+
+----------------------------------------------------------------------
+Ran 81 tests in 24.772s
+
+FAILED (errors=2)

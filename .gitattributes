@@ -5,3 +5,5 @@ benchmarks/results/copper-temperature/controls/**/lammps/screen.txt -whitespace
 # Keep original confirmation records and validation receipts byte-identical.
 benchmarks/results/copper-confirmation/** -text
 benchmarks/results/copper-eam-validation/** -text
+# Preserve padding in the original third-party PyMBAR console banner.
+benchmarks/results/copper-eam-validation/logs/copper-confirmation-development-tests.log -whitespace

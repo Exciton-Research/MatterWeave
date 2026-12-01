@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "dt": 0.002,
+  "time_unit": "ps",
+  "ensemble": "NPT",
+  "model": "Cu_u3.eam",
+  "particles": 108,
+  "thermal_dof": 321,
+  "target_temperature": 300.0,
+  "potential_sha256": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+  "seed": 20261201,
+  "initial_lattice_A": 3.615,
+  "program_sha256": "d226f3bc0e4852efa029619c0e2e4e63c2cd8f7d28df43b0e754e2f8f8d35012",
+  "sampling": {
+    "thermal_dof": 321,
+    "temperature_kind": "3N-3 velocity degrees of freedom",
+    "momentum": "initial equal-mass center-velocity projection",
+    "independent_root": "tutorial-20261201"
+  },
+  "units": {
+    "potential": "eV",
+    "kinetic": "eV",
+    "total": "eV",
+    "temperature": "K",
+    "internal_temperature": "K",
+    "full_temperature": "K",
+    "pressure": "GPa",
+    "volume": "angstrom^3",
+    "lattice": "angstrom",
+    "com_kinetic_fraction": "fraction",
+    "com_px": "eV ps/angstrom",
+    "com_py": "eV ps/angstrom",
+    "com_pz": "eV ps/angstrom"
+  },
+  "note": "Short usage demonstration. No discarded equilibration interval or converged material estimate is implied.",
+  "steps": 1000
+}

@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "study_rows": 396,
+  "source_summary_sha256": "473aac3200b3dfa22690d5b3b3c914ae944aa4d7240355d725dc32e932cd56a6",
+  "checks": [
+    {
+      "case": "cu-confirm-864-T300-r0",
+      "thermal_dof": 2589,
+      "caption": "Declared thermal degrees: 2589\nMomentum policy: initial mass-weighted projection; zero net Langevin random force in NVT\nSelected steps [8000, 32000)\nReported temperature: mean 300.214; maximum |value| 329.011; 960 observations\nInternal temperature: mean 300.214; maximum |value| 329.011; 960 observations\nFull 3N temperature: mean 299.867; maximum |value| 328.631; 960 observations\nCOM kinetic fraction: mean 1.64558e-31; maximum |value| 5.50247e-31; 960 observations\nMaximum absolute momentum component: 1.18272e-14\nInternal-temperature variance / canonical 2*Ttarget^2/g: 1.0127\nVariance ratios are sampling diagnostics; observations are correlated. They do not certify equilibration or supply independent replica counts.",
+      "source_sha256": {
+        "energies.csv.gz": "9899619905e60d57f3ef38018cb65cdb2145d37798c8d986efd7ea0a3d7b6c89",
+        "run.json": "2b151211e91873f296c5dae14ee48d1157cc500ce36e3381f4130111b05511ea"
+      }
+    },
+    {
+      "case": "cu-confirm-864-T600-r0",
+      "thermal_dof": 2589,
+      "caption": "Declared thermal degrees: 2589\nMomentum policy: initial mass-weighted projection; zero net Langevin random force in NVT\nSelected steps [8000, 32000)\nReported temperature: mean 600.878; maximum |value| 659.246; 960 observations\nInternal temperature: mean 600.878; maximum |value| 659.246; 960 observations\nFull 3N temperature: mean 600.182; maximum |value| 658.483; 960 observations\nCOM kinetic fraction: mean 2.60716e-31; maximum |value| 6.10877e-31; 960 observations\nMaximum absolute momentum component: 2.011e-14\nInternal-temperature variance / canonical 2*Ttarget^2/g: 0.998312\nVariance ratios are sampling diagnostics; observations are correlated. They do not certify equilibration or supply independent replica counts.",
+      "source_sha256": {
+        "energies.csv.gz": "58b1ba07bf01b9e94c029af36cee10d887eeb275be5e9f708edbce6dd9b1b00d",
+        "run.json": "e1d663cf9be581eb469eb19eaffd735928d8dfa19ec914f2d0a76b67144871bb"
+      }
+    },
+    {
+      "case": "cu-confirm-864-T600-r0-simple_xy_shear-+0.005",
+      "thermal_dof": 2589,
+      "caption": "Declared thermal degrees: 2589\nMomentum policy: initial mass-weighted projection; zero net Langevin random force in NVT\nSelected steps [8000, 24000)\nReported temperature: mean 600.515; maximum |value| 650.818; 640 observations\nInternal temperature: mean 600.515; maximum |value| 650.818; 640 observations\nFull 3N temperature: mean 599.82; maximum |value| 650.064; 640 observations\nCOM kinetic fraction: mean 2.44435e-33; maximum |value| 1.17292e-32; 640 observations\nMaximum absolute momentum component: 2.90452e-15\nInternal-temperature variance / canonical 2*Ttarget^2/g: 1.02837\nVariance ratios are sampling diagnostics; observations are correlated. They do not certify equilibration or supply independent replica counts.",
+      "source_sha256": {
+        "energies.csv.gz": "f890dcab85c7b58a6bf4ebfbc39fc457a9d781377944329b4b95977b011b3afb",
+        "run.json": "48e7c57f37acac78d58d3864ffba1e9cf449638e97ac5a52dc2761e2a6dce672"
+      }
+    },
+    {
+      "case": "cu-confirm-864-T300-r0-fixedV-T600-simple_xy_shear-+0.005",
+      "thermal_dof": 2589,
+      "caption": "Declared thermal degrees: 2589\nMomentum policy: initial mass-weighted projection; zero net Langevin random force in NVT\nSelected steps [8000, 24000)\nReported temperature: mean 599.013; maximum |value| 657.568; 640 observations\nInternal temperature: mean 599.013; maximum |value| 657.568; 640 observations\nFull 3N temperature: mean 598.32; maximum |value| 656.807; 640 observations\nCOM kinetic fraction: mean 2.24466e-33; maximum |value| 1.08049e-32; 640 observations\nMaximum absolute momentum component: 2.53304e-15\nInternal-temperature variance / canonical 2*Ttarget^2/g: 1.07663\nVariance ratios are sampling diagnostics; observations are correlated. They do not certify equilibration or supply independent replica counts.",
+      "source_sha256": {
+        "energies.csv.gz": "492cddf458976fd0dc7ea839769c860c024acc94bd46d3e5a7e2f4726cb7eb0f",
+        "run.json": "72235a21321c629a674f9ef0f86f69443da0d9471f6edca54d7cf938ee40c76f"
+      }
+    },
+    {
+      "case": "cu-confirm-256-T300-r0-isotropic-+0.005",
+      "thermal_dof": 765,
+      "caption": "Declared thermal degrees: 765\nMomentum policy: initial mass-weighted projection; zero net Langevin random force in NVT\nSelected steps [8000, 24000)\nReported temperature: mean 299.732; maximum |value| 349.351; 640 observations\nInternal temperature: mean 299.732; maximum |value| 349.351; 640 observations\nFull 3N temperature: mean 298.561; maximum |value| 347.987; 640 observations\nCOM kinetic fraction: mean 2.69096e-33; maximum |value| 1.52684e-32; 640 observations\nMaximum absolute momentum component: 6.31798e-16\nInternal-temperature variance / canonical 2*Ttarget^2/g: 0.977764\nVariance ratios are sampling diagnostics; observations are correlated. They do not certify equilibration or supply independent replica counts.",
+      "source_sha256": {
+        "energies.csv.gz": "cb4fc5cea00a16b8bff73fb17006520e7443d7bedcf484c6ed03d13fde228344",
+        "run.json": "cd40447a075301ad3093d29b2662268c11bdaea257f067e0bc7da5d0a9ccfc86"
+      }
+    }
+  ],
+  "method": "Actual Tk study selection, compressed measurements, recorded trajectories and sampling diagnostics on private Xvfb display."
+}
