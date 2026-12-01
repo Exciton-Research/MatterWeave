@@ -1,0 +1,3008 @@
+{
+  "cases": [
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 0,
+      "name": "ideal-dt0.001-from0.2-r0",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from0.2-r0",
+      "sha256": {
+        "energies.csv": "3aba8521d9d4311b33f630e2f486209dfa4f6855701b660d3853d425bcded253",
+        "input.json": "42011a5cf7dc7620afb1811066181b53be5baf74ab4b14b1dd1b0b56b76ceac2",
+        "run.json": "5d3e5bd8641b95415ef491f924f86fb35a478d32f36ffe3a046e0695b94c4706",
+        "trajectory.dump": "ee46f00a9285092d76da46d965952b1295b0c1d53bd2ed937f52cdf021bf56fc"
+      },
+      "early_mean": 1.5912176273293677,
+      "late_mean": 1.5931740603340518,
+      "late_variance": 0.015596565793757925,
+      "block_means": [
+        1.6208294278995052,
+        1.6106885946796579,
+        1.6154085892825834,
+        1.5730110124622816,
+        1.5727822366666269,
+        1.5661088451359546,
+        1.594220138820062,
+        1.592343637725743
+      ],
+      "late_first_half": 1.604984406081007,
+      "late_second_half": 1.5813637145870967,
+      "late_correlation": {
+        "g": 16.67099485501828,
+        "effective_samples": 239.9376902690319,
+        "constant": false,
+        "last_positive_lag": 23
+      },
+      "metrics": {
+        "mean_temperature": 1.5931740603340518,
+        "block_means": [
+          1.6208294278995052,
+          1.6106885946796579,
+          1.6154085892825834,
+          1.5730110124622816,
+          1.5727822366666269,
+          1.5661088451359546,
+          1.594220138820062,
+          1.592343637725743
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9869701791362435,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5931740603340518,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 1,
+      "name": "ideal-dt0.001-from0.2-r1",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from0.2-r1",
+      "sha256": {
+        "energies.csv": "9dcea616762fe2bf82b4b81533b4d71a0c086f56c6a26ddc66fb6906e0e0d51a",
+        "input.json": "e36226100c4f249c67457e548e033ac68db1a1114996c6f7043bd635c4ffa1ca",
+        "run.json": "eb71079844bbbfa50305744f99e35b3db22168aadb9dcc621d2a4f66d79f80c9",
+        "trajectory.dump": "06e8ef4c3991229915a8cf69da59c0b97ccaec3a935d6d90ea650c69781369cf"
+      },
+      "early_mean": 1.612513402893668,
+      "late_mean": 1.6170610225904034,
+      "late_variance": 0.016448362550738886,
+      "block_means": [
+        1.6665899008292426,
+        1.6042330164105534,
+        1.6198870599513846,
+        1.6010925798049125,
+        1.600095162163367,
+        1.634251307071227,
+        1.5793250246987733,
+        1.6310141297937655
+      ],
+      "late_first_half": 1.6229506392490232,
+      "late_second_half": 1.6111714059317832,
+      "late_correlation": {
+        "g": 25.06534905392511,
+        "effective_samples": 159.58285645232695,
+        "constant": false,
+        "last_positive_lag": 46
+      },
+      "metrics": {
+        "mean_temperature": 1.6170610225904034,
+        "block_means": [
+          1.6665899008292426,
+          1.6042330164105534,
+          1.6198870599513846,
+          1.6010925798049125,
+          1.600095162163367,
+          1.634251307071227,
+          1.5793250246987733,
+          1.6310141297937655
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 1.040872942663945,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6170610225904034,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 2,
+      "name": "ideal-dt0.001-from0.2-r2",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from0.2-r2",
+      "sha256": {
+        "energies.csv": "442925017d1ff2db047700fc857582c0fea07ae35e69d113fcab44d6d7d59fdc",
+        "input.json": "e8593311be02ab693a79bb2198ed1745ec97a350e832b53930a5e953dfc887b5",
+        "run.json": "0d82bcf20163a4969cf5f13313cb83407e53049fb9e4d3405b19cf3fa5df0801",
+        "trajectory.dump": "2d99f29cf904d4012db83dddf61c2fa114f5243a0647bb87f3484d04c00993a9"
+      },
+      "early_mean": 1.613952464552524,
+      "late_mean": 1.6000428920047765,
+      "late_variance": 0.015160972995561631,
+      "block_means": [
+        1.6334790068851326,
+        1.6226230682345224,
+        1.5808646421080772,
+        1.6222055635288366,
+        1.588255387676278,
+        1.6502509078635883,
+        1.5730978932506936,
+        1.5295666664910823
+      ],
+      "late_first_half": 1.6147930701891424,
+      "late_second_half": 1.5852927138204105,
+      "late_correlation": {
+        "g": 24.61588399427994,
+        "effective_samples": 162.4967033858906,
+        "constant": false,
+        "last_positive_lag": 41
+      },
+      "metrics": {
+        "mean_temperature": 1.6000428920047765,
+        "block_means": [
+          1.6334790068851326,
+          1.6226230682345224,
+          1.5808646421080772,
+          1.6222055635288366,
+          1.588255387676278,
+          1.6502509078635883,
+          1.5730978932506936,
+          1.5295666664910823
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9594053223753842,
+      "ideal_pressure_error": 8.881784197001252e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6000428920047765,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 3,
+      "name": "ideal-dt0.001-from0.2-r3",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from0.2-r3",
+      "sha256": {
+        "energies.csv": "77a1518a03b39d56b91a8d00780a32f4ce2948a1c45a98810b8e2d7ebe593eaa",
+        "input.json": "b3f2c095be73e334341ccba11dd92af0949143e67a6cc264c88156a340556da6",
+        "run.json": "bd8faf3f5e4841b2dfe7d1b532b914b0a9c11a18744e0a4c3c925033fdbe416a",
+        "trajectory.dump": "2eee7096328f2190286a4124bb3f1b8d614bd3a13b93fd254d41d3cd2050f1e8"
+      },
+      "early_mean": 1.5999085486327878,
+      "late_mean": 1.594845923517832,
+      "late_variance": 0.015693314154614554,
+      "block_means": [
+        1.6066849566861494,
+        1.6362957410305072,
+        1.5810991995792127,
+        1.5752048711613582,
+        1.557202283577015,
+        1.5878328736174043,
+        1.557788805066621,
+        1.6566586574243893
+      ],
+      "late_first_half": 1.599821192114307,
+      "late_second_half": 1.5898706549213573,
+      "late_correlation": {
+        "g": 23.929683453741077,
+        "effective_samples": 167.15641089580126,
+        "constant": false,
+        "last_positive_lag": 62
+      },
+      "metrics": {
+        "mean_temperature": 1.594845923517832,
+        "block_means": [
+          1.6066849566861494,
+          1.6362957410305072,
+          1.5810991995792127,
+          1.5752048711613582,
+          1.557202283577015,
+          1.5878328736174043,
+          1.557788805066621,
+          1.6566586574243893
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.993092536346702,
+      "ideal_pressure_error": 8.881784197001252e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.594845923517832,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 4,
+      "name": "ideal-dt0.001-from0.2-r4",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from0.2-r4",
+      "sha256": {
+        "energies.csv": "04a60e4479a64c39ba1f176c397c58f247d0fdf9941c4b2ede5340fa205ea63a",
+        "input.json": "661db32bcfc8834d946d03f1181c2f3e47c66d6607312fc97dfacf48687e31bb",
+        "run.json": "bd8c613dd8637535cf09c5c26699823028e48ac7fc19105ec61153b28044b5b3",
+        "trajectory.dump": "de603e979d8b2b8a70eb98206ecba8b3a28532d83f7253ea475e21f147818533"
+      },
+      "early_mean": 1.5857046534275487,
+      "late_mean": 1.5842400816710533,
+      "late_variance": 0.015123617255915375,
+      "block_means": [
+        1.5606919689439738,
+        1.591918870334352,
+        1.6348709874947602,
+        1.6323091570332036,
+        1.5605830794656619,
+        1.567510844307767,
+        1.580353064686405,
+        1.5456826811023041
+      ],
+      "late_first_half": 1.6049477459515722,
+      "late_second_half": 1.5635324173905347,
+      "late_correlation": {
+        "g": 25.22551007202992,
+        "effective_samples": 158.56963798068867,
+        "constant": false,
+        "last_positive_lag": 72
+      },
+      "metrics": {
+        "mean_temperature": 1.5842400816710533,
+        "block_means": [
+          1.5606919689439738,
+          1.591918870334352,
+          1.6348709874947602,
+          1.6323091570332036,
+          1.5605830794656619,
+          1.567510844307767,
+          1.580353064686405,
+          1.5456826811023041
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9570414044758946,
+      "ideal_pressure_error": 8.881784197001252e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5842400816710533,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 5,
+      "name": "ideal-dt0.001-from0.2-r5",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from0.2-r5",
+      "sha256": {
+        "energies.csv": "960f007b2b68b03c4c147e77e3f0084e95330477e358d88bf9ea4098efd9490e",
+        "input.json": "90877e6ddc107a257f3671830a521df298bdf78d7bb8267bad031e2c6c8e8613",
+        "run.json": "e6376d8b004ed5962440a1a3d6fbae1fd0852c6083b6b0f7696694426d2d6b32",
+        "trajectory.dump": "c176bb6dff74f3dda9dce4dc0ca23d1e4bd8960f1da14a1e62efe98e6d9ef3d0"
+      },
+      "early_mean": 1.5826766044264975,
+      "late_mean": 1.6179074913003915,
+      "late_variance": 0.014180861615745506,
+      "block_means": [
+        1.6256280726154122,
+        1.5796442974228069,
+        1.584597775984188,
+        1.6347632378314751,
+        1.6765434516459208,
+        1.5633769941738238,
+        1.6222986904939118,
+        1.6564074102355917
+      ],
+      "late_first_half": 1.6061583459634707,
+      "late_second_half": 1.629656636637312,
+      "late_correlation": {
+        "g": 33.94964355187281,
+        "effective_samples": 117.82156103902135,
+        "constant": false,
+        "last_positive_lag": 124
+      },
+      "metrics": {
+        "mean_temperature": 1.6179074913003915,
+        "block_means": [
+          1.6256280726154122,
+          1.5796442974228069,
+          1.584597775984188,
+          1.6347632378314751,
+          1.6765434516459208,
+          1.5633769941738238,
+          1.6222986904939118,
+          1.6564074102355917
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.8973826491213951,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6179074913003915,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 0,
+      "name": "ideal-dt0.001-from3.0-r0",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from3.0-r0",
+      "sha256": {
+        "energies.csv": "6c31504e8d3996021ccc66c21aba0f58228abaca20adad21cb4437406c2aa613",
+        "input.json": "2f1e5e706c3b3cb6d1491b2c1da83c1f3aed4512436bb513c63cf2cc425170a7",
+        "run.json": "338eeeb6870986351af7ef5136c58f8ff7c6d70e293ca0aa51f96e41430d3321",
+        "trajectory.dump": "cba48f41d2ea75c845ba47fe914d6a61d55a8fd7be835ad5b136f33c71548880"
+      },
+      "early_mean": 1.5912172580618875,
+      "late_mean": 1.5931740603340518,
+      "late_variance": 0.015596565793757925,
+      "block_means": [
+        1.6208294278995052,
+        1.6106885946796579,
+        1.6154085892825834,
+        1.5730110124622816,
+        1.5727822366666269,
+        1.5661088451359546,
+        1.594220138820062,
+        1.592343637725743
+      ],
+      "late_first_half": 1.604984406081007,
+      "late_second_half": 1.5813637145870967,
+      "late_correlation": {
+        "g": 16.67099485501828,
+        "effective_samples": 239.9376902690319,
+        "constant": false,
+        "last_positive_lag": 23
+      },
+      "metrics": {
+        "mean_temperature": 1.5931740603340518,
+        "block_means": [
+          1.6208294278995052,
+          1.6106885946796579,
+          1.6154085892825834,
+          1.5730110124622816,
+          1.5727822366666269,
+          1.5661088451359546,
+          1.594220138820062,
+          1.592343637725743
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9869701791362435,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5931740603340518,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 1,
+      "name": "ideal-dt0.001-from3.0-r1",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from3.0-r1",
+      "sha256": {
+        "energies.csv": "45df53060452fec36db2c287c3388b8b4110484237ba3de026103373101bd0c9",
+        "input.json": "5cacb2b3f64ad09cebc535faa2f73367f3d9721e0d6ce4d9d7ee66bbb69c7414",
+        "run.json": "086e9e838a357ad2278e62e3d894aa221a1708fb2492775fc69d481272b35c80",
+        "trajectory.dump": "e74fea34c7efbacf4552dc8900e1bf006d10a8b6c74b9bcf339ca0a9a9520148"
+      },
+      "early_mean": 1.6125134853910228,
+      "late_mean": 1.6170610225904034,
+      "late_variance": 0.016448362550738886,
+      "block_means": [
+        1.6665899008292426,
+        1.6042330164105534,
+        1.6198870599513846,
+        1.6010925798049125,
+        1.600095162163367,
+        1.634251307071227,
+        1.5793250246987733,
+        1.6310141297937655
+      ],
+      "late_first_half": 1.6229506392490232,
+      "late_second_half": 1.6111714059317832,
+      "late_correlation": {
+        "g": 25.06534905392511,
+        "effective_samples": 159.58285645232695,
+        "constant": false,
+        "last_positive_lag": 46
+      },
+      "metrics": {
+        "mean_temperature": 1.6170610225904034,
+        "block_means": [
+          1.6665899008292426,
+          1.6042330164105534,
+          1.6198870599513846,
+          1.6010925798049125,
+          1.600095162163367,
+          1.634251307071227,
+          1.5793250246987733,
+          1.6310141297937655
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 1.040872942663945,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6170610225904034,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 2,
+      "name": "ideal-dt0.001-from3.0-r2",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from3.0-r2",
+      "sha256": {
+        "energies.csv": "bc365f266d3a5e5e64c0ebc4ffe7ab2158725967a2300190d7deb8deeaf7ecf8",
+        "input.json": "0c2942ac56635cabc7f863b083f00e78110ca1965d6da7d245766005abf7ff96",
+        "run.json": "d7c9b1d4475af7aecf7651dc75e7312fab7ab0a077cc86da0d0c036f1359fe47",
+        "trajectory.dump": "ce5975c7ddade9061e23999fab0eee9fd07bea66eb988759c06bb2d14a7637db"
+      },
+      "early_mean": 1.6139524054028516,
+      "late_mean": 1.6000428920047765,
+      "late_variance": 0.015160972995561631,
+      "block_means": [
+        1.6334790068851326,
+        1.6226230682345224,
+        1.5808646421080772,
+        1.6222055635288366,
+        1.588255387676278,
+        1.6502509078635883,
+        1.5730978932506936,
+        1.5295666664910823
+      ],
+      "late_first_half": 1.6147930701891424,
+      "late_second_half": 1.5852927138204105,
+      "late_correlation": {
+        "g": 24.61588399427994,
+        "effective_samples": 162.4967033858906,
+        "constant": false,
+        "last_positive_lag": 41
+      },
+      "metrics": {
+        "mean_temperature": 1.6000428920047765,
+        "block_means": [
+          1.6334790068851326,
+          1.6226230682345224,
+          1.5808646421080772,
+          1.6222055635288366,
+          1.588255387676278,
+          1.6502509078635883,
+          1.5730978932506936,
+          1.5295666664910823
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9594053223753842,
+      "ideal_pressure_error": 8.881784197001252e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6000428920047765,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 3,
+      "name": "ideal-dt0.001-from3.0-r3",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from3.0-r3",
+      "sha256": {
+        "energies.csv": "334a410474a8710d11fa5673884730af94646dc341cc03e23358819b013264cb",
+        "input.json": "284833d275e242499ecad461cdb1cfff746488b776775944a7073c072c86d74d",
+        "run.json": "44e774e42edbf9b832d1be84e048c05b1360883807efaa098e98c2e2195dbdc6",
+        "trajectory.dump": "b73a32e1e37dba90db642be901f10c1d87579eaa94e0696f6e14db9564644f5b"
+      },
+      "early_mean": 1.5999088399072594,
+      "late_mean": 1.594845923517832,
+      "late_variance": 0.015693314154614554,
+      "block_means": [
+        1.6066849566861494,
+        1.6362957410305072,
+        1.5810991995792127,
+        1.5752048711613582,
+        1.557202283577015,
+        1.5878328736174043,
+        1.557788805066621,
+        1.6566586574243893
+      ],
+      "late_first_half": 1.599821192114307,
+      "late_second_half": 1.5898706549213573,
+      "late_correlation": {
+        "g": 23.929683453741077,
+        "effective_samples": 167.15641089580126,
+        "constant": false,
+        "last_positive_lag": 62
+      },
+      "metrics": {
+        "mean_temperature": 1.594845923517832,
+        "block_means": [
+          1.6066849566861494,
+          1.6362957410305072,
+          1.5810991995792127,
+          1.5752048711613582,
+          1.557202283577015,
+          1.5878328736174043,
+          1.557788805066621,
+          1.6566586574243893
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.993092536346702,
+      "ideal_pressure_error": 8.881784197001252e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.594845923517832,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 4,
+      "name": "ideal-dt0.001-from3.0-r4",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from3.0-r4",
+      "sha256": {
+        "energies.csv": "ead5eac110eb5993e7f55b0df6ae26f70a37630364374dedfba8bd8b0f219722",
+        "input.json": "7947aafeb4cf60ad9dfaf05600251257b0fb8b95a5bb0d53ec227b41dbedb48d",
+        "run.json": "dec6f9bc721149d90738ff38675b1c44f113a6174b67229d99658db04978e59b",
+        "trajectory.dump": "e67a54932f1c9697570e0b332408a54954f33f28ac1bd59b3a99812e934fedd5"
+      },
+      "early_mean": 1.5857047375061077,
+      "late_mean": 1.5842400816710533,
+      "late_variance": 0.015123617255915375,
+      "block_means": [
+        1.5606919689439738,
+        1.591918870334352,
+        1.6348709874947602,
+        1.6323091570332036,
+        1.5605830794656619,
+        1.567510844307767,
+        1.580353064686405,
+        1.5456826811023041
+      ],
+      "late_first_half": 1.6049477459515722,
+      "late_second_half": 1.5635324173905347,
+      "late_correlation": {
+        "g": 25.22551007202992,
+        "effective_samples": 158.56963798068867,
+        "constant": false,
+        "last_positive_lag": 72
+      },
+      "metrics": {
+        "mean_temperature": 1.5842400816710533,
+        "block_means": [
+          1.5606919689439738,
+          1.591918870334352,
+          1.6348709874947602,
+          1.6323091570332036,
+          1.5605830794656619,
+          1.567510844307767,
+          1.580353064686405,
+          1.5456826811023041
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9570414044758946,
+      "ideal_pressure_error": 8.881784197001252e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5842400816710533,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 5,
+      "name": "ideal-dt0.001-from3.0-r5",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.001-from3.0-r5",
+      "sha256": {
+        "energies.csv": "8a3c1dd69d8314ee53684ae6626eabdbb5a187f4f399943cbae3d96d127ce1cb",
+        "input.json": "548b0ed4bbc4f1af538dc12c9996d5f652c355e582c648a77e80bf4dce05d588",
+        "run.json": "bb53b707b31871f74efe37fb045bee4376b80315356cbb0e0145b2cbcc9a05fd",
+        "trajectory.dump": "37a97b932831ba1b1771609a4bb82d9829f6e89c82473091f9751ae78e21abfc"
+      },
+      "early_mean": 1.5826767210450083,
+      "late_mean": 1.6179074913003915,
+      "late_variance": 0.014180861615745506,
+      "block_means": [
+        1.6256280726154122,
+        1.5796442974228069,
+        1.584597775984188,
+        1.6347632378314751,
+        1.6765434516459208,
+        1.5633769941738238,
+        1.6222986904939118,
+        1.6564074102355917
+      ],
+      "late_first_half": 1.6061583459634707,
+      "late_second_half": 1.629656636637312,
+      "late_correlation": {
+        "g": 33.94964355187281,
+        "effective_samples": 117.82156103902135,
+        "constant": false,
+        "last_positive_lag": 124
+      },
+      "metrics": {
+        "mean_temperature": 1.6179074913003915,
+        "block_means": [
+          1.6256280726154122,
+          1.5796442974228069,
+          1.584597775984188,
+          1.6347632378314751,
+          1.6765434516459208,
+          1.5633769941738238,
+          1.6222986904939118,
+          1.6564074102355917
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.8973826491213951,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6179074913003915,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 0,
+      "name": "ideal-dt0.002-from0.2-r0",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from0.2-r0",
+      "sha256": {
+        "energies.csv": "f382922f68a682ef28a382d34081bdebd0abe5ccfe5f6bf6ea98eac546a01748",
+        "input.json": "ee0543311a231d7bd9139539ea94d3491c4981e1c272616a2de454c455eb5e8e",
+        "run.json": "f116f53e24e509519d62daf4cfa86b154e13651e679e1833e08b71e35091258c",
+        "trajectory.dump": "4d268e33c9896d978bad1bb5a3408e4fdee0e8f9baadf742a0ddef7b1a12fcce"
+      },
+      "early_mean": 1.6113824174994809,
+      "late_mean": 1.609173017956366,
+      "late_variance": 0.0149844382360975,
+      "block_means": [
+        1.6125315878934998,
+        1.6067358567592114,
+        1.5848027703341565,
+        1.628015285019008,
+        1.6056328668965927,
+        1.6372924613243725,
+        1.594123436516946,
+        1.604249878907139
+      ],
+      "late_first_half": 1.6080213750014691,
+      "late_second_half": 1.6103246609112625,
+      "late_correlation": {
+        "g": 22.531827260576446,
+        "effective_samples": 177.52665834602467,
+        "constant": false,
+        "last_positive_lag": 45
+      },
+      "metrics": {
+        "mean_temperature": 1.609173017956366,
+        "block_means": [
+          1.6125315878934998,
+          1.6067358567592114,
+          1.5848027703341565,
+          1.628015285019008,
+          1.6056328668965927,
+          1.6372924613243725,
+          1.594123436516946,
+          1.604249878907139
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9482339821280447,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.609173017956366,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 1,
+      "name": "ideal-dt0.002-from0.2-r1",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from0.2-r1",
+      "sha256": {
+        "energies.csv": "e86e3e774d46e8a150f635e256f30024461b0c95d10ce8399e300ab417ba7377",
+        "input.json": "c2845d6d8a83f19d158e239a29c8f6a6fbab3a168f6f105a49f4172305e97fa8",
+        "run.json": "f593c4b743bccbcdb55bcb8431167acc00b6dba6baa689731eca3064651bb29e",
+        "trajectory.dump": "7d7be61b4bc586f580185db4169b92f44767cbf6e08c2642a75c4fe7b9f24e8f"
+      },
+      "early_mean": 1.605147099033535,
+      "late_mean": 1.61828134231693,
+      "late_variance": 0.0141316922023834,
+      "block_means": [
+        1.5988692693897395,
+        1.642976435230219,
+        1.6058153807677085,
+        1.6031557295816872,
+        1.6161702066664694,
+        1.6587339560266239,
+        1.6173741750278265,
+        1.603155585845166
+      ],
+      "late_first_half": 1.6127042037423385,
+      "late_second_half": 1.6238584808915215,
+      "late_correlation": {
+        "g": 25.870528933334114,
+        "effective_samples": 154.61608884409046,
+        "constant": false,
+        "last_positive_lag": 53
+      },
+      "metrics": {
+        "mean_temperature": 1.61828134231693,
+        "block_means": [
+          1.5988692693897395,
+          1.642976435230219,
+          1.6058153807677085,
+          1.6031557295816872,
+          1.6161702066664694,
+          1.6587339560266239,
+          1.6173741750278265,
+          1.603155585845166
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.8942711471820742,
+      "ideal_pressure_error": 8.881784197001252e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.61828134231693,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 2,
+      "name": "ideal-dt0.002-from0.2-r2",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from0.2-r2",
+      "sha256": {
+        "energies.csv": "c639dea59c7f14e871d6fedd3e63513e1fc70b820e655bafbf3ca9128c1a6b40",
+        "input.json": "f2e8fbdd1f87b2469f7a5d9ce981dcd18a7d59f086e5b951963bb250c1368a41",
+        "run.json": "3afd473cd3cc26277ee6f83b519c4e57c92eb95087dc22d2d10b1a1b0c9b2780",
+        "trajectory.dump": "de028493306d7ba07abf5935385aa14a7e32c732acb264ca06b3998a558e58b2"
+      },
+      "early_mean": 1.6179152867739335,
+      "late_mean": 1.607239347006352,
+      "late_variance": 0.0158386994308194,
+      "block_means": [
+        1.6403980612921378,
+        1.580817555758976,
+        1.6527652033736882,
+        1.5345483318626845,
+        1.6325984983437987,
+        1.6134309755270138,
+        1.5997351306972944,
+        1.6036210191952216
+      ],
+      "late_first_half": 1.6021322880718718,
+      "late_second_half": 1.6123464059408321,
+      "late_correlation": {
+        "g": 24.31886319456597,
+        "effective_samples": 164.48137266933583,
+        "constant": false,
+        "last_positive_lag": 46
+      },
+      "metrics": {
+        "mean_temperature": 1.607239347006352,
+        "block_means": [
+          1.6403980612921378,
+          1.580817555758976,
+          1.6527652033736882,
+          1.5345483318626845,
+          1.6325984983437987,
+          1.6134309755270138,
+          1.5997351306972944,
+          1.6036210191952216
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 1.00229269835654,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.607239347006352,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 3,
+      "name": "ideal-dt0.002-from0.2-r3",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from0.2-r3",
+      "sha256": {
+        "energies.csv": "ade39995e15b492174b8561d955f0ee3af797be6afba0ecafafc39739452219d",
+        "input.json": "3b663f4e91fbc7d1478871a93a79423a9f002fdd617df13e0c1ebda1154aa29e",
+        "run.json": "99dbc1a7fd171e7962e4e7ded877f4ada68fc11ae2191d19775c3a813bd06fe1",
+        "trajectory.dump": "f111de047fe389b0a0058cdaaa84be89b0252b29fb10adcdf916dbd17101f764"
+      },
+      "early_mean": 1.60114764997824,
+      "late_mean": 1.5898967363899943,
+      "late_variance": 0.014596961933161507,
+      "block_means": [
+        1.6026347125074065,
+        1.6035983038184245,
+        1.647199963307848,
+        1.56869293352956,
+        1.5743757698074483,
+        1.5844965666290418,
+        1.594461170144886,
+        1.5437144713753381
+      ],
+      "late_first_half": 1.6055314782908099,
+      "late_second_half": 1.5742619944891785,
+      "late_correlation": {
+        "g": 25.521101419852652,
+        "effective_samples": 156.733047457287,
+        "constant": false,
+        "last_positive_lag": 48
+      },
+      "metrics": {
+        "mean_temperature": 1.5898967363899943,
+        "block_means": [
+          1.6026347125074065,
+          1.6035983038184245,
+          1.647199963307848,
+          1.56869293352956,
+          1.5743757698074483,
+          1.5844965666290418,
+          1.594461170144886,
+          1.5437144713753381
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9237139973328764,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5898967363899943,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 4,
+      "name": "ideal-dt0.002-from0.2-r4",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from0.2-r4",
+      "sha256": {
+        "energies.csv": "57d48df792b2a043f42fbe7ff890bbdf4f027e590ef0a7770e88b79bf6c9ec74",
+        "input.json": "9019c3ec43faa213e4bf99fbbfd02e0490f5227095707287c65dfdc06209a9d3",
+        "run.json": "12237e46362fd6be39e349a34c45414ad6ef35303516d16b894ae2edd335ba0a",
+        "trajectory.dump": "3037c13d7b65f77af49d25ebd2d27e4d1d5ef67b9c87aac0de8cb2da2ff6a2c4"
+      },
+      "early_mean": 1.5635742629502605,
+      "late_mean": 1.6168930699112396,
+      "late_variance": 0.015194140087506572,
+      "block_means": [
+        1.6186663829588896,
+        1.5981927400596712,
+        1.6344840098955224,
+        1.6362569479886164,
+        1.6152004305900678,
+        1.6056398277558566,
+        1.6327310012423117,
+        1.5939732187989804
+      ],
+      "late_first_half": 1.621900020225675,
+      "late_second_half": 1.6118861195968042,
+      "late_correlation": {
+        "g": 24.180087222401145,
+        "effective_samples": 165.4253751530839,
+        "constant": false,
+        "last_positive_lag": 64
+      },
+      "metrics": {
+        "mean_temperature": 1.6168930699112396,
+        "block_means": [
+          1.6186663829588896,
+          1.5981927400596712,
+          1.6344840098955224,
+          1.6362569479886164,
+          1.6152004305900678,
+          1.6056398277558566,
+          1.6327310012423117,
+          1.5939732187989804
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.961504177412525,
+      "ideal_pressure_error": 1.1102230246251565e-15,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6168930699112396,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 5,
+      "name": "ideal-dt0.002-from0.2-r5",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from0.2-r5",
+      "sha256": {
+        "energies.csv": "a8b720e063dd3e5a9dea1f96fe8adae0d99dca4a75d7c0dd39cbef78ebeb1fe2",
+        "input.json": "9176e0f91be2ae9fc87bb5525cce1778dc3010e170596cd2e4e40bdb16a1a947",
+        "run.json": "186cb3fdc1dc147254fc3c22bc0f592622a04e9786c46621d8c2409826a8cc31",
+        "trajectory.dump": "168f77751548ac4559760c56aeb6db68a744f6af6684ff7b852f97dcf144fc19"
+      },
+      "early_mean": 1.6143143163511693,
+      "late_mean": 1.5856522068222076,
+      "late_variance": 0.014221984932373583,
+      "block_means": [
+        1.5518166662391562,
+        1.6118309927167447,
+        1.5773425142949449,
+        1.574042165167868,
+        1.583191750853084,
+        1.5870623196047604,
+        1.621590518991204,
+        1.5783407267098992
+      ],
+      "late_first_half": 1.5787580846046785,
+      "late_second_half": 1.592546329039737,
+      "late_correlation": {
+        "g": 20.942239551811944,
+        "effective_samples": 191.00153973999957,
+        "constant": false,
+        "last_positive_lag": 32
+      },
+      "metrics": {
+        "mean_temperature": 1.5856522068222076,
+        "block_means": [
+          1.5518166662391562,
+          1.6118309927167447,
+          1.5773425142949449,
+          1.574042165167868,
+          1.583191750853084,
+          1.5870623196047604,
+          1.621590518991204,
+          1.5783407267098992
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.8999849840017655,
+      "ideal_pressure_error": 1.1102230246251565e-15,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5856522068222076,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 0,
+      "name": "ideal-dt0.002-from3.0-r0",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from3.0-r0",
+      "sha256": {
+        "energies.csv": "9bbf8f216de43c7fcbd98b69ecc4992a744a91340d2cfae0fd157a69705cce85",
+        "input.json": "fb60b5cd6dffda28d767220a39e96d0e34d64dc5769365768351e22457bc2e44",
+        "run.json": "2de8013bdc6acc023c395d24cfe7a279285318448176e5952e6f4e0847505502",
+        "trajectory.dump": "f90a23a40632e7185f17fe12ee0084bb3178c9d1657fc5fced65d7bdf856b796"
+      },
+      "early_mean": 1.611382750709851,
+      "late_mean": 1.609173017956366,
+      "late_variance": 0.0149844382360975,
+      "block_means": [
+        1.6125315878934998,
+        1.6067358567592114,
+        1.5848027703341565,
+        1.628015285019008,
+        1.6056328668965927,
+        1.6372924613243725,
+        1.594123436516946,
+        1.604249878907139
+      ],
+      "late_first_half": 1.6080213750014691,
+      "late_second_half": 1.6103246609112625,
+      "late_correlation": {
+        "g": 22.531827260576446,
+        "effective_samples": 177.52665834602467,
+        "constant": false,
+        "last_positive_lag": 45
+      },
+      "metrics": {
+        "mean_temperature": 1.609173017956366,
+        "block_means": [
+          1.6125315878934998,
+          1.6067358567592114,
+          1.5848027703341565,
+          1.628015285019008,
+          1.6056328668965927,
+          1.6372924613243725,
+          1.594123436516946,
+          1.604249878907139
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9482339821280447,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.609173017956366,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 1,
+      "name": "ideal-dt0.002-from3.0-r1",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from3.0-r1",
+      "sha256": {
+        "energies.csv": "6d04a04a54b9c9ec7e9a633bf24527f1822b8e2aa6aae76357208c2739131484",
+        "input.json": "3957473d7a4a09f394c0c2ace637d2e9e25348554a9657453ccf29416b069d5e",
+        "run.json": "074c314cdf743b4dd7cfc46405417a08601b55ac67bce7e2f8d49d19c5923f7d",
+        "trajectory.dump": "026e38758dd98231dc99b803e01e6fbe33e6250e394acef0e42074d7c7b3bb65"
+      },
+      "early_mean": 1.6051469070555073,
+      "late_mean": 1.61828134231693,
+      "late_variance": 0.0141316922023834,
+      "block_means": [
+        1.5988692693897395,
+        1.642976435230219,
+        1.6058153807677085,
+        1.6031557295816872,
+        1.6161702066664694,
+        1.6587339560266239,
+        1.6173741750278265,
+        1.603155585845166
+      ],
+      "late_first_half": 1.6127042037423385,
+      "late_second_half": 1.6238584808915215,
+      "late_correlation": {
+        "g": 25.870528933334114,
+        "effective_samples": 154.61608884409046,
+        "constant": false,
+        "last_positive_lag": 53
+      },
+      "metrics": {
+        "mean_temperature": 1.61828134231693,
+        "block_means": [
+          1.5988692693897395,
+          1.642976435230219,
+          1.6058153807677085,
+          1.6031557295816872,
+          1.6161702066664694,
+          1.6587339560266239,
+          1.6173741750278265,
+          1.603155585845166
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.8942711471820742,
+      "ideal_pressure_error": 8.881784197001252e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.61828134231693,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 2,
+      "name": "ideal-dt0.002-from3.0-r2",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from3.0-r2",
+      "sha256": {
+        "energies.csv": "32efdd07ad777ff3f97580bbbfec3fb884fcdfa01736076c13333353caed0bf7",
+        "input.json": "41b9edeb16135102ef332638e214e5077202adb6ea08e928f83e0a446e124cb2",
+        "run.json": "f5f25d88df2f2626e7147069fd3fb71c5fb2ddd09b5da6466675683a4080b79c",
+        "trajectory.dump": "477c700a715314257bcf3bf55b57a81423b9a026b3514aa3d02685e196b7ad4e"
+      },
+      "early_mean": 1.6179153727334925,
+      "late_mean": 1.607239347006352,
+      "late_variance": 0.0158386994308194,
+      "block_means": [
+        1.6403980612921378,
+        1.580817555758976,
+        1.6527652033736882,
+        1.5345483318626845,
+        1.6325984983437987,
+        1.6134309755270138,
+        1.5997351306972944,
+        1.6036210191952216
+      ],
+      "late_first_half": 1.6021322880718718,
+      "late_second_half": 1.6123464059408321,
+      "late_correlation": {
+        "g": 24.31886319456597,
+        "effective_samples": 164.48137266933583,
+        "constant": false,
+        "last_positive_lag": 46
+      },
+      "metrics": {
+        "mean_temperature": 1.607239347006352,
+        "block_means": [
+          1.6403980612921378,
+          1.580817555758976,
+          1.6527652033736882,
+          1.5345483318626845,
+          1.6325984983437987,
+          1.6134309755270138,
+          1.5997351306972944,
+          1.6036210191952216
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 1.00229269835654,
+      "ideal_pressure_error": 9.992007221626409e-16,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.607239347006352,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 3,
+      "name": "ideal-dt0.002-from3.0-r3",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from3.0-r3",
+      "sha256": {
+        "energies.csv": "8560576b37272770d6b7e82c75013de0c116273de4f93278bf7f795b72f18f7c",
+        "input.json": "5ee1f31305caa1851e01993a4fc7f92d1d3fe8fb1c7d6064f6a06f9c411577ad",
+        "run.json": "943a4e2fabff455c751747a93722ec211097ab17518f9d737ec3f52969b86438",
+        "trajectory.dump": "715f99704232c4f0063c0968e58403f4bfc4bb4f9c9fed1df0097e497f919451"
+      },
+      "early_mean": 1.601147240697952,
+      "late_mean": 1.5898967363899943,
+      "late_variance": 0.014596961933161507,
+      "block_means": [
+        1.6026347125074065,
+        1.6035983038184245,
+        1.647199963307848,
+        1.56869293352956,
+        1.5743757698074483,
+        1.5844965666290418,
+        1.594461170144886,
+        1.5437144713753381
+      ],
+      "late_first_half": 1.6055314782908099,
+      "late_second_half": 1.5742619944891785,
+      "late_correlation": {
+        "g": 25.521101419852652,
+        "effective_samples": 156.733047457287,
+        "constant": false,
+        "last_positive_lag": 48
+      },
+      "metrics": {
+        "mean_temperature": 1.5898967363899943,
+        "block_means": [
+          1.6026347125074065,
+          1.6035983038184245,
+          1.647199963307848,
+          1.56869293352956,
+          1.5743757698074483,
+          1.5844965666290418,
+          1.594461170144886,
+          1.5437144713753381
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.9237139973328764,
+      "ideal_pressure_error": 1.1102230246251565e-15,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5898967363899943,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 4,
+      "name": "ideal-dt0.002-from3.0-r4",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from3.0-r4",
+      "sha256": {
+        "energies.csv": "e1121c68a3c3cf1d65735def0f285100ca6d20af4b5c631a8d5c51646acc3a9f",
+        "input.json": "e16e800e08cae47ccca49001ae072e27896e0475954e44ccaebbd9e8beeb88e9",
+        "run.json": "41afc6e1a64818bcc30f7e79983d76130b48f604e77b9c0742b40af522b78f45",
+        "trajectory.dump": "2b1e736b1c68b1a5e6a58009aac8718fab03e3acaf73b8c7cc91cae8eb81fda7"
+      },
+      "early_mean": 1.5635740237036644,
+      "late_mean": 1.6168930699112396,
+      "late_variance": 0.015194140087506572,
+      "block_means": [
+        1.6186663829588896,
+        1.5981927400596712,
+        1.6344840098955224,
+        1.6362569479886164,
+        1.6152004305900678,
+        1.6056398277558566,
+        1.6327310012423117,
+        1.5939732187989804
+      ],
+      "late_first_half": 1.621900020225675,
+      "late_second_half": 1.6118861195968042,
+      "late_correlation": {
+        "g": 24.180087222401145,
+        "effective_samples": 165.4253751530839,
+        "constant": false,
+        "last_positive_lag": 64
+      },
+      "metrics": {
+        "mean_temperature": 1.6168930699112396,
+        "block_means": [
+          1.6186663829588896,
+          1.5981927400596712,
+          1.6344840098955224,
+          1.6362569479886164,
+          1.6152004305900678,
+          1.6056398277558566,
+          1.6327310012423117,
+          1.5939732187989804
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.961504177412525,
+      "ideal_pressure_error": 1.1102230246251565e-15,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6168930699112396,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "ideal",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 5,
+      "name": "ideal-dt0.002-from3.0-r5",
+      "status": "completed",
+      "result_directory": "raw/ideal-dt0.002-from3.0-r5",
+      "sha256": {
+        "energies.csv": "f5946675c696a2a3a9af34f1ffb3c5755062cd4988c421fb2e5586bf9f2e3b8d",
+        "input.json": "41a3353efa6f1f8141cca65b22b1c987e4773da37ad35d4940e0d109e8f23e9c",
+        "run.json": "a8cf6677f1caeb97e2bd467b78da13191fa3dfde4b69e4e250b6145a5dd40c82",
+        "trajectory.dump": "689814d6ed4796206d9e26aa08dc267a868f65e2b23c7129575277da8dee2f7d"
+      },
+      "early_mean": 1.6143140061279257,
+      "late_mean": 1.5856522068222076,
+      "late_variance": 0.014221984932373583,
+      "block_means": [
+        1.5518166662391562,
+        1.6118309927167447,
+        1.5773425142949449,
+        1.574042165167868,
+        1.583191750853084,
+        1.5870623196047604,
+        1.621590518991204,
+        1.5783407267098992
+      ],
+      "late_first_half": 1.5787580846046785,
+      "late_second_half": 1.592546329039737,
+      "late_correlation": {
+        "g": 20.942239551811944,
+        "effective_samples": 191.00153973999957,
+        "constant": false,
+        "last_positive_lag": 32
+      },
+      "metrics": {
+        "mean_temperature": 1.5856522068222076,
+        "block_means": [
+          1.5518166662391562,
+          1.6118309927167447,
+          1.5773425142949449,
+          1.574042165167868,
+          1.583191750853084,
+          1.5870623196047604,
+          1.621590518991204,
+          1.5783407267098992
+        ]
+      },
+      "canonical_temperature_variance": 0.015802469135802473,
+      "observed_to_canonical_variance": 0.8999849840017655,
+      "ideal_pressure_error": 1.1102230246251565e-15,
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5856522068222076,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 0,
+      "name": "lj-dt0.001-from0.2-r0",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from0.2-r0",
+      "sha256": {
+        "energies.csv": "935ab45e0eb9d2d4b804c874187e4f3b3c21f651b15758fba2e0815d6df01c69",
+        "input.json": "ce9fc8565a153d069e464e20b28078785aa5ac4945f1a48eb5e7351cdf85ee9c",
+        "run.json": "7bde0e0aacea64cb0c664bf4b3e61f28c41c8fb36ae1aff1a2a292ddc8fa79e0",
+        "trajectory.dump": "29ef68dbb9ae4b78d772dc8d4e1bfc827a1dac8aacdc71961fac64d930049d17"
+      },
+      "early_mean": 1.5781705939932602,
+      "late_mean": 1.5826564853664291,
+      "late_variance": 0.014997627390894951,
+      "block_means": [
+        1.6036033604097033,
+        1.5865800340807295,
+        1.5939850888758984,
+        1.5598566069829485,
+        1.6178686640597086,
+        1.590207115841865,
+        1.5234917589683463,
+        1.5856592537122334
+      ],
+      "late_first_half": 1.5860062725873199,
+      "late_second_half": 1.5793066981455384,
+      "late_correlation": {
+        "g": 26.855648031018184,
+        "effective_samples": 148.94446022602074,
+        "constant": false,
+        "last_positive_lag": 77
+      },
+      "metrics": {
+        "mean_temperature": 1.5826564853664291,
+        "block_means": [
+          1.6036033604097033,
+          1.5865800340807295,
+          1.5939850888758984,
+          1.5598566069829485,
+          1.6178686640597086,
+          1.590207115841865,
+          1.5234917589683463,
+          1.5856592537122334
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5826564853664291,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 1,
+      "name": "lj-dt0.001-from0.2-r1",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from0.2-r1",
+      "sha256": {
+        "energies.csv": "14db221375bc48d585c08fcc297b4048f9920685bf4a3232dbdab5480c251e94",
+        "input.json": "7e3c3607e4ad57106f3e458de9d6bbb1393bc9e5419f2f085ee4748d0c643af6",
+        "run.json": "cb1614a808a68a03d0c086fe9ba9a2efac9e7985a848df3a1d62df2621a17c06",
+        "trajectory.dump": "67ebaff1b5daf00088298ffa56c7554f3b0d56e313f09dd36dbb40a941cc6ca8"
+      },
+      "early_mean": 1.5742644891546715,
+      "late_mean": 1.5946485020665844,
+      "late_variance": 0.016426181976094405,
+      "block_means": [
+        1.549543237218481,
+        1.5971583091656758,
+        1.6263199395557872,
+        1.5458536754393508,
+        1.5856210385781742,
+        1.6091821630703194,
+        1.6149325134720907,
+        1.628577140032795
+      ],
+      "late_first_half": 1.579718790344824,
+      "late_second_half": 1.6095782137883448,
+      "late_correlation": {
+        "g": 27.305601682119985,
+        "effective_samples": 146.49008824512535,
+        "constant": false,
+        "last_positive_lag": 64
+      },
+      "metrics": {
+        "mean_temperature": 1.5946485020665844,
+        "block_means": [
+          1.549543237218481,
+          1.5971583091656758,
+          1.6263199395557872,
+          1.5458536754393508,
+          1.5856210385781742,
+          1.6091821630703194,
+          1.6149325134720907,
+          1.628577140032795
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5946485020665844,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 2,
+      "name": "lj-dt0.001-from0.2-r2",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from0.2-r2",
+      "sha256": {
+        "energies.csv": "bc99fd068c3df73bd517ac2673d2a398b61e9a3c9b51b8b8820071aafaa037f1",
+        "input.json": "93d7c713c4a6bb48d4c213ebd38af6b9d335b768bdffeaa3233c429a941e7c26",
+        "run.json": "6d6ef2b1fe71e5425c39ed979398f9255915612b8497a4b07242025059d27598",
+        "trajectory.dump": "d312e1205b0bea102a999a984ec5fd0b2497efcc7891028d6e761e4c587c97b6"
+      },
+      "early_mean": 1.6310140080903657,
+      "late_mean": 1.600300656385394,
+      "late_variance": 0.0149102532530465,
+      "block_means": [
+        1.558853229679905,
+        1.574580125064018,
+        1.5686285039596135,
+        1.6143052117135686,
+        1.6077085991450009,
+        1.6114945655381627,
+        1.6275786153968377,
+        1.6392564005860482
+      ],
+      "late_first_half": 1.5790917676042762,
+      "late_second_half": 1.6215095451665125,
+      "late_correlation": {
+        "g": 18.92420710579409,
+        "effective_samples": 211.3694897566042,
+        "constant": false,
+        "last_positive_lag": 34
+      },
+      "metrics": {
+        "mean_temperature": 1.600300656385394,
+        "block_means": [
+          1.558853229679905,
+          1.574580125064018,
+          1.5686285039596135,
+          1.6143052117135686,
+          1.6077085991450009,
+          1.6114945655381627,
+          1.6275786153968377,
+          1.6392564005860482
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.600300656385394,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 3,
+      "name": "lj-dt0.001-from0.2-r3",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from0.2-r3",
+      "sha256": {
+        "energies.csv": "3fdd88850bb44229b79caf62566c8634c6bf5872ab36e19f1d6209399a3cd51c",
+        "input.json": "e152f3b6535efe4016c60affe569b24e151ff29d57ffd0d2944e10258c57fca0",
+        "run.json": "bce00b9f38301173dd664bd14679e6c29256b3950f96993b2307dbf76562a81f",
+        "trajectory.dump": "101d4149c200453b8cf4b58e8f2f69b485c6127bd7925e0c6edf519c6fbced55"
+      },
+      "early_mean": 1.663461811121509,
+      "late_mean": 1.5932918348105878,
+      "late_variance": 0.015215930809837762,
+      "block_means": [
+        1.5934768661076266,
+        1.57351117492323,
+        1.6070842280212718,
+        1.5880574035062518,
+        1.5746900154826926,
+        1.630654207848636,
+        1.5849330376403372,
+        1.5939277449546538
+      ],
+      "late_first_half": 1.5905324181395954,
+      "late_second_half": 1.59605125148158,
+      "late_correlation": {
+        "g": 31.93457552195008,
+        "effective_samples": 125.25608794300769,
+        "constant": false,
+        "last_positive_lag": 118
+      },
+      "metrics": {
+        "mean_temperature": 1.5932918348105878,
+        "block_means": [
+          1.5934768661076266,
+          1.57351117492323,
+          1.6070842280212718,
+          1.5880574035062518,
+          1.5746900154826926,
+          1.630654207848636,
+          1.5849330376403372,
+          1.5939277449546538
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5932918348105878,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 4,
+      "name": "lj-dt0.001-from0.2-r4",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from0.2-r4",
+      "sha256": {
+        "energies.csv": "6b87a51ec34c76c01f4d2f04f1812565a0d282ca5325a128d07744ceacb981cb",
+        "input.json": "717f79fceb4efc908d414edc0490d24222c98e28a7f0f6c3bf8bdfc093dcec8f",
+        "run.json": "ece9d65f8a2d7801e0a8d59b8d38e1d5a1a47658032a1240c7fab485445737c0",
+        "trajectory.dump": "98858d5a1fdb62c382162d616930a7469f0993d829768f1ec06406226e630aef"
+      },
+      "early_mean": 1.6334467549723364,
+      "late_mean": 1.606194684587634,
+      "late_variance": 0.01646592471918746,
+      "block_means": [
+        1.5781767246958849,
+        1.5713925963743163,
+        1.6139902583673178,
+        1.6411943733504022,
+        1.6054449185459616,
+        1.603889857924822,
+        1.6379272547287014,
+        1.5975414927136657
+      ],
+      "late_first_half": 1.6011884881969805,
+      "late_second_half": 1.6112008809782878,
+      "late_correlation": {
+        "g": 22.038245530060227,
+        "effective_samples": 181.5026515855806,
+        "constant": false,
+        "last_positive_lag": 40
+      },
+      "metrics": {
+        "mean_temperature": 1.606194684587634,
+        "block_means": [
+          1.5781767246958849,
+          1.5713925963743163,
+          1.6139902583673178,
+          1.6411943733504022,
+          1.6054449185459616,
+          1.603889857924822,
+          1.6379272547287014,
+          1.5975414927136657
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.606194684587634,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 0.2,
+      "replica": 5,
+      "name": "lj-dt0.001-from0.2-r5",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from0.2-r5",
+      "sha256": {
+        "energies.csv": "74e31bf299ed00eee418209986aac7225b3523028cf22b7ddb74955533630474",
+        "input.json": "c83d7ff84c427a0e51815bd1391514f4fb396af7b7d65058ee721a1334a35062",
+        "run.json": "e80ae05baa0ffbdb26b50c77439d1b1375ca46ac4f73d59e87d1a7df4759bc79",
+        "trajectory.dump": "10a2e396d282cdc755e6b75a96cd008571f5ff31ee62dadd313eeca3b2286a9a"
+      },
+      "early_mean": 1.6024844314557045,
+      "late_mean": 1.6034120359692885,
+      "late_variance": 0.016341081772718848,
+      "block_means": [
+        1.6295293772020123,
+        1.5949008106452578,
+        1.5770609516094507,
+        1.6254771857551809,
+        1.5745553788742568,
+        1.6072426312283412,
+        1.6137506149040937,
+        1.6047793375357164
+      ],
+      "late_first_half": 1.6067420813029754,
+      "late_second_half": 1.6000819906356019,
+      "late_correlation": {
+        "g": 21.869197803641207,
+        "effective_samples": 182.90565735035798,
+        "constant": false,
+        "last_positive_lag": 48
+      },
+      "metrics": {
+        "mean_temperature": 1.6034120359692885,
+        "block_means": [
+          1.6295293772020123,
+          1.5949008106452578,
+          1.5770609516094507,
+          1.6254771857551809,
+          1.5745553788742568,
+          1.6072426312283412,
+          1.6137506149040937,
+          1.6047793375357164
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6034120359692885,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 0,
+      "name": "lj-dt0.001-from3.0-r0",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from3.0-r0",
+      "sha256": {
+        "energies.csv": "0afd747394755f7a15edb16ab0de9703e88eec3174855b6c89a7f7f00632d7de",
+        "input.json": "ebb520d54b0623cac3aa95ab7420ccf1cf68e70bccc6bb81c4d9abfc515abeba",
+        "run.json": "0d7d2d9b6f4fc973e1bc4372b37f3269a1c488bceb21ccd98806a9705104b2d6",
+        "trajectory.dump": "89e6480a0b31bfa12cebdbb0eb97f36e4bd1634850144f59e8e3d9ac91bb2702"
+      },
+      "early_mean": 1.5807510781301475,
+      "late_mean": 1.591092047698534,
+      "late_variance": 0.015518355890132379,
+      "block_means": [
+        1.6468974102685325,
+        1.6016166172828552,
+        1.5988246167745241,
+        1.5517026166143033,
+        1.5964152384060835,
+        1.5604391681468075,
+        1.5529518821651296,
+        1.6198888319300349
+      ],
+      "late_first_half": 1.599760315235054,
+      "late_second_half": 1.5824237801620138,
+      "late_correlation": {
+        "g": 33.52245487509974,
+        "effective_samples": 119.32300348836247,
+        "constant": false,
+        "last_positive_lag": 130
+      },
+      "metrics": {
+        "mean_temperature": 1.591092047698534,
+        "block_means": [
+          1.6468974102685325,
+          1.6016166172828552,
+          1.5988246167745241,
+          1.5517026166143033,
+          1.5964152384060835,
+          1.5604391681468075,
+          1.5529518821651296,
+          1.6198888319300349
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.591092047698534,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 1,
+      "name": "lj-dt0.001-from3.0-r1",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from3.0-r1",
+      "sha256": {
+        "energies.csv": "c001cb2b1985f1745e5ce21cef7c718bc0ea888479d4f8dfe8193cdf89909469",
+        "input.json": "4b41ff45953bdd3acfd6c8a7f583c92aab6a1c8aa711a4de702f14c31109de63",
+        "run.json": "03bcb20d2ae66e3ee992a2fc81722483f83f665977f97b85ff70117f87ef6ac2",
+        "trajectory.dump": "cc6e8f0dd925d538c63763f59746c3ba5dab6fa52d8e29da615a840dad37b968"
+      },
+      "early_mean": 1.6076341551391888,
+      "late_mean": 1.5859042514612367,
+      "late_variance": 0.014801747138889253,
+      "block_means": [
+        1.5801207918537914,
+        1.5682684779434632,
+        1.599263901889972,
+        1.5563812072454308,
+        1.5775668122737385,
+        1.572046263467173,
+        1.5929191299931271,
+        1.6406674270231976
+      ],
+      "late_first_half": 1.5760085947331646,
+      "late_second_half": 1.595799908189309,
+      "late_correlation": {
+        "g": 19.998741365220816,
+        "effective_samples": 200.01258713992243,
+        "constant": false,
+        "last_positive_lag": 45
+      },
+      "metrics": {
+        "mean_temperature": 1.5859042514612367,
+        "block_means": [
+          1.5801207918537914,
+          1.5682684779434632,
+          1.599263901889972,
+          1.5563812072454308,
+          1.5775668122737385,
+          1.572046263467173,
+          1.5929191299931271,
+          1.6406674270231976
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5859042514612367,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 2,
+      "name": "lj-dt0.001-from3.0-r2",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from3.0-r2",
+      "sha256": {
+        "energies.csv": "b2b18a0259a0c0970e24432e0610a30b171c9159e7ec268893ec4355ed55ea3d",
+        "input.json": "08b626841a4fe1b70a66eb89a5eb29f06c81c251e6e6f52ae5fe118df418e5fa",
+        "run.json": "a6bee2ff4a10ab9bc9a81c09065bd537d78f568b3eab6e330e854addf238de47",
+        "trajectory.dump": "9d79f5ba730b188fcb7964cc4436bffbabea1580e6ce06a81a4f0f09ae5e0f08"
+      },
+      "early_mean": 1.6115410561883818,
+      "late_mean": 1.5895915042474422,
+      "late_variance": 0.015351247968413268,
+      "block_means": [
+        1.5833947002279596,
+        1.5795328958106778,
+        1.5633419429341429,
+        1.6339605785957407,
+        1.5745344829558348,
+        1.5376910894280613,
+        1.6215333167465473,
+        1.6227430272805723
+      ],
+      "late_first_half": 1.5900575293921302,
+      "late_second_half": 1.589125479102754,
+      "late_correlation": {
+        "g": 22.52709922482221,
+        "effective_samples": 177.56391802067756,
+        "constant": false,
+        "last_positive_lag": 86
+      },
+      "metrics": {
+        "mean_temperature": 1.5895915042474422,
+        "block_means": [
+          1.5833947002279596,
+          1.5795328958106778,
+          1.5633419429341429,
+          1.6339605785957407,
+          1.5745344829558348,
+          1.5376910894280613,
+          1.6215333167465473,
+          1.6227430272805723
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5895915042474422,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 3,
+      "name": "lj-dt0.001-from3.0-r3",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from3.0-r3",
+      "sha256": {
+        "energies.csv": "4863dca497284e5dbcab7a8333e1ff588aaca3ad0fb2c6d77888cceae5d6c414",
+        "input.json": "14c3d5390982187997e52a9f41b70d09a18d8ebaaef3152f457788ae3bf23c27",
+        "run.json": "4188d94f087bf67a7eba78ac516987e5104996ec6519f5c72b3f1089b27a1cbf",
+        "trajectory.dump": "bfe86afdb49638a91a093e5a1cd31b4c37777bd7d39d54561fa3f22a799e03db"
+      },
+      "early_mean": 1.6613333182204681,
+      "late_mean": 1.5917487484368331,
+      "late_variance": 0.016420328380256023,
+      "block_means": [
+        1.5613022307246016,
+        1.6064276975812932,
+        1.5939840809414987,
+        1.5817390919108818,
+        1.5951171586567239,
+        1.5834106711278295,
+        1.6133129374917317,
+        1.5986961190601028
+      ],
+      "late_first_half": 1.585863275289569,
+      "late_second_half": 1.5976342215840973,
+      "late_correlation": {
+        "g": 26.828000067942376,
+        "effective_samples": 149.09795698039102,
+        "constant": false,
+        "last_positive_lag": 60
+      },
+      "metrics": {
+        "mean_temperature": 1.5917487484368331,
+        "block_means": [
+          1.5613022307246016,
+          1.6064276975812932,
+          1.5939840809414987,
+          1.5817390919108818,
+          1.5951171586567239,
+          1.5834106711278295,
+          1.6133129374917317,
+          1.5986961190601028
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5917487484368331,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 4,
+      "name": "lj-dt0.001-from3.0-r4",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from3.0-r4",
+      "sha256": {
+        "energies.csv": "9c25c67e2a62a439a707cca9150d7b09252bc5915bfd690598e850f76dfc8f38",
+        "input.json": "07dc41b0d2df9474a9afa2ee711219a91ff2e8216ca8b1cf4e888007359bfadf",
+        "run.json": "d27013230d2c8d22b307175d01b3b84ba7655929965956833d54fd4c6dc0a7df",
+        "trajectory.dump": "3d74a60846c79d5d9145d2bb450d0502d293a253f756ff5747be0a7f5e6e3798"
+      },
+      "early_mean": 1.6515369346962536,
+      "late_mean": 1.620779818095874,
+      "late_variance": 0.015833793803175837,
+      "block_means": [
+        1.5947377204232152,
+        1.6234046412020975,
+        1.589959970505617,
+        1.651561390550929,
+        1.6127744406152709,
+        1.6430981617845208,
+        1.6387791374076934,
+        1.6119230822776467
+      ],
+      "late_first_half": 1.6149159306704648,
+      "late_second_half": 1.6266437055212828,
+      "late_correlation": {
+        "g": 22.269565994391364,
+        "effective_samples": 179.61733071077398,
+        "constant": false,
+        "last_positive_lag": 59
+      },
+      "metrics": {
+        "mean_temperature": 1.620779818095874,
+        "block_means": [
+          1.5947377204232152,
+          1.6234046412020975,
+          1.589959970505617,
+          1.651561390550929,
+          1.6127744406152709,
+          1.6430981617845208,
+          1.6387791374076934,
+          1.6119230822776467
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.620779818095874,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.001,
+      "initial_temperature": 3.0,
+      "replica": 5,
+      "name": "lj-dt0.001-from3.0-r5",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.001-from3.0-r5",
+      "sha256": {
+        "energies.csv": "6244cad227d1130c3702fce14b5855a1a2f53694c96a5506be914bddb7f953f7",
+        "input.json": "5dfbeb27fb3c45cadc43c2fbd869f195de083a47128bea1b9012ccdfc1c92893",
+        "run.json": "5d9c7b90a88640eb14cc907e3e3e9a83f9325c1e97ef1f3af15defb7b0f9f1a4",
+        "trajectory.dump": "9c3eb21fd1e064985a2ea17f84b5114d5c6c16e17d52b1fe92288b498548b430"
+      },
+      "early_mean": 1.6399608463920594,
+      "late_mean": 1.602159214973292,
+      "late_variance": 0.014629571258515058,
+      "block_means": [
+        1.6104864418876086,
+        1.613465123180245,
+        1.6127824745374402,
+        1.5795256609258423,
+        1.6015040733470918,
+        1.5673516126789055,
+        1.6218070576617845,
+        1.610351275567417
+      ],
+      "late_first_half": 1.604064925132784,
+      "late_second_half": 1.6002535048137998,
+      "late_correlation": {
+        "g": 21.352132796455702,
+        "effective_samples": 187.33491581993022,
+        "constant": false,
+        "last_positive_lag": 52
+      },
+      "metrics": {
+        "mean_temperature": 1.602159214973292,
+        "block_means": [
+          1.6104864418876086,
+          1.613465123180245,
+          1.6127824745374402,
+          1.5795256609258423,
+          1.6015040733470918,
+          1.5673516126789055,
+          1.6218070576617845,
+          1.610351275567417
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.602159214973292,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 20000,
+        "end_step": 100000,
+        "block_steps": 10000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 0,
+      "name": "lj-dt0.002-from0.2-r0",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from0.2-r0",
+      "sha256": {
+        "energies.csv": "02fde7c8ff9612a5237ca6f5317adfbbda4954ea70531090f2e22fa9dacb0e11",
+        "input.json": "2622e2b52a26a2a1b537781747d0e14889b67e5611d2ce7019819b1e0e730737",
+        "run.json": "343113508cb3d35afb35567f0de3f7b546ef20712089b3829c86d5e537540166",
+        "trajectory.dump": "f55c4fa02bf955338a4606aa0c89e9367e7bae1f4aa2777a6579e58516fc4e33"
+      },
+      "early_mean": 1.5908994227454598,
+      "late_mean": 1.5984454741806657,
+      "late_variance": 0.016562259226179925,
+      "block_means": [
+        1.5680512634746988,
+        1.622334136178123,
+        1.6125658839063735,
+        1.625598177243302,
+        1.5865762799547252,
+        1.5900511392031276,
+        1.600452037355791,
+        1.5819348761291854
+      ],
+      "late_first_half": 1.6071373652006242,
+      "late_second_half": 1.5897535831607075,
+      "late_correlation": {
+        "g": 27.766134975991623,
+        "effective_samples": 144.06038159285245,
+        "constant": false,
+        "last_positive_lag": 74
+      },
+      "metrics": {
+        "mean_temperature": 1.5984454741806657,
+        "block_means": [
+          1.5680512634746988,
+          1.622334136178123,
+          1.6125658839063735,
+          1.625598177243302,
+          1.5865762799547252,
+          1.5900511392031276,
+          1.600452037355791,
+          1.5819348761291854
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5984454741806657,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 1,
+      "name": "lj-dt0.002-from0.2-r1",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from0.2-r1",
+      "sha256": {
+        "energies.csv": "3cb82f28e8d96557c71c78a94365ef05242a2920f3baf6f9c1c984a433694d75",
+        "input.json": "950b7ff4a28909594239d6e30224b8596976a97c736619c4485e1945ee3fa0c5",
+        "run.json": "bec8d30f2f1c4036b0c63b8a60455e7a0c39128cb1a765f5063e68e2ff016dd0",
+        "trajectory.dump": "f4264de83aa1a79cbedd078db8ae7ade67bc28612e7cb593ae93265ff0bc53c9"
+      },
+      "early_mean": 1.6401779046183937,
+      "late_mean": 1.5797727961488155,
+      "late_variance": 0.015541404808499994,
+      "block_means": [
+        1.5296578583290075,
+        1.5592866631916498,
+        1.5550361194419848,
+        1.6281539210769898,
+        1.5782064122266815,
+        1.5917089132572446,
+        1.5845707503172821,
+        1.6115617313496848
+      ],
+      "late_first_half": 1.5680336405099078,
+      "late_second_half": 1.5915119517877234,
+      "late_correlation": {
+        "g": 22.880281799232556,
+        "effective_samples": 174.82302163490692,
+        "constant": false,
+        "last_positive_lag": 55
+      },
+      "metrics": {
+        "mean_temperature": 1.5797727961488155,
+        "block_means": [
+          1.5296578583290075,
+          1.5592866631916498,
+          1.5550361194419848,
+          1.6281539210769898,
+          1.5782064122266815,
+          1.5917089132572446,
+          1.5845707503172821,
+          1.6115617313496848
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5797727961488155,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 2,
+      "name": "lj-dt0.002-from0.2-r2",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from0.2-r2",
+      "sha256": {
+        "energies.csv": "8055e0d4cdffb55f4ae8d506e46552ed152f0bcef2edd4e5d47ec962a93bbf62",
+        "input.json": "56fc162c951899fa4d6ccd0bea61d4146d2b0cd258d458308f919d4b1f88ab57",
+        "run.json": "ae8744dc3dbeb756ba53dedfb495100822533c93e8bdcab0107efb5e48b293e4",
+        "trajectory.dump": "4819689b4ff9c6251b1044e4446081f2a81972062da6ee421f494849b9f8e4fb"
+      },
+      "early_mean": 1.5810879951051193,
+      "late_mean": 1.5968529546268107,
+      "late_variance": 0.01425176171641428,
+      "block_means": [
+        1.5831978926231904,
+        1.5908298783170234,
+        1.5891785136615757,
+        1.5755243265600345,
+        1.6242762690778916,
+        1.6060656200729597,
+        1.6057288037259165,
+        1.600022332975894
+      ],
+      "late_first_half": 1.5846826527904558,
+      "late_second_half": 1.6090232564631657,
+      "late_correlation": {
+        "g": 28.035278757664983,
+        "effective_samples": 142.67737569423596,
+        "constant": false,
+        "last_positive_lag": 129
+      },
+      "metrics": {
+        "mean_temperature": 1.5968529546268107,
+        "block_means": [
+          1.5831978926231904,
+          1.5908298783170234,
+          1.5891785136615757,
+          1.5755243265600345,
+          1.6242762690778916,
+          1.6060656200729597,
+          1.6057288037259165,
+          1.600022332975894
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5968529546268107,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 3,
+      "name": "lj-dt0.002-from0.2-r3",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from0.2-r3",
+      "sha256": {
+        "energies.csv": "941d246f9c281083501582a2b26efa195dd1fad3fdb996bad34739acb0d9a5bb",
+        "input.json": "7016d081507bf74418116090ca78a4e6f2b903e2ff7a0da403cd16cfa8ef3a47",
+        "run.json": "497643f096e39e7205233ca602e2c0756b081b8621b00689609baa229ec81dba",
+        "trajectory.dump": "fe12657714a724f196e61b2c093b4332860966da51afd7bb7d7bd672a8294274"
+      },
+      "early_mean": 1.5738575500203127,
+      "late_mean": 1.586681416408149,
+      "late_variance": 0.016900923641784433,
+      "block_means": [
+        1.6176620004492956,
+        1.588471453992373,
+        1.5624482102759085,
+        1.6052315536878996,
+        1.5678493162204339,
+        1.5654760429505714,
+        1.5832378681844121,
+        1.6030748855042989
+      ],
+      "late_first_half": 1.5934533046013692,
+      "late_second_half": 1.579909528214929,
+      "late_correlation": {
+        "g": 24.3430278709352,
+        "effective_samples": 164.31809638503816,
+        "constant": false,
+        "last_positive_lag": 43
+      },
+      "metrics": {
+        "mean_temperature": 1.586681416408149,
+        "block_means": [
+          1.6176620004492956,
+          1.588471453992373,
+          1.5624482102759085,
+          1.6052315536878996,
+          1.5678493162204339,
+          1.5654760429505714,
+          1.5832378681844121,
+          1.6030748855042989
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.586681416408149,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 4,
+      "name": "lj-dt0.002-from0.2-r4",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from0.2-r4",
+      "sha256": {
+        "energies.csv": "ebad254a8db59689f3b8f2bf452b8d9adf2020feeec4132525a1450f4c242e39",
+        "input.json": "c035207f786cb8509d1056b23dc99c52d78acfcde7cbe2416b24c93d7ecdb31f",
+        "run.json": "498b7c2be59273de96a58388aca9e502ea7aa064f97af97698c7a47e19e9d396",
+        "trajectory.dump": "358d01b562652e921369b8f88b75f455910987f87ce58237e9d3894cecd9abc1"
+      },
+      "early_mean": 1.6138507915707407,
+      "late_mean": 1.6099404512760134,
+      "late_variance": 0.015427796020757391,
+      "block_means": [
+        1.6242478345641869,
+        1.581436484527473,
+        1.6289013300061301,
+        1.6176001524642039,
+        1.619772164258031,
+        1.6058310375962224,
+        1.6043845617282113,
+        1.5973500450636484
+      ],
+      "late_first_half": 1.6130464503904987,
+      "late_second_half": 1.6068344521615283,
+      "late_correlation": {
+        "g": 25.60221571959264,
+        "effective_samples": 156.23647749123975,
+        "constant": false,
+        "last_positive_lag": 53
+      },
+      "metrics": {
+        "mean_temperature": 1.6099404512760134,
+        "block_means": [
+          1.6242478345641869,
+          1.581436484527473,
+          1.6289013300061301,
+          1.6176001524642039,
+          1.619772164258031,
+          1.6058310375962224,
+          1.6043845617282113,
+          1.5973500450636484
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6099404512760134,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "replica": 5,
+      "name": "lj-dt0.002-from0.2-r5",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from0.2-r5",
+      "sha256": {
+        "energies.csv": "4312bb8f66981c0d9a40b8a4f68ef2f2fd3ec7b097e8b89b0f93a4f203aadbc9",
+        "input.json": "e136540dd7f11061624401ff784e52d1537742e6159d4d5c49e7752a15fc0da3",
+        "run.json": "c5d9f05757875bc613bfd76e5adc63429bc25fbfd300169bacc0146dcbf5a6d6",
+        "trajectory.dump": "efead8b232719f3db5569c269eb7735109370d9d3b5aba67b96073c37c4e260a"
+      },
+      "early_mean": 1.6266392224815884,
+      "late_mean": 1.6093699262195247,
+      "late_variance": 0.016603990091172957,
+      "block_means": [
+        1.6150259474411244,
+        1.6087411684295323,
+        1.5789309189355358,
+        1.6119781102829889,
+        1.6582026950155908,
+        1.6204877703173453,
+        1.5809423239132794,
+        1.6006504754208006
+      ],
+      "late_first_half": 1.6036690362722952,
+      "late_second_half": 1.615070816166754,
+      "late_correlation": {
+        "g": 19.49591400302088,
+        "effective_samples": 205.1711963532565,
+        "constant": false,
+        "last_positive_lag": 33
+      },
+      "metrics": {
+        "mean_temperature": 1.6093699262195247,
+        "block_means": [
+          1.6150259474411244,
+          1.6087411684295323,
+          1.5789309189355358,
+          1.6119781102829889,
+          1.6582026950155908,
+          1.6204877703173453,
+          1.5809423239132794,
+          1.6006504754208006
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6093699262195247,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 0,
+      "name": "lj-dt0.002-from3.0-r0",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from3.0-r0",
+      "sha256": {
+        "energies.csv": "8114bd1833d5136f27c42e094625f37e0287bc8f7dcc222d204167a8450e5c51",
+        "input.json": "248664291b3d08f69ad368ad8aba6992fc14306293b2a68909b18e45f1b1e161",
+        "run.json": "032723bc4603f322a23fbc30e7dbd4ca1a86fc2ca93eb1a01066544bcb7ad3c6",
+        "trajectory.dump": "a4675ae3674eaa7cf577dff5d95d6ab584a284ff93880fe02e044242252c931f"
+      },
+      "early_mean": 1.5814273176846103,
+      "late_mean": 1.5999385356623648,
+      "late_variance": 0.018670040559280766,
+      "block_means": [
+        1.5942896551844281,
+        1.6069852299858225,
+        1.6155483648882587,
+        1.590372787635861,
+        1.6488825030973304,
+        1.575147726786226,
+        1.5874276388427633,
+        1.5808543788782294
+      ],
+      "late_first_half": 1.6017990094235925,
+      "late_second_half": 1.5980780619011372,
+      "late_correlation": {
+        "g": 39.73224854417799,
+        "effective_samples": 100.67388951200256,
+        "constant": false,
+        "last_positive_lag": 87
+      },
+      "metrics": {
+        "mean_temperature": 1.5999385356623648,
+        "block_means": [
+          1.5942896551844281,
+          1.6069852299858225,
+          1.6155483648882587,
+          1.590372787635861,
+          1.6488825030973304,
+          1.575147726786226,
+          1.5874276388427633,
+          1.5808543788782294
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5999385356623648,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 1,
+      "name": "lj-dt0.002-from3.0-r1",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from3.0-r1",
+      "sha256": {
+        "energies.csv": "f5134f2bd06eebebbc3a6cb967ecea7d3adfb45e44d6e72270a5a3c6213f124e",
+        "input.json": "bf4222020b7266d2b1fb0dd4135e76f7fdac95e5d57e4c3e106268c004f73ff0",
+        "run.json": "205bdd6204fc915f811aa3fd19ebc4588358f29d6a041e02651aee3ff4f24667",
+        "trajectory.dump": "ffa5f1ae420e31e34ee2b31b5b520fcce136941bb977ab68121b51d84848db8f"
+      },
+      "early_mean": 1.588231656380418,
+      "late_mean": 1.5730199216783514,
+      "late_variance": 0.016153141615126165,
+      "block_means": [
+        1.542861446334753,
+        1.5624217016392554,
+        1.568350679922827,
+        1.5923648517869347,
+        1.559180876882288,
+        1.5711020866339636,
+        1.5886629634229033,
+        1.5992147668038856
+      ],
+      "late_first_half": 1.5664996699209428,
+      "late_second_half": 1.5795401734357601,
+      "late_correlation": {
+        "g": 27.22616139577807,
+        "effective_samples": 146.91751590880804,
+        "constant": false,
+        "last_positive_lag": 53
+      },
+      "metrics": {
+        "mean_temperature": 1.5730199216783514,
+        "block_means": [
+          1.542861446334753,
+          1.5624217016392554,
+          1.568350679922827,
+          1.5923648517869347,
+          1.559180876882288,
+          1.5711020866339636,
+          1.5886629634229033,
+          1.5992147668038856
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5730199216783514,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 2,
+      "name": "lj-dt0.002-from3.0-r2",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from3.0-r2",
+      "sha256": {
+        "energies.csv": "1b2e22c9a00cc9414c253bcdb88a4864150caa0857cf3335bbb2d5fa409ceb23",
+        "input.json": "d38a9b0dd2c895f94874a4c2641fca755929a9a0efab1767580765a49a04c5e6",
+        "run.json": "0d8c1bd96c29807f44bb1faa3f6e1d7ce3b2bb7d3268c3222563096f1f9b0b78",
+        "trajectory.dump": "0b7ed1817a584e207f8cb89c6d25e1924c16040655f5a486b37e4d7cac79c8c1"
+      },
+      "early_mean": 1.6068766989414174,
+      "late_mean": 1.5899819075907116,
+      "late_variance": 0.0147628833931032,
+      "block_means": [
+        1.5805134399278995,
+        1.6038964384834908,
+        1.5771160252553091,
+        1.5833201560605967,
+        1.6111368262559786,
+        1.578042614926934,
+        1.6182345407162098,
+        1.5675952190992735
+      ],
+      "late_first_half": 1.586211514931824,
+      "late_second_half": 1.593752300249599,
+      "late_correlation": {
+        "g": 27.223579657740142,
+        "effective_samples": 146.93144877671256,
+        "constant": false,
+        "last_positive_lag": 102
+      },
+      "metrics": {
+        "mean_temperature": 1.5899819075907116,
+        "block_means": [
+          1.5805134399278995,
+          1.6038964384834908,
+          1.5771160252553091,
+          1.5833201560605967,
+          1.6111368262559786,
+          1.578042614926934,
+          1.6182345407162098,
+          1.5675952190992735
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.5899819075907116,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 3,
+      "name": "lj-dt0.002-from3.0-r3",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from3.0-r3",
+      "sha256": {
+        "energies.csv": "d3c17ca9370f3ede9b0b4051061969bf2c2ba952ca4ce3506e7ff380ac389bd2",
+        "input.json": "6af5df7733cb0d9f4d4d4ad7c3deb22c8397500b8616d1518edd25a735fe7396",
+        "run.json": "d013ec14906da231f6bbe18a34403c9a1057e0232b631989180e7027b3bee1f7",
+        "trajectory.dump": "a3c882689c342c7beea17fd6c56aa96a94bf6c49494e6d8b9abf6ca124c6384a"
+      },
+      "early_mean": 1.5981068172826824,
+      "late_mean": 1.597355088304022,
+      "late_variance": 0.013443165079904257,
+      "block_means": [
+        1.5961198327421453,
+        1.6275205322355981,
+        1.5639350255664977,
+        1.626910282643289,
+        1.6062361820008586,
+        1.550199152336482,
+        1.6056545983450974,
+        1.6022651005622082
+      ],
+      "late_first_half": 1.6036214182968824,
+      "late_second_half": 1.5910887583111615,
+      "late_correlation": {
+        "g": 19.008585977775663,
+        "effective_samples": 210.431223273351,
+        "constant": false,
+        "last_positive_lag": 46
+      },
+      "metrics": {
+        "mean_temperature": 1.597355088304022,
+        "block_means": [
+          1.5961198327421453,
+          1.6275205322355981,
+          1.5639350255664977,
+          1.626910282643289,
+          1.6062361820008586,
+          1.550199152336482,
+          1.6056545983450974,
+          1.6022651005622082
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.597355088304022,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 4,
+      "name": "lj-dt0.002-from3.0-r4",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from3.0-r4",
+      "sha256": {
+        "energies.csv": "bb3bb61f55ac9a9e6710857532f1e601a4e0e2fb75ee5d6d827e7543d27e8f0f",
+        "input.json": "7eaba2e331f51985efa096d8e310c78447f53ff05b5d873c79ef405563bff41a",
+        "run.json": "52a2d339ad296bad465523f80745048bd3194ec52f04044eb26e5cef9a4448b8",
+        "trajectory.dump": "99684ab6697410aaf23c8a6bdbbd977d1b5c91c37162a35633591aa02f6b5016"
+      },
+      "early_mean": 1.6168798081111837,
+      "late_mean": 1.6016739626485563,
+      "late_variance": 0.015147017598714344,
+      "block_means": [
+        1.6371887851943443,
+        1.6424729312405697,
+        1.6023663776196229,
+        1.5859295027596787,
+        1.5648689950350587,
+        1.6264821565023424,
+        1.5961568955306484,
+        1.5579260573061866
+      ],
+      "late_first_half": 1.6169893992035538,
+      "late_second_half": 1.586358526093559,
+      "late_correlation": {
+        "g": 21.878858393384586,
+        "effective_samples": 182.8248955260601,
+        "constant": false,
+        "last_positive_lag": 48
+      },
+      "metrics": {
+        "mean_temperature": 1.6016739626485563,
+        "block_means": [
+          1.6371887851943443,
+          1.6424729312405697,
+          1.6023663776196229,
+          1.5859295027596787,
+          1.5648689950350587,
+          1.6264821565023424,
+          1.5961568955306484,
+          1.5579260573061866
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6016739626485563,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    },
+    {
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 3.0,
+      "replica": 5,
+      "name": "lj-dt0.002-from3.0-r5",
+      "status": "completed",
+      "result_directory": "raw/lj-dt0.002-from3.0-r5",
+      "sha256": {
+        "energies.csv": "d47fa6ab316005d3caaaa677b990637b82ca799eb530ca3a96d2bef3b55a6a98",
+        "input.json": "97d2029ebc39dc78d42078d169698ae5bea78bd188c8c2368de91100dd7adfd0",
+        "run.json": "5c4b324f6492e6d6753ef25b4b7d0afd382af595d27b09c46ec4e33fc52eb5c0",
+        "trajectory.dump": "cd30ae8e47d3cfa9be1119e91f78a69a8143ca2cdb13637fed4243d08907e2b3"
+      },
+      "early_mean": 1.617215342442332,
+      "late_mean": 1.6162991909397526,
+      "late_variance": 0.016228517593765583,
+      "block_means": [
+        1.5946395050517852,
+        1.6272402105164256,
+        1.6493405628968805,
+        1.6197164312165213,
+        1.5931906298208136,
+        1.61179240283686,
+        1.6459694823842037,
+        1.5885043027945298
+      ],
+      "late_first_half": 1.6227341774204034,
+      "late_second_half": 1.609864204459102,
+      "late_correlation": {
+        "g": 19.487369281547963,
+        "effective_samples": 205.2611587643842,
+        "constant": false,
+        "last_positive_lag": 33
+      },
+      "metrics": {
+        "mean_temperature": 1.6162991909397526,
+        "block_means": [
+          1.5946395050517852,
+          1.6272402105164256,
+          1.6493405628968805,
+          1.6197164312165213,
+          1.5931906298208136,
+          1.61179240283686,
+          1.6459694823842037,
+          1.5885043027945298
+        ]
+      },
+      "family": "temperature",
+      "target": 1.6,
+      "primary_metric": {
+        "label": "Late mean temperature",
+        "value": 1.6162991909397526,
+        "unit": "reduced"
+      },
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      }
+    }
+  ],
+  "failed": 0,
+  "count": 48,
+  "protocol_sha256": "49477cc962ed6867f85548074e292d1bcb88112e531463dd7c9e7a79c9bf4f7a",
+  "limitations": "Six independent replicas per condition. Late window [20,100), eight correlated time blocks. Student intervals across replicas are descriptive; block variation does not prove equilibration."
+}
