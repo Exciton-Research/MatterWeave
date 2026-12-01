@@ -1,0 +1,939 @@
+{
+  "kind": "npt",
+  "planned": 16,
+  "failed": 0,
+  "cases": [
+    {
+      "side": 3,
+      "particles": 108,
+      "target": 300,
+      "replica": 2,
+      "seed": 8310303,
+      "name": "cu-108-T300-r2",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 3,
+          "particles": 108,
+          "target": 300,
+          "replica": 2,
+          "seed": 8310303,
+          "name": "cu-108-T300-r2"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          2.3092638912203256e-14,
+          6.81010803305071e-13,
+          2.0056178939853453e-13,
+          1.7763568394002505e-15,
+          8.128608897095546e-12,
+          8.615330671091215e-14,
+          2.1744758771369277e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6327512752162163,
+      "native_seconds": 294.04279454797506,
+      "source_seconds": 0.8496346630854532,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "3a8c7382eb02c4f39a781760f2ec4474d8b0e3547a88eb39d7570d0fa3921d33",
+        "checkpoint.npz": "115f01650082f62b1f5218b18bc9efbc5d2c36da0d42567c102fbb5bf4e6a2b1",
+        "energies.csv.gz": "916988be55e0538e1e37748479ffa73bd78d54fb09006f028efc1d5b9acbdd5f",
+        "initial.json": "1e4d5a9773b659fbf6461fff739208702b35dfa25bf67a05dc72c8e671502c60",
+        "lammps/energies.csv.gz": "cb9a6c52a13d6546f94be5947daaeacf5c9e774744ba84c304a2d0f2e574edf6",
+        "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+        "lammps/screen.txt": "b03d87f61feaec2e88c2fb15b3156c10a7e1dd9ba4884180c235f763d57aa33c",
+        "lammps/system.data": "9e59e25f43e2a1093cdf3a7094a7b50bdb09321a94c794a333d84b31137378b1",
+        "run.json": "30d2f3f45c1ac1894ad5741c0fe284a6b871285d955cf1644650b6175364906e",
+        "source-control/comparison.json": "0b284ebfc932d42811b4710441014d48823a282891189c0c3aecb57931ecbaeb",
+        "source-control/dump": "3eadb947038496cacc44eba142c570a743ff244df9008396c9eb1a3006b225a7",
+        "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+        "source-control/screen.txt": "6c199c2b996e0b3d27064698ba2482a340624539ee581a41e53bb2022920b1c7",
+        "source-control/system.data": "9e59e25f43e2a1093cdf3a7094a7b50bdb09321a94c794a333d84b31137378b1"
+      }
+    },
+    {
+      "side": 3,
+      "particles": 108,
+      "target": 600,
+      "replica": 1,
+      "seed": 8320302,
+      "name": "cu-108-T600-r1",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 3,
+          "particles": 108,
+          "target": 600,
+          "replica": 1,
+          "seed": 8320302,
+          "name": "cu-108-T600-r1"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          3.375077994860476e-14,
+          7.084333120133124e-13,
+          1.9872992140790302e-13,
+          7.105427357601002e-15,
+          8.128608897095546e-12,
+          8.615330671091215e-14,
+          2.177077962350893e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6499306445443374,
+      "native_seconds": 311.6192012630636,
+      "source_seconds": 0.7178354649804533,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "c2aad573d45e6529a7b4979ed89cd5134150aa8963b5c0821a09367c6bddd095",
+        "checkpoint.npz": "e0d71016fb96ad17fa8f02cdd41e4a25a262e4634cdbc19beef42601e8298773",
+        "energies.csv.gz": "80b37c0598d4b965eb09344bb58c978aeb1c90bfaba26fcdfc8d40887c7fac59",
+        "initial.json": "44abd12566f5d286047d79c38c3fb3bbf9c16dc77d99dcd9b6ba227ee4a50e0e",
+        "lammps/energies.csv.gz": "769ff4b4d673d8ee25ee83780e419ac2163014d3d5463f4ff0fb4c531d9bc6dc",
+        "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+        "lammps/screen.txt": "0b340fc6976dd7e4f5e63adfc76cc64cb2166dd9ddf9ff57bf46602844453a3a",
+        "lammps/system.data": "415c89576a5693138d09ca2604afab3ae630d7f97d289f6ac1fc90e0ab6de885",
+        "run.json": "a62ae72dfa230371cb0dee863a7125c11cc1bfe5564508cd7e6b4fa572d7c7af",
+        "source-control/comparison.json": "f1ea0937ae9dbff7773011e8b2cf0dc1057e05d75705b4a4bbe53cea86f44105",
+        "source-control/dump": "89753e474856e111f85dede561cc0a1bff94a80aed0e965cd3d0224158a24058",
+        "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+        "source-control/screen.txt": "75a0fe42ba7da42176837f86f2180d0e52f0c1e7d33e45b360bf527bb3368c48",
+        "source-control/system.data": "415c89576a5693138d09ca2604afab3ae630d7f97d289f6ac1fc90e0ab6de885"
+      }
+    },
+    {
+      "side": 3,
+      "particles": 108,
+      "target": 300,
+      "replica": 1,
+      "seed": 8310302,
+      "name": "cu-108-T300-r1",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 3,
+          "particles": 108,
+          "target": 300,
+          "replica": 1,
+          "seed": 8310302,
+          "name": "cu-108-T300-r1"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          2.987193825632062e-14,
+          6.835365606860933e-13,
+          1.888211809131235e-13,
+          1.7763568394002505e-15,
+          8.128608897095546e-12,
+          9.14823772291129e-14,
+          2.1768611219163958e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6324862759553467,
+      "native_seconds": 325.74904942594003,
+      "source_seconds": 0.9157182089984417,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "38418d5faabb8e9a7bbbb31ab902285ed9c6742dd221b0b20cafa6f5630b2f2d",
+        "checkpoint.npz": "f34446ab7ea5815bfc11873d51e230f95da4c9690ed809159eaf5c792632d584",
+        "energies.csv.gz": "36fb82e44b7c76d526f25ca5f4af95febdcb85f61602c0f3f719e3cff77af72e",
+        "initial.json": "6a62ab6a021cc60963fea7d87a0b1376135b535e3e9c756da4bdb9e1210640b0",
+        "lammps/energies.csv.gz": "750a79dfcf7bd80956c1de6118d1d603805d421398fe908a0294114157d19a53",
+        "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+        "lammps/screen.txt": "e7d880d2901acecbd6aca077733429b048e2a4ac4b97407122e4715229bba781",
+        "lammps/system.data": "fc708c28d55489ba1ffdc5c01519d196fa232a23d03b2d722078947fa91bea2c",
+        "run.json": "757c01e4299d73a5b3712173746bfad622d7a661349eb992333d2524d77a8262",
+        "source-control/comparison.json": "c97e0d21e9cff61abe938ddcf97b580f8f92118dd6731c7cd91670916c9d0994",
+        "source-control/dump": "fc7ebca33282f9ccb68ccc08e05fdb796cca88033b5e9f98855cff382d946294",
+        "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+        "source-control/screen.txt": "53401e3ce4d3ab9e373a103df6d25f1f47c88d579332e38f992b85b60ba5e262",
+        "source-control/system.data": "fc708c28d55489ba1ffdc5c01519d196fa232a23d03b2d722078947fa91bea2c"
+      }
+    },
+    {
+      "side": 3,
+      "particles": 108,
+      "target": 300,
+      "replica": 3,
+      "seed": 8310304,
+      "name": "cu-108-T300-r3",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 3,
+          "particles": 108,
+          "target": 300,
+          "replica": 3,
+          "seed": 8310304,
+          "name": "cu-108-T300-r3"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          2.6645352591003757e-14,
+          6.918354777951663e-13,
+          1.9009793739144243e-13,
+          0.0,
+          8.128608897095546e-12,
+          7.460698725481052e-14,
+          2.1744758771369277e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.632448840779049,
+      "native_seconds": 331.10268194705714,
+      "source_seconds": 0.4820059109479189,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "397e9d02be951185d0bee7d8412038627076b4e73c2ccca7dc488819f9e8d082",
+        "checkpoint.npz": "ca748bcd02368ebef11e1ce44f1d8f6ca677ebf94f1c6e09e76bfa5af4a23923",
+        "energies.csv.gz": "c859d516d03db4516ca7c8eca9abaf6c2d2f43afbb8c67d265d52982ad581cac",
+        "initial.json": "dfeabf44ae46aac829cb76ebf467383462e07b4e68be6683584f1ce0d62a8f2c",
+        "lammps/energies.csv.gz": "7a1c10128156534744634a7a5895602fde16380cfdc938d512be73f726a971d0",
+        "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+        "lammps/screen.txt": "3e55306f2c269ce9b5e61ddb8406c8c8d533c1eedd3c3568a3f56509dd965e04",
+        "lammps/system.data": "70406388a79bdb40312e25ea854bf8eaca433172250c7a6175621ca6ce830aa6",
+        "run.json": "33e3b6387674da1bd0042042bda6fe386655cc84d7483c30b205c1a98508844a",
+        "source-control/comparison.json": "608b39a2c9264b0dc9d9379d5000b73a8a9bbe9a97caecc4485c063271ee49d0",
+        "source-control/dump": "a0006f0fddb6919193b63a2eabd0905598f3b625e193b633ad02a744830d808f",
+        "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+        "source-control/screen.txt": "0bd622f0ca586f123301f1f924ef5b67e31f12326e6d0f70412d82f150aba0ee",
+        "source-control/system.data": "70406388a79bdb40312e25ea854bf8eaca433172250c7a6175621ca6ce830aa6"
+      }
+    },
+    {
+      "side": 3,
+      "particles": 108,
+      "target": 600,
+      "replica": 2,
+      "seed": 8320303,
+      "name": "cu-108-T600-r2",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 3,
+          "particles": 108,
+          "target": 600,
+          "replica": 2,
+          "seed": 8320303,
+          "name": "cu-108-T600-r2"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          3.108624468950438e-14,
+          7.547296121401814e-13,
+          2.2570834090629432e-13,
+          0.0,
+          8.128608897095546e-12,
+          5.062616992290714e-14,
+          2.1744758771369277e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6507991624859355,
+      "native_seconds": 333.240700423019,
+      "source_seconds": 1.010136964963749,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "e67f099dfbb24533acc56700f6d2ac555f00e5f09ed73a867800dace36395a37",
+        "checkpoint.npz": "f45f2369a78f9568d037bc7b583b826a27517b27c59d3c9444d6b4831885fa19",
+        "energies.csv.gz": "fcc54710f390582947c11c6ad21252bb90b3ecbf06489eaf70d4004f039f7e4b",
+        "initial.json": "5ad4b373a322d44e1edf4df6bdd79a224e856730e9251f0f831cd45581f28643",
+        "lammps/energies.csv.gz": "aa2b34b44f470496face2ff653727994829cf6c09ecf9d89eb5ba4f2187e1c4f",
+        "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+        "lammps/screen.txt": "778ad4032dc27d981cc28d233b716906c0bcffbe85756940a325834188d65a20",
+        "lammps/system.data": "4852acf230e55abd2352bbf02a75daff2e9983d4490dcf5efc473276d581f24a",
+        "run.json": "cc03fe753ac494d4b0bdefac6dfb6fb6892faf37e58cdb53f63de35c5f5022cf",
+        "source-control/comparison.json": "cbc43770a8b45559783dce1127c3a9b33d92c39a5ec03a03221552afeff16e7d",
+        "source-control/dump": "b22c79938c3e2bc34f1393abcb5565292dfb6dc2f01be6c2272fd15192247a08",
+        "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+        "source-control/screen.txt": "9566d048a5b2cfcba8c54332723cea58dc8034b3eed0905e5c1f14aba20cec27",
+        "source-control/system.data": "4852acf230e55abd2352bbf02a75daff2e9983d4490dcf5efc473276d581f24a"
+      }
+    },
+    {
+      "side": 3,
+      "particles": 108,
+      "target": 600,
+      "replica": 0,
+      "seed": 8320301,
+      "name": "cu-108-T600-r0",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 3,
+          "particles": 108,
+          "target": 600,
+          "replica": 0,
+          "seed": 8320301,
+          "name": "cu-108-T600-r0"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          2.7977620220553945e-14,
+          6.546985176214548e-13,
+          2.1316282072803006e-13,
+          3.552713678800501e-15,
+          8.128608897095546e-12,
+          7.460698725481052e-14,
+          2.1762106006129045e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.652030980038659,
+      "native_seconds": 338.556079953094,
+      "source_seconds": 0.5814604480983689,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "ce16a841761dfb17f7621cdbdb23edcae25dba925919d211dfd76bc144581dbb",
+        "checkpoint.npz": "3eaea799621961908af8f012ce07e5a1c895d25aa18e6ab09f36866745dc17c1",
+        "energies.csv.gz": "41ec952dab8445cd5025f7b2d794009c0e29050552be44db7e617b365398ba43",
+        "initial.json": "9747fa71d3e562fc1895a327ee12b5f053d01bfbf4bdd7bf559c0b65a4297e16",
+        "lammps/energies.csv.gz": "71af755ad0a01781e76e2f551661ac1bed73d69450ee4763f9e32d75d4bfe912",
+        "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+        "lammps/screen.txt": "d21cb18e014a039fef446b438a8df102dabd944dc859217f8fc4eb39e086028d",
+        "lammps/system.data": "a784ff18e68f89f4957025e695d34397b1e3b726d3249a18c309e00928d01b85",
+        "run.json": "80be2314a3f38271736857d101c6e296eb4330452f1a789fc08ab91c968f410f",
+        "source-control/comparison.json": "a47b98258afbf682f2bac1792cbcaacde027a63a7b449c12a0146dc3d0d9ed29",
+        "source-control/dump": "85f75c1a5a25cfa2081c7e9ff2a53933d80739827591ae9d370896ee3ed2657c",
+        "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+        "source-control/screen.txt": "0752f11fa921d027fe860be93266bb6ef491479ea976f278d9e21a53ba98f0b9",
+        "source-control/system.data": "a784ff18e68f89f4957025e695d34397b1e3b726d3249a18c309e00928d01b85",
+        "trajectory.dump.gz": "26e6cc80bc32b0b5d3b336151bc30553ced970007cb8abb1f6f6cba34c884873"
+      }
+    },
+    {
+      "side": 3,
+      "particles": 108,
+      "target": 600,
+      "replica": 3,
+      "seed": 8320304,
+      "name": "cu-108-T600-r3",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 3,
+          "particles": 108,
+          "target": 600,
+          "replica": 3,
+          "seed": 8320304,
+          "name": "cu-108-T600-r3"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          3.197442310920451e-14,
+          7.396305790052793e-13,
+          2.1380119896718952e-13,
+          0.0,
+          8.128608897095546e-12,
+          4.3520742565306136e-14,
+          2.1783790049578755e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.647518270047038,
+      "native_seconds": 350.11985460692085,
+      "source_seconds": 0.570264685084112,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "a8f8ce476228ad3d8f6189b5fd0fe9764a3ae2913a4654f0b6ad3c1cb5a54cc6",
+        "checkpoint.npz": "703976cead84c0bcae3d190c16fdb31ff22836a98c969ceac0ba67c1d2dab1c4",
+        "energies.csv.gz": "10c488d9e05f020bb7eab267a648149861d9c6b9e2d46a918a5361762c619f05",
+        "initial.json": "4b391794228e406fb15c425d6f038b94ad81a0e1ef6e6482aae8404a2b5b96cf",
+        "lammps/energies.csv.gz": "a0780038828301ec1c6b6fe6550807bb04a47ecd79563bdeb28da57e3c370bfc",
+        "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+        "lammps/screen.txt": "dbd551c4e8321355fd964855431df26299fbb42af77d2601ae36dcba78ade431",
+        "lammps/system.data": "99b586edea774aa70eaa75094fddb34c7bb0bbd68a33010217fd60db45e65d4f",
+        "run.json": "1a0ed0ef872fb293c42595246cb17979bbdeeca62bf858162e8a6de3c9bc7cf1",
+        "source-control/comparison.json": "33d502d22ffc5d9b86da24db2b6478ff508c137addfe0aa39594e52c7c938fca",
+        "source-control/dump": "d0abaec27800b6808530c8c6ef802f8699ad88933d0a7caf979762bca49ee7b0",
+        "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+        "source-control/screen.txt": "015424a7067247b1c515da509e6df8235488f48aa74dfdd829e98dda7a56f676",
+        "source-control/system.data": "99b586edea774aa70eaa75094fddb34c7bb0bbd68a33010217fd60db45e65d4f"
+      }
+    },
+    {
+      "side": 3,
+      "particles": 108,
+      "target": 300,
+      "replica": 0,
+      "seed": 8310301,
+      "name": "cu-108-T300-r0",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 3,
+          "particles": 108,
+          "target": 300,
+          "replica": 0,
+          "seed": 8310301,
+          "name": "cu-108-T300-r0"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          2.842170943040401e-14,
+          6.721012635324541e-13,
+          2.466915560717098e-13,
+          0.0,
+          8.128608897095546e-12,
+          5.773159728050814e-14,
+          2.1757769197439103e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6322522303982745,
+      "native_seconds": 352.0424762030598,
+      "source_seconds": 0.453200881020166,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "1c802facc6fc42a6b7e82e01b0ee1c2b3a6ca0023e378653f91b3ad5b0d9e6d9",
+        "checkpoint.npz": "9ec61127909bed32689ee39b5e40f2008e6f381d0f6ef11bab2819f7af2cbbbb",
+        "energies.csv.gz": "0b127563c9f2530d3380089a887d0349625a75cd38e338048b34d1c17dea1965",
+        "initial.json": "e24b2deac25cf10931ab6e8d0466462632de09dab7959ef02175a954149fb50b",
+        "lammps/energies.csv.gz": "3cecf47f6529766f1ccc550e9ab15494a05e7be0378248a6a79c9ade0995e04d",
+        "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+        "lammps/screen.txt": "960405a8a1c594c0c362b48d7b7af893e5f91e0acc2c82f276dd3eee2610f4af",
+        "lammps/system.data": "2d166ec91d14a3ea1c3b527aa6416ccfb4680bab2dc5faab1bd46bf17aa14d5a",
+        "run.json": "ba4ff91e5938c720adaf344a1db9425c65c0eabe5aa1e1dbdc32d3bb4104d89e",
+        "source-control/comparison.json": "79ddb6f07b09b6232d1dc34482420dad2331c1380e77a074b4443e1cbff04a94",
+        "source-control/dump": "e0d6fe93d2681e7babccfbfdb0441a8859a0f16b94fb75e892c79d2e79b2dbf9",
+        "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+        "source-control/screen.txt": "27d1e4ccdc84579b0d964d54b37fea39632aaadcbbeb155d1902072cd4b3900e",
+        "source-control/system.data": "2d166ec91d14a3ea1c3b527aa6416ccfb4680bab2dc5faab1bd46bf17aa14d5a",
+        "trajectory.dump.gz": "611d5ecec285751b571350ba75e7036901e526dd86c4fa3347e641bf94135125"
+      }
+    },
+    {
+      "side": 4,
+      "particles": 256,
+      "target": 300,
+      "replica": 0,
+      "seed": 8310401,
+      "name": "cu-256-T300-r0",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 4,
+          "particles": 256,
+          "target": 300,
+          "replica": 0,
+          "seed": 8310401,
+          "name": "cu-256-T300-r0"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          3.197442310920451e-14,
+          9.621609065035841e-13,
+          2.5576762929802044e-13,
+          3.552713678800501e-15,
+          2.887645678129047e-11,
+          1.3145040611561853e-13,
+          2.2039661762285334e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6326020853459267,
+      "native_seconds": 2244.8019997560186,
+      "source_seconds": 1.7776918690651655,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "6b80ccf3a9edf4c9f05fd72b7932a14c50588e4e2cd412fda45d952fee3f9e31",
+        "checkpoint.npz": "8c4cc1c9a1932cf3752f2be6f5bdea22a89804a90f89039693b84f82d7563c30",
+        "energies.csv.gz": "ee995b6af598017e3a6d02f4edb4d3b01745c21a631aae487894f8a7415f3916",
+        "initial.json": "ee8ac769ec051f3aef01180d4e9b569035496c05ab8a80143d62a07c2ccf0a27",
+        "lammps/energies.csv.gz": "7d73c0bfddbe03a3ee5eddb660e9731d2decde5f93d51ae0eaf904ae2c81ae49",
+        "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+        "lammps/screen.txt": "37e1fdcae2259796335fffd6e96bbf0551c8a881d7db1b367a9a8a3b0d4105da",
+        "lammps/system.data": "53514fc22232f591b777be0bdd537958a90ab12ff829c3c79ea3eccbae26835e",
+        "run.json": "e53ed656076797db80a55781b091c938974789fd6460bc1401f54d08cc9d5df5",
+        "source-control/comparison.json": "9b39b1f59adf58625ba9463dff2828ffeed25655466896ffc47b7b3db139d386",
+        "source-control/dump": "23d1ef73d5270d5c8ff71a321259827b4e39a33efa5af285fa76c6f969d2122f",
+        "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+        "source-control/screen.txt": "3253001cfda54fabbe8149a18f21ba6b3fc34bde264a4173f8a13d149bd16380",
+        "source-control/system.data": "53514fc22232f591b777be0bdd537958a90ab12ff829c3c79ea3eccbae26835e",
+        "trajectory.dump.gz": "548508e1353db964d506e679fa2443c354354ee6af975d3c3d8635250590b528"
+      }
+    },
+    {
+      "side": 4,
+      "particles": 256,
+      "target": 600,
+      "replica": 1,
+      "seed": 8320402,
+      "name": "cu-256-T600-r1",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 4,
+          "particles": 256,
+          "target": 600,
+          "replica": 1,
+          "seed": 8320402,
+          "name": "cu-256-T600-r1"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          3.552713678800501e-14,
+          8.93285445613401e-13,
+          2.418343303389747e-13,
+          5.329070518200751e-15,
+          2.887645678129047e-11,
+          8.704148513061227e-14,
+          2.2057008997045102e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6516183328221103,
+      "native_seconds": 2268.743868437945,
+      "source_seconds": 1.8864660920808092,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "17b33162cbbb2fdf3681e51e14d5b8074df6b949c5a062197b35b740f640548d",
+        "checkpoint.npz": "37d151ef50a927ed1e473881d40574b9931e8795217ef1e49c086d09963a0a76",
+        "energies.csv.gz": "816beee26996029352788a3130642c46260d7c2bfbec48823e33ffdc00b34fc5",
+        "initial.json": "650594d527fe95baddf13f84b9ea68abefe3205bb598b2892fe74d88f9f84ed7",
+        "lammps/energies.csv.gz": "881406834dd3846759ed2a590786d2de20fc2e12e7fa945950d6a3d5c2b6fcfc",
+        "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+        "lammps/screen.txt": "bfa35d8be6d5f52815c4860684bf2cc446021e6b97668f65d48da035664eaeff",
+        "lammps/system.data": "7211e963140ecb6c073494c64bea012485a58a928f8a298255c27ffc85596d96",
+        "run.json": "32eb4625933e62eb87e2a55697c236052a162de80d582195ff1c01ced6006307",
+        "source-control/comparison.json": "979a2f4386786ac89be7bb19ad48de99802818104ad81ff56ebc32b7bb866f47",
+        "source-control/dump": "35efd27cc88cd9d360786e9dafca8ae877cde1402914517049f95a249c035ef3",
+        "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+        "source-control/screen.txt": "7fa8264efec028b1d019f13cc0f9e3e8a839b75c7b1a7cea31286f3c98c4bcdc",
+        "source-control/system.data": "7211e963140ecb6c073494c64bea012485a58a928f8a298255c27ffc85596d96"
+      }
+    },
+    {
+      "side": 4,
+      "particles": 256,
+      "target": 300,
+      "replica": 2,
+      "seed": 8310403,
+      "name": "cu-256-T300-r2",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 4,
+          "particles": 256,
+          "target": 300,
+          "replica": 2,
+          "seed": 8310403,
+          "name": "cu-256-T300-r2"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          3.907985046680551e-14,
+          8.670841822322473e-13,
+          3.531619441332623e-13,
+          0.0,
+          2.887645678129047e-11,
+          1.1546319456101628e-13,
+          2.2035324953595392e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6324016272555673,
+      "native_seconds": 2283.6810738460626,
+      "source_seconds": 2.127286395058036,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "852b08d9114e1f66818a58be3c2375ee0dc16d94ed7081455e58f850e5fb2d4f",
+        "checkpoint.npz": "7ae492c485cbef3b48a8122021b6d3167f1eb5f6441e001539c82b21b1f73804",
+        "energies.csv.gz": "118a50e1f8c7755a45e1116e8f968f91e481149900d11c4668967a9406bc7e18",
+        "initial.json": "527a43d0dcd9d61f978df02434781c693a049316183486cc758647b8f465630a",
+        "lammps/energies.csv.gz": "0ec518507ad2a4b9bc3c5074eabe99fbfb8b994b04e06842c353631b75124c84",
+        "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+        "lammps/screen.txt": "79df0f77a21f0b2a1fce7e91f9cb36742c4ee0373eb7c50f35527f8caa59d381",
+        "lammps/system.data": "4a9e134d279d0133abac4d01a81b6d6708a84e1416729a18409e62be83e5f159",
+        "run.json": "e7f0fc07c575bef4033483ec3b81534c5f3a678b98433176f4f9624373ec12e3",
+        "source-control/comparison.json": "dd72194c8ddcd8544ac2834e78eed24d944f609b5f95669ba333c6397121e4ca",
+        "source-control/dump": "4bd82e49a25b78b55ce8c24fef2d4dea0741e772d959b3134c6e1ee50cd63c6d",
+        "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+        "source-control/screen.txt": "9711fdc6f6f0f41148f8b1a19d6785cd026cc3d3c249ce19339fd08e58ad7e8f",
+        "source-control/system.data": "4a9e134d279d0133abac4d01a81b6d6708a84e1416729a18409e62be83e5f159"
+      }
+    },
+    {
+      "side": 4,
+      "particles": 256,
+      "target": 600,
+      "replica": 2,
+      "seed": 8320403,
+      "name": "cu-256-T600-r2",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 4,
+          "particles": 256,
+          "target": 600,
+          "replica": 2,
+          "seed": 8320403,
+          "name": "cu-256-T600-r2"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          3.552713678800501e-14,
+          9.410250356722827e-13,
+          2.7333690866271354e-13,
+          0.0,
+          2.887645678129047e-11,
+          8.881784197001252e-14,
+          2.202665133621551e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.651580370973764,
+      "native_seconds": 2306.3272737700026,
+      "source_seconds": 1.8352147010155022,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "31ce7ad3769244c083e0726b8569bea1c4c598272ee8507e77e9079de3618acf",
+        "checkpoint.npz": "3f459187d4af8542049c36a1e83f4b09d4df33ffd0c4db63bb609891bbbc77b4",
+        "energies.csv.gz": "93e87117628b20bafbc02432f9ec84d6e87e98ead91eb2e879bc229fa7d0bed6",
+        "initial.json": "2604da8acf46e2e6f92f5ac7705b0fc09fba6803df0c3136e0495bb5f2aed7f0",
+        "lammps/energies.csv.gz": "fa245143a7b63176431e6045bb4f3d70c70e4eb4714d34ef88e28bf5b61b9920",
+        "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+        "lammps/screen.txt": "66ef26f89deca33d7198751cf62a49b6c868097e18d688c685c9cd9ab2df9648",
+        "lammps/system.data": "55b7814b79796724d68f4321c7e372b823385ee6261ef240ca3a63f684368668",
+        "run.json": "abcbcd6dd4660b63cec230a288f80ff301edee313cb9a95eb832ced24eb39467",
+        "source-control/comparison.json": "d4b90f00f21adbf34e229531d6cc94ce397ff9f35e1360ce752487de4da6e475",
+        "source-control/dump": "eedd434d0c31b52d224b4a611523e7905c820906ba07096a6456a00361ccd2dd",
+        "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+        "source-control/screen.txt": "7b910bd95f10a88b2e2dc2ba3b12115ad3a564c1aa88eac800289037e5c68603",
+        "source-control/system.data": "55b7814b79796724d68f4321c7e372b823385ee6261ef240ca3a63f684368668"
+      }
+    },
+    {
+      "side": 4,
+      "particles": 256,
+      "target": 300,
+      "replica": 3,
+      "seed": 8310404,
+      "name": "cu-256-T300-r3",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 4,
+          "particles": 256,
+          "target": 300,
+          "replica": 3,
+          "seed": 8310404,
+          "name": "cu-256-T300-r3"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          5.1514348342607263e-14,
+          1.0031975250512914e-12,
+          2.81080714259474e-13,
+          8.881784197001252e-15,
+          2.887645678129047e-11,
+          2.913225216616411e-13,
+          2.2035324953595392e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6317799594765963,
+      "native_seconds": 2380.668788617011,
+      "source_seconds": 2.1270068580051884,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "b604b8c8eeb5d9ae90053ce657f9fef7f4e73dfa822c11456d61ad702d674372",
+        "checkpoint.npz": "1716a89a4186df19eec826da647a93f721fed493763556da6960d45420bcf5d7",
+        "energies.csv.gz": "2dbbc083f647992110262fc306d970ccb903aaf3626b7dd2a1134325ae009bd2",
+        "initial.json": "04b979aea583d542ca1fd5d6289d3414056d701e793d869e33a7c4fb08c77559",
+        "lammps/energies.csv.gz": "5ee550a772794110d65a32f7b57ae60df0e657afa1074bee2a674863d268f45f",
+        "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+        "lammps/screen.txt": "7c3ccea5e5ada876cf4a8bba74961ba347322849cf90dd47940d50bb86780031",
+        "lammps/system.data": "2e21f371ac681af7271b0f243a1afd71f6c3ddb2c56c38fa5c97d256d59c3086",
+        "run.json": "cb82e85abc0ad08887c8af6987efdd1be697b4e62169af838233e3f47d2d69f3",
+        "source-control/comparison.json": "cefccca4c2fb56bd8b3eca17dc15ad6abc15758b12617df01fa43b0dce108485",
+        "source-control/dump": "49aea8d7c4f0ac3da770a8be2cf189142f7a2361f2a159f69a2e3681dd70b966",
+        "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+        "source-control/screen.txt": "80b4fcaf2af26e7e58a934f21cdf163f3398939b60461f8fa912a8de5d780820",
+        "source-control/system.data": "2e21f371ac681af7271b0f243a1afd71f6c3ddb2c56c38fa5c97d256d59c3086"
+      }
+    },
+    {
+      "side": 4,
+      "particles": 256,
+      "target": 300,
+      "replica": 1,
+      "seed": 8310402,
+      "name": "cu-256-T300-r1",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 4,
+          "particles": 256,
+          "target": 300,
+          "replica": 1,
+          "seed": 8310402,
+          "name": "cu-256-T300-r1"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          3.019806626980426e-14,
+          1.0066392164276294e-12,
+          2.3675506000131463e-13,
+          3.552713678800501e-15,
+          2.887645678129047e-11,
+          1.9628743075372768e-13,
+          2.2017977718835624e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6324225320898904,
+      "native_seconds": 2415.0586980469525,
+      "source_seconds": 2.4949482929660007,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "d628b2e829e4f6f5fa5d57961ac6178a80a5d4ba8afec40b272150f93ea0ea8e",
+        "checkpoint.npz": "0d68c877a984a639f37b96a80f1d06dcfd5335b7e3fffefd7ef6123fd1769359",
+        "energies.csv.gz": "d1e1dd193e5e0a4fd29cbda798f7d910e154084dc64b8a8f1320adb4f00a808f",
+        "initial.json": "1625d060d01bb720337d28eb7890a90772419a7f10a44023426e30c6b41841ae",
+        "lammps/energies.csv.gz": "b100030deaa095fc8811a2d9515a46de40149e5985e59fe185fd803869ff1b1c",
+        "lammps/in.run": "165a27df5cebbeaba4d65ed7f33c96bd0511c27de51b6f21f146f781c4adb143",
+        "lammps/screen.txt": "e74bf2e9309cc5f73335ac6dcb7f4e2ec27dcd94f2754bdeabf6383dc18e6fb3",
+        "lammps/system.data": "b2cf08d03d2e4db69ed648ddaae795d36dc0f0e067bd0e5bfdf028749fb85f93",
+        "run.json": "e6c7f384073d18eea92e1269c1c92a8018b7ad08572d5f4b5d784466a1de67bb",
+        "source-control/comparison.json": "1b8fd0c6bc175d50d6cf52f804cbc69ff904eee0701e40f92882690bfda4ada8",
+        "source-control/dump": "a3078413006c95c22c132e7bb0984cea6550dd8218a405934e997d7163f8253f",
+        "source-control/in.run": "32e7156747f5b002f05a3d45f73bd65a447bd86693c3f92584f639e4a63151a7",
+        "source-control/screen.txt": "859016b7c27c9dae9f3a4820053b23580537ed85f9fd676b20e7e1f0aceb9479",
+        "source-control/system.data": "b2cf08d03d2e4db69ed648ddaae795d36dc0f0e067bd0e5bfdf028749fb85f93"
+      }
+    },
+    {
+      "side": 4,
+      "particles": 256,
+      "target": 600,
+      "replica": 0,
+      "seed": 8320401,
+      "name": "cu-256-T600-r0",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 4,
+          "particles": 256,
+          "target": 600,
+          "replica": 0,
+          "seed": 8320401,
+          "name": "cu-256-T600-r0"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          2.842170943040401e-14,
+          9.678924328682115e-13,
+          2.3415991368125333e-13,
+          0.0,
+          2.887645678129047e-11,
+          1.2789769243681803e-13,
+          2.1996293675385914e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.6512333062019193,
+      "native_seconds": 2444.342241593986,
+      "source_seconds": 2.946130173979327,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "8ba4d9345cf0d1b28d8d8830818311413e9a8565155e9d0ea140f9d9746f7c5e",
+        "checkpoint.npz": "9adf1580bf33584fd4b56073fcf209177ba5ee72c7f74d46b209fd718ce81dab",
+        "energies.csv.gz": "08313c251803ae3ac14877d64fe072784ddd9ed43e654b24d4857cb8164e821b",
+        "initial.json": "8ce757f564a8b2018eebd658f4523d3c77314ae93227db9b3aaaaf3c108fc2b9",
+        "lammps/energies.csv.gz": "ea46cd3b651c52c2de38b7f1770414e22f3480b490dba5af61b59760cb5c3cff",
+        "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+        "lammps/screen.txt": "22cfd0aea00287777c427963c15804551f8e1b1d4364db8225b923d1c1274c72",
+        "lammps/system.data": "49a9c976ef95613a94cc735060cc520b014e7c3efaf986429e1a49d22c12aeab",
+        "run.json": "fead11a345b104eb43e1d594f6eabb7479ca2b828221e9348d28745aa5a19f9d",
+        "source-control/comparison.json": "4924c716aef52a863064ca1c9dffbe9ff7d4a2e83f740c443c1eaf16b1db20ce",
+        "source-control/dump": "d669bc90d3dfea4ae59c6b3d3244d3bb624f19f28ff55bb230b64c6e9f3d4c14",
+        "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+        "source-control/screen.txt": "f029dcc31f6ed48f49034cde4bd8a778e59729950aa14e09d2cb719c7082c057",
+        "source-control/system.data": "49a9c976ef95613a94cc735060cc520b014e7c3efaf986429e1a49d22c12aeab",
+        "trajectory.dump.gz": "1f082c2cb1fa8240a9ef69578723e8782633351c7cb66c652ad5af5db926e3ed"
+      }
+    },
+    {
+      "side": 4,
+      "particles": 256,
+      "target": 600,
+      "replica": 3,
+      "seed": 8320404,
+      "name": "cu-256-T600-r3",
+      "status": "completed",
+      "source_control": {
+        "case": {
+          "side": 4,
+          "particles": 256,
+          "target": 600,
+          "replica": 3,
+          "seed": 8320404,
+          "name": "cu-256-T600-r3"
+        },
+        "fields": [
+          "positions_A",
+          "velocities_A_per_ps",
+          "forces_eV_per_A",
+          "box_A",
+          "potential_eV",
+          "kinetic_eV",
+          "pressure_eV_per_A3"
+        ],
+        "errors": [
+          4.085620730620576e-14,
+          9.597878047884478e-13,
+          2.483568906086475e-13,
+          7.105427357601002e-15,
+          2.887645678129047e-11,
+          1.5987211554602254e-13,
+          2.2109050701324406e-15
+        ],
+        "passed": true
+      },
+      "mean_lattice_A": 3.651832244842347,
+      "native_seconds": 2438.2082059739623,
+      "source_seconds": 3.163342240964994,
+      "pilot": false,
+      "sha256": {
+        "branch-state.npz": "4704595728104f0e9292b107238206fe16b66459e89169888563224ab311f7e2",
+        "checkpoint.npz": "b37275b62a27f9846fd651be8449d4371ae9e35ef96dbfd11f8fd9b7f4a22927",
+        "energies.csv.gz": "a15ff1aa068bbac55f4e6fbb55251957b62b6710913d71c38145916d9b63ba8c",
+        "initial.json": "a9f630a9f59a0d4950574700f87f5e62f36df30bee69cdb26ef1b2742adb6947",
+        "lammps/energies.csv.gz": "36528fec80a27754b9205b1d73aac02e8bdbce785f55dfc063cce83e512aca14",
+        "lammps/in.run": "6895c09071c6bba23669961eba2d40c127f00e0727ac81ad3f09abc125413700",
+        "lammps/screen.txt": "c82c10ba2df0ac3c3aec3ed4c9c005ab3a64c9b407f6034c9bd01bd0a4676dc9",
+        "lammps/system.data": "5a0e832bc60e6f55dc0eada396119caa6b89520f78e5a41cc0644fc0246689c8",
+        "run.json": "4d1c54fed9aee8eba676533584050c7707265836024def47f0d619f637e04799",
+        "source-control/comparison.json": "34e03e0854d76408859fa56884f424c4b6923f6d07bd66080e4e2e2842ae6d7c",
+        "source-control/dump": "82176a42eb926cf46165d2930fa1b3c8fa66442c96bee6e8bc3526cc20e59ba6",
+        "source-control/in.run": "ee41a7edbd588ce53bfb19ddcea7ed2cbe6cdfbcd31ffef7025c8adf0a158168",
+        "source-control/screen.txt": "4d00187a033db099d1609ea7c01d50f5b2b0ef3bef08527c35cb8d1db2fb2e71",
+        "source-control/system.data": "5a0e832bc60e6f55dc0eada396119caa6b89520f78e5a41cc0644fc0246689c8"
+      }
+    }
+  ]
+}
