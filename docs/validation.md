@@ -38,6 +38,16 @@ independent checks remain explicit in the scientific records; they are
 not converted into passing checks by changing tolerances. Numerical
 analysis, sampling uncertainty and physical accuracy remain separate.
 
+The later [thermal controls](thermal-followup.md) retain 48 longer runs and
+continuation of the exact three offset-producing trajectories. The
+[paired bridge refinement](bridge-refinement.md) retains the eleven-state
+experiment, an explicitly adaptive fifteen-state expansion, exact replay
+checks and all nested coarse independent-analysis mismatches. The
+[copper study](copper-elasticity.md) adds 94 matched static configurations,
+derivative-route convergence and experimental temperature context under one
+fitted material potential. These are additional scoped scientific studies,
+not replacements for the original failed checks or blanket model validation.
+
 ## Historical audited snapshot
 
 The [2026-11-30 audit-fix record](../benchmarks/results/audit-fixes/README.md)
