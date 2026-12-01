@@ -63,11 +63,13 @@ def main():
                 if not Path(modules[role]).is_relative_to(package):raise AssertionError('unexpected imported package')
             with np.load(out/('baseline-'+str(index)+'.npz')) as a,np.load(out/('corrected-'+str(index)+'.npz')) as b:
                 assert a.files==b.files
-                for key in a.files:np.testing.assert_array_equal(a[key],b[key])
-            record=dict(family=family,checkpoint=str(checkpoint.relative_to(root)),modules=modules,all_arrays_and_metadata_exact=True)
+                for key in a.files:
+                    np.testing.assert_array_equal(a[key],b[key])
+                    assert a[key].dtype==b[key].dtype and a[key].shape==b[key].shape and a[key].tobytes()==b[key].tobytes(),key
+            record=dict(family=family,checkpoint=str(checkpoint.relative_to(root)),modules=modules,all_arrays_and_metadata_exact=True,blocks=len(a.files))
             records.append(record);print(json.dumps(record),flush=True)
     (out/'verification.json').write_text(json.dumps(records,indent=2)+'\n')
-    print(json.dumps(dict(complete=True,exact_cases=len(records))),flush=True)
+    print(json.dumps(dict(complete=True,exact_cases=len(records),byte_identical_blocks=sum(row['blocks'] for row in records))),flush=True)
 
 
 if __name__=='__main__':main()
