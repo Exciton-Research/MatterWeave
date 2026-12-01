@@ -7,6 +7,7 @@ recursive-include examples *
 recursive-include tests *.py
 recursive-include tests/fixtures *
 include benchmarks/*.py
+include benchmarks/requirements-science.txt
 prune benchmarks/results
 include benchmarks/results/*/README.md
 include benchmarks/results/*/results.json

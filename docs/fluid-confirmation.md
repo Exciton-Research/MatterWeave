@@ -67,5 +67,35 @@ Fresh sampling, length sensitivity and particle-count dependence answer
 separate scientific questions. Neither estimator agreement nor a small
 solver residual proves equilibration or absolute interacting accuracy.
 
-Collection and findings will be recorded separately from the original
+Collection and findings are recorded separately from the original
 exploratory evidence; see `docs/fluid-free-energy.md` for that pilot study.
+
+Independent analysis uses optional research dependencies:
+
+```sh
+python3 -m pip install -r benchmarks/requirements-science.txt
+python3 -m benchmarks.fluid_independent --data build/confirmation-32 \
+  --out build/confirmation-32-independent.json
+```
+
+Repeat for other sizes. Each report records actual NumPy, SciPy and PyMBAR
+versions and PyMBAR source hashes. The checker uses the recorded strides;
+it does not estimate a second set of selected configurations. Student
+intervals are independently formed with SciPy from PyMBAR replica endpoints.
+This verifies interval arithmetic, not the coverage of the intervals.
+
+For parallel collection, distinct `--replica` indices can share one output
+directory. Each worker writes only its own replica folder. Once all eight
+are complete, use `--merge-only` to verify and merge them before analysis:
+
+```sh
+python3 -m benchmarks.fluid_confirmation --particles 32 --replica 0 \
+  --out build/confirmation-32
+python3 -m benchmarks.fluid_confirmation --particles 32 --merge-only \
+  --out build/confirmation-32
+```
+
+The first command collects just replica zero; replicas one through seven
+must also finish before merging. Recovery checks the numerical environment
+and physical inputs while retaining the original worker's CPU affinity in
+its metadata. It permits a different allowed CPU for a recovered job.

@@ -2,6 +2,11 @@
 """Analytic controls for correlation and MBAR overlap diagnostics."""
 
 import unittest
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
 
 try:import numpy as np
 except ImportError:np=None
@@ -11,6 +16,45 @@ from benchmarks.fluid_free_energy import analyze_windows,inefficiency,initial,ov
 
 @unittest.skipUnless(np is not None,'NumPy is optional')
 class ScientificDiagnostics(unittest.TestCase):
+    def test_cost_ratio_has_known_variance_scaling_and_requires_every_replica(self):
+        from benchmarks.fluid_sensitivity import paired_cost
+        settings=dict(replicas=8,activations=list(range(8)),burn_time=8.,production_time=32.,timesteps=[.002],sample_interval=.1)
+        old=list(range(8));new=[2*value+1 for value in old];result=paired_cost(old,new,settings)
+        expected=4*result['refined_evaluator_calls']/result['coarse_evaluator_calls']
+        self.assertAlmostEqual(result['ratio'],expected,places=12)
+        np.testing.assert_allclose(result['paired_bootstrap_interval'],expected,atol=1e-12)
+        self.assertEqual(paired_cost(old[:-1],new,settings)['status'],'incomplete')
+        self.assertEqual(paired_cost([1.]*8,new,settings)['status'],'undefined')
+
+    @unittest.skipUnless(importlib.util.find_spec('pymbar') is not None,'independent analysis requires PyMBAR')
+    def test_independent_analysis_matches_exact_constant_ensembles(self):
+        from benchmarks.fluid_independent import compare
+        windows=[dict(energy=[[0.,1.5,3.] for _ in range(20)]) for _ in range(3)]
+        counts=[10,7,5]
+        reference=dict(selected_strides=[2,3,4],selected_counts=counts,
+                       mbar_profile_per_particle=[0.,1.5/108,3/108],bar_per_particle=3/108,
+                       overlap=dict(matrix=np.tile(np.asarray(counts)/sum(counts),(3,1)).tolist()))
+        result=compare(windows,reference,dict(temperature=1.5,particles=108))
+        self.assertLess(result['maximum_profile_error'],1e-12)
+        self.assertLess(result['maximum_overlap_error'],1e-12)
+        self.assertLess(result['bar_endpoint_error'],1e-12)
+
+    def test_replica_recovery_rejects_data_or_physical_input_changes(self):
+        from benchmarks.fluid_confirmation import collection_identity,verify_replica
+        environment=dict(protocol_sha256='plan',program_sha256='driver',collector_sha256='collector',replica=0,
+                         settings=dict(particles=108,temperature=1.5),environment=dict(module_sha256={'model.py':'digest'},python='3.14',numpy='2',threads={'OMP_NUM_THREADS':'1'},cpu_model='cpu',platform='linux',affinity=[0]))
+        identity=collection_identity(environment)
+        environment['environment']['affinity']=[2];self.assertEqual(collection_identity(environment),identity)
+        environment['settings']['particles']=256;self.assertNotEqual(collection_identity(environment),identity)
+        environment['settings']['particles']=108
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary);(folder/'environment.json').write_text(json.dumps(environment))
+            for name in ('samples.csv','structure.csv'):(folder/name).write_text('record\n')
+            receipt=dict(collection_identity=identity,**{name+'_sha256':hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in ('samples.csv','structure.csv')})
+            (folder/'complete.json').write_text(json.dumps(receipt));verify_replica(folder,identity)
+            (folder/'samples.csv').write_text('changed\n')
+            with self.assertRaisesRegex(ValueError,'digest'):verify_replica(folder,identity)
+
     def test_nonzero_free_energy_uses_declared_particle_count(self):
         windows=[dict(energy=[[0.,54.,108.] for _ in range(20)],kinetic=list(range(20)),structure=[1.]*20) for _ in range(3)]
         result=analyze_windows(windows,dict(temperature=1.5,particles=108),fixed_strides=[2,3,4])
