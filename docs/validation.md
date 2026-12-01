@@ -73,8 +73,8 @@ From a checkout, exclude site-packages to test the standard-library path:
 python3 -S -m unittest discover -s tests
 ```
 
-This source-only check is separate from installing a wheel. The package
-workflow builds both distributions, extracts tests and fixtures from the
+This source-only check is separate from installing a wheel. The local package
+driver builds both distributions, extracts tests and fixtures from the
 source archive, then tests the installed wheel outside the checkout.
 External LAMMPS files and generated benchmark records are checkout resources;
 see [archive contents](installation.md#source-archives-and-package-validation).

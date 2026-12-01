@@ -110,7 +110,7 @@ def main():
     if args.command=='environment':create_environment()
     elif args.command=='install':dependencies(args.arrays=='true')
     elif args.command=='source':
-        run(['-m','unittest','devtools.test_tools','devtools.test_scientific_tools','devtools.test_ci_status'],log=args.logs/'tool-tests.log')
+        run(['-m','unittest','devtools.test_tools','devtools.test_scientific_tools'],log=args.logs/'tool-tests.log')
         run(['-m','unittest','discover','-s','tests'],log=args.logs/'source-tests.log')
     elif args.command=='build':
         run(['-m','pip','install','build'])

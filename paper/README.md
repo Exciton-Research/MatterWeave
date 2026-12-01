@@ -135,5 +135,5 @@ A target journal has not been selected; the article uses a neutral format.
 
 The license, release identifier and archival accession remain unconfirmed.
 The development repository URL does not establish a public release or DOI.
-These metadata and successful remote CI are required before final release
-publication; see `docs/releasing.md`.
+These metadata and completed local validation are required before final
+release publication; see `docs/releasing.md`.

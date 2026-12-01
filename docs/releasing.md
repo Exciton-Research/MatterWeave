@@ -12,8 +12,8 @@ use the [official schema](https://github.com/citation-file-format/citation-file-
 Do not substitute an account name for a confirmed author or assign a DOI
 before an archive has issued one.
 
-Use the [development checks](development.md) and inspect all twelve remote
-CI jobs before publishing. Build distributions in an empty directory, then
+Run the [development checks](development.md) locally and retain the test
+logs before publishing. Build distributions in an empty directory, then
 run installed validation and the release inventory:
 
 ```sh
@@ -22,30 +22,20 @@ python devtools/ci.py installed
 python devtools/release.py --dist dist --out build/release-manifest.json
 ```
 
-Read the actual package workflow results for the exact committed revision:
+After completing local validation and the owner metadata, run the final
+inventory check on the clean committed tree:
 
 ```sh
-python devtools/ci_status.py --sha HEAD --out build/ci-receipt.json --require-success
-python devtools/release.py --dist dist --out build/release-manifest.json \
-  --ci-report build/ci-receipt.json --final
+python devtools/release.py --dist dist --out build/release-manifest.json --final
 ```
-
-The CI checker requires successful required steps in all twelve named jobs.
-It handles re-runs by selecting the latest attempt of each matrix job.
-A missing, skipped, failed or wrong-commit job cannot satisfy the final
-release check. The optional `--wait-seconds 1800` polls a pending run.
-Private repositories need authenticated Actions read access through
-`GH_TOKEN`, `GITHUB_TOKEN` or an authenticated `gh` installation. Configure
-credentials locally; do not put them in repository files or chat messages.
-HTTP errors are recorded as unavailable results, never successful checks.
 
 The inventory compares every runtime module in the wheel and source archive
 with the checkout and records SHA256 digests. It also checks selected docs,
 the paper and fixture files in the archive. The default creates a draft
 inventory and lists missing owner metadata. Use `--final` only when those
-fields and files are complete, the CI receipt passes, and the working tree is clean. These content
-checks supplement tests; they do not establish scientific accuracy or
-remote CI success.
+fields and files are complete and the working tree is clean. These content
+checks supplement the separately run local tests; they do not establish
+scientific accuracy or verify that tests have been executed.
 
 Commit verified changes in focused groups, then create an annotated version
 tag on the tested commit and build again from a fresh checkout of that tag.

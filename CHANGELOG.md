@@ -2,8 +2,8 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
-- Package checks now cover Linux, macOS and Windows, Python 3.10 and 3.14,
-  with and without NumPy. Installed tests use source-archive fixtures.
+- Portable local package checks support Python environments with and
+  without NumPy. Installed tests use source-archive fixtures.
 - Complete tutorials and local documentation links have committed checks.
   LAMMPS references work outside the parent source checkout.
 - Native model constructor parameters are generated from all 273 registered
@@ -27,8 +27,9 @@
   pilot's precision gain is not independently established at the new
   uncertainty; large-system weak connectivity and initialization
   discrepancies are retained with the data and discussed in the paper.
-- Final release verification requires a successful twelve-job CI receipt
-  for the exact commit, along with confirmed license and citation metadata.
+- GitHub Actions workflows and their remote release gate have been removed.
+  Validation runs locally; release checks retain archive integrity, clean-tree
+  and confirmed license/citation metadata requirements.
 
 ## Audited 0.2.0 development snapshot - 2026-11-30
 
