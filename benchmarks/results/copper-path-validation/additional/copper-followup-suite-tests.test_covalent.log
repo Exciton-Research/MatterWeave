@@ -1,0 +1,18 @@
+test_covalent (unittest.loader._FailedTest.test_covalent) ... ERROR
+
+======================================================================
+ERROR: test_covalent (unittest.loader._FailedTest.test_covalent)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_covalent
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/tshi/lammps/matterweave/tests/test_covalent.py", line 11, in <module>
+    from test_native import system
+ModuleNotFoundError: No module named 'test_native'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

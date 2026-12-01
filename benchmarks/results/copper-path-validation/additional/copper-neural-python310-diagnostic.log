@@ -1,0 +1,103 @@
+test_cartesian_and_nine_affine_derivatives (tests.test_neural_images.NeuralImages) ... Timeout (0:01:00)!
+Thread 0x0000711bf5c772c0 (most recent call first):
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 114 in _compact_feature
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 130 in _feature
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 349 in <listcomp>
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 349 in _graph
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 370 in _evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/periodic_images.py", line 148 in _evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/potentials.py", line 19 in evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/core.py", line 372 in evaluate
+  File "/home/tshi/lammps/matterweave/tests/test_neural_images.py", line 96 in test_cartesian_and_nine_affine_derivatives
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 549 in _callTestMethod
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 591 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 650 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 122 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 84 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 122 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 84 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/runner.py", line 184 in run
+  File "<stdin>", line 3 in <module>
+ok
+test_every_descriptor_family_matches_replicated_cells (tests.test_neural_images.NeuralImages) ... Timeout (0:01:00)!
+Thread 0x0000711bf5c772c0 (most recent call first):
+  File "/home/tshi/lammps/matterweave/matterweave/differentiation.py", line 36 in __mul__
+  File "/home/tshi/lammps/matterweave/matterweave/differentiation.py", line 95 in <genexpr>
+  File "/home/tshi/lammps/matterweave/matterweave/differentiation.py", line 95 in dot
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 141 in _feature
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 349 in <listcomp>
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 349 in _graph
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 370 in _evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/potentials.py", line 26 in evaluate_with_virial
+  File "/home/tshi/lammps/matterweave/matterweave/core.py", line 370 in evaluate
+  File "/home/tshi/lammps/matterweave/tests/test_neural_images.py", line 73 in test_every_descriptor_family_matches_replicated_cells
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 549 in _callTestMethod
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 591 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 650 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 122 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 84 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 122 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 84 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/runner.py", line 184 in run
+  File "<stdin>", line 3 in <module>
+ok
+test_excluded_overlaps_units_aliases_unwrapped_and_validation (tests.test_neural_images.NeuralImages) ... ok
+test_independent_cubic_radial_and_angular_energy_and_work (tests.test_neural_images.NeuralImages) ... ok
+test_finite_ensembles_and_exact_restart (tests.test_neural_images.NeuralImagesArrays) ... Timeout (0:01:00)!
+Thread 0x0000711bf5c772c0 (most recent call first):
+  File "/home/tshi/lammps/matterweave/matterweave/differentiation.py", line 16 in unary
+  File "/home/tshi/lammps/matterweave/matterweave/differentiation.py", line 26 in __neg__
+  File "/home/tshi/lammps/matterweave/matterweave/differentiation.py", line 29 in __sub__
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 117 in <genexpr>
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 117 in _compact_feature
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 130 in _feature
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 349 in <listcomp>
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 349 in _graph
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 370 in _evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/periodic_images.py", line 148 in _evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/potentials.py", line 26 in evaluate_with_virial
+  File "/home/tshi/lammps/matterweave/matterweave/core.py", line 370 in evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/array_md.py", line 791 in periodic_md
+  File "/home/tshi/lammps/matterweave/tests/test_neural_images.py", line 139 in test_finite_ensembles_and_exact_restart
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 549 in _callTestMethod
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 591 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 650 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 122 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 84 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 122 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 84 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/runner.py", line 184 in run
+  File "<stdin>", line 3 in <module>
+Timeout (0:01:00)!
+Thread 0x0000711bf5c772c0 (most recent call first):
+  File "/home/tshi/lammps/matterweave/matterweave/differentiation.py", line 20 in __add__
+  File "/home/tshi/lammps/matterweave/matterweave/differentiation.py", line 95 in dot
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 141 in _feature
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 349 in <listcomp>
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 349 in _graph
+  File "/home/tshi/lammps/matterweave/matterweave/neural_network.py", line 370 in _evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/periodic_images.py", line 148 in _evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/potentials.py", line 26 in evaluate_with_virial
+  File "/home/tshi/lammps/matterweave/matterweave/core.py", line 370 in evaluate
+  File "/home/tshi/lammps/matterweave/matterweave/core.py", line 481 in evaluate_step
+  File "/home/tshi/lammps/matterweave/matterweave/core.py", line 490 in velocity_verlet
+  File "/home/tshi/lammps/matterweave/matterweave/finite_thermostats.py", line 21 in steps
+  File "/home/tshi/lammps/matterweave/matterweave/array_aspheres.py", line 102 in ellipsoid_frames
+  File "/home/tshi/lammps/matterweave/matterweave/array_md.py", line 421 in periodic_md
+  File "/home/tshi/lammps/matterweave/tests/test_neural_images.py", line 136 in test_finite_ensembles_and_exact_restart
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 549 in _callTestMethod
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 591 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/case.py", line 650 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 122 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 84 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 122 in run
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/suite.py", line 84 in __call__
+  File "/tmp/gpview-jammy-root/usr/lib/python3.10/unittest/runner.py", line 184 in run
+  File "<stdin>", line 3 in <module>
+ok
+test_imported_files_deleted_before_protocol_restart (tests.test_neural_images.NeuralImagesArrays) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 253.144s
+
+OK
