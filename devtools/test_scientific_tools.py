@@ -7,6 +7,7 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+from unittest.mock import patch
 
 try:import numpy as np
 except ImportError:np=None
@@ -16,6 +17,32 @@ from benchmarks.fluid_free_energy import analyze_windows,inefficiency,initial,ov
 
 @unittest.skipUnless(np is not None,'NumPy is optional')
 class ScientificDiagnostics(unittest.TestCase):
+    def test_confirmation_replica_analysis_preserves_nonzero_finite_n_offsets(self):
+        from benchmarks.fluid_confirmation_analysis import analyze_replica
+        settings=dict(particles=108,temperature=1.5,activations=[0.,.2,.3,.4,.6,.8,.9,1.],sample_interval=.1)
+        windows=[dict(energy=[[1.5*i for i in range(8)] for _ in range(20)],kinetic=[1.]*20,structure=[1.]*20,pressure=[.3]*20,coordination=[.5]*20) for _ in range(8)]
+        with patch('os.sched_getaffinity',return_value={0}):result=analyze_replica(0,windows,settings)
+        self.assertEqual(result['status'],'complete')
+        self.assertAlmostEqual(result['mbar_per_particle'],10.5/108,places=12)
+        self.assertAlmostEqual(result['paired_coarse']['mbar_per_particle'],10.5/108,places=12)
+        self.assertLess(result['unsampled_midpoint_endpoint_difference'],1e-12)
+
+    @unittest.skipUnless(importlib.util.find_spec('scipy') is not None,'cut-flow diagnostics require SciPy')
+    def test_log_cut_flow_resolves_wrong_offset_in_nearly_disjoint_states(self):
+        from benchmarks.fluid_independent import cut_flow_certificate
+        reduced=np.asarray([[0.]*10+[100.]*10,[100.]*10+[0.]*10])
+        good=cut_flow_certificate(reduced,[10,10],[0.,0.])
+        bad=cut_flow_certificate(reduced,[10,10],[0.,20.])
+        self.assertLess(good['maximum_absolute_log_flow_imbalance'],1e-12)
+        self.assertAlmostEqual(bad['cuts'][0]['log_flow_imbalance'],-40.,places=10)
+
+    def test_conditioned_reference_restores_known_state_constants_and_unsampled_targets(self):
+        from benchmarks.fluid_conditioning import conditioned_estimate
+        values=np.asarray([[0.]*12,[30.]*12,[-20.]*12])
+        result=conditioned_estimate(values,[5,0,7],temperature=1.5)
+        np.testing.assert_allclose(result.reduced_free_energies,[0.,30.,-20.],atol=1e-10)
+        np.testing.assert_allclose(result.free_energies,[0.,45.,-30.],atol=1e-10)
+
     def test_cost_ratio_has_known_variance_scaling_and_requires_every_replica(self):
         from benchmarks.fluid_sensitivity import paired_cost
         settings=dict(replicas=8,activations=list(range(8)),burn_time=8.,production_time=32.,timesteps=[.002],sample_interval=.1)
@@ -38,6 +65,10 @@ class ScientificDiagnostics(unittest.TestCase):
         self.assertLess(result['maximum_profile_error'],1e-12)
         self.assertLess(result['maximum_overlap_error'],1e-12)
         self.assertLess(result['bar_endpoint_error'],1e-12)
+        wrong=dict(reference,mbar_profile_per_particle=[0.,1.,2.])
+        mismatch=compare(windows,wrong,dict(temperature=1.5,particles=108))
+        self.assertFalse(mismatch['passed']);self.assertGreater(mismatch['maximum_profile_error'],1.)
+        json.dumps(mismatch)
 
     def test_replica_recovery_rejects_data_or_physical_input_changes(self):
         from benchmarks.fluid_confirmation import collection_identity,verify_replica

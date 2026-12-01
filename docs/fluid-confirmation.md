@@ -99,3 +99,29 @@ The first command collects just replica zero; replicas one through seven
 must also finish before merging. Recovery checks the numerical environment
 and physical inputs while retaining the original worker's CPU affinity in
 its metadata. It permits a different allowed CPU for a recovered job.
+
+## Numerical conditioning
+
+For the published follow-up analysis, use the parallel reference-analysis
+command after all replicas are collected:
+
+```sh
+python3 -m benchmarks.fluid_confirmation_analysis --data build/confirmation-32 \
+  --particles 32 --merge --workers 8
+python3 -m benchmarks.fluid_sensitivity --data build/confirmation-32 \
+  --out build/confirmation-32-sensitivity.json --workers 8
+```
+
+These commands use state-constant invariance to initialize the same MBAR
+equations close to their root. Adjacent BAR supplies constants a_i; the
+reference solver receives u'_i = u_i - a_i and the result restores each
+a_i - a_reference. This computational conditioning was introduced after
+collection began. It changes no trajectory, selected frame, count,
+estimator, solver tolerance or statistical definition in the frozen plan.
+
+Analytic constant ensembles, including an unsampled target, check offset
+restoration. The original pilot roots supply a second numerical control.
+Independent PyMBAR always uses the original unshifted energies. This
+comparison also checks any floating-point rounding introduced by subtracting
+the constants. Conditioning code hashes and solver diagnostics are saved.
+The sampling protocol file itself remains unchanged.

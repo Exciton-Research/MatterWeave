@@ -2,12 +2,16 @@
 """Apply the frozen structural and trajectory-length sensitivity analyses."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
+import os
 import hashlib
 import json
 from math import ceil
 from pathlib import Path
 
 from benchmarks.fluid_free_energy import analyze_windows,interval
+from benchmarks.fluid_conditioning import conditioned_analysis
 from benchmarks.fluid_independent import observations
 
 
@@ -39,15 +43,16 @@ def estimate(windows,settings,strides):
         return dict(status='failed',error_type=type(error).__name__,reason=str(error))
 
 
-def analyze(folder):
+def sensitivity_replica(arguments):
+    reference,windows,settings=arguments
     import numpy as np
-    source=json.loads((folder/'results.json').read_text());settings=source['settings'];k=len(settings['activations']);n=settings['particles']
-    assert len(source['cases'])==1 and settings['replicas']==8
-    if hashlib.sha256((folder/'samples.csv').read_bytes()).hexdigest()!=source['samples_sha256']:raise ValueError('sample digest differs')
-    data=observations(folder,k);keep=[i for i,value in enumerate(settings['activations']) if value!=.3]
-    coarse_settings=dict(settings,activations=[settings['activations'][i] for i in keep]);replicas=[]
-    for reference in source['cases'][0]['replicas']:
-        replica=reference['replica'];windows=[data[0,replica,i] for i in range(k)];strides=reference['selected_strides']
+    k=len(windows);n=settings['particles'];keep=[i for i,value in enumerate(settings['activations']) if value!=.3]
+    coarse_settings=dict(settings,activations=[settings['activations'][i] for i in keep])
+    if hasattr(os,'sched_getaffinity'):
+        allowed=sorted(os.sched_getaffinity(0));extra=[cpu for cpu in allowed if cpu>=16]
+        if extra:os.sched_setaffinity(0,{extra[reference['replica']%len(extra)]})
+    with conditioned_analysis():
+        replica=reference['replica'];strides=reference['selected_strides']
         def coarse(values):
             return [{key:np.asarray(value)[:,keep].tolist() if key=='energy' else value for key,value in values[i].items()} for i in keep]
         structural=[max(strides[i],ceil(reference['correlation'][i]['structure']['g'])) for i in range(k)]
@@ -61,7 +66,19 @@ def analyze(folder):
             count=len(window['energy']);energy=np.asarray(window['energy'])[:,i]/n;structure=np.asarray(window['structure'])
             result['energy_half_difference_per_particle'].append(float(energy[count//2:].mean()-energy[:count//2].mean()))
             result['structure_half_difference'].append(float(structure[count//2:].mean()-structure[:count//2].mean()))
-        replicas.append(result)
+        return result
+
+
+
+def analyze(folder,workers=8):
+    import numpy as np
+    source=json.loads((folder/'results.json').read_text());settings=source['settings'];k=len(settings['activations']);n=settings['particles']
+    assert len(source['cases'])==1 and settings['replicas']==8
+    if hashlib.sha256((folder/'samples.csv').read_bytes()).hexdigest()!=source['samples_sha256']:raise ValueError('sample digest differs')
+    data=observations(folder,k);keep=[i for i,value in enumerate(settings['activations']) if value!=.3]
+    coarse_settings=dict(settings,activations=[settings['activations'][i] for i in keep]);replicas=[]
+    tasks=[(reference,[data[0,reference['replica'],i] for i in range(k)],settings) for reference in source['cases'][0]['replicas']]
+    with ProcessPoolExecutor(max_workers=workers,mp_context=get_context('spawn')) as pool:replicas=list(pool.map(sensitivity_replica,tasks))
     summary={}
     for label in ('structural_refined','structural_coarse'):
         valid=[r[label]['mbar_per_particle'] for r in replicas if r[label]['status']=='complete']
@@ -81,12 +98,13 @@ def analyze(folder):
     summary['structure_half_difference']=[interval([r['structure_half_difference'][i] for r in replicas]) for i in range(k)]
     return dict(settings=settings,replicas=replicas,summary=summary,source_results_sha256=hashlib.sha256((folder/'results.json').read_bytes()).hexdigest(),
                 samples_sha256=source['samples_sha256'],program_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                conditioning_source_sha256=hashlib.sha256(Path(__file__).with_name('fluid_conditioning.py').read_bytes()).hexdigest(),
                 interpretation='Prespecified sensitivity analyses. All eight replicas are retained; failures are reported and intervals require complete results. Prefixes are nested and correlated. Pointwise intervals and short correlation estimates do not establish equilibration or coverage.')
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--data',type=Path,required=True);parser.add_argument('--out',type=Path,required=True);args=parser.parse_args()
-    report=analyze(args.data);args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['summary']))
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--data',type=Path,required=True);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--workers',type=int,default=8);args=parser.parse_args()
+    report=analyze(args.data,args.workers);args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['summary']))
 
 
 if __name__=='__main__':main()
