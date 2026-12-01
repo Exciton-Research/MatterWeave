@@ -1,0 +1,147 @@
+{
+  "protocol_sha256": "171ef6889bd660901935ab0145b5465ccb297469c9ae6bdc5fd30997b9df93b9",
+  "cases": [
+    {
+      "name": "temperature-r0-from0.2-to1.6",
+      "replica": 0,
+      "family": "temperature",
+      "target": 1.6,
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "particles": 108,
+      "status": "completed",
+      "result_directory": "raw/temperature-r0-from0.2-to1.6",
+      "original_early_mean": 1.6366409195941967,
+      "continued_late_mean": 1.5991038841487868,
+      "block_means": [
+        1.5998974436763067,
+        1.6449638028453686,
+        1.5619719579589653,
+        1.5526185120614935,
+        1.5956934368685132,
+        1.6011674533865048,
+        1.6419618043237514,
+        1.5945566620693912
+      ],
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      },
+      "metrics": {
+        "mean_temperature": 1.5991038841487868
+      },
+      "output_sha256": {
+        "checkpoint.npz": "e7209c655c0801c7645c11c1e1d3ae4de167e06c8631186c00bd812caf8b27b9",
+        "energies.csv": "20cede5f68072a57aca33835bef6eaf5875b155b63addbec3523947c7ef117bf",
+        "input.json": "0d1a450e7d6865ed8e589f816e62fe31bac26040d27818bc7103a0e103f1e5b4",
+        "run.json": "6b6993591e40bb143e99bbf11c70fbdac0ffb857df43f1bb788bd08de224dbdd",
+        "trajectory.dump": "796265b2005d4dc64d677fd6a7cc3ff97b85621d63d25ada8ec600300d8c0a3c"
+      }
+    },
+    {
+      "name": "temperature-r1-from0.2-to1.6",
+      "replica": 1,
+      "family": "temperature",
+      "target": 1.6,
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "particles": 108,
+      "status": "completed",
+      "result_directory": "raw/temperature-r1-from0.2-to1.6",
+      "original_early_mean": 1.622536256723069,
+      "continued_late_mean": 1.5954915306526634,
+      "block_means": [
+        1.603633629395309,
+        1.5917362833722082,
+        1.6026244761762087,
+        1.5766702065495242,
+        1.5567283133735268,
+        1.6288312684947894,
+        1.6324819962845378,
+        1.5712260715752027
+      ],
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      },
+      "metrics": {
+        "mean_temperature": 1.5954915306526634
+      },
+      "output_sha256": {
+        "checkpoint.npz": "a3cb5d13a204c258fbc745ec3ee2767d75cb0aa45acbc2b4622f182418e978d3",
+        "energies.csv": "49dac1469d8abf378525004cca276dd9986e16b0aa2ef8e6394cb7e5eaaea4b8",
+        "input.json": "c87b7e85e83ee54b2e0a218decc5713b19d55ecfe767522c58fdd7f4cd3ea028",
+        "run.json": "0cee460afcaef0c629915c7ae22c3bb810c14650ab46b0ea5d47707144196f1e",
+        "trajectory.dump": "9b1c6219dbbe5b84b4647d1cf892481081f321270e488e64ddad5b985245445c"
+      }
+    },
+    {
+      "name": "temperature-r2-from0.2-to1.6",
+      "replica": 2,
+      "family": "temperature",
+      "target": 1.6,
+      "model": "lj",
+      "dt": 0.002,
+      "initial_temperature": 0.2,
+      "particles": 108,
+      "status": "completed",
+      "result_directory": "raw/temperature-r2-from0.2-to1.6",
+      "original_early_mean": 1.6235750596123957,
+      "continued_late_mean": 1.5826560121418314,
+      "block_means": [
+        1.591603715413723,
+        1.5255089377007107,
+        1.575518813326059,
+        1.5735990201636172,
+        1.562350345551881,
+        1.6118524267426713,
+        1.6176925324825795,
+        1.6031223057534094
+      ],
+      "analysis_window": {
+        "discard_step": 10000,
+        "end_step": 50000,
+        "block_steps": 5000
+      },
+      "metrics": {
+        "mean_temperature": 1.5826560121418314
+      },
+      "output_sha256": {
+        "checkpoint.npz": "bfc879918127b34b540f699467ae4a85cd6a01edb888decb73fcd8f9a4178f23",
+        "energies.csv": "ba4def152064a7541a36d9d0cb3a9f703eda47cd4e64d8511d5acd4232da0b6c",
+        "input.json": "f7226fa63ebfe5bff1df78072983e91f055c5f280b18e93f6b7b702fcdfb0bd6",
+        "run.json": "d7005a98352e28a331b2005ce9a3c43e0cec7d92a71e00924b0379bfdf81e826",
+        "trajectory.dump": "ff06f04e9e2df88d14d79d1473eee076a821141998169a59cd5b6a30accbd845"
+      }
+    }
+  ],
+  "count": 3,
+  "failed": 0,
+  "original_interval": {
+    "mean": 1.6275840786432205,
+    "lower": 1.6080571833405826,
+    "upper": 1.6471109739458585,
+    "replicas": [
+      1.6366409195941967,
+      1.622536256723069,
+      1.6235750596123957
+    ],
+    "n": 3
+  },
+  "continued_interval": {
+    "mean": 1.592417142314427,
+    "lower": 1.5709437838929152,
+    "upper": 1.613890500735939,
+    "replicas": [
+      1.5991038841487868,
+      1.5954915306526634,
+      1.5826560121418314
+    ],
+    "n": 3
+  },
+  "limitations": "Three originally selected replicas, conditional diagnostic. Preserved physical phase; descriptive Student intervals do not certify equilibration or coverage."
+}
