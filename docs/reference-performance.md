@@ -9,14 +9,13 @@ model and requested observations.
 
 The supported-scope audit exposed excessive denominator growth in exact
 rational pressure sums. The corrected evaluator caches cutoff values and
-accumulates an enclosing binary interval for cell work and Cartesian forces. It accepts a sum
+accumulates an enclosing binary interval for cell work. It accepts that sum
 only when both endpoints round to the same double; otherwise it repeats with
 the exact rational sum. This preserves the original correctly rounded result
 without routinely growing one denominator across all interacting pairs.
-Force rounding preserves the sign of an underflowed zero. Ambiguous force
-or work rounding repeats the full evaluation before updating the incoming
-virial tally. Neighbor searches compute each observed type-pair cutoff once
-per search; pair ordering and arithmetic remain unchanged.
+Cartesian forces retain their exact rational sums, including the sign of
+an underflowed zero. Neighbor searches compute each observed type-pair
+cutoff once per search; pair ordering and arithmetic remain unchanged.
 
 Radial forces that underflow as floats are recovered before dimensional
 contractions. A force can round to zero while its product with a very large
@@ -26,6 +25,13 @@ Final outputs must still fit finite floats. Existing periodic-image bounds
 and enumeration limits continue to apply.
 
 ## Measured costs
+
+The [longer matched-limit measurements](reference-benchmarks.md) add five
+12-step trials per model and separate initialization, force evaluation,
+pressure and JSON output costs, with complete CPU and runtime provenance.
+They measure the additional neighbor-cutoff optimization.
+
+### Historical audit timings
 
 The matched activation-one control uses Python 3.14.4, NumPy 2.5.5, one CPU,
 one BLAS/OpenMP thread, three repetitions of three timed NVE steps, and
