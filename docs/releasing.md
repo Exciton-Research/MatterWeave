@@ -22,11 +22,28 @@ python devtools/ci.py installed
 python devtools/release.py --dist dist --out build/release-manifest.json
 ```
 
+Read the actual package workflow results for the exact committed revision:
+
+```sh
+python devtools/ci_status.py --sha HEAD --out build/ci-receipt.json --require-success
+python devtools/release.py --dist dist --out build/release-manifest.json \
+  --ci-report build/ci-receipt.json --final
+```
+
+The CI checker requires successful required steps in all twelve named jobs.
+It handles re-runs by selecting the latest attempt of each matrix job.
+A missing, skipped, failed or wrong-commit job cannot satisfy the final
+release check. The optional `--wait-seconds 1800` polls a pending run.
+Private repositories need authenticated Actions read access through
+`GH_TOKEN`, `GITHUB_TOKEN` or an authenticated `gh` installation. Configure
+credentials locally; do not put them in repository files or chat messages.
+HTTP errors are recorded as unavailable results, never successful checks.
+
 The inventory compares every runtime module in the wheel and source archive
 with the checkout and records SHA256 digests. It also checks selected docs,
 the paper and fixture files in the archive. The default creates a draft
 inventory and lists missing owner metadata. Use `--final` only when those
-fields and files are complete and the working tree is clean. These content
+fields and files are complete, the CI receipt passes, and the working tree is clean. These content
 checks supplement tests; they do not establish scientific accuracy or
 remote CI success.
 
