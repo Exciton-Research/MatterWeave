@@ -18,6 +18,8 @@ from benchmarks.research_followup import digest, write_json
 CRITICAL = 2.364624252
 ENGINES = ('native', 'lammps')
 ELASTIC = ('C11', 'C12', 'C44', 'B')
+ANALYSIS_HELPERS = ('benchmarks/copper_confirmation.py', 'benchmarks/copper_temperature_analysis.py',
+                    'benchmarks/fluid_free_energy.py', 'benchmarks/research_followup.py')
 
 
 def uncertainty(center, variance):
@@ -184,8 +186,10 @@ def analyze(data, write=True):
                 partitions.append(dict(particles=n, engine=engine, components={k: contrasts(a[k]['replicas'], b[k]['replicas'], c[k]['replicas']) for k in ELASTIC}))
         for target in (low, high):
             selected = [r for r in bases if r['side'] == side and r['target'] == target]
+            keys = ('lattice', 'temperature', 'internal_temperature', 'full_temperature', 'pressure', 'com_kinetic_fraction')
             npt_groups.append(dict(particles=n, target_K=target, engines={engine: {k: interval(details[r['name']]['metrics'][engine]['means'][k] for r in selected)
-                for k in ('lattice', 'temperature', 'internal_temperature', 'full_temperature', 'pressure', 'com_kinetic_fraction')} for engine in ENGINES}))
+                for k in keys} for engine in ENGINES},
+                paired_engine_difference={k: interval(details[r['name']]['metrics']['native']['means'][k]-details[r['name']]['metrics']['lammps']['means'][k] for r in selected) for k in keys}))
     case_index = {}
     for name, detail in details.items():
         payload = json_bytes(detail); relative = 'case-analysis/'+name+'.json.gz'
@@ -195,6 +199,7 @@ def analyze(data, write=True):
             destination.write_bytes(gzip.compress(payload, mtime=0))
     report = dict(settings=p, groups=groups, npt_groups=npt_groups, expansion=expansions, softening=softening, volume_temperature=partitions,
                   replica_stiffness=estimates, cases=case_index, receipt_sha256=receipts, protocol_sha256=environment['protocol_sha256'], analysis_sha256=digest(__file__),
+                  analysis_helper_sha256={name: digest(Path(__file__).resolve().parents[1]/name) for name in ANALYSIS_HELPERS},
                   interpretation='Eight independent parents; paired strain branches, covariance-aware fixed-volume contrasts. Approximate pointwise df=7 intervals with unverified coverage. No data-dependent exclusions.')
     records = []
     for case in bases+strains:
