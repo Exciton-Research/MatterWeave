@@ -137,6 +137,10 @@ def bridge_analysis(folder):
             raise ValueError("merged observations differ from verified replica records")
     data = observations(folder, k)
     results = []
+    schedules = [("eleven", settings["activations"]), ("eight", settings["retained_eight"]), ("seven", settings["retained_seven"])]
+    if "retained_eleven" in settings:
+        schedules[0] = ("fifteen", settings["activations"])
+        schedules.insert(1, ("eleven", settings["retained_eleven"]))
     for replica in range(settings["replicas"]):
         windows = [data[0, replica, i] for i in range(k)]
         expected = round(settings["production_time"]/settings["sample_interval"])
@@ -144,8 +148,11 @@ def bridge_analysis(folder):
             raise ValueError("bridge windows do not contain the planned observations")
         diagnostic = analyze_windows(windows, settings, mbar=False)
         strides = [ceil(max(entry[name]["g"] for name in ("energy", "kinetic", "acceptance", "structure"))) for entry in diagnostic["correlation"]]
+        if "fixed_common_strides" in settings:
+            for index, activation in enumerate(settings["retained_eleven"]):
+                strides[settings["activations"].index(activation)] = settings["fixed_common_strides"][replica][index]
         record = dict(replica=replica, strides=strides, schedules={})
-        for label, grid in (("eleven", settings["activations"]), ("eight", settings["retained_eight"]), ("seven", settings["retained_seven"])):
+        for label, grid in schedules:
             keep = [settings["activations"].index(value) for value in grid]
             selected = subset(windows, keep)
             local = dict(settings, activations=grid)
@@ -172,13 +179,15 @@ def bridge_analysis(folder):
             print(json.dumps(dict(replica=replica, schedule=label, status=record["schedules"][label]["status"])), flush=True)
         results.append(record)
     summaries = {}
-    for name in ("eleven", "eight", "seven"):
+    for name, _ in schedules:
         complete = [row["schedules"][name] for row in results if row["schedules"][name]["status"] == "completed"]
         summaries[name] = dict(completed=len(complete), planned=settings["replicas"],
             independent_matches=sum(row["independent"]["passed"] for row in complete),
             endpoints=replica_interval(row["reference"]["mbar_per_particle"] for row in complete) if len(complete) >= 2 else None,
             minimum_adjacent_overlap=[min(row["reference"]["overlap"]["adjacent"]) for row in complete],
             maximum_log_cut_imbalance=[row["independent"]["source_cut_flow"]["maximum_absolute_log_flow_imbalance"] for row in complete])
+        if name == "fifteen":
+            summaries[name]["operational_overlap_target_met"] = len(complete) == settings["replicas"] and all(value >= .01 for value in summaries[name]["minimum_adjacent_overlap"])
     import pymbar
     import scipy
     report = dict(settings=settings, replicas=results, summary=summaries, samples_sha256=digest(folder/"samples.csv"),
