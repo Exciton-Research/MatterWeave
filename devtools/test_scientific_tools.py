@@ -6,11 +6,19 @@ import unittest
 try:import numpy as np
 except ImportError:np=None
 
-from benchmarks.fluid_free_energy import inefficiency,overlap
+from benchmarks.fluid_free_energy import analyze_windows,inefficiency,overlap
 
 
 @unittest.skipUnless(np is not None,'NumPy is optional')
 class ScientificDiagnostics(unittest.TestCase):
+    def test_identical_state_free_energy_and_fixed_common_sample_selection(self):
+        windows=[dict(energy=[[0.,0.,0.] for _ in range(20)],kinetic=list(range(20)),structure=[1.]*20) for _ in range(3)]
+        result=analyze_windows(windows,dict(temperature=1.),fixed_strides=[2,3,4])
+        self.assertEqual(result['selected_counts'],[10,7,5])
+        self.assertEqual(result['selected_strides'],[2,3,4])
+        self.assertEqual(result['bar_per_particle'],0.)
+        self.assertEqual(result['mbar_per_particle'],0.)
+
     def test_identical_ensembles_have_maximal_overlap(self):
         result=overlap(np.zeros((2,20)),(10,10),(0.,0.))
         np.testing.assert_allclose(result['matrix'],.5,atol=1e-14)
