@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\input{generated/followup-numbers}
+\title{Elastic anisotropy of FCC copper under a tabulated\\
+embedded-atom model: numerical convergence and\\low-temperature experimental context}
+\author{Author names and affiliations to be supplied}
+\date{Working manuscript, 1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agreement between simulation programs establishes implementation consistency,
+whereas agreement with a physical material also depends on the potential and
+thermodynamic conditions. We examine this distinction through the equation
+of state and anisotropic elastic response of defect-free FCC copper under the
+Foiles--Baskes--Daw universal-3 embedded-atom potential. Static calculations at
+108 and 256 atoms combine hydrostatic relaxation, four strain amplitudes,
+independent stress and energy derivatives, and 94 matched LAMMPS controls.
+The equilibrium lattice parameter is $\CopperLattice$~angstrom and the
+stress-derived constants are $C_{11}=\CopperCOneOne$,
+$C_{12}=\CopperCOneTwo$ and $C_{44}=\CopperCFourFour$~GPa.
+The resulting cubic anisotropy is $\CopperAnisotropy$, giving directional
+Young moduli from $\CopperYoungOneZeroZero$~GPa along [100] to
+$\CopperYoungOneOneOne$~GPa along [111]. Despite small source-program
+residuals, the static constants differ from the low-temperature ultrasonic
+reference, most visibly in longitudinal and shear response. Finite-strain
+and subtraction effects are separately resolved by derivative-route and
+cell-size comparisons. This provides a material-specific assessment of one
+classical potential, with temperature, quantum and calibration limits kept
+distinct from numerical agreement.
+\end{abstract}
+
+\section{Introduction}
+
+The elastic response of a cubic metal depends on three independent
+stiffnesses. Their combinations determine compression, shear stability and
+orientation-dependent compliance. An atomistic model can therefore reproduce
+an equilibrium lattice spacing while predicting a different response to
+particular loading directions. Numerical controls and physical comparisons
+are both needed to interpret such a result.
+
+Embedded-atom models represent metallic cohesion through a pair contribution
+and an embedding energy that depends on the local environment. We use the
+published universal-3 copper functions of Foiles, Baskes and Daw~\cite{foiles1986},
+without refitting. The study asks how consistently their small-strain
+response can be measured in two implementations and how the resulting
+anisotropy compares with experimental elastic response. LAMMPS supplies
+matched numerical controls~\cite{thompson2022}; the physical context is the
+ultrasonic copper study of Overton and Gaffney~\cite{overton1955}.
+
+Elastic properties were among the fitting targets for this potential family.
+Consequently, these comparisons are not held-out validation of a new force
+field. The value of the calculation is a reproducible distinction between
+numerical convergence, directional material response and the limits of the
+selected model and temperature reference.
+
+\section{Model and methods}
+
+\subsection{Static configurations and equation of state}
+
+The potential file is \texttt{Cu\_u3.eam}, identified by its complete digest
+in the archived protocol. Its native funcfl reader uses the documented table
+and interpolation conventions. We construct periodic $3^3$ and $4^3$
+conventional FCC cells, containing 108 and 256 atoms. Potential cutoffs fit
+within the half-cell heights throughout the prescribed scan. All velocities
+are zero, and no finite-temperature or quantum-nuclear calculation is implied.
+
+Twenty-one lattice parameters span 3.45--3.80~angstrom. A separate bisection
+locates zero native hydrostatic pressure within a 3.55--3.70~angstrom bracket,
+stopping at a bracket width below $10^{-9}$~angstrom. Every probe is retained.
+The volume per atom is $v=a^3/4$. A cubic fit of energy per atom against
+$v-v_0$ within 0.04~angstrom of the root supplies an additional finite-range
+bulk-modulus diagnostic, $B=v_0\,\partial^2(E/N)/\partial v^2$. Its fit-range
+error is not a statistical uncertainty estimate.
+
+\subsection{Homogeneous strain and elastic derivatives}
+
+Positions and cell vectors undergo the same affine transformation. We use
+isotropic stretch, uniaxial $x$ stretch and simple $xy$ shear, with both signs
+of strain amplitudes $h=10^{-4}$, $5\times10^{-4}$, $10^{-3}$ and
+$2\times10^{-3}$. In simple shear $F_{xy}=\gamma$ and the diagonal of the
+deformation gradient remains one. The engineering shear is therefore twice
+the infinitesimal symmetric off-diagonal strain. Perfect homogeneously
+strained FCC configurations remain internally stationary by symmetry.
+
+Pressure is positive in compression. At zero prestress the response routes
+are
+\begin{align}
+C_{11}&=-\frac{\partial P_{xx}}{\partial e_x}, &
+C_{12}&=-\frac{\partial P_{yy}}{\partial e_x}, &
+C_{44}&=-\frac{\partial P_{xy}}{\partial\gamma},\\
+B&=-\frac{1}{3}\frac{\partial P_{\rm iso}}{\partial e_{\rm iso}}.
+\end{align}
+Independent central energy curvatures give
+\begin{equation}
+C_{11}=\frac{E_{xx}''}{V_0},\qquad
+C_{44}=\frac{E_{xy}''}{V_0},\qquad
+B=\frac{E_{\rm iso}''}{9V_0},\qquad
+C_{12}=\frac{3B-C_{11}}{2}.
+\end{equation}
+The primary constants use the stress route at the smallest prescribed
+amplitude. All other amplitudes and energy-route results remain in the record.
+This selection precedes collection; it is not chosen from the apparent agreement.
+
+For cubic compliance, the direction-dependent Young modulus obeys
+\begin{equation}
+\frac{1}{E(\boldsymbol n)}=S_{11}
+-2\left(S_{11}-S_{12}-\frac{S_{44}}{2}\right)
+\left(n_x^2n_y^2+n_y^2n_z^2+n_z^2n_x^2\right),
+\end{equation}
+where $\boldsymbol n$ is a unit direction. We report [100], [110] and [111]
+responses and $A=2C_{44}/(C_{11}-C_{12})$.
+
+\subsection{Numerical and physical controls}
+
+Every scan and strain state is evaluated in MatterWeave and the recorded
+LAMMPS executable using identical coordinates, cells and potential bytes.
+Jittered configurations at both sizes avoid relying only on symmetry-zero
+forces. Central energy differences at six selected coordinates per size use
+a displacement of $10^{-5}$~angstrom and a fixed $10^{-6}$~eV/angstrom force
+criterion. Matched source tolerances are $10^{-8}$~eV/atom for energy,
+$10^{-7}$~eV/angstrom for force and $10^{-8}$~eV/angstrom$^3$ for pressure.
+The pinned LAMMPS pressure conversion is retained for program comparisons;
+reported moduli use 160.2176634~GPa per eV/angstrom$^3$.
+
+The experimental values are the present-measurement rows of Table~III in
+Overton and Gaffney~\cite{overton1955}. The primary physical context is 4.2~K.
+The 300~K row is shown separately, without treating the static model as a
+finite-temperature simulation. These are ultrasonic adiabatic stiffnesses,
+whereas the calculation is a static energy response. Temperature, nuclear
+zero-point effects and possible calibration dependence limit the comparison.
+
+\section{Results and discussion}
+
+\subsection{Equilibrium and implementation agreement}
+
+The zero-pressure lattice parameter is $\CopperLattice$~angstrom. All 94
+matched configurations pass the preset controls. Maximum energy, force and
+pressure differences are $\CopperMaxEnergy$~eV/atom,
+$\CopperMaxForce$~eV/angstrom and $\CopperMaxPressure$~eV/angstrom$^3$,
+respectively. The jittered force-derivative controls also pass.
+Figure~\ref{fig:copper-response} shows the equation of state and resulting
+elastic response. The two supercell sizes reproduce the same local stress
+response within the recorded numerical differences; this is a finite-cutoff
+cell-consistency check, not a general thermodynamic-limit result.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{copper-response-figure.pdf}
+\caption{Static copper response. (A) Native and matched source equations of
+state. (B) Static EAM stiffnesses and experimental temperature context.
+(C) Directional Young modulus in the (001) plane, with angle zero along
+[100]. (D) Selected directional moduli. Experimental directional moduli are
+derived from the measured stiffnesses, rather than additional independent
+measurements. The 300-K values are contextual; no 300-K dynamics is performed.}
+\label{fig:copper-response}
+\end{figure}
+
+\subsection{Directional stiffness and model discrepancy}
+
+The primary bulk modulus is $\CopperBulk$~GPa. The stiffnesses yield
+$A=\CopperAnisotropy$ and Young moduli $\CopperYoungOneZeroZero$,
+$\CopperYoungOneOneZero$ and $\CopperYoungOneOneOne$~GPa along [100], [110]
+and [111], respectively. The contrast between these directions is a physical
+property of the chosen model, rather than an uncertainty from sample noise.
+
+\begin{table}[ht]
+\centering
+\input{generated/copper-table}
+\caption{Stiffnesses in GPa. Percent differences use the 4.2-K reference.
+The static calculation and ultrasonic measurements have distinct thermal and
+response conventions; elastic constants were fitting targets for the potential
+family. The final column is room-temperature context.}
+\end{table}
+
+Small implementation residuals coexist with percent-level differences from
+the low-temperature reference. In particular, longitudinal and shear response
+remain different after cell-size and derivative controls. Changing the
+experimental temperature row changes the apparent agreement without changing
+the calculated potential. A single favorable property or temperature reference
+therefore cannot establish general material accuracy. The present calculation
+does not partition the discrepancy into thermal, zero-point and empirical
+parameterization contributions.
+
+\subsection{Numerical resolution of elastic derivatives}
+
+Figure~\ref{fig:copper-convergence} separates derivative routes. Small strain
+amplitudes amplify subtraction of extensive energies, whereas larger
+amplitudes admit finite-strain terms. The energy route consequently has a
+different numerical resolution from a direct stress slope, even when energy
+and force controls agree closely between programs. The local cubic EOS fit
+also retains finite-range curvature error. We preserve these differences
+instead of assigning them a confidence interval or selecting a favorable
+amplitude after inspecting the results.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{copper-convergence-figure.pdf}
+\caption{Derivative-route convergence. (A) $C_{44}$ from stress slopes and
+energy curvature at both sizes. (B) Maximum difference between the routes
+over $C_{11}$, $C_{12}$, $C_{44}$ and $B$. These are deterministic numerical
+differences, not independent experimental or statistical error bars.}
+\label{fig:copper-convergence}
+\end{figure}
+
+\section{Conclusions}
+
+The calculations distinguish reproducible response of one EAM model from
+accuracy for copper. Matched programs agree, while directional stiffness and
+differences from low-temperature measurements remain physical questions.
+Independent derivative routes expose subtraction and finite-strain errors.
+These controls support the recorded static workflow; finite-temperature and
+defect properties require separate studies.
+
+\section*{Data, software and author information}
+
+Protocols, potential/executable digests, all 94 source comparisons and figure
+inputs are archived under \path{benchmarks/results/research-followup/copper/}.
+Editable benchmark and plot source accompanies the records. Desktop views
+are static configurations, not time trajectories. Author names, affiliations,
+contributions, funding and competing interests remain pending. This working
+manuscript is unsubmitted and has no assigned archival identifier.
+
+\begingroup
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+\end{document}
