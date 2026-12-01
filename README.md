@@ -10,8 +10,11 @@ reference calculations for comparable models. Supported combinations, bounds
 and intentional differences are documented in [native coverage](docs/native-coverage.md).
 
 Start with the [user guide](docs/user-guide.md) or browse the
-[documentation index](docs/README.md). A [research manuscript](paper/README.md)
-describes the implementation and its recorded validation evidence.
+[documentation index](docs/README.md). The [scientific working papers](paper/README.md)
+report interacting-fluid free energies and FCC copper response, with
+recorded protocols, observations and limitations. The
+[finite-temperature copper guide](docs/copper-temperature.md) connects the
+material measurements, matched calculations and recorded simulation videos.
 
 ## Installation choices
 

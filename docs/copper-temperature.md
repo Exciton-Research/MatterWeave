@@ -13,6 +13,11 @@ and simple-shear strains of magnitude 0.005. The branches last 12 ps, with
 primary interval [4,12) ps. Two 108-atom replica-zero cases additionally use
 strain 0.01 as a sensitivity check. These 108 branches are paired observations
 of 16 parent replicas, not 108 independent stiffness measurements.
+The `lattice` CSV column is always the volume-equivalent cubic length
+`V^(1/3)/s`. It is the lattice parameter of the cubic NPT cell; a strained
+NVT cell need not be cubic, and its axial lengths must be read from the cell.
+Each NVT branch restarts its step/time clock at zero after deformation;
+its time axis is not the parent NPT clock.
 
 ## Numerical and statistical conventions
 
@@ -21,6 +26,10 @@ atomic mass multiplied by 1.0364269e-4; temperature targets are Kelvin
 multiplied by 8.617343e-5 eV/K. These constants match the pinned source's
 `src/update.cpp`. Final pressures use 160.2176634 GPa per eV/angstrom cubed;
 source bar conversion retains its separately recorded constant.
+The study collector performs the explicit Kelvin and GPa conversions in
+its CSV output. Generic engine/checkpoint workflows retain native numeric
+units; preserve the same conversions when creating a new physical-observation
+CSV. Desktop metadata supplies labels and does not transform numeric values.
 
 Initial velocities are independent Gaussian Maxwell draws over all 3N
 degrees of freedom. Neither center momentum nor speed is projected out.
@@ -53,6 +62,20 @@ disagrees with the target or experiment.
 
 ## Physical comparisons
 
+The complete NPT cohort gives the following native finite-interval results,
+using all four replicas at each temperature:
+
+| Atoms | Mean a at 300 K (angstrom) | Mean a at 600 K (angstrom) | Log expansion (1e-6/K) | Approximate interval (1e-6/K) |
+| --- | --- | --- | --- | --- |
+| 108 | 3.632485 | 3.650070 | 16.098 | [13.311,18.885] |
+| 256 | 3.632302 | 3.651566 | 17.632 | [16.996,18.268] |
+
+The matched source estimates are 16.098 and 17.632 in the same units.
+The certified matching-interval value is 17.827 and lies inside both
+native intervals. The 256-atom point differs by -1.09%; these approximate
+intervals do not quantify all material or equilibration errors. The two
+sizes do not establish an asymptotic size limit.
+
 The [NIST SRM 736 certificate](https://tsapps.nist.gov/srmext/certificates/archives/736.pdf),
 revised 7 October 1990, page 1, reports length relative to 293 K: 117 parts
 per million at 300 K and 5480 at 600 K. Compare the simulated length ratio
@@ -79,6 +102,9 @@ Install the arrays and research dependencies, then use fresh output paths:
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature pilot --out build/cu-temperature-pilot --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 2
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature npt --out build/cu-temperature --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 16
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature nvt --out build/cu-temperature --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 24 --resume
+python3 -m benchmarks.copper_temperature_analysis --data build/cu-temperature
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature_controls drift --data build/cu-temperature --out build/cu-temperature/timestep-controls --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 6
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature_controls timing --data build/cu-temperature --out build/cu-temperature/throughput --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
 ```
 
 Pilot seeds differ from production and pilot observations are excluded.
@@ -86,3 +112,59 @@ The collector requires committed definitions and checks the potential hash.
 Resuming verifies every completed output and rejects changed definitions.
 Worker failures remain recorded. Bulk trajectories and raw source inputs
 remain in the local build directory until selected as published evidence.
+
+## Timing boundaries and trajectory controls
+
+Six fixed-phase NVE cases compare 1-, 2- and 4-fs timesteps over 2 ps at
+both sizes, starting from the same saved phase. Recorded energy maxima use
+the ten-step observation cadence. Native all-step maxima are also retained.
+This checks deterministic integration; it does not bound thermostat-induced
+bias in NPT or NVT statistics.
+
+Isolated timings run after production workers finish. Each engine uses one
+process/thread and the same pinned CPU, initial phase, potential and 2-fs
+timestep. Three 2,000-step (4-ps) trials per size alternate engine order.
+The native public frame API constructs each completed frame and measures
+energy/pressure every step; its integration clock includes force setup and
+excludes model loading and file output. The source Loop clock excludes
+setup, requests energy/pressure every step through `fix ave/time`, and
+prints observations every ten steps. Both boundaries and every trial are
+recorded. Process peak RSS includes the executable/interpreter and model
+setup. The pinned CPU is not reserved, and unrelated host workloads remain
+uncontrolled. These measurements do not establish larger-system scaling or
+universal engine performance.
+
+## Published observations and desktop inspection
+
+The curated dataset is `benchmarks/results/copper-temperature/`. It retains
+complete native and source scalar observations for all 124 cases, original
+receipts, saved phases, controls, timing records and two selected coordinate
+series. Pilot observations and interrupted reporting-preflight outputs remain
+excluded in the local build directory. Published reanalysis verifies the
+complete scalar records and reproduces the stored estimates without needing
+unpublished source screens or dump files.
+
+With the separate desktop's media extra available, a fresh reproduction can
+be curated and verified as follows:
+
+```sh
+python3 -m benchmarks.publish_copper_temperature publish --data build/cu-temperature --drift build/cu-temperature/timestep-controls --timing build/cu-temperature/throughput --out build/cu-temperature-published
+python3 -m benchmarks.publish_copper_temperature verify --out build/cu-temperature-published
+python3 paper/generate_copper_temperature.py --data build/cu-temperature-published
+```
+
+Open the dataset's `summary.json` in MatterWeave desktop. Matching NPT
+replicas support lattice and volume comparisons; select individual tensor
+components to inspect strain branches. Declared units are angstrom, eV,
+GPa, K and ps. Analysis windows remain integration-step bounds even when
+axes display physical time. Different strain signs/modes do not receive a
+combined replica interval. Derived stiffness intervals belong to the whole
+paired-root analysis rather than to a pool of branch frames.
+
+The 300- and 600-K movies show every recorded frame from their corresponding
+108-atom replica-zero NPT run. Their titles identify target temperature,
+not the instantaneous temperature of every frame. Receipts retain physical
+steps, display fps and camera; no dynamics is interpolated. Particle radii
+are display choices. The final recorded coordinates must match the saved
+checkpoint exactly. Autoscaling the view fits the current cell; use the
+measurements, rather than apparent screen size, for quantitative expansion.
