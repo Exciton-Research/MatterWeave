@@ -3,22 +3,23 @@
 \usepackage{amsmath,amssymb,booktabs,graphicx}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
+\usepackage{placeins}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \setlength{\emergencystretch}{2em}
 \input{generated/followup-numbers}
-\title{Elastic anisotropy of FCC copper under a tabulated\\
-embedded-atom model: numerical convergence and\\low-temperature experimental context}
+\input{generated/copper-temperature-numbers}
+\title{Thermal expansion and elastic response of FCC copper\\
+under a tabulated embedded-atom model}
 \author{Author names and affiliations to be supplied}
 \date{Working manuscript, 1 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Agreement between simulation programs establishes implementation consistency,
-whereas agreement with a physical material also depends on the potential and
-thermodynamic conditions. We examine this distinction through the equation
-of state and anisotropic elastic response of defect-free FCC copper under the
-Foiles--Baskes--Daw universal-3 embedded-atom potential. Static calculations at
+Temperature-dependent lattice spacing and stiffness probe a metallic
+potential beyond its static equilibrium calibration. We examine thermal
+dilation and anisotropic elastic response of defect-free FCC copper under
+the Foiles--Baskes--Daw universal-3 embedded-atom potential. Static calculations at
 108 and 256 atoms combine hydrostatic relaxation, four strain amplitudes,
 independent stress and energy derivatives, and 94 matched LAMMPS controls.
 The equilibrium lattice parameter is $\CopperLattice$~angstrom and the
@@ -30,22 +31,43 @@ $\CopperYoungOneOneOne$~GPa along [111]. Despite small source-program
 residuals, the static constants differ from the low-temperature ultrasonic
 reference, most visibly in longitudinal and shear response. Finite-strain
 and subtraction effects are separately resolved by derivative-route and
-cell-size comparisons. This provides a material-specific assessment of one
-classical potential, with temperature, quantum and calibration limits kept
-distinct from numerical agreement.
+cell-size comparisons. A separate finite-temperature experiment uses four
+independent replicas at each size and at 300 and 600~K, followed by paired
+isothermal strain branches. The 300--600-K logarithmic expansion coefficient
+is $\CuSmallExpansion\times10^{-6}$~K$^{-1}$ at 108 atoms, with approximate
+interval $[\CuSmallExpansionLower,\CuSmallExpansionUpper]\times10^{-6}$~K$^{-1}$,
+and $\CuLargeExpansion\times10^{-6}$~K$^{-1}$ at 256 atoms, with interval
+$[\CuLargeExpansionLower,\CuLargeExpansionUpper]\times10^{-6}$~K$^{-1}$.
+The archived copper expansion certificate gives
+$\CuExpansionReference\times10^{-6}$~K$^{-1}$. Finite-strain shear estimates are
+$\CuLargeShearCold$ and $\CuLargeShearWarm$~GPa at the two temperatures;
+the full replica intervals and sampling sensitivities are retained.
+Appreciable COM kinetic fractions limit canonical interpretation of the
+expansion result. These measurements assess one existing classical
+potential, with finite sampling, size, quantum and calibration limits
+kept distinct from numerical agreement.
 \end{abstract}
 
 \section{Introduction}
 
-The elastic response of a cubic metal depends on three independent
+Thermal expansion and temperature-dependent elasticity connect metallic
+cohesion to mechanical response. An equilibrium lattice spacing and fitted
+static stiffnesses need not determine lattice dilation or loading response
+as the distribution of atomic displacements broadens. For FCC copper this
+poses a defined question: how does one tabulated embedded-atom
+parameterization describe the measured 300--600-K expansion, and how do its
+isothermal stiffness estimates change over the same interval?
+
+The elastic response of a cubic crystal depends on three independent
 stiffnesses. Their combinations determine compression, shear stability and
-orientation-dependent compliance. An atomistic model can therefore reproduce
-an equilibrium lattice spacing while predicting a different response to
-particular loading directions. Numerical controls and physical comparisons
-are both needed to interpret such a result.
+orientation-dependent compliance. Measuring the thermal and mechanical
+responses together assesses different aspects of the selected interaction.
+Cell size, strain amplitude, thermodynamic response convention and sampling
+precision must be resolved before attributing a discrepancy to the potential.
 
 Embedded-atom models represent metallic cohesion through a pair contribution
-and an embedding energy that depends on the local environment. We use the
+and an embedding energy that depends on the local environment~\cite{daw1984}.
+We use the
 published universal-3 copper functions of Foiles, Baskes and Daw~\cite{foiles1986},
 without refitting. The study asks how consistently their small-strain
 response can be measured in two implementations and how the resulting
@@ -55,9 +77,22 @@ ultrasonic copper study of Overton and Gaffney~\cite{overton1955}.
 
 Elastic properties were among the fitting targets for this potential family.
 Consequently, these comparisons are not held-out validation of a new force
-field. The value of the calculation is a reproducible distinction between
-numerical convergence, directional material response and the limits of the
-selected model and temperature reference.
+field. The physical assessment concerns directional response, thermal
+dilation and the limits of the selected model and temperature reference.
+We extend the static controls to
+thermal dilation and finite-temperature isothermal stress response. This
+tests temperature-dependent behavior outside the original list of fitted
+properties, without introducing a new parameterization. The central
+physical comparison is the expansion between matching experimental and
+simulated temperatures; stiffness comparisons additionally retain the
+distinction between isothermal loading and ultrasonic adiabatic response.
+
+Earlier EAM studies already addressed thermal expansion and Gibbs energies
+of FCC metals~\cite{foiles1989}. Copper's lattice expansion and bulk response
+have also been studied through quasiharmonic density-functional
+calculations~\cite{narasimhan2002}. The present assessment identifies one
+tabulated potential and reports its finite-size and sampling limits through
+matched-temperature physical comparisons and complete replica observations.
 
 \section{Model and methods}
 
@@ -135,6 +170,78 @@ finite-temperature simulation. These are ultrasonic adiabatic stiffnesses,
 whereas the calculation is a static energy response. Temperature, nuclear
 zero-point effects and possible calibration dependence limit the comparison.
 
+\subsection{Finite-temperature ensembles and paired strain measurements}
+
+A protocol committed before production fixes two temperatures, 300 and
+600~K, two cell sizes and four independent replicas per condition. Each
+starts at the static equilibrium spacing with independent Gaussian Maxwell
+velocities. No center-momentum subtraction or speed rescaling removes
+degrees of freedom: both implementations use all $3N$ thermal velocities.
+The center-of-mass kinetic fraction is recorded as a sampling diagnostic.
+Native masses and thermal energies use the pinned source's conversions,
+$m_{\rm native}=1.0364269\times10^{-4}m_{\rm amu}$ and
+$k_B=8.617343\times10^{-5}$~eV/K. The native timestep is 0.002~ps.
+
+Sixteen isotropic NPT trajectories last 16~ps. Particle and piston chains
+each have three links; temperature and pressure damping times are 0.1 and
+1~ps, with the MTK adjustment, zero external pressure and an origin fixed
+point. The primary interval is $[4,16)$~ps, observed every 0.02~ps. A
+perfect starting crystal is not asserted to be an equilibrium ensemble.
+Each replica's mean instantaneous lattice parameter,
+$\langle V^{1/3}/s\rangle$ for an $s^3$ supercell, defines its cubic
+fixed-volume reference for the strain calculation.
+
+The final NPT coordinates are rescaled to this mean cell and affinely
+deformed by $\pm h$ in each of the three previously defined loading modes,
+with $h=0.005$. Each NVT branch lasts 12~ps; its primary interval is
+$[4,12)$~ps. Langevin temperature control has damping time 0.1~ps.
+Signs and loading modes within one parent share the native bath stream,
+so the branches are paired observations rather than independent replicas.
+The source uses its own stochastic stream. Both implementations start each
+NVT branch from identical coordinates, velocities and geometry; the source
+uses the native parent's selected mean volume. Its NPT expansion is also
+measured independently through its complete matched NPT trajectories.
+At each temperature, 108-atom replica zero additionally uses $h=0.01$.
+These 12 extra branches measure single-parent amplitude sensitivity and
+do not enlarge the independent sample count. In total, the study retains
+16 NPT and 108 NVT trajectories per implementation.
+
+Thermal stress noise is a recognized difficulty in finite-temperature
+elasticity. Recent noise-cancellation work explicitly couples thermostat
+realizations in strained and reference systems~\cite{mukherji2026}.
+Here shared native streams define the pairing; no measured
+variance-reduction factor is inferred from the pairing choice alone.
+
+Finite-temperature stiffnesses use central differences of completed-frame
+mean compressive pressure. In uniaxial loading the transverse response is
+averaged over $y$ and $z$:
+\begin{align}
+\widehat C_{11}&=-\frac{\langle P_{xx}\rangle_{+h}-\langle P_{xx}\rangle_{-h}}{2h},\\
+\widehat C_{12}&=-\frac{\langle P_{yy}+P_{zz}\rangle_{+h}-\langle P_{yy}+P_{zz}\rangle_{-h}}{4h},\\
+\widehat C_{44}&=-\frac{\langle P_{xy}\rangle_{+h}-\langle P_{xy}\rangle_{-h}}{2h},\\
+\widehat B&=-\frac{\langle P_{\rm iso}\rangle_{+h}-\langle P_{\rm iso}\rangle_{-h}}{6h}.
+\end{align}
+These are isothermal finite-strain stress slopes at replica-selected
+volumes. Residual pressure, finite strain and finite sampling limit their
+identification with an exact zero-prestress, zero-strain bulk modulus.
+
+Independent root replicas determine means and approximate pointwise 95\%
+Student intervals. Blocks, frames and opposite strains are not extra
+independent samples. Temperature streams are disjoint, so a temperature
+difference uses the variance of two independent four-replica groups.
+The logarithmic expansion coefficient over the finite interval is
+\begin{align}
+\bar\alpha_{300,600}&=\frac{\log(\bar a_{600}/\bar a_{300})}{300\ {\rm K}},\\
+\operatorname{SE}(\bar\alpha)&\simeq\frac{1}{300\ {\rm K}}
+\left(\frac{s_{a,300}^2}{4\bar a_{300}^2}+\frac{s_{a,600}^2}{4\bar a_{600}^2}\right)^{1/2}.
+\end{align}
+A conservative three-degree-of-freedom Student factor is applied to this
+delta-method standard error and to independent temperature differences.
+Coverage is unverified and intervals are not simultaneous. Two-ps blocks,
+early/late halves, both sizes and the secondary strain amplitude are
+reported without automatically certifying equilibration or selecting a
+favorable interval after observing the result.
+
 \section{Results and discussion}
 
 \subsection{Equilibrium and implementation agreement}
@@ -157,7 +264,8 @@ state. (B) Static EAM stiffnesses and experimental temperature context.
 (C) Directional Young modulus in the (001) plane, with angle zero along
 [100]. (D) Selected directional moduli. Experimental directional moduli are
 derived from the measured stiffnesses, rather than additional independent
-measurements. The 300-K values are contextual; no 300-K dynamics is performed.}
+measurements. The 300-K values in this static comparison are contextual;
+the separate finite-temperature calculations appear below.}
 \label{fig:copper-response}
 \end{figure}
 
@@ -208,21 +316,284 @@ differences, not independent experimental or statistical error bars.}
 \label{fig:copper-convergence}
 \end{figure}
 
+\FloatBarrier
+\subsection{Thermal dilation at matching temperatures}
+
+Table~\ref{tab:temperature-lattice} reports the complete four-replica
+group estimates. At 256 atoms the native mean lattice parameters are
+$\CuLargeLatticeCold$ and $\CuLargeLatticeWarm$~angstrom at 300 and
+600~K. The corresponding finite-interval log expansion is
+$\CuLargeExpansion\times10^{-6}$~K$^{-1}$; the 108-atom estimate is
+$\CuSmallExpansion\times10^{-6}$~K$^{-1}$. All individual runs,
+temperature and pressure behavior, and source estimates are retained.
+At the measured precision, the pointwise group intervals contain their
+nominal temperatures and zero external pressure. This diagnostic agreement
+does not establish stationarity of every slow mode or calibrated interval
+coverage.
+
+Center-of-mass (COM) motion supplies an additional limitation. The mean
+kinetic fractions at 300 and 600~K are 2.50\% and 6.71\% at 108 atoms,
+and 3.04\% and 1.04\% at 256 atoms. A canonical Maxwell velocity
+distribution over $3N$ degrees of freedom has mean fraction $1/N$,
+or 0.93\% and 0.39\% for the two sizes. Individual root fractions vary
+widely and remain nearly fixed across the primary blocks
+(Fig.~\ref{fig:temperature-center-motion}). Four roots and agreement
+of total temperature do not certify this velocity distribution or
+equilibration of internal motion. All roots remain in the estimates,
+without post hoc COM projection, rejection or temperature correction.
+Consequently, the expansion comparison is conditional on the sampled
+NPT protocol and does not establish an unbiased canonical material prediction.
+
+\begin{table}[ht]
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-temperature-lattice}}
+\caption{Finite-temperature NPT estimates. Values following $\pm$ are
+approximate pointwise 95\% interval half widths across four independent
+replicas. MW and LMP denote MatterWeave and LAMMPS. These intervals do not
+bound bias from incomplete equilibration or the selected potential.
+The final column gives the native mean COM kinetic fraction; its
+individual roots are shown separately.}
+\label{tab:temperature-lattice}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{copper-temperature-center-motion.pdf}
+\caption{NPT kinetic-energy partition. Points show each independent
+root's primary-interval mean COM kinetic fraction; diamonds show the
+four-root mean. Horizontal levels mark the Maxwell expectation $1/N$,
+from three COM velocity components out of $3N$ total components.
+Root indices at different temperatures are not paired streams. These
+diagnostics do not establish canonical sampling or internal thermalization.}
+\label{fig:temperature-center-motion}
+\end{figure}
+
+The archived NIST SRM~736 certificate, revised 7 October 1990, reports
+$(L-L_{293})/L_{293}=117\times10^{-6}$ at 300~K and
+$5480\times10^{-6}$ at 600~K~\cite{nist7361990}. Thus the matching
+experimental ratio is $L_{600}/L_{300}=1.005480/1.000117$ and the
+logarithmic interval coefficient is
+$\CuExpansionReference\times10^{-6}$~K$^{-1}$.
+Table~\ref{tab:temperature-expansion} compares this same observable.
+An interval coefficient is not the differential expansivity at either
+endpoint. Normalization at 300~K also leaves absolute lattice-spacing
+accuracy as a separate question. Rounded certified values are not treated
+as an invented distribution of independent experimental errors.
+
+The 256-atom point estimate has a relative difference of
+$\CuLargeExpansionRelativeDifference\%$ from the certified interval
+coefficient. The reference lies within both native cell-size intervals.
+The wider 108-atom interval and the two-size comparison do not establish
+an asymptotic size limit. Agreement at this precision remains conditional
+on the selected NPT trajectory lengths and classical model; the replica
+intervals do not quantify all sources of physical discrepancy.
+
+\begin{table}[ht]
+\centering\small
+\input{generated/copper-temperature-expansion}
+\caption{Finite-interval logarithmic expansion. Limits use an
+independent-group delta method and a conservative Student factor with
+three degrees of freedom; coverage remains unverified. The NIST reference
+is $\CuExpansionReference\times10^{-6}$~K$^{-1}$.}
+\label{tab:temperature-expansion}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{copper-temperature-figure.pdf}
+\caption{Measured temperature response. (A) Lattice parameters and (B)
+finite-interval logarithmic expansion. (C--F) Isothermal stress slopes.
+Error bars are approximate pointwise replica intervals. Connecting
+segments join two measured temperatures and do not establish a continuous
+response curve. The black elastic points at 300~K are ultrasonic
+adiabatic context; the NIST expansion line uses matching endpoints.}
+\label{fig:temperature-response}
+\end{figure}
+
+\FloatBarrier
+\subsection{Finite-temperature stiffness and sampling sensitivity}
+
+Table~\ref{tab:temperature-stiffness} retains all loading modes, both
+sizes and both implementations. The 256-atom native shear estimates are
+$\CuLargeShearCold$ and $\CuLargeShearWarm$~GPa at 300 and 600~K.
+Their uncertainties come from whole paired-root estimates. A small
+mean difference between implementations must be assessed alongside
+uncertainty in the sampled thermodynamic response.
+
+The native 256-atom shear difference is $-7.30$~GPa, with approximate
+independent-temperature interval $[-7.66,-6.94]$~GPa. At 108 atoms it is
+$-6.89$~GPa, with interval $[-7.26,-6.52]$~GPa. All four measured
+stiffnesses decrease at both sizes, and their individual difference
+intervals exclude zero; these remain pointwise statements. The 600-K
+shear means at the two sizes differ by 0.44~GPa, so the narrow within-size
+intervals must not be interpreted as bounds on a thermodynamic size limit.
+All paired native-minus-source stiffness intervals include zero, with
+absolute mean differences no larger than 0.31~GPa. This describes
+agreement at the sampled precision rather than a test of equivalence or
+absolute material accuracy.
+
+\begin{table}[ht]
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-temperature-stiffness}}
+\caption{Isothermal finite-strain stress slopes in GPa at $h=0.005$.
+The $\pm$ entries are approximate pointwise 95\% half widths across four
+independent roots. Strain branches and frames are not additional replicas.
+Each source NVT branch uses the corresponding native-selected reference
+geometry.}
+\label{tab:temperature-stiffness}
+\end{table}
+
+At 300~K the measured ultrasonic constants provide a same-temperature
+comparison. For linear response about a cubic hydrostatic reference,
+the thermoelastic conversion has
+\begin{equation}
+C_{11}^{S}-C_{11}^{T}=C_{12}^{S}-C_{12}^{T}=\Delta\geq0,
+\qquad C_{44}^{S}=C_{44}^{T},
+\end{equation}
+where $S$ and $T$ denote adiabatic and isothermal response~\cite{li2021thermoelastic}.
+Thus the native 256-atom shear point, $\CuLargeShearCold$~GPa against
+75.4~GPa experimentally, differs by about $-8.3\%$; changing this thermal
+response convention alone cannot explain that difference. Finite strain,
+sampling, cell size and the classical model still limit its interpretation.
+The normal-stiffness conversion additionally needs heat capacity and
+differential expansion, which the finite-interval coefficient alone does
+not supply. No unverified numerical elastic reference at 600~K is introduced. Thermal
+expansion supplies the directly matched physical comparison across both
+temperatures. Neither comparison partitions discrepancies into empirical
+potential, nuclear quantum, thermodynamic-convention and sampling
+contributions. Static elastic constants were fitting targets, so physical
+agreement at one temperature cannot establish predictive accuracy over
+the full range.
+
+The temperature comparison combines thermal dilation of the reference
+cell with changes in the sampled atomic configurations. Because each
+temperature uses its own NPT-selected volume, these measurements do not
+separate volume-mediated quasiharmonic effects from explicit temperature
+effects at fixed volume. This distinction matters when comparing an
+empirical trajectory calculation with quasiharmonic treatments of copper~\cite{narasimhan2002}.
+
+Figure~\ref{fig:temperature-diagnostics} reports sampling-window and
+amplitude sensitivity. The block envelope is the range across replicas,
+not a confidence band. Early/late differences use correlated pieces of
+each trajectory and are aggregated only across independent roots.
+The second strain amplitude uses one parent per temperature: its
+difference includes finite-sampling variability as well as finite-strain
+effects. It cannot certify a converged zero-strain limit. These diagnostics
+make the finite scope of the measurements visible rather than selecting
+the most favorable subset.
+
+For native 256-atom copper at 600~K, the late-minus-early shear difference
+is 0.47~GPa, with interval $[-0.01,0.94]$~GPa. The point shift is larger
+than the primary shear interval half width of 0.24~GPa. Its interval
+contains zero, but it does not certify stationarity at that precision.
+Doubling the strain changes native shear by less than 0.004~GPa in the
+two single-parent checks; the bulk changes are 0.17 and 0.10~GPa. These
+paired sensitivity values do not determine a population uncertainty or
+a converged zero-strain limit.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{copper-temperature-diagnostics.pdf}
+\caption{Resolution and sampling diagnostics. (A) Native N=256 two-ps
+block means and replica ranges. (B) Late-minus-early NVT stiffness estimates
+with pointwise intervals across roots. (C) Single-parent amplitude
+sensitivity at 108 atoms; no statistical error bars are inferred.
+(D) Recorded NVE energy drift from identical saved phases at three
+timesteps over 2~ps. Recorded-frame maxima need not equal continuous-time
+maxima.}
+\label{fig:temperature-diagnostics}
+\end{figure}
+
+Reducing the timestep from 4 to 1~fs lowers the maximum recorded
+energy deviation from $2.82\times10^{-5}$ to $2.43\times10^{-6}$~eV/atom
+at 108 atoms, and from $1.84\times10^{-5}$ to
+$2.00\times10^{-6}$~eV/atom at 256 atoms. The source results agree at
+the plotted scale. Observations every ten steps have a timestep-dependent
+physical cadence; native maxima over every integration step are also
+retained. At the primary 2-fs timestep those all-step maxima are
+$7.24\times10^{-6}$ and $6.93\times10^{-6}$~eV/atom, respectively,
+over the tested 2~ps. This refinement checks deterministic integration.
+It does not bound thermostat-induced bias in the finite-temperature
+ensembles; source comparisons and finite sampling retain that limitation
+separately.
+
+\FloatBarrier
+\subsection{Trajectory cost and recording provenance}
+
+Isolated single-process, single-thread NVE timings use identical saved
+300-K phases, the same potential, timestep and measurement schedule.
+Three 2000-step trials per size span 4~ps each; engine order alternates.
+They run after production workers have finished and share one pinned CPU.
+The CPU is not reserved; unrelated host workloads remain uncontrolled.
+Native timing includes force initialization and construction of the public
+frame objects, and excludes model loading and file output. The source
+loop excludes setup, requests energy and pressure at every step and
+prints thermodynamic observations every ten steps. These are explicitly
+bounded workflow timings, not an assertion of identical program overhead.
+Table~\ref{tab:temperature-timing} and Fig.~\ref{fig:temperature-throughput}
+retain every trial and the process memory range. Peak RSS includes each
+process's interpreter or executable, potential setup and integration.
+The source integration loops last 0.10--0.28~s; these short durations
+and the unreserved host limit the precision of inferred speed ratios.
+The results describe this host, implementation path and small material
+system; they do not establish large-system or cross-hardware scaling.
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/copper-temperature-timing}}
+\caption{Measured isolated trajectory costs. Ranges describe the three
+trials, not statistical confidence limits. Native and source timing
+boundaries are specified in the text and recorded environment.}
+\label{tab:temperature-timing}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{copper-temperature-throughput.pdf}
+\caption{Three observed one-thread trials per engine and size. Marks show
+individual trials and horizontal bars their medians. Throughput uses the
+declared integration timing boundaries; memory is process peak RSS and
+includes setup. Small horizontal trial offsets separate overlapping marks.}
+\label{fig:temperature-throughput}
+\end{figure}
+
+Selected 300- and 600-K NPT movies use every recorded coordinate frame
+from their respective 108-atom replica-zero runs. Receipts identify the
+source bytes, step indices, camera and physical time unit. Playback adds
+no interpolated dynamics; display frame rate and atomic display radii
+are presentation choices. Final coordinates are checked against the saved
+physical phase. Desktop plots expose lattice, volume and stress, carry
+physical units and time, and mark observations excluded by analysis
+bounds without certifying equilibration.
+
+\FloatBarrier
 \section{Conclusions}
 
 The calculations distinguish reproducible response of one EAM model from
 accuracy for copper. Matched programs agree, while directional stiffness and
 differences from low-temperature measurements remain physical questions.
 Independent derivative routes expose subtraction and finite-strain errors.
-These controls support the recorded static workflow; finite-temperature and
-defect properties require separate studies.
+The finite-temperature study extends this assessment to thermal dilation
+and paired isothermal loading. Matching experimental temperature endpoints
+supports a defined expansion comparison. Four-replica intervals describe
+sampling precision, while window, size and strain diagnostics expose
+sensitivity of the sampled elastic response.
+The selected potential, classical nuclei, short trajectories and small
+periodic cells limit inference. Appreciable COM kinetic fractions further
+limit the canonical interpretation of the NPT reference volumes.
+Defect kinetics, a continuous temperature
+law and general force-field accuracy remain separate questions.
 
 \section*{Data, software and author information}
 
 Protocols, potential/executable digests, all 94 source comparisons and figure
 inputs are archived under \path{benchmarks/results/research-followup/copper/}.
-Editable benchmark and plot source accompanies the records. Desktop views
-are static configurations, not time trajectories. Author names, affiliations,
+Editable benchmark and plot source accompanies the records. Complete
+finite-temperature observations, all paired branches, controls, isolated
+timings and recorded-coordinate videos are archived separately under
+\path{benchmarks/results/copper-temperature/}. The protocol and evidence
+maps distinguish the static configuration views from the dynamic recordings.
+Author names, affiliations,
 contributions, funding and competing interests remain pending. This working
 manuscript is unsubmitted and has no assigned archival identifier.
 
