@@ -25,3 +25,45 @@ all registered JSON styles. The [coverage catalog](native-coverage.md)
 provides the detailed feature guides. Neither is a promise of complete
 LAMMPS parity or arbitrary composition support. Consult the named guide and
 run its validation controls when adding a new combination.
+
+## Practical scope and scientific limits
+
+MatterWeave describes classical particle models: atoms, coarse-grained beads,
+spheres and rigid bodies with explicit parameters. Selected charge and
+polarization models add classical response variables; they do not solve an
+electronic-structure or first-principles quantum problem. A coordinate file
+does not determine a force field. Users must supply the interactions,
+coefficients, topology, units and physical justification.
+
+There are three separate boundaries when planning a calculation:
+
+- **Implemented behavior:** consult the individual model guide for geometry,
+  image sums, exclusions, integrators and continuation support. The registry
+  does not certify every combination of its entries. Arbitrary LAMMPS input
+  scripts and general automatic force-field assignment are outside the current
+  interface.
+- **Demonstrated execution:** optimized ordinary LJ, explicit NumPy soft-core
+  LJ and reference adapters have different costs. The distributed backend is
+  a fixed orthorhombic LJ-fluid/mixture subset, rather than a general molecular
+  or reactive MPI engine. The recorded MPI measurements use one host; they
+  do not establish cluster-network scaling. No general GPU production path
+  is established by this support matrix.
+- **Scientific evidence:** analytic checks, matched LAMMPS controls and exact
+  continuation assess specific numerical behavior. They do not establish a
+  parameter set's accuracy for a material, equilibration or sampling quality.
+  New applications need their own timestep, cell-size, sampling and model
+  checks, with uncertainty appropriate to the observable.
+
+The current [fluid follow-up](fluid-confirmation.md) contains 192 trajectories
+at three particle counts and one thermodynamic state point. It retains eight
+large-system coarse-schedule independent-analysis mismatches. The observed
+precision improvement depends on size and, for the largest system, the
+correlation analysis. It establishes neither a universal sampling improvement
+nor a bulk or material-specific free energy. The [validation guide](validation.md)
+separates these scientific questions from package correctness tests.
+
+The separate desktop currently adds local run control, scalar plots and
+recorded particle-center playback with optional video export. Its center
+rendering does not establish bond connectivity, body orientation, particle
+size or a chemical mechanism. Consult the desktop README for its supported
+trajectory formats and display limits.

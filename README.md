@@ -117,9 +117,9 @@ python3 -m unittest discover -s tests
 
 The source distribution includes tests, internal fixtures, examples, guides
 and benchmark programs. Large generated benchmark records and external
-LAMMPS data/potential files remain separate checkout resources. Package CI is configured to
-check source and installed-wheel tests on Python 3.10 and 3.14, both with
-and without the arrays extra.
+LAMMPS data/potential files remain separate checkout resources. The local
+package driver checks source and installed-wheel tests; recorded validation
+covers Python 3.10 and 3.14, both with and without the arrays extra.
 
 The [feature catalog](docs/features.md) preserves the previous detailed
 README content. [Native coverage](docs/native-coverage.md) defines current
