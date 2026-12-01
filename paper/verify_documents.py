@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Verify compiled papers, embedded fonts and the complete follow-up evidence chain.
+
+Run after compiling with ``tectonic --keep-logs``. PyMuPDF is an optional
+document-inspection dependency, not an engine dependency.
+"""
+
+import argparse
+from datetime import date
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import fitz
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / "paper"
+DATA = ROOT / "benchmarks/results/research-followup"
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def check_files(base, entries):
+    for name, expected in entries.items():
+        if digest(base / name) != expected:
+            raise ValueError("Recorded file differs: " + str(base / name))
+
+
+def inspect_pdf(stem, compiled=False):
+    path = PAPER / (stem + ".pdf")
+    with fitz.open(path) as document:
+        fonts = {font[0]: font for page in document for font in page.get_fonts(full=True)}
+        for xref, font in fonts.items():
+            embedded = bool(document.extract_font(xref)[3])
+            embedded |= font[2] == "Type3" and "/CharProcs" in document.xref_object(xref)
+            if not embedded:
+                raise ValueError("Unembedded font in " + str(path) + ": " + str(font))
+        result = dict(pages=len(document), words=sum(len(page.get_text().split()) for page in document),
+                      embedded_fonts=len(fonts), pdf_sha256=digest(path))
+    if compiled:
+        log = (PAPER / (stem + ".log")).read_text(errors="replace")
+        bib = (PAPER / (stem + ".blg")).read_text(errors="replace")
+        flags = dict(undefined_references=bool(re.search(r"(?:Reference|Citation).*undefined|undefined references", log)),
+                     bibtex_warnings="Warning--" in bib,
+                     overfull_boxes="Overfull \\" in log)
+        if any(flags.values()):
+            raise ValueError("Unresolved document diagnostics: " + stem + " " + str(flags))
+        result.update(flags)
+    return result
+
+
+def test_receipt(path):
+    content = Path(path).read_text()
+    counts = re.findall(r"Ran (\d+) tests? in", content)
+    if not counts or not re.search(r"^OK(?: \(skipped=\d+\))?$", content, re.M):
+        raise ValueError("Test run did not pass: " + str(path))
+    skips = re.findall(r"^OK \(skipped=(\d+)\)$", content, re.M)
+    return dict(tests=int(counts[-1]), skips=int(skips[-1]) if skips else 0,
+                passed=True, log_sha256=digest(path))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--regenerate", action="store_true", help="regenerate figures and require identical outputs")
+    parser.add_argument("--docs-report", type=Path)
+    parser.add_argument("--tools-log", type=Path)
+    parser.add_argument("--development-tools-log", type=Path)
+    parser.add_argument("--gui-log", type=Path)
+    parser.add_argument("--desktop-log", type=Path)
+    parser.add_argument("--thermal-reanalysis", type=Path, help="analysis.json from a separate published-archive reanalysis")
+    args = parser.parse_args()
+    evidence = read(DATA / "evidence.json")
+    check_files(DATA, evidence["artifacts"])
+    observations = read(DATA / "verification.json")
+    if not observations["passed"]:
+        raise ValueError("Follow-up artifact verification did not pass")
+    derived = read(PAPER / "followup-evidence.json")
+    if derived["source_evidence_sha256"] != digest(DATA / "evidence.json"):
+        raise ValueError("Follow-up source evidence changed")
+    check_files(DATA, derived["input_sha256"])
+    check_files(ROOT, derived["helper_sha256"])
+    check_files(PAPER, derived["output_sha256"])
+    if derived["generator_sha256"] != digest(PAPER / "generate_followup.py"):
+        raise ValueError("Follow-up generator changed")
+    if args.regenerate:
+        subprocess.run([sys.executable, str(PAPER / "generate_followup.py")], check=True, cwd=ROOT)
+        if derived != read(PAPER / "followup-evidence.json"):
+            raise ValueError("Regeneration changed recorded outputs or dependencies")
+    shared = dict(date=str(date.today()), verifier_sha256=digest(__file__),
+                  followup_evidence_sha256=digest(PAPER / "followup-evidence.json"),
+                  artifact_integrity=dict(passed=True, artifacts=len(evidence["artifacts"])),
+                  followup_verification_sha256=digest(DATA / "verification.json"),
+                  generator=dict(outputs_verified=len(derived["output_sha256"]), deterministic=args.regenerate),
+                  author_metadata="pending", scope="Document and evidence integrity; no claim of calibrated uncertainty or absolute physical accuracy.")
+    if args.docs_report:
+        docs = read(args.docs_report)
+        if not all(case["passed"] for case in docs["examples"]):
+            raise ValueError("Documentation example failed")
+        shared["documentation"] = docs
+    if args.thermal_reanalysis:
+        original = read(DATA / "thermal/analysis.json")
+        repeated = read(args.thermal_reanalysis)
+        keys = ("settings", "cases", "groups", "contrasts", "protocol_sha256", "interpretation")
+        if any(original[key] != repeated[key] for key in keys):
+            raise ValueError("Published thermal reanalysis changed a recorded estimate or definition")
+        shared["published_thermal_reanalysis"] = dict(passed=True, exact_fields=list(keys),
+            original_sha256=digest(DATA / "thermal/analysis.json"), repeated_sha256=digest(args.thermal_reanalysis))
+    for name, path in (("scientific_tools", args.tools_log), ("development_tools", args.development_tools_log),
+                       ("gui_tests", args.gui_log), ("desktop_tests", args.desktop_log)):
+        if path:
+            shared[name] = test_receipt(path)
+    papers = (("manuscript", "verification.json", "historical-verification.json"),
+              ("software-validation", "software-validation-verification.json", "historical-software-validation-verification.json"),
+              ("copper-elasticity", "copper-elasticity-verification.json", None))
+    figures = {Path(name).stem: inspect_pdf(Path(name).stem) for name in derived["output_sha256"] if name.endswith(".pdf")}
+    for stem, output, historical in papers:
+        report = dict(shared, pdf=inspect_pdf(stem, compiled=True), figures=figures,
+                      source_sha256=digest(PAPER / ("research-main.tex" if stem == "manuscript" else stem + ".tex")),
+                      bibliography_sha256=digest(PAPER / "references.bib"))
+        if historical:
+            report["historical_validation"] = dict(file=historical, sha256=digest(PAPER / historical),
+                                                    interpretation="Original experiments and historical validation remain separately identified.")
+        (PAPER / output).write_text(json.dumps(report, indent=2) + "\n")
+        print(stem, report["pdf"])
+
+
+if __name__ == "__main__":
+    main()
