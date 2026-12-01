@@ -8,9 +8,9 @@
   LAMMPS references work outside the parent source checkout.
 - Native model constructor parameters are generated from all 272 registered
   styles. A backend support matrix identifies selected composition limits.
-- Soft-core Cartesian force sums use certified binary enclosures with an
-  exact rational fallback, preserving signed zero. Neighbor searches reuse
-  type-pair cutoffs within each evaluation.
+- Neighbor searches reuse type-pair cutoffs within each evaluation. Exact
+  rational force sums are retained: a trial bounded-force accumulator
+  introduced costly retries at symmetric configurations and was removed.
 - Longer benchmark controls separate initialization, reference evaluation,
   integration, pressure reporting and JSON serialization, with hardware and
   runtime provenance.

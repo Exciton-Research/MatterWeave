@@ -1,7 +1,6 @@
 """Range-preserving pair contractions and certified rational cell-work sums."""
 
 from fractions import Fraction
-from math import copysign
 from sys import float_info
 
 from .core import Evaluation
@@ -28,13 +27,10 @@ class _WorkSum:
     def __iadd__(self,value):
         value=Fraction(value);q,remainder=divmod(value.numerator<<self._bits,value.denominator);self.lower+=q;self.error+=bool(remainder);return self
 
-    def rounded(self,*,preserve_zero_sign=False):
+    def rounded(self):
         try:first=float(Fraction(self.lower,self._scale));last=float(Fraction(self.lower+self.error,self._scale))
         except OverflowError as exc:raise _AmbiguousSum from exc
         if first!=last:raise _AmbiguousSum
-        if preserve_zero_sign:
-            if not first and copysign(1.,first)!=copysign(1.,last):raise _AmbiguousSum
-            return first
         return first if first else 0.
 
 
@@ -56,7 +52,7 @@ def _range_radial(pair,r,weight,charge_product=None):
 
 def _evaluate_softcore(pair,state,tally,*,zero_corrections=False,error='soft-core force is undefined at overlapping centers',exact=False):
     from .softcore_lj import _finite
-    lookup={pid:i for i,pid in enumerate(state.ids)};forces=[[Fraction(0) for _ in range(3)] if exact else [_WorkSum() for _ in range(3)] for _ in state.ids];energy=Fraction(0);work=[Fraction(0)]*6 if exact else [_WorkSum() for _ in range(6)];edges={};charged=getattr(pair,'coulomb_weights',False)
+    lookup={pid:i for i,pid in enumerate(state.ids)};forces=[[Fraction(0)]*3 for _ in state.ids];energy=Fraction(0);work=[Fraction(0)]*6 if exact else [_WorkSum() for _ in range(6)];edges={};charged=getattr(pair,'coulomb_weights',False)
     for row in pair._neighbors(state):
         i,j=lookup[row.first],lookup[row.second];delta=row.displacement;r=row.distance;weight=_pair_weight(state,pair.special_bonds,i,j,delta,coul=charged)
         if not weight and not zero_corrections:continue
@@ -70,13 +66,11 @@ def _evaluate_softcore(pair,state,tally,*,zero_corrections=False,error='soft-cor
         if not r and radial:raise ValueError(error)
         energy+=Fraction(value);addition=tuple(Fraction(radial)*Fraction(float(v))/Fraction(r) if r else Fraction(0) for v in delta)
         if i!=j:
-            for k,v in enumerate(addition):forces[i][k]+=v;forces[j][k]+=-v
+            for k,v in enumerate(addition):forces[i][k]+=v;forces[j][k]-=v
         if tally is not None:
             for k,(a,b) in enumerate(((0,0),(1,1),(2,2),(0,1),(0,2),(1,2))):work[k]+=Fraction(float(delta[a]))*addition[b]
-    try:
-        rounded_forces=tuple(tuple(_finite(v) if exact else v.rounded(preserve_zero_sign=True) for v in row) for row in forces)
-        values=tuple(_finite(v) if exact else v.rounded() for v in work) if tally is not None else ()
-    except _AmbiguousSum:return _evaluate_softcore(pair,state,tally,zero_corrections=zero_corrections,error=error,exact=True)
     if tally is not None:
+        try:values=tuple(_finite(v) if exact else v.rounded() for v in work)
+        except _AmbiguousSum:return _evaluate_softcore(pair,state,tally,zero_corrections=zero_corrections,error=error,exact=True)
         for k,v in enumerate(values):tally[k]+=_finite(v)
-    return Evaluation(_finite(energy),rounded_forces)
+    return Evaluation(_finite(energy),tuple(tuple(_finite(v) for v in row) for row in forces))

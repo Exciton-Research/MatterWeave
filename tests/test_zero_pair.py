@@ -7,6 +7,7 @@ from math import hypot
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase,skipUnless
+from unittest.mock import patch
 
 from matterweave import State,Cell,ZeroPair,ZeroPairNeighbor,SpecialBonds,evaluate,read_lammps_data
 from matterweave.native import potential_spec,potential_from_spec
@@ -23,6 +24,16 @@ def fixture():return State((7,3,9,2),(1.,)*4,((0.,0.,0.),(.5,0.,0.),(1.,0.,0.),(
 
 
 class ZeroPairPhysics(TestCase):
+    def test_uniform_neighbor_search_reuses_cutoff_without_changing_pairs(self):
+        count=12
+        state=State(tuple(range(count)),(1.,)*count,tuple((i*.01,0.,0.) for i in range(count)),((0.,)*3,)*count)
+        original=ZeroPair.cutoff_for
+        with patch.object(ZeroPair,'cutoff_for',autospec=True,side_effect=original) as lookup:
+            rows=ZeroPair(1.,search='all').neighbors(state)
+        self.assertEqual(len(rows),count*(count-1)//2)
+        self.assertTrue(all(row.cutoff==1. for row in rows))
+        self.assertEqual(lookup.call_count,1)
+
     def test_public_roundtrip_uniform_and_explicit_type_cutoffs(self):
         import matterweave
         self.assertIn('ZeroPair',matterweave.__all__);self.assertIn('ZeroPairNeighbor',matterweave.__all__)

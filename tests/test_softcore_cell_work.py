@@ -3,7 +3,7 @@
 from dataclasses import replace
 from decimal import Decimal,localcontext
 from fractions import Fraction
-from math import copysign,hypot
+from math import hypot
 from random import Random
 from unittest import TestCase
 from unittest.mock import patch
@@ -53,25 +53,6 @@ def oracle(p,distance):
 
 
 class SoftCoreCellWork(TestCase):
-    def test_normal_force_sums_match_exact_rationals_bit_for_bit(self):
-        from matterweave.softcore_accumulation import _evaluate_softcore
-        pairs=[SoftCoreLennardJones(.2,1.1,.7,cutoff=4.),
-               SoftCoreClass2LennardJones(.2,1.1,.7,cutoff=4.),
-               SoftCoreCharmmLennardJones(.2,1.1,.7,inner=2.,cutoff=4.),
-               SoftCoreCoulomb(.7,cutoff=4.),SoftCoreEwaldReal(.7,screening=.2,cutoff=4.),
-               SoftCoreMorse(.2,1.1,1.,.7,cutoff=4.),
-               GapsysLennardJones(.2,1.1,.3,cutoff=4.),
-               GapsysClass2LennardJones(.2,1.1,.3,cutoff=4.),GapsysCoulomb(.3,cutoff=4.)]
-        rng=Random(81);positions=tuple(tuple(rng.uniform(-1,1) for _ in range(3)) for _ in range(12))
-        state=State(tuple(range(12)),(1.,)*12,positions,((0.,)*3,)*12,charges=tuple(rng.uniform(-1,1) for _ in range(12)))
-        for pair in pairs:
-            with self.subTest(pair=type(pair).__name__):
-                first=[0.]*6;last=[0.]*6
-                exact=_evaluate_softcore(pair,state,first,exact=True);bounded=_evaluate_softcore(pair,state,last)
-                self.assertEqual(exact.energy.hex(),bounded.energy.hex())
-                self.assertEqual([[v.hex() for v in row] for row in exact.forces],[[v.hex() for v in row] for row in bounded.forces])
-                self.assertEqual([v.hex() for v in first],[v.hex() for v in last])
-
     def test_uniform_typed_and_image_pressure_in_all_cutoff_modes(self):
         for (base,r),mode in ((row,mode) for row in controls() for mode in ('none','energy_shift','force_shift')):
             p=replace(base,cutoff_mode=mode);s=State((0,1),(1.,1.),((0.,0.,0.),(r,0.,0.)),((0.,)*3,)*2,Cell((4*r,1e-100,1e-100),periodic=(False,)*3),charges=(1.,1.));energy,work=oracle(p,r)
@@ -94,9 +75,7 @@ class SoftCoreCellWork(TestCase):
 
 
 class CertifiedWorkSum(TestCase):
-    def test_signed_zero_and_fallback_before_mutating_existing_tally(self):
-        tiny=_WorkSum();tiny+=Fraction(-1,10**340)
-        self.assertEqual(copysign(1.,tiny.rounded(preserve_zero_sign=True)),-1.)
+    def test_ambiguous_work_falls_back_before_mutating_existing_tally(self):
         from matterweave.softcore_accumulation import _evaluate_softcore
         state=State((0,1),(1.,1.),((0.,0.,0.),(1.3,.2,.1)),((0.,)*3,)*2)
         pair=SoftCoreLennardJones(.2,1.1,.7,cutoff=2.5)
