@@ -460,6 +460,13 @@ def velocity_verlet(state: State, potentials: Sequence[Potential], dt: float, st
         state = replace(state, positions=x, velocities=v, removed_dof=len(constraints.bonds))
     if thermostat is not None and not isinstance(thermostat, Langevin):
         raise ValueError("expected a Langevin thermostat")
+    if thermostat is not None and thermostat.extra_dof:
+        # Use the declared count, not a repeated increment when continuing
+        # from a previously yielded State with this same thermostat.
+        excluded = (len(constraints.bonds) if constraints is not None else 0)+thermostat.extra_dof
+        if excluded >= 3*len(state.ids)+_rotational_dof(state):
+            raise ValueError('Langevin requires positive thermal degrees of freedom')
+        state = replace(state, removed_dof=excluded)
     if thermostat is not None and thermostat.angmom is not None and state.semiaxes is None:
         raise ValueError('Langevin angmom requires ellipsoid angular momenta')
     if thermostat is not None and thermostat.omega and state.radii is None:

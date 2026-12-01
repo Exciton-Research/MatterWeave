@@ -1,7 +1,7 @@
 """Isotropic, independent-axis and triclinic Nose-Hoover NPT in reduced units."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import exp, isfinite, prod
 from numbers import Real
 from typing import NamedTuple
@@ -26,8 +26,11 @@ class IsotropicNPT:
     ploop: int = 1
     mtk: bool = True
     dilate_particles: tuple = None
+    extra_dof: int = field(default=0, kw_only=True)
 
     def __post_init__(self):
+        if type(self.extra_dof) is not int or self.extra_dof < 0:
+            raise ValueError('extra_dof must be a nonnegative integer')
         if self.dilate_particles is not None:
             try:
                 selected = tuple(self.dilate_particles)
@@ -245,7 +248,7 @@ class _IsotropicIntegrator:
         if selected is not None and any(i >= count for i in selected):
             raise ValueError('unknown dilate_particles particle row')
         self.partial_dilation = selected is not None and len(selected) != count
-        self.dof = 3*count if dof is None else dof
+        self.dof = (3*count if dof is None else dof)-settings.extra_dof
         if type(self.dof) is not int or self.dof < 1:
             raise ValueError('NPT particle degrees of freedom must be a positive integer')
         self.dt = dt

@@ -1447,6 +1447,8 @@ still applies. A tuple default `()` denotes an empty immutable sequence.
 | `cutoff` | `float` | required |
 | `type_elements` | `tuple` | `()` |
 | `masses` | `tuple` | `()` |
+| `array_backend` (keyword only) | `str` | `'reference'` |
+| `skin` (keyword only) | `float` | `0.3` |
 
 ## edip
 

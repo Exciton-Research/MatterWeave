@@ -1,6 +1,6 @@
 """Translational, sphere and ellipsoid Langevin heat baths in reduced units."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import isfinite, sqrt
 from numbers import Real
 from random import Random
@@ -28,8 +28,11 @@ class Langevin:
     zero: bool = False
     angmom: float | None = None
     omega: bool = False
+    extra_dof: int = field(default=0, kw_only=True)
 
     def __post_init__(self):
+        if type(self.extra_dof) is not int or self.extra_dof < 0:
+            raise ValueError('extra_dof must be a nonnegative integer')
         for name in ("temperature", "damp", "final_temperature"):
             value = getattr(self, name)
             if name == "final_temperature" and value is None:

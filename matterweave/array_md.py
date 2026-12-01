@@ -546,6 +546,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
         x, _ = constraint_solver.positions(x,x,v)
         v = constraint_solver.velocities(x,v)
     from .native import potential_spec
+    if removed_dof+getattr(npt or nvt or thermostat, 'extra_dof', 0) >= 3*len(x):
+        raise ValueError('temperature control requires positive thermal degrees of freedom')
     potentials = tuple(potentials)
     reflectors = tuple(p for p in potentials if getattr(p,'reflects_particles',False))
     coordinate_ops=tuple(p for p in potentials if getattr(p,'reflects_particles',False) or getattr(p,'moves_positions_before_force',False))
@@ -592,6 +594,14 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
     native_primary = general_cell or any(getattr(term,'force_modifier',False) for term in potentials)
     if native_primary:
         native_terms = tuple(p for p in (model, bonds, angles, dihedrals) if p is not None)+potentials
+    from .eam import EAM
+    accelerated = [term for term in native_terms if type(term) is EAM and term.array_backend == 'numpy']
+    if accelerated and len(native_terms) != 1:
+        raise ValueError('NumPy EAM currently requires one independent native EAM potential')
+    array_eam = None
+    if accelerated:
+        from .array_eam import _ArrayEAM
+        array_eam = _ArrayEAM(accelerated[0], types)
     conservative = not any(getattr(term,'velocity_dependent',False) for term in native_terms) and not getattr(integrator,'dissipates_energy',False)
     measure_virial = measure_virial or not conservative
     fast_model = model is not None and not native_primary
@@ -773,9 +783,14 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
                     np.add.at(forces, rows, np.column_stack(addition))
             if native_terms:
                 native_cell = cell if general_cell else Cell(box)
-                snapshot = State(range(len(x)), np.broadcast_to(mass[:, 0], (len(x),)), x, v,
-                                 native_cell, step=start_step+step, types=types, charges=charge)
-                result = evaluate(snapshot, native_terms, virial=measure_virial)
+                if array_eam is not None:
+                    result = array_eam(x, native_cell, measure_virial)
+                else:
+                    snapshot = State(range(len(x)), np.broadcast_to(mass[:, 0], (len(x),)), x, v,
+                                     native_cell, step=start_step+step, types=types, charges=charge)
+                    result = evaluate(snapshot, native_terms, virial=measure_virial)
+                if array_eam is not None:
+                    rebuild = array_eam.rebuilt
                 if result.charges is not None:
                     charge = np.asarray(result.charges, dtype=float)
                     charge.flags.writeable = False
@@ -886,7 +901,8 @@ def periodic_md(positions, velocities, box, *, masses=1., types=None, model=None
             yield Frame(start_step + step, x, v, forces, energy, float(kinetic), settings,
                         bool(rebuild), types, tensor, ensemble.rates if npt is not None else None,
                         integration_state, ensemble.chain_state if ensemble is not None else None,
-                        extended_energy=extended, charges=charge, removed_dof=removed_dof,
+                        extended_energy=extended, charges=charge,
+                        removed_dof=removed_dof+getattr(npt or nvt or thermostat, 'extra_dof', 0),
                         constraint_forces=constraint_forces,
                         integration_virial=tuple(map(float,tally)) if lower is not None or not conservative else None,
                         integration_virial_lower=tuple(map(float,lower)) if lower is not None else

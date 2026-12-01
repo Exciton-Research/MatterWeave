@@ -1,7 +1,7 @@
 """Nose-Hoover chains using the LAMMPS fix nh symmetric splitting."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import exp, isfinite
 from numbers import Real
 
@@ -18,7 +18,7 @@ def _integer(value, name):
 
 @dataclass(frozen=True)
 class NoseHoover:
-    """Fixed-volume temperature control, with 3N degrees of freedom."""
+    """Fixed-volume control; extra_dof excludes prescribed velocity constraints."""
 
     temperature: float
     tdamp: float
@@ -26,8 +26,11 @@ class NoseHoover:
     tloop: int = 1
     final_temperature: float | None = None
     ramp_steps: int | None = None
+    extra_dof: int = field(default=0, kw_only=True)
 
     def __post_init__(self):
+        if type(self.extra_dof) is not int or self.extra_dof < 0:
+            raise ValueError('extra_dof must be a nonnegative integer')
         _positive(self.temperature, "temperature")
         _positive(self.tdamp, "tdamp")
         _integer(self.tchain, "tchain")
@@ -112,7 +115,7 @@ def _masses(count, temperature, damp, dof):
 
 class _NVTIntegrator:
     def __init__(self, settings, count, dt, state=None, start_step=0, dof=None):
-        self.settings, self.dof, self.dt = settings, 3*count if dof is None else dof, dt
+        self.settings, self.dof, self.dt = settings, (3*count if dof is None else dof)-settings.extra_dof, dt
         if self.dof <= 0:
             raise ValueError('NVT requires positive unconstrained degrees of freedom')
         self.step = start_step

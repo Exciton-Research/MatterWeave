@@ -28,6 +28,7 @@ documentation by task.
 - [Rotating spheres](sphere-contacts.md) and [ellipsoids](ellipsoids.md)
 - [Free-energy workflows](free-energy-workflows.md)
 - [NumPy soft-core LJ and checkpoint behavior](softcore-numpy.md)
+- [NumPy EAM and conserved-momentum temperature controls](eam-numpy.md)
 - [Sampled harmonic free energy and replica uncertainty](scientific-example.md)
 - [Interacting-fluid free energy, overlap and local structure](fluid-free-energy.md)
 - [Fresh-seed confirmation, particle count and independent analysis](fluid-confirmation.md)

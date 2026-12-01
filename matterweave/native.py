@@ -24,7 +24,7 @@ from .zero_pair import ZeroPair
 
 from .zero_bonded import ZeroBonds,ZeroAngles,ZeroDihedrals,ZeroImpropers
 
-from dataclasses import fields
+from dataclasses import fields, replace
 from pathlib import Path
 
 from .electrostatics import Coulomb, Ewald
@@ -461,6 +461,7 @@ def potential_from_spec(spec, *, base_directory=None):
         return STYLES[style].from_files(resolved,**params)
     if style=='eam' and params.get('format')=='funcfl_alloy':
         params.pop('format');files=params.pop('files',None);mapping=params.pop('type_elements',())
+        array_options = {name: params.pop(name) for name in ('array_backend', 'skin') if name in params}
         if params or not isinstance(files,(tuple,list)):
             raise ValueError('funcfl alloy requires files and optional type_elements')
         resolved=[]
@@ -468,7 +469,7 @@ def potential_from_spec(spec, *, base_directory=None):
             if not isinstance(row,(tuple,list)) or len(row)!=2 or not isinstance(row[1],str) or not row[1]:
                 raise ValueError('funcfl alloy files require element and local path rows')
             resolved.append((row[0],Path(base_directory or Path.cwd())/row[1]))
-        return EAM.from_funcfl_alloy(resolved,type_elements=mapping)
+        return replace(EAM.from_funcfl_alloy(resolved,type_elements=mapping), **array_options)
     if style in ('activation_schedule','charge_dynamics','scheduled_charges','covalent_images','rebo_images','airebo_images','meam_images') and isinstance(params.get('model'),dict):
         params['model']=potential_from_spec(params['model'],base_directory=base_directory)
     if style == 'periodic_images' and params.get('image_special_bonds') is not None:
@@ -567,14 +568,15 @@ def potential_from_spec(spec, *, base_directory=None):
             return ADP.from_file(path,type_elements=mapping)
         if style == 'eam':
             format_ = params.pop('format', 'setfl')
+            array_options = {name: params.pop(name) for name in ('array_backend', 'skin') if name in params}
             if format_ != 'funcfl' and 'element' in params:
                 raise ValueError('setfl and fs files use type_elements; element is for funcfl')
             element = params.pop('element', 'X')
             if params or format_ not in ('setfl','funcfl','fs'):
                 raise ValueError('EAM file accepts format, element and type_elements')
             if format_ == 'funcfl':
-                return EAM.from_funcfl(path,element=element,type_elements=mapping)
-            return EAM.from_setfl(path,type_elements=mapping,fs=format_ == 'fs')
+                return replace(EAM.from_funcfl(path,element=element,type_elements=mapping), **array_options)
+            return replace(EAM.from_setfl(path,type_elements=mapping,fs=format_ == 'fs'), **array_options)
         if style in ('tersoff_modified','tersoff_modified_mixture'):
             if params.keys()-{'element','constant_term'}:
                 raise ValueError('modified Tersoff files accept element or type_elements and constant_term')

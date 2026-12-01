@@ -265,6 +265,7 @@ def _metadata(archive):
 
 
 def _validate_frame(frame):
+    settings = frame.settings
     n = len(frame.positions)
     from .charge_dynamics import charge_propagator
     motion=charge_propagator(frame.settings.potentials)
@@ -344,7 +345,7 @@ def _validate_frame(frame):
             raise ValueError('constraint checkpoints require Rattle and a fixed cell')
         frame.settings.constraints.rows(range(n))
         constraint_count = len(frame.settings.constraints.bonds)
-        if frame.removed_dof != constraint_count:
+        if frame.removed_dof != constraint_count+getattr(settings.npt or settings.nvt or settings.thermostat, 'extra_dof', 0):
             raise ValueError('checkpoint removed degrees of freedom do not match its constraints')
     if frame.radii is not None:
         if frame.settings.integrator_name is not None:

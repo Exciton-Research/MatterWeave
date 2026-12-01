@@ -118,7 +118,7 @@ def sphere_frames(positions,velocities,box,*,masses,types,model,dt,steps,workers
         yield Frame(state.step,_readonly(state.positions),_readonly(state.velocities),_readonly(result.forces),
             result.energy,state.kinetic_energy,settings=settings,types=labels,
             pressure_tensor=pressure_tensor(state,reported) if pressure else None,
-            removed_dof=state.removed_dof,constraint_forces=(_readonly(constraint_forces) if constraint_forces is not None else None),
+            removed_dof=state.removed_dof+getattr(npt or nvt,'extra_dof',0),constraint_forces=(_readonly(constraint_forces) if constraint_forces is not None else None),
             charges=_readonly(state.charges),radii=_readonly(state.radii),angular_velocities=_readonly(state.angular_velocities),
             torques=_readonly(result.torques),rotational_kinetic_energy=rotation,integration_virial=result.virial,
             contact_history=state.contact_history,chain_state=ensemble.chain_state if ensemble is not None else None,

@@ -1,6 +1,6 @@
 """Native embedded-atom metals and alloy tables in DYNAMO formats."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from collections import deque
 from math import floor, isfinite, sqrt
 
@@ -150,8 +150,15 @@ class EAM(_VirialPotential):
     cutoff: float
     type_elements: tuple = ()
     masses: tuple = ()
+    array_backend: str = field(default='reference', kw_only=True)
+    skin: float = field(default=.3, kw_only=True)
 
     def __post_init__(self):
+        if self.array_backend not in ('reference', 'numpy'):
+            raise ValueError('EAM array_backend must be reference or numpy')
+        _number(self.skin, 'EAM neighbor skin')
+        if self.skin < 0:
+            raise ValueError('EAM neighbor skin must be nonnegative')
         elements = tuple(self.elements)
         if not elements or any(not isinstance(e,str) or not e for e in elements) or len(set(elements)) != len(elements):
             raise ValueError('EAM elements must be distinct nonempty names')
