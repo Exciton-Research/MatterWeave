@@ -57,6 +57,13 @@ def verify(out, write=True):
         if digest(out/name) != expected:
             raise ValueError('published artifact differs: '+name)
     original = json.loads((out/'analysis.json').read_text()); repeated = analyze(out, write=False)
+    archived_protocol = json.loads((out/'protocol.json').read_text())
+    environment = json.loads((out/'environment.json').read_text())
+    if (digest(out/'protocol.json') != evidence['protocol_sha256'] or
+            environment['protocol_sha256'] != evidence['protocol_sha256'] or
+            original['protocol_sha256'] != evidence['protocol_sha256'] or
+            archived_protocol != original['settings']):
+        raise ValueError('archived protocol, production and inference definitions differ')
     if original != repeated:
         raise ValueError('complete observation reanalysis differs')
     for name, entry in original['cases'].items():
