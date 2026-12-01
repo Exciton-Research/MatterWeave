@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "verifier_sha256": "c149e270a27deb665bb5e4fc87571af86c6067db76fec5142c7af6bebab5f80b",
+  "verifier_sha256": "66d61ef3b1197cca97a5d6bde59906db6f974a5146c4be702982b9a4bd154a2b",
   "followup_evidence_sha256": "4e9b8fb8e9bfefddc510234e9100fab54dc49b91749ec395c54a1929b8cd62e9",
   "artifact_integrity": {
     "passed": true,
@@ -13,9 +13,48 @@
   },
   "author_metadata": "pending",
   "scope": "Document and evidence integrity; no claim of calibrated uncertainty or absolute physical accuracy.",
+  "copper_temperature": {
+    "verification": {
+      "passed": true,
+      "artifacts": 792,
+      "exact_reanalysis": true,
+      "npt_replicas": 16,
+      "paired_nvt_branches": 108,
+      "short_source_controls": 16,
+      "maximum_short_source_errors": {
+        "positions_A": 5.1514348342607263e-14,
+        "velocities_A_per_ps": 1.0066392164276294e-12,
+        "forces_eV_per_A": 3.531619441332623e-13,
+        "box_A": 8.881784197001252e-15,
+        "potential_eV": 2.887645678129047e-11,
+        "kinetic_eV": 2.913225216616411e-13,
+        "pressure_eV_per_A3": 2.2109050701324406e-15
+      },
+      "independent_roots_per_size_temperature": 4,
+      "movies": {
+        "cu-108-T300-r0.mp4": {
+          "decoded_frames": 161,
+          "final_step": 8000,
+          "seconds": 13.416666666666666,
+          "physical_duration_ps": 16.0
+        },
+        "cu-108-T600-r0.mp4": {
+          "decoded_frames": 161,
+          "final_step": 8000,
+          "seconds": 13.416666666666666,
+          "physical_duration_ps": 16.0
+        }
+      },
+      "interpretation": "File, observation, source-phase and video integrity; not proof of equilibration, interval coverage or material accuracy."
+    },
+    "verification_sha256": "fb9d5bd3c766c2261d1441d5827a19347040fca39ec19b63b8c9313d771a7569",
+    "evidence_sha256": "baa79a9790c56ef59c520ace8f5e472f5c50d86ab1e8d39b911549c3028e844b",
+    "generated_outputs_verified": 13,
+    "deterministic": true
+  },
   "documentation": {
-    "documents": 335,
-    "local_links": 3075,
+    "documents": 336,
+    "local_links": 3079,
     "examples": [
       {
         "name": "harmonic-bond",
@@ -61,34 +100,34 @@
     "repeated_sha256": "7eb79dd59b233124921a2ede37fa3108da064ff2d1a7118b08be90b3a3b337e5"
   },
   "scientific_tools": {
-    "tests": 18,
+    "tests": 24,
     "skips": 0,
     "passed": true,
-    "log_sha256": "5ebfd2e1ab675ddf68ae3c1b75974dd24a3c776a3dbfe89c7435309a7efe9b65"
+    "log_sha256": "ef69ee3268cb6ce7916a6f941ef00d1fcd805fbcbd0cc8a1cc6c92a667b1ad5a"
   },
   "development_tools": {
     "tests": 3,
     "skips": 0,
     "passed": true,
-    "log_sha256": "5a8e787e351632fe7139317c93cc7123c87ddde032f81c0a815c1c04cb328cce"
+    "log_sha256": "13312e35b09f8667f9c2c79460ba9d54bea02c421104c4de43c46d79a8bc482c"
   },
   "gui_tests": {
-    "tests": 18,
-    "skips": 2,
+    "tests": 19,
+    "skips": 3,
     "passed": true,
-    "log_sha256": "083b41913a92d6d2f2b96a39adc7b6bd8ee573c7abbfcca1376c5f5793474e57"
+    "log_sha256": "5d93b953095da01c1802d32aa27320d11103ceb6094509ef9090cd24b37f4e50"
   },
   "desktop_tests": {
-    "tests": 2,
+    "tests": 3,
     "skips": 0,
     "passed": true,
-    "log_sha256": "f1dff9c5996f2ef2d514466f8bc2efb58693a8fec602c1b38aa4dbe7792a72cb"
+    "log_sha256": "45d427b0d751323f82abfe3b789c52ebf5d6642743228989fc74dadf67cae144"
   },
   "pdf": {
     "pages": 14,
     "words": 4916,
     "embedded_fonts": 48,
-    "pdf_sha256": "de152cee97415c72e7d08831981dcb74a0214f2b273d4b431729ea313f5204e4",
+    "pdf_sha256": "44e12c9a590fc98c44008ef3093e0ab3c16130c62749529bc8d6e8dc8cbb4b9a",
     "undefined_references": false,
     "bibtex_warnings": false,
     "overfull_boxes": false
@@ -117,10 +156,34 @@
       "words": 39,
       "embedded_fonts": 2,
       "pdf_sha256": "d4bb2bed12d7c7361fdf0812e2bfc30daf317789b3df6763d345afac1890d01f"
+    },
+    "copper-temperature-figure": {
+      "pages": 1,
+      "words": 103,
+      "embedded_fonts": 1,
+      "pdf_sha256": "2e7cc3ecf67011c0e6c14e40ff8fadd2c34a2753d19088b170803761b73563bc"
+    },
+    "copper-temperature-diagnostics": {
+      "pages": 1,
+      "words": 110,
+      "embedded_fonts": 2,
+      "pdf_sha256": "65d17fe8813c47377050923fbf3201f0cb8ab907ff8627cc95ca82e90d61851c"
+    },
+    "copper-temperature-throughput": {
+      "pages": 1,
+      "words": 40,
+      "embedded_fonts": 1,
+      "pdf_sha256": "4aca277d9b807deabbd4d88df888917635c2a419528761d782c1003d5709bc30"
+    },
+    "copper-temperature-center-motion": {
+      "pages": 1,
+      "words": 45,
+      "embedded_fonts": 1,
+      "pdf_sha256": "c447a546310ae4d4b122f5fe017702a6a576b902b80bb76dfa78a8c41861f9cb"
     }
   },
   "source_sha256": "203e074cbf1994a18f894172455f3ab155c51898d901efb61081fc3f95a6df5d",
-  "bibliography_sha256": "d0be069bc778358e5e85a9640fdd24389e5213a61f839a7116d7cdba7328a574",
+  "bibliography_sha256": "820254111b5d9f370d484b4d5d19f843c56befef2069ccf7fd01b675c0fe9b34",
   "historical_validation": {
     "file": "historical-verification.json",
     "sha256": "810c2cb07009fc18312bd4e13eb0b03b6e6dba1352fa1d8e1d31b164222896a5",
