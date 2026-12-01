@@ -1,0 +1,20 @@
+units metal
+atom_style full
+boundary p p p
+atom_modify sort 0 0
+read_data system.data
+pair_style eam
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_u3.eam"
+neighbor .3 bin
+neigh_modify every 1 delay 0 check yes
+compute full all temp
+compute_modify full extra/dof 0
+compute tensor all pressure full
+compute energy all pe
+fix move all nve
+fix measure all ave/time 1 10 10 c_energy c_tensor
+timestep 0.002
+thermo_style custom step pe ke etotal c_full c_tensor vol
+thermo_modify norm no format float %.17g
+thermo 10
+run 2000

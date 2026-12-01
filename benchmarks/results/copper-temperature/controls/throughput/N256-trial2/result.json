@@ -1,0 +1,50 @@
+{
+  "particles": 256,
+  "dt_ps": 0.002,
+  "steps": 2000,
+  "order": [
+    "native",
+    "lammps"
+  ],
+  "engines": {
+    "native": {
+      "engine": "native",
+      "particles": 256,
+      "steps": 2000,
+      "dt_ps": 0.002,
+      "integration_seconds": 223.62699236301705,
+      "integration_cpu_seconds": 223.55517160800002,
+      "process_peak_rss_KiB": 76776,
+      "maximum_all_step_energy_drift_eV_per_atom": 6.928160717123433e-06,
+      "steps_per_second": 8.943464198424536,
+      "maximum_recorded_energy_drift_eV_per_atom": 5.603648186358612e-06,
+      "recorded_energy_slope_eV_per_atom_ps": -2.431539893025589e-07
+    },
+    "lammps": {
+      "engine": "lammps",
+      "particles": 256,
+      "steps": 2000,
+      "dt_ps": 0.002,
+      "integration_seconds": 0.275776,
+      "process_peak_rss_KiB": 13996.0,
+      "process_wall_seconds": 0.41,
+      "process_user_seconds": 0.28,
+      "process_system_seconds": 0.0,
+      "steps_per_second": 7252.26270596426,
+      "maximum_recorded_energy_drift_eV_per_atom": 5.603648183249987e-06,
+      "recorded_energy_slope_eV_per_atom_ps": -2.431539893025589e-07
+    }
+  },
+  "lammps_over_native_throughput": 810.9008483806314,
+  "source_sha256": {
+    "lammps/in.run": "5f4452794bf87428e894d4c066b257c9490f233abad081c0e556a0060e657d09",
+    "lammps/measurement.json": "4ae3bfc0138191e00b4c671864fcae4424b79f90b5d02f83347b008820a9c78c",
+    "lammps/observations.csv": "96f6645d6e17ad294aa00da9815d2beb49196879dd3deff3d5de8b0ec913f5a3",
+    "lammps/process-time.txt": "c8e285f8630d0de51dedc8bc7677de3bccfa10042a1ea64111e7001ee52fe13e",
+    "lammps/screen.txt": "01371b9427453ef900fc5e25360cb6d26714ed03ba88e55c5c75c836ba468136",
+    "lammps/system.data": "9eaa3b8489560507858127a68e9963cc630224e8415ed5466ccb98ddc113d45f",
+    "native/measurement.json": "86ba960007dc2bf992f854f25d779f077fceea65b4ef1c749299d0c622904f4b",
+    "native/observations.csv": "5b1654e9991b530970e33345a7589d914c3ff8251f2ea42fcfeb0789c8d2b8f3",
+    "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

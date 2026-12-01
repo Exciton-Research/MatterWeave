@@ -1,0 +1,50 @@
+{
+  "particles": 256,
+  "dt_ps": 0.004,
+  "steps": 500,
+  "order": [
+    "native",
+    "lammps"
+  ],
+  "engines": {
+    "native": {
+      "engine": "native",
+      "particles": 256,
+      "steps": 500,
+      "dt_ps": 0.004,
+      "integration_seconds": 137.7655607080087,
+      "integration_cpu_seconds": 115.173756241,
+      "process_peak_rss_KiB": 61552,
+      "maximum_all_step_energy_drift_eV_per_atom": 2.3309772982926802e-05,
+      "steps_per_second": 3.6293540811679326,
+      "maximum_recorded_energy_drift_eV_per_atom": 1.8371469991063094e-05,
+      "recorded_energy_slope_eV_per_atom_ps": -2.914245962660907e-06
+    },
+    "lammps": {
+      "engine": "lammps",
+      "particles": 256,
+      "steps": 500,
+      "dt_ps": 0.004,
+      "integration_seconds": 0.162506,
+      "process_peak_rss_KiB": 13928.0,
+      "process_wall_seconds": 0.17,
+      "process_user_seconds": 0.12,
+      "process_system_seconds": 0.0,
+      "steps_per_second": 3076.8094716502774,
+      "maximum_recorded_energy_drift_eV_per_atom": 1.837146998839856e-05,
+      "recorded_energy_slope_eV_per_atom_ps": -2.914245958839457e-06
+    }
+  },
+  "lammps_over_native_throughput": 847.756764107225,
+  "source_sha256": {
+    "lammps/in.run": "7e6fe549918c91dd0039fe7a5823cea4f65b7bb49ae030a1f7f9bbcdcc2c67bc",
+    "lammps/measurement.json": "1d5bdf861b4c486895d2d8a3927f511be47994e894ca6b69c02aad09b4acdac4",
+    "lammps/observations.csv": "4df013141e5b715837fb0eb8ac1fefd8194c3c6a7efae4cd1c985caec6239bb1",
+    "lammps/process-time.txt": "512a9fb3315221e96092e3e37aa999ae4bafed5e167402ec49b4de1a893e295f",
+    "lammps/screen.txt": "22a03793df6b9a861f188c25f5c17187cf10bc1478f55390a43521d833be7ce8",
+    "lammps/system.data": "9eaa3b8489560507858127a68e9963cc630224e8415ed5466ccb98ddc113d45f",
+    "native/measurement.json": "86c18c7e6d10e8c1bd93cf7ee2a0950c07f7270b6c46054a10473dcf424da426",
+    "native/observations.csv": "da22ed2b40a72571073470c09221ba8940a3b210cc619fbb06de98d1da96368f",
+    "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

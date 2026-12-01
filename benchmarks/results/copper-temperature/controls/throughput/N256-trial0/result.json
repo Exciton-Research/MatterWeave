@@ -1,0 +1,50 @@
+{
+  "particles": 256,
+  "dt_ps": 0.002,
+  "steps": 2000,
+  "order": [
+    "native",
+    "lammps"
+  ],
+  "engines": {
+    "native": {
+      "engine": "native",
+      "particles": 256,
+      "steps": 2000,
+      "dt_ps": 0.002,
+      "integration_seconds": 225.95735395501833,
+      "integration_cpu_seconds": 225.899352514,
+      "process_peak_rss_KiB": 76776,
+      "maximum_all_step_energy_drift_eV_per_atom": 6.928160717123433e-06,
+      "steps_per_second": 8.851227742727696,
+      "maximum_recorded_energy_drift_eV_per_atom": 5.603648186358612e-06,
+      "recorded_energy_slope_eV_per_atom_ps": -2.431539893025589e-07
+    },
+    "lammps": {
+      "engine": "lammps",
+      "particles": 256,
+      "steps": 2000,
+      "dt_ps": 0.002,
+      "integration_seconds": 0.258861,
+      "process_peak_rss_KiB": 13920.0,
+      "process_wall_seconds": 0.26,
+      "process_user_seconds": 0.25,
+      "process_system_seconds": 0.0,
+      "steps_per_second": 7726.154190859187,
+      "maximum_recorded_energy_drift_eV_per_atom": 5.603648183249987e-06,
+      "recorded_energy_slope_eV_per_atom_ps": -2.431539893025589e-07
+    }
+  },
+  "lammps_over_native_throughput": 872.8906786075088,
+  "source_sha256": {
+    "lammps/in.run": "5f4452794bf87428e894d4c066b257c9490f233abad081c0e556a0060e657d09",
+    "lammps/measurement.json": "d696899ef26482f1b10c6a3929af825aac327be10c342fbd65a696e73a26055b",
+    "lammps/observations.csv": "96f6645d6e17ad294aa00da9815d2beb49196879dd3deff3d5de8b0ec913f5a3",
+    "lammps/process-time.txt": "2651fa5ac809b9735ab4ef3138e456b4b0917665dcd634a8af5d69e876eb1451",
+    "lammps/screen.txt": "7cfab7b89456d2189d895b93396e7c5e82205f5fb70f9525d5e88240c0d1f5ab",
+    "lammps/system.data": "9eaa3b8489560507858127a68e9963cc630224e8415ed5466ccb98ddc113d45f",
+    "native/measurement.json": "59db9af7a39a79dc3f0d2b6725803e7ea5b3ee46bbef0770a2c816b17a9f25cf",
+    "native/observations.csv": "5b1654e9991b530970e33345a7589d914c3ff8251f2ea42fcfeb0789c8d2b8f3",
+    "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

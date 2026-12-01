@@ -1,0 +1,50 @@
+{
+  "particles": 108,
+  "dt_ps": 0.002,
+  "steps": 1000,
+  "order": [
+    "native",
+    "lammps"
+  ],
+  "engines": {
+    "native": {
+      "engine": "native",
+      "particles": 108,
+      "steps": 1000,
+      "dt_ps": 0.002,
+      "integration_seconds": 65.86120158305857,
+      "integration_cpu_seconds": 52.598962137,
+      "process_peak_rss_KiB": 57536,
+      "maximum_all_step_energy_drift_eV_per_atom": 7.24382098890483e-06,
+      "steps_per_second": 15.183446034443884,
+      "maximum_recorded_energy_drift_eV_per_atom": 7.24382098890483e-06,
+      "recorded_energy_slope_eV_per_atom_ps": 7.916753373000048e-07
+    },
+    "lammps": {
+      "engine": "lammps",
+      "particles": 108,
+      "steps": 1000,
+      "dt_ps": 0.002,
+      "integration_seconds": 0.120611,
+      "process_peak_rss_KiB": 13792.0,
+      "process_wall_seconds": 0.13,
+      "process_user_seconds": 0.09,
+      "process_system_seconds": 0.0,
+      "steps_per_second": 8291.117725580585,
+      "maximum_recorded_energy_drift_eV_per_atom": 7.2438209852205346e-06,
+      "recorded_energy_slope_eV_per_atom_ps": 7.916753379631696e-07
+    }
+  },
+  "lammps_over_native_throughput": 546.062975873333,
+  "source_sha256": {
+    "lammps/in.run": "8f6c60f1ec69ee5b1f308a1b67534c0fe36bd8dff18fc1a58e64680f8bcd97eb",
+    "lammps/measurement.json": "93e2720eb61905d246dcf2755a68e49c94f2c4ec4247c8250d364ec5d8e2a990",
+    "lammps/observations.csv": "1f1c96f6cde5328bfe09b53dbbebc93e9973576d91ebc6d25a8d9b2bc8b9c91d",
+    "lammps/process-time.txt": "4ffb2c35f43456ca05de14e6c328f69f0543e81cffdc89e157f8e4b188c98caa",
+    "lammps/screen.txt": "1a7452137558fcbb0d9b5547c5cde0d2717aaaf163d907160b750b43153b5dc7",
+    "lammps/system.data": "e2b3dc49b79915934879c15d49ba0926acf8da9ec8aebdf337524dbbfb31e44c",
+    "native/measurement.json": "05e2a0f7bc3863d6cbbe9d5dfe48ce70713360eb59718539ea747cee01ab7013",
+    "native/observations.csv": "8fb0e1ffa656b3af9d61d9cce352af8810f22f0f4a49a21efe012ae444f02f3a",
+    "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

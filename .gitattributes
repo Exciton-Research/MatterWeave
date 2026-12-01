@@ -1,0 +1,4 @@
+# Preserve bytes used by copper observation and control digests on every platform.
+benchmarks/results/copper-temperature/** -text
+# Retain the executable's original spacing in its recorded console output.
+benchmarks/results/copper-temperature/controls/**/lammps/screen.txt -whitespace

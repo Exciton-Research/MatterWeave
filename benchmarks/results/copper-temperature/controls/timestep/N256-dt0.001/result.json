@@ -1,0 +1,50 @@
+{
+  "particles": 256,
+  "dt_ps": 0.001,
+  "steps": 2000,
+  "order": [
+    "native",
+    "lammps"
+  ],
+  "engines": {
+    "native": {
+      "engine": "native",
+      "particles": 256,
+      "steps": 2000,
+      "dt_ps": 0.001,
+      "integration_seconds": 459.20473323902115,
+      "integration_cpu_seconds": 441.32949466400004,
+      "process_peak_rss_KiB": 61412,
+      "maximum_all_step_energy_drift_eV_per_atom": 2.0271202680888223e-06,
+      "steps_per_second": 4.355355803702001,
+      "maximum_recorded_energy_drift_eV_per_atom": 2.0010020254090932e-06,
+      "recorded_energy_slope_eV_per_atom_ps": 2.7650674064482735e-07
+    },
+    "lammps": {
+      "engine": "lammps",
+      "particles": 256,
+      "steps": 2000,
+      "dt_ps": 0.001,
+      "integration_seconds": 0.515591,
+      "process_peak_rss_KiB": 13792.0,
+      "process_wall_seconds": 0.58,
+      "process_user_seconds": 0.5,
+      "process_system_seconds": 0.0,
+      "steps_per_second": 3879.0436605759214,
+      "maximum_recorded_energy_drift_eV_per_atom": 2.0010020134186846e-06,
+      "recorded_energy_slope_eV_per_atom_ps": 2.765067393969441e-07
+    }
+  },
+  "lammps_over_native_throughput": 890.637604688641,
+  "source_sha256": {
+    "lammps/in.run": "957afe5e202abc5a386cc559c7b26c7f3a8e17d454154d842b61390e2230a511",
+    "lammps/measurement.json": "4370008366b2e9a4404ba2d672feec033527bc28ab5ea305f309231421c30a88",
+    "lammps/observations.csv": "02d8835e441931731b0e68f4c81af6a214db0d786f047c2a13c706cc5eab99a6",
+    "lammps/process-time.txt": "351134f45518ced6e5b616a4688957a9f8c6869c32c08ee5b7f10ff87d333faa",
+    "lammps/screen.txt": "d8d101f42a4516dae11b931d6bd76a1c84060ada5692ca3d3e9fb6d4ff9c2b3c",
+    "lammps/system.data": "9eaa3b8489560507858127a68e9963cc630224e8415ed5466ccb98ddc113d45f",
+    "native/measurement.json": "006b6be7c26bcca37b8578febbc3dd4efa0af84c9b538e5a2e51f153cdb62de8",
+    "native/observations.csv": "00fda9e720c31b80fbd28f7561bbc350e975b5fe430d71520fb430fed239b385",
+    "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
