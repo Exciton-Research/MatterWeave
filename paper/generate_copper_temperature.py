@@ -36,7 +36,7 @@ def error(axis, x, rows, **style):
 
 
 def response(report):
-    fig, axes = plt.subplots(2, 3, figsize=(10.5, 6.0))
+    fig, axes = plt.subplots(3, 2, figsize=(6.5, 7.3))
     for side, color in COLORS.items():
         groups = [row for row in report["groups"] if row["particles"] == side]
         temperatures = [row["target_K"] for row in groups]
@@ -63,8 +63,8 @@ def response(report):
     coefficient = np.log((1+reference_rows[1]["relative_length"])/(1+reference_rows[0]["relative_length"]))/300
     axis.axhline(coefficient*1e6, color="#333333", linestyle=":", label="NIST SRM 736")
     axis.set_xticks(range(4), ["108 MW", "108 LMP", "256 MW", "256 LMP"], rotation=25)
-    axis.set_ylabel("300-600 K log expansion (1e-6 / K)")
-    axes[0, 0].legend(fontsize=6, loc="upper left")
+    axis.set_ylabel("Log expansion (1e-6 / K)")
+    axes[0, 0].legend(fontsize=7, loc="upper left")
     axes[0, 1].legend(fontsize=7)
     for axis, title in zip(axes.flat, ("A. Thermal dilation", "B. Matched-temperature expansion", "C. Longitudinal response", "D. Transverse response", "E. Simple shear", "F. Isotropic compression")):
         axis.set_title(title, fontsize=10); axis.grid(alpha=.2)
@@ -72,7 +72,7 @@ def response(report):
 
 
 def diagnostics(report, drift):
-    fig, axes = plt.subplots(2, 2, figsize=(8.5, 6.))
+    fig, axes = plt.subplots(2, 2, figsize=(6.5, 5.5))
     for temperature, color in ((300, "#2775a5"), (600, "#cc7434")):
         rows = [row for row in report["cases"].values() if row["ensemble"] == "npt" and row["case"]["particles"] == 256 and row["case"]["target"] == temperature]
         blocks = np.array([[block["means"]["lattice"] for block in row["metrics"]["native"]["blocks"]] for row in rows])
@@ -113,7 +113,7 @@ def diagnostics(report, drift):
 
 
 def throughput(report):
-    fig, axes = plt.subplots(1, 2, figsize=(8., 3.))
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.8))
     for index, particles in enumerate((108, 256)):
         rows = [row for row in report["cases"] if row["particles"] == particles]
         for engine, offset, color in (("native", -.16, "#2775a5"), ("lammps", .16, "#cc7434")):
@@ -166,12 +166,20 @@ def tables(report, timing):
     reference=report["settings"]["experiment"]["expansion"]["rows"]
     macros = dict(CuExpansionReference=np.log((1+reference[1]["relative_length"])/(1+reference[0]["relative_length"]))/300*1e6,
                   CuSmallExpansion=expansion[108]["log_coefficient_per_K"]*1e6,CuLargeExpansion=expansion[256]["log_coefficient_per_K"]*1e6)
+    macros["CuLargeExpansionRelativeDifference"] = 100*(macros["CuLargeExpansion"]/macros["CuExpansionReference"]-1)
+    for particles,label in ((108,"Small"),(256,"Large")):
+        for bound in ("lower","upper"):
+            macros["Cu"+label+"Expansion"+bound.capitalize()] = expansion[particles][bound]*1e6
     for group in report["groups"]:
         if group["particles"] != 256:continue
         suffix="Cold" if group["target_K"] == 300 else "Warm"
         macros["CuLargeLattice"+suffix]=group["engines"]["native"]["npt"]["lattice"]["mean"]
         macros["CuLargeShear"+suffix]=group["engines"]["native"]["stiffness_GPa"]["C44"]["mean"]
-    (PAPER/"generated/copper-temperature-numbers.tex").write_text("% Derived from complete copper temperature observations.\n"+"".join(f"\\newcommand{{\\{key}}}{{{value:.5f}}}\n" for key,value in macros.items()))
+    commands=[]
+    for key,value in macros.items():
+        digits=5 if "Lattice" in key else 2 if "Shear" in key or "RelativeDifference" in key else 3
+        commands.append(f"\\newcommand{{\\{key}}}{{{value:.{digits}f}}}\n")
+    (PAPER/"generated/copper-temperature-numbers.tex").write_text("% Derived from complete copper temperature observations.\n"+"".join(commands))
 
 
 def main():
