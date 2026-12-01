@@ -93,14 +93,17 @@ generated tables and plot data, and compiled PDFs. Rebuilding its data from
 the full benchmark records requires the checkout; compiling its included
 LaTeX does not. See the [manuscript instructions](../paper/README.md).
 
-Package CI is configured for Python 3.10 and 3.14, with and without arrays.
-The Python 3.10 array job pins NumPy 1.24.4 to exercise the supported minimum
-minor series. Each job tests the checkout, builds distributions, and tests
-the installed wheel outside the checkout using tests and examples extracted
-from the source archive. This catches missing fixtures and accidental imports
-of checkout code. MPI and LAMMPS comparisons are separate verification steps.
+The [complete local validation matrices](../benchmarks/results/copper-path-validation/README.md)
+record Python 3.10 and 3.14 with NumPy, an isolated installed Python 3.14
+wheel, and Python 3.14 without optional dependencies. The Python 3.10 array
+run uses NumPy 1.24.4 to exercise the supported minimum minor series.
+Installed tests use tests and examples extracted from the source archive,
+with the imported runtime outside the checkout. This checks missing fixtures
+and accidental imports of checkout code. MPI and LAMMPS comparisons are
+separate verification steps. Use the [local validation commands](development.md)
+for another environment; no remote workflow is required.
 
-Local [audit-fix validation](../benchmarks/results/audit-fixes/README.md)
-records the runtimes, dependencies, test counts and distribution hashes used
-for the current consolidation checks. A configured CI workflow is not evidence
-of a remote CI run.
+The earlier [audit-fix validation](../benchmarks/results/audit-fixes/README.md)
+retains the runtimes, dependencies, test counts and distribution hashes for
+its frozen historical snapshot. Later checks keep their own records instead
+of relabeling those earlier measurements.
