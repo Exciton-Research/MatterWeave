@@ -13,6 +13,15 @@ from benchmarks.copper_confirmation_analysis import analyze, verify_case
 from benchmarks.research_followup import digest, write_json
 
 
+def movie_title(metadata):
+    case = metadata['case']
+    title = f"FCC Cu | {case['particles']} atoms | {case['target']} K"
+    if metadata['ensemble'] == 'NPT':
+        return title+' | zero-pressure NPT'
+    volume = case['reference_temperature'] if case['reference'] == 'cold_npt_volume' else case['target']
+    return title+f" | xy shear {case['amount']:+g} | V{volume} | NVT"
+
+
 def original_digest(path):
     if path.exists():
         return digest(path)
@@ -155,7 +164,7 @@ def publish(data, out, controls, momentum, legacy):
     settings = environment['settings']
     for name in settings['recordings']['cases']:
         folder = out/'raw'/name; source = folder/'trajectory.dump.gz'; metadata = json.loads((folder/'run.json').read_text())
-        movie = out/(name+'.mp4'); title = metadata['video_title']
+        movie = out/(name+'.mp4'); title = movie_title(metadata)
         receipt = export_movie(source, movie, dt=settings['dt_ps'], fps=settings['recordings']['fps'], title=title, time_unit='ps')
         receipt['source'] = str(source.relative_to(out)); write_json(movie.with_suffix('.mp4.json'), receipt)
         render_frame(Trajectory(source)[-1], dt=settings['dt_ps'], title=title, time_unit='ps').save(movie.with_suffix('.png'))

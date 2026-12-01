@@ -27,6 +27,16 @@ class Archive(TestCase):
             path.write_bytes(gzip.compress(b'changed original data',mtime=0))
             with self.assertRaisesRegex(ValueError,'digest differs'):verify_case(target)
 
+    def test_movie_labels_distinguish_heating_paths_at_the_same_temperature(self):
+        from benchmarks.publish_copper_confirmation import movie_title
+        case=dict(particles=864,target=600,reference='own_npt_volume',amount=.005)
+        warm=movie_title(dict(ensemble='NVT',case=case))
+        fixed=movie_title(dict(ensemble='NVT',case=dict(case,reference='cold_npt_volume',reference_temperature=300)))
+        self.assertIn('V600',warm)
+        self.assertIn('V300',fixed)
+        self.assertIn('600 K',fixed)
+        self.assertNotEqual(warm,fixed)
+
     def test_control_aggregate_must_equal_every_trial_receipt(self):
         with TemporaryDirectory() as temp:
             root=Path(temp);trial=root/'00-trial';trial.mkdir()

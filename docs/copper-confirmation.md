@@ -35,6 +35,13 @@ python -m benchmarks.copper_confirmation nvt --out build/copper-confirmation \
   --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 16 --resume
 ```
 
+Native parents define the common branch reference cells and starting phases
+for both programs. The reference cell is `(side*mean(a))^3`, using the
+mean instantaneous lattice parameter; this is distinct from `mean(V)`.
+Source NPT runs independently measure expansion; they do
+not prepare different source strain cells. Stress comparisons therefore hold
+branch inputs fixed.
+
 The independent pilot is excluded from production. Completed cases are checked
 against their hashes when resuming. A changed protocol, program, helper, runtime
 or executable requires a new collection. Failed cases retain their inputs and
