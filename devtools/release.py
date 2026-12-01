@@ -67,6 +67,9 @@ def verify(distributions,final=False,ci_report=None):
                   'devtools/check_docs.py','tests/fixtures/reaxff-acks2-water.json','paper/manuscript.tex',
                   'paper/research-main.tex','paper/manuscript.pdf','paper/research-evidence.json',
                   'paper/software-validation.tex','paper/software-validation.pdf',
+                  'paper/generated/numpy-throughput.tex','docs/softcore-benchmarks.md',
+                  'paper/fluid-structure-figure.pdf','paper/fluid-overlap-figure.pdf','paper/fluid-free-energy-figure.pdf',
+                  'benchmarks/results/softcore-numpy-throughput/results.json',
                   'benchmarks/results/fluid-free-energy/results.json','benchmarks/results/fluid-free-energy/samples.csv',
                   'benchmarks/results/fluid-free-energy/structure.csv')
         for path in required:

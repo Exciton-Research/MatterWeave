@@ -30,7 +30,7 @@ At the finer timestep, the refined estimate of excess Helmholtz free energy
 is $\Delta F/(N\epsilon)=\FluidFineF\pm\FluidFineError$, with an approximate
 95\% interval across replicas. The paired change from the coarse protocol
 is $\FluidPairedChange\pm\FluidPairedChangeError$. The ratio of variance
-times evaluator-call cost is \FluidCostRatio{}, with paired bootstrap
+times per-schedule evaluator-call cost is \FluidCostRatio{}, with paired bootstrap
 interval $[\FluidCostLower,\FluidCostUpper]$.
 The calculations provide a controlled study of overlap, local structure and
 finite-sample precision; they motivate checking intermediate coupling states
@@ -182,8 +182,9 @@ Precision is compared through
 where $C$ counts integration force evaluations and cross-state energy
 evaluations, including equilibration. For $K$ windows, $M$ observations per
 window and $S$ integration steps per trajectory,
-$C=K(S+1)+K^2M$. This is a work proxy, excluding analysis, structural
-diagnostics and validation overhead. Ratios below one favor the refined
+$C=K(S+1)+K^2M$. This work proxy describes one execution of each schedule.
+It excludes pilot design, the replay used to verify retained observations,
+analysis, structural diagnostics and validation overhead. Ratios below one favor the refined
 protocol under this proxy. A paired percentile bootstrap with 10,000 draws
 resamples replica indices for both protocols together. Its interval is
 conditional on the exploratory design and has no demonstrated coverage
@@ -347,11 +348,13 @@ This study connects intermediate-coupling structure, configurational
 overlap and replica uncertainty in a soft-core LJ fluid. A pilot identifies
 a weak link between $\lambda=0.2$ and 0.4, where the short-range core becomes
 more excluding. A matched midpoint calculation then tests the information
-provided by a sampled intermediate ensemble. The endpoint, paired-change
-and work-normalized variance results quantify that test without treating
-solver tolerance as a statistical error bar. The resulting protocol is a
-reproducible finite-system example for examining the physical source and
-sampling cost of an alchemical bottleneck.
+provided by a sampled intermediate ensemble. At the finer timestep, the
+ratio of variance times per-schedule work is \FluidCostRatio{}, with a
+paired bootstrap interval below unity. The endpoint mean change remains
+unresolved within the paired uncertainty. Thus the demonstrated benefit
+is improved precision in this exploratory finite-system comparison;
+absolute free-energy accuracy and generalization to other fluids require
+further evidence.
 
 \section*{Data and software availability}
 

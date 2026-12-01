@@ -47,6 +47,7 @@ documentation by task.
 - [Reference comparisons](lammps-comparison.md)
 - [Reference-kernel costs](reference-performance.md)
 - [Longer timings and separate pressure/output costs](reference-benchmarks.md)
+- [Interleaved NumPy soft-core timings and larger-system controls](softcore-benchmarks.md)
 - [Conservative dynamics and engine checks](engine-validation.md)
 - [Custom potentials](custom-potential.md) and [custom integration](custom-integrator.md)
 - [Research manuscript and evidence map](../paper/README.md)

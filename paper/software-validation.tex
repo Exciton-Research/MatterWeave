@@ -520,6 +520,33 @@ The record is \path{benchmarks/results/softcore-numpy/validation.json}.
 These are implementation checks; the physical study assesses sampling
 uncertainty separately.
 
+\subsection{Calibrated interleaved throughput measurements}
+
+An additional benchmark compares the explicit NumPy and reference models
+at activations 0.25, 0.7 and 1. Seven seeded, interleaved trials use a
+minimum timed duration of 0.5 seconds. A Linux idle probe selects and binds
+to an allowed CPU with at most 10\% sampled background utilization.
+Initialization is excluded and recorded separately. Integration repeatedly
+replays identical 12-step segments; these timings do not assess a long
+trajectory. Full hardware, clock, CPU-time and raw trial records accompany
+\path{benchmarks/results/softcore-numpy-throughput/results.json}.
+
+\begin{table}[htbp]
+\centering\small\input{generated/numpy-throughput}
+\caption{Median integration rates in steps per second with pressure reporting.
+The ratio is the median paired NumPy/reference speedup. Seven trial ranges,
+ordinary-array controls at activation one, separate force/virial/output
+costs and larger NumPy-only cases are given in
+\texttt{docs/softcore-benchmarks.md}.}
+\end{table}
+
+The reference path preserves rational force accumulation; a large relative
+gain against this arithmetic is not a comparison with optimized ordinary
+LJ or LAMMPS. The larger 1,728- and 4,096-particle cases use selected-owner
+reference force controls without full reference throughput. These
+implementation costs are separate from the evaluator-call work proxy used
+in the scientific article.
+
 \section{Conclusion}
 
 MatterWeave connects explicit particle models, accessible Python methods

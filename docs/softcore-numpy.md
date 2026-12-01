@@ -74,3 +74,14 @@ The numerical difference from reference accumulation is intentional.
 Agreement with the analytic force law, pressure contractions and matched
 trajectories is assessed with tolerances, while continuation within this
 implementation is checked exactly.
+
+The current record contains 32 matched source controls and 352 frames,
+four standalone/scheduled continuation controls with and without Langevin
+forces, and 2,398-test complete suites. The prior 80 reference continuations
+retain all 511 compared blocks byte for byte. Runtime and wheel digests are
+in `benchmarks/results/softcore-numpy/validation.json`.
+
+[Calibrated throughput measurements](softcore-benchmarks.md) compare the
+explicit models at three activations with seven interleaved trials and
+larger NumPy-only cases. Those measurements use short repeated segments;
+they do not establish production-trajectory speed or a LAMMPS speedup.

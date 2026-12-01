@@ -78,8 +78,10 @@ from sampling the extra ensemble.
 Free-energy uncertainties are Student half-widths; bracketed ratio intervals
 are paired percentile bootstrap intervals from 10,000 replica resamples.
 Cost counts integration force calls and cross-state energy calls, including
-equilibration. It excludes analysis and structural diagnostics and is not
-a wall-clock measurement. Ratios below one favor refinement under this proxy.
+equilibration, for one execution of each schedule. It excludes pilot design,
+the replay used to verify retained observations, analysis and structural
+diagnostics. It is not a wall-clock measurement. Ratios below one favor
+refinement under this proxy.
 
 At the finer timestep, coordination within one sigma decreases from 0.670
 through 0.493 to 0.370 at activations 0.2, 0.3 and 0.4. Mean coarse overlap

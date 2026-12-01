@@ -2,12 +2,12 @@
   "date": "2026-12-01",
   "pdf": {
     "pages": 11,
-    "words": 4109,
+    "words": 4333,
     "embedded_fonts": 19,
     "undefined_references": false,
     "bibtex_warnings": false,
     "overfull_boxes": false,
-    "pdf_sha256": "2aeeb397a94ccdc458bcddb5d947cc1cf80a961bb9166f1f1749dd7fe3a284eb"
+    "pdf_sha256": "d5d2a50367186f58c892be350e48c328e8f02aa355432eb207aad7e299190976"
   },
   "user_guide": {
     "python_blocks": [
@@ -76,5 +76,19 @@
     "changed_runtime_module": "zero_pair.py",
     "force_strategy": "exact rational force sums retained; bounded-force trial rejected",
     "test_cases": 2389
+  },
+  "calibrated_benchmark": {
+    "input_sha256": "da53ed4945618a24a5a3371290fdcfa046fc9c5c25ebf36e386040ae61923dc7",
+    "runtime_commit": "29ac2484c969dcf9b3a0c0a09d79d1496598ab0d",
+    "runtime_modules": 309,
+    "cases": 60,
+    "matched_cases": 27,
+    "trial_count": 644,
+    "process_cpu_wall_fraction": {
+      "median": 0.9997870051758764,
+      "minimum": 0.9973768952812505,
+      "maximum": 1.000059891472584
+    },
+    "limits": "Single-host interleaved timings of fixed states and repeated short batches; no long-trajectory or LAMMPS throughput claim."
   }
 }

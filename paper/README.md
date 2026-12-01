@@ -88,6 +88,12 @@ python3 paper/generate_throughput.py --historical-snapshot
 tectonic paper/software-validation.tex
 ```
 
+The current kernel's calibrated benchmark summary is generated with
+`python3 paper/generate_numpy_throughput.py` from
+`benchmarks/results/softcore-numpy-throughput/results.json`. Its table is
+included in the Supporting Information; the main article uses a separate
+evaluator-call cost proxy for its sampling comparison.
+
 Original matched LAMMPS controls and exact pre-audit continuations also need
 the executable and baseline installation specified in
 `benchmarks/results/audit-fixes/README.md`. They are not runtime dependencies.
