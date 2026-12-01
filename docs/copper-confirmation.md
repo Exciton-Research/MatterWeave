@@ -67,3 +67,82 @@ material partition. Finite strains, sampling, cell size and one classical
 potential limit interpretation. Matched LAMMPS agreement tests implementation,
 while experimental comparisons assess the model under their stated conditions.
 No production result is claimed by the protocol alone.
+
+## Analysis, controls and publication
+
+After both complete collections succeed, run the conservative-dynamics and
+serial performance controls. They require the original runtime, executable,
+potential and parent phases. Timings run after production on one pinned,
+unreserved CPU; keep all repeats and alternate engine order.
+
+```sh
+python -m benchmarks.copper_confirmation_controls timestep \
+  --data build/copper-confirmation --out build/copper-confirmation-controls/timestep \
+  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
+python -m benchmarks.copper_confirmation_controls timing \
+  --data build/copper-confirmation --out build/copper-confirmation-controls/timing \
+  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
+python -m benchmarks.copper_confirmation_controls backend \
+  --data build/copper-confirmation --out build/copper-confirmation-controls/backend \
+  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
+python -m benchmarks.copper_confirmation_analysis --data build/copper-confirmation
+```
+
+The analysis requires every planned successful case and verifies its original
+files. It keeps detailed case diagnostics in lossless compressed JSON and
+reports group estimates separately. Native parents supply the common strain
+cells in both engines; temperature groups are independent, while the cold
+and warm-at-cold-volume responses retain their common parent covariance.
+
+The preserved all-3N default regression is generated with the original study's
+first declared case. From a checkout with NumPy and the two local inputs:
+
+```python
+import json
+from pathlib import Path
+from benchmarks import copper_temperature as previous
+from matterweave import EAM
+
+settings = json.loads(previous.PROTOCOL.read_text())
+case = previous.cases(settings)[0]
+potential = Path("../potentials/Cu_u3.eam").resolve()
+lmp = Path("build/reference-extra/lmp").resolve()
+previous.short_control(Path("build/copper-default-regression"),
+    previous.initial(case, settings), EAM.from_funcfl(potential, element="Cu"),
+    case, settings, lmp, potential)
+```
+
+With the desktop's optional media dependencies available, curate all scalar
+records, native final checkpoints, original inputs, controls and four native
+coordinate movies into a new archive:
+
+```sh
+python -m benchmarks.publish_copper_confirmation publish \
+  --data build/copper-confirmation --out build/copper-confirmation-curated \
+  --controls build/copper-confirmation-controls --momentum build/copper-momentum-confirmed \
+  --legacy build/copper-default-regression/comparison.json
+python -m benchmarks.publish_copper_confirmation verify \
+  --out build/copper-confirmation-curated
+python paper/generate_copper_confirmation.py --data build/copper-confirmation-curated
+```
+
+Initial JSON, source data files and console screens are losslessly compressed;
+the original receipts apply to their decompressed bytes. Every scalar row and
+all native final phases are retained. Large force-coordinate dumps from the
+short implementation gates remain local with their hashes recorded. The
+archived source inputs preserve their original paths; the collectors accept
+local executable and potential paths when repeating the study.
+
+The figure generator checks observations and analysis helpers before deriving
+tables, numerical prose and figures. A secondary structural check of the four
+preselected recordings counts neighbors inside 3.1 angstrom and measures
+normalized reciprocal-cell density peaks. Its ideal-FCC and deformation
+controls are in `benchmarks/test_copper_structure.py`. These are descriptive
+coordinate checks, without independent-replica intervals or a complete defect
+classification. Their full time series remains available alongside the figures.
+
+Published observations and movies are under
+`benchmarks/results/copper-confirmation/`; repeat collections use fresh build
+folders so the published archive stays available. Full observations and movies
+are repository evidence. The installed wheel
+contains the simulation engine; it does not include the complete raw archive.

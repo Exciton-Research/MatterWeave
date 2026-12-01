@@ -49,6 +49,12 @@ python -m matterweave --resume build/copper-usage/checkpoint.npz \
   --steps 20 --pressure --temperature
 ```
 
+The example saves temperature in kelvin and pressure in GPa. The generic
+resume CLI uses the checkpoint's internal units: its temperature is `kB*T`
+in eV and its pressure is in eV/angstrom^3. Convert with
+`T_K = T_cli / 8.617343e-5` and `P_GPa = P_cli * 160.2176634` when comparing
+that output with the example's saved CSV. Unit labels do not convert values.
+
 The script checks the potential digest, builds a 108-atom FCC cell, projects
 the initial center velocity and selects the NumPy EAM path with `extra_dof=3`.
 It writes full scalar records, a coordinate trajectory, a final checkpoint
