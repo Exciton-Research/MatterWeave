@@ -173,7 +173,8 @@ def collect(kind, data, out, lmp, potential):
         spec = p['backend_probe']; cases = [(spec['supercell'], p['dt_ps'], spec['steps'], 10, mode) for trial in range(spec['repeats']) for mode in spec['geometries']]
     for index, (side, dt, steps, stride, mode) in enumerate(cases):
         folder = out/f'{index:02d}-N{4*side**3}-dt{dt:g}-{mode}'
-        results.append(pair(data, side, potential, lmp, dt, steps, folder, stride, reverse=bool(index % 2), probe=kind == 'backend', geometry=mode))
+        reverse = bool((index//len(spec['geometries']) if kind == 'backend' else index) % 2)
+        results.append(pair(data, side, potential, lmp, dt, steps, folder, stride, reverse=reverse, probe=kind == 'backend', geometry=mode))
     write_json(out/'results.json', dict(kind=kind, planned=len(cases), cases=results, environment_sha256=digest(out/'environment.json')))
 
 
