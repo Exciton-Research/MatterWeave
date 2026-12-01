@@ -2,24 +2,27 @@
 """Generate the longer benchmark summary without rerunning the measurements."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
+
+if __package__:
+    from .provenance import verify_runtime
+else:
+    from provenance import verify_runtime
 
 
 ROOT=Path(__file__).resolve().parents[1]
 DIRECTORY=ROOT/'benchmarks/results/reference-throughput'
 
 
-def generate():
+def generate(historical=False):
     baseline=json.loads((DIRECTORY/'reference.json').read_text())
     current=json.loads((DIRECTORY/'results.json').read_text())
     assert baseline['settings']==current['settings']
     for field in ('cpu_model','affinity','python','numpy','threads'):
         assert baseline['environment'][field]==current['environment'][field],field
     assert len(baseline['cases'])==len(current['cases'])==6
-    for name,digest in current['environment']['module_sha256'].items():
-        assert hashlib.sha256((ROOT/'matterweave'/name).read_bytes()).hexdigest()==digest,name
+    verify_runtime(current['environment']['module_sha256'],historical=historical)
     lines=['# Longer reference-kernel measurements','','These are single-host wall times for matched activation-one LJ and CHARMM',
            'limits, with 12 integration steps per trial and five repetitions. A warm-up',
            'precedes timing. The hardware is `'+current['environment']['cpu_model']+'`,',
@@ -74,16 +77,17 @@ def generate():
             'To time an installed baseline, run the same script by absolute path from',
             'outside the checkout with `PYTHONPATH` pointing to that installation and',
             'its NumPy dependency. Regenerate this summary with',
-            '`python paper/generate_throughput.py`.']
+            '`python paper/generate_throughput.py --historical-snapshot`.']
     return {ROOT/'docs/reference-benchmarks.md':'\n'.join(lines)+'\n',ROOT/'paper/generated/recent-throughput-table.tex':'\n'.join(table)+'\n'}
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
-    for path,text in generate().items():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true')
+    parser.add_argument('--historical-snapshot',action='store_true');args=parser.parse_args()
+    for path,text in generate(args.historical_snapshot).items():
         if args.check:assert path.read_text()==text,'generated benchmark summary is stale: '+str(path)
         else:path.write_text(text,encoding='utf-8')
-    print('Verified six matched benchmark cases and current runtime hashes')
+    print('Verified six matched benchmark cases and the selected runtime snapshot')
 
 
 if __name__=='__main__':main()

@@ -67,4 +67,4 @@ PYTHONPATH=. python3 -m benchmarks.reference_throughput --out /tmp/mw-throughput
 To time an installed baseline, run the same script by absolute path from
 outside the checkout with `PYTHONPATH` pointing to that installation and
 its NumPy dependency. Regenerate this summary with
-`python paper/generate_throughput.py`.
+`python paper/generate_throughput.py --historical-snapshot`.

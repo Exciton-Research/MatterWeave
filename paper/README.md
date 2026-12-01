@@ -55,8 +55,8 @@ recorded original commit. In that checkout, use the standard library:
 
 ```sh
 python3 paper/generate_results.py --historical-snapshot
-python3 paper/generate_workflow.py
-python3 paper/generate_throughput.py
+python3 paper/generate_workflow.py --historical-snapshot
+python3 paper/generate_throughput.py --historical-snapshot
 ```
 
 Compile with Tectonic, which runs the required bibliography and reference

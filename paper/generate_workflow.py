@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 """Build scientific-example tables and plot data from the sampled evidence."""
 
+import argparse
 import csv
 import hashlib
 import json
 from pathlib import Path
+
+if __package__:
+    from .provenance import verify_runtime
+else:
+    from provenance import verify_runtime
 
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--historical-snapshot',action='store_true');args=parser.parse_args()
     source=ROOT/'benchmarks/results/harmonic-free-energy/results.json'
     report=json.loads(source.read_text(encoding='utf-8'))
-    for name,digest in report['environment']['module_sha256'].items():
-        assert hashlib.sha256((ROOT/'matterweave'/name).read_bytes()).hexdigest()==digest,name
+    verify_runtime(report['environment']['module_sha256'],historical=args.historical_snapshot)
     generated=ROOT/'paper/generated';generated.mkdir(exist_ok=True)
     rows=[];table=['\\begin{tabular}{rrrr}','\\toprule',r'$\Delta t$ & TI & BAR & $|\mathrm{BAR}-\mathrm{MBAR}|$ \\',r'\midrule']
     for case in report['cases']:
