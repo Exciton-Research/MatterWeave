@@ -56,6 +56,9 @@ def verify(out, write=True):
     controls = json.loads((out/'momentum/results.json').read_text())
     if controls['failed'] or controls['planned'] != 12 or len(controls['cases']) != 12:
         raise ValueError('all twelve matched momentum controls are required')
+    identifiers = {(r['particles'], r['target_K'], r['ensemble']) for r in controls['cases']}
+    if identifiers != {(n, t, ensemble) for n in (108, 256, 864) for t in (300, 600) for ensemble in ('NPT', 'NVT')}:
+        raise ValueError('momentum controls do not span every planned condition')
     for row in controls['cases']:
         folder = out/'momentum'/f"N{row['particles']}-T{row['target_K']}-{row['ensemble']}"
         if json.loads((folder/'comparison.json').read_text()) != row:
@@ -64,7 +67,11 @@ def verify(out, write=True):
             raise ValueError('momentum implementation control failed')
         if max(row['maximum_absolute_total_momentum'], row['maximum_source_momentum']) > row['momentum_tolerance_eV_ps_per_A']:
             raise ValueError('momentum invariant failed')
-    if not json.loads((out/'default-temperature-regression.json').read_text())['passed']:
+        for name in ('checkpoint.npz', 'lammps/in.run', 'lammps/system.data', 'lammps/screen.txt'):
+            if original_digest(folder/name) != row['source_sha256'][name]:
+                raise ValueError('momentum control original changed: '+name)
+    regression = json.loads((out/'default-temperature-regression.json').read_text())
+    if not regression['passed'] or max(regression['errors']) > 1e-8:
         raise ValueError('default temperature-count regression failed')
     for kind, count in (('timestep', 6), ('timing', 9), ('backend', 6)):
         verify_controls(out/'controls'/kind, count)
@@ -134,7 +141,7 @@ def publish(data, out, controls, momentum, legacy):
     for source in momentum.glob('*/comparison.json'):
         destination = out/'momentum'/source.relative_to(momentum); destination.parent.mkdir(exist_ok=True)
         shutil.copy2(source, destination)
-        for name in ('lammps/in.run', 'lammps/screen.txt'):
+        for name in ('checkpoint.npz', 'lammps/in.run', 'lammps/system.data', 'lammps/screen.txt'):
             original_path = source.parent/name
             if original_path.exists():
                 copy_original(original_path, destination.parent/name)
