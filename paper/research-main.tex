@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.85}
+\input{generated/research-numbers}
+\title{Intermediate-coupling sampling bottlenecks in the\\alchemical free energy of a Lennard-Jones fluid}
+\author{Author names and affiliations to be supplied}
+\date{Working manuscript, 1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Soft-core interactions regularize alchemical transformations, but structural
+changes at intermediate coupling can still limit configurational overlap.
+We examine this problem in a periodic 32-particle Lennard-Jones fluid at
+$\rho\sigma^3=0.2$ and $k_BT/\epsilon=1.5$. Eight independent replicas compare
+seven- and eight-window protocols at two integration timesteps. A pilot
+overlap diagnostic identifies the interval $\lambda=0.2$--$0.4$; a subsequent
+exploratory calculation inserts its midpoint while retaining matched samples
+from the existing windows. Pair distributions and short-range coordination
+connect this interval to the development of excluded-volume structure.
+At the finer timestep, the refined estimate of excess Helmholtz free energy
+is $\Delta F/(N\epsilon)=\FluidFineF\pm\FluidFineError$, with an approximate
+95\% interval across replicas. The paired change from the coarse protocol
+is $\FluidPairedChange\pm\FluidPairedChangeError$. The ratio of variance
+times evaluator-call cost is \FluidCostRatio{}, with paired bootstrap
+interval $[\FluidCostLower,\FluidCostUpper]$.
+The calculations provide a controlled study of overlap, local structure and
+finite-sample precision; they motivate checking intermediate coupling states
+together with endpoint and timestep controls.
+\end{abstract}
+
+\section{Introduction}
+
+Alchemical free-energy calculations connect equilibrium states through a
+sequence of modified Hamiltonians. Their usefulness in molecular simulation
+depends on resolving the configurational changes along that sequence.
+Soft-core pair potentials permit interactions to be introduced continuously
+at short separation~\cite{beutler1994,gapsys2012}. Estimators such as the
+Bennett acceptance ratio (BAR) and multistate Bennett acceptance ratio
+(MBAR) then combine samples from neighboring or multiple
+ensembles~\cite{bennett1976,shirts2008}. The statistical information carried
+by those samples depends on configurational overlap, correlation and
+equilibration~\cite{klimovich2015}.
+
+A smooth finite pair energy does not ensure comparable local structure in
+successive ensembles. A soft intermediate state can permit close contacts
+that become energetically unfavorable at the next state. This structural
+change can create a sampling bottleneck away from the fully interacting
+endpoint. Increasing the numerical accuracy of the estimator cannot supply
+the missing configurations. Window placement therefore has to be evaluated
+alongside the precision of the resulting thermodynamic estimate.
+
+Here we ask whether one additional intermediate state, selected from a pilot
+overlap diagnostic, improves the precision of an excess free-energy estimate
+after accounting for the added sampling cost. We use a finite Lennard-Jones
+fluid so that the interaction, thermodynamic endpoints and local structural
+observables are explicit. Two timesteps distinguish protocol sensitivity
+from a resolvable integration trend, and independent replicas quantify
+uncertainty. The comparison is exploratory: the inserted state is chosen
+after examining the pilot, and the retained trajectories are shared between
+the two analysis protocols. The scientific target is this controlled
+structure--overlap--precision relationship in one model fluid.
+
+\section{Model and computational methods}
+
+\subsection{Hamiltonian and thermodynamic endpoints}
+
+The system contains $N=32$ identical particles in a cubic periodic cell,
+with $\epsilon=\sigma=m=k_B=1$. The number density is
+$\rho^*=N\sigma^3/V=0.2$ and the target temperature is $T^*=1.5$.
+Every pair uses the Beutler form
+\begin{align}
+ v_\lambda(r)&=4\epsilon\lambda^n
+ \left[D_\lambda(r)^{-2}-D_\lambda(r)^{-1}\right],\\
+ D_\lambda(r)&=\alpha(1-\lambda)^2+(r/\sigma)^6,
+ \qquad n=2,\quad\alpha=0.5.
+\end{align}
+With $f_\lambda(r)=-\partial v_\lambda/\partial r$, the simulated potential is
+\begin{equation}
+ u_\lambda(r)=
+ \begin{cases}
+ v_\lambda(r)-v_\lambda(r_c)+(r-r_c)f_\lambda(r_c),&r<r_c,\\
+ 0,&r\ge r_c,
+ \end{cases}
+ \qquad r_c=2.5\sigma.
+ \label{eq:potential}
+\end{equation}
+This force shift makes the pair energy and radial force vanish at the
+cutoff. No long-range tail correction is added. The cutoff is smaller than
+half the cell length, so the minimum-image convention is sufficient.
+
+At $\lambda=0$ all pair interactions vanish; at $\lambda=1$ the system is
+the force-shifted Lennard-Jones fluid defined by Eq.~\ref{eq:potential}.
+We calculate the finite-system excess Helmholtz free energy
+\begin{equation}
+ \Delta F_{\rm ex}=F(1)-F(0)
+ =-k_BT\log\frac{Z_{\rm conf}(1)}{Z_{\rm conf}(0)}.
+\end{equation}
+The kinetic and indistinguishability factors cancel between endpoints.
+Reported free energies are divided by $N\epsilon$. This quantity is the
+excess Helmholtz free energy per particle of the specified finite model.
+
+\subsection{Sampling and controlled window refinement}
+
+Initial positions form a randomly perturbed 32-particle face-centered cubic
+array at the specified density. Each coordinate receives a uniform
+perturbation in $[-0.02,0.02]\sigma$, and velocity components are drawn from
+the Maxwell distribution. Velocity Verlet dynamics with Langevin forces
+targets $T^*=1.5$ using damping time $0.5\tau$, where
+$\tau=\sigma\sqrt{m/\epsilon}$. Center-of-mass momentum is retained and all
+$3N$ kinetic degrees of freedom enter the temperature and ideal-pressure
+controls. Each trajectory discards $4\tau$ and samples for a further
+$16\tau$, recording configurations every $0.1\tau$. Integration timesteps
+are $\Delta t^*=0.004$ and 0.002, with equal physical durations and observation
+spacing. The finite-step thermostat is assessed through the ideal-gas and
+timestep comparisons below.
+
+The pilot uses
+$\lambda=(0,0.2,0.4,0.6,0.8,0.9,1)$.
+Its weakest adjacent overlap lies between 0.2 and 0.4. The refined protocol
+adds $\lambda=0.3$, with eight independent replicas at each timestep.
+Existing windows retain their original seeds and reproduce all their
+recorded kinetic, pressure, structural and cross-state energy observations.
+The new state uses a previously unused seed offset. Complete seed rules and
+observations are supplied with the calculation data.
+
+For the principal paired comparison, the seven-window control is derived
+from the retained states of the refined data set. It uses exactly the same
+selected configurations as the eight-window analysis in every common
+window. The additional ensemble and its cross-state energy evaluations
+therefore define the controlled difference. This design also preserves the
+pilot as a separate record of the diagnostic that motivated refinement.
+
+\subsection{Free-energy analysis, overlap and uncertainty}
+
+Potential energies are evaluated in every target state on every recorded
+configuration. MBAR estimates reduced free energies $f_i=\beta F_i$ from
+pooled reduced potentials $u_i(x_n)=\beta U_i(x_n)$ and state counts
+$N_i$~\cite{shirts2008}. Adjacent BAR increments supply a second analysis
+of the path~\cite{bennett1976}. BAR and MBAR share samples and are not
+independent measurements of the free energy.
+
+Correlation diagnostics use the potential energy, kinetic energy and the
+bounded neighbor-work observable $[1+\exp(\beta\Delta U)]^{-1}$.
+An initial positive autocorrelation sum estimates
+\begin{equation}
+ g=1+2\sum_{\ell=1}^{\ell^*}(1-\ell/M)\widehat C(\ell),
+\end{equation}
+where summation stops at the first nonpositive correlation. Frames are
+selected at stride $\lceil\max g\rceil$ over these observables. A structural
+correlation diagnostic is retained separately. Estimated thinning does not
+prove independence of all configurational modes. Uncertainty is assessed
+from the distribution of full-path estimates across eight independent
+replicas, using approximate pointwise intervals
+$\bar F\pm t_{0.975,7}s/\sqrt{8}$. Nested trajectory prefixes assess
+length sensitivity; their estimates are correlated.
+
+The information-overlap matrix is
+\begin{equation}
+ W_{ni}=\frac{e^{f_i-u_i(x_n)}}{\sum_kN_ke^{f_k-u_k(x_n)}},\qquad
+ O_{ij}=N_j\sum_n W_{ni}W_{nj}.
+\end{equation}
+Rows of $O$ normalize to one at the MBAR solution. We report adjacent
+symmetric overlaps $(O_{ij}+O_{ji})/2$ and $1-\lambda_2(O)$ as connectivity
+diagnostics. These describe statistical information across ensembles;
+they are not physical transition rates.
+
+Precision is compared through
+\begin{equation}
+ R=\frac{s^2_{\rm refined}C_{\rm refined}}
+          {s^2_{\rm coarse}C_{\rm coarse}},
+ \label{eq:efficiency}
+\end{equation}
+where $C$ counts integration force evaluations and cross-state energy
+evaluations, including equilibration. For $K$ windows, $M$ observations per
+window and $S$ integration steps per trajectory,
+$C=K(S+1)+K^2M$. This is a work proxy, excluding analysis, structural
+diagnostics and validation overhead. Ratios below one favor the refined
+protocol under this proxy. A paired percentile bootstrap with 10,000 draws
+resamples replica indices for both protocols together. Its interval is
+conditional on the exploratory design and has no demonstrated coverage
+guarantee for this small replica count.
+
+\subsection{Pair structure and numerical controls}
+
+Pair distributions use 50 spherical shells over $0<r<2.5\sigma$.
+For shell volume $\Delta V_r$, a finite-$N$ normalization is used:
+\begin{equation}
+ g_N(r)=\frac{\langle n_{\rm pairs}(r)\rangle}
+ {[N(N-1)/2]\Delta V_r/V}.
+\end{equation}
+An ideal gas then has $g_N(r)=1$. The short-range coordination is
+$2\langle n_{<\sigma}\rangle/N$. Shell counts and directly counted
+coordination are checked for consistency. Structural means and error bars
+are calculated across replica averages, without treating individual pairs
+or correlated frames as independent measurements.
+
+The ideal endpoint provides $U=0$, zero configurational virial and
+$P=\rho k_BT$. The fully coupled endpoint is checked against the ordinary
+force-shifted LJ law. A zero-sample midpoint control adds an energy row at
+$\lambda=0.3$ without adding its configurations; the interacting endpoint
+must then agree with the seven-state estimate. The implementation also has
+independent high-precision force/virial checks and matched LAMMPS
+controls~\cite{thompson2022}. Numerical implementation details and software
+validation are supplied as Supporting Information.
+
+\section{Results and discussion}
+
+\subsection{Local structure changes across the weak-overlap interval}
+
+The core-energy scale changes sharply over the pilot's weak interval.
+Equation~\ref{eq:potential} gives limiting pair energies
+$u_\lambda(0^+)/k_BT=\FluidCoreLow$, \FluidCoreMiddle{} and
+\FluidCoreHigh{} at $\lambda=0.2$, 0.3 and 0.4, respectively.
+The low-coupling ensemble thus permits close approaches that become much
+more costly at the next coarse state. This energetic scale provides a
+microscopic reason to inspect the pair structure in this interval.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.94\linewidth]{fluid-structure-figure.pdf}
+\caption{Finite-$N$ pair distributions at $\Delta t^*=0.002$.
+Curves are means across eight replicas. Error bars on the intermediate
+states are approximate pointwise 95\% replica intervals. The ideal-gas
+normalization is one. A developing depleted core connects the alchemical
+interaction change to local configurational structure.}
+\label{fig:structure}
+\end{figure}
+
+Figure~\ref{fig:structure} resolves the short-range structural response.
+The mean coordination within $r<\sigma$ is \FluidContactLow{},
+\FluidContactMiddle{} and \FluidContactHigh{} in the same three states.
+The intermediate window samples configurations between the more penetrable
+and more strongly excluding cores. This interpretation concerns an
+alchemical reorganization of local contacts; the calculation does not
+identify a bulk phase transition.
+
+\subsection{Overlap connectivity and the alchemical free-energy profile}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.98\linewidth]{fluid-overlap-figure.pdf}
+\caption{Mean MBAR information-overlap matrices for the paired seven- and
+eight-window analyses at $\Delta t^*=0.002$. Colors show $\log_{10}O_{ij}$,
+with values below $10^{-3}$ clipped for display. The outlined coarse entry
+connects $\lambda=0.2$ and 0.4. Matrix normalization and counts differ with
+the state set, so entries are interpreted as connectivity diagnostics.}
+\label{fig:overlap}
+\end{figure}
+
+For the paired coarse analysis, the mean symmetric overlap between 0.2 and
+0.4 is \FluidOverlapOriginal{}. With the midpoint, the corresponding two
+links are \FluidOverlapLeft{} and \FluidOverlapRight{}.
+Figure~\ref{fig:overlap} places these local links in the full information
+network. An intermediate-state bottleneck can therefore remain important
+even when the potential is finite and the final coupling intervals have
+reasonable overlap.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.94\linewidth]{fluid-free-energy-figure.pdf}
+\caption{Alchemical free-energy profiles at $\Delta t^*=0.002$.
+Error bars are approximate pointwise 95\% intervals across replicas.
+Profiles share configurations in their common windows, and values along a
+profile are correlated. The horizontal coordinate changes an artificial
+Hamiltonian; it is not a physical reaction coordinate.}
+\label{fig:profile}
+\end{figure}
+
+Figure~\ref{fig:profile} connects the structural and overlap changes to the
+thermodynamic path. The zero-sample midpoint control changes the endpoint
+by at most $\FluidNullDifference$ per particle. Its invariance separates
+the addition of an energy row from the information supplied by sampling
+the additional ensemble. At the finer timestep, the refined analysis
+selects between \FluidSelectedMin{} and \FluidSelectedMax{} frames per
+window after the correlation-based thinning procedure.
+
+\subsection{Endpoint precision, added work and timestep sensitivity}
+
+\begin{table}[htbp]
+\centering\small\input{generated/research-endpoints}
+\caption{Excess Helmholtz free energies $\Delta F_{\rm ex}/(N\epsilon)$.
+Uncertainties are approximate pointwise 95\% Student half-widths across
+eight replicas. The final column uses paired refined-minus-coarse estimates.}
+\label{tab:endpoints}
+\end{table}
+
+The refined estimates are $\FluidCoarseF\pm\FluidCoarseError$ and
+$\FluidFineF\pm\FluidFineError$ at timesteps 0.004 and 0.002, respectively.
+The finer-step paired change from the matched coarse analysis is
+$\FluidPairedChange\pm\FluidPairedChangeError$
+(Table~\ref{tab:endpoints}). Precision and protocol sensitivity are the
+quantities established by this comparison; an exact interacting
+finite-density free energy is not available here as an accuracy reference.
+
+\begin{table}[htbp]
+\centering\small\input{generated/research-efficiency}
+\caption{Additional evaluator-call cost and cost-normalized variance
+ratio $R$ from Eq.~\ref{eq:efficiency}. Bootstrap intervals resample paired
+replica estimates. Call counts are a work proxy and are not wall-clock
+performance measurements.}
+\label{tab:efficiency}
+\end{table}
+
+\input{generated/research-interpretation}
+The work accounting includes both the extra trajectory and the additional
+cross-state energies (Table~\ref{tab:efficiency}). The comparison therefore
+does not assign the intermediate ensemble zero cost. With only eight
+replicas, uncertainty in a variance ratio is substantial and its bootstrap
+interval is descriptive of this data set.
+
+The mean change on halving the timestep is
+$\FluidStepChange\pm\FluidStepError$ per particle, using a conservative
+Student approximation for the difference of independent replica means.
+This comparison has limited power to resolve a smaller integration bias.
+At the ideal endpoint, the finer-step mean pressure is
+$\FluidIdealPressure\pm\FluidIdealPressureError$, compared with the analytic
+value 0.3. The ideal and fully coupled controls assess different aspects of
+the calculation from the overlap and replica-precision analysis.
+
+\subsection{Scope and remaining uncertainty}
+
+The midpoint was selected after a pilot diagnostic, so the study is an
+exploratory test of one targeted refinement. It does not establish a
+globally optimal schedule. Reusing common observations strengthens the
+paired comparison but makes the protocols statistically dependent.
+Correlation estimates from a short trajectory can miss slow modes, and a
+fixed burn-in is not a proof of equilibration~\cite{klimovich2015}.
+Longer independent trajectories and additional state points are needed to
+assess interval coverage, finite-sample bias and the generality of the
+observed precision tradeoff.
+
+The model specifies force shifting and a finite particle count. These
+results do not determine bulk free energies, phase boundaries or
+predictions for a particular material. Pair structure explains a sampling
+mechanism in this model; it does not establish that the same activation
+interval controls a molecular solvation or binding calculation.
+
+\section{Conclusions}
+
+This study connects intermediate-coupling structure, configurational
+overlap and replica uncertainty in a soft-core LJ fluid. A pilot identifies
+a weak link between $\lambda=0.2$ and 0.4, where the short-range core becomes
+more excluding. A matched midpoint calculation then tests the information
+provided by a sampled intermediate ensemble. The endpoint, paired-change
+and work-normalized variance results quantify that test without treating
+solver tolerance as a statistical error bar. The resulting protocol is a
+reproducible finite-system example for examining the physical source and
+sampling cost of an alchemical bottleneck.
+
+\section*{Data and software availability}
+
+The supplied calculation records contain cross-state energies, pair-shell
+counts, independent-replica results, seed rules and numerical environments.
+The evidence map, \path{paper/research-evidence.json}, identifies input hashes
+and generated results. The software and numerical validation report is
+supplied separately as Supporting Information. The development repository is
+\url{https://github.com/Exciton-Research/matterweave}; public release,
+archival accession and license metadata remain to be confirmed.
+
+\section*{Author information and declarations}
+
+Author names, affiliations, contributions, funding and competing-interest
+declarations are to be supplied by the authors. This is a working manuscript.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

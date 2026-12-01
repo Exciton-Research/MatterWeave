@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-01",
+  "pdf": {
+    "pages": 11,
+    "words": 4109,
+    "embedded_fonts": 19,
+    "undefined_references": false,
+    "bibtex_warnings": false,
+    "overfull_boxes": false,
+    "pdf_sha256": "2aeeb397a94ccdc458bcddb5d947cc1cf80a961bb9166f1f1749dd7fe3a284eb"
+  },
+  "user_guide": {
+    "python_blocks": [
+      {
+        "block": 3,
+        "passed": true,
+        "stdout": "0 1.2 0.03999999999999998\n25 1.1755157132934564 0.03999908057656132\n50 1.1080576561291071 0.039997167645704726\n75 1.014142452629737 0.039996020000896644\n100 0.9167645704811649 0.0399966928136727\n"
+      },
+      {
+        "block": 6,
+        "passed": true,
+        "stdout": "-0.0017267135486117812 -0.005183656270835344 0.0\n"
+      },
+      {
+        "block": 7,
+        "passed": true,
+        "stdout": ""
+      },
+      {
+        "block": 8,
+        "passed": true,
+        "stdout": "0.0\n"
+      }
+    ],
+    "json_cli_initial_final_steps": [
+      0,
+      20
+    ],
+    "json_cli_resume_steps": [
+      20,
+      30
+    ],
+    "checkpoint_api": true
+  },
+  "generator": {
+    "python314": true,
+    "python310": true,
+    "deterministic": true,
+    "audited_runtime_modules_verified": 308
+  },
+  "references": {
+    "entries": 7,
+    "doi_fields": 6,
+    "documentation_url": 1
+  },
+  "scope": "Historical software audit retained as Supporting Information, with a separately identified current NumPy validation section.",
+  "sampled_workflow": {
+    "trajectories": 48,
+    "observations": 5760,
+    "replicas_per_timestep": 8,
+    "timesteps": [
+      0.2,
+      0.1,
+      0.05
+    ],
+    "exact_free_energy": 2.0794415416798357,
+    "full_sample_intervals_containing_analytic": 4,
+    "full_sample_intervals_total": 6,
+    "pointwise_student_intervals": true
+  },
+  "documentation_check": "python devtools/check_docs.py; all six declared scenarios passed with NumPy",
+  "longer_benchmark": {
+    "cases": 6,
+    "repeats": 5,
+    "steps_per_trial": 12,
+    "changed_runtime_module": "zero_pair.py",
+    "force_strategy": "exact rational force sums retained; bounded-force trial rejected",
+    "test_cases": 2389
+  }
+}

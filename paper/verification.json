@@ -1,81 +1,66 @@
 {
   "date": "2026-12-01",
   "pdf": {
-    "manuscript_pages": 10,
-    "words": 3945,
-    "standalone_figure_pages": 1,
-    "embedded_fonts": 19,
+    "pages": 8,
+    "words": 2686,
+    "embedded_fonts": 33,
     "undefined_references": false,
     "bibtex_warnings": false,
     "overfull_boxes": false,
-    "pdf_sha256": "813cbfeeb8a6d9dc7a1849358d7ca7b63042422f60308189692f647a8cc08339"
+    "pdf_sha256": "0cc16a5958299fff42c670c1c0fb18c04d0ed4f8603ac95f42045252440f2fb4"
   },
-  "user_guide": {
-    "python_blocks": [
-      {
-        "block": 3,
-        "passed": true,
-        "stdout": "0 1.2 0.03999999999999998\n25 1.1755157132934564 0.03999908057656132\n50 1.1080576561291071 0.039997167645704726\n75 1.014142452629737 0.039996020000896644\n100 0.9167645704811649 0.0399966928136727\n"
-      },
-      {
-        "block": 6,
-        "passed": true,
-        "stdout": "-0.0017267135486117812 -0.005183656270835344 0.0\n"
-      },
-      {
-        "block": 7,
-        "passed": true,
-        "stdout": ""
-      },
-      {
-        "block": 8,
-        "passed": true,
-        "stdout": "0.0\n"
-      }
-    ],
-    "json_cli_initial_final_steps": [
-      0,
-      20
-    ],
-    "json_cli_resume_steps": [
-      20,
-      30
-    ],
-    "checkpoint_api": true
+  "figures": {
+    "fluid-structure-figure": {
+      "pages": 1,
+      "words": 33,
+      "embedded_fonts": 3,
+      "undefined_references": false,
+      "bibtex_warnings": false,
+      "overfull_boxes": false,
+      "pdf_sha256": "286486e1b9eb45f4269a2b9724cdaed9d7eeb7a051bb53337cd7ca2d810e9534"
+    },
+    "fluid-overlap-figure": {
+      "pages": 1,
+      "words": 50,
+      "embedded_fonts": 7,
+      "undefined_references": false,
+      "bibtex_warnings": false,
+      "overfull_boxes": false,
+      "pdf_sha256": "15c6d734ba3769b7e5c12d1ab7760d0408bc0c9e67fbff90d8e0adf2a094e16e"
+    },
+    "fluid-free-energy-figure": {
+      "pages": 1,
+      "words": 26,
+      "embedded_fonts": 4,
+      "undefined_references": false,
+      "bibtex_warnings": false,
+      "overfull_boxes": false,
+      "pdf_sha256": "953d255014d2869857963587a64210160bfad58d4b03dbb9123e2b2363964ba6"
+    }
   },
   "generator": {
     "python314": true,
     "python310": true,
     "deterministic": true,
-    "audited_runtime_modules_verified": 308
+    "plot_csv_significant_digits": 12,
+    "runtime_modules_verified": 309,
+    "runtime_commit": "29ac2484c969dcf9b3a0c0a09d79d1496598ab0d"
   },
-  "references": {
-    "entries": 7,
-    "doi_fields": 6,
-    "documentation_url": 1
-  },
-  "scope": "Document assembly and example execution; physics results remain the separately identified audited snapshot.",
-  "sampled_workflow": {
-    "trajectories": 48,
-    "observations": 5760,
+  "research": {
+    "pilot_trajectories": 112,
+    "pilot_observations": 17920,
+    "refined_trajectories": 128,
+    "refined_observations": 20480,
     "replicas_per_timestep": 8,
-    "timesteps": [
-      0.2,
-      0.1,
-      0.05
-    ],
-    "exact_free_energy": 2.0794415416798357,
-    "full_sample_intervals_containing_analytic": 4,
-    "full_sample_intervals_total": 6,
-    "pointwise_student_intervals": true
+    "matched_pilot": {
+      "observations": 17920,
+      "values_compared": 179200,
+      "recorded_values_identical": true,
+      "pilot_samples_sha256": "eb084313a6b9eb20166b55ab3b9fb60a460af214068cb8f86133d9aa49fd6b8e"
+    },
+    "raw_data_digests_verified": true
   },
-  "documentation_check": "python devtools/check_docs.py; all six declared scenarios passed with NumPy",
-  "longer_benchmark": {
-    "cases": 6,
-    "repeats": 5,
-    "steps_per_trial": 12,
-    "changed_runtime_module": "zero_pair.py",
-    "force_strategy": "exact rational force sums retained; bounded-force trial rejected",
-    "test_cases": 2389
-  }
+  "scope": "Document assembly, runtime/input digests and figure generation. Physical results and statistical limitations are in the separately identified research evidence.",
+  "author_metadata": "pending",
+  "visual_review": "All three figures and manuscript pages inspected for layout; references placed on a separate final page."
 }
