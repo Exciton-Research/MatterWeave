@@ -96,12 +96,33 @@ def main():
         subprocess.run([sys.executable, str(PAPER / "generate_followup.py")], check=True, cwd=ROOT)
         if derived != read(PAPER / "followup-evidence.json"):
             raise ValueError("Regeneration changed recorded outputs or dependencies")
+    temperature = None
+    if (PAPER / "copper-temperature-evidence.json").exists():
+        folder = ROOT / "benchmarks/results/copper-temperature"
+        temperature = read(PAPER / "copper-temperature-evidence.json")
+        observations_temperature = read(folder / "verification.json")
+        if not observations_temperature["passed"] or not observations_temperature["exact_reanalysis"]:
+            raise ValueError("Copper temperature archive has not passed reanalysis")
+        check_files(folder, read(folder / "evidence.json")["artifacts"])
+        check_files(folder, temperature["input_sha256"])
+        check_files(ROOT, temperature["helper_sha256"])
+        check_files(PAPER, temperature["output_sha256"])
+        if temperature["source_evidence_sha256"] != digest(folder / "evidence.json") or temperature["generator_sha256"] != digest(PAPER / "generate_copper_temperature.py"):
+            raise ValueError("Copper temperature evidence or generator changed")
+        if args.regenerate:
+            subprocess.run([sys.executable, str(PAPER / "generate_copper_temperature.py")], check=True, cwd=ROOT)
+            if temperature != read(PAPER / "copper-temperature-evidence.json"):
+                raise ValueError("Copper temperature regeneration changed outputs or dependencies")
     shared = dict(date=str(date.today()), verifier_sha256=digest(__file__),
                   followup_evidence_sha256=digest(PAPER / "followup-evidence.json"),
                   artifact_integrity=dict(passed=True, artifacts=len(evidence["artifacts"])),
                   followup_verification_sha256=digest(DATA / "verification.json"),
                   generator=dict(outputs_verified=len(derived["output_sha256"]), deterministic=args.regenerate),
                   author_metadata="pending", scope="Document and evidence integrity; no claim of calibrated uncertainty or absolute physical accuracy.")
+    if temperature is not None:
+        shared["copper_temperature"] = dict(verification=observations_temperature,
+            verification_sha256=digest(folder / "verification.json"), evidence_sha256=digest(PAPER / "copper-temperature-evidence.json"),
+            generated_outputs_verified=len(temperature["output_sha256"]), deterministic=args.regenerate)
     if args.docs_report:
         docs = read(args.docs_report)
         if not all(case["passed"] for case in docs["examples"]):
@@ -123,6 +144,8 @@ def main():
               ("software-validation", "software-validation-verification.json", "historical-software-validation-verification.json"),
               ("copper-elasticity", "copper-elasticity-verification.json", None))
     figures = {Path(name).stem: inspect_pdf(Path(name).stem) for name in derived["output_sha256"] if name.endswith(".pdf")}
+    if temperature is not None:
+        figures.update({Path(name).stem: inspect_pdf(Path(name).stem) for name in temperature["output_sha256"] if name.endswith(".pdf")})
     for stem, output, historical in papers:
         report = dict(shared, pdf=inspect_pdf(stem, compiled=True), figures=figures,
                       source_sha256=digest(PAPER / ("research-main.tex" if stem == "manuscript" else stem + ".tex")),
