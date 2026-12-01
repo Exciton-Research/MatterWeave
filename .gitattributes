@@ -2,3 +2,6 @@
 benchmarks/results/copper-temperature/** -text
 # Retain the executable's original spacing in its recorded console output.
 benchmarks/results/copper-temperature/controls/**/lammps/screen.txt -whitespace
+# Keep original confirmation records and validation receipts byte-identical.
+benchmarks/results/copper-confirmation/** -text
+benchmarks/results/copper-eam-validation/** -text
