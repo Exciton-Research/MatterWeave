@@ -36,6 +36,7 @@ documentation by task.
 - [Paired refinement of remaining overlap bottlenecks](bridge-refinement.md)
 - [Static copper elasticity and experimental context](copper-elasticity.md)
 - [Finite-temperature copper expansion and isothermal response](copper-temperature.md)
+- [Copper temperature and volume confirmation protocol](copper-confirmation.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability
