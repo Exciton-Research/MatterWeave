@@ -55,7 +55,7 @@ def stiffness(values, amplitude):
 def expansion(low, high, delta_temperature):
     """Independent-group delta-method uncertainty with conservative df=3."""
     low, high = np.array(low), np.array(high)
-    if len(low) != 4 or len(high) != 4 or min(low) <= 0 or min(high) <= 0:
+    if len(low) != 4 or len(high) != 4 or min(low) <= 0 or min(high) <= 0 or delta_temperature <= 0:
         raise ValueError("expansion requires all four positive replica lengths at both temperatures")
     a, b = float(np.mean(low)), float(np.mean(high))
     value = log(b/a)/delta_temperature
@@ -67,7 +67,18 @@ def expansion(low, high, delta_temperature):
                 interpretation="Approximate independent-group delta method with conservative Student df=3. Cross-temperature combinations are sensitivity values, not sixteen independent replicas.")
 
 
-def analyze(data):
+def independent_difference(low, high):
+    low, high = np.array(low), np.array(high)
+    if len(low) != 4 or len(high) != 4:
+        raise ValueError("independent differences require both complete four-replica groups")
+    center = float(np.mean(high)-np.mean(low))
+    standard_error = sqrt(float(np.var(low, ddof=1)+np.var(high, ddof=1))/4)
+    margin = 3.182446305*standard_error
+    return dict(mean=center, lower=center-margin, upper=center+margin, standard_error=standard_error,
+                interpretation="Independent-group difference with conservative df=3; pointwise approximation, not paired temperature streams.")
+
+
+def analyze(data, write=True):
     environment = json.loads((data/"environment.json").read_text())
     if environment["pilot"]:
         raise ValueError("pilot observations are excluded from production analysis")
@@ -77,10 +88,18 @@ def analyze(data):
         collection = json.loads((data/(kind+"-collection.json")).read_text())
         if collection["failed"] or collection["planned"] != count or len(collection["cases"]) != count:
             raise ValueError("analysis requires the complete planned "+kind+" collection")
+    published = json.loads((data/"published.json").read_text()) if (data/"published.json").exists() else None
     details, estimates, receipts = {}, [], {}
     for case in root_cases+branch_cases:
         folder = data/"raw"/case["name"]
-        receipt = recovered(folder)
+        if published:
+            record = published["cases"][case["name"]]
+            for name, expected in record.items():
+                if digest(folder/name) != expected:
+                    raise ValueError("published case observation or receipt digest differs")
+            receipt = json.loads((folder/"complete.json").read_text())
+        else:
+            receipt = recovered(folder)
         if receipt is None or receipt["name"] != case["name"]:
             raise ValueError("case lacks verified complete observations")
         receipts[case["name"]] = digest(folder/"complete.json")
@@ -89,6 +108,8 @@ def analyze(data):
         metrics = {}
         for engine, source in (("native", folder/"energies.csv.gz"), ("lammps", folder/"lammps/energies.csv.gz")):
             rows = measurements(source)
+            if not all(np.isfinite(value) for row in rows for value in row.values()):
+                raise ValueError("nonfinite observation retained; analysis requires finite records")
             expected = round(params["duration_ps"]/settings["observation_ps"])+1
             if len(rows) != expected or any(row["step"] != index*round(settings["observation_ps"]/settings["dt_ps"]) for index, row in enumerate(rows)):
                 raise ValueError("observation count or cadence differs from protocol")
@@ -136,11 +157,13 @@ def analyze(data):
         for engine in ("native", "lammps"):
             a, b = [next(row for row in groups if row["particles"] == 4*side**3 and row["target_K"] == temperature)["engines"][engine]["stiffness_GPa"] for temperature in (low, high)]
             softening.append(dict(particles=4*side**3, engine=engine, difference_high_minus_low_GPa={key: b[key]["mean"]-a[key]["mean"] for key in a},
+                                  difference_intervals_GPa={key: independent_difference(a[key]["replicas"], b[key]["replicas"]) for key in a},
                                   interpretation="Difference of independent four-replica groups; inspect the individual pointwise intervals. Replica numbers across temperatures are not paired streams."))
     report = dict(settings=settings, groups=groups, expansion=expansion_groups, softening=softening, replica_stiffness=estimates, cases=details,
                   receipt_sha256=receipts, protocol_sha256=environment["protocol_sha256"], analysis_sha256=digest(__file__),
                   interpretation="Finite-strain isothermal estimates; four independent root replicas per size/temperature. Sampling, finite-size, finite-strain, thermostat and material discrepancies are retained. Intervals are pointwise approximations with unverified coverage.")
-    write_json(data/"analysis.json", report)
+    if write:
+        write_json(data/"analysis.json", report)
     records = []
     for case in root_cases+branch_cases:
         ensemble = "NVT" if "mode" in case else "NPT"
@@ -150,8 +173,9 @@ def analyze(data):
         records.append(dict(case, family="copper-temperature", model="Cu_u3.eam", dt=settings["dt_ps"], ensemble=ensemble,
             condition_id=condition, status="completed", result_directory="raw/"+case["name"], primary_metric=dict(label="Lattice" if ensemble == "NPT" else "Pressure", value=mean["lattice"] if ensemble == "NPT" else mean["pressure"], unit="angstrom" if ensemble == "NPT" else "GPa"),
             analysis_window=dict(discard_step=round(params["discard_ps"]/settings["dt_ps"]), end_step=round(params["duration_ps"]/settings["dt_ps"]), block_steps=round(2/settings["dt_ps"]))))
-    write_json(data/"summary.json", dict(protocol_sha256=environment["protocol_sha256"], count=len(records), failed=0, cases=records,
-        limitations="Paired strain branches are not independent stiffness replicas. Classical Cu_u3.eam; isothermal finite-strain response, small cells and finite sampling. See the frozen protocol and complete analysis."))
+    if write:
+        write_json(data/"summary.json", dict(protocol_sha256=environment["protocol_sha256"], count=len(records), failed=0, cases=records,
+            limitations="Paired strain branches are not independent stiffness replicas. Classical Cu_u3.eam; isothermal finite-strain response, small cells and finite sampling. See the frozen protocol and complete analysis."))
     return report
 
 

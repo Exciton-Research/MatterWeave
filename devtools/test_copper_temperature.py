@@ -52,6 +52,18 @@ class CopperTemperature(unittest.TestCase):
             seed_set = {row["seed"] for row in children if row["root_name"] == parent["name"]}
             self.assertEqual(seed_set, {parent["seed"]})
 
+    def test_temperature_difference_does_not_treat_equal_replica_numbers_as_pairs(self):
+        from benchmarks.copper_temperature_analysis import independent_difference
+        from math import sqrt
+        import numpy as np
+        low, high = [1., 2., 3., 4.], [11., 12., 13., 14.]
+        result = independent_difference(low, high)
+        self.assertEqual(result["mean"], 10.)
+        self.assertAlmostEqual(result["standard_error"], sqrt(2*np.var(low, ddof=1)/4))
+        self.assertGreater(result["upper"], 10.)
+        with self.assertRaises(ValueError):
+            independent_difference(low[:-1], high)
+
 
 if __name__ == "__main__":
     unittest.main()
