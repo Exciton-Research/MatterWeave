@@ -118,6 +118,10 @@ def publish(data, out, drift, timing):
         shutil.copytree(source, out/"controls"/name)
     from matterweave_gui.media import export_movie, render_frame
     from matterweave_gui.trajectory import Trajectory
+    import PIL
+    import imageio_ffmpeg
+    write_json(out/"media-environment.json", dict(pillow=PIL.__version__, imageio_ffmpeg=imageio_ffmpeg.__version__,
+        ffmpeg_version=imageio_ffmpeg.get_ffmpeg_version(), ffmpeg_sha256=digest(imageio_ffmpeg.get_ffmpeg_exe())))
     for temperature in settings["temperatures_K"]:
         name = f"cu-108-T{temperature}-r0"
         source = out/"raw"/name/"trajectory.dump.gz"
