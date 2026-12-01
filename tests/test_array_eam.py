@@ -101,7 +101,8 @@ class ArrayEmbedding(TestCase):
         x = np.array(((0., 0., 0.), (1.5, 0., 0.), (0., 1.5, 0.), (1.5, 1.5, 0.)))
         v = rng.normal(0., .1, x.shape); v -= v.mean(axis=0)
         controls = ({}, dict(npt=IsotropicNPT(.1, .01, .3, 5., tchain=3, pchain=3, extra_dof=3)),
-                    dict(thermostat=Langevin(.1, .3, 7319, zero=True)))
+                    dict(thermostat=Langevin(.1, .3, 7319, zero=True)),
+                    dict(thermostat=Langevin(.1, .3, 7319, zero=True, extra_dof=3)))
         for cell in (Cell((8.,)*3), Cell((8.,)*3, (.1, .2, .05))):
             for control in controls:
                 if cell.tilts != (0., 0., 0.) and 'npt' in control:

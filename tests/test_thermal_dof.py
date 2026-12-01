@@ -42,7 +42,8 @@ class Motion(TestCase):
         x, v = rng.uniform(0, 2, (5, 3)), rng.normal(size=(5, 3))
         v -= v.mean(axis=0)
         for mode, control in (('nvt', NoseHoover(1., .2, extra_dof=3)),
-                              ('npt', IsotropicNPT(1., .1, .2, 2., tchain=3, pchain=3, extra_dof=3))):
+                              ('npt', IsotropicNPT(1., .1, .2, 2., tchain=3, pchain=3, extra_dof=3)),
+                              ('thermostat', Langevin(1., .2, 415, zero=True, extra_dof=3))):
             frames = list(periodic_md(x, v, (5.,)*3, steps=40, **{mode: control}))
             with TemporaryDirectory() as directory:
                 path = Path(directory)/'phase.npz'
