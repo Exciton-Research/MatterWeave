@@ -17,6 +17,36 @@ from benchmarks.fluid_free_energy import analyze_windows,inefficiency,initial,ov
 
 @unittest.skipUnless(np is not None,'NumPy is optional')
 class ScientificDiagnostics(unittest.TestCase):
+    def test_elastic_curvatures_and_engineering_shear_match_isotropic_hooke_solid(self):
+        from benchmarks.copper_elasticity import elastic_constants,young_modulus,GPA
+        lam,mu=100/GPA,60/GPA
+        amplitude=.001;volume=7.
+        values={'base':(-30.,np.zeros(6))}
+        for name in ('isotropic','uniaxial_x','simple_xy_shear'):
+            for sign in (-1,1):
+                strain=np.zeros((3,3));e=sign*amplitude
+                if name=='isotropic':strain=np.eye(3)*e
+                elif name=='uniaxial_x':strain[0,0]=e
+                else:strain[0,1]=strain[1,0]=e/2
+                stress=lam*np.trace(strain)*np.eye(3)+2*mu*strain
+                energy=-30+volume*(lam/2*np.trace(strain)**2+mu*np.sum(strain**2))
+                pressure=-np.array([stress[0,0],stress[1,1],stress[2,2],stress[0,1],stress[0,2],stress[1,2]])
+                values[name,sign]=(energy,pressure)
+        result=elastic_constants(values,volume,amplitude)
+        for kind in ('stress_GPa','energy_GPa'):
+            for name,expected in dict(C11=220.,C12=100.,C44=60.,B=140.).items():
+                self.assertAlmostEqual(result[kind][name],expected,places=6)
+        for vector in ((1,0,0),(1,1,0),(1,1,1)):
+            self.assertAlmostEqual(young_modulus(result['stress_GPa'],vector),9*140*60/(3*140+60),places=10)
+
+    def test_replica_interval_uses_replica_count_and_preserves_known_center(self):
+        from benchmarks.followup_analysis import replica_interval
+        result=replica_interval([1.,2.,3.,4.,5.,6.])
+        self.assertEqual(result['n'],6)
+        self.assertEqual(result['mean'],3.5)
+        self.assertAlmostEqual(result['upper']-3.5,2.570581836*np.std(np.arange(1,7),ddof=1)/np.sqrt(6),places=10)
+        self.assertIsNone(replica_interval([3.])['lower'])
+
     def test_confirmation_replica_analysis_preserves_nonzero_finite_n_offsets(self):
         from benchmarks.fluid_confirmation_analysis import analyze_replica
         settings=dict(particles=108,temperature=1.5,activations=[0.,.2,.3,.4,.6,.8,.9,1.],sample_interval=.1)
