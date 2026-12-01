@@ -1,0 +1,4997 @@
+{
+  "date": "2026-12-01",
+  "runtime_commits": {
+    "baseline": "325212f1bc0cf823bf9f92ebb189d7e457ef6697",
+    "optimized": "934b2236ed9d0171059af2d7f9f7dbc5ef16f8d0"
+  },
+  "benchmark_program": {
+    "commit": "dd9fcc7d30e1ae72ebf8daa5af7e63df65d269a0",
+    "sha256": "1c01792b35842ccbcb4f8af30f2452fbf60f355ed174994eac9b47ca2e930518"
+  },
+  "tests": [
+    {
+      "python": "3.10.12",
+      "numpy": "1.24.4",
+      "execution": "source",
+      "tests": 2389,
+      "skipped": 0,
+      "passed": true
+    },
+    {
+      "python": "3.14.4",
+      "numpy": null,
+      "execution": "installed wheel; archived fixtures; isolated cwd",
+      "tests": 2389,
+      "skipped": 757,
+      "passed": true
+    },
+    {
+      "python": "3.14.4",
+      "numpy": "2.5.5",
+      "execution": "installed wheel; archived fixtures; isolated cwd",
+      "tests": 2389,
+      "skipped": 0,
+      "passed": true
+    }
+  ],
+  "tested_wheel_sha256": "140c0be524dad65fad95c2f989055a31c24805e82bc61cbcad198a6fb36a178d",
+  "bitwise_continuation": {
+    "cases": 80,
+    "arrays_and_metadata": 511,
+    "byte_identical": true
+  },
+  "source_comparisons": {
+    "source_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+    "executable_sha256": "391033eb7135e04d57327b0a774984894e11e6e1f31096ddccc8f63cfebd2503",
+    "source": [
+      {
+        "case": "source-0",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 1.1102230246251565e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-1",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 1.1102230246251565e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-2",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 1.1102230246251565e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-3",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 1.1102230246251565e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-4",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 5.551115123125783e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-5",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 5.551115123125783e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-6",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 5.551115123125783e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-7",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 5.551115123125783e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-8",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 2.7755575615628914e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-9",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 2.7755575615628914e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-10",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 2.7755575615628914e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-11",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 2.7755575615628914e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-12",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 2.7755575615628914e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-13",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 2.7755575615628914e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-14",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 2.7755575615628914e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-15",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 1.7428549922704484e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 2.7755575615628914e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-16",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 2.6020852139652106e-18,
+        "reduced_energy_error": 3.469446951953614e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-17",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 2.6020852139652106e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-18",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 2.6020852139652106e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-19",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 2.6020852139652106e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-20",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 3.469446951953614e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-21",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 3.469446951953614e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-22",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 3.469446951953614e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-23",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 3.469446951953614e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-24",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 2.6020852139652106e-18,
+        "reduced_energy_error": 1.3010426069826053e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-25",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 2.6020852139652106e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-26",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 2.6020852139652106e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-27",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 2.6020852139652106e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-28",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 8.673617379884035e-19,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-29",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 8.673617379884035e-19,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-30",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 8.673617379884035e-19,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-31",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 7.589415207398531e-19,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 8.673617379884035e-19,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-32",
+        "kind": "coul",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 6.505213034913027e-19,
+        "energy_error": 1.3010426069826053e-18,
+        "reduced_energy_error": 4.336808689942018e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-33",
+        "kind": "coul",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 6.505213034913027e-19,
+        "energy_error": 1.3010426069826053e-18,
+        "reduced_energy_error": 4.336808689942018e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-34",
+        "kind": "coul",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 6.505213034913027e-19,
+        "energy_error": 1.3010426069826053e-18,
+        "reduced_energy_error": 4.336808689942018e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-35",
+        "kind": "coul",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 6.505213034913027e-19,
+        "energy_error": 1.3010426069826053e-18,
+        "reduced_energy_error": 4.336808689942018e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-40",
+        "kind": "coul",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 6.505213034913027e-19,
+        "energy_error": 1.3010426069826053e-18,
+        "reduced_energy_error": 1.5178830414797062e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-41",
+        "kind": "coul",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 6.505213034913027e-19,
+        "energy_error": 1.3010426069826053e-18,
+        "reduced_energy_error": 1.5178830414797062e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-42",
+        "kind": "coul",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 6.505213034913027e-19,
+        "energy_error": 1.3010426069826053e-18,
+        "reduced_energy_error": 1.5178830414797062e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-43",
+        "kind": "coul",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position_error": 0.0,
+        "velocity_error": 0.0,
+        "force_error": 6.505213034913027e-19,
+        "energy_error": 1.3010426069826053e-18,
+        "reduced_energy_error": 1.5178830414797062e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-48",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 1.6653345369377348e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-49",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 1.6653345369377348e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-50",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 1.6653345369377348e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-51",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 1.6653345369377348e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-52",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 1.1102230246251565e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-53",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 1.1102230246251565e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-54",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 1.1102230246251565e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-55",
+        "kind": "lj",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 1.1102230246251565e-16,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-56",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 6.938893903907228e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-57",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 6.938893903907228e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-58",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 6.938893903907228e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-59",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 6.938893903907228e-18,
+        "reduced_energy_error": 6.938893903907228e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-60",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 5.551115123125783e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-61",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 5.551115123125783e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-62",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 5.551115123125783e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-63",
+        "kind": "lj",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 3.469446951953614e-18,
+        "force_error": 5.4643789493269423e-17,
+        "energy_error": 1.0408340855860843e-17,
+        "reduced_energy_error": 5.551115123125783e-17,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-64",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 4.336808689942018e-18,
+        "reduced_energy_error": 6.938893903907228e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-65",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 4.336808689942018e-18,
+        "reduced_energy_error": 6.938893903907228e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-66",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 4.336808689942018e-18,
+        "reduced_energy_error": 6.938893903907228e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-67",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 4.336808689942018e-18,
+        "reduced_energy_error": 6.938893903907228e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-68",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 3.469446951953614e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-69",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 3.469446951953614e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-70",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 3.469446951953614e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-71",
+        "kind": "morse",
+        "temperature": 0.7,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 3.469446951953614e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-72",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 4.336808689942018e-18,
+        "reduced_energy_error": 2.6020852139652106e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-73",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 4.336808689942018e-18,
+        "reduced_energy_error": 2.6020852139652106e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-74",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 4.336808689942018e-18,
+        "reduced_energy_error": 2.6020852139652106e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-75",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 4.336808689942018e-18,
+        "reduced_energy_error": 2.6020852139652106e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-76",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 3.469446951953614e-18,
+        "reduced_energy_error": 1.3010426069826053e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-77",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 3.469446951953614e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-78",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 3.469446951953614e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-79",
+        "kind": "morse",
+        "temperature": 2.0,
+        "cutoff_mode": "energy_shift",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.3010426069826053e-18,
+        "energy_error": 3.469446951953614e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-80",
+        "kind": "coul",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.5178830414797062e-18,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-81",
+        "kind": "coul",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.5178830414797062e-18,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-82",
+        "kind": "coul",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.5178830414797062e-18,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-83",
+        "kind": "coul",
+        "temperature": 0.7,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.5178830414797062e-18,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 5.204170427930421e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-88",
+        "kind": "coul",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.5178830414797062e-18,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-89",
+        "kind": "coul",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 3,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.5178830414797062e-18,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-90",
+        "kind": "coul",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": false,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.5178830414797062e-18,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 1.734723475976807e-18,
+        "exact_checkpoint": true
+      },
+      {
+        "case": "source-91",
+        "kind": "coul",
+        "temperature": 2.0,
+        "cutoff_mode": "none",
+        "states": 5,
+        "explicit": true,
+        "source_frames": 5,
+        "cell_lengths": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "cell_tilts": [
+          0.6,
+          -0.3,
+          0.4
+        ],
+        "position_error": 8.881784197001252e-16,
+        "velocity_error": 0.0,
+        "force_error": 1.5178830414797062e-18,
+        "energy_error": 1.734723475976807e-18,
+        "reduced_energy_error": 1.951563910473908e-18,
+        "exact_checkpoint": true
+      }
+    ],
+    "independent": [
+      {
+        "state_multiplicities": [
+          [
+            1,
+            4,
+            1
+          ],
+          [
+            4,
+            3,
+            1
+          ]
+        ],
+        "sample_counts": [
+          6,
+          8
+        ],
+        "expected": [
+          -0.0,
+          -0.28768207245178085
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.28768207245555505
+          ],
+          "free_energies": [
+            0.0,
+            -0.28768207245555505
+          ],
+          "sample_counts": [
+            6,
+            8
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 9.743825262247534e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 3.77420317221322e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            3,
+            4,
+            3
+          ],
+          [
+            1,
+            3,
+            3
+          ]
+        ],
+        "sample_counts": [
+          5,
+          10,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.6931471805599453,
+          -0.3364722366212129
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.6931471805597081,
+            -0.33647223662062875
+          ],
+          "free_energies": [
+            0.0,
+            -0.6931471805597081,
+            -0.33647223662062875
+          ],
+          "sample_counts": [
+            5,
+            10,
+            7
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 1.018753257719748e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.841438444065261e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            4,
+            4,
+            3
+          ],
+          [
+            1,
+            3,
+            3
+          ]
+        ],
+        "sample_counts": [
+          8,
+          5,
+          11,
+          7
+        ],
+        "expected": [
+          -0.0,
+          0.4700036292457356,
+          -0.3184537311185346,
+          0.13353139262452263
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.4700036292457355,
+            -0.3184537311185346,
+            0.13353139262452257
+          ],
+          "free_energies": [
+            0.0,
+            0.4700036292457355,
+            -0.3184537311185346,
+            0.13353139262452257
+          ],
+          "sample_counts": [
+            8,
+            5,
+            11,
+            7
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 3.0389618602677642e-18,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.551115123125783e-17
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "sample_counts": [
+          8,
+          4
+        ],
+        "expected": [
+          -0.0,
+          0.6931471805599453
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.6931471805649887
+          ],
+          "free_energies": [
+            0.0,
+            0.6931471805649887
+          ],
+          "sample_counts": [
+            8,
+            4
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 8.069295209831853e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.043410133964699e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            2,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        "sample_counts": [
+          8,
+          9,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.11778303565638346,
+          0.13353139262452263
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.11778303565627732,
+            0.13353139262450334
+          ],
+          "free_energies": [
+            0.0,
+            -0.11778303565627732,
+            0.13353139262450334
+          ],
+          "sample_counts": [
+            8,
+            9,
+            7
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 2.421592261753735e-12,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.0613732115416497e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            4,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            3
+          ],
+          [
+            4,
+            2,
+            1
+          ]
+        ],
+        "sample_counts": [
+          6,
+          5,
+          8,
+          7
+        ],
+        "expected": [
+          -0.0,
+          0.1823215567939546,
+          -0.28768207245178085,
+          -0.15415067982725836
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.18232155679395462,
+            -0.287682072451781,
+            -0.1541506798272583
+          ],
+          "free_energies": [
+            0.0,
+            0.18232155679395462,
+            -0.287682072451781,
+            -0.1541506798272583
+          ],
+          "sample_counts": [
+            6,
+            5,
+            8,
+            7
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 5.6435263431101385e-18,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.6653345369377348e-16
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            3,
+            3,
+            4
+          ]
+        ],
+        "sample_counts": [
+          5,
+          10
+        ],
+        "expected": [
+          -0.0,
+          -0.6931471805599453
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.6931471805595897
+          ],
+          "free_energies": [
+            0.0,
+            -0.6931471805595897
+          ],
+          "sample_counts": [
+            5,
+            10
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 5.709177657331608e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 3.5560443478743764e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            4,
+            4
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "sample_counts": [
+          7,
+          9,
+          5
+        ],
+        "expected": [
+          -0.0,
+          -0.25131442828090617,
+          0.3364722366212129
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.25131442828090145,
+            0.3364722366212172
+          ],
+          "free_energies": [
+            0.0,
+            -0.25131442828090145,
+            0.3364722366212172
+          ],
+          "sample_counts": [
+            7,
+            9,
+            5
+          ],
+          "reference": 0,
+          "iterations": 7,
+          "residual": 2.1625595517603448e-13,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 4.718447854656915e-15
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            4
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            3
+          ]
+        ],
+        "sample_counts": [
+          10,
+          8,
+          5,
+          6
+        ],
+        "expected": [
+          -0.0,
+          0.2231435513142097,
+          0.6931471805599453,
+          0.5108256237659907
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.22314355131420976,
+            0.6931471805599453,
+            0.5108256237659907
+          ],
+          "free_energies": [
+            0.0,
+            0.22314355131420976,
+            0.6931471805599453,
+            0.5108256237659907
+          ],
+          "sample_counts": [
+            10,
+            8,
+            5,
+            6
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 1.0192692645262791e-17,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.551115123125783e-17
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            4,
+            2
+          ],
+          [
+            4,
+            2,
+            4
+          ]
+        ],
+        "sample_counts": [
+          7,
+          10
+        ],
+        "expected": [
+          -0.0,
+          -0.3566749439387324
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.3566749439367482
+          ],
+          "free_energies": [
+            0.0,
+            -0.3566749439367482
+          ],
+          "sample_counts": [
+            7,
+            10
+          ],
+          "reference": 0,
+          "iterations": 35,
+          "residual": 6.051971407373889e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.9841905896100798e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            4,
+            2
+          ],
+          [
+            1,
+            4,
+            3
+          ],
+          [
+            2,
+            4,
+            4
+          ]
+        ],
+        "sample_counts": [
+          10,
+          8,
+          10
+        ],
+        "expected": [
+          -0.0,
+          0.2231435513142097,
+          -0.0
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.2231435513142097,
+            5.809854329918688e-18
+          ],
+          "free_energies": [
+            0.0,
+            0.2231435513142097,
+            5.809854329918688e-18
+          ],
+          "sample_counts": [
+            10,
+            8,
+            10
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 2.9758851939399934e-22,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.809854329918688e-18
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            4,
+            3
+          ],
+          [
+            3,
+            4,
+            4
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "sample_counts": [
+          8,
+          11,
+          4,
+          3
+        ],
+        "expected": [
+          -0.0,
+          -0.3184537311185346,
+          0.6931471805599453,
+          0.9808292530117262
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.3184537311184943,
+            0.6931471805599705,
+            0.980829253011781
+          ],
+          "free_energies": [
+            0.0,
+            -0.3184537311184943,
+            0.6931471805599705,
+            0.980829253011781
+          ],
+          "sample_counts": [
+            8,
+            11,
+            4,
+            3
+          ],
+          "reference": 0,
+          "iterations": 7,
+          "residual": 1.648446900410621e-12,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.484501741648273e-14
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "sample_counts": [
+          5,
+          6
+        ],
+        "expected": [
+          -0.0,
+          -0.1823215567939546
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.18232155679831052
+          ],
+          "free_energies": [
+            0.0,
+            -0.18232155679831052
+          ],
+          "sample_counts": [
+            5,
+            6
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 6.39476515741617e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 4.355932281541186e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "sample_counts": [
+          7,
+          7,
+          3
+        ],
+        "expected": [
+          -0.0,
+          -0.0,
+          0.8472978603872037
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            3.578873768644603e-14,
+            0.8472978603871978
+          ],
+          "free_energies": [
+            0.0,
+            3.578873768644603e-14,
+            0.8472978603871978
+          ],
+          "sample_counts": [
+            7,
+            7,
+            3
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 9.518659999052652e-13,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 3.578873768644603e-14
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            3,
+            3
+          ],
+          [
+            3,
+            4,
+            4
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            1,
+            1,
+            4
+          ]
+        ],
+        "sample_counts": [
+          10,
+          11,
+          6,
+          6
+        ],
+        "expected": [
+          -0.0,
+          -0.09531017980432493,
+          0.5108256237659907,
+          0.5108256237659907
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.09531017980432481,
+            0.5108256237659907,
+            0.5108256237659907
+          ],
+          "free_energies": [
+            0.0,
+            -0.09531017980432481,
+            0.5108256237659907,
+            0.5108256237659907
+          ],
+          "sample_counts": [
+            10,
+            11,
+            6,
+            6
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 1.2661550900493833e-21,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.249000902703301e-16
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            1,
+            3,
+            1
+          ]
+        ],
+        "sample_counts": [
+          8,
+          5
+        ],
+        "expected": [
+          -0.0,
+          0.4700036292457356
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.47000362924242134
+          ],
+          "free_energies": [
+            0.0,
+            0.47000362924242134
+          ],
+          "sample_counts": [
+            8,
+            5
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 6.39476515741617e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 3.3142377731110173e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "sample_counts": [
+          7,
+          9,
+          9
+        ],
+        "expected": [
+          -0.0,
+          -0.25131442828090617,
+          -0.25131442828090617
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.2513144282807992,
+            -0.25131442828076406
+          ],
+          "free_energies": [
+            0.0,
+            -0.2513144282807992,
+            -0.25131442828076406
+          ],
+          "sample_counts": [
+            7,
+            9,
+            9
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 3.2579689682097114e-12,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.4210854715202004e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            2,
+            4,
+            3
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ],
+        "sample_counts": [
+          7,
+          6,
+          9,
+          6
+        ],
+        "expected": [
+          -0.0,
+          0.15415067982725836,
+          -0.25131442828090617,
+          0.15415067982725836
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.15415067982725836,
+            -0.251314428280906,
+            0.15415067982725833
+          ],
+          "free_energies": [
+            0.0,
+            0.15415067982725836,
+            -0.251314428280906,
+            0.15415067982725833
+          ],
+          "sample_counts": [
+            7,
+            6,
+            9,
+            6
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 1.5924712490189036e-19,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.6653345369377348e-16
+      },
+      {
+        "state_multiplicities": [
+          [
+            3,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "sample_counts": [
+          8,
+          6
+        ],
+        "expected": [
+          -0.0,
+          0.2876820724517809
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.28768207245077515
+          ],
+          "free_energies": [
+            0.0,
+            0.28768207245077515
+          ],
+          "sample_counts": [
+            8,
+            6
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 6.39476515741617e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.0057510380079293e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            4,
+            2,
+            2
+          ]
+        ],
+        "sample_counts": [
+          4,
+          10,
+          8
+        ],
+        "expected": [
+          -0.0,
+          -0.9162907318741551,
+          -0.6931471805599453
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.916290731874155,
+            -0.6931471805599453
+          ],
+          "free_energies": [
+            0.0,
+            -0.916290731874155,
+            -0.6931471805599453
+          ],
+          "sample_counts": [
+            4,
+            10,
+            8
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 1.2004362510388905e-21,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.1102230246251565e-16
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            4,
+            4,
+            2
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            4,
+            1
+          ]
+        ],
+        "sample_counts": [
+          9,
+          10,
+          5,
+          6
+        ],
+        "expected": [
+          -0.0,
+          -0.10536051565782635,
+          0.587786664902119,
+          0.40546510810816444
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.10536051565782625,
+            0.587786664902119,
+            0.40546510810816444
+          ],
+          "free_energies": [
+            0.0,
+            -0.10536051565782625,
+            0.587786664902119,
+            0.40546510810816444
+          ],
+          "sample_counts": [
+            9,
+            10,
+            5,
+            6
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 8.954596045723068e-21,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 9.71445146547012e-17
+      },
+      {
+        "state_multiplicities": [
+          [
+            3,
+            2,
+            2
+          ],
+          [
+            3,
+            4,
+            4
+          ]
+        ],
+        "sample_counts": [
+          7,
+          11
+        ],
+        "expected": [
+          -0.0,
+          -0.4519851237430572
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.45198512374392286
+          ],
+          "free_energies": [
+            0.0,
+            -0.45198512374392286
+          ],
+          "sample_counts": [
+            7,
+            11
+          ],
+          "reference": 0,
+          "iterations": 33,
+          "residual": 8.069295209831853e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 8.656408923002346e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            4,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            2,
+            3,
+            2
+          ]
+        ],
+        "sample_counts": [
+          8,
+          7,
+          7
+        ],
+        "expected": [
+          -0.0,
+          0.13353139262452263,
+          0.13353139262452263
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.13353139262446084,
+            0.13353139262456712
+          ],
+          "free_energies": [
+            0.0,
+            0.13353139262446084,
+            0.13353139262456712
+          ],
+          "sample_counts": [
+            8,
+            7,
+            7
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 1.0744854837057557e-12,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 6.178391132038996e-14
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "sample_counts": [
+          8,
+          5,
+          8,
+          6
+        ],
+        "expected": [
+          -0.0,
+          0.4700036292457356,
+          -0.0,
+          0.2876820724517809
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.47000362924572997,
+            -1.2941986531701577e-15,
+            0.28768207245178257
+          ],
+          "free_energies": [
+            0.0,
+            0.47000362924572997,
+            -1.2941986531701577e-15,
+            0.28768207245178257
+          ],
+          "sample_counts": [
+            8,
+            5,
+            8,
+            6
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 1.7898258428495976e-13,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.6066262743570405e-15
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            4,
+            2
+          ]
+        ],
+        "sample_counts": [
+          6,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.15415067982725836
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.1541506798270474
+          ],
+          "free_energies": [
+            0.0,
+            -0.1541506798270474
+          ],
+          "sample_counts": [
+            6,
+            7
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 8.069295209831853e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 2.1097013025439537e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "sample_counts": [
+          9,
+          6,
+          8
+        ],
+        "expected": [
+          -0.0,
+          0.40546510810816444,
+          0.11778303565638351
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.40546510810816433,
+            0.11778303565638339
+          ],
+          "free_energies": [
+            0.0,
+            0.40546510810816433,
+            0.11778303565638339
+          ],
+          "sample_counts": [
+            9,
+            6,
+            8
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 8.397354275670051e-18,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.249000902703301e-16
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            2,
+            4,
+            2
+          ],
+          [
+            4,
+            1,
+            2
+          ]
+        ],
+        "sample_counts": [
+          9,
+          9,
+          8,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.0,
+          0.11778303565638351,
+          0.25131442828090605
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.0,
+            0.11778303565638346,
+            0.25131442828090605
+          ],
+          "free_energies": [
+            0.0,
+            0.0,
+            0.11778303565638346,
+            0.25131442828090605
+          ],
+          "sample_counts": [
+            9,
+            9,
+            8,
+            7
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 4.1051683987502437e-22,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.551115123125783e-17
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            4,
+            1
+          ],
+          [
+            3,
+            2,
+            4
+          ]
+        ],
+        "sample_counts": [
+          6,
+          9
+        ],
+        "expected": [
+          -0.0,
+          -0.4054651081081644
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.4054651080966388
+          ],
+          "free_energies": [
+            0.0,
+            -0.4054651080966388
+          ],
+          "sample_counts": [
+            6,
+            9
+          ],
+          "reference": 0,
+          "iterations": 35,
+          "residual": 6.051971407373889e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.1525558285541138e-11
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            1,
+            4
+          ],
+          [
+            3,
+            2,
+            4
+          ]
+        ],
+        "sample_counts": [
+          6,
+          9,
+          9
+        ],
+        "expected": [
+          -0.0,
+          -0.4054651081081644,
+          -0.4054651081081644
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.4054651081081644,
+            -0.40546510810816444
+          ],
+          "free_energies": [
+            0.0,
+            -0.4054651081081644,
+            -0.40546510810816444
+          ],
+          "sample_counts": [
+            6,
+            9,
+            9
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 1.102764873587885e-21,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.551115123125783e-17
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            4,
+            1,
+            3
+          ],
+          [
+            1,
+            4,
+            2
+          ],
+          [
+            1,
+            3,
+            3
+          ]
+        ],
+        "sample_counts": [
+          8,
+          8,
+          7,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.0,
+          0.13353139262452263,
+          0.13353139262452263
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -4.289287084894921e-17,
+            0.13353139262452265,
+            0.13353139262452254
+          ],
+          "free_energies": [
+            0.0,
+            -4.289287084894921e-17,
+            0.13353139262452265,
+            0.13353139262452254
+          ],
+          "sample_counts": [
+            8,
+            8,
+            7,
+            7
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 3.287269758544864e-17,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 8.326672684688674e-17
+      },
+      {
+        "state_multiplicities": [
+          [
+            3,
+            1,
+            4
+          ],
+          [
+            1,
+            1,
+            4
+          ]
+        ],
+        "sample_counts": [
+          8,
+          6
+        ],
+        "expected": [
+          -0.0,
+          0.2876820724517809
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.28768207245077515
+          ],
+          "free_energies": [
+            0.0,
+            0.28768207245077515
+          ],
+          "sample_counts": [
+            8,
+            6
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 6.39476515741617e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.0057510380079293e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            2
+          ],
+          [
+            3,
+            2,
+            4
+          ]
+        ],
+        "sample_counts": [
+          3,
+          8,
+          9
+        ],
+        "expected": [
+          -0.0,
+          -0.9808292530117262,
+          -1.0986122886681098
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.98082925301175,
+            -1.098612288668071
+          ],
+          "free_energies": [
+            0.0,
+            -0.98082925301175,
+            -1.098612288668071
+          ],
+          "sample_counts": [
+            3,
+            8,
+            9
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 9.494050960605975e-13,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 3.885780586188048e-14
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            4,
+            2
+          ],
+          [
+            1,
+            4,
+            1
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "sample_counts": [
+          8,
+          6,
+          12,
+          8
+        ],
+        "expected": [
+          -0.0,
+          0.2876820724517809,
+          -0.4054651081081644,
+          -0.0
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.28768207244815114,
+            -0.4054651081045346,
+            5.195163010988069e-12
+          ],
+          "free_energies": [
+            0.0,
+            0.28768207244815114,
+            -0.4054651081045346,
+            5.195163010988069e-12
+          ],
+          "sample_counts": [
+            8,
+            6,
+            12,
+            8
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 7.94286620285669e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.195163010988069e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            3,
+            4,
+            3
+          ]
+        ],
+        "sample_counts": [
+          5,
+          10
+        ],
+        "expected": [
+          -0.0,
+          -0.6931471805599453
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.6931471805668042
+          ],
+          "free_energies": [
+            0.0,
+            -0.6931471805668042
+          ],
+          "sample_counts": [
+            5,
+            10
+          ],
+          "reference": 0,
+          "iterations": 34,
+          "residual": 8.069295209831853e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 6.858957846134217e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            4,
+            3
+          ],
+          [
+            4,
+            2,
+            4
+          ],
+          [
+            2,
+            2,
+            4
+          ]
+        ],
+        "sample_counts": [
+          11,
+          10,
+          8
+        ],
+        "expected": [
+          -0.0,
+          0.0953101798043249,
+          0.3184537311185346
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.09531017980429554,
+            0.3184537311184933
+          ],
+          "free_energies": [
+            0.0,
+            0.09531017980429554,
+            0.3184537311184933
+          ],
+          "sample_counts": [
+            11,
+            10,
+            8
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 1.096489010914639e-12,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 4.1300296516055823e-14
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            4,
+            3
+          ],
+          [
+            4,
+            4,
+            1
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            4,
+            1,
+            2
+          ]
+        ],
+        "sample_counts": [
+          11,
+          9,
+          6,
+          7
+        ],
+        "expected": [
+          -0.0,
+          0.2006706954621511,
+          0.6061358035703156,
+          0.45198512374305727
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.2006706954625032,
+            0.6061358035703543,
+            0.45198512374253497
+          ],
+          "free_energies": [
+            0.0,
+            0.2006706954625032,
+            0.6061358035703543,
+            0.45198512374253497
+          ],
+          "sample_counts": [
+            11,
+            9,
+            6,
+            7
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 9.618651014185456e-12,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.223044219349049e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            3,
+            4,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "sample_counts": [
+          11,
+          12
+        ],
+        "expected": [
+          -0.0,
+          -0.0870113769896297
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.0870113769896053
+          ],
+          "free_energies": [
+            0.0,
+            -0.0870113769896053
+          ],
+          "sample_counts": [
+            11,
+            12
+          ],
+          "reference": 0,
+          "iterations": 32,
+          "residual": 6.698120209662728e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 2.4397150966137815e-14
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ],
+        "sample_counts": [
+          5,
+          5,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.0,
+          -0.3364722366212129
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            6.855245776183839e-17,
+            -0.3364722366212129
+          ],
+          "free_energies": [
+            0.0,
+            6.855245776183839e-17,
+            -0.3364722366212129
+          ],
+          "sample_counts": [
+            5,
+            5,
+            7
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 3.795647326289241e-19,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 6.855245776183839e-17
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            4,
+            2,
+            2
+          ]
+        ],
+        "sample_counts": [
+          10,
+          6,
+          4,
+          8
+        ],
+        "expected": [
+          -0.0,
+          0.5108256237659907,
+          0.916290731874155,
+          0.2231435513142097
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.5108256237659906,
+            0.916290731874155,
+            0.22314355131420974
+          ],
+          "free_energies": [
+            0.0,
+            0.5108256237659906,
+            0.916290731874155,
+            0.22314355131420974
+          ],
+          "sample_counts": [
+            10,
+            6,
+            4,
+            8
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 9.258322382917508e-22,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.1102230246251565e-16
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        "sample_counts": [
+          6,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.15415067982725836
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.15415067982695863
+          ],
+          "free_energies": [
+            0.0,
+            -0.15415067982695863
+          ],
+          "sample_counts": [
+            6,
+            7
+          ],
+          "reference": 0,
+          "iterations": 32,
+          "residual": 6.698120209662728e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 2.9973246107317664e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            2,
+            4
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "sample_counts": [
+          8,
+          9,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.11778303565638346,
+          0.13353139262452263
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.11778303565638067,
+            0.1335313926245171
+          ],
+          "free_energies": [
+            0.0,
+            -0.11778303565638067,
+            0.1335313926245171
+          ],
+          "sample_counts": [
+            8,
+            9,
+            7
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 1.6900329064756e-13,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 5.523359547510154e-15
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ],
+        "sample_counts": [
+          5,
+          6,
+          10,
+          7
+        ],
+        "expected": [
+          -0.0,
+          -0.1823215567939546,
+          -0.6931471805599453,
+          -0.3364722366212129
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.18232155679395468,
+            -0.6931471805599453,
+            -0.33647223662121295
+          ],
+          "free_energies": [
+            0.0,
+            -0.18232155679395468,
+            -0.6931471805599453,
+            -0.33647223662121295
+          ],
+          "sample_counts": [
+            5,
+            6,
+            10,
+            7
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 1.3927321891537782e-22,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 8.326672684688674e-17
+      },
+      {
+        "state_multiplicities": [
+          [
+            3,
+            3,
+            2
+          ],
+          [
+            3,
+            2,
+            3
+          ]
+        ],
+        "sample_counts": [
+          8,
+          8
+        ],
+        "expected": [
+          -0.0,
+          -0.0
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -1e-119
+          ],
+          "free_energies": [
+            0.0,
+            -1e-119
+          ],
+          "sample_counts": [
+            8,
+            8
+          ],
+          "reference": 0,
+          "iterations": 1,
+          "residual": 0.0,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1e-119
+      },
+      {
+        "state_multiplicities": [
+          [
+            4,
+            4,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            4,
+            1
+          ]
+        ],
+        "sample_counts": [
+          10,
+          6,
+          6
+        ],
+        "expected": [
+          -0.0,
+          0.5108256237659907,
+          0.5108256237659907
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.5108256237659907,
+            0.5108256237659907
+          ],
+          "free_energies": [
+            0.0,
+            0.5108256237659907,
+            0.5108256237659907
+          ],
+          "sample_counts": [
+            10,
+            6,
+            6
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 3.1581988915761026e-22,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 0.0
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            3,
+            4,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "sample_counts": [
+          4,
+          6,
+          9,
+          5
+        ],
+        "expected": [
+          -0.0,
+          -0.4054651081081644,
+          -0.8109302162163288,
+          -0.22314355131420976
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.4054651081083218,
+            -0.8109302162164063,
+            -0.22314355131435273
+          ],
+          "free_energies": [
+            0.0,
+            -0.4054651081083218,
+            -0.8109302162164063,
+            -0.22314355131435273
+          ],
+          "sample_counts": [
+            4,
+            6,
+            9,
+            5
+          ],
+          "reference": 0,
+          "iterations": 8,
+          "residual": 2.3983578715227475e-12,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.574296248918472e-13
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            3,
+            4,
+            2
+          ]
+        ],
+        "sample_counts": [
+          7,
+          9
+        ],
+        "expected": [
+          -0.0,
+          -0.25131442828090617
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.2513144282825808
+          ],
+          "free_energies": [
+            0.0,
+            -0.2513144282825808
+          ],
+          "sample_counts": [
+            7,
+            9
+          ],
+          "reference": 0,
+          "iterations": 35,
+          "residual": 5.214706381166048e-11,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 1.6746604103445861e-12
+      },
+      {
+        "state_multiplicities": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            4,
+            4,
+            3
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "sample_counts": [
+          9,
+          11,
+          12
+        ],
+        "expected": [
+          -0.0,
+          -0.20067069546215124,
+          -0.28768207245178085
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            -0.2006706954621245,
+            -0.2876820724517623
+          ],
+          "free_energies": [
+            0.0,
+            -0.2006706954621245,
+            -0.2876820724517623
+          ],
+          "sample_counts": [
+            9,
+            11,
+            12
+          ],
+          "reference": 0,
+          "iterations": 7,
+          "residual": 1.0958079609294934e-12,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 2.6756374893466273e-14
+      },
+      {
+        "state_multiplicities": [
+          [
+            1,
+            4,
+            3
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ],
+        "sample_counts": [
+          8,
+          5,
+          5,
+          4
+        ],
+        "expected": [
+          -0.0,
+          0.4700036292457356,
+          0.4700036292457356,
+          0.6931471805599453
+        ],
+        "result": {
+          "reduced_free_energies": [
+            0.0,
+            0.47000362924573813,
+            0.47000362924573574,
+            0.6931471805599474
+          ],
+          "free_energies": [
+            0.0,
+            0.47000362924573813,
+            0.47000362924573574,
+            0.6931471805599474
+          ],
+          "sample_counts": [
+            8,
+            5,
+            5,
+            4
+          ],
+          "reference": 0,
+          "iterations": 9,
+          "residual": 1.3509774472880619e-14,
+          "temperature": 1.0,
+          "boltzmann": 1.0
+        },
+        "error": 2.55351295663786e-15
+      }
+    ]
+  },
+  "profile": {
+    "before": {
+      "profiled_seconds": 2.4177876509999985,
+      "functions": {
+        "neighbors": {
+          "calls": 3,
+          "cumulative_seconds": 0.9614347040000001
+        },
+        "cutoff_for": {
+          "calls": 69660,
+          "cumulative_seconds": 0.5829495170000001
+        },
+        "_evaluate_softcore": {
+          "calls": 3,
+          "cumulative_seconds": 2.4142032710000003
+        }
+      }
+    },
+    "rejected_force_variant": {
+      "profiled_seconds": 1.848723800000001,
+      "functions": {
+        "neighbors": {
+          "calls": 3,
+          "cumulative_seconds": 0.33533484500000005
+        },
+        "cutoff_for": {
+          "calls": 3,
+          "cumulative_seconds": 5.3699e-05
+        },
+        "_evaluate_softcore": {
+          "calls": 3,
+          "cumulative_seconds": 1.8450623000000002
+        }
+      }
+    },
+    "final": {
+      "profiled_seconds": 1.8450022020000008,
+      "functions": {
+        "neighbors": {
+          "calls": 3,
+          "cumulative_seconds": 0.333135293
+        },
+        "cutoff_for": {
+          "calls": 3,
+          "cumulative_seconds": 5.7587e-05
+        },
+        "_evaluate_softcore": {
+          "calls": 3,
+          "cumulative_seconds": 1.8413844920000002
+        }
+      }
+    }
+  },
+  "profile_note": "216-particle LJ, three pressure-enabled steps, initialization excluded. Profiling perturbs timings; use throughput trials for measured rates.",
+  "documentation": {
+    "complete_examples": 6,
+    "all_passed_with_numpy": true,
+    "api_parameters_verified_python": [
+      "3.10",
+      "3.14"
+    ],
+    "standalone_checkout_links": true,
+    "source_archive_links": true
+  },
+  "ci": {
+    "configured_jobs": 12,
+    "operating_systems": [
+      "Linux",
+      "macOS",
+      "Windows"
+    ],
+    "remote_status": "not verified; authenticated API access unavailable"
+  },
+  "parent_style": {
+    "whitespace": "passed",
+    "full_check": "stops because Doxygen is absent; parent C++ source unchanged"
+  },
+  "inventory": {
+    "modules": 308,
+    "styles": 272,
+    "exports": 578,
+    "missing_exports": [],
+    "duplicate_exports": [],
+    "registry_classes_not_exported": [],
+    "examples": 275,
+    "example_passed": 275,
+    "example_failures": [],
+    "documents": 326,
+    "broken_local_links": []
+  },
+  "range_controls": [
+    {
+      "model": {
+        "style": "softcore_lj",
+        "epsilon": 1.0,
+        "sigma": 1e+100,
+        "activation": 1.0,
+        "exponent": 2.0,
+        "softness": 0.5,
+        "cutoff": 1.4999999999999999e+150,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000
+      },
+      "distance": 1e+150,
+      "energy": -4.000000000000001e-300,
+      "force": 0.0,
+      "virial": -2.4000000000000007e-299,
+      "expected_xx_virial": -2.4000000000000007e-299,
+      "affine_energy_difference": -2.400000224000353e-299,
+      "affine_relative_error": 9.333348005569064e-08,
+      "pxx": -6.000000000000002e-250,
+      "expected_pxx": -6.000000000000002e-250,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "softcore_class2",
+        "epsilon": 1.0,
+        "sigma": 1e+100,
+        "activation": 1.0,
+        "exponent": 2.0,
+        "softness": 0.5,
+        "cutoff": 1.4999999999999999e+150,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000
+      },
+      "distance": 1e+150,
+      "energy": -3.000000000000001e-300,
+      "force": 0.0,
+      "virial": -1.8000000000000003e-299,
+      "expected_xx_virial": -1.8000000000000003e-299,
+      "affine_energy_difference": -1.8000001680005962e-299,
+      "affine_relative_error": 9.333366435271273e-08,
+      "pxx": -4.5e-250,
+      "expected_pxx": -4.5e-250,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "softcore_charmm_lj",
+        "epsilon": 1.0,
+        "sigma": 1e+100,
+        "activation": 1.0,
+        "exponent": 2.0,
+        "softness": 0.5,
+        "cutoff": 1.4999999999999999e+150,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000,
+        "inner": 1.1e+150
+      },
+      "distance": 1e+150,
+      "energy": -4.000000000000001e-300,
+      "force": 0.0,
+      "virial": -2.4000000000000007e-299,
+      "expected_xx_virial": -2.4000000000000007e-299,
+      "affine_energy_difference": -2.400000224000353e-299,
+      "affine_relative_error": 9.333348005569064e-08,
+      "pxx": -6.000000000000002e-250,
+      "expected_pxx": -6.000000000000002e-250,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "gapsys_lj",
+        "epsilon": 1.0,
+        "sigma": 1e+100,
+        "activation": 0.0,
+        "smoothing": 0.85,
+        "cutoff": 1.4999999999999999e+150,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000
+      },
+      "distance": 1e+150,
+      "energy": -4.000000000000001e-300,
+      "force": 0.0,
+      "virial": -2.4000000000000007e-299,
+      "expected_xx_virial": -2.4000000000000007e-299,
+      "affine_energy_difference": -2.400000224000353e-299,
+      "affine_relative_error": 9.333348005569064e-08,
+      "pxx": -6.000000000000002e-250,
+      "expected_pxx": -6.000000000000002e-250,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "gapsys_class2",
+        "epsilon": 1.0,
+        "sigma": 1e+100,
+        "activation": 0.0,
+        "smoothing": 0.85,
+        "cutoff": 1.4999999999999999e+150,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000
+      },
+      "distance": 1e+150,
+      "energy": -3.000000000000001e-300,
+      "force": 0.0,
+      "virial": -1.8000000000000003e-299,
+      "expected_xx_virial": -1.8000000000000003e-299,
+      "affine_energy_difference": -1.8000001680005962e-299,
+      "affine_relative_error": 9.333366435271273e-08,
+      "pxx": -4.5e-250,
+      "expected_pxx": -4.5e-250,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "softcore_coulomb",
+        "activation": 1.0,
+        "exponent": 2.0,
+        "softness": 10.0,
+        "dielectric": 1.0,
+        "coupling": 1.0,
+        "cutoff": 1.5e+200,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000
+      },
+      "distance": 1e+200,
+      "energy": 1e-200,
+      "force": 0.0,
+      "virial": 1e-200,
+      "expected_xx_virial": 1e-200,
+      "affine_energy_difference": 1.000000009999545e-200,
+      "affine_relative_error": 9.999544969829799e-09,
+      "pxx": 2.5e-201,
+      "expected_pxx": 2.5e-201,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "softcore_ewald_real",
+        "activation": 1.0,
+        "exponent": 2.0,
+        "softness": 10.0,
+        "dielectric": 1.0,
+        "coupling": 1.0,
+        "cutoff": 1.5e+200,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000,
+        "screening": 0.0
+      },
+      "distance": 1e+200,
+      "energy": 1e-200,
+      "force": 0.0,
+      "virial": 1e-200,
+      "expected_xx_virial": 1e-200,
+      "affine_energy_difference": 1.000000009999545e-200,
+      "affine_relative_error": 9.999544969829799e-09,
+      "pxx": 2.5e-201,
+      "expected_pxx": 2.5e-201,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "gapsys_coulomb",
+        "activation": 0.0,
+        "radius_scale": 0.75,
+        "charge_scale": 1.0,
+        "dielectric": 1.0,
+        "coupling": 1.0,
+        "cutoff": 1.5e+200,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000
+      },
+      "distance": 1e+200,
+      "energy": 1e-200,
+      "force": 0.0,
+      "virial": 1e-200,
+      "expected_xx_virial": 1e-200,
+      "affine_energy_difference": 1.000000009999545e-200,
+      "affine_relative_error": 9.999544969829799e-09,
+      "pxx": 2.5e-201,
+      "expected_pxx": 2.5e-201,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "softcore_morse",
+        "depth": 1e-200,
+        "alpha": 1e-200,
+        "length": 0.0,
+        "activation": 1.0,
+        "exponent": 4,
+        "transition_activation": 0.9,
+        "cutoff": 1.5e+200,
+        "cutoff_mode": "none",
+        "search": "auto",
+        "special_bonds": null,
+        "max_atoms": 1000000,
+        "max_pairs": 1000000
+      },
+      "distance": 1e+200,
+      "energy": -6.0042359910627194e-201,
+      "force": 0.0,
+      "virial": -4.6508831586965926e-201,
+      "expected_xx_virial": -4.6508831586965926e-201,
+      "affine_energy_difference": -4.650883152915267e-201,
+      "affine_relative_error": 1.243059655209322e-09,
+      "pxx": -1.1627207896741481e-201,
+      "expected_pxx": -1.1627207896741481e-201,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "radial_mixture",
+        "pairs": [
+          [
+            1,
+            1,
+            {
+              "style": "softcore_lj",
+              "epsilon": 1.0,
+              "sigma": 1e+100,
+              "activation": 1.0,
+              "exponent": 2.0,
+              "softness": 0.5,
+              "cutoff": 1.4999999999999999e+150,
+              "cutoff_mode": "none",
+              "search": "auto",
+              "special_bonds": null,
+              "max_atoms": 1000000,
+              "max_pairs": 1000000
+            }
+          ]
+        ],
+        "search": "auto",
+        "special_bonds": null
+      },
+      "distance": 1e+150,
+      "energy": -4.000000000000001e-300,
+      "force": 0.0,
+      "virial": -2.4000000000000007e-299,
+      "expected_xx_virial": -2.4000000000000007e-299,
+      "affine_energy_difference": -2.400000224000353e-299,
+      "affine_relative_error": 9.333348005569064e-08,
+      "pxx": -6.000000000000002e-250,
+      "expected_pxx": -6.000000000000002e-250,
+      "finite_cell_work_lost": false
+    },
+    {
+      "model": {
+        "style": "periodic_images",
+        "pair": {
+          "style": "softcore_lj",
+          "epsilon": 1.0,
+          "sigma": 1e+100,
+          "activation": 1.0,
+          "exponent": 2.0,
+          "softness": 0.5,
+          "cutoff": 1.4999999999999999e+150,
+          "cutoff_mode": "none",
+          "search": "auto",
+          "special_bonds": null,
+          "max_atoms": 1000000,
+          "max_pairs": 1000000
+        },
+        "max_images": 100000,
+        "image_special_bonds": null
+      },
+      "distance": 1e+150,
+      "energy": -4.000000000000001e-300,
+      "force": 0.0,
+      "virial": -2.4000000000000007e-299,
+      "expected_xx_virial": -2.4000000000000007e-299,
+      "affine_energy_difference": -2.400000224000353e-299,
+      "affine_relative_error": 9.333348005569064e-08,
+      "pxx": -6.000000000000002e-250,
+      "expected_pxx": -6.000000000000002e-250,
+      "finite_cell_work_lost": false
+    }
+  ],
+  "mbar_controls": [
+    {
+      "matrix": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1000.0,
+          -800.0
+        ]
+      ],
+      "counts": [
+        1,
+        1
+      ],
+      "mbar": 100.0,
+      "analytic": 100.0,
+      "bar": 100.0,
+      "absolute_error": 0.0,
+      "iterations": 1,
+      "update_residual": 0.0,
+      "tolerance": 1e-10
+    },
+    {
+      "matrix": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          10.0,
+          -2.0
+        ]
+      ],
+      "counts": [
+        1,
+        1
+      ],
+      "mbar": 4.0,
+      "analytic": 4.0,
+      "bar": 4.0,
+      "absolute_error": 0.0,
+      "iterations": 1,
+      "update_residual": 0.0,
+      "tolerance": 1e-10
+    }
+  ],
+  "experiment_rejected": "Bounded force accumulation was removed after symmetric-state exact retries regressed initialization and fixed-state force evaluation. See timings.json; exact rational Cartesian forces are retained.",
+  "all_reported_test_runs_completed": true,
+  "source_comparison_counts": {
+    "controls": 80,
+    "frames": 400,
+    "independent_partitions": 48
+  }
+}
