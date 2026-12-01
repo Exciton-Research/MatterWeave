@@ -1,0 +1,3050 @@
+{
+  "settings": {
+    "study": "Fixed-schedule independent fluid confirmation and particle-count sensitivity",
+    "status": "Frozen in a Git commit before collection; not an external preregistration",
+    "pilot_commit": "8e2c79cb67593cbcc75791d861e2a921f4d62b52",
+    "runtime_commit": "29ac2484c969dcf9b3a0c0a09d79d1496598ab0d",
+    "particle_counts": [
+      32,
+      108,
+      256
+    ],
+    "density": 0.2,
+    "temperature": 1.5,
+    "activations": [
+      0.0,
+      0.2,
+      0.3,
+      0.4,
+      0.6,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "coarse_activations": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "timesteps": [
+      0.002
+    ],
+    "replicas": 8,
+    "burn_time": 8.0,
+    "production_time": 32.0,
+    "sample_interval": 0.1,
+    "window_seed_offsets": [
+      0,
+      1,
+      7,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seed_base": 1710001,
+    "particle_seed_spacing": 1000000,
+    "thermostat_seed_offset": 10000000,
+    "seed_rule": "710001 + 1000000*particle_count_index + 100*replica + window_seed_offsets[window]; thermostat adds 10000000",
+    "initialization": "4*m^3 FCC particles, coordinate jitter uniform [-0.02,0.02], Maxwell velocities; retain COM momentum",
+    "thermostat": "Langevin(T=1.5, damp=0.5); all 3N degrees; no COM removal",
+    "potential": "NumpySoftCoreLennardJones(epsilon=1,sigma=1,exponent=2,softness=0.5,cutoff=2.5,cutoff_mode=force_shift)",
+    "primary_analysis": "Unchanged pilot thinning: ceil(max initial-positive-sum g for own potential energy, kinetic energy and next refined neighbor acceptance work; final state uses previous neighbor). Coarse control retains exactly the same selected configurations in common windows. MBAR endpoint estimates and paired variance-times-per-schedule-call-cost ratio across all eight replicas.",
+    "secondary_analysis": "Repeat primary MBAR/BAR with stride also including structural statistical inefficiency; report fixed-stride production prefixes of 8,16,32 time units, energy half means, local coordination and pair distributions.",
+    "independent_check": "Pinned PyMBAR 4.0.3 on identical reduced potentials and counts, including full free-energy profiles, overlap matrices and adjacent BAR increments. Solver agreement is an implementation check, not absolute statistical accuracy.",
+    "uncertainty": "Approximate pointwise Student intervals with 7 degrees of freedom; paired percentile bootstrap of variance-times-cost with 10000 draws, seed 20261201. Intervals are descriptive with unestablished coverage. No family-wise correction or guaranteed equivalence claim.",
+    "failure_policy": "Retain every replica and all observations. Report solver failures or disconnected/weak overlap; do not replace seeds, retune windows or extend selected trajectories based on outcomes. Summarize variance ratios only if all eight paired estimates are finite.",
+    "cost_scope": "One execution of each schedule, including equilibration and all cross-state energy calls; excludes pilot design, validation, structure and analysis overhead. No wall-clock comparison.",
+    "scope": "One density and temperature, fixed force-shifted finite-system model. This tests independent reproduction and particle-count dependence, not bulk extrapolation, a new force field, material specificity or interval coverage. The protocol was chosen after the pilot; new trajectories are independent of it.",
+    "particles": 108,
+    "refined": true,
+    "smoke": false,
+    "radial_distribution": {
+      "bins": 50,
+      "radius_range": [
+        0.0,
+        2.5
+      ],
+      "coordination_radius": 1.0,
+      "normalization": "finite N: ideal-gas g(r)=1 with N(N-1)/2 pair counts and spherical shell volume/V"
+    }
+  },
+  "replicas": [
+    {
+      "replica": 0,
+      "structural_refined": {
+        "status": "complete",
+        "mbar_per_particle": -0.3182535443144353,
+        "bar_per_particle": -0.3193705088009587,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.08755751200263288,
+          0.22870595226061846,
+          0.2777488614458095,
+          0.22013942153582433,
+          0.017693223320886582,
+          -0.13318405218521495,
+          -0.3182535443144353
+        ],
+        "selected_counts": [
+          19,
+          17,
+          12,
+          16,
+          9,
+          17,
+          11,
+          12
+        ],
+        "selected_strides": [
+          17,
+          19,
+          29,
+          20,
+          36,
+          19,
+          31,
+          29
+        ],
+        "minimum_adjacent_overlap": 0.030421201135619032,
+        "overlap_gap": 0.00772068554524441
+      },
+      "structural_coarse": {
+        "status": "complete",
+        "mbar_per_particle": -0.120669829375547,
+        "bar_per_particle": -0.12170735050768627,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.08758943507335709,
+          0.47534977302874204,
+          0.4177231149533505,
+          0.21527693866434763,
+          0.06439966265822732,
+          -0.120669829375547
+        ],
+        "selected_counts": [
+          19,
+          17,
+          16,
+          9,
+          17,
+          11,
+          12
+        ],
+        "selected_strides": [
+          17,
+          19,
+          20,
+          36,
+          19,
+          31,
+          29
+        ],
+        "minimum_adjacent_overlap": 8.722456511544691e-12,
+        "overlap_gap": 6.327605106548617e-12
+      },
+      "prefixes": [
+        {
+          "time": 8.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.3346333850592393,
+            "bar_per_particle": -0.33358660699474035,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08117687469859292,
+              0.1945137882283646,
+              0.2515683381093675,
+              0.20035511239474404,
+              -0.0007133325518100184,
+              -0.15038877506389003,
+              -0.3346333850592393
+            ],
+            "selected_counts": [
+              20,
+              20,
+              16,
+              20,
+              20,
+              16,
+              10,
+              9
+            ],
+            "selected_strides": [
+              4,
+              4,
+              5,
+              4,
+              4,
+              5,
+              8,
+              9
+            ],
+            "minimum_adjacent_overlap": 0.041236270675834234,
+            "overlap_gap": 0.014535002295363308
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.26274705847027385,
+            "bar_per_particle": -0.2615615212667471,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08117149097777003,
+              0.3234659732386988,
+              0.2722414353088261,
+              0.0711729941565628,
+              -0.07850244849708028,
+              -0.26274705847027385
+            ],
+            "selected_counts": [
+              20,
+              20,
+              20,
+              20,
+              16,
+              10,
+              9
+            ],
+            "selected_strides": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              8,
+              9
+            ],
+            "minimum_adjacent_overlap": 2.0232985566906411e-07,
+            "overlap_gap": 1.560882901818772e-07
+          }
+        },
+        {
+          "time": 16.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.32002972895951143,
+            "bar_per_particle": -0.3191118552325425,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08497640932015597,
+              0.1999324919299248,
+              0.25840354359748463,
+              0.2105573770431457,
+              0.01319527660049067,
+              -0.1358957123499009,
+              -0.32002972895951143
+            ],
+            "selected_counts": [
+              40,
+              40,
+              32,
+              40,
+              40,
+              32,
+              20,
+              18
+            ],
+            "selected_strides": [
+              4,
+              4,
+              5,
+              4,
+              4,
+              5,
+              8,
+              9
+            ],
+            "minimum_adjacent_overlap": 0.04745277480777228,
+            "overlap_gap": 0.01441266243406969
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.2467460965891516,
+            "bar_per_particle": -0.24573052708675522,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08498577131468193,
+              0.3316979212259093,
+              0.2838410061100576,
+              0.08647890906890614,
+              -0.06261207999892565,
+              -0.2467460965891516
+            ],
+            "selected_counts": [
+              40,
+              40,
+              40,
+              40,
+              32,
+              20,
+              18
+            ],
+            "selected_strides": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              8,
+              9
+            ],
+            "minimum_adjacent_overlap": 1.3992437703346605e-07,
+            "overlap_gap": 1.0778846526449115e-07
+          }
+        },
+        {
+          "time": 32.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.3095040298781792,
+            "bar_per_particle": -0.3095071238241442,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08694342337148028,
+              0.20686084737801058,
+              0.26502048317276117,
+              0.21569928548399664,
+              0.020566291973417566,
+              -0.12721155172108506,
+              -0.3095040298781792
+            ],
+            "selected_counts": [
+              80,
+              80,
+              64,
+              80,
+              80,
+              64,
+              40,
+              36
+            ],
+            "selected_strides": [
+              4,
+              4,
+              5,
+              4,
+              4,
+              5,
+              8,
+              9
+            ],
+            "minimum_adjacent_overlap": 0.033976961744163266,
+            "overlap_gap": 0.011656531579100848
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.2560326913623075,
+            "bar_per_particle": -0.2559205904655536,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08695102854989954,
+              0.3185028194560977,
+              0.26917061929596037,
+              0.07403763063262842,
+              -0.07374021323499104,
+              -0.2560326913623075
+            ],
+            "selected_counts": [
+              80,
+              80,
+              80,
+              80,
+              64,
+              40,
+              36
+            ],
+            "selected_strides": [
+              4,
+              4,
+              4,
+              4,
+              5,
+              8,
+              9
+            ],
+            "minimum_adjacent_overlap": 4.544164744081022e-06,
+            "overlap_gap": 3.4925212507586068e-06
+          }
+        }
+      ],
+      "energy_half_difference_per_particle": [
+        0.0,
+        0.006560707099216745,
+        0.004695031774671371,
+        0.004618767168601802,
+        0.010040851354483266,
+        -0.007881407467849266,
+        -0.02328269523147486,
+        0.0017029494586660032
+      ],
+      "structure_half_difference": [
+        -0.02970061702118465,
+        -0.03346862133418771,
+        0.2910072748373169,
+        -0.14169772040414264,
+        -0.3645406033004759,
+        0.13908041911064217,
+        0.34798753531529913,
+        -0.24624344944300314
+      ]
+    },
+    {
+      "replica": 1,
+      "structural_refined": {
+        "status": "complete",
+        "mbar_per_particle": -0.25314111016602264,
+        "bar_per_particle": -0.25496132394301074,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.09138700091377946,
+          0.2038382776635387,
+          0.2643367626928425,
+          0.26775462026976227,
+          0.07464648380531651,
+          -0.07222527625031706,
+          -0.25314111016602264
+        ],
+        "selected_counts": [
+          8,
+          13,
+          17,
+          17,
+          16,
+          12,
+          11,
+          12
+        ],
+        "selected_strides": [
+          44,
+          25,
+          19,
+          19,
+          21,
+          28,
+          30,
+          27
+        ],
+        "minimum_adjacent_overlap": 0.00943639894141033,
+        "overlap_gap": 0.005094437088755344
+      },
+      "structural_coarse": {
+        "status": "complete",
+        "mbar_per_particle": -0.07682043236435245,
+        "bar_per_particle": -0.07857599821311721,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.0914115889077251,
+          0.44068816306903996,
+          0.4440752977422878,
+          0.25096716161884813,
+          0.10409540154941191,
+          -0.07682043236435245
+        ],
+        "selected_counts": [
+          8,
+          13,
+          17,
+          16,
+          12,
+          11,
+          12
+        ],
+        "selected_strides": [
+          44,
+          25,
+          19,
+          21,
+          28,
+          30,
+          27
+        ],
+        "minimum_adjacent_overlap": 9.134666727551405e-08,
+        "overlap_gap": 8.426591890930979e-08
+      },
+      "prefixes": [
+        {
+          "time": 8.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.28929971034671875,
+            "bar_per_particle": -0.29162828647386746,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.0960610994914761,
+              0.2114329296111734,
+              0.2871250080043719,
+              0.23178858020047938,
+              0.03522784179441951,
+              -0.10978980280495311,
+              -0.28929971034671875
+            ],
+            "selected_counts": [
+              20,
+              14,
+              7,
+              8,
+              16,
+              12,
+              9,
+              8
+            ],
+            "selected_strides": [
+              4,
+              6,
+              12,
+              10,
+              5,
+              7,
+              9,
+              10
+            ],
+            "minimum_adjacent_overlap": 0.019495828575277756,
+            "overlap_gap": 0.00436324449769343
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.20332470371522782,
+            "bar_per_particle": -0.20562046050315205,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.09607869018309666,
+              0.3731030786280716,
+              0.31776358599183724,
+              0.12120284846063226,
+              -0.023814796179445624,
+              -0.20332470371522782
+            ],
+            "selected_counts": [
+              20,
+              14,
+              8,
+              16,
+              12,
+              9,
+              8
+            ],
+            "selected_strides": [
+              4,
+              6,
+              10,
+              5,
+              7,
+              9,
+              10
+            ],
+            "minimum_adjacent_overlap": 9.190674072829085e-09,
+            "overlap_gap": 4.545254617127625e-09
+          }
+        },
+        {
+          "time": 16.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.28756229935032357,
+            "bar_per_particle": -0.29029968662284467,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08751980949458787,
+              0.19996536804126255,
+              0.2622274885729802,
+              0.2172284957270871,
+              0.0294296917734916,
+              -0.11117879205996717,
+              -0.28756229935032357
+            ],
+            "selected_counts": [
+              40,
+              27,
+              14,
+              16,
+              32,
+              23,
+              18,
+              16
+            ],
+            "selected_strides": [
+              4,
+              6,
+              12,
+              10,
+              5,
+              7,
+              9,
+              10
+            ],
+            "minimum_adjacent_overlap": 0.031575371150468975,
+            "overlap_gap": 0.006476006500173659
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.18774464236176128,
+            "bar_per_particle": -0.19040998040148333,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08753825370614071,
+              0.3620529531329868,
+              0.3170461513366217,
+              0.12924734881759395,
+              -0.011361135079685657,
+              -0.18774464236176128
+            ],
+            "selected_counts": [
+              40,
+              27,
+              16,
+              32,
+              23,
+              18,
+              16
+            ],
+            "selected_strides": [
+              4,
+              6,
+              10,
+              5,
+              7,
+              9,
+              10
+            ],
+            "minimum_adjacent_overlap": 1.6335270175690917e-07,
+            "overlap_gap": 8.062854239820894e-08
+          }
+        },
+        {
+          "time": 32.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.2899715208927217,
+            "bar_per_particle": -0.2925561505460797,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08792168347470254,
+              0.2035682693102204,
+              0.2700493792764353,
+              0.22742522485096003,
+              0.03461020434826045,
+              -0.10985594050760285,
+              -0.2899715208927217
+            ],
+            "selected_counts": [
+              80,
+              54,
+              27,
+              32,
+              64,
+              46,
+              36,
+              32
+            ],
+            "selected_strides": [
+              4,
+              6,
+              12,
+              10,
+              5,
+              7,
+              9,
+              10
+            ],
+            "minimum_adjacent_overlap": 0.021077912770829363,
+            "overlap_gap": 0.005416004721558343
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.19517114128992952,
+            "bar_per_particle": -0.19767852303026803,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08793481641296122,
+              0.36485580829834396,
+              0.32222560362536234,
+              0.12941058398467262,
+              -0.015055560910052265,
+              -0.19517114128992952
+            ],
+            "selected_counts": [
+              80,
+              54,
+              32,
+              64,
+              46,
+              36,
+              32
+            ],
+            "selected_strides": [
+              4,
+              6,
+              10,
+              5,
+              7,
+              9,
+              10
+            ],
+            "minimum_adjacent_overlap": 9.723553978138194e-08,
+            "overlap_gap": 4.7988133911047726e-08
+          }
+        }
+      ],
+      "energy_half_difference_per_particle": [
+        0.0,
+        0.00406201312133047,
+        -0.012112823244788885,
+        0.000982646708140085,
+        -0.0033327403012843315,
+        -0.017309621320335644,
+        -0.009679680049269557,
+        -0.049605126172134195
+      ],
+      "structure_half_difference": [
+        -0.7160139286270852,
+        0.07802578108535563,
+        -0.043683549167420344,
+        -0.25891621635243656,
+        -0.08435801228970674,
+        -0.09545533314364052,
+        -0.14040767938214282,
+        0.4492002178213198
+      ]
+    },
+    {
+      "replica": 2,
+      "structural_refined": {
+        "status": "complete",
+        "mbar_per_particle": -0.28669969076093044,
+        "bar_per_particle": -0.28902121130414077,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.10019328062523812,
+          0.24740983203708725,
+          0.3110481458122141,
+          0.25207809979775275,
+          0.05099802303729043,
+          -0.10123760091168826,
+          -0.28669969076093044
+        ],
+        "selected_counts": [
+          7,
+          9,
+          23,
+          16,
+          14,
+          23,
+          16,
+          16
+        ],
+        "selected_strides": [
+          53,
+          36,
+          14,
+          20,
+          23,
+          14,
+          20,
+          21
+        ],
+        "minimum_adjacent_overlap": 0.03227385033365706,
+        "overlap_gap": 0.010313679675406973
+      },
+      "structural_coarse": {
+        "status": "complete",
+        "mbar_per_particle": -0.09017884784510626,
+        "bar_per_particle": -0.0924646514487886,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.10021552441358354,
+          0.5075801424653977,
+          0.4485989328170768,
+          0.24751886611506688,
+          0.09528324196616873,
+          -0.09017884784510626
+        ],
+        "selected_counts": [
+          7,
+          9,
+          16,
+          14,
+          23,
+          16,
+          16
+        ],
+        "selected_strides": [
+          53,
+          36,
+          20,
+          23,
+          14,
+          20,
+          21
+        ],
+        "minimum_adjacent_overlap": 1.2506198231719148e-12,
+        "overlap_gap": 1.0768053115839393e-12
+      },
+      "prefixes": [
+        {
+          "time": 8.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.29879433247529374,
+            "bar_per_particle": -0.29736412490563063,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08655355429972766,
+              0.23102199618925817,
+              0.2854591705238166,
+              0.23056078237471633,
+              0.03641301946957225,
+              -0.11459439671200486,
+              -0.29879433247529374
+            ],
+            "selected_counts": [
+              20,
+              16,
+              10,
+              20,
+              16,
+              20,
+              12,
+              12
+            ],
+            "selected_strides": [
+              4,
+              5,
+              8,
+              4,
+              5,
+              4,
+              7,
+              7
+            ],
+            "minimum_adjacent_overlap": 0.035630854735888284,
+            "overlap_gap": 0.008747967529508127
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.19298546145003412,
+            "bar_per_particle": -0.19137713162288103,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.0866007929514798,
+              0.3912760539406173,
+              0.33636964672146813,
+              0.1422218905838687,
+              -0.008785525711164536,
+              -0.19298546145003412
+            ],
+            "selected_counts": [
+              20,
+              16,
+              20,
+              16,
+              20,
+              12,
+              12
+            ],
+            "selected_strides": [
+              4,
+              5,
+              4,
+              5,
+              4,
+              7,
+              7
+            ],
+            "minimum_adjacent_overlap": 3.7068586422749714e-10,
+            "overlap_gap": 2.683280264648147e-10
+          }
+        },
+        {
+          "time": 16.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.2851824799837394,
+            "bar_per_particle": -0.284902572257642,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.09178464850972191,
+              0.2382392272339101,
+              0.3001645977767868,
+              0.25016948122683896,
+              0.052419515667611896,
+              -0.0997619620640558,
+              -0.2851824799837394
+            ],
+            "selected_counts": [
+              40,
+              32,
+              20,
+              40,
+              32,
+              40,
+              23,
+              23
+            ],
+            "selected_strides": [
+              4,
+              5,
+              8,
+              4,
+              5,
+              4,
+              7,
+              7
+            ],
+            "minimum_adjacent_overlap": 0.0429845882271184,
+            "overlap_gap": 0.00999113803969287
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.15397277879160307,
+            "bar_per_particle": -0.15356890961212336,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.09180949469130814,
+              0.431379314574658,
+              0.38137917980303876,
+              0.18362921689983305,
+              0.03144773911807147,
+              -0.15397277879160307
+            ],
+            "selected_counts": [
+              40,
+              32,
+              40,
+              32,
+              40,
+              23,
+              23
+            ],
+            "selected_strides": [
+              4,
+              5,
+              4,
+              5,
+              4,
+              7,
+              7
+            ],
+            "minimum_adjacent_overlap": 2.3085261128102745e-09,
+            "overlap_gap": 1.6722798701351849e-09
+          }
+        },
+        {
+          "time": 32.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.2961058236377121,
+            "bar_per_particle": -0.2962200399078195,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08918681406400925,
+              0.2306291488401103,
+              0.2823523255056416,
+              0.2346978794910433,
+              0.038993787956366696,
+              -0.11156309949648649,
+              -0.2961058236377121
+            ],
+            "selected_counts": [
+              80,
+              64,
+              40,
+              80,
+              64,
+              80,
+              46,
+              46
+            ],
+            "selected_strides": [
+              4,
+              5,
+              8,
+              4,
+              5,
+              4,
+              7,
+              7
+            ],
+            "minimum_adjacent_overlap": 0.03741015701230567,
+            "overlap_gap": 0.009102607405084173
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.1510178527749378,
+            "bar_per_particle": -0.150981028126586,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08920946088821287,
+              0.4274517190509073,
+              0.37978584419002887,
+              0.18408175892585513,
+              0.03352487133844687,
+              -0.1510178527749378
+            ],
+            "selected_counts": [
+              80,
+              64,
+              80,
+              64,
+              80,
+              46,
+              46
+            ],
+            "selected_strides": [
+              4,
+              5,
+              4,
+              5,
+              4,
+              7,
+              7
+            ],
+            "minimum_adjacent_overlap": 1.3308579173159887e-09,
+            "overlap_gap": 9.65727164903285e-10
+          }
+        }
+      ],
+      "energy_half_difference_per_particle": [
+        0.0,
+        -0.009970035964460805,
+        -0.011221606804464615,
+        0.0058231332850987375,
+        0.002337140398132209,
+        -0.00044209225287106246,
+        0.015218369297863132,
+        -0.006941825616457731
+      ],
+      "structure_half_difference": [
+        0.38440485690927484,
+        0.2696098906849358,
+        -0.09280769123277766,
+        -0.22469674937964101,
+        -0.19849661388598683,
+        0.07573626141013123,
+        0.0222904374924765,
+        0.5581992496202864
+      ]
+    },
+    {
+      "replica": 3,
+      "structural_refined": {
+        "status": "complete",
+        "mbar_per_particle": -0.3426432494547992,
+        "bar_per_particle": -0.34415313289753563,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.08402216924142379,
+          0.18748140258972915,
+          0.22940901439893585,
+          0.18278455458578108,
+          -0.01221246658427574,
+          -0.15930823028324603,
+          -0.3426432494547992
+        ],
+        "selected_counts": [
+          18,
+          13,
+          16,
+          22,
+          25,
+          27,
+          15,
+          16
+        ],
+        "selected_strides": [
+          18,
+          26,
+          20,
+          15,
+          13,
+          12,
+          22,
+          20
+        ],
+        "minimum_adjacent_overlap": 0.04132072643996375,
+        "overlap_gap": 0.014692611961752422
+      },
+      "structural_coarse": {
+        "status": "complete",
+        "mbar_per_particle": -0.25894255521904336,
+        "bar_per_particle": -0.26034541483831847,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.08406001783422544,
+          0.3131546986491188,
+          0.26648523217284653,
+          0.07148822806499701,
+          -0.07560753614045099,
+          -0.25894255521904336
+        ],
+        "selected_counts": [
+          18,
+          13,
+          22,
+          25,
+          27,
+          15,
+          16
+        ],
+        "selected_strides": [
+          18,
+          26,
+          15,
+          13,
+          12,
+          22,
+          20
+        ],
+        "minimum_adjacent_overlap": 1.6647853075353685e-07,
+        "overlap_gap": 1.1450317793926246e-07
+      },
+      "prefixes": [
+        {
+          "time": 8.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.27686589217260144,
+            "bar_per_particle": -0.27707963506957745,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.09165599859767878,
+              0.188366968323133,
+              0.25138590125739557,
+              0.23264852824943533,
+              0.06010018781222825,
+              -0.08790186738094483,
+              -0.27686589217260144
+            ],
+            "selected_counts": [
+              14,
+              20,
+              16,
+              16,
+              20,
+              16,
+              9,
+              5
+            ],
+            "selected_strides": [
+              6,
+              4,
+              5,
+              5,
+              4,
+              5,
+              9,
+              16
+            ],
+            "minimum_adjacent_overlap": 0.009605806122672493,
+            "overlap_gap": 0.005202602155077285
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.12294923326042644,
+            "bar_per_particle": -0.1228849175004316,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.0916634971522534,
+              0.4053222723621275,
+              0.38656518487991476,
+              0.21401684674930166,
+              0.06601479152352818,
+              -0.12294923326042644
+            ],
+            "selected_counts": [
+              14,
+              20,
+              16,
+              20,
+              16,
+              9,
+              5
+            ],
+            "selected_strides": [
+              6,
+              4,
+              5,
+              4,
+              5,
+              9,
+              16
+            ],
+            "minimum_adjacent_overlap": 1.4137415292555496e-05,
+            "overlap_gap": 1.1216971479321991e-05
+          }
+        },
+        {
+          "time": 16.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.3003108685474137,
+            "bar_per_particle": -0.30130792755900476,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.09241273559412375,
+              0.20072586237328519,
+              0.25755448557849736,
+              0.2076157478582313,
+              0.02907267073276568,
+              -0.11491808336167522,
+              -0.3003108685474137
+            ],
+            "selected_counts": [
+              27,
+              40,
+              32,
+              32,
+              40,
+              32,
+              18,
+              10
+            ],
+            "selected_strides": [
+              6,
+              4,
+              5,
+              5,
+              4,
+              5,
+              9,
+              16
+            ],
+            "minimum_adjacent_overlap": 0.051675985125070434,
+            "overlap_gap": 0.014165075228930402
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.1523648027963693,
+            "bar_per_particle": -0.15328294614616234,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.09242085451115667,
+              0.4055163348489181,
+              0.3555618028022037,
+              0.1770187366919592,
+              0.03302798233538479,
+              -0.1523648027963693
+            ],
+            "selected_counts": [
+              27,
+              40,
+              32,
+              40,
+              32,
+              18,
+              10
+            ],
+            "selected_strides": [
+              6,
+              4,
+              5,
+              4,
+              5,
+              9,
+              16
+            ],
+            "minimum_adjacent_overlap": 7.362119058444122e-06,
+            "overlap_gap": 5.902549017111625e-06
+          }
+        },
+        {
+          "time": 32.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.3063835447897352,
+            "bar_per_particle": -0.307303995374476,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08867081457239699,
+              0.20596728443227771,
+              0.2548077551958701,
+              0.19744715291873563,
+              0.018732133778601626,
+              -0.12424454857083668,
+              -0.3063835447897352
+            ],
+            "selected_counts": [
+              54,
+              80,
+              64,
+              64,
+              80,
+              64,
+              36,
+              20
+            ],
+            "selected_strides": [
+              6,
+              4,
+              5,
+              5,
+              4,
+              5,
+              9,
+              16
+            ],
+            "minimum_adjacent_overlap": 0.048319400462431106,
+            "overlap_gap": 0.014420773647418672
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.15942272216218067,
+            "bar_per_particle": -0.16027404863922073,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08868004200290612,
+              0.40179185729270517,
+              0.34440795034072963,
+              0.16569295690008318,
+              0.022716273932317708,
+              -0.15942272216218067
+            ],
+            "selected_counts": [
+              54,
+              80,
+              64,
+              80,
+              64,
+              36,
+              20
+            ],
+            "selected_strides": [
+              6,
+              4,
+              5,
+              4,
+              5,
+              9,
+              16
+            ],
+            "minimum_adjacent_overlap": 3.6786676787498866e-06,
+            "overlap_gap": 2.9515133601609733e-06
+          }
+        }
+      ],
+      "energy_half_difference_per_particle": [
+        0.0,
+        -0.0032092915837403646,
+        0.0012575062622745062,
+        -0.009420868282162577,
+        0.0009462166021469987,
+        0.0005397182848013715,
+        0.01729594841430815,
+        -0.009292117724339466
+      ],
+      "structure_half_difference": [
+        0.13344332654486757,
+        0.4191407293318783,
+        -0.14762293747286592,
+        0.1093436298305881,
+        0.1856508869244028,
+        -0.05047762091529062,
+        -0.43617245775927493,
+        0.1763603831137761
+      ]
+    },
+    {
+      "replica": 4,
+      "structural_refined": {
+        "status": "complete",
+        "mbar_per_particle": -0.293227245457077,
+        "bar_per_particle": -0.293229692592442,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.0954931877842087,
+          0.21817943894066175,
+          0.27748182509507063,
+          0.23558006842199253,
+          0.042502513163812684,
+          -0.10684312896240795,
+          -0.293227245457077
+        ],
+        "selected_counts": [
+          12,
+          18,
+          16,
+          27,
+          16,
+          7,
+          13,
+          14
+        ],
+        "selected_strides": [
+          28,
+          18,
+          20,
+          12,
+          21,
+          48,
+          25,
+          24
+        ],
+        "minimum_adjacent_overlap": 0.022679638999488452,
+        "overlap_gap": 0.010469167841385074
+      },
+      "structural_coarse": {
+        "status": "complete",
+        "mbar_per_particle": -0.16914117535371925,
+        "bar_per_particle": -0.16912719303169885,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.0955013591339436,
+          0.4015761746325628,
+          0.35966613530425984,
+          0.16658858341878774,
+          0.017242941130816827,
+          -0.16914117535371925
+        ],
+        "selected_counts": [
+          12,
+          18,
+          27,
+          16,
+          7,
+          13,
+          14
+        ],
+        "selected_strides": [
+          28,
+          18,
+          12,
+          21,
+          48,
+          25,
+          24
+        ],
+        "minimum_adjacent_overlap": 2.2575349643204625e-10,
+        "overlap_gap": 2.2641011288015989e-10
+      },
+      "prefixes": [
+        {
+          "time": 8.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.2920705677660673,
+            "bar_per_particle": -0.28891501389525903,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.0866888092504097,
+              0.22818857740631593,
+              0.27616183836677943,
+              0.2372807719804934,
+              0.044761255847205195,
+              -0.10491364109589786,
+              -0.2920705677660673
+            ],
+            "selected_counts": [
+              16,
+              16,
+              12,
+              10,
+              16,
+              20,
+              14,
+              8
+            ],
+            "selected_strides": [
+              5,
+              5,
+              7,
+              8,
+              5,
+              4,
+              6,
+              10
+            ],
+            "minimum_adjacent_overlap": 0.019993554316833757,
+            "overlap_gap": 0.005707078953905875
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.11743315680266066,
+            "bar_per_particle": -0.11714423797644453,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08673027078080081,
+              0.4508532491702616,
+              0.41191817218245624,
+              0.21939866701212843,
+              0.06972376981630211,
+              -0.11743315680266066
+            ],
+            "selected_counts": [
+              16,
+              16,
+              10,
+              16,
+              20,
+              14,
+              8
+            ],
+            "selected_strides": [
+              5,
+              5,
+              8,
+              5,
+              4,
+              6,
+              10
+            ],
+            "minimum_adjacent_overlap": 1.0244949234241958e-11,
+            "overlap_gap": 5.930034241430349e-12
+          }
+        },
+        {
+          "time": 16.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.29304750276480224,
+            "bar_per_particle": -0.2933412223230823,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.0880095259680238,
+              0.20492610847378967,
+              0.2641462072648147,
+              0.23814000040749797,
+              0.04524078325365074,
+              -0.1053561445035072,
+              -0.29304750276480224
+            ],
+            "selected_counts": [
+              32,
+              32,
+              23,
+              20,
+              32,
+              40,
+              27,
+              16
+            ],
+            "selected_strides": [
+              5,
+              5,
+              7,
+              8,
+              5,
+              4,
+              6,
+              10
+            ],
+            "minimum_adjacent_overlap": 0.020481460142745447,
+            "overlap_gap": 0.0058960322706905766
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.25471792657459436,
+            "bar_per_particle": -0.25511521951637667,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08800887883023288,
+              0.3024982328080951,
+              0.2764695749302357,
+              0.0835703594706836,
+              -0.06702656832014342,
+              -0.25471792657459436
+            ],
+            "selected_counts": [
+              32,
+              32,
+              20,
+              32,
+              40,
+              27,
+              16
+            ],
+            "selected_strides": [
+              5,
+              5,
+              8,
+              5,
+              4,
+              6,
+              10
+            ],
+            "minimum_adjacent_overlap": 1.5739615515567895e-06,
+            "overlap_gap": 8.943450127141261e-07
+          }
+        },
+        {
+          "time": 32.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.31779465881838187,
+            "bar_per_particle": -0.3175298147008459,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.09203896242171777,
+              0.21823323561382055,
+              0.26677422597562156,
+              0.2135671074725466,
+              0.019116365133480844,
+              -0.13062685371048968,
+              -0.31779465881838187
+            ],
+            "selected_counts": [
+              64,
+              64,
+              46,
+              40,
+              64,
+              80,
+              54,
+              32
+            ],
+            "selected_strides": [
+              5,
+              5,
+              7,
+              8,
+              5,
+              4,
+              6,
+              10
+            ],
+            "minimum_adjacent_overlap": 0.04249883901772585,
+            "overlap_gap": 0.00961216234172757
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.2738816451527093,
+            "bar_per_particle": -0.2737118216260558,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.0920441609123354,
+              0.31071874683985734,
+              0.25748010641959557,
+              0.0630293790929408,
+              -0.08671384011626602,
+              -0.2738816451527093
+            ],
+            "selected_counts": [
+              64,
+              64,
+              40,
+              64,
+              80,
+              54,
+              32
+            ],
+            "selected_strides": [
+              5,
+              5,
+              8,
+              5,
+              4,
+              6,
+              10
+            ],
+            "minimum_adjacent_overlap": 1.0654079322800176e-06,
+            "overlap_gap": 6.050634538956601e-07
+          }
+        }
+      ],
+      "energy_half_difference_per_particle": [
+        0.0,
+        0.003839106438867715,
+        0.00492920989539726,
+        -0.004185298522992667,
+        -0.0034352121837945004,
+        -0.008462955418033324,
+        0.005355118539294823,
+        -0.01809676800763582
+      ],
+      "structure_half_difference": [
+        -0.0666839437721809,
+        0.3807877984696343,
+        -0.2685126899687843,
+        -0.050298033716006385,
+        -0.1396012706902079,
+        0.4131314493599181,
+        0.1363497996634102,
+        0.5081731572882964
+      ]
+    },
+    {
+      "replica": 5,
+      "structural_refined": {
+        "status": "complete",
+        "mbar_per_particle": -0.3461722149333509,
+        "bar_per_particle": -0.34507821553961054,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.08873345585362903,
+          0.19961927198689822,
+          0.24910270762671094,
+          0.17655548238494437,
+          -0.016905303666006146,
+          -0.16599349880470862,
+          -0.3461722149333509
+        ],
+        "selected_counts": [
+          12,
+          12,
+          18,
+          10,
+          20,
+          18,
+          12,
+          5
+        ],
+        "selected_strides": [
+          27,
+          29,
+          18,
+          35,
+          16,
+          18,
+          28,
+          68
+        ],
+        "minimum_adjacent_overlap": 0.06202334812384509,
+        "overlap_gap": 0.014573510437698611
+      },
+      "structural_coarse": {
+        "status": "complete",
+        "mbar_per_particle": -0.26292540552373456,
+        "bar_per_particle": -0.2617659598029012,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.08875060078739601,
+          0.33237994528022197,
+          0.2598022532502478,
+          0.06634150656559507,
+          -0.08274668957650354,
+          -0.26292540552373456
+        ],
+        "selected_counts": [
+          12,
+          12,
+          10,
+          20,
+          18,
+          12,
+          5
+        ],
+        "selected_strides": [
+          27,
+          29,
+          35,
+          16,
+          18,
+          28,
+          68
+        ],
+        "minimum_adjacent_overlap": 1.5252320713097425e-07,
+        "overlap_gap": 9.528612221476607e-08
+      },
+      "prefixes": [
+        {
+          "time": 8.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.257474651238281,
+            "bar_per_particle": -0.2571769921580635,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.0895658782280467,
+              0.22175272816474065,
+              0.28308160718002917,
+              0.2595003787828333,
+              0.06888534156149992,
+              -0.07862699861377295,
+              -0.257474651238281
+            ],
+            "selected_counts": [
+              14,
+              16,
+              20,
+              20,
+              12,
+              14,
+              5,
+              9
+            ],
+            "selected_strides": [
+              6,
+              5,
+              4,
+              4,
+              7,
+              6,
+              16,
+              9
+            ],
+            "minimum_adjacent_overlap": 0.006490873510305755,
+            "overlap_gap": 0.0035382473288374516
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.10542530029890845,
+            "bar_per_particle": -0.10507183588463079,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08961512439957221,
+              0.4351531858007738,
+              0.4115497257503989,
+              0.22093469256036632,
+              0.07342235230609642,
+              -0.10542530029890845
+            ],
+            "selected_counts": [
+              14,
+              16,
+              20,
+              12,
+              14,
+              5,
+              9
+            ],
+            "selected_strides": [
+              6,
+              5,
+              4,
+              7,
+              6,
+              16,
+              9
+            ],
+            "minimum_adjacent_overlap": 1.9152209762918262e-10,
+            "overlap_gap": 1.716674580265476e-10
+          }
+        },
+        {
+          "time": 16.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.3076644878504684,
+            "bar_per_particle": -0.30634843792380195,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08662344801831286,
+              0.20953694814056054,
+              0.27552389373379044,
+              0.2121318883602272,
+              0.018184971461337306,
+              -0.127928984598654,
+              -0.3076644878504684
+            ],
+            "selected_counts": [
+              27,
+              32,
+              40,
+              40,
+              23,
+              27,
+              10,
+              18
+            ],
+            "selected_strides": [
+              6,
+              5,
+              4,
+              4,
+              7,
+              6,
+              16,
+              9
+            ],
+            "minimum_adjacent_overlap": 0.04497909119197485,
+            "overlap_gap": 0.014883001678619001
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.1891777940211702,
+            "bar_per_particle": -0.18798673390650597,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08665715449451915,
+              0.3940157759100061,
+              0.330618571306128,
+              0.1366716655237959,
+              -0.009442290830717395,
+              -0.1891777940211702
+            ],
+            "selected_counts": [
+              27,
+              32,
+              40,
+              23,
+              27,
+              10,
+              18
+            ],
+            "selected_strides": [
+              6,
+              5,
+              4,
+              7,
+              6,
+              16,
+              9
+            ],
+            "minimum_adjacent_overlap": 3.5810237659242075e-09,
+            "overlap_gap": 3.2530667049002204e-09
+          }
+        },
+        {
+          "time": 32.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.32631973582609775,
+            "bar_per_particle": -0.32629985501656206,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08544632951440777,
+              0.20810411382717997,
+              0.263475657757863,
+              0.20129279451174759,
+              0.005084873256856331,
+              -0.1430679358165729,
+              -0.32631973582609775
+            ],
+            "selected_counts": [
+              54,
+              64,
+              80,
+              80,
+              46,
+              54,
+              20,
+              36
+            ],
+            "selected_strides": [
+              6,
+              5,
+              4,
+              4,
+              7,
+              6,
+              16,
+              9
+            ],
+            "minimum_adjacent_overlap": 0.0450003144329314,
+            "overlap_gap": 0.015144685566766625
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.2628243033748657,
+            "bar_per_particle": -0.2628155413247999,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08546851824430887,
+              0.3269831343590307,
+              0.2647882048023504,
+              0.06858030616616298,
+              -0.07957250348992087,
+              -0.2628243033748657
+            ],
+            "selected_counts": [
+              54,
+              64,
+              80,
+              46,
+              54,
+              20,
+              36
+            ],
+            "selected_strides": [
+              6,
+              5,
+              4,
+              7,
+              6,
+              16,
+              9
+            ],
+            "minimum_adjacent_overlap": 2.7506601577795644e-07,
+            "overlap_gap": 2.493603035169656e-07
+          }
+        }
+      ],
+      "energy_half_difference_per_particle": [
+        0.0,
+        -0.001419211338759753,
+        0.000710299492127392,
+        -0.008697435001965126,
+        -0.0016052577746212826,
+        0.013506184897656759,
+        -0.021157881742742468,
+        -0.012472365001441554
+      ],
+      "structure_half_difference": [
+        0.21241827161815874,
+        -0.21337364701712913,
+        -0.32376167147812474,
+        -0.24833302350802866,
+        0.28209472262187907,
+        -0.15666916655969365,
+        0.18538898361889555,
+        0.7522334067989237
+      ]
+    },
+    {
+      "replica": 6,
+      "structural_refined": {
+        "status": "complete",
+        "mbar_per_particle": -0.294826507779302,
+        "bar_per_particle": -0.294576244185366,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.08173699190360288,
+          0.21619297501477874,
+          0.27752611695662177,
+          0.21838943426925606,
+          0.031052589601406527,
+          -0.11339505756034039,
+          -0.294826507779302
+        ],
+        "selected_counts": [
+          13,
+          8,
+          16,
+          16,
+          14,
+          19,
+          12,
+          9
+        ],
+        "selected_strides": [
+          25,
+          45,
+          20,
+          21,
+          24,
+          17,
+          27,
+          38
+        ],
+        "minimum_adjacent_overlap": 0.046579292393121356,
+        "overlap_gap": 0.013065769185470866
+      },
+      "structural_coarse": {
+        "status": "complete",
+        "mbar_per_particle": -0.15841471030569196,
+        "bar_per_particle": -0.15809295644897292,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.08183972582423493,
+          0.4139457077962412,
+          0.35480122132071873,
+          0.16746438726538646,
+          0.023016739871243825,
+          -0.15841471030569196
+        ],
+        "selected_counts": [
+          13,
+          8,
+          16,
+          14,
+          19,
+          12,
+          9
+        ],
+        "selected_strides": [
+          25,
+          45,
+          21,
+          24,
+          17,
+          27,
+          38
+        ],
+        "minimum_adjacent_overlap": 1.0006541063221861e-10,
+        "overlap_gap": 6.806932795200282e-11
+      },
+      "prefixes": [
+        {
+          "time": 8.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.3248611656201942,
+            "bar_per_particle": -0.322100270192344,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08380291199494538,
+              0.2076462444981075,
+              0.2672334361484628,
+              0.19761291192935385,
+              0.014717113817692298,
+              -0.13639764423972686,
+              -0.3248611656201942
+            ],
+            "selected_counts": [
+              20,
+              16,
+              10,
+              14,
+              12,
+              16,
+              10,
+              4
+            ],
+            "selected_strides": [
+              4,
+              5,
+              8,
+              6,
+              7,
+              5,
+              8,
+              26
+            ],
+            "minimum_adjacent_overlap": 0.060763707678419134,
+            "overlap_gap": 0.012262100221184236
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.21250256275391577,
+            "bar_per_particle": -0.20971221615269456,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08382893297218376,
+              0.37959700115831435,
+              0.3099714996065747,
+              0.1270757167984079,
+              -0.024039041404589827,
+              -0.21250256275391577
+            ],
+            "selected_counts": [
+              20,
+              16,
+              14,
+              12,
+              16,
+              10,
+              4
+            ],
+            "selected_strides": [
+              4,
+              5,
+              6,
+              7,
+              5,
+              8,
+              26
+            ],
+            "minimum_adjacent_overlap": 4.223432883696041e-09,
+            "overlap_gap": 2.903479900950856e-09
+          }
+        },
+        {
+          "time": 16.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.30624162709040664,
+            "bar_per_particle": -0.3059866096617857,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08464190889939634,
+              0.21496063773120216,
+              0.27898213876178973,
+              0.21290572389131046,
+              0.02504078018501615,
+              -0.12221605035646578,
+              -0.30624162709040664
+            ],
+            "selected_counts": [
+              40,
+              32,
+              20,
+              27,
+              23,
+              32,
+              20,
+              7
+            ],
+            "selected_strides": [
+              4,
+              5,
+              8,
+              6,
+              7,
+              5,
+              8,
+              26
+            ],
+            "minimum_adjacent_overlap": 0.03428605445607655,
+            "overlap_gap": 0.009123234276848913
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.17852759002334456,
+            "bar_per_particle": -0.17822457997595156,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08465961652404637,
+              0.40669989624957936,
+              0.3406197535943768,
+              0.1527548173464678,
+              0.005497986686333965,
+              -0.17852759002334456
+            ],
+            "selected_counts": [
+              40,
+              32,
+              27,
+              23,
+              32,
+              20,
+              7
+            ],
+            "selected_strides": [
+              4,
+              5,
+              6,
+              7,
+              5,
+              8,
+              26
+            ],
+            "minimum_adjacent_overlap": 1.3784067360192629e-08,
+            "overlap_gap": 9.390494826178042e-09
+          }
+        },
+        {
+          "time": 32.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.30313758902438054,
+            "bar_per_particle": -0.3024926326237931,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08799817112910198,
+              0.21249721697825108,
+              0.27525348275477984,
+              0.2169618286467292,
+              0.02412134861794715,
+              -0.12118737502429212,
+              -0.30313758902438054
+            ],
+            "selected_counts": [
+              80,
+              64,
+              40,
+              54,
+              46,
+              64,
+              40,
+              13
+            ],
+            "selected_strides": [
+              4,
+              5,
+              8,
+              6,
+              7,
+              5,
+              8,
+              26
+            ],
+            "minimum_adjacent_overlap": 0.023026503845227926,
+            "overlap_gap": 0.008062162651994553
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.18997002108567193,
+            "bar_per_particle": -0.18925125837830686,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08801218549509013,
+              0.3884261991418704,
+              0.33012939138535136,
+              0.1372889166645751,
+              -0.00801980711022483,
+              -0.18997002108567193
+            ],
+            "selected_counts": [
+              80,
+              64,
+              54,
+              46,
+              64,
+              40,
+              13
+            ],
+            "selected_strides": [
+              4,
+              5,
+              6,
+              7,
+              5,
+              8,
+              26
+            ],
+            "minimum_adjacent_overlap": 6.228436899085433e-08,
+            "overlap_gap": 4.237617967639551e-08
+          }
+        }
+      ],
+      "energy_half_difference_per_particle": [
+        0.0,
+        -0.005317735027888917,
+        -0.0118080197936625,
+        0.0006332288786595405,
+        -0.001239449967061379,
+        0.013579804799726314,
+        0.01890012522207085,
+        0.035731603641181886
+      ],
+      "structure_half_difference": [
+        0.5580841790049507,
+        -0.5146048702192891,
+        0.15700256569057192,
+        -0.18371587057879657,
+        0.22817115668544052,
+        0.25617948279859515,
+        -0.08634324640917135,
+        -0.12255169624451145
+      ]
+    },
+    {
+      "replica": 7,
+      "structural_refined": {
+        "status": "complete",
+        "mbar_per_particle": -0.3182357422690474,
+        "bar_per_particle": -0.3174704521671401,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.09297697539198077,
+          0.19765662193006048,
+          0.23628207400056722,
+          0.20529772947599556,
+          0.00823539188808696,
+          -0.13883069130643055,
+          -0.3182357422690474
+        ],
+        "selected_counts": [
+          20,
+          15,
+          16,
+          10,
+          7,
+          13,
+          10,
+          10
+        ],
+        "selected_strides": [
+          16,
+          22,
+          21,
+          34,
+          47,
+          25,
+          33,
+          32
+        ],
+        "minimum_adjacent_overlap": 0.0032168150101454106,
+        "overlap_gap": 0.0010806212897468415
+      },
+      "structural_coarse": {
+        "status": "complete",
+        "mbar_per_particle": -0.21496250741385997,
+        "bar_per_particle": -0.21401517527394903,
+        "mbar_profile_per_particle": [
+          0.0,
+          0.09298573510228778,
+          0.3397325213376409,
+          0.3085709180337001,
+          0.11150862762356589,
+          -0.03555745662545876,
+          -0.21496250741385997
+        ],
+        "selected_counts": [
+          20,
+          15,
+          10,
+          7,
+          13,
+          10,
+          10
+        ],
+        "selected_strides": [
+          16,
+          22,
+          34,
+          47,
+          25,
+          33,
+          32
+        ],
+        "minimum_adjacent_overlap": 5.850945465649421e-09,
+        "overlap_gap": 3.4236345980431793e-09
+      },
+      "prefixes": [
+        {
+          "time": 8.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.29069440304380895,
+            "bar_per_particle": -0.29446244533724436,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08309089738335639,
+              0.1947488249448551,
+              0.2788597259393094,
+              0.24902362511321513,
+              0.04647953097062564,
+              -0.10582406251768,
+              -0.29069440304380895
+            ],
+            "selected_counts": [
+              14,
+              16,
+              5,
+              14,
+              14,
+              14,
+              14,
+              4
+            ],
+            "selected_strides": [
+              6,
+              5,
+              18,
+              6,
+              6,
+              6,
+              6,
+              20
+            ],
+            "minimum_adjacent_overlap": 0.014456113750244337,
+            "overlap_gap": 0.00394805324216374
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.24088165036766293,
+            "bar_per_particle": -0.24450949663962643,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08309879615394514,
+              0.3286735436592266,
+              0.298836377692368,
+              0.09629228364948676,
+              -0.05601130984199596,
+              -0.24088165036766293
+            ],
+            "selected_counts": [
+              14,
+              16,
+              14,
+              14,
+              14,
+              14,
+              4
+            ],
+            "selected_strides": [
+              6,
+              5,
+              6,
+              6,
+              6,
+              6,
+              20
+            ],
+            "minimum_adjacent_overlap": 1.680167478764235e-07,
+            "overlap_gap": 1.258988516772419e-07
+          }
+        },
+        {
+          "time": 16.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.3240341849908402,
+            "bar_per_particle": -0.3264713342584083,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08467033188450825,
+              0.20397740913121154,
+              0.2672161480211548,
+              0.20582160406791303,
+              0.005591733949292943,
+              -0.14264348303304547,
+              -0.3240341849908402
+            ],
+            "selected_counts": [
+              27,
+              32,
+              9,
+              27,
+              27,
+              27,
+              27,
+              8
+            ],
+            "selected_strides": [
+              6,
+              5,
+              18,
+              6,
+              6,
+              6,
+              6,
+              20
+            ],
+            "minimum_adjacent_overlap": 0.04175498645777974,
+            "overlap_gap": 0.00754926622705776
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.26297021227314327,
+            "bar_per_particle": -0.26531727889078605,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08465045531253876,
+              0.32828296859282424,
+              0.2668855745447812,
+              0.0666557067443132,
+              -0.08157951032735417,
+              -0.26297021227314327
+            ],
+            "selected_counts": [
+              27,
+              32,
+              27,
+              27,
+              27,
+              27,
+              8
+            ],
+            "selected_strides": [
+              6,
+              5,
+              6,
+              6,
+              6,
+              6,
+              20
+            ],
+            "minimum_adjacent_overlap": 1.4897727830589994e-07,
+            "overlap_gap": 1.11872889840825e-07
+          }
+        },
+        {
+          "time": 32.0,
+          "refined": {
+            "status": "complete",
+            "mbar_per_particle": -0.30468289237724594,
+            "bar_per_particle": -0.3064561951972047,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08952116278108455,
+              0.2178918666861676,
+              0.2836893087235058,
+              0.2241307501101146,
+              0.025372962080222546,
+              -0.12251219049282061,
+              -0.30468289237724594
+            ],
+            "selected_counts": [
+              54,
+              64,
+              18,
+              54,
+              54,
+              54,
+              54,
+              16
+            ],
+            "selected_strides": [
+              6,
+              5,
+              18,
+              6,
+              6,
+              6,
+              6,
+              20
+            ],
+            "minimum_adjacent_overlap": 0.034147212093776,
+            "overlap_gap": 0.006126224087283472
+          },
+          "coarse": {
+            "status": "complete",
+            "mbar_per_particle": -0.24902993349821864,
+            "bar_per_particle": -0.25071199215201656,
+            "mbar_profile_per_particle": [
+              0.0,
+              0.08951658507735757,
+              0.33934458647596116,
+              0.2797837072291252,
+              0.08102592101859324,
+              -0.0668592316226261,
+              -0.24902993349821864
+            ],
+            "selected_counts": [
+              54,
+              64,
+              54,
+              54,
+              54,
+              54,
+              16
+            ],
+            "selected_strides": [
+              6,
+              5,
+              6,
+              6,
+              6,
+              6,
+              20
+            ],
+            "minimum_adjacent_overlap": 1.1662375240629365e-07,
+            "overlap_gap": 8.750845725824519e-08
+          }
+        }
+      ],
+      "energy_half_difference_per_particle": [
+        0.0,
+        -0.00032512734970575885,
+        -0.009461682915833318,
+        0.0019732850112012396,
+        -0.0020588614386837234,
+        0.017014206121355513,
+        -0.0141875551934042,
+        -0.02138727010723429
+      ],
+      "structure_half_difference": [
+        0.08814976507059646,
+        0.2739250853625742,
+        -0.05477547619907441,
+        0.20461844881443458,
+        0.15620587036734002,
+        -0.09918870506868926,
+        0.23601122243923744,
+        0.3683758965883591
+      ]
+    }
+  ],
+  "summary": {
+    "structural_refined": {
+      "complete": 8,
+      "expected": 8,
+      "interval": {
+        "mean": -0.3066499131418706,
+        "lower": -0.3325291113219363,
+        "upper": -0.28077071496180495,
+        "replicas": [
+          -0.3182535443144353,
+          -0.25314111016602264,
+          -0.28669969076093044,
+          -0.3426432494547992,
+          -0.293227245457077,
+          -0.3461722149333509,
+          -0.294826507779302,
+          -0.3182357422690474
+        ]
+      }
+    },
+    "structural_coarse": {
+      "complete": 8,
+      "expected": 8,
+      "interval": {
+        "mean": -0.16900693292513186,
+        "lower": -0.22911239127770147,
+        "upper": -0.10890147457256225,
+        "replicas": [
+          -0.120669829375547,
+          -0.07682043236435245,
+          -0.09017884784510626,
+          -0.25894255521904336,
+          -0.16914117535371925,
+          -0.26292540552373456,
+          -0.15841471030569196,
+          -0.21496250741385997
+        ]
+      }
+    },
+    "structural_cost": {
+      "status": "complete",
+      "coarse_evaluator_calls": 155687,
+      "refined_evaluator_calls": 180488,
+      "ratio": 0.21491651443654372,
+      "paired_bootstrap_interval": [
+        0.1029630414099252,
+        0.3503821761774394
+      ],
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261201,
+      "degenerate_draws_excluded": 0
+    },
+    "prefixes": [
+      {
+        "time": 8.0,
+        "refined": {
+          "complete": 8,
+          "expected": 8,
+          "interval": {
+            "mean": -0.29558676346527557,
+            "lower": -0.31623676492875996,
+            "upper": -0.2749367620017912,
+            "replicas": [
+              -0.3346333850592393,
+              -0.28929971034671875,
+              -0.29879433247529374,
+              -0.27686589217260144,
+              -0.2920705677660673,
+              -0.257474651238281,
+              -0.3248611656201942,
+              -0.29069440304380895
+            ]
+          }
+        },
+        "coarse": {
+          "complete": 8,
+          "expected": 8,
+          "interval": {
+            "mean": -0.18228114088988875,
+            "lower": -0.23225482507560813,
+            "upper": -0.13230745670416938,
+            "replicas": [
+              -0.26274705847027385,
+              -0.20332470371522782,
+              -0.19298546145003412,
+              -0.12294923326042644,
+              -0.11743315680266066,
+              -0.10542530029890845,
+              -0.21250256275391577,
+              -0.24088165036766293
+            ]
+          }
+        }
+      },
+      {
+        "time": 16.0,
+        "refined": {
+          "complete": 8,
+          "expected": 8,
+          "interval": {
+            "mean": -0.3030091474421882,
+            "lower": -0.3149448285720954,
+            "upper": -0.29107346631228104,
+            "replicas": [
+              -0.32002972895951143,
+              -0.28756229935032357,
+              -0.2851824799837394,
+              -0.3003108685474137,
+              -0.29304750276480224,
+              -0.3076644878504684,
+              -0.30624162709040664,
+              -0.3240341849908402
+            ]
+          }
+        },
+        "coarse": {
+          "complete": 8,
+          "expected": 8,
+          "interval": {
+            "mean": -0.2032777304288922,
+            "lower": -0.24089806673436348,
+            "upper": -0.1656573941234209,
+            "replicas": [
+              -0.2467460965891516,
+              -0.18774464236176128,
+              -0.15397277879160307,
+              -0.1523648027963693,
+              -0.25471792657459436,
+              -0.1891777940211702,
+              -0.17852759002334456,
+              -0.26297021227314327
+            ]
+          }
+        }
+      },
+      {
+        "time": 32.0,
+        "refined": {
+          "complete": 8,
+          "expected": 8,
+          "interval": {
+            "mean": -0.30673747440555676,
+            "lower": -0.31634685894974984,
+            "upper": -0.2971280898613637,
+            "replicas": [
+              -0.3095040298781792,
+              -0.2899715208927217,
+              -0.2961058236377121,
+              -0.3063835447897352,
+              -0.31779465881838187,
+              -0.32631973582609775,
+              -0.30313758902438054,
+              -0.30468289237724594
+            ]
+          }
+        },
+        "coarse": {
+          "complete": 8,
+          "expected": 8,
+          "interval": {
+            "mean": -0.21716878883760263,
+            "lower": -0.2580771466539266,
+            "upper": -0.1762604310212786,
+            "replicas": [
+              -0.2560326913623075,
+              -0.19517114128992952,
+              -0.1510178527749378,
+              -0.15942272216218067,
+              -0.2738816451527093,
+              -0.2628243033748657,
+              -0.18997002108567193,
+              -0.24902993349821864
+            ]
+          }
+        }
+      }
+    ],
+    "energy_half_difference_per_particle": [
+      {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "replicas": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mean": -0.0007224468256425837,
+        "lower": -0.005303761657714581,
+        "upper": 0.003858868006429414,
+        "replicas": [
+          0.006560707099216745,
+          0.00406201312133047,
+          -0.009970035964460805,
+          -0.0032092915837403646,
+          0.003839106438867715,
+          -0.001419211338759753,
+          -0.005317735027888917,
+          -0.00032512734970575885
+        ]
+      },
+      {
+        "mean": -0.004126510666784849,
+        "lower": -0.010554320079611778,
+        "upper": 0.00230129874604208,
+        "replicas": [
+          0.004695031774671371,
+          -0.012112823244788885,
+          -0.011221606804464615,
+          0.0012575062622745062,
+          0.00492920989539726,
+          0.000710299492127392,
+          -0.0118080197936625,
+          -0.009461682915833318
+        ]
+      },
+      {
+        "mean": -0.0010340675944273707,
+        "lower": -0.005866309958716835,
+        "upper": 0.003798174769862094,
+        "replicas": [
+          0.004618767168601802,
+          0.000982646708140085,
+          0.0058231332850987375,
+          -0.009420868282162577,
+          -0.004185298522992667,
+          -0.008697435001965126,
+          0.0006332288786595405,
+          0.0019732850112012396
+        ]
+      },
+      {
+        "mean": 0.00020658583616465706,
+        "lower": -0.0035066845726267003,
+        "upper": 0.003919856244956015,
+        "replicas": [
+          0.010040851354483266,
+          -0.0033327403012843315,
+          0.002337140398132209,
+          0.0009462166021469987,
+          -0.0034352121837945004,
+          -0.0016052577746212826,
+          -0.001239449967061379,
+          -0.0020588614386837234
+        ]
+      },
+      {
+        "mean": 0.0013179797055563325,
+        "lower": -0.009048403797822418,
+        "upper": 0.011684363208935082,
+        "replicas": [
+          -0.007881407467849266,
+          -0.017309621320335644,
+          -0.00044209225287106246,
+          0.0005397182848013715,
+          -0.008462955418033324,
+          0.013506184897656759,
+          0.013579804799726314,
+          0.017014206121355513
+        ]
+      },
+      {
+        "mean": -0.001442281342919266,
+        "lower": -0.01621179577382155,
+        "upper": 0.013327233087983016,
+        "replicas": [
+          -0.02328269523147486,
+          -0.009679680049269557,
+          0.015218369297863132,
+          0.01729594841430815,
+          0.005355118539294823,
+          -0.021157881742742468,
+          0.01890012522207085,
+          -0.0141875551934042
+        ]
+      },
+      {
+        "mean": -0.010045114941174396,
+        "lower": -0.030050016850894354,
+        "upper": 0.009959786968545561,
+        "replicas": [
+          0.0017029494586660032,
+          -0.049605126172134195,
+          -0.006941825616457731,
+          -0.009292117724339466,
+          -0.01809676800763582,
+          -0.012472365001441554,
+          0.035731603641181886,
+          -0.02138727010723429
+        ]
+      }
+    ],
+    "structure_half_difference": [
+      {
+        "mean": 0.07051273871592469,
+        "lower": -0.24675889577714955,
+        "upper": 0.3877843732089989,
+        "replicas": [
+          -0.02970061702118465,
+          -0.7160139286270852,
+          0.38440485690927484,
+          0.13344332654486757,
+          -0.0666839437721809,
+          0.21241827161815874,
+          0.5580841790049507,
+          0.08814976507059646
+        ]
+      },
+      {
+        "mean": 0.08250526829547153,
+        "lower": -0.18775078095790773,
+        "upper": 0.35276131754885076,
+        "replicas": [
+          -0.03346862133418771,
+          0.07802578108535563,
+          0.2696098906849358,
+          0.4191407293318783,
+          0.3807877984696343,
+          -0.21337364701712913,
+          -0.5146048702192891,
+          0.2739250853625742
+        ]
+      },
+      {
+        "mean": -0.06039427187389482,
+        "lower": -0.23125791767352205,
+        "upper": 0.11046937392573242,
+        "replicas": [
+          0.2910072748373169,
+          -0.043683549167420344,
+          -0.09280769123277766,
+          -0.14762293747286592,
+          -0.2685126899687843,
+          -0.32376167147812474,
+          0.15700256569057192,
+          -0.05477547619907441
+        ]
+      },
+      {
+        "mean": -0.09921194191175364,
+        "lower": -0.24423406821845325,
+        "upper": 0.04581018439494597,
+        "replicas": [
+          -0.14169772040414264,
+          -0.25891621635243656,
+          -0.22469674937964101,
+          0.1093436298305881,
+          -0.050298033716006385,
+          -0.24833302350802866,
+          -0.18371587057879657,
+          0.20461844881443458
+        ]
+      },
+      {
+        "mean": 0.008140767054085632,
+        "lower": -0.18890682418486066,
+        "upper": 0.20518835829303195,
+        "replicas": [
+          -0.3645406033004759,
+          -0.08435801228970674,
+          -0.19849661388598683,
+          0.1856508869244028,
+          -0.1396012706902079,
+          0.28209472262187907,
+          0.22817115668544052,
+          0.15620587036734002
+        ]
+      },
+      {
+        "mean": 0.06029209837399657,
+        "lower": -0.10641783649070063,
+        "upper": 0.22700203323869378,
+        "replicas": [
+          0.13908041911064217,
+          -0.09545533314364052,
+          0.07573626141013123,
+          -0.05047762091529062,
+          0.4131314493599181,
+          -0.15666916655969365,
+          0.25617948279859515,
+          -0.09918870506868926
+        ]
+      },
+      {
+        "mean": 0.03313807437234122,
+        "lower": -0.17619763859698112,
+        "upper": 0.24247378734166358,
+        "replicas": [
+          0.34798753531529913,
+          -0.14040767938214282,
+          0.0222904374924765,
+          -0.43617245775927493,
+          0.1363497996634102,
+          0.18538898361889555,
+          -0.08634324640917135,
+          0.23601122243923744
+        ]
+      },
+      {
+        "mean": 0.3054683956929309,
+        "lower": 0.01699647073178745,
+        "upper": 0.5939403206540743,
+        "replicas": [
+          -0.24624344944300314,
+          0.4492002178213198,
+          0.5581992496202864,
+          0.1763603831137761,
+          0.5081731572882964,
+          0.7522334067989237,
+          -0.12255169624451145,
+          0.3683758965883591
+        ]
+      }
+    ]
+  },
+  "source_results_sha256": "85186da905f8e34768d74c365a5a2c6b9ef4ecec0086bd85f998bac4e60adb1a",
+  "samples_sha256": "29aa3408a4be4efb92a792c0ce4e8fed96d669d2685adf06ac00f3b17ecd6a28",
+  "program_sha256": "87d33f0fefd2fb6bb2a748b3f50cea817a51c2437a22b37de30fe577443e9529",
+  "conditioning_source_sha256": "8ce8b20a647139263f59458dada91af8c762fabb120602484724437d202795fc",
+  "interpretation": "Prespecified sensitivity analyses. All eight replicas are retained; failures are reported and intervals require complete results. Prefixes are nested and correlated. Pointwise intervals and short correlation estimates do not establish equilibration or coverage."
+}
