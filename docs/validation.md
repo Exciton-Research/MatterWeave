@@ -13,14 +13,16 @@ Keep the distinction when evaluating a new model or publishing results.
 | Installed-package tests | Runtime modules and required archived fixtures work outside the checkout | Remote CI completion or MPI cluster behavior |
 | Performance measurement | Cost for the recorded model, system and environment | Throughput for another model, host or production duration |
 
-## Current explicit NumPy soft-core kernel
+## Frozen explicit NumPy soft-core validation
 
 The added NumPy model has a separate
 [validation record](../benchmarks/results/softcore-numpy/validation.json):
 2,398 tests pass on Python 3.10 with NumPy 1.24.4 and in an isolated installed
 Python 3.14 wheel with NumPy 2.5.5. A Python 3.14 standard-library run passes
 with 764 optional-dependency skips. The record identifies all 309 runtime
-modules and the tested wheel digest.
+modules at its recorded source commit and the tested wheel digest. The
+subsequent EAM extension has 310 runtime modules and separate validation;
+these earlier complete-suite counts describe the frozen soft-core snapshot.
 
 Thirty-two matched LAMMPS controls cover 352 frames. Four new continuation
 cases preserve the selected standalone or scheduled kernel, with and without
@@ -49,6 +51,29 @@ fitted material potential. These are additional scoped scientific studies,
 not replacements for the original failed checks or blanket model validation.
 
 The [finite-temperature copper study](copper-temperature.md) retains 16 NPT roots and 108 paired NVT branches per implementation, all 16 short deterministic source controls, six timestep pairs and six isolated timing pairs. Complete scalar reanalysis and recorded-video/checkpoint checks are archived with the data. The material comparisons retain independent-root uncertainty, strain/size/window sensitivity and experimental response conventions. These observations exercise the same recorded physics runtime; archive integrity is distinct from physical accuracy.
+
+## EAM and momentum-controlled copper extension
+
+The [EAM validation record](../benchmarks/results/copper-eam-validation/README.md)
+separately identifies all 310 current runtime modules, focused source and
+isolated installed-wheel checks, Python 3.10/3.14 coverage, documentation
+examples and desktop checks. These focused runs do not replace the earlier
+frozen complete-suite counts above.
+
+The [copper confirmation](copper-confirmation.md) retains 396 trajectories
+per implementation, eight independent parents per condition, fixed-volume
+warm controls and four coordinate movies. Twelve deterministic matched
+controls pass the prescribed 1e-8 absolute limits; their worst observed
+field difference is 9.46e-11. Checkpoint continuations are exact in the
+recorded environment. These implementation checks are separate from the
+finite-temperature replica uncertainty and physical model discrepancy.
+
+The production archive records its original 310-module runtime. A subsequent
+EAM run-file parser correction accepts the validated backend selector;
+only `runfile.py` differs in the final runtime inventory. Force and
+integration code match the production fingerprints. The validation record
+makes this distinction explicit instead of attributing old results to
+changed source files.
 
 ## Historical audited snapshot
 

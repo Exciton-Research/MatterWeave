@@ -5,7 +5,9 @@ directional Young moduli of copper under the Foiles-Baskes-Daw universal-3
 embedded-atom model. It separates implementation agreement from physical
 model discrepancy. The complete design is committed in
 `paper/copper-protocol.json`; the material working manuscript is
-`paper/copper-elasticity.pdf`.
+`paper/historical-copper-elasticity.pdf`. The current
+[temperature--volume article](copper-confirmation.md) incorporates this static
+reference while asking a separate finite-temperature question.
 
 The parameter file is the existing `Cu_u3.eam`, identified by SHA256. The
 [potential paper](https://doi.org/10.1103/PhysRevB.33.7983) identifies elastic
@@ -62,7 +64,7 @@ Use the arrays extra and a LAMMPS build containing MANYBODY/EAM:
 ```sh
 python3 -m benchmarks.copper_elasticity --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --out build/copper-reproduction
 python3 paper/generate_followup.py
-tectonic paper/copper-elasticity.tex
+tectonic paper/historical-copper-elasticity.tex
 ```
 
 The benchmark requires its committed program/protocol and the specified

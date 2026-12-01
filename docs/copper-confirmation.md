@@ -47,6 +47,52 @@ against their hashes when resuming. A changed protocol, program, helper, runtime
 or executable requires a new collection. Failed cases retain their inputs and
 errors for inspection; do not silently replace them with favorable seeds.
 
+## Completed material response
+
+The complete cohort retains 396 native and 396 source trajectories, or
+19.776 ns per implementation. All eight independent parents contribute to
+each condition; the secondary strain and coordinate recordings do not add
+replicas. The 864-atom native logarithmic expansion is
+17.556 [17.493, 17.618] x 10^-6/K. The matching-temperature NIST coefficient
+is 17.827 x 10^-6/K. The native point is about 1.52% lower; its interval
+represents replica sampling, not combined experimental and model uncertainty.
+
+At 864 atoms, the native contrasts are:
+
+| Response | Heating at V300 (GPa) | Dilation at 600 K (GPa) | Total change (GPa) |
+| --- | --- | --- | --- |
+| C11 | -4.149 [-4.210, -4.087] | -10.034 [-10.143, -9.925] | -14.183 [-14.277, -14.089] |
+| C12 | 0.009 [-0.042, 0.059] | -8.342 [-8.429, -8.255] | -8.333 [-8.408, -8.259] |
+| C44 | -3.106 [-3.158, -3.054] | -4.092 [-4.153, -4.031] | -7.198 [-7.234, -7.162] |
+| B | -1.377 [-1.408, -1.346] | -8.911 [-8.979, -8.842] | -10.288 [-10.353, -10.222] |
+
+Dilation supplies 0.568 [0.561, 0.576] of shear softening along this path,
+compared with about 0.707 for C11 and 0.866 for B. The C12 fixed-volume
+interval spans zero; it does not prove an exactly zero temperature effect.
+The warm-at-cold-volume state can carry prestress, so these are Cauchy-stress
+tangents at the specified states rather than unstressed energy Hessians.
+The [article](../paper/copper-elasticity.pdf) and
+[Supporting Information](../paper/copper-confirmation-si.pdf) retain both
+implementations, every component, size/window/strain sensitivity and all controls.
+
+The smallest cell retains window sensitivity: its late-minus-early C44
+changes are 0.080 [0.028, 0.131] GPa at 300 K and
+0.213 [0.030, 0.395] GPa at 600 K. Two unadjusted paired native-minus-source
+component intervals exclude zero: C11 at 108 atoms/300 K is
+0.216 [0.096, 0.336] GPa, and C44 at 256 atoms/300 K is
+-0.037 [-0.063, -0.011] GPa. These long-window observations remain visible;
+short deterministic agreement does not establish ensemble equivalence or
+isolate their cause. No multiple-comparison-adjusted inference is made.
+
+Four native movies replay the prespecified 864-atom recordings: 300-K and
+600-K NPT parents, a 600-K shear branch at its own mean volume, and the
+corresponding warm-at-cold-volume branch. The latter two are separately
+labeled V600 and V300. Every saved frame is shown: 321 NPT or 241 NVT frames,
+with physical times from 0 to 64 or 48 ps. Playback at 16 frames/s takes
+20.06 or 15.06 seconds; it is not the simulated timescale. The structural
+figure describes these selected recordings, without independent-replica
+intervals or a defect classification.
+
 ## Interpretation
 
 Uncertainty uses independent NPT parents, with strain signs and modes paired
@@ -66,7 +112,8 @@ The decomposition follows this specified volume path. It is not a unique
 material partition. Finite strains, sampling, cell size and one classical
 potential limit interpretation. Matched LAMMPS agreement tests implementation,
 while experimental comparisons assess the model under their stated conditions.
-No production result is claimed by the protocol alone.
+The protocol defines the comparison; the completed observations and verification
+records supply the reported results.
 
 ## Analysis, controls and publication
 

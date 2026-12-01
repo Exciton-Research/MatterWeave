@@ -13,8 +13,9 @@ Start with the [user guide](docs/user-guide.md) or browse the
 [documentation index](docs/README.md). The [scientific working papers](paper/README.md)
 report interacting-fluid free energies and FCC copper response, with
 recorded protocols, observations and limitations. The
-[finite-temperature copper guide](docs/copper-temperature.md) connects the
-material measurements, matched calculations and recorded simulation videos.
+[copper temperature--volume study](docs/copper-confirmation.md) connects
+eight-parent material measurements, matched calculations, fixed-volume
+controls and four recorded simulation videos.
 
 ## Installation choices
 

@@ -49,7 +49,11 @@ def inspect_pdf(stem, compiled=False):
                       embedded_fonts=len(fonts), pdf_sha256=digest(path))
     if compiled:
         log = (PAPER / (stem + ".log")).read_text(errors="replace")
-        bib = (PAPER / (stem + ".blg")).read_text(errors="replace")
+        bibliography = PAPER / (stem + ".blg")
+        bib = bibliography.read_text(errors="replace") if bibliography.exists() else ""
+        source = PAPER / ("research-main.tex" if stem == "manuscript" else stem + ".tex")
+        if "\\bibliography{" in source.read_text() and not bibliography.exists():
+            raise ValueError("Missing bibliography log: " + stem)
         flags = dict(undefined_references=bool(re.search(r"(?:Reference|Citation).*undefined|undefined references", log)),
                      bibtex_warnings="Warning--" in bib,
                      overfull_boxes="Overfull \\" in log)
@@ -113,6 +117,26 @@ def main():
             subprocess.run([sys.executable, str(PAPER / "generate_copper_temperature.py")], check=True, cwd=ROOT)
             if temperature != read(PAPER / "copper-temperature-evidence.json"):
                 raise ValueError("Copper temperature regeneration changed outputs or dependencies")
+    confirmation = None
+    if (PAPER / "copper-confirmation-evidence.json").exists():
+        confirmation_folder = ROOT / "benchmarks/results/copper-confirmation"
+        confirmation = read(PAPER / "copper-confirmation-evidence.json")
+        confirmation_verification = read(confirmation_folder / "verification.json")
+        if not confirmation_verification["passed"] or not confirmation_verification["exact_reanalysis"]:
+            raise ValueError("Copper confirmation archive has not passed complete reanalysis")
+        check_files(confirmation_folder, read(confirmation_folder / "evidence.json")["artifacts"])
+        check_files(confirmation_folder, confirmation["input_sha256"])
+        check_files(ROOT, confirmation["helper_sha256"])
+        check_files(PAPER, confirmation["output_sha256"])
+        from matterweave_gui import trajectory as trajectory_reader
+        if confirmation["trajectory_reader_sha256"] != digest(trajectory_reader.__file__):
+            raise ValueError("Copper coordinate reader differs from the recorded figure helper")
+        if confirmation["source_evidence_sha256"] != digest(confirmation_folder / "evidence.json") or confirmation["generator_sha256"] != digest(PAPER / "generate_copper_confirmation.py"):
+            raise ValueError("Copper confirmation evidence or generator changed")
+        if args.regenerate:
+            subprocess.run([sys.executable, str(PAPER / "generate_copper_confirmation.py")], check=True, cwd=ROOT)
+            if confirmation != read(PAPER / "copper-confirmation-evidence.json"):
+                raise ValueError("Copper confirmation regeneration changed outputs")
     shared = dict(date=str(date.today()), verifier_sha256=digest(__file__),
                   followup_evidence_sha256=digest(PAPER / "followup-evidence.json"),
                   artifact_integrity=dict(passed=True, artifacts=len(evidence["artifacts"])),
@@ -123,6 +147,10 @@ def main():
         shared["copper_temperature"] = dict(verification=observations_temperature,
             verification_sha256=digest(folder / "verification.json"), evidence_sha256=digest(PAPER / "copper-temperature-evidence.json"),
             generated_outputs_verified=len(temperature["output_sha256"]), deterministic=args.regenerate)
+    if confirmation is not None:
+        shared["copper_confirmation"] = dict(verification=confirmation_verification,
+            verification_sha256=digest(confirmation_folder / "verification.json"), evidence_sha256=digest(PAPER / "copper-confirmation-evidence.json"),
+            generated_outputs_verified=len(confirmation["output_sha256"]), deterministic=args.regenerate)
     if args.docs_report:
         docs = read(args.docs_report)
         if not all(case["passed"] for case in docs["examples"]):
@@ -143,9 +171,18 @@ def main():
     papers = (("manuscript", "verification.json", "historical-verification.json"),
               ("software-validation", "software-validation-verification.json", "historical-software-validation-verification.json"),
               ("copper-elasticity", "copper-elasticity-verification.json", None))
+    if confirmation is not None:
+        papers += (("copper-confirmation-si", "copper-confirmation-si-verification.json", None),)
     figures = {Path(name).stem: inspect_pdf(Path(name).stem) for name in derived["output_sha256"] if name.endswith(".pdf")}
     if temperature is not None:
         figures.update({Path(name).stem: inspect_pdf(Path(name).stem) for name in temperature["output_sha256"] if name.endswith(".pdf")})
+    if confirmation is not None:
+        figures.update({Path(name).stem: inspect_pdf(Path(name).stem) for name in confirmation["output_sha256"] if name.endswith(".pdf")})
+        previous = read(PAPER / "historical-copper-elasticity-verification.json")
+        if previous["pdf"]["pdf_sha256"] != digest(PAPER / "historical-copper-elasticity.pdf") or previous["source_sha256"] != digest(PAPER / "historical-copper-elasticity.tex"):
+            raise ValueError("Historical copper manuscript differs from its original verification")
+        shared["historical_copper_manuscript"] = dict(source_sha256=digest(PAPER / "historical-copper-elasticity.tex"),
+            pdf_sha256=digest(PAPER / "historical-copper-elasticity.pdf"), verification_sha256=digest(PAPER / "historical-copper-elasticity-verification.json"))
     for stem, output, historical in papers:
         report = dict(shared, pdf=inspect_pdf(stem, compiled=True), figures=figures,
                       source_sha256=digest(PAPER / ("research-main.tex" if stem == "manuscript" else stem + ".tex")),

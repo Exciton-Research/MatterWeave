@@ -1,5 +1,10 @@
 # Finite-temperature FCC copper study
 
+This guide preserves the earlier four-parent, full-3N study and its original
+observations. The separate [eight-parent temperature--volume study](copper-confirmation.md)
+uses longer runs, projected center momentum, explicit 3N-3 thermal counts
+and warm-at-cold-volume controls. Those changed conditions define a new cohort.
+
 The committed design in `paper/copper-temperature-protocol.json` measures
 expansion between 300 and 600 K and finite-strain isothermal stiffness under
 the same `Cu_u3.eam` potential as the static study. Four independent replicas

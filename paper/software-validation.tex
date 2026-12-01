@@ -510,7 +510,7 @@ bounded neighbor chunks with NumPy; unsupported geometries and numerical
 ranges use the range-preserving reference evaluator. This choice does not
 change existing model specifications.
 
-The current validation record identifies 309 runtime modules at commit
+The frozen soft-core validation record identifies 309 runtime modules at commit
 \texttt{29ac248}. Complete suites pass 2,398 tests on Python 3.10 with
 NumPy 1.24.4 and on an isolated installed Python 3.14 wheel with NumPy 2.5.5.
 A standard-library run passes with 764 dependency skips. Thirty-two matched
@@ -521,6 +521,17 @@ array bytes and recorded metadata agree exactly after restart. The original
 The record is \path{benchmarks/results/softcore-numpy/validation.json}.
 These are implementation checks; the physical study assesses sampling
 uncertainty separately.
+
+\subsection{Subsequent copper EAM extension}
+
+A later extension adds an explicitly selected NumPy EAM table evaluator and
+conserved thermal-degree accounting. Its 310-module collection runtime,
+matched zero-momentum controls and exact continuations are recorded with the
+copper temperature--volume confirmation. Those scoped checks and the new
+material study are distinct from the earlier 2,398-test snapshot. The
+independent scalar EAM evaluator remains available. The separate copper
+supporting information gives the ensemble, volume-path, replica and timing
+conventions, including the limits of its finite-cell material comparisons.
 
 \subsection{Calibrated interleaved throughput measurements}
 

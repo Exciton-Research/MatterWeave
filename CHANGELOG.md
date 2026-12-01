@@ -2,6 +2,20 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
+- Explicit thermal-degree accounting supports conditional zero-momentum
+  simulations while preserving the default full-3N convention. Matched
+  source controls and exact restart checks cover the selected thermostats.
+- Optional NumPy EAM evaluation accelerates supported periodic tabulated
+  models. The scalar evaluator remains the reference; backend and neighbor
+  settings survive checkpoint continuation.
+- A copper temperature--volume study adds eight independent parents at
+  three cell sizes, warm-at-cold-volume controls, complete observations,
+  four recorded-coordinate movies, and a material article with separate
+  Supporting Information.
+- Desktop sampling diagnostics expose thermal counts, center momentum and
+  kinetic variance. Streamed trajectory reading avoids repeated decompression
+  during movie export.
+
 - Portable local package checks support Python environments with and
   without NumPy. Installed tests use source-archive fixtures.
 - Complete tutorials and local documentation links have committed checks.

@@ -17,13 +17,17 @@ author review, not a submitted or accepted publication.
 - [Adaptive overlap expansion](../docs/bridge-refinement.md) and
   [thermal diagnosis](../docs/thermal-followup.md), with generated figures and
   numbers recorded in `followup-evidence.json`.
-- Material-specific working article: [copper elasticity PDF](copper-elasticity.pdf),
-  [scientific source](copper-elasticity.tex), and [study guide](../docs/copper-elasticity.md).
-- [Finite-temperature copper design and reproduction](../docs/copper-temperature.md)
-  extends the material article with matched-temperature expansion, paired
-  isothermal strain measurements, independent replicas and isolated trajectory
-  costs. Its figures and tables use `generate_copper_temperature.py` and
-  `copper-temperature-evidence.json`.
+- Material-specific article: [copper elasticity PDF](copper-elasticity.pdf),
+  [source](copper-elasticity.tex), and [Supporting Information](copper-confirmation-si.pdf).
+  The [study guide](../docs/copper-confirmation.md) describes the temperature--volume
+  experiment, its frozen protocol, 396 matched trajectory pairs, four coordinate
+  movies, and all controls. Eight independent parents per condition supply
+  approximate pointwise intervals; correlated branches are not extra replicas.
+- The [static copper study](../docs/copper-elasticity.md) supplies the separately
+  archived zero-temperature reference. The earlier
+  [four-parent finite-temperature study](../docs/copper-temperature.md) and
+  `historical-copper-elasticity.{tex,pdf}` retain their original observations,
+  figures and interpretation. They use different momentum and sampling settings.
 
 ## Additional completed studies
 
@@ -53,9 +57,9 @@ recorded-coordinate videos and desktop study summaries are under
 directly. Static copper coordinate series are labeled as configuration indices,
 not elapsed molecular-dynamics time.
 
-The copper companion now includes the completed finite-temperature matrix: 124 native and 124 source trajectories, matched-temperature expansion, paired isothermal stiffness, all source controls and isolated 2,000-step trajectory trials. Full compressed observations and two recorded NPT movies are under `benchmarks/results/copper-temperature/`. Each pointwise uncertainty estimate uses four independent roots per size/temperature; branch and frame counts are not replica counts.
+The historical copper companion includes the earlier finite-temperature matrix: 124 native and 124 source trajectories, matched-temperature expansion, paired isothermal stiffness, all source controls and isolated 2,000-step trajectory trials. Full compressed observations and two recorded NPT movies are under `benchmarks/results/copper-temperature/`. Each pointwise uncertainty estimate uses four independent roots per size/temperature; branch and frame counts are not replica counts.
 
-The 256-atom native C44 decreases from 69.15 to 61.85 GPa between 300
+In that earlier cohort, the 256-atom native C44 decreases from 69.15 to 61.85 GPa between 300
 and 600 K; the independent-group difference interval is [-7.66,-6.94] GPa.
 Finite-size and window sensitivity remain visible. Matching the expansion
 reference does not establish canonical sampling: appreciable center-of-mass
@@ -120,6 +124,9 @@ Paths below are relative to the repository root.
 | Independent pilot analysis and conditioning controls | `benchmarks/results/fluid-independent/`, `benchmarks/results/fluid-conditioning/` |
 | 309 runtime module hashes and pilot input digests | `paper/research-evidence.json` |
 | Kernel source controls and installed validation | `benchmarks/results/softcore-numpy/validation.json` |
+| Momentum-controlled copper: 396 native and 396 source runs | `benchmarks/results/copper-confirmation/` |
+| Copper protocol, generated figures and coordinate checks | `paper/copper-confirmation-protocol.json`, `paper/copper-confirmation-evidence.json` |
+| New 310-module EAM runtime and installed-package checks | `benchmarks/results/copper-eam-validation/` |
 | Original frozen software audit | `paper/evidence.json`, `benchmarks/results/audit-fixes/` |
 | Historical harmonic and timing evidence | `paper/workflow-evidence.json`, `paper/throughput-evidence.json` |
 
@@ -137,6 +144,7 @@ python3 paper/generate_research.py
 python3 paper/generate_confirmation.py
 python3 paper/generate_followup.py
 python3 paper/generate_copper_temperature.py
+python3 paper/generate_copper_confirmation.py
 tectonic paper/fluid-structure-figure.tex
 tectonic paper/fluid-overlap-figure.tex
 tectonic paper/fluid-free-energy-figure.tex
@@ -146,6 +154,7 @@ tectonic paper/fluid-length-figure.tex
 tectonic --keep-logs paper/manuscript.tex
 tectonic --keep-logs paper/software-validation.tex
 tectonic --keep-logs paper/copper-elasticity.tex
+tectonic --keep-logs paper/copper-confirmation-si.tex
 python3 paper/verify_documents.py --regenerate
 ```
 
@@ -159,7 +168,7 @@ The new thermal, bridge and copper figures use `paper/generate_followup.py`.
 The document verifier needs the optional PyMuPDF package. It checks embedded
 fonts, final TeX/BibTeX diagnostics, all follow-up input and output hashes, and
 byte-identical figure/table regeneration. It writes separate verification
-records for the three PDFs. Pre-extension records remain in
+records for the four current PDFs, including the copper Supporting Information. Pre-extension records remain in
 `historical-verification.json` and
 `historical-software-validation-verification.json`; their test counts and
 document sizes describe their original revisions. Optional `--docs-report`,
@@ -172,8 +181,9 @@ TeX installation can use `pdflatex` for the figures and then
 passes from `paper/`. Packages include `geometry`, `amsmath`, `amssymb`,
 `booktabs`, `graphicx`, `natbib`, `hyperref`, TikZ and PGFPlots.
 
-The source archive includes generated data and PDFs, allowing compilation
-without Git. After runtime changes, verify the recorded research commit in
+The source archive includes generated tables and PDFs, allowing compilation
+without Git. Full copper observations and movies are checkout resources; the
+installed engine wheel does not bundle this complete archive. After runtime changes, verify the recorded research commit in
 a Git checkout with `python3 paper/generate_research.py --historical-snapshot`.
 Historical software tables require their recorded commits:
 
