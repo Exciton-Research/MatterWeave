@@ -13,6 +13,7 @@ tested families, not all possible combinations of the native registry.
 | Uniform NumPy soft-core LJ | Requires NumPy | Explicit vectorized model with reference fallback | No | [Geometry, range and restart scope](softcore-numpy.md) |
 | Direct Ewald electrostatics | Yes | Native adapters | No | [Electrostatics](mesh-electrostatics.md); charge, cell and exclusion rules are model specific |
 | PPPM and mesh dipoles | Requires NumPy | Yes, selected compositions | No | [Mesh conventions](mesh-electrostatics.md), [dipoles](polar-mesh.md) |
+| Tabulated EAM | Independent scalar evaluator | Optional explicit NumPy EAM path | No | [Geometry, single-term and restart limits](eam-numpy.md) |
 | Metals, covalent and reactive models | Selected native models | Native adapters | No | [Feature catalog](native-coverage.md); each guide specifies parameterization and image limits |
 | Spheres, bodies and contact history | Selected models and controls | Selected shape integrators | No | [Spheres](sphere-contacts.md), [bodies](ellipsoids.md), [constraints](finite-constraints.md) |
 | Custom forces and integration | Reference force interface | Force callbacks and integration hooks | No general custom backend | [Forces](custom-potential.md), [integration](custom-integrator.md) |
@@ -43,7 +44,7 @@ There are three separate boundaries when planning a calculation:
   scripts and general automatic force-field assignment are outside the current
   interface.
 - **Demonstrated execution:** optimized ordinary LJ, explicit NumPy soft-core
-  LJ and reference adapters have different costs. The distributed backend is
+  LJ, optional NumPy EAM and reference adapters have different costs. The distributed backend is
   a fixed orthorhombic LJ-fluid/mixture subset, rather than a general molecular
   or reactive MPI engine. The recorded MPI measurements use one host; they
   do not establish cluster-network scaling. No general GPU production path

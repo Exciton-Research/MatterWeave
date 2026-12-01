@@ -37,6 +37,31 @@ backend, skin, table values, thermostat settings and chain phase. Exact
 continuation is checked within a given backend and numerical environment;
 different backends need not have identical rounding or long trajectories.
 
+## Run a complete copper example
+
+With the arrays extra installed and a local copy of the recorded LAMMPS
+`Cu_u3.eam` tabulation, run from the package checkout:
+
+```sh
+python examples/copper_thermal.py ../potentials/Cu_u3.eam \
+  --out build/copper-usage
+python -m matterweave --resume build/copper-usage/checkpoint.npz \
+  --steps 20 --pressure --temperature
+```
+
+The script checks the potential digest, builds a 108-atom FCC cell, projects
+the initial center velocity and selects the NumPy EAM path with `extra_dof=3`.
+It writes full scalar records, a coordinate trajectory, a final checkpoint
+and units/thermal metadata. In the desktop, choose **Open saved result** and
+select `build/copper-usage` to inspect temperatures, momentum and coordinates.
+Output directories must be new; existing results are not overwritten.
+
+The default 1000 steps span only 2 ps. This is a usage example with startup
+behavior retained, not a converged expansion or stiffness calculation.
+The [copper confirmation protocol](copper-confirmation.md) uses longer
+prescribed windows and independent parents for those measurements. The
+potential file is supplied separately; it is not downloaded by the script.
+
 ## Conserved center momentum
 
 `NoseHoover`, `IsotropicNPT` and its cell-control variants accept an explicit

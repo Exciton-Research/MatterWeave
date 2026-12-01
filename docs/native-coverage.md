@@ -217,9 +217,10 @@ Each conservative model supplies analytic Cartesian forces and all six global
 virial components. Models can be added together, including multiple models
 of the same style. Conservative models also work with the serial minimizer,
 including [projected fixed-distance relaxation](constrained-minimization.md).
-New many-body, electrostatic and
-triclinic calculations use reference kernels; their performance should not be
-inferred from the optimized orthorhombic LJ benchmarks. MPI currently supports
+Many-body, electrostatic and triclinic calculations can use reference
+kernels; their performance should not be inferred from the optimized
+orthorhombic LJ benchmarks. The [explicit NumPy EAM option](eam-numpy.md)
+is a separate accelerated path with its own composition and geometry limits. MPI currently supports
 orthorhombic LJ fluids and mixtures, rather than this entire table.
 
 Charge equilibration is a complete electrostatic model. It may be composed

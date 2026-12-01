@@ -82,10 +82,12 @@ soft-core models, activation schedules, perturbations, estimators and MBAR files
 | Execution path | Intended use |
 | --- | --- |
 | Python reference | Explicit native physics, validation and custom compositions |
-| NumPy CPU | Array dynamics, optimized ordinary LJ and selected molecular kernels, baths and checkpoints |
+| NumPy CPU | Array dynamics, optimized ordinary LJ, optional NumPy EAM, selected molecular kernels, baths and checkpoints |
 | MPI | The documented distributed-fluid subset; see [MPI scope](docs/mpi.md) |
 
 Advanced interactions can retain reference kernels inside NumPy dynamics.
+The [optional NumPy EAM path](docs/eam-numpy.md) accelerates one direct native
+EAM term with explicit geometry and composition bounds.
 Their practical size and speed depend on the model, geometry and requested
 observations. Ordinary LJ throughput is not a promise for every force field.
 [Measured reference-kernel costs](docs/reference-performance.md) explain

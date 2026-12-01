@@ -1,8 +1,10 @@
 # Single-node simulations with NumPy
 
 The array backend integrates particles in a fixed cell, including triclinic
-and partially periodic cells supplied as `Cell` objects. The optimized neighbor
+and partially periodic cells supplied as `Cell` objects. The optimized LJ neighbor
 kernels and timings below apply to fully periodic orthorhombic boxes.
+The separate [optional NumPy EAM path](eam-numpy.md) supports direct EAM
+forces in additional geometries with its own cutoff and composition bounds.
 Use `periodic_md` to select a pair model, run bonded terms alone, or add
 [custom position-dependent forces](custom-potential.md#vectorized-forces-in-a-periodic-system).
 The `periodic_lj` entry point supplies Lennard-Jones interactions by default.
