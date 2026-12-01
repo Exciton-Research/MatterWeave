@@ -37,6 +37,7 @@ documentation by task.
 - [Static copper elasticity and experimental context](copper-elasticity.md)
 - [Finite-temperature copper expansion and isothermal response](copper-temperature.md)
 - [Copper temperature--volume response, results and reproduction](copper-confirmation.md)
+- [Copper convergence, reverse paths and prestress](copper-path.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability
