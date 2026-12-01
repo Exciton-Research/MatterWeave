@@ -17,6 +17,27 @@ from benchmarks.fluid_free_energy import analyze_windows,inefficiency,initial,ov
 
 @unittest.skipUnless(np is not None,'NumPy is optional')
 class ScientificDiagnostics(unittest.TestCase):
+    def test_published_csv_compression_preserves_bytes_and_uses_fixed_timestamp(self):
+        import gzip
+        from benchmarks.publish_research import compress
+        with tempfile.TemporaryDirectory() as temporary:
+            source=Path(temporary)/'samples.csv';target=Path(temporary)/'samples.csv.gz'
+            payload=b'step,total,stage\n0,1,"heat, slowly"\n'
+            source.write_bytes(payload);compress(source,target)
+            self.assertEqual(gzip.decompress(target.read_bytes()),payload)
+            self.assertEqual(target.read_bytes()[4:8],b'\0'*4)
+
+    def test_published_bridge_reanalysis_rejects_changed_observations(self):
+        from benchmarks.followup_analysis import bridge_analysis
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary)
+            (folder/'environment.json').write_text(json.dumps(dict(settings=dict(activations=[0.,1.],replicas=2))))
+            (folder/'collection.json').write_text(json.dumps(dict(failed=0)))
+            (folder/'published.json').write_text(json.dumps(dict(samples_sha256='original',structure_sha256='original')))
+            (folder/'samples.csv').write_text('changed observations\n')
+            with self.assertRaisesRegex(ValueError,'digest'):
+                bridge_analysis(folder)
+
     def test_elastic_curvatures_and_engineering_shear_match_isotropic_hooke_solid(self):
         from benchmarks.copper_elasticity import elastic_constants,young_modulus,GPA
         lam,mu=100/GPA,60/GPA
