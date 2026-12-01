@@ -1,0 +1,872 @@
+{
+  "runtime_commit": "29ac2484c969dcf9b3a0c0a09d79d1496598ab0d",
+  "runtime_modules": 309,
+  "tests": [
+    {
+      "python": "3.10.12",
+      "numpy": "1.24.4",
+      "execution": "source",
+      "tests": 2398,
+      "skips": 0,
+      "passed": true
+    },
+    {
+      "python": "3.14.4",
+      "numpy": null,
+      "execution": "source",
+      "tests": 2398,
+      "skips": 764,
+      "passed": true
+    },
+    {
+      "python": "3.14.4",
+      "numpy": "2.5.5",
+      "execution": "installed wheel; archived fixtures; isolated cwd",
+      "tests": 2398,
+      "skips": 0,
+      "passed": true
+    }
+  ],
+  "tested_wheel_sha256": "32540da4ce2dad7c44d7024ba2b1b009e04953dfb8bc607ee31bc85a01347871",
+  "source_controls": 32,
+  "source_frames": 352,
+  "native_continuations": [
+    {
+      "schedule": false,
+      "langevin": false,
+      "frames": 11,
+      "byte_identical": true
+    },
+    {
+      "schedule": false,
+      "langevin": true,
+      "frames": 11,
+      "byte_identical": true
+    },
+    {
+      "schedule": true,
+      "langevin": false,
+      "frames": 11,
+      "byte_identical": true
+    },
+    {
+      "schedule": true,
+      "langevin": true,
+      "frames": 11,
+      "byte_identical": true
+    }
+  ],
+  "legacy_exact_continuations": 80,
+  "legacy_byte_identical_blocks": 511,
+  "legacy_verification": [
+    {
+      "family": "softcore-lj",
+      "checkpoint": "benchmarks/results/softcore-lj/distinct-cells/native-energy_shift/native-('body', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-lj",
+      "checkpoint": "benchmarks/results/softcore-lj/distinct-cells/native-energy_shift/native-('body', 'nvt', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-lj",
+      "checkpoint": "benchmarks/results/softcore-lj/distinct-cells/native-energy_shift/native-('point', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-lj",
+      "checkpoint": "benchmarks/results/softcore-lj/distinct-cells/native-energy_shift/native-('sphere', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "softcore-lj",
+      "checkpoint": "benchmarks/results/softcore-lj/distinct-cells/native-energy_shift/protocol-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-lj",
+      "checkpoint": "benchmarks/results/softcore-lj/distinct-cells/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-lj",
+      "checkpoint": "benchmarks/results/softcore-lj/distinct-cells/typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-lj",
+      "checkpoint": "benchmarks/results/softcore-lj/distinct-cells/weighted-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-class2",
+      "checkpoint": "benchmarks/results/softcore-class2/native-energy_shift/native-('body', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-class2",
+      "checkpoint": "benchmarks/results/softcore-class2/native-energy_shift/native-('body', 'nvt', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-class2",
+      "checkpoint": "benchmarks/results/softcore-class2/native-energy_shift/native-('point', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-class2",
+      "checkpoint": "benchmarks/results/softcore-class2/native-energy_shift/native-('sphere', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "softcore-class2",
+      "checkpoint": "benchmarks/results/softcore-class2/native-energy_shift/protocol-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-class2",
+      "checkpoint": "benchmarks/results/softcore-class2/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-class2",
+      "checkpoint": "benchmarks/results/softcore-class2/typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-class2",
+      "checkpoint": "benchmarks/results/softcore-class2/weighted-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/fourteen-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/native-energy_shift/native-('body', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/native-energy_shift/native-('body', 'nvt', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/native-energy_shift/native-('point', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/native-energy_shift/native-('sphere', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/native-energy_shift/protocol-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-charmm",
+      "checkpoint": "benchmarks/results/softcore-charmm/weighted-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/combined-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/native-energy_shift-body-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/native-energy_shift-body-npt-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/native-energy_shift-body-nvt-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/native-energy_shift-point-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/native-energy_shift-sphere-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/protocol-energy_shift-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-coulomb",
+      "checkpoint": "benchmarks/results/softcore-coulomb/weighted-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/native-energy_shift-body-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/native-energy_shift-body-npt-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/native-energy_shift-body-nvt-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/native-energy_shift-point-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/native-energy_shift-sphere-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/protocol-energy_shift-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-ewald-real",
+      "checkpoint": "benchmarks/results/softcore-ewald-real/weighted-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-morse",
+      "checkpoint": "benchmarks/results/softcore-morse/native-energy_shift/native-('body', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-morse",
+      "checkpoint": "benchmarks/results/softcore-morse/native-energy_shift/native-('body', 'nvt', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-morse",
+      "checkpoint": "benchmarks/results/softcore-morse/native-energy_shift/native-('point', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-morse",
+      "checkpoint": "benchmarks/results/softcore-morse/native-energy_shift/native-('sphere', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "softcore-morse",
+      "checkpoint": "benchmarks/results/softcore-morse/native-energy_shift/protocol-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "softcore-morse",
+      "checkpoint": "benchmarks/results/softcore-morse/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-morse",
+      "checkpoint": "benchmarks/results/softcore-morse/typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-morse",
+      "checkpoint": "benchmarks/results/softcore-morse/weighted-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysClass2LennardJones-native-energy_shift/native-('body', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysClass2LennardJones-native-energy_shift/native-('body', 'nvt', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysClass2LennardJones-native-energy_shift/native-('point', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysClass2LennardJones-native-energy_shift/native-('sphere', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysClass2LennardJones-native-energy_shift/protocol-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysClass2LennardJones-source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysClass2LennardJones-typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysClass2LennardJones-weighted-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-lj",
+      "checkpoint": "benchmarks/results/gapsys-lj/GapsysLennardJones-native-energy_shift/native-('body', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/combined-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/native-energy_shift-body-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/native-energy_shift-body-npt-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/native-energy_shift-body-nvt-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/native-energy_shift-point-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/native-energy_shift-sphere-langevin-False/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/protocol-energy_shift-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "gapsys-coulomb",
+      "checkpoint": "benchmarks/results/gapsys-coulomb/weighted-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-tip4p",
+      "checkpoint": "benchmarks/results/softcore-tip4p/native-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "softcore-tip4p",
+      "checkpoint": "benchmarks/results/softcore-tip4p/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "activation-schedule",
+      "checkpoint": "benchmarks/results/activation-schedule/native-after-False/native-('body', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "activation-schedule",
+      "checkpoint": "benchmarks/results/activation-schedule/native-after-False/native-('body', 'nvt', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "activation-schedule",
+      "checkpoint": "benchmarks/results/activation-schedule/native-after-False/native-('point', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "activation-schedule",
+      "checkpoint": "benchmarks/results/activation-schedule/native-after-False/native-('sphere', 'langevin', False)/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 7
+    },
+    {
+      "family": "activation-schedule",
+      "checkpoint": "benchmarks/results/activation-schedule/native-after-False/protocol-body/phase-2.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 8
+    },
+    {
+      "family": "activation-schedule",
+      "checkpoint": "benchmarks/results/activation-schedule/source-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    },
+    {
+      "family": "activation-schedule",
+      "checkpoint": "benchmarks/results/activation-schedule/typed-0/phase.npz",
+      "modules": {
+        "baseline": "/home/tshi/lammps/matterweave/build/audit-fixes/final-v2-installed/matterweave/__init__.py",
+        "corrected": "/home/tshi/lammps/matterweave/matterweave/__init__.py"
+      },
+      "all_arrays_and_metadata_exact": true,
+      "blocks": 5
+    }
+  ],
+  "source_benchmark_program_sha256": "84ff8d1214f741cb879079a0791765964d28327b21cc107bce88be66f8c481ae",
+  "ci": {
+    "state": "unavailable",
+    "reason": "GitHub API HTTP 404 without authenticated Actions read access; configured matrix is not evidence of remote success"
+  },
+  "parent_style": {
+    "whitespace": "passed",
+    "full_check": "requires absent Doxygen; no parent C++ changes"
+  }
+}
