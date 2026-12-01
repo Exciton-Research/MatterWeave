@@ -34,3 +34,29 @@ python devtools/ci.py installed
 The last command reinstalls the wheel in that environment. Keep exactly one
 wheel and one source archive in `dist`. Tests from the installed package are
 run with an isolated working directory and without an inherited `PYTHONPATH`.
+
+## Complete test matrix with per-module deadlines
+
+For a long local run, the bounded runner isolates each test module and saves
+its original console log:
+
+```sh
+python3 devtools/test_suite.py --out build/tests-complete --workers 4 --timeout 600
+python3 -S devtools/test_suite.py --out build/tests-stdlib --workers 4 --timeout 600
+```
+
+Use fresh output directories and install the arrays extra for the first
+command. The standard-library command excludes site-packages in both the
+runner and its children; unset optional dependency paths in `PYTHONPATH` too.
+Each module's deadline is in seconds. A timed-out module and its children
+are terminated, and the overall result fails; no test is silently dropped.
+`results.json` records module status, test/skip counts, log hashes, runtime
+module hashes and the actual imported package directory. An absolute optional
+dependency path is needed if the runner launches from another working directory.
+
+The [four complete current matrices](../benchmarks/results/copper-path-validation/README.md)
+retain all 2414 tests on Python 3.10 and 3.14, including an installed wheel
+outside the checkout and the standard-library run with optional skips.
+Earlier snapshots keep their own counts and environments. This validation
+checks the recorded software behavior; physical model accuracy and sampling
+require the separate scientific controls.

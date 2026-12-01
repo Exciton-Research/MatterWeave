@@ -60,6 +60,16 @@ isolated installed-wheel checks, Python 3.10/3.14 coverage, documentation
 examples and desktop checks. These focused runs do not replace the earlier
 frozen complete-suite counts above.
 
+The subsequent [complete local matrices](../benchmarks/results/copper-path-validation/README.md)
+pass all 2,414 current tests on Python 3.14 with NumPy 2.5.5, Python 3.10
+with NumPy 1.24.4, and an isolated installed Python 3.14 wheel. The
+standard-library matrix discovers the same cases and passes with 778 optional
+skips. Every module log is retained. The first Python 3.10 deadline was too
+short for the neural-image module; its passing diagnostic and the complete
+600-second matrix remain alongside that original timeout. No numerical
+tolerance was changed. The test helper import correction affects tests,
+while all physics files match the experiment producer.
+
 The [copper confirmation](copper-confirmation.md) retains 396 trajectories
 per implementation, eight independent parents per condition, fixed-volume
 warm controls and four coordinate movies. Twelve deterministic matched
@@ -115,6 +125,17 @@ driver builds both distributions, extracts tests and fixtures from the
 source archive, then tests the installed wheel outside the checkout.
 External LAMMPS files and generated benchmark records are checkout resources;
 see [archive contents](installation.md#source-archives-and-package-validation).
+
+A module-isolated run can bound each module's elapsed time and retain all
+logs and statuses:
+
+```sh
+python3 devtools/test_suite.py --out build/tests-complete --workers 4 --timeout 600
+```
+
+A failed, incomplete or timed-out module makes the complete result fail.
+See [development checks](development.md#complete-test-matrix-with-per-module-deadlines)
+for the standard-library variant and recorded runtime inventory.
 
 For the focused numerical audit and matched-limit timings:
 
