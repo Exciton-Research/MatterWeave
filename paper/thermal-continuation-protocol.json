@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "study": "Continue all three original cold-start runs that exhibited the T=1.6 offset",
+  "selection": "All three original initial-T=0.2, target-T=1.6 runs; no replacement. Designed after observing the completed fresh-seed thermal follow-up. This is a separate diagnostic, not part of its frozen 48-case design.",
+  "source_collection": "matterweave-gui model-fluid-48, protocol_sha256 recorded in that collection",
+  "sources": [
+    {"replica": 0, "name": "temperature-r0-from0.2-to1.6", "checkpoint_sha256": "b4c45f0a60e3af6c1d1e06026f59f2cc610835d7aa2f476f85dbb949e7799b03"},
+    {"replica": 1, "name": "temperature-r1-from0.2-to1.6", "checkpoint_sha256": "fe6ae2e428d8d39e36cc71a332cc4f7a7c9bff8cb83cad71b3aec96e55c47e7f"},
+    {"replica": 2, "name": "temperature-r2-from0.2-to1.6", "checkpoint_sha256": "64e96dec986b0463e3a41fb865c46f4ec7fd7615b28361c88ed3fe324674c4d1"}
+  ],
+  "saved_step": 10000,
+  "additional_steps": 40000,
+  "dt": 0.002,
+  "observation_interval": 0.02,
+  "trajectory_interval": 0.5,
+  "analysis": "Preserve saved physical integration phase. Compare original full-row means over time 5..20 with continued means over [20,100), and eight late 10-unit block means. Report all three replica means and a descriptive Student interval with df=2; the initial offset motivated selection, so early/late contrasts are conditional diagnostics, not confirmatory significance tests. Retain complete source and continuation hashes.",
+  "failure_policy": "Keep every source, continuation and failure. Do not change seeds, target, timestep, thermostat or interaction. Freeze this diagnostic protocol and program before continuation."
+}
