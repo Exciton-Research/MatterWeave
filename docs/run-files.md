@@ -232,6 +232,11 @@ protocol checkpoints. Values retain their file units; no mass, time or
 temperature conversion is automatic. See [supported styles, coefficient
 definitions and limitations](native-coverage.md).
 
+For EAM, `"array_backend":"numpy"` selects the optional array force path
+when using array dynamics, such as CLI `--backend numpy`. The default EAM
+force path is `"reference"`; selecting an array integrator alone does not
+accelerate it. [EAM geometry and checkpoint scope](eam-numpy.md).
+
 Add `"constraints":{"bonds":[[0,1,1.0],[1,2,1.2]]}` at top level to hold
 these two distances fixed. The integrator projects positions and velocities
 and subtracts two constraint degrees of freedom from temperature. Fixed-cell

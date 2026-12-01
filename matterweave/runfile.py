@@ -511,6 +511,7 @@ def _parse(data):
                 continue
             if field == 'twisting' and value == 'marshall':
                 continue
+            if name=='eam' and field=='array_backend':continue
             if field not in ('style', 'pair', 'activations', 'cutoff_function', 'symmetry_functions', 'image_special_bonds', 'electrostatics', 'polarization', 'walls', 'mode', 'damping', 'tangential', 'region', 'wall', 'expression', 'cutoff_mode', 'interpolation', 'search', 'mix', 'method', 'differentiation',
                              'neutralizing_background', 'special_bonds', 'elements', 'type_elements', 'records', 'library', 'parameters', 'atom_parameters', 'charge_method', 'summation', 'equilibrate_charges', 'enobonds', 'lgvdw', 'lj', 'torsion', 'limit_damping', 'lever_arm', 'history', 'axis', 'side', 'face', 'allow_periodic', 'virial_mode', 'include_charge_charge'):
                 _numbers(value, f'{name}.{field}')

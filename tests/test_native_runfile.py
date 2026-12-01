@@ -37,6 +37,28 @@ class RunFiles(TestCase):
             self.assertNotIn('file',potential_spec(run.potentials[0]))
 
 
+    def test_file_and_embedded_eam_accept_validated_backend_selection(self):
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            write_funcfl(directory/'model.eam')
+            for backend in ('reference', 'numpy'):
+                descriptor = dict(style='eam', file='model.eam', format='funcfl', element='X', array_backend=backend)
+                source = directory/'run.json'
+                spec = dict(version=1, positions=[[0.,0.,0.],[1.,0.,0.]], box=[8.]*3, potentials=[descriptor])
+                source.write_text(json.dumps(spec))
+                run = read_run(source)
+                self.assertEqual(run.potentials[0].array_backend, backend)
+                embedded = potential_spec(run.potentials[0])
+                self.assertNotIn('file', embedded)
+                spec['potentials'] = [embedded]
+                source.write_text(json.dumps(spec))
+                self.assertEqual(read_run(source).potentials[0].array_backend, backend)
+                embedded['array_backend'] = 'unsupported'
+                source.write_text(json.dumps(spec))
+                with self.assertRaisesRegex(ValueError, 'array_backend'):
+                    read_run(source)
+
+
 @skipUnless(np is not None,'requires arrays extra')
 class Execution(TestCase):
     def test_protocol_checkpoint_embeds_external_tables(self):
