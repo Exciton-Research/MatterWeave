@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullLocator
 import numpy as np
 
 from benchmarks.followup_analysis import replica_interval
@@ -52,7 +53,7 @@ def response(report):
         value = reference[key+"_GPa"] if key != "B" else (reference["C11_GPa"]+2*reference["C12_GPa"])/3
         axis.scatter([300], [value], marker="D", s=24, color="#333333", zorder=5, label="300-K ultrasonic context")
         axis.set(xlabel="Temperature (K)", ylabel=key+" (GPa)")
-    axes[0, 0].set(xlabel="Temperature (K)", ylabel="Mean lattice parameter (angstrom)")
+    axes[0, 0].set(xlabel="Temperature (K)", ylabel="Lattice parameter (angstrom)")
     expansion = report["expansion"]
     axis = axes[0, 1]
     for index, row in enumerate(expansion):
@@ -90,7 +91,7 @@ def diagnostics(report, drift):
             error(axes[0, 1], [index+offset], [estimate], fmt=marker, color="#2775a5" if key == "C44" else "#cc7434", label=key if index == 0 else None)
     axes[0, 1].axhline(0, color="gray", linestyle="--")
     axes[0, 1].set_xticks(range(4), labels, rotation=25)
-    axes[0, 1].set(xlabel="Atoms / temperature (K)", ylabel="Late-minus-early stiffness (GPa)")
+    axes[0, 1].set(xlabel="Atoms / temperature (K)", ylabel="Late - early stiffness (GPa)")
     axes[0, 1].legend(fontsize=8)
     for temperature, marker in ((300, "o"), (600, "s")):
         rows = [row for row in report["replica_stiffness"] if row["particles"] == 108 and row["replica"] == 0 and row["target"] == temperature]
@@ -105,7 +106,9 @@ def diagnostics(report, drift):
         for engine, marker in (("native", "o-"), ("lammps", "s--")):
             axes[1, 1].loglog([row["dt_ps"]*1000 for row in rows], [row["engines"][engine]["maximum_recorded_energy_drift_eV_per_atom"] for row in rows], marker, color=color,
                             label=f"{particles}, "+("MW" if engine == "native" else "LMP"))
-    axes[1, 1].set(xlabel="NVE timestep (fs)", ylabel="Max recorded energy drift (eV/atom)")
+    axes[1, 1].set(xlabel="NVE timestep (fs)", ylabel="Recorded max energy drift (eV/atom)")
+    axes[1, 1].set_xticks((1, 2, 4), ("1", "2", "4"))
+    axes[1, 1].xaxis.set_minor_locator(NullLocator())
     axes[1, 1].legend(fontsize=7)
     for axis, title in zip(axes.flat, ("A. Replica block range", "B. Sampling-window sensitivity", "C. Single-replica strain sensitivity", "D. Same-phase timestep control")):
         axis.set_title(title, fontsize=10); axis.grid(alpha=.2)
@@ -119,7 +122,7 @@ def throughput(report):
         for engine, offset, color in (("native", -.16, "#2775a5"), ("lammps", .16, "#cc7434")):
             for axis, key, factor in ((axes[0], "steps_per_second", 1), (axes[1], "process_peak_rss_KiB", 1/1024)):
                 values = [row["engines"][engine][key]*factor for row in rows]
-                axis.scatter([index+offset]*3, values, s=22, color=color, label=("MatterWeave" if engine == "native" else "LAMMPS") if index == 0 else None)
+                axis.scatter(index+offset+np.array((-.035, 0, .035)), values, s=22, color=color, label=("MatterWeave" if engine == "native" else "LAMMPS") if index == 0 else None)
                 axis.plot([index+offset-.06,index+offset+.06], [np.median(values)]*2, color=color)
     axes[0].set(yscale="log", ylabel="Integration steps per second")
     axes[1].set(ylabel="Per-process peak RSS (MiB)")
@@ -128,6 +131,24 @@ def throughput(report):
     axes[0].set_title("A. Three isolated 2,000-step trials", fontsize=10)
     axes[1].set_title("B. Process memory, including setup", fontsize=10)
     save(fig, "copper-temperature-throughput")
+
+
+def center_motion(report):
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.8))
+    for axis, particles in zip(axes, (108, 256)):
+        for index, temperature in enumerate(report["settings"]["temperatures_K"]):
+            rows = [row for row in report["cases"].values() if row["ensemble"] == "npt"
+                    and row["case"]["particles"] == particles and row["case"]["target"] == temperature]
+            values = [100*row["metrics"]["native"]["means"]["com_kinetic_fraction"] for row in rows]
+            axis.scatter(index+np.linspace(-.13, .13, len(values)), values, s=23,
+                         color=COLORS[particles], label="Independent roots" if index == 0 else None)
+            axis.scatter([index], [np.mean(values)], marker="D", s=30, color="#222222",
+                         label="Four-root mean" if index == 0 else None)
+        axis.axhline(100/particles, color="gray", linestyle="--", label="Maxwell expectation 1/N")
+        axis.set_xticks((0, 1), ("300", "600"))
+        axis.set(xlabel="Target temperature (K)", ylabel="COM kinetic fraction (%)", title=f"N={particles}")
+        axis.set_ylim(bottom=0); axis.grid(alpha=.2); axis.legend(fontsize=6.5)
+    save(fig, "copper-temperature-center-motion")
 
 
 def tables(report, timing):
@@ -141,10 +162,10 @@ def tables(report, timing):
             lines.append(f"{group['particles']} & {group['target_K']} & {label} & "+" & ".join(pm(stiffness[key]) for key in ("C11","C12","C44","B"))+r"\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (PAPER/"generated/copper-temperature-stiffness.tex").write_text("\n".join(lines)+"\n")
-    lines = [r"\begin{tabular}{rrllll}", r"\toprule", r"$N$ & $T$ (K) & $a$ (MW, \AA) & $a$ (LMP, \AA) & MW $T$ (K) & MW $P$ (GPa)\\", r"\midrule"]
+    lines = [r"\begin{tabular}{rrllllr}", r"\toprule", r"$N$ & $T$ (K) & $a$ (MW, \AA) & $a$ (LMP, \AA) & MW $T$ (K) & MW $P$ (GPa) & $f_{\rm COM}$ (\%)\\", r"\midrule"]
     for group in report["groups"]:
         native, source = (group["engines"][engine]["npt"] for engine in ("native","lammps"))
-        lines.append(f"{group['particles']} & {group['target_K']} & "+" & ".join((pm(native["lattice"],5),pm(source["lattice"],5),pm(native["temperature"],1),pm(native["pressure"],3)))+r"\\")
+        lines.append(f"{group['particles']} & {group['target_K']} & "+" & ".join((pm(native["lattice"],5),pm(source["lattice"],5),pm(native["temperature"],1),pm(native["pressure"],3),f"{100*native['com_kinetic_fraction']['mean']:.2f}"))+r"\\")
     lines += [r"\bottomrule",r"\end{tabular}"]
     (PAPER/"generated/copper-temperature-lattice.tex").write_text("\n".join(lines)+"\n")
     lines = [r"\begin{tabular}{rlrrr}",r"\toprule",r"$N$ & Engine & Log expansion ($10^{-6}$ K$^{-1}$) & Lower & Upper\\",r"\midrule"]
@@ -192,8 +213,8 @@ def main():
     report=json.loads((data/"analysis.json").read_text())
     drift=json.loads((data/"controls/timestep/results.json").read_text());timing=json.loads((data/"controls/throughput/results.json").read_text())
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9})
-    response(report);diagnostics(report,drift);throughput(timing);tables(report,timing)
-    files=[PAPER/(name+suffix) for name in ("copper-temperature-figure","copper-temperature-diagnostics","copper-temperature-throughput") for suffix in (".pdf",".png")]
+    response(report);diagnostics(report,drift);throughput(timing);center_motion(report);tables(report,timing)
+    files=[PAPER/(name+suffix) for name in ("copper-temperature-figure","copper-temperature-diagnostics","copper-temperature-throughput","copper-temperature-center-motion") for suffix in (".pdf",".png")]
     files += [PAPER/"generated"/("copper-temperature-"+name+".tex") for name in ("stiffness","lattice","expansion","timing","numbers")]
     write_json(PAPER/"copper-temperature-evidence.json",dict(source_evidence_sha256=digest(data/"evidence.json"),generator_sha256=digest(__file__),
         input_sha256={name:digest(data/name) for name in ("analysis.json","controls/timestep/results.json","controls/throughput/results.json")},
