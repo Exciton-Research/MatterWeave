@@ -1,0 +1,32 @@
+{
+  "particles": 256,
+  "target_K": 600,
+  "ensemble": "NPT",
+  "steps": 80,
+  "dt_ps": 0.002,
+  "thermal_dof": 765,
+  "extra_dof": 3,
+  "maximum_absolute_error": 1e-08,
+  "errors": {
+    "positions_A": 3.730349362740526e-14,
+    "velocities_A_per_ps": 9.352518759442319e-13,
+    "forces_eV_per_A": 2.6711965972481266e-13,
+    "box_A": 7.105427357601002e-15,
+    "potential_eV": 8.640199666842818e-12,
+    "kinetic_eV": 1.0480505352461478e-13,
+    "pressure_eV_per_A3": 1.3912482277333993e-15
+  },
+  "passed": true,
+  "maximum_absolute_total_momentum": 6.38378239159465e-16,
+  "maximum_source_momentum": 6.019490461639521e-16,
+  "momentum_tolerance_eV_ps_per_A": 1e-10,
+  "exact_checkpoint": true,
+  "native_seconds": 0.18569784704595804,
+  "source_sha256": {
+    "checkpoint.npz": "bf03f8bb822670d95e4487c49c30b2bd30dfa1ba66237a4296dcbb7bc832f5b3",
+    "lammps/dump": "490b288e58bf5a13f3bbcc16014da3bed3cc6415e43869eec132ad258106b98e",
+    "lammps/in.run": "e5793a88b5c8cf1a6398536edc24db1983314c6107ed8b1e4b3e827f1bf1c480",
+    "lammps/screen.txt": "d527153835b49a32a86269b97dd5326c37770f071dcb36c6a1f853bdba59fd38",
+    "lammps/system.data": "09696a732bbe321473d830a1c8cec14091aff51c0c5c60c0aa157f555e914cb1"
+  }
+}

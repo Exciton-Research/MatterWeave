@@ -1,0 +1,53 @@
+{
+  "particles": 108,
+  "dt_ps": 0.002,
+  "steps": 20000,
+  "geometry": "base",
+  "order": [
+    "lammps",
+    "native"
+  ],
+  "engines": {
+    "lammps": {
+      "engine": "lammps",
+      "particles": 108,
+      "steps": 20000,
+      "dt_ps": 0.002,
+      "integration_seconds": 1.19626,
+      "process_peak_rss_KiB": 13812.0,
+      "process_wall_seconds": 1.2,
+      "process_user_seconds": 1.19,
+      "process_system_seconds": 0.0,
+      "steps_per_second": 16718.77351077525,
+      "maximum_recorded_energy_drift_eV_per_atom": 1.3404374087671116e-05,
+      "recorded_energy_slope_eV_per_atom_ps": -2.2405205477135453e-07
+    },
+    "native": {
+      "engine": "native",
+      "backend": "numpy",
+      "geometry": "base",
+      "particles": 108,
+      "steps": 20000,
+      "dt_ps": 0.002,
+      "integration_seconds": 24.420169632998295,
+      "integration_cpu_seconds": 24.414636525,
+      "process_peak_rss_KiB": 85124,
+      "maximum_all_step_energy_drift_eV_per_atom": 1.5143100756947408e-05,
+      "steps_per_second": 818.9951298689816,
+      "maximum_recorded_energy_drift_eV_per_atom": 1.3404374065565341e-05,
+      "recorded_energy_slope_eV_per_atom_ps": -2.2405204893020456e-07
+    }
+  },
+  "throughput_ratio": 20.4137642594405,
+  "source_sha256": {
+    "lammps/in.run": "f1bf63ac7028362b58c53e71f76d62b624c87ad80559bd8b34f14b9ba0d4fdfd",
+    "lammps/measurement.json": "0a7152ef069b3a89dc4beb943e98162d92559af0640fbf6a4f8b1c66a0eb35c0",
+    "lammps/observations.csv": "2bb0938f64d1de93e04e9b410d398f6de5378659f443e42b6eb504491f724091",
+    "lammps/process-time.txt": "6f6a16b9411069355d02e591f94b47cd55b695381f17380ee90a9ace6244e44f",
+    "lammps/screen.txt": "e39bee15f477a17067ef7f456494d45200adbdeab39bddb61d263c7070f06cea",
+    "lammps/system.data": "5948d341844ce3faed234a8125521029f66b1ea64002932cb11a8759db130172",
+    "native/measurement.json": "97bf6cf131f9e83fc0788c83fb7468aa8646ae659f89b589add85d44c495be10",
+    "native/observations.csv": "23c0396df1b145aaea5a2e04b1ce52e2b9f500f2a15ca82aea31fe6fb01bf0a3",
+    "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "kind": "timestep",
+  "planned": 6,
+  "cases": [
+    {
+      "particles": 108,
+      "dt_ps": 0.001,
+      "steps": 10000,
+      "geometry": "base",
+      "order": [
+        "native",
+        "lammps"
+      ],
+      "engines": {
+        "native": {
+          "engine": "native",
+          "backend": "numpy",
+          "geometry": "base",
+          "particles": 108,
+          "steps": 10000,
+          "dt_ps": 0.001,
+          "integration_seconds": 8.282732810941525,
+          "integration_cpu_seconds": 8.116490588,
+          "process_peak_rss_KiB": 78484,
+          "maximum_all_step_energy_drift_eV_per_atom": 4.978110869434137e-06,
+          "steps_per_second": 1207.3309894519305,
+          "maximum_recorded_energy_drift_eV_per_atom": 4.7548926131766066e-06,
+          "recorded_energy_slope_eV_per_atom_ps": -5.980393229638219e-08
+        },
+        "lammps": {
+          "engine": "lammps",
+          "particles": 108,
+          "steps": 10000,
+          "dt_ps": 0.001,
+          "integration_seconds": 0.47001,
+          "process_peak_rss_KiB": 13656.0,
+          "process_wall_seconds": 0.47,
+          "process_user_seconds": 0.47,
+          "process_system_seconds": 0.0,
+          "steps_per_second": 21276.14306078594,
+          "maximum_recorded_energy_drift_eV_per_atom": 4.754892600544736e-06,
+          "recorded_energy_slope_eV_per_atom_ps": -5.980393232857466e-08
+        }
+      },
+      "throughput_ratio": 17.622460821985754,
+      "source_sha256": {
+        "lammps/in.run": "14917fa329bff64f129cbf004879e0aab350bfa5bf83b52857c6c500ce189dc6",
+        "lammps/measurement.json": "90944ee22e498a6b917d6a089f45bbac047f3550e931783a77947739286db2bf",
+        "lammps/observations.csv": "4d3d7afe8b71426620d2251adba0de1c23da1bd56379489b65e442d8a1f07c81",
+        "lammps/process-time.txt": "4195bb5f38abdb9c1d6d85404803388545536f4d1667f941c7454264838eac5e",
+        "lammps/screen.txt": "16c36acd624890435a1a100c1ae3a17647b5f7d9c23e7f753c74c30c32b18a50",
+        "lammps/system.data": "5948d341844ce3faed234a8125521029f66b1ea64002932cb11a8759db130172",
+        "native/measurement.json": "fc626bbf268877b99bce6fc9c8e1fbfe972e2c33a13a9039e07b10369602ac6d",
+        "native/observations.csv": "e5b0d4bc838c9c054a1ad91b7209896072e9f73927cb6f2086b3c7c5c645983b",
+        "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "particles": 108,
+      "dt_ps": 0.002,
+      "steps": 5000,
+      "geometry": "base",
+      "order": [
+        "lammps",
+        "native"
+      ],
+      "engines": {
+        "lammps": {
+          "engine": "lammps",
+          "particles": 108,
+          "steps": 5000,
+          "dt_ps": 0.002,
+          "integration_seconds": 0.26245,
+          "process_peak_rss_KiB": 13984.0,
+          "process_wall_seconds": 0.26,
+          "process_user_seconds": 0.26,
+          "process_system_seconds": 0.0,
+          "steps_per_second": 19051.247856734615,
+          "maximum_recorded_energy_drift_eV_per_atom": 1.2663864576775605e-05,
+          "recorded_energy_slope_eV_per_atom_ps": 3.539507583616192e-07
+        },
+        "native": {
+          "engine": "native",
+          "backend": "numpy",
+          "geometry": "base",
+          "particles": 108,
+          "steps": 5000,
+          "dt_ps": 0.002,
+          "integration_seconds": 3.8713889879873022,
+          "integration_cpu_seconds": 3.867570319,
+          "process_peak_rss_KiB": 78484,
+          "maximum_all_step_energy_drift_eV_per_atom": 1.3345263348519944e-05,
+          "steps_per_second": 1291.5261203445878,
+          "maximum_recorded_energy_drift_eV_per_atom": 1.2663864570985996e-05,
+          "recorded_energy_slope_eV_per_atom_ps": 3.539507581056973e-07
+        }
+      },
+      "throughput_ratio": 14.750958231995815,
+      "source_sha256": {
+        "lammps/in.run": "891ee63e5f131d209ac5b3c8f9b583f88d05b27048c5712925d9d4ce1f5796f0",
+        "lammps/measurement.json": "acc9d92ef89fbf3473a1580ec540fe619694ecc738458706008c36630e5b4d57",
+        "lammps/observations.csv": "ddccfdd1752d3933a5ca3af67f617a1ffee3e30d560f79edac7ab70ed9579398",
+        "lammps/process-time.txt": "803719ac89d98c810dd79313a1f4c3a28c2e14607a2f9206d800f059952833c9",
+        "lammps/screen.txt": "a15b44f1c088330796348898b6c4fb52eac0e0d73234dafda0017fbcc6c002b8",
+        "lammps/system.data": "5948d341844ce3faed234a8125521029f66b1ea64002932cb11a8759db130172",
+        "native/measurement.json": "0f6039a310f0e303233fb4ad1245839f59dd5a365e1d7c45cfc62b57be2cba94",
+        "native/observations.csv": "610a2b4d4f590e0a5c156cc55df52db74a80e004e9d70320dff7c831949f5a4b",
+        "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "particles": 108,
+      "dt_ps": 0.004,
+      "steps": 2500,
+      "geometry": "base",
+      "order": [
+        "native",
+        "lammps"
+      ],
+      "engines": {
+        "native": {
+          "engine": "native",
+          "backend": "numpy",
+          "geometry": "base",
+          "particles": 108,
+          "steps": 2500,
+          "dt_ps": 0.004,
+          "integration_seconds": 3.1611120370216668,
+          "integration_cpu_seconds": 3.160840238,
+          "process_peak_rss_KiB": 78484,
+          "maximum_all_step_energy_drift_eV_per_atom": 6.714468199588821e-05,
+          "steps_per_second": 790.8609282812537,
+          "maximum_recorded_energy_drift_eV_per_atom": 6.302652962349216e-05,
+          "recorded_energy_slope_eV_per_atom_ps": 8.680529882918917e-07
+        },
+        "lammps": {
+          "engine": "lammps",
+          "particles": 108,
+          "steps": 2500,
+          "dt_ps": 0.004,
+          "integration_seconds": 0.23994,
+          "process_peak_rss_KiB": 13796.0,
+          "process_wall_seconds": 0.24,
+          "process_user_seconds": 0.24,
+          "process_system_seconds": 0.0,
+          "steps_per_second": 10419.271484537801,
+          "maximum_recorded_energy_drift_eV_per_atom": 6.302652962717646e-05,
+          "recorded_energy_slope_eV_per_atom_ps": 8.680529885117157e-07
+        }
+      },
+      "throughput_ratio": 13.174593802707621,
+      "source_sha256": {
+        "lammps/in.run": "ba9a81957bc98a80d0424b1fb2118307c2393dfa42600a3dac5e707a95531fee",
+        "lammps/measurement.json": "fc30171f7312e692368b0993a76956c59e79c25fd514329756763d0dd3d36e05",
+        "lammps/observations.csv": "6911da9929111c1dad350f30063f90543782d8ea7d07a9ff14696a17aec5cceb",
+        "lammps/process-time.txt": "c2ba099f709a5985bd9b7951b3ea4d1285e3799019fdd546c7569bcf6636e08d",
+        "lammps/screen.txt": "9ecfb744b189eb3977e767442fa7e61d3b423f136a4daf7e0024d5d137dcc461",
+        "lammps/system.data": "5948d341844ce3faed234a8125521029f66b1ea64002932cb11a8759db130172",
+        "native/measurement.json": "16a1ad147d5d060f0819b4f8c91d0ede16cf57d904971272059cd978cab568a5",
+        "native/observations.csv": "43f3bb17b935fd843116cc06e1ee63f6c8ca5d94bb68b56cee6538840d5080b7",
+        "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "particles": 864,
+      "dt_ps": 0.001,
+      "steps": 10000,
+      "geometry": "base",
+      "order": [
+        "lammps",
+        "native"
+      ],
+      "engines": {
+        "lammps": {
+          "engine": "lammps",
+          "particles": 864,
+          "steps": 10000,
+          "dt_ps": 0.001,
+          "integration_seconds": 5.54871,
+          "process_peak_rss_KiB": 14332.0,
+          "process_wall_seconds": 5.55,
+          "process_user_seconds": 5.55,
+          "process_system_seconds": 0.0,
+          "steps_per_second": 1802.2206963420326,
+          "maximum_recorded_energy_drift_eV_per_atom": 2.374221322851453e-06,
+          "recorded_energy_slope_eV_per_atom_ps": 2.3460234874902215e-07
+        },
+        "native": {
+          "engine": "native",
+          "backend": "numpy",
+          "geometry": "base",
+          "particles": 864,
+          "steps": 10000,
+          "dt_ps": 0.001,
+          "integration_seconds": 51.38424995099194,
+          "integration_cpu_seconds": 51.360050947000005,
+          "process_peak_rss_KiB": 83960,
+          "maximum_all_step_energy_drift_eV_per_atom": 2.5496773422109647e-06,
+          "steps_per_second": 194.61216247269473,
+          "maximum_recorded_energy_drift_eV_per_atom": 2.374221388116119e-06,
+          "recorded_energy_slope_eV_per_atom_ps": 2.3460234925972216e-07
+        }
+      },
+      "throughput_ratio": 9.260575872768975,
+      "source_sha256": {
+        "lammps/in.run": "14917fa329bff64f129cbf004879e0aab350bfa5bf83b52857c6c500ce189dc6",
+        "lammps/measurement.json": "565cca7340faac7c05d68844d066cc7105de9eee7c5e9779e062b62754a86b7f",
+        "lammps/observations.csv": "eee2eeb5cc225ddc77b0466433641b99f9328d00f923ac055196c99d1462cd3e",
+        "lammps/process-time.txt": "55565fdbed24bc8ab67f9538e5df55da7d19acfd01941c53932c364a193aec49",
+        "lammps/screen.txt": "00a0d09e147b7d1b71003208bc860d646aa183b7af009e2988b452343e762277",
+        "lammps/system.data": "16ef49e910c6833ce0ba6d03291e37404c5029c20df5477d77956864fc96e584",
+        "native/measurement.json": "e0757b74dcd409cba96a64a2e6a734cc76d174f63cdd06c61489cd21c42a37a1",
+        "native/observations.csv": "a97281994cd066e76ba8d17c2d93f7cd249f2cca893746d35e09b945e4dfaeae",
+        "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "particles": 864,
+      "dt_ps": 0.002,
+      "steps": 5000,
+      "geometry": "base",
+      "order": [
+        "native",
+        "lammps"
+      ],
+      "engines": {
+        "native": {
+          "engine": "native",
+          "backend": "numpy",
+          "geometry": "base",
+          "particles": 864,
+          "steps": 5000,
+          "dt_ps": 0.002,
+          "integration_seconds": 26.54558140190784,
+          "integration_cpu_seconds": 26.537322844000002,
+          "process_peak_rss_KiB": 83960,
+          "maximum_all_step_energy_drift_eV_per_atom": 7.5341297960878565e-06,
+          "steps_per_second": 188.35526426408006,
+          "maximum_recorded_energy_drift_eV_per_atom": 7.356560578420647e-06,
+          "recorded_energy_slope_eV_per_atom_ps": 4.345981793572033e-07
+        },
+        "lammps": {
+          "engine": "lammps",
+          "particles": 864,
+          "steps": 5000,
+          "dt_ps": 0.002,
+          "integration_seconds": 2.38207,
+          "process_peak_rss_KiB": 14300.0,
+          "process_wall_seconds": 2.39,
+          "process_user_seconds": 2.38,
+          "process_system_seconds": 0.0,
+          "steps_per_second": 2099.0147224892635,
+          "maximum_recorded_energy_drift_eV_per_atom": 7.356560588420878e-06,
+          "recorded_energy_slope_eV_per_atom_ps": 4.3459817971636996e-07
+        }
+      },
+      "throughput_ratio": 11.143913235928347,
+      "source_sha256": {
+        "lammps/in.run": "891ee63e5f131d209ac5b3c8f9b583f88d05b27048c5712925d9d4ce1f5796f0",
+        "lammps/measurement.json": "6ebcc6f1608c9833d407f336698cccb04fba73bfd660c0671f9554f3ee0ac1fc",
+        "lammps/observations.csv": "878c8993c4955818362bb4ebe8a31a37271580fd7753c3a38214a85c8c15da56",
+        "lammps/process-time.txt": "53272ada89d7b4fa0f23a3007cbf5b4330f75b6a0dd41f550ffc6aa7b868bf37",
+        "lammps/screen.txt": "601eac0865eda42036db600b64b1902782ffca3ee5d9853583a496b4e80723b5",
+        "lammps/system.data": "16ef49e910c6833ce0ba6d03291e37404c5029c20df5477d77956864fc96e584",
+        "native/measurement.json": "1c769fc23e328b2e9e72c42ef475e1c067f0deeaeaab97e266980706d8c2ee92",
+        "native/observations.csv": "8119891877725a0075781d39f42e856e5049723650ca1d6987eb68e9d8364eb6",
+        "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "particles": 864,
+      "dt_ps": 0.004,
+      "steps": 2500,
+      "geometry": "base",
+      "order": [
+        "lammps",
+        "native"
+      ],
+      "engines": {
+        "lammps": {
+          "engine": "lammps",
+          "particles": 864,
+          "steps": 2500,
+          "dt_ps": 0.004,
+          "integration_seconds": 1.30231,
+          "process_peak_rss_KiB": 14392.0,
+          "process_wall_seconds": 1.31,
+          "process_user_seconds": 1.3,
+          "process_system_seconds": 0.0,
+          "steps_per_second": 1919.665824573258,
+          "maximum_recorded_energy_drift_eV_per_atom": 2.3790813270562904e-05,
+          "recorded_energy_slope_eV_per_atom_ps": -9.973431880160984e-07
+        },
+        "native": {
+          "engine": "native",
+          "backend": "numpy",
+          "geometry": "base",
+          "particles": 864,
+          "steps": 2500,
+          "dt_ps": 0.004,
+          "integration_seconds": 15.503412418067455,
+          "integration_cpu_seconds": 15.497413802999999,
+          "process_peak_rss_KiB": 83960,
+          "maximum_all_step_energy_drift_eV_per_atom": 2.526746860835542e-05,
+          "steps_per_second": 161.2548213634913,
+          "maximum_recorded_energy_drift_eV_per_atom": 2.3790813325301013e-05,
+          "recorded_energy_slope_eV_per_atom_ps": -9.973431877574148e-07
+        }
+      },
+      "throughput_ratio": 11.9045483932915,
+      "source_sha256": {
+        "lammps/in.run": "ba9a81957bc98a80d0424b1fb2118307c2393dfa42600a3dac5e707a95531fee",
+        "lammps/measurement.json": "2a67783c289261fa63990c23962c7bed0ad752a72c90f25acf5bd98891818e59",
+        "lammps/observations.csv": "b0849252eaf5681cc9554cde16aa6e06f23e426191ba63045e3ad9cd34cbfa63",
+        "lammps/process-time.txt": "48fd8a14099bf4535a2a172649fb6e71e63e182322288796ab1392cd12456740",
+        "lammps/screen.txt": "3905d4badd8ece309782eb66794bfbaa50f9ec8d1d5ac4286b197a6c3e8a96ff",
+        "lammps/system.data": "16ef49e910c6833ce0ba6d03291e37404c5029c20df5477d77956864fc96e584",
+        "native/measurement.json": "d29a925669a30d5feba4f939a2f0c815812fee72539d6e50a6c2e6d8907f374f",
+        "native/observations.csv": "3f71faec53d7c7ce03af8304b33ffe6ca0087691ae3963a9dba71b9c1857d232",
+        "native/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "environment_sha256": "20ad2105f78bca6c703ecef75822c4e8c9c358f14cc899b2250dff1a5f93db1e"
+}

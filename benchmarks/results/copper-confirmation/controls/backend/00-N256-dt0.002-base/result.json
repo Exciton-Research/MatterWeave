@@ -1,0 +1,51 @@
+{
+  "particles": 256,
+  "dt_ps": 0.002,
+  "steps": 200,
+  "geometry": "base",
+  "order": [
+    "reference",
+    "numpy"
+  ],
+  "engines": {
+    "reference": {
+      "engine": "native",
+      "backend": "reference",
+      "geometry": "base",
+      "particles": 256,
+      "steps": 200,
+      "dt_ps": 0.002,
+      "integration_seconds": 32.37930206907913,
+      "integration_cpu_seconds": 32.36579571,
+      "process_peak_rss_KiB": 79272,
+      "maximum_all_step_energy_drift_eV_per_atom": 2.96023463919326e-06,
+      "steps_per_second": 6.176785391275978,
+      "maximum_recorded_energy_drift_eV_per_atom": 2.5511604113681585e-06,
+      "recorded_energy_slope_eV_per_atom_ps": 9.20043711531062e-07
+    },
+    "numpy": {
+      "engine": "native",
+      "backend": "numpy",
+      "geometry": "base",
+      "particles": 256,
+      "steps": 200,
+      "dt_ps": 0.002,
+      "integration_seconds": 0.6329236509045586,
+      "integration_cpu_seconds": 0.6327973250000001,
+      "process_peak_rss_KiB": 79272,
+      "maximum_all_step_energy_drift_eV_per_atom": 2.960234643190063e-06,
+      "steps_per_second": 315.99387969491266,
+      "maximum_recorded_energy_drift_eV_per_atom": 2.5511604140326938e-06,
+      "recorded_energy_slope_eV_per_atom_ps": 9.200437135323287e-07
+    }
+  },
+  "throughput_ratio": 51.15830641310914,
+  "source_sha256": {
+    "numpy/measurement.json": "503e1a23ab437073f63e5360b94f364404821dc51a6e932b8884d2cc2180c2ef",
+    "numpy/observations.csv": "5cf10e132a2f67a82eb101f131dec5101c47fd56e674b78bea24f42b22f6fea2",
+    "numpy/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reference/measurement.json": "afd82744faac3c4b03abb6f0115771b323f874da75d7d6c5d0741634c142d519",
+    "reference/observations.csv": "99ac33102aa2af2c4fb803072dbbf8dce33ff7be979cc6e678faea1bcbfe2fc5",
+    "reference/screen.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
