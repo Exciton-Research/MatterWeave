@@ -31,6 +31,13 @@ The [interacting-fluid study](fluid-free-energy.md) separately examines
 sampling, local structure, overlap and independent-replica uncertainty.
 Its physical conclusions are not implied by package tests.
 
+The [fixed fresh-seed follow-up](fluid-confirmation.md) records all 192
+trajectories, including the unresolved small-system precision gain and
+eight large-system coarse default-initialization mismatches. Negative
+independent checks remain explicit in the scientific records; they are
+not converted into passing checks by changing tolerances. Numerical
+analysis, sampling uncertainty and physical accuracy remain separate.
+
 ## Historical audited snapshot
 
 The [2026-11-30 audit-fix record](../benchmarks/results/audit-fixes/README.md)

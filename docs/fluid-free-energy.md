@@ -1,5 +1,10 @@
 # Interacting-fluid free energy and local structure
 
+This guide describes the exploratory pilot. The [fixed follow-up](fluid-confirmation.md)
+uses fresh seeds and three particle counts; it does not establish the
+small-system precision gain at the current uncertainty and exposes weak
+large-system connectivity. The paper presents both records.
+
 This example calculates the excess Helmholtz free energy of a specified
 finite Lennard-Jones fluid and tests a targeted change to its alchemical
 sampling schedule. It uses `NumpySoftCoreLennardJones` for trajectories,

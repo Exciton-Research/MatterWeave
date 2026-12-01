@@ -22,6 +22,11 @@
 - An interacting-fluid study connects local pair structure, overlap and
   paired replica precision. The scientific manuscript centers this study;
   the software audit is retained as Supporting Information.
+- A fixed fresh-seed follow-up adds 32-, 108- and 256-particle controls,
+  structural thinning and trajectory-prefix analyses. The original small
+  pilot's precision gain is not independently established at the new
+  uncertainty; large-system weak connectivity and initialization
+  discrepancies are retained with the data and discussed in the paper.
 - Final release verification requires a successful twelve-job CI receipt
   for the exact commit, along with confirmed license and citation metadata.
 

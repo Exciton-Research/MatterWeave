@@ -36,23 +36,29 @@ not assume the midpoint benefit generalizes.
 From a Git checkout with the arrays extra installed:
 
 ```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. \
-  python3 -m benchmarks.fluid_confirmation --particles 32 --out build/confirmation-32
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. \
-  python3 -m benchmarks.fluid_confirmation --particles 108 --out build/confirmation-108
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. \
-  python3 -m benchmarks.fluid_confirmation --particles 256 --out build/confirmation-256
+for particles in 32 108 256; do
+  for replica in 0 1 2 3 4 5 6 7; do
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=. \
+      python3 -m benchmarks.fluid_confirmation --particles "$particles" \
+      --replica "$replica" --out "build/confirmation-$particles"
+  done
+  python3 -m benchmarks.fluid_confirmation_analysis --particles "$particles" \
+    --data "build/confirmation-$particles" --merge --workers 8
+done
 ```
 
 Each completed replica has a receipt and raw files under `replicas/`.
 Repeating a command reuses only completed replicas whose collection identity
 and data hashes match. An interrupted replica is restarted in full. Optional
-`--cpu` binds one collector to an allowed Linux CPU. Parallel collectors use
-separate output directories; timings are not scientific outcomes.
+`--cpu` binds one collector to an allowed Linux CPU. Collectors for different particle counts use separate output directories;
+workers for distinct replicas of one size share a parent directory and
+write separate replica folders. Timings are not scientific outcomes.
 
-The program merges replica observations into `samples.csv` and `structure.csv`,
-records endpoint controls and runtime digests, and analyzes the paired schedules.
-`--analyze-only` reuses a complete merged observation directory.
+The reference-analysis command merges observations into `samples.csv` and
+`structure.csv`, records endpoint controls and runtime digests, and analyzes
+the paired schedules. The collection driver also offers `--analyze-only`
+for the original unconditioned reference analysis. The conditioned command
+above is used for the published follow-up.
 
 ## Interpretation
 
@@ -125,3 +131,75 @@ Independent PyMBAR always uses the original unshifted energies. This
 comparison also checks any floating-point rounding introduced by subtracting
 the constants. Conditioning code hashes and solver diagnostics are saved.
 The sampling protocol file itself remains unchanged.
+
+## Preserve independent-analysis failures
+
+The independent checker writes its report before returning a nonzero exit
+status when a fixed comparison tolerance is exceeded. For a scientific
+collection that must retain negative outcomes, `--record-mismatches` keeps
+the pipeline running while the report's `passed` value remains false:
+
+```sh
+python3 -m benchmarks.fluid_independent --data build/confirmation-256 \
+  --out build/confirmation-256-independent.json --record-mismatches
+```
+
+This flag does not change tolerances or make a failed check pass. The report
+retains default, BAR-initialized and reference-initialized comparisons, solver
+warnings, and logarithmic count-flow diagnostics across ordered state cuts.
+Reference initialization is a consistency diagnostic, not independent
+confirmation. In the completed N=256 experiment, all eight coarse default
+comparisons fail the fixed tolerance, while all refined comparisons pass.
+The 32- and 108-particle default comparisons pass.
+
+## Completed results
+
+The records in `benchmarks/results/fluid-confirmation-32/`,
+`fluid-confirmation-108/` and `fluid-confirmation-256/` retain every fresh
+replica. Each directory contains raw energies and structure, primary
+results, independent checks in `validation.json` and prespecified sampling
+sensitivities in `summary.json`.
+
+| N | Seven-state F_ex/N | Eight-state F_ex/N | Primary cost ratio [bootstrap interval] |
+| --- | --- | --- | --- |
+| 32 | -0.3069 +/- 0.0419 | -0.3060 +/- 0.0315 | 0.654 [0.292, 5.069] |
+| 108 | -0.2172 +/- 0.0409 | -0.3067 +/- 0.0096 | 0.064 [0.015, 0.191] |
+| 256 | -0.1221 +/- 0.0273 | -0.2764 +/- 0.0125 | 0.243 [0.030, 0.765] |
+
+Energy intervals are approximate pointwise 95% Student half-widths. Ratios
+use the same per-schedule work proxy as the pilot. The 32-particle interval
+does not independently establish the original gain. Including structure in
+thinning gives ratios 0.912 [0.185, 4.052], 0.215 [0.103, 0.350] and
+0.769 [0.271, 3.525], respectively. The largest-system precision conclusion
+therefore depends on the thinning analysis.
+
+The minimum adjacent entry of the mean coarse overlap matrix decreases
+from 0.043 at N=32 to about 1.2e-21 at N=256; individual large-system links
+reach about 1e-28. The refined large-system minimum is about 0.0012.
+At activation 0.2, coordination changes from 0.673 to 0.686 between the
+smallest and largest systems, while the forward 0.2-to-0.4 work standard
+deviation rises from 11.7 to 34.1. Similar local contacts do not establish
+global reweighting overlap.
+
+All eight large-system coarse default PyMBAR comparisons fail the original
+2e-8-per-particle profile tolerance. Their initialization diagnostics and
+solver warnings remain in the report; smaller sizes and all refined cases
+pass. A separate logarithmic cut-flow check finds reference imbalances
+below 7.5e-11 across all follow-up cases, compared with a default independent
+imbalance reaching 74.4. These findings diagnose numerical sensitivity in a
+weakly connected data set; they do not make a physical accuracy claim.
+
+The changing refined means across particle counts cannot be assigned solely
+to finite-system thermodynamics while sampling and protocol sensitivity
+remain unresolved. No bulk extrapolation or material-specific prediction
+is made. Rebuild the scientific tables and figures with
+`python3 paper/generate_confirmation.py`; `paper/confirmation-evidence.json`
+records every input digest and the resulting summaries.
+
+All three follow-up ideal-pressure intervals contain the analytic value
+0.3. Maximum discrepancies in the ordinary force-shifted LJ endpoint
+controls are below 7e-13 in the specified units. Each control uses the
+first recorded configuration of a fully coupled trajectory. These checks
+assess endpoint implementation and an ideal limit, not absolute interacting
+free-energy accuracy. Only the original pilot compares two timesteps;
+the single-step follow-up does not separately bound its integration bias.
