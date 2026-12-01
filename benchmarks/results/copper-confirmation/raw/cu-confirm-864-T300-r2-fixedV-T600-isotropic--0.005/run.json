@@ -1,0 +1,60 @@
+{
+  "status": "completed",
+  "dt": 0.002,
+  "time_unit": "ps",
+  "ensemble": "NVT",
+  "case": {
+    "side": 6,
+    "particles": 864,
+    "target": 600,
+    "replica": 2,
+    "seed": 845119,
+    "name": "cu-confirm-864-T300-r2-fixedV-T600-isotropic--0.005",
+    "root_name": "cu-confirm-864-T300-r2",
+    "reference": "cold_npt_volume",
+    "reference_temperature": 300,
+    "mode": "isotropic",
+    "amount": -0.005,
+    "amplitude": 0.005,
+    "bath_seed": 2545119
+  },
+  "units": {
+    "temperature": "K",
+    "internal_temperature": "K",
+    "full_temperature": "K",
+    "potential": "eV",
+    "kinetic": "eV",
+    "total": "eV",
+    "pressure": "GPa",
+    "lattice": "angstrom",
+    "volume": "angstrom^3",
+    "com_kinetic_fraction": "fraction",
+    "pxx": "GPa",
+    "pyy": "GPa",
+    "pzz": "GPa",
+    "pxy": "GPa",
+    "pxz": "GPa",
+    "pyz": "GPa",
+    "com_px": "eV ps/angstrom",
+    "com_py": "eV ps/angstrom",
+    "com_pz": "eV ps/angstrom"
+  },
+  "thermal_dof": 2589,
+  "extra_dof": 3,
+  "particles": 864,
+  "target_temperature": 600,
+  "sampling": {
+    "momentum": "initial mass-weighted projection; zero net Langevin random force in NVT",
+    "thermal_dof": 2589,
+    "temperature_kind": "3N-3 velocity degrees of freedom",
+    "independent_root": "cu-confirm-864-T300-r2"
+  },
+  "observables": {
+    "internal_temperature": "Internal temperature",
+    "full_temperature": "Full 3N temperature",
+    "com_kinetic_fraction": "COM kinetic fraction"
+  },
+  "video_title": "FCC copper | target 600 K | 864 atoms | NVT",
+  "note": "Classical Cu_u3.eam, zero initial center momentum, 3N-3 thermal degrees. Bounds do not certify equilibration.",
+  "elapsed_seconds": 558.2141310350271
+}
