@@ -13,7 +13,7 @@ import subprocess
 import numpy as np
 
 from benchmarks import copper_response as experiment
-from benchmarks.copper_confirmation_analysis import describe, interval, verify_case
+from benchmarks.copper_confirmation_analysis import describe, interval, independent_difference, verify_case
 from benchmarks.copper_path_analysis import elastic
 from benchmarks.copper_stress_conventions import shear_responses
 from benchmarks.copper_temperature_analysis import measurements, interval_rows
@@ -136,6 +136,21 @@ def analyze(data, write=True):
                 difference=interval(d['fluctuation']['full']['total']-r['engines']['native']['full']['C44'] for d,r in zip(unstrained,rows)),
                 note='Secondary same-state/parent C44 comparison against the earlier window, not a new matched-window cold shear run.')
         record['replicas']=replicas;responses.append(record)
+    endpoint_values={}
+    for temperature in (300,600):
+        selected=sorted([d for d in details.values() if d['case']['phase']=='fluctuation' and
+            d['case']['model']=='u3' and d['case']['target']==temperature],key=lambda d:d['case']['replica'])
+        endpoint_values[temperature]={key:[d['fluctuation']['full'][key] for d in selected]
+            for key in ('born','fluctuation','total','green_total')}
+    endpoint={key:independent_difference(endpoint_values[300][key],endpoint_values[600][key])
+        for key in endpoint_values[300]}
+    component_covariance=sum(np.cov([endpoint_values[t][key] for key in ('born','fluctuation')],ddof=1)/8 for t in (300,600))
+    total_variance=endpoint['total']['standard_error']**2
+    closure=float(np.ones(2)@component_covariance@np.ones(2))
+    if not np.isclose(closure,total_variance,rtol=1e-10,atol=1e-12):raise ValueError('endpoint component covariance does not close')
+    endpoint_report=dict(changes=endpoint,component_covariance_of_mean_changes=component_covariance.tolist(),
+        variance_closure=dict(component_sum=closure,total=total_variance),
+        note='Secondary universal-3 N108 warm-minus-cold endpoint contrast; both temperature and reference volume change. Independent eight-parent temperature groups. Not a volume-versus-heating partition.')
     prefixes=verify_prefixes(data,plan)
     case_index={}
     for name,detail in details.items():
@@ -145,6 +160,7 @@ def analyze(data, write=True):
         if write:
             dest=data/relative;dest.parent.mkdir(exist_ok=True);dest.write_bytes(gzip.compress(payload,mtime=0))
     report=dict(schema='matterweave-copper-response-v1',conditions=responses,cases=case_index,receipt_sha256=receipts,prefixes=prefixes,
+        universal3_endpoint=endpoint_report,
         maximum_initial_state_difference=max(abs(x) for d in details.values() for x in d['initial_state_difference'].values()),
         environment_sha256=digest(data/'environment.json'),program_sha256=digest(__file__),
         note='All 120 matched run pairs; original eight parents per condition. Conditional replay is not independent replication. Pointwise t7 intervals have uncalibrated coverage. Infinitesimal configurational simple-shear curvature and finite-strain secants are distinct estimators.')
