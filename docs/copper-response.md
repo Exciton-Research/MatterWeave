@@ -101,13 +101,94 @@ In particular, `displace_atoms()` applies symmetric half-shears and
 Our one-sided displacement-gradient path Fxy=gamma is a different derivative;
 the energy-curvature oracle applies exactly that same path in both engines.
 
+## Measured 160-ps controls
+
+All 120 matched pairs and all 72 static source configurations pass the
+declared gates. Exact reanalysis reproduces the published estimates.
+The 80 matching strain prefixes reproduce every original numeric scalar
+observation in both engines, totaling 6.912 ns per engine. The eight Mishin
+unstrained controls use a different bath seed from the earlier prestress
+runs and are not replayed prefixes. All controls still reuse their original
+parents. The three copper archives now contain 1060 records and 78.656 ns
+per engine, including 11.008 ns of replayed prefixes across both follow-ups.
+
+Every new 1-fs-minus-2-fs response interval and every native-minus-source
+response interval includes zero. For 2-fs C44 the warm universal-3 engine
+gap is -0.0112 [-0.0979, 0.0755] GPa and the Mishin gap is
+0.0111 [-0.0171, 0.0392] GPa. Sampling sensitivity remains: the source
+cold C11 late-minus-early change is -0.0973 [-0.1871, -0.0076] GPa.
+The native cold 1-fs C12 shift from [32,96) to [64,160) ps is
+-0.0346 [-0.0532, -0.0160] GPa. These are unadjusted pointwise intervals;
+including zero does not certify equivalence or equilibration. Earlier
+intervals remain reported, and the new C estimate is not substituted alone
+into the earlier four-corner partition.
+
+The native configurational estimates at the declared energy-strain
+increment 0.0001 are:
+
+| Model / atoms / target | Affine term (GPa) | Fluctuation term (GPa) | Total (GPa), pointwise interval |
+| --- | --- | --- | --- |
+| Universal-3 / 108 / 300 K | 72.3612 | -3.1650 | 69.1962 [68.9839, 69.4085] |
+| Universal-3 / 108 / 600 K | 68.3519 | -6.4378 | 61.9142 [61.6229, 62.2055] |
+| Mishin / 864 / 600 K | 72.3772 | -7.5003 | 64.8769 [64.4514, 65.3025] |
+
+The paired configurational-minus-2-fs-secant differences are
+-0.0197 [-0.2848, 0.2455] GPa for warm universal-3 and
+-0.0507 [-0.4855, 0.3840] GPa for Mishin. The cold difference from the
+earlier shear secant is 0.1139 [-0.0971, 0.3250] GPa, with its different
+window retained. Between the universal-3 endpoints, the affine and
+fluctuation terms change by -4.0092 [-4.1229, -3.8956] and
+-3.2728 [-3.6732, -2.8724] GPa. Both temperature and volume change;
+this is not a heating-versus-dilation decomposition.
+
+## Curvature-increment limitation
+
+Those component intervals are conditional on the declared increment and
+omit an increment-convergence uncertainty. The original static source gate
+passes with a largest curvature difference of 0.0000826 GPa at 0.0001,
+but universal-3 frozen-configuration curvatures can change substantially
+with increment. The largest 0.00001-minus-0.0001 change in the 72 saved
+configurations is -63.153 GPa, at an initial configuration excluded from
+the primary average. These static extrema do not bound the production mean.
+
+A separate [post hoc static diagnosis](../benchmarks/results/copper-curvature-diagnostic/README.md)
+retains four selected configurations and 84 independent LAMMPS energies
+over seven increments. The largest energy difference is 1.55e-11 eV.
+Universal-3 density and pair energy approach zero at the cutoff, but their
+inside radial derivatives do not. Cutoff crossings produce a strong
+increment dependence that is closely tracked by a local linearized cutoff
+calculation in both engines. At tiny increments, cancellation of total
+energies additionally amplifies numerical differences. Mishin has much
+smaller cutoff derivatives in the selected configuration.
+
+No potential, trajectory or primary estimate is corrected or removed.
+The configurational totals agree with strain estimates at the stated
+increment, but the universal-3 component partition is not established as
+an increment-converged microscopic explanation. Direct finite-strain
+contrasts and the exact stress transformation remain separate measurements.
+All 28 additional curvature comparisons, selection rules and original
+source energies are retained and exactly reanalyzed.
+
+## Desktop inspection
+
+Open the published `summary.json` in the separate desktop's Experiments
+tab to inspect the 120 records and filter by model, target and atom count.
+For the four-corner comparison, open `stress-conventions.json` in its
+Elastic response tab and select the program and stress measure. The table
+shows A--D, both routes, the interaction and untrimmed volume fractions
+with their saved parent-level intervals.
+
 ## Reproduction
 
-Commit the protocol and collector before production. From the engine root:
+Commit the protocol and collector before production. The collector expects
+the identified copper tables in `../potentials/`, the two earlier complete
+copper archives, and a compatible LAMMPS executable. Run from the engine root:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m benchmarks.copper_response \
   --out build/copper-response --lmp build/reference-extra/lmp --workers 8
+python -m benchmarks.copper_response_analysis \
+  --data build/copper-response --oracle build/reference-extra/lmp
 python -m benchmarks.copper_stress_conventions \
   --out build/copper-stress-conventions.json
 ```
@@ -117,3 +198,33 @@ which checks the protocol, collector, runtime, prior analyses, potential
 tables, and source executable. An incomplete case is not silently overwritten.
 Check `collection.json` for failures and retain failure records before any
 explicit retry. Do not replace either earlier copper archive.
+
+Only after all 120 pairs and 72 static configurations pass, copy the
+stress report to `benchmarks/results/copper-response/stress-conventions.json`
+and publish the complete new cohort:
+
+```bash
+python -m benchmarks.publish_copper_response \
+  --source build/copper-response --dest benchmarks/results/copper-response
+python paper/generate_copper_response.py
+python -m unittest tests.test_copper_response -v
+```
+
+The publisher refuses to replace an existing observation manifest. For an
+already published archive use `--verify` instead of `--source`. This repeats
+original-byte checks and exact analysis from retained observations; no MD
+is rerun. Figure regeneration requires Matplotlib as well as NumPy.
+
+The additional static diagnosis uses the published source-oracle results
+to select configurations; its design is explicitly post hoc:
+
+```bash
+python -m benchmarks.copper_curvature_diagnostic \
+  --out build/copper-curvature-check --lmp build/reference-extra/lmp
+python -m benchmarks.verify_copper_curvature --out build/copper-curvature-check
+```
+
+The second command recomputes static derivatives and reparses retained
+source energies without running LAMMPS or dynamics. Use a fresh output
+directory for the first command. The paper generator
+`paper/generate_copper_curvature.py` uses the verified published diagnostic.

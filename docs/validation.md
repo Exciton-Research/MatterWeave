@@ -61,7 +61,7 @@ examples and desktop checks. These focused runs do not replace the earlier
 frozen complete-suite counts above.
 
 The subsequent [complete local matrices](../benchmarks/results/copper-path-validation/README.md)
-pass all 2,414 current tests on Python 3.14 with NumPy 2.5.5, Python 3.10
+pass all 2,414 then-current tests on Python 3.14 with NumPy 2.5.5, Python 3.10
 with NumPy 1.24.4, and an isolated installed Python 3.14 wheel. The
 standard-library matrix discovers the same cases and passes with 778 optional
 skips. Every module log is retained. The first Python 3.10 deadline was too
@@ -69,6 +69,18 @@ short for the neural-image module; its passing diagnostic and the complete
 600-second matrix remain alongside that original timeout. No numerical
 tolerance was changed. The test helper import correction affects tests,
 while all physics files match the experiment producer.
+
+The [targeted copper response study](copper-response.md) adds ten separate
+scientific-helper tests: analytic many-body energy curvature, the canonical
+covariance sign, the full stress-tensor transformation, parent/window design,
+and rejection of incomplete production and oracle cohorts. All ten pass
+on Python 3.14/NumPy 2.5.5 and Python 3.10/NumPy 1.24.4; without NumPy they
+are explicitly skipped. The earlier full matrices remain applicable to
+the identical 310 runtime modules. This separates the earlier 2,414-test
+execution from the newly executed helper tests rather than claiming a new
+combined full-suite run.
+The three focused execution logs and helper fingerprints are retained in
+the [scientific-helper validation record](../benchmarks/results/copper-response-validation/README.md).
 
 The [copper confirmation](copper-confirmation.md) retains 396 trajectories
 per implementation, eight independent parents per condition, fixed-volume

@@ -27,6 +27,9 @@ The [stress-convention analysis](docs/copper-response.md) transforms the same
 saved states to second Piola stress: universal-3 shear volume shares change
 from about 57% to 84%, while Mishin retains unequal path assignments.
 Both measures retain the original loads, parents and Cauchy results.
+Targeted 160-ps controls and an independent configurational shear estimate
+add sampling checks; a separate static diagnosis exposes universal-3
+cutoff sensitivity that limits interpretation of its curvature components.
 
 ## Installation choices
 

@@ -46,6 +46,14 @@ author review, not a submitted or accepted publication.
   stress responses, with the original Cauchy estimates preserved. The
   preceding article and supplement have an additional exact snapshot in
   `history/copper-path-2026-12-02/`, including their original PDF receipts.
+- The same guide reports 120 matched 160-ps controls and an independent
+  configurational shear estimate. All 80 matching strain prefixes and
+  72 source-curvature configurations pass; the unstrained Mishin streams
+  are not mistaken for earlier prestress replays. A separate post hoc
+  84-energy diagnosis identifies strong universal-3 cutoff-crossing
+  sensitivity in energy curvature. Component values are conditional on
+  the declared increment and do not establish a converged microscopic
+  allocation, even when their total agrees with strain measurements.
 - The [static copper study](../docs/copper-elasticity.md) supplies the separately
   archived zero-temperature reference. The earlier
   [four-parent finite-temperature study](../docs/copper-temperature.md) and
@@ -152,7 +160,11 @@ Paths below are relative to the repository root.
 | New 310-module EAM runtime and installed-package checks | `benchmarks/results/copper-eam-validation/` |
 | Copper reverse paths, pressure and conditional convergence: 544 pairs | `benchmarks/results/copper-path/` |
 | Follow-up protocol, figures and complete-cohort covariance | `paper/copper-path-protocol.json`, `paper/copper-path-evidence.json` |
-| Complete current source/installed/standard-library matrices: 2414 tests | `benchmarks/results/copper-path-validation/` |
+| Previous complete source/installed/standard-library matrices: 2414 tests | `benchmarks/results/copper-path-validation/` |
+| Targeted 160-ps controls and independent curvature estimator: 120 pairs | `benchmarks/results/copper-response/` |
+| Same-state stress conversion, response figures and derived numbers | `paper/copper-response-evidence.json` |
+| Fresh draft-distribution and scientific-helper checks | `benchmarks/results/copper-response-package/` |
+| Post hoc cutoff diagnosis: four configurations, 84 source energies | `benchmarks/results/copper-curvature-diagnostic/` |
 | Original frozen software audit | `paper/evidence.json`, `benchmarks/results/audit-fixes/` |
 | Historical harmonic and timing evidence | `paper/workflow-evidence.json`, `paper/throughput-evidence.json` |
 
