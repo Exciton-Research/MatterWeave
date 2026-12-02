@@ -1,0 +1,44 @@
+{
+  "side": 4,
+  "particles": 256,
+  "target": 300,
+  "replica": 4,
+  "seed": 843121,
+  "name": "cu-path-long2-N256-T300-r4-simple_xy_shear--0.005",
+  "phase": "primary",
+  "campaign": "convergence",
+  "variant": "long2",
+  "model": "u3",
+  "ensemble": "NVT",
+  "parent_archive": "baseline",
+  "root_name": "cu-confirm-256-T300-r4",
+  "reference": "own_npt_volume",
+  "reference_temperature": 300,
+  "mode": "simple_xy_shear",
+  "amount": -0.005,
+  "bath_seed": 1743121,
+  "baseline_case": "cu-confirm-256-T300-r4-simple_xy_shear--0.005",
+  "status": "completed",
+  "native_seconds": 229.260802321136,
+  "source_seconds": 14.929294294212013,
+  "parent_sha256": "400e2e3f6a80d181076ee5665b80ea1fec7f85eb8b19ac836c52d3c721479d90",
+  "prefix": {
+    "native": {
+      "exact": true,
+      "maximum_absolute_difference": 0.0
+    },
+    "lammps": {
+      "exact": true,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "sha256": {
+    "checkpoint.npz": "d6c71f50b8cb78f22da8ca2c35f0eef490dc0bcbe5fc3a42fc290d148e280680",
+    "energies.csv.gz": "ba6db6c5602678c066a3e9c57f97c82b42760233653eca80007bde639f248d43",
+    "lammps/energies.csv.gz": "3da7731ba5b2ae9c7ae3a25810563491cf1cdcf7806f781309f9c704fbb4d076",
+    "lammps/in.run": "258ace093e192170c98401311fdf2da1a65fe3ceb8c25a51499e5aa48f8ba7cc",
+    "lammps/screen.txt": "7e79db20fe014d1cb012f93cf7b80570ccdd4e3cf885c79340460b69ad036028",
+    "lammps/system.data": "26d9a2c7e8f2337615578108f2f96e34849f95593cc99fbd312d58e9202588bb",
+    "run.json": "812d47117e7ee51b297a4ef92e476ef8c52fdd08c7f8b47c25c75b27e90ae5f3"
+  }
+}
