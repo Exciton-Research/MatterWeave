@@ -23,6 +23,10 @@ original diagnostic remain available.
 The larger universal-3 cell retains overlapping shear volume shares along
 both routes, while Mishin EAM1 gives a resolved difference between them.
 These results describe the specified models and loaded Cauchy-stress responses.
+The [stress-convention analysis](docs/copper-response.md) transforms the same
+saved states to second Piola stress: universal-3 shear volume shares change
+from about 57% to 84%, while Mishin retains unequal path assignments.
+Both measures retain the original loads, parents and Cauchy results.
 
 ## Installation choices
 

@@ -38,6 +38,7 @@ documentation by task.
 - [Finite-temperature copper expansion and isothermal response](copper-temperature.md)
 - [Copper temperature--volume response, results and reproduction](copper-confirmation.md)
 - [Copper convergence, reverse paths and prestress](copper-path.md)
+- [Stress conventions and independent shear response](copper-response.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability

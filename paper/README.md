@@ -39,6 +39,13 @@ author review, not a submitted or accepted publication.
 - The original eight-parent article and Supporting Information remain
   byte-identical in `historical-copper-confirmation.{tex,pdf}` and
   `historical-copper-confirmation-si.{tex,pdf}`, with their original verification.
+- The [stress-convention analysis](../docs/copper-response.md) adds the exact
+  same-state second Piola transformation and joint uncertainty. Universal-3
+  shear volume shares rise from about 57% to 84%; Mishin retains unequal
+  path assignments at approximately 94% and 87%. These are secondary loaded
+  stress responses, with the original Cauchy estimates preserved. The
+  preceding article and supplement have an additional exact snapshot in
+  `history/copper-path-2026-12-02/`, including their original PDF receipts.
 - The [static copper study](../docs/copper-elasticity.md) supplies the separately
   archived zero-temperature reference. The earlier
   [four-parent finite-temperature study](../docs/copper-temperature.md) and
