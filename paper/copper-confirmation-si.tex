@@ -3,9 +3,14 @@
 \usepackage{amsmath,booktabs,graphicx,hyperref,placeins}
 \usepackage[numbers,sort&compress]{natbib}
 \setlength{\emergencystretch}{2em}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
 \input{generated/copper-confirmation-numbers}
-\title{Supporting information: Temperature and dilation contributions\\
-to the isothermal elasticity of FCC copper}
+\input{generated/copper-path-numbers}
+\title{Supporting information: Temperature, dilation and path dependence\\
+of the isothermal elasticity of FCC copper}
 \author{Author names and affiliations to be supplied}
 \date{1 December 2026}
 \begin{document}
@@ -44,6 +49,265 @@ run-file validation correction accepts the validated EAM backend selector;
 only \texttt{runfile.py} differs from the producer runtime. The separate
 310-module EAM validation record distinguishes these inventories; force
 and integration files match production.
+
+\section{Frozen follow-up design}
+The additional \texttt{copper-path-protocol.json} defines all 544 native/source
+case pairs before production. Its 240 conditional convergence cases comprise
+48 NPT runs (two temperatures, eight original initializations, three profiles)
+and 192 NVT runs (four loading categories, eight original parents, two signs,
+three profiles). The additional 80 original-model reverse/pressure cases
+comprise 48 reverse-path strain branches and 32 unstrained corner controls.
+Two fresh robustness campaigns each comprise 16 NPT and 96 NVT cases,
+adding 224 pairs. Thus every declared case belongs to exactly one cohort.
+
+The three convergence profiles are long2 (2~fs, 0.1-ps particle damping),
+fine1 (1~fs, 0.1~ps), and weak2 (2~fs, 0.2~ps). NPT piston damping remains
+1~ps. NPT runs last 128~ps with primary $[32,128)$~ps; NVT lasts 96~ps
+with primary $[32,96)$~ps. The reference volumes and parent phases used
+for conditional strain tests remain those of the original 396-case cohort.
+The long2 numeric scalar prefixes must reproduce the original native
+observations; the full original and extension files remain available.
+All 80 native and all 80 source prefixes reproduce every original scalar
+value exactly, with zero maximum numeric difference.
+Extending a seeded record creates no independent parent, and changing the
+timestep changes the random-draw count per physical time.
+
+The larger-cell campaign uses 1372 atoms with universal-3; the model
+comparison uses 864 atoms with Mishin EAM1~\cite{mishin2001}. The latter
+file's cutoff fits the 864-atom cell; it is not used at 108 atoms. Both
+campaigns use fresh independent initializations, two temperatures, eight
+parents per temperature, 64-ps NPT and 48-ps NVT. Their windows remain
+$[16,64)$ and $[16,48)$~ps. Both measure only shear and unstrained pressure.
+The reference volume is the cube of the mean instantaneous lattice length,
+not the mean volume. Their own native NPT parents provide common source
+and native branch preparations. The original 48 and new 32 fresh NPT
+initializations give 80 independent parent preparations across these studies;
+conditional profiles do not increase that number.
+
+For a selected response, A=$C(300~{\rm K},V300)$,
+B=$C(600~{\rm K},V300)$, C=$C(600~{\rm K},V600)$ and
+D=$C(300~{\rm K},V600)$. Each reference-volume label denotes the
+corresponding ensemble of parent-specific reference cells.
+The four-corner covariance has paired A/B and C/D blocks, independent
+between temperature preparations. Both path sums recover the direct C--A
+mean and variance. The interaction $I=A-B+C-D$ measures the difference
+between the two volume contributions, and equivalently the reverse-minus-original
+temperature contributions. Analytic additive and mixed-term examples test
+these identities, including a known nonzero interaction and covariance.
+All intervals are approximate pointwise Student intervals with seven
+degrees of freedom, without coverage calibration or multiplicity correction.
+Volume fractions are withheld if the total interval includes zero and
+are never clipped. No parent is replaced or omitted on the basis of its
+observed response.
+
+\section{Conditional convergence results}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{copper-path-convergence.pdf}
+\caption{Conditional sampling checks. Window compares the long2 primary
+interval [32,96)~ps with its old [16,48)~ps prefix; timestep and damping
+compare fine1 and weak2 with long2 over identical physical windows.
+The final panel reports NPT internal-temperature offsets over [32,128)~ps.
+Intervals are approximate pointwise 95\% intervals preserving parent
+pairing; these profiles add no independent parents.}
+\label{fig:pathconvergence}
+\end{figure}
+
+Tables~\ref{tab:pathprofiles}--\ref{tab:pathnpt} retain complete profile
+means, paired differences and NPT diagnostics. A long2-minus-old shift
+compares two windows within the same extended record. The old NVT window
+is $[16,48)$~ps; the new window is $[32,96)$~ps. They overlap, so their
+covariance is retained by taking per-parent differences before forming
+an interval. Fine1-minus-long2 and weak2-minus-long2 use identical physical
+windows and the same original parent preparation. The long2 early and
+late halves are $[32,64)$ and $[64,96)$~ps. Corresponding NPT halves are
+$[32,80)$ and $[80,128)$~ps. These checks do not imply that every slow mode
+has converged or that thermostat bias is absent.
+
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-path-convergence}}
+\caption{Every selected component and profile, with paired engine differences.
+All stiffnesses and intervals are in GPa; MW and LMP identify the two engines.}
+\label{tab:pathprofiles}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-path-shifts}}
+\caption{Parent-paired conditional response shifts in GPa. Long2-old is a
+window change; Fine1-long2 changes timestep; Weak2-long2 changes particle
+damping; Late-early compares the two long2 primary halves.}
+\label{tab:pathshifts}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-path-npt}}
+\caption{All 108-atom conditional NPT profile means over $[32,128)$~ps.
+Each interval uses eight original initializations; the lattice estimates
+do not reset the strain-branch reference volumes.}
+\label{tab:pathnpt}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{copper-confirmation-partition.pdf}
+\caption{Stiffness changes along the specified cold-volume heating and
+warm-temperature dilation path. Error bars are approximate pointwise
+intervals, with shared-parent covariance used in the direct total. Both
+implementations use the same per-branch starting phase and interaction
+file; their stochastic trajectories need not coincide.}
+\label{fig:partition}
+\end{figure}
+
+For the native run, all five selected component intervals include zero
+for long2-minus-old, fine1-minus-long2, weak2-minus-long2, and the long2
+half difference. At 108 atoms/300~K, the source $C_{11}$ long2-minus-old
+shift is
+$\PathSmallColdLongSourceWindowMean\,[\PathSmallColdLongSourceWindowLower,\PathSmallColdLongSourceWindowUpper]$~GPa.
+The corresponding $C_{12}$ shift is
+$\PathSmallColdTransSourceWindowMean\,[\PathSmallColdTransSourceWindowLower,\PathSmallColdTransSourceWindowUpper]$~GPa.
+Both intervals exclude zero.
+Their source long2 half-window intervals also exclude zero. These
+correlated diagnostics remain in Table~\ref{tab:pathshifts}; they do not
+isolate a thermostat mechanism or provide simultaneous coverage.
+
+All twelve longer NPT internal-temperature intervals (three profiles,
+two temperatures and two engines) include their target. These observations
+leave the earlier small-cell temperature offsets unresolved over the longer
+windows; they do not establish an unbiased configurational distribution.
+One pressure offset is resolved: source long2 at 300~K gives
+$\PathNptLongColdSourcePressureMean\,[\PathNptLongColdSourcePressureLower,\PathNptLongColdSourcePressureUpper]$~GPa.
+Table~\ref{tab:pathnpt} retains this small offset alongside all other
+pressure estimates, without a retrospective tolerance or exclusion.
+
+\section{Secondary reference-expansion context}
+The fresh reference NPT records also provide thermal expansion estimates
+for the larger universal-3 cell and the Mishin model. This is secondary
+postprocessing of the reference preparations required for the prespecified
+shear experiment, using the same logarithmic estimator as the original
+study; it adds no trajectories or primary estimands. Temperature groups
+are independently seeded, and uncertainty propagates their eight-parent
+lattice-mean variances. These table means do not replace the individual
+parent volumes used by the strain branches.
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-path-reference-expansion}}
+\caption{Fresh parent reference lattice means over $[16,64)$~ps and
+logarithmic 300--600-K expansion. Intervals retain the independently
+prepared temperature groups; they quantify replica sampling, without
+potential-parameter or experimental uncertainty.}
+\label{tab:pathreference}
+\end{table}
+
+\section{Complete reverse-path and prestress results}
+Tables~\ref{tab:pathstates} and \ref{tab:pathcontrasts} retain the four
+state responses and contrasts in both engines. The main article compares the tensor interaction at 864 atoms and the
+shear interactions across model/size. These are stress tangents at each actual reference
+state, including nonzero pressure. The unstrained controls separately
+retain temperature and all six measured pressure components in the
+machine-readable analysis. The scalar pressure summaries appear in
+Table~\ref{tab:pathpressure}.
+
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-path-states}}
+\caption{All four-corner responses in GPa: A (300~K,V300), B (600~K,V300),
+C (600~K,V600) and D (300~K,V600). The original-model campaign contains
+all four components; the two robustness campaigns measure shear only.}
+\label{tab:pathstates}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-path-contrasts}}
+\caption{Both path contributions and interaction in GPa. Their shared
+parent covariance is retained; path totals have identical means and variances.}
+\label{tab:pathcontrasts}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-path-pressure}}
+\caption{Direct unstrained pressure and internal temperature at every corner.
+Pressure is positive in compression. Unstrained fixed-volume states B and D
+need not be at zero pressure.}
+\label{tab:pathpressure}
+\end{table}
+Nominal zero-pressure preparation does not force every NVT endpoint
+interval to include zero. The 1372-atom source control at 600~K/$V_{600}$
+retains a small pressure offset of
+$\PathLargePressureCSourceMean\,[\PathLargePressureCSourceLower,\PathLargePressureCSourceUpper]$~GPa.
+The corresponding native interval includes zero. All measured endpoint
+loads remain in the table rather than being set to zero by assumption.
+
+\subsection{Window diagnostics on the added paths}
+Table~\ref{tab:pathadditionalhalves} retains the same fixed half-window
+diagnostic for every newly added reverse-path component and shear state.
+Each parent supplies the late $[32,48)$ minus early $[16,32)$-ps stiffness
+estimate before aggregation across eight parents. Signs and modes remain
+paired, and neither half is counted as an independent replica.
+The longer/finer/weaker-bath profiles target the original selected small-cell
+conditions; they are not repeated for these 48-ps robustness paths.
+The additional estimates therefore retain finite-window limitations even
+when a particular half-window interval contains zero.
+All twelve added-path native intervals include zero. One source interval
+excludes zero: the Mishin 600~K/$V_{600}$ shear shift is
+$\PathMishinStateCShearSourceHalfMean\,[\PathMishinStateCShearSourceHalfLower,\PathMishinStateCShearSourceHalfUpper]$~GPa.
+The other eleven source intervals include zero. These pointwise checks
+retain the remaining window sensitivity without selecting a new window
+or treating the native result as equilibration evidence.
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-path-additional-halves}}
+\caption{Every added path's parent-paired late-minus-early response in GPa.
+Intervals are approximate pointwise 95\% Student intervals with seven
+degrees of freedom. These correlated diagnostics have no simultaneous
+coverage guarantee or general equilibration interpretation.}
+\label{tab:pathadditionalhalves}
+\end{table}
+
+\subsection{Stress and strain conventions under load}
+Let $\boldsymbol F$ denote the imposed deformation gradient,
+$\boldsymbol E=(\boldsymbol F^T\boldsymbol F-\boldsymbol I)/2$ the
+Green--Lagrange strain, and $\boldsymbol\sigma=-\boldsymbol P$ the Cauchy
+stress (positive in tension). The second Piola--Kirchhoff stress
+$\boldsymbol S$ obeys
+\begin{equation}
+ \boldsymbol\sigma=(\det\boldsymbol F)^{-1}
+       \boldsymbol F\boldsymbol S\boldsymbol F^T .
+\end{equation}
+Free-energy derivatives with respect to $\boldsymbol E$ involve
+$\boldsymbol S$, conjugate to that strain per reference volume~\cite{krief2021}.
+Differentiating Cauchy stress along an imposed $\boldsymbol F(h)$ also
+differentiates the determinant and geometric factors. Initial stress can
+therefore contribute even at $h=0$. In the imposed simple shear
+$F_{xy}=\gamma$, $\det F=1$ and the transformation gives exactly
+\begin{equation}
+ S_{xy}(\gamma)=-P_{xy}(\gamma)+\gamma P_{yy}(\gamma).
+\end{equation}
+Consequently the alternative finite shear slope obeys
+\begin{equation}
+ G_S=\frac{\langle S_{xy}\rangle_{+h}-\langle S_{xy}\rangle_{-h}}{2h}
+ =C_{44}^{\rm Cauchy}
+   +\frac{\langle P_{yy}\rangle_{+h}+\langle P_{yy}\rangle_{-h}}{2}.
+\end{equation}
+This is a kinematic identity for the fixed deformations, without an
+assumption of hydrostatic instantaneous stress. It compares two declared
+stress-response measures at the same loaded states; it does not unload
+the reference state or identify an unstressed energy Hessian.
+The current analysis reports the
+prescribed central Cauchy-pressure slopes directly, using no retrospective
+conversion to a different elastic tensor. The unstrained six-component
+pressure measurements identify the reference loads independently of those
+strain-branch slopes. Their finite sampling and residual anisotropy remain
+in the data rather than being replaced by an assumed hydrostatic value.
+
+Eight additional deterministic source gates cover both new model/size
+campaigns, both temperatures and Nose--Hoover NVT/NPT. The largest observed
+absolute field difference is $5.10\times10^{-11}$, below the fixed
+$10^{-8}$ limit; all restart comparisons are exact in the recorded
+environment. These gates test implementation at specified phases,
+separately from stochastic trajectory averages and material accuracy.
+
+The complete follow-up contains 794144 scalar rows per engine, including
+each trajectory's initial and terminal observations. Correlated rows are
+not extra independent replicas.
+
+The follow-up retains 39.680~ns per engine in 544 additional run records,
+including 4.096~ns of replayed long2 prefixes. Together with the original
+cohort there are 940 records and 59.456~ns per engine. Record count and
+nominal simulation time are not counts of independent configurations.
+No timing result in the earlier archive is reinterpreted as a performance
+measurement under this concurrently running follow-up workload.
 
 \section{Thermal degrees and sampling diagnostics}
 Both implementations use $g=3N-3$ for temperature. Reported temperature
@@ -296,13 +560,24 @@ there is no interpolation of dynamics. The final rendered coordinates
 are verified against each saved checkpoint. Movies illustrate recorded
 motion and do not prove statistical or material validity.
 
+The follow-up adds two native 48-ps movies: a positive reverse-path
+shear branch at 300~K/V600 and an unstrained 600~K/V300 pressure control.
+Each replays all 241 saved frames at 0.2-ps physical spacing and 16 display
+frames/s. Their approximately 15.06-s display durations represent 48~ps,
+without coordinate interpolation; source steps, decoded frame counts and
+final checkpoint coordinates are verified.
+
 \section{Scope}
-One potential, two temperatures, three finite cells, finite strains and
-finite observation windows delimit the study. The volume partition uses
-a specified path and warm states under possible prestress. Approximate
+Two established potentials, two temperatures, finite cells up to 1372 atoms,
+finite strains and finite observation windows delimit the study. Only the
+original universal-3 campaign measures the complete tensor response; the
+larger-cell and Mishin comparisons are shear extensions. Both specified
+volume paths include loaded intermediate reference states. Approximate
 pointwise intervals have no simultaneous-coverage guarantee. Experimental
 context also requires the thermodynamic and specimen distinctions stated
 in the main article. No new force-field fit, phonon calculation, quantum
 correction, microstructure, universal material accuracy or thermodynamic-limit
 extrapolation is claimed.
+\bibliographystyle{unsrtnat}
+\bibliography{references}
 \end{document}
