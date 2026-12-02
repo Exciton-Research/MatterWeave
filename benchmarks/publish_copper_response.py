@@ -8,11 +8,13 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 from benchmarks.copper_response import ROOT,PROTOCOL,cases
 from benchmarks.copper_response_analysis import analyze
+from benchmarks.copper_stress_conventions import analyze as analyze_stress
 from benchmarks.research_followup import digest,write_json
 
 
@@ -61,6 +63,14 @@ def verify(dest):
         if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('archived original differs: '+relative)
     saved=json.loads((dest/'analysis.json').read_text());recomputed=analyze(dest,write=False)
     if saved!=recomputed:raise ValueError('exact analysis reproduction differs')
+    stress=json.loads((dest/'stress-conventions.json').read_text())
+    with TemporaryDirectory(prefix='copper-stress-reanalysis-') as temporary:
+        if analyze_stress(Path(temporary)/'stress.json')!=stress:
+            raise ValueError('same-state stress analysis reproduction differs')
+    previous=json.loads((ROOT/'benchmarks/results/copper-path/analysis.json').read_text())
+    for row in stress['paths']:
+        primary=next(r for r in previous['paths'] if r['campaign']==row['campaign'] and r['engine']==row['engine'])['components']['C44']
+        if primary!=row['cauchy']:raise ValueError('original Cauchy inference changed')
     for name,entry in saved['cases'].items():
         if hashlib.sha256(gzip.decompress((dest/entry['path']).read_bytes())).hexdigest()!=entry['decompressed_sha256']:
             raise ValueError('saved case analysis differs: '+name)
@@ -97,6 +107,7 @@ def verify(dest):
             shifts.append((row['native'][h]['curvature']-row['native']['0.0001']['curvature'])/volume*units['GPa_per_eV_per_A3'])
         increments[h]=dict(maximum_absolute_GPa=max(map(abs,shifts)),minimum_GPa=min(shifts),maximum_GPa=max(shifts))
     result=dict(passed=True,exact_reanalysis=True,matched_pairs=len(saved['cases']),original_artifacts=len(evidence['artifacts']),
+        stress_exact_reanalysis=True,stress_report_sha256=digest(dest/'stress-conventions.json'),
         maximum_initial_state_difference=saved['maximum_initial_state_difference'],
         recorded_time_ns_per_engine=19.2,exact_prefix_pairs=len(saved['prefixes']),replayed_prefix_ns_per_engine=7.296,
         independent_new_parents=0,parents_reused=24,static_source_configurations=72,
