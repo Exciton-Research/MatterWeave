@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "versions": {
+    "py314": {
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.5"
+    },
+    "py310": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "numpy": "1.24.4"
+    }
+  },
+  "executions": {
+    "py314": {
+      "tests": 9,
+      "skips": 0,
+      "passed": true,
+      "log": "py314.log",
+      "sha256": "71b68d11fdbf5a27614d768465ab4833ea31ae2defd79d190a9d5b1747a70120"
+    },
+    "py310": {
+      "tests": 9,
+      "skips": 0,
+      "passed": true,
+      "log": "py310.log",
+      "sha256": "aae319b3b9c1d2937c79342dea13baa6c136bdfb8f45280dd3b9504af664a8a3"
+    },
+    "stdlib": {
+      "tests": 9,
+      "skips": 9,
+      "passed": true,
+      "log": "stdlib.log",
+      "sha256": "246ca600dfb1162e7189ef9d9af9e5944874c97807786cc71a47e1d8de339b11"
+    }
+  },
+  "program_sha256": {
+    "benchmarks/copper_response.py": "e1a8d3ee85ce19f1a00e58fd38238218a95e08dbd6fa0701dc2456c019071625",
+    "benchmarks/copper_response_analysis.py": "d9c8c762cacb1c45c934d37612070edaf01426bfec2009c25ab46a4ed87706d5",
+    "benchmarks/copper_response_supplement.py": "9103b8e0080a47aaaedbac9b0ee45d2c1ff130724a1943a9a37bc5bbe5f29f54",
+    "benchmarks/copper_stress_conventions.py": "509bdd0231d98836b0209896750e187a69215e59dd41ec91ed980c1484e7e601",
+    "benchmarks/publish_copper_response.py": "b60922b9834b5077633476ae75a93b4bb4f09dfa3a755a95a9a72f74fbdd9d75",
+    "tests/test_copper_response.py": "95026070d64c1736564ea9e0aa0b54f22318e0e70a3d48b9204f3d1563507ddc"
+  },
+  "runtime_modules": 310,
+  "previous_full_runtime_validation_sha256": "f417d77254cb5fa310447873ab9a501aaa4e7b0c54cbf14c5a3924932a901c78",
+  "full_runtime_matrices_reused_on_identical_bytes": true,
+  "scope": "Nine new scientific-helper tests, separately executed; the standard-library execution explicitly skips all nine NumPy-dependent cases. No new combined full-suite count is claimed."
+}
