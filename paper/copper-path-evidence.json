@@ -1,0 +1,44 @@
+{
+  "source_evidence_sha256": "8be3456309313365866ae39043c684570af712aef3ddf23772400f3caf122019",
+  "generator_sha256": "e9d3ef7f566f1923ce12b651982f6a56807416780472466f3713ffbc34d4a60d",
+  "input_sha256": {
+    "analysis.json": "25cc66d518836ac42e73f70263762f7c4ef8785e4e2fe8d0117d8b2d9c50d2ed",
+    "verification.json": "11183e367d05afaf46f22a6737205529e78d6f03e5e9f06a99be180ad73f477f"
+  },
+  "helper_sha256": {
+    "benchmarks/copper_path_analysis.py": "b3909363dc724a06bfa8179ce2f884394ef27e8d8f92b1b11f2616cdd784e0d4",
+    "benchmarks/copper_path.py": "572854ab24d7b3e3b57c89a66ebc7d4deb3400738001c0bfc80edb0db3aaa1df",
+    "benchmarks/copper_confirmation_analysis.py": "3d5c383e0414f947e4dc3eee08d923f749a64180234c781c5402a7356a5f985d",
+    "benchmarks/copper_temperature_analysis.py": "30b8835d49fe4dadcd8401028cad8e781f5c0d7f3293d11ed1f2abf9fd0627ec",
+    "benchmarks/fluid_free_energy.py": "d673d8b21e2960d29c144d1a1574753fb6dd660baf1a6547a9d6ef16c2b1eb4b",
+    "benchmarks/research_followup.py": "9fa228698dedea226250a4bedfeb9be4b442f8fcb303f3c777c0797650713d7e"
+  },
+  "output_sha256": {
+    "copper-path-convergence.pdf": "89f5ef4ff257f215ffc5f9bd0515df9130edc5466ab85d7f9fe8f26f16ff599f",
+    "copper-path-convergence.png": "bc0a7adeb620751f4a102f5d901f62bd0e271031b8a2bcfea01cc39f8fcae364",
+    "copper-path-interaction.pdf": "c62ede7893135e0e60e1896c9376d6e65581ce80c07ff855d934690634e1ab6a",
+    "copper-path-interaction.png": "c1458f024bdc96af88e48c3c61717f88de90a7490e8ff8b8607a2616019320b4",
+    "copper-path-pressure.pdf": "e8d21e04d0696dccd99594ab0feb8aeab3cf35a59b10481434653fa620f7ad9c",
+    "copper-path-pressure.png": "fa1cbc9a39f528371ca74f9ee67776fb49f89d39c1ef42cc1cbf832bb84b43b8",
+    "copper-path-scheme.pdf": "fa6d88193417203f0552531cf0919f7a944e23c9a671f0973eafda834d73a79f",
+    "copper-path-scheme.png": "1992877586ff6554b2a924898ac880bac00f15930767a3e3802d0de6dbeadc1b",
+    "copper-path-shear.pdf": "b3540fa6ff45722b10db50f9ff45ecae4060b6b6b144fd253eaead2a79a1d8a3",
+    "copper-path-shear.png": "42c294f7c2cdb733774a3db912302f8008eba6b2e818a1c062f44178fb71e60c",
+    "generated/copper-path-additional-halves.tex": "1a197e1f860a8fc74b3173523f73777ee4ef6310692281040de560934c8c2229",
+    "generated/copper-path-contrasts.tex": "ea973957d622ed7e7167a8ad9392a9e0e989ae4df2e1d1917e46f96fca644c88",
+    "generated/copper-path-convergence.tex": "e93da9a28d497366a4daccbc1b3eab19fb84f0ea33a89d8bc9aab84ba7f945a3",
+    "generated/copper-path-fractions.tex": "6056ff397d589dbd9075aeeb2fd39672b6ebdead3cc9e75f2d0570537c34d01a",
+    "generated/copper-path-npt.tex": "66b3a3770eaf2d87170fc4e37f11442ec898d6d770b5dd29e34bb4a8ba6f9feb",
+    "generated/copper-path-numbers.tex": "b60d5cd3e1cd9e96257d578a32a177730ed2874de1d4641c2c16b3dce680a268",
+    "generated/copper-path-pressure.tex": "fe582c47ecc5d3e94fb56a24df9f5a66848cc3a2dd1f5b9219ace042a5a20c7e",
+    "generated/copper-path-reference-expansion.tex": "bccd1213001744407fb425ca8432309dbe3ac8eab55be443df65bf9f73945cf4",
+    "generated/copper-path-shifts.tex": "bbd163d238e7a61e1afd1d52ae1644cfa1a00f8ed057423e233296f3be8f9bd4",
+    "generated/copper-path-states.tex": "1f9a66173e98830849354e4cafa08a964f9c1c985c3670605dfd15d9b5724eb4"
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "secondary_context": "Reference-parent expansion and additional-path half-window summaries use the already required records; no new trajectories or primary-estimator changes.",
+  "interpretation": "Derived from every registered case. Conditional extensions are paired sensitivity tests, not new independent replicas."
+}
