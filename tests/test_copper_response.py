@@ -59,6 +59,9 @@ class CopperResponse(TestCase):
         r=configurational_modulus([k*a*a+g0*volume]*2,k*a*x,volume,kbt,conversion=1.)
         self.assertAlmostEqual(r['total'],g0)
         self.assertAlmostEqual(r['fluctuation'],-k*a*a/volume)
+        shifted=configurational_modulus([k*a*a+g0*volume]*2,k*a*x+5.,volume,kbt,conversion=1.)
+        self.assertAlmostEqual(shifted['total'],r['total'])
+        self.assertAlmostEqual(shifted['centering_term'],25/(volume*kbt))
         self.assertEqual(configurational_modulus([0.,0.],[0.,0.],1.,1.)['total'],0.)
         for args in (([1.],[1.],1.,1.),([1.,2.],[1.,2.],0.,1.),([1.,2.],[1.,float('nan')],1.,1.)):
             with self.assertRaises(ValueError):configurational_modulus(*args)

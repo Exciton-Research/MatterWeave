@@ -31,7 +31,9 @@ def configurational_modulus(curvatures, virials, volume, kbt, conversion=160.217
         raise ValueError('finite equal-length observations and positive volume/temperature required')
     born=float(curvatures.mean())/volume*conversion
     fluctuation=-float(np.var(virials,ddof=0))/(volume*kbt)*conversion
-    return dict(born=born,fluctuation=fluctuation,total=born+fluctuation,observations=len(virials))
+    centering=float(virials.mean())**2/(volume*kbt)*conversion
+    return dict(born=born,fluctuation=fluctuation,total=born+fluctuation,centering_term=centering,
+                mean_virial_eV=float(virials.mean()),observations=len(virials))
 
 
 def analyze(data, write=True):
@@ -118,7 +120,7 @@ def analyze(data, write=True):
                     kinetic_variance_ratio=interval(parent_values(lambda m:m['kinetic_variance_ratio'])),
                     maximum_com_kinetic_fraction=max(d['metrics'][engine]['maximum_com_kinetic_fraction'] for d in rows),
                     maximum_absolute_momentum=max(d['metrics'][engine]['maximum_absolute_momentum'] for d in rows))
-        record['fluctuation']={key:interval(d['fluctuation']['full'][key] for d in unstrained) for key in ('born','fluctuation','total','green_total')}
+        record['fluctuation']={key:interval(d['fluctuation']['full'][key] for d in unstrained) for key in ('born','fluctuation','total','green_total','centering_term')}
         record['fluctuation']['half_difference']=interval(d['fluctuation']['late']['total']-d['fluctuation']['early']['total'] for d in unstrained)
         if condition['mode']=='simple_xy_shear':
             record['fluctuation']['minus_strain']={profile:interval(d['fluctuation']['full']['total']-v['means']['C44']
