@@ -7,8 +7,8 @@ same 18 cases and explicitly skips their NumPy dependency. Original console
 logs and their hashes are retained.
 
 Controls cover analytic many-body derivatives, a force-discontinuous cutoff's
-boundary sign under an independently sampled radial ensemble, outside-cutoff
-affine crossings, recording invariance, complete parent/stream identities,
+boundary sign under uniform radial quadrature and an analytic energy integral,
+outside-cutoff affine crossings, recording invariance, complete parent/stream identities,
 joint component covariance and ratio denominators, whole-interval numerical
 decisions, incomplete-cohort rejection and lossless archive preservation.
 

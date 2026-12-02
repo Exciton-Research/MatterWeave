@@ -54,9 +54,15 @@ are terminated, and the overall result fails; no test is silently dropped.
 module hashes and the actual imported package directory. An absolute optional
 dependency path is needed if the runner launches from another working directory.
 
-The [four complete current matrices](../benchmarks/results/copper-path-validation/README.md)
-retain all 2414 tests on Python 3.10 and 3.14, including an installed wheel
-outside the checkout and the standard-library run with optional skips.
+The [four recorded complete matrices](../benchmarks/results/copper-path-validation/README.md)
+retain the 2414 tests at that revision on Python 3.10 and 3.14, including an
+installed wheel outside the checkout and the standard-library run with optional skips.
 Earlier snapshots keep their own counts and environments. This validation
 checks the recorded software behavior; physical model accuracy and sampling
 require the separate scientific controls.
+
+The subsequent copper response and fresh common-window studies add separate
+10-test and 18-test scientific-tool executions. Their receipts fingerprint the
+tested helpers; the four earlier full matrices are reused only after equality
+of all 310 runtime module bytes is established. Do not combine these counts
+and describe them as a newly executed complete matrix.
