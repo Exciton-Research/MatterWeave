@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "campaign": "mishin",
+      "model": "Cu_mishin1.eam.alloy",
+      "particles": 864,
+      "target": 300,
+      "ensemble": "NVT",
+      "errors": {
+        "positions_A": 2.1316282072803006e-14,
+        "velocities_A_per_ps": 6.480371794737039e-13,
+        "forces_eV_per_A": 1.6109336087311021e-13,
+        "box_A": 0.0,
+        "potential_eV": 2.319211489520967e-11,
+        "kinetic_eV": 1.1723955140041653e-13,
+        "pressure_eV_per_A3": 3.41740524767431e-16
+      },
+      "momentum": 1.1726730697603216e-15,
+      "exact_restart": true,
+      "passed": true
+    },
+    {
+      "campaign": "mishin",
+      "model": "Cu_mishin1.eam.alloy",
+      "particles": 864,
+      "target": 600,
+      "ensemble": "NPT",
+      "errors": {
+        "positions_A": 7.105427357601002e-14,
+        "velocities_A_per_ps": 1.8490764475131982e-12,
+        "forces_eV_per_A": 4.600764214046649e-13,
+        "box_A": 1.0658141036401503e-14,
+        "potential_eV": 2.1827872842550278e-11,
+        "kinetic_eV": 5.897504706808832e-13,
+        "pressure_eV_per_A3": 1.1293049828609014e-15
+      },
+      "momentum": 1.4554329963445412e-15,
+      "exact_restart": true,
+      "passed": true
+    },
+    {
+      "campaign": "large",
+      "model": "Cu_u3.eam",
+      "particles": 1372,
+      "target": 600,
+      "ensemble": "NPT",
+      "errors": {
+        "positions_A": 6.039613253960852e-14,
+        "velocities_A_per_ps": 2.136069099378801e-12,
+        "forces_eV_per_A": 5.927897062107945e-13,
+        "box_A": 0.0,
+        "potential_eV": 3.8198777474462986e-11,
+        "kinetic_eV": 2.8421709430404007e-13,
+        "pressure_eV_per_A3": 5.603156827405087e-16
+      },
+      "momentum": 2.7590776885411117e-15,
+      "exact_restart": true,
+      "passed": true
+    },
+    {
+      "campaign": "mishin",
+      "model": "Cu_mishin1.eam.alloy",
+      "particles": 864,
+      "target": 300,
+      "ensemble": "NPT",
+      "errors": {
+        "positions_A": 5.684341886080802e-14,
+        "velocities_A_per_ps": 1.666666804567285e-12,
+        "forces_eV_per_A": 4.775624340425111e-13,
+        "box_A": 1.4210854715202004e-14,
+        "potential_eV": 2.4101609596982598e-11,
+        "kinetic_eV": 2.7355895326763857e-13,
+        "pressure_eV_per_A3": 1.5833688526978307e-15
+      },
+      "momentum": 1.0373646386341306e-15,
+      "exact_restart": true,
+      "passed": true
+    },
+    {
+      "campaign": "mishin",
+      "model": "Cu_mishin1.eam.alloy",
+      "particles": 864,
+      "target": 600,
+      "ensemble": "NVT",
+      "errors": {
+        "positions_A": 2.842170943040401e-14,
+        "velocities_A_per_ps": 7.044365091246618e-13,
+        "forces_eV_per_A": 2.5607294062979236e-13,
+        "box_A": 0.0,
+        "potential_eV": 2.4101609596982598e-11,
+        "kinetic_eV": 1.2789769243681803e-13,
+        "pressure_eV_per_A3": 3.5388358909926865e-16
+      },
+      "momentum": 1.8665624601510444e-15,
+      "exact_restart": true,
+      "passed": true
+    },
+    {
+      "campaign": "large",
+      "model": "Cu_u3.eam",
+      "particles": 1372,
+      "target": 300,
+      "ensemble": "NPT",
+      "errors": {
+        "positions_A": 6.750155989720952e-14,
+        "velocities_A_per_ps": 2.1740387268209815e-12,
+        "forces_eV_per_A": 5.747902154240592e-13,
+        "box_A": 0.0,
+        "potential_eV": 2.9103830456733704e-11,
+        "kinetic_eV": 8.597567102697212e-13,
+        "pressure_eV_per_A3": 5.663872149064275e-16
+      },
+      "momentum": 1.9723805921856297e-15,
+      "exact_restart": true,
+      "passed": true
+    },
+    {
+      "campaign": "large",
+      "model": "Cu_u3.eam",
+      "particles": 1372,
+      "target": 300,
+      "ensemble": "NVT",
+      "errors": {
+        "positions_A": 3.197442310920451e-14,
+        "velocities_A_per_ps": 9.037215420448774e-13,
+        "forces_eV_per_A": 2.5596191832732984e-13,
+        "box_A": 0.0,
+        "potential_eV": 2.9103830456733704e-11,
+        "kinetic_eV": 2.913225216616411e-13,
+        "pressure_eV_per_A3": 5.525094270986131e-16
+      },
+      "momentum": 2.213507155346406e-15,
+      "exact_restart": true,
+      "passed": true
+    },
+    {
+      "campaign": "large",
+      "model": "Cu_u3.eam",
+      "particles": 1372,
+      "target": 600,
+      "ensemble": "NVT",
+      "errors": {
+        "positions_A": 3.552713678800501e-14,
+        "velocities_A_per_ps": 9.92317339409965e-13,
+        "forces_eV_per_A": 3.0683788843077764e-13,
+        "box_A": 0.0,
+        "potential_eV": 5.093170329928398e-11,
+        "kinetic_eV": 4.405364961712621e-13,
+        "pressure_eV_per_A3": 5.403663627667754e-16
+      },
+      "momentum": 2.932116355269798e-15,
+      "exact_restart": true,
+      "passed": true
+    }
+  ]
+}

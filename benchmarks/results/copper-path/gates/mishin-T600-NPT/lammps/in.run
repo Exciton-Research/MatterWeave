@@ -1,0 +1,26 @@
+units metal
+atom_style full
+boundary p p p
+read_data system.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+special_bonds lj/coul 1 1 1
+neighbor .3 bin
+neigh_modify every 1 delay 0 check yes
+compute full all temp
+compute_modify full extra/dof 3
+compute tensor all pressure full
+fix integrate all nve
+unfix integrate
+fix bath all npt temp 600 600 .1 tchain 3 iso 0 0 1 pchain 3 mtk yes fixedpoint 0 0 0
+fix_modify bath temp full press tensor
+compute completed_temp all temp
+compute_modify completed_temp extra/dof 3
+compute completed_pressure all pressure completed_temp
+timestep 0.002
+thermo_style custom step pe ke etotal press pxx pyy pzz pxy pxz pyz
+thermo_modify temp completed_temp press completed_pressure norm no format float %.17g
+thermo 1
+dump frames all custom 1 dump id xu yu zu vx vy vz fx fy fz
+dump_modify frames sort id format float %.17g
+run 80
