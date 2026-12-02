@@ -79,6 +79,14 @@ explicitly rather than equating differently defined Born tensors.
 
 ## Declared decision and uncertainty
 
+The independent derivative implementation passes a preflight on all 72
+earlier static source controls. At increment 0.0001 the maximum energy and
+conjugate-virial differences are 5.69e-11 and 3.66e-13 eV; the maximum
+energy- and virial-curvature differences are 0.000212 and 8.17e-11 GPa.
+All outcomes and source hashes are retained in the
+[preflight record](../benchmarks/results/copper-ensemble-preflight/README.md).
+These are checks on existing configurations, not fresh replica evidence.
+
 Report all state estimates, estimator differences, window contrasts and
 parent covariances. Approximate pointwise t7 intervals have uncalibrated
 coverage. The convergence diagnostic requires each specified paired
@@ -89,6 +97,10 @@ result even if this criterion fails. This declared margin is a numerical
 diagnostic, not a universal accuracy standard or a simultaneous confidence
 statement. Do not select a preferred increment or extend sampling based on
 which outcomes look favorable.
+The separately frozen `paper/copper-ensemble-analysis-protocol.json` also
+checks the primary analytic-plus-shell estimate against the primary energy
+estimate, using the same margin. This prevents an internally stable shell
+sweep from being mistaken for agreement between the different routes.
 
 The new four-corner fractions use only this cohort's common window and
 fresh parent preparations. Earlier reports remain unchanged. Longer runs
