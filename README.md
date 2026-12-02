@@ -15,7 +15,14 @@ report interacting-fluid free energies and FCC copper response, with
 recorded protocols, observations and limitations. The
 [copper temperature--volume study](docs/copper-confirmation.md) connects
 eight-parent material measurements, matched calculations, fixed-volume
-controls and four recorded simulation videos.
+controls and four recorded simulation videos. The
+[reverse-path and convergence follow-up](docs/copper-path.md) adds 544 matched
+case pairs, direct prestress controls, a larger crystal, a second copper
+potential and two more recorded movies. Both specified paths and every
+original diagnostic remain available.
+The larger universal-3 cell retains overlapping shear volume shares along
+both routes, while Mishin EAM1 gives a resolved difference between them.
+These results describe the specified models and loaded Cauchy-stress responses.
 
 ## Installation choices
 

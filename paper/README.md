@@ -23,6 +23,22 @@ author review, not a submitted or accepted publication.
   experiment, its frozen protocol, 396 matched trajectory pairs, four coordinate
   movies, and all controls. Eight independent parents per condition supply
   approximate pointwise intervals; correlated branches are not extra replicas.
+- The [reverse-path and convergence follow-up](../docs/copper-path.md) adds
+  544 matched native/source records: paired window/timestep/bath controls,
+  both temperature-volume routes, direct unstrained pressure, a larger
+  1372-atom universal-3 cell and a second, Mishin EAM1 copper potential.
+  The extended material article and Supporting Information use both
+  copper archives. Longer replays do not add independent parents.
+  The native Mishin shear volume fractions are 0.639 [0.635,0.643] on the
+  original route and 0.569 [0.566,0.572] on the reverse route. The native
+  interaction is -0.470 [-0.509,-0.432] GPa; LAMMPS also resolves a negative
+  interaction. The
+  corresponding universal-3 shear interaction intervals include zero at
+  both 864 and 1372 atoms. These fractions describe loaded Cauchy-stress
+  responses. Source window sensitivity remains in the article and SI.
+- The original eight-parent article and Supporting Information remain
+  byte-identical in `historical-copper-confirmation.{tex,pdf}` and
+  `historical-copper-confirmation-si.{tex,pdf}`, with their original verification.
 - The [static copper study](../docs/copper-elasticity.md) supplies the separately
   archived zero-temperature reference. The earlier
   [four-parent finite-temperature study](../docs/copper-temperature.md) and
@@ -127,6 +143,9 @@ Paths below are relative to the repository root.
 | Momentum-controlled copper: 396 native and 396 source runs | `benchmarks/results/copper-confirmation/` |
 | Copper protocol, generated figures and coordinate checks | `paper/copper-confirmation-protocol.json`, `paper/copper-confirmation-evidence.json` |
 | New 310-module EAM runtime and installed-package checks | `benchmarks/results/copper-eam-validation/` |
+| Copper reverse paths, pressure and conditional convergence: 544 pairs | `benchmarks/results/copper-path/` |
+| Follow-up protocol, figures and complete-cohort covariance | `paper/copper-path-protocol.json`, `paper/copper-path-evidence.json` |
+| Complete current source/installed/standard-library matrices: 2414 tests | `benchmarks/results/copper-path-validation/` |
 | Original frozen software audit | `paper/evidence.json`, `benchmarks/results/audit-fixes/` |
 | Historical harmonic and timing evidence | `paper/workflow-evidence.json`, `paper/throughput-evidence.json` |
 
@@ -145,6 +164,7 @@ python3 paper/generate_confirmation.py
 python3 paper/generate_followup.py
 python3 paper/generate_copper_temperature.py
 python3 paper/generate_copper_confirmation.py
+python3 paper/generate_copper_path.py
 tectonic paper/fluid-structure-figure.tex
 tectonic paper/fluid-overlap-figure.tex
 tectonic paper/fluid-free-energy-figure.tex
@@ -164,7 +184,17 @@ publisher's optional video step additionally uses the separate desktop's
 media extra. Simulations and package imports install no dependencies at runtime.
 
 The original fluid figures have editable TikZ/PGFPlots sources in `paper/figures/`.
-The new thermal, bridge and copper figures use `paper/generate_followup.py`.
+The thermal and bridge figures use `paper/generate_followup.py`; the
+momentum-controlled copper figures use `paper/generate_copper_confirmation.py`
+and the reverse-path, prestress and convergence figures use
+`paper/generate_copper_path.py`. These generators require their complete
+verified observation archives.
+Byte-identical figure regeneration requires matching NumPy/Matplotlib
+versions and font settings. Figure-evidence receipts record the producing
+package versions and generator code; the latter fixes the font family.
+Another compatible environment can give different rendering bytes; keep
+its new outputs and receipt separate instead of changing published records.
+
 The document verifier needs the optional PyMuPDF package. It checks embedded
 fonts, final TeX/BibTeX diagnostics, all follow-up input and output hashes, and
 byte-identical figure/table regeneration. It writes separate verification

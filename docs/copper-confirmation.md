@@ -5,6 +5,10 @@ the isothermal response of FCC copper changes with temperature at fixed volume,
 and how much changes when the material expands. It uses the existing
 `Cu_u3.eam` potential; this is a simulation study of that model.
 
+The [reverse-path and convergence follow-up](copper-path.md) extends this
+frozen cohort without replacing its observations. It measures the alternate
+path, loaded reference pressures and shear robustness across size and model.
+
 Eight independent initial states at each temperature and cell size give 48
 zero-pressure NPT parents: 108, 256 and 864 atoms at 300 and 600 K. Each parent
 runs for 64 ps; the primary lattice average uses [16,64) ps. Six signed strain

@@ -12,6 +12,20 @@
   three cell sizes, warm-at-cold-volume controls, complete observations,
   four recorded-coordinate movies, and a material article with separate
   Supporting Information.
+- A frozen 544-pair copper follow-up compares both temperature-volume paths,
+  measures unstrained pressure, adds a 1372-atom cell and Mishin EAM1 shear,
+  and tests longer windows, timestep and bath damping at fixed reference cells.
+  Two additional movies retain all saved frames and physical-time labels.
+  The complete study resolves a Mishin shear path interaction while retaining
+  unresolved universal-3 shear interactions, source window shifts and reference loads.
+- Complete local source, installed-wheel and standard-library matrices retain
+  2414 current tests, runtime inventories and every module log. Original
+  import/deadline failures remain beside their passing follow-up checks.
+- Desktop paired comparisons match explicit parent identities across two
+  conditions, including different timesteps with matching physical windows.
+  The documented eight-parent copper pressure example uses actual CSV data.
+  A complete-study timestep example checks all eight plotted parent differences;
+  signed pressure tick labels now reserve their measured width in the desktop.
 - Desktop sampling diagnostics expose thermal counts, center momentum and
   kinetic variance. Streamed trajectory reading avoids repeated decompression
   during movie export.
