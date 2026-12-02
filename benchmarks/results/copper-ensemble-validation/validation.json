@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "versions": {
+    "py314": {
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.5"
+    },
+    "py310": {
+      "python": "3.10.12",
+      "numpy": "1.24.4"
+    }
+  },
+  "executions": {
+    "py314": {
+      "tests": 18,
+      "skips": 0,
+      "passed": true,
+      "log": "py314.log",
+      "sha256": "8ca110f26ac83e030375df377aee451a1fcc02ccd8f73ef61632613102ce4424"
+    },
+    "py310": {
+      "tests": 18,
+      "skips": 0,
+      "passed": true,
+      "log": "py310.log",
+      "sha256": "69b470a40f696bf01e7be87f8f26c366117fdbdb4e661a3db360d38587328a52"
+    },
+    "stdlib": {
+      "tests": 18,
+      "skips": 18,
+      "passed": true,
+      "log": "stdlib.log",
+      "sha256": "ec89da72893d8c22f906ae2d67972718a4839e77015a142e84f79d6af2be8c71"
+    }
+  },
+  "program_sha256": {
+    "benchmarks/copper_ensemble.py": "d7bf8d255620afc2035447930ed968ebe92cb4f18047cc2273952de11aed9e74",
+    "benchmarks/copper_ensemble_analysis.py": "d68fb2e30c1d2670c084d7481d2c88d5c095e7b0bd9f4d38f80af1791ae1c2c9",
+    "benchmarks/copper_ensemble_case.py": "b4e97ac83a69e1ec28476f11dae1f1c4434d8de17179f9d568b0e3854c3be439",
+    "benchmarks/copper_ensemble_curvature.py": "d552c500a58068d15907a3f76a1401bd43145020c196eb98fdb9716ee01aeb55",
+    "benchmarks/copper_ensemble_gates.py": "aaeef46907f9c908a66613b0e7259e34b931923c741f675deeb38decc6cd5b1a",
+    "benchmarks/copper_ensemble_media.py": "34f8a6ed15808a79651ad90296566380a746f27c5632685c1c7c1b535dcad556",
+    "benchmarks/copper_ensemble_oracle.py": "3200c8eaa0335a1c071568e75b9f4eb4bf1e2f03ea65c582e37b85d152b16a02",
+    "benchmarks/copper_ensemble_preflight.py": "c034878480ee8afee5aedc485942ac5fa4f0a597df82d5fb1dacb978baecff27",
+    "benchmarks/copper_ensemble_statistics.py": "880dc023dfcbaf09173cd672475540b6db5ccda99c887ee9ef15e66f54c3e2d7",
+    "benchmarks/copper_ensemble_sweeps.py": "26ca4cd9a6805948e5337d9bcb1cfdd397f1a7f7479fc642fd95f44e1c73519a",
+    "benchmarks/publish_copper_ensemble.py": "12b545f672edc4088d08c174319060e46198e11a8535aa630f8b0d1f5c98c1f4",
+    "tests/test_copper_ensemble.py": "2ec6ccec35949183b99ac3cbcd31662fc99cc6defd0921c6002201d86a5c8796",
+    "tests/test_copper_ensemble_analysis.py": "562586246d88397fa0c9ec9f6b395b219fd222258c5fbce6337eeda5cb94078a",
+    "tests/test_copper_ensemble_curvature.py": "ec9e57b6d9b494478d8355cec5bdbc547234444a0809969095a0470b3f31d7ee",
+    "tests/test_copper_ensemble_statistics.py": "d9dbbfa3a83e70a6e35e47e150a933a4af0406771aa0fa2450fee492aa78e887",
+    "tests/test_publish_copper_ensemble.py": "822cb90084e94db9fdc2ea3778032791ef4802ae0d4704dfebac5cf7ba518b75"
+  },
+  "runtime_modules": 310,
+  "previous_full_runtime_validation_sha256": "f417d77254cb5fa310447873ab9a501aaa4e7b0c54cbf14c5a3924932a901c78",
+  "full_runtime_matrices_reused_on_identical_bytes": true,
+  "scope": "Eighteen separate new scientific-tool tests in two NumPy environments. The standard-library execution explicitly skips the NumPy-dependent cases. No combined newly executed runtime-matrix count is claimed. Complete fresh-data reanalysis, static source controls and media verification have their own receipts."
+}

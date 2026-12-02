@@ -1,0 +1,23 @@
+test_complete_four_corners_and_parent_pairing (tests.test_copper_ensemble.CopperEnsemble) ... ok
+test_extra_recording_preserves_original_native_trajectory (tests.test_copper_ensemble.CopperEnsemble) ... ok
+test_new_parent_and_stream_ids_are_independent_of_old_cohort (tests.test_copper_ensemble.CopperEnsemble) ... ok
+test_time_grid_retains_exact_primary_and_half_windows (tests.test_copper_ensemble.CopperEnsemble) ... ok
+test_analytic_many_body_curvature_and_conjugate_virial (tests.test_copper_ensemble_curvature.EnsembleCurvature) ... ok
+test_boundary_sign_matches_independent_uniform_radial_ensemble (tests.test_copper_ensemble_curvature.EnsembleCurvature) ... ok
+test_cubic_table_second_derivative_and_linear_extrapolation (tests.test_copper_ensemble_curvature.EnsembleCurvature) ... ok
+test_energy_jump_is_not_silently_treated_as_force_only_boundary (tests.test_copper_ensemble_curvature.EnsembleCurvature) ... ok
+test_invalid_geometry_and_sweep_are_rejected (tests.test_copper_ensemble_curvature.EnsembleCurvature) ... ok
+test_pair_outside_original_cutoff_is_retained_for_affine_crossing (tests.test_copper_ensemble_curvature.EnsembleCurvature) ... ok
+test_component_shares_are_not_clipped_or_given_a_wrong_denominator (tests.test_copper_ensemble_statistics.EnsembleStatistics) ... ok
+test_diagnostic_requires_the_whole_interval_inside_the_margin (tests.test_copper_ensemble_statistics.EnsembleStatistics) ... ok
+test_incomplete_component_cohort_is_rejected (tests.test_copper_ensemble_statistics.EnsembleStatistics) ... ok
+test_paired_component_covariance_matches_direct_parent_contrast (tests.test_copper_ensemble_statistics.EnsembleStatistics) ... ok
+test_partial_success_does_not_allow_material_inference (tests.test_copper_ensemble_analysis.EnsembleAnalysis) ... ok
+test_unregistered_or_strained_cases_cannot_be_curvature_replicas (tests.test_copper_ensemble_analysis.EnsembleAnalysis) ... ok
+test_lossless_storage_and_duplicate_protection (tests.test_publish_copper_ensemble.EnsembleArchive) ... ok
+test_partial_success_cannot_be_published (tests.test_publish_copper_ensemble.EnsembleArchive) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.488s
+
+OK
