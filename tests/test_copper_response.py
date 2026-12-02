@@ -18,6 +18,14 @@ if np is not None:
 
 @skipUnless(np is not None,'requires arrays extra')
 class CopperResponse(TestCase):
+    def test_optional_scheduling_does_not_extend_the_frozen_plan(self):
+        from benchmarks.copper_response_supplement import selection
+        p=json.loads(PROTOCOL.read_text());original=cases(p);selected=selection(p)
+        self.assertEqual(len(selected),8)
+        self.assertTrue(all(c in original for c in selected))
+        self.assertEqual(len({c['name'] for c in selected}),8)
+        self.assertTrue(all(c['model']=='mishin' and c['variant']=='long' for c in selected))
+
     def test_publisher_rejects_partial_cohort_without_creating_destination(self):
         from benchmarks.publish_copper_response import publish
         with TemporaryDirectory() as temp:
