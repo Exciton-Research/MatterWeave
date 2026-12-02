@@ -1,0 +1,68 @@
+{
+  "cause": "The first analysis incorrectly classified eight new unstrained Mishin controls as old prestress replays despite different bath seeds. The strict equality gate stopped that analysis. Correct replay eligibility requires a matching strain profile and bath seed.",
+  "affected_cases": [
+    {
+      "case": "cu-response-mishin-N864-T600-unstrained-r0",
+      "same_parent": "cu-path-mishin-N864-T600-r0-NPT",
+      "previous_case": "cu-path-mishin-N864-T600-V600-r0",
+      "bath_seed": 94485711,
+      "previous_bath_seed": 96285711
+    },
+    {
+      "case": "cu-response-mishin-N864-T600-unstrained-r1",
+      "same_parent": "cu-path-mishin-N864-T600-r1-NPT",
+      "previous_case": "cu-path-mishin-N864-T600-V600-r1",
+      "bath_seed": 94485712,
+      "previous_bath_seed": 96285712
+    },
+    {
+      "case": "cu-response-mishin-N864-T600-unstrained-r2",
+      "same_parent": "cu-path-mishin-N864-T600-r2-NPT",
+      "previous_case": "cu-path-mishin-N864-T600-V600-r2",
+      "bath_seed": 94485713,
+      "previous_bath_seed": 96285713
+    },
+    {
+      "case": "cu-response-mishin-N864-T600-unstrained-r3",
+      "same_parent": "cu-path-mishin-N864-T600-r3-NPT",
+      "previous_case": "cu-path-mishin-N864-T600-V600-r3",
+      "bath_seed": 94485714,
+      "previous_bath_seed": 96285714
+    },
+    {
+      "case": "cu-response-mishin-N864-T600-unstrained-r4",
+      "same_parent": "cu-path-mishin-N864-T600-r4-NPT",
+      "previous_case": "cu-path-mishin-N864-T600-V600-r4",
+      "bath_seed": 94485715,
+      "previous_bath_seed": 96285715
+    },
+    {
+      "case": "cu-response-mishin-N864-T600-unstrained-r5",
+      "same_parent": "cu-path-mishin-N864-T600-r5-NPT",
+      "previous_case": "cu-path-mishin-N864-T600-V600-r5",
+      "bath_seed": 94485716,
+      "previous_bath_seed": 96285716
+    },
+    {
+      "case": "cu-response-mishin-N864-T600-unstrained-r6",
+      "same_parent": "cu-path-mishin-N864-T600-r6-NPT",
+      "previous_case": "cu-path-mishin-N864-T600-V600-r6",
+      "bath_seed": 94485717,
+      "previous_bath_seed": 96285717
+    },
+    {
+      "case": "cu-response-mishin-N864-T600-unstrained-r7",
+      "same_parent": "cu-path-mishin-N864-T600-r7-NPT",
+      "previous_case": "cu-path-mishin-N864-T600-V600-r7",
+      "bath_seed": 94485718,
+      "previous_bath_seed": 96285718
+    }
+  ],
+  "correct_replayed_pairs": 80,
+  "correct_replayed_ns_per_engine": 6.912,
+  "producer_or_protocol_changed": false,
+  "observations_changed": false,
+  "equality_tolerance_changed": false,
+  "original_analysis_sha256": "d9c8c762cacb1c45c934d37612070edaf01426bfec2009c25ab46a4ed87706d5",
+  "corrected_analysis_sha256": "12089aa7f52f2fc122cc50092eeb5fbd96a311a220c2ce86cb53417e3fd28840"
+}

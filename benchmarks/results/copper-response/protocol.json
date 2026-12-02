@@ -1,0 +1,188 @@
+{
+  "study": "Targeted copper sampling and independent simple-shear free-energy curvature",
+  "date": "2026-12-02",
+  "conditions": [
+    {
+      "name": "u3-N108-T300",
+      "model": "u3",
+      "target": 300,
+      "mode": "uniaxial_x"
+    },
+    {
+      "name": "u3-N108-T600",
+      "model": "u3",
+      "target": 600,
+      "mode": "simple_xy_shear"
+    },
+    {
+      "name": "mishin-N864-T600",
+      "model": "mishin",
+      "target": 600,
+      "mode": "simple_xy_shear"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "long",
+      "dt_ps": 0.002
+    },
+    {
+      "name": "fine",
+      "dt_ps": 0.001
+    }
+  ],
+  "duration_ps": 160.0,
+  "discard_ps": 64.0,
+  "strain": 0.005,
+  "born_increment": 0.0001,
+  "born_observation_ps": 0.2,
+  "models": {
+    "u3": {
+      "file": "Cu_u3.eam",
+      "format": "funcfl",
+      "sha256": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+      "citation": "Foiles, Baskes and Daw, Phys Rev B 33, 7983 (1986)"
+    },
+    "mishin": {
+      "file": "Cu_mishin1.eam.alloy",
+      "format": "setfl",
+      "sha256": "213fbe42fa3df6dfc12138426db23659ff16e46feefe7f5fb7c34fb769911d41",
+      "citation": "Mishin et al., Phys Rev B 63, 224106 (2001); original LAMMPS tabulation"
+    }
+  },
+  "settings": {
+    "study": "FCC copper momentum-controlled temperature and volume confirmation",
+    "date": "2026-12-01",
+    "potential": "Cu_u3.eam",
+    "potential_sha256": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+    "supercells": [
+      3,
+      4,
+      6
+    ],
+    "temperatures_K": [
+      300,
+      600
+    ],
+    "replicas": 8,
+    "seed_base": 839117,
+    "initial_lattice_A": 3.615,
+    "initial_displacement_A": 0.015,
+    "initialization": "Independent uniform position displacements and Gaussian Maxwell velocities per root. Subtract initial equal-mass center velocity once; do not rescale speeds.",
+    "extra_dof": 3,
+    "dt_ps": 0.002,
+    "observation_ps": 0.05,
+    "trajectory_ps": 0.2,
+    "block_ps": 4.0,
+    "units": {
+      "kb_eV_per_K": 8.617343e-05,
+      "amu_to_eV_ps2_per_A2": 0.00010364269,
+      "GPa_per_eV_per_A3": 160.2176634,
+      "lammps_bar_per_eV_per_A3": 1602176.5
+    },
+    "npt": {
+      "duration_ps": 64.0,
+      "discard_ps": 16.0,
+      "tdamp_ps": 0.1,
+      "pdamp_ps": 1.0,
+      "tchain": 3,
+      "pchain": 3,
+      "mtk": true,
+      "pressure_GPa": 0.0
+    },
+    "nvt": {
+      "duration_ps": 48.0,
+      "discard_ps": 16.0,
+      "langevin_damp_ps": 0.1,
+      "zero_random_force": true,
+      "strain": 0.005,
+      "modes": [
+        "isotropic",
+        "uniaxial_x",
+        "simple_xy_shear"
+      ]
+    },
+    "secondary_strain": {
+      "supercell": 3,
+      "replica": 0,
+      "strain": 0.01,
+      "scope": "Single-parent amplitude sensitivity at each temperature; not extra independent replicas."
+    },
+    "fixed_volume": {
+      "supercell": 6,
+      "reference_temperature_K": 300,
+      "target_temperature_K": 600,
+      "scope": "Six extra warm strain branches for each cold parent at its own mean volume; heat its velocities by sqrt(2), use a separate zero-net-force Langevin stream and the same primary interval."
+    },
+    "expected": {
+      "npt": 48,
+      "primary_nvt": 288,
+      "secondary_nvt": 12,
+      "fixed_volume_nvt": 48,
+      "trajectories_per_engine": 396
+    },
+    "statistics": {
+      "replica_unit": "Whole independent NPT parent; strain signs and modes share the native bath stream and are paired within that parent.",
+      "interval": "Approximate pointwise Student intervals across eight roots, df=7. Temperature groups are independent; paired fixed-volume temperature contrasts share their cold parent.",
+      "expansion": "Log ratio of group mean instantaneous lattice parameters divided by 300 K, with independent-group delta-method uncertainty and conservative df=7.",
+      "volume_temperature_contrasts": "A=C(300 K,V300), B=C(600 K,V300), C=C(600 K,V600). Report B-A using paired cold parents; C-B using independent groups; total C-A using independent groups. Retain covariance Cov(B-A,C-B)=(Cov(A,B)-Var(B))/8 so the total variance is not double-counted.",
+      "volume_fraction": "Report (C-B)/(C-A), with joint delta-method uncertainty when the total interval excludes zero. Ratios may exceed [0,1] when contributions oppose; never clip them.",
+      "diagnostics": "Retain all block and half-window means, internal and full-3N temperatures, COM fractions and momenta, kinetic-variance ratios, strain and size sensitivity. No post hoc data selection or equilibration certificate."
+    },
+    "recordings": {
+      "fps": 16,
+      "cases": [
+        "cu-confirm-864-T300-r0",
+        "cu-confirm-864-T600-r0",
+        "cu-confirm-864-T600-r0-simple_xy_shear-+0.005",
+        "cu-confirm-864-T300-r0-fixedV-T600-simple_xy_shear-+0.005"
+      ],
+      "scope": "Every recorded native coordinate frame, physical time, no interpolated dynamics; display radii and view autoscaling are presentation choices."
+    },
+    "timestep_controls": {
+      "supercells": [
+        3,
+        6
+      ],
+      "timesteps_ps": [
+        0.001,
+        0.002,
+        0.004
+      ],
+      "duration_ps": 10.0,
+      "scope": "Same saved zero-momentum 300-K phase at each size; recorded and native all-step energy deviations, not thermostat-bias bounds.",
+      "observation_ps": 0.02
+    },
+    "throughput": {
+      "supercells": [
+        3,
+        4,
+        6
+      ],
+      "steps": 20000,
+      "dt_ps": 0.002,
+      "repeats": 3,
+      "scope": "Serial one-process/thread pairs on one pinned, unreserved CPU after production. Alternate engine order. Native includes initialization and public frames but excludes model loading and output; source Loop excludes setup and measures energy/pressure every step. Retain all timing and peak-RSS trials."
+    },
+    "limits": "One existing classical potential, finite strain, finite sampling and small periodic cells. No new fitted potential, universal material accuracy, unique path-independent partition, calibrated interval coverage or large-system scaling claim.",
+    "backend_probe": {
+      "supercell": 4,
+      "steps": 200,
+      "repeats": 3,
+      "geometries": [
+        "base",
+        "simple_xy_shear"
+      ],
+      "strain": 0.005,
+      "scope": "Serial scalar-reference and NumPy EAM pairs after production, on the same pinned unreserved CPU, alternating order; same phase and public frames, excluding model loading and output."
+    },
+    "storage": "Losslessly gzip original initial-state JSON and detailed case analyses; retain decompressed original-byte hashes. Publish every scalar observation and checkpoint, with readable group estimates and provenance. Exclude verbose deterministic-control coordinate dumps from the curated archive, retaining their hashes and local originals."
+  },
+  "previous_archives": {
+    "benchmarks/results/copper-path/analysis.json": "25cc66d518836ac42e73f70263762f7c4ef8785e4e2fe8d0117d8b2d9c50d2ed",
+    "benchmarks/results/copper-confirmation/analysis.json": "ab32b969bd01ec4c809180873f116b8b3befc55daef9850665ef2093e625eec6"
+  },
+  "scope": "All eight original parents in each of three selected conditions. Two matched 160 ps strain profiles plus one unstrained 160 ps profile per parent: 120 pairs, 19.2 ns per engine. No new independent parents. Original cells, phases and streams; conditional replay, not independent replication. Fine streams have different random-draw counts. No data-dependent stopping.",
+  "statistics": "Pointwise t7 intervals across eight parents. Primary [64,160) ps; compare halves [64,112) and [112,160). Keep prefix and all diagnostics. No calibrated coverage or equilibration certificate.",
+  "born_convention": "Configurational curvature along Fxy=gamma, detF=1: G=<Upp>/V-var(Up)/(V*kBT); Up=-virial_xy. Variance uses population moment, not an independent-samples correction. No kinetic term along volume-preserving simple shear; momenta at fixed total zero integrate to a gamma-independent factor. Green-strain tangent adds total Pyy. Fluctuation estimate is the zero-strain limit, while separate branches are a finite +/-0.005 secant. Keep finite-window variance bias, correlation and curvature-increment diagnostics explicit. Native fluctuation estimator; source paired strain MD and static energy-curvature oracle, not a second source fluctuation trajectory estimator."
+}

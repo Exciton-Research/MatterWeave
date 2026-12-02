@@ -1,0 +1,22 @@
+Resuming unchanged collector; all planned cases already have verified completion receipts.
+Complete collection restored; all 120 receipts unchanged. Starting analysis and 72 static source configurations.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/tshi/lammps/matterweave/benchmarks/copper_response_analysis.py", line 252, in <module>
+    args=parser.parse_args();r=analyze(args.data.resolve())
+                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tshi/lammps/matterweave/benchmarks/copper_response_analysis.py", line 154, in analyze
+    prefixes=verify_prefixes(data,plan)
+  File "/home/tshi/lammps/matterweave/benchmarks/copper_response_analysis.py", line 190, in verify_prefixes
+    if a!=b:raise ValueError('historical prefix differs: '+c['name']+' / '+engine)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: historical prefix differs: cu-response-mishin-N864-T600-unstrained-r0 / native
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave/build/recover_copper_response_collection.py", line 14, in <module>
+    subprocess.run([sys.executable,'-u','-m','benchmarks.copper_response_analysis','--data',str(data),'--oracle',str(root/'build/reference-extra/lmp')],cwd=root,check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-u', '-m', 'benchmarks.copper_response_analysis', '--data', '/home/tshi/lammps/matterweave/build/copper-response', '--oracle', '/home/tshi/lammps/matterweave/build/reference-extra/lmp']' returned non-zero exit status 1.
