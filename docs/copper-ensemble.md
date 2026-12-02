@@ -125,3 +125,39 @@ Use a fresh directory or explicit `--resume` with unchanged producer,
 runtime, potential and gate fingerprints. Existing incomplete case
 directories are not overwritten. Retain failures before any explicit
 recovery. No remote workflow is required.
+
+After committing the analysis helpers and their separate prospective definition,
+collect frozen-configuration sweeps in a small, separate worker pool. This pool
+only reads completed unstrained pairs; it never claims simulation directories:
+
+```bash
+python -m benchmarks.copper_ensemble_sweeps \
+  --data build/copper-ensemble --workers 3 --wait
+python -m benchmarks.copper_ensemble_analysis --data build/copper-ensemble
+python -m benchmarks.copper_ensemble_oracle \
+  --data build/copper-ensemble --lmp build/reference-extra/lmp
+python -m benchmarks.publish_copper_ensemble \
+  --source build/copper-ensemble --gates build/copper-ensemble-gates \
+  --dest benchmarks/results/copper-ensemble --workers 8
+```
+
+The final commands require every declared simulation and all 64 derivative
+sweeps. The publisher requires all 960 static source evaluations as well. It
+losslessly compresses large input/console text, checks every original digest,
+recomputes all 5184 saved configuration sweeps (3072 primary configurations),
+and reproduces the complete statistical analysis exactly. Numerical diagnostic
+failures remain in the archive. A different output directory is required for
+a new cohort; existing published evidence is never replaced.
+
+Repeat verification locally with:
+
+```bash
+python -m benchmarks.publish_copper_ensemble \
+  --verify --dest benchmarks/results/copper-ensemble --workers 8
+```
+
+This verifies the source log observations and recomputes their 960 corresponding
+native static states. It does not require rerunning MD. All 310 runtime modules
+must still match the pre-collection commit and the earlier four complete test
+matrices before their validation can be reused. Tests of the added derivative,
+statistics, reader and archive tools are separate from those runtime matrices.
