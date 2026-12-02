@@ -11,7 +11,7 @@ import numpy as np
 from benchmarks import copper_ensemble as experiment
 from benchmarks.copper_ensemble_case import ANALYSIS_PROTOCOL,HELPERS as CASE_HELPERS,analyze_case
 from benchmarks.copper_ensemble_statistics import component_paths,diagnostic_interval
-from benchmarks.copper_confirmation_analysis import interval,describe,verify_case,alpha,independent_difference
+from benchmarks.copper_confirmation_analysis import interval,describe,verify_case,expansion as expansion_coefficient,independent_difference
 from benchmarks.copper_path_analysis import four_corner
 from benchmarks.copper_stress_conventions import shear_responses,fraction_shift
 from benchmarks.copper_temperature_analysis import measurements
@@ -131,7 +131,7 @@ def analyze(data,write=True,recompute_curvatures=False):
             analytic=component_paths(analytic,('regular','cutoff_boundary','fluctuation'))))
         for engine in ('native','lammps'):
             values={target:[details[c['name']]['metrics'][engine]['means']['lattice'] for c in experiment.parents(p) if c['model']==model and c['target']==target] for target in p['temperatures_K']}
-            expansion.append(dict(model=model,particles=864,engine=engine,coefficient_per_K=alpha(values[300],values[600])))
+            expansion.append(dict(model=model,particles=864,engine=engine,coefficient_per_K=expansion_coefficient(values[300],values[600],300.)))
     old_path=json.loads((experiment.ROOT/'benchmarks/results/copper-response/stress-conventions.json').read_text());replication=[]
     for row in paths:
         previous=next(r for r in old_path['paths'] if r['campaign']==('baseline' if row['model']=='u3' else 'mishin') and r['engine']==row['engine'])

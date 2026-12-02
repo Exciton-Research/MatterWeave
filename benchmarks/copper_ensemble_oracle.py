@@ -61,7 +61,7 @@ def source_case(data,case,out,lmp,p,ap):
             native_virial_GPa=sweep['virial_curvature_eV'][str(h)]*conversion)
     result=dict(case=case['name'],model=case['model'],step=step,volume_A3=cell.volume,native=native,source=source,
         differences=differences,maximum_energy_difference_eV=maximum_energy,maximum_potential_virial_difference_eV=maximum_virial,
-        curvatures=curvatures,passed=maximum_energy<ap['static_oracle']['energy_gate_eV'] and maximum_virial<ap['static_oracle']['potential_virial_gate_eV'],
+        curvatures=curvatures,passed=bool(maximum_energy<ap['static_oracle']['energy_gate_eV'] and maximum_virial<ap['static_oracle']['potential_virial_gate_eV']),
         configuration_sha256=digest(raw/'configurations.npz'),source_case_sha256=digest(raw/'complete.json'))
     for path in sorted(out.iterdir()):
         if path.suffix in ('.data','.txt'):
