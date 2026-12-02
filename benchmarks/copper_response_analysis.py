@@ -37,6 +37,8 @@ def configurational_modulus(curvatures, virials, volume, kbt, conversion=160.217
 def analyze(data, write=True):
     environment=json.loads((data/'environment.json').read_text());p=environment['settings']
     if p!=json.loads(experiment.PROTOCOL.read_text()):raise ValueError('protocol differs')
+    for name,expected in p['previous_archives'].items():
+        if digest(experiment.ROOT/name)!=expected:raise ValueError('previous scientific analysis changed: '+name)
     plan=experiment.cases(p);collection=json.loads((data/'collection.json').read_text())
     if collection['planned']!=len(plan) or collection['failed'] or any(c['status']!='completed' for c in collection['cases']) or sorted(c['name'] for c in collection['cases'])!=sorted(c['name'] for c in plan):
         raise ValueError('incomplete cohort')
@@ -44,13 +46,16 @@ def analyze(data, write=True):
     for case in plan:
         folder=data/'raw'/case['name'];receipt=verify_case(folder)
         if receipt['status']!='completed' or any(receipt.get(k)!=v for k,v in case.items()):raise ValueError('case identity differs')
-        s=experiment.settings(case,p);metrics={}
+        s=experiment.settings(case,p);metrics={};initial={}
         for engine,relative in (('native','energies.csv.gz'),('lammps','lammps/energies.csv.gz')):
-            rows=measurements(folder/relative);metrics[engine]=describe(rows,case,s,'nvt')
+            rows=measurements(folder/relative);initial[engine]=rows[0];metrics[engine]=describe(rows,case,s,'nvt')
             for label,start,end in (('previous',32.,96.) if case['model']=='u3' else ('previous',16.,48.),):
                 selected=interval_rows(rows,s['dt_ps'],start,end)
                 metrics[engine][label]={k:float(np.mean([r[k] for r in selected])) for k in rows[0] if k!='step'}
-        detail=dict(case=case,metrics=metrics)
+        initial_difference={key:initial['native'][key]-initial['lammps'][key] for key in
+            ('potential','kinetic','total','pressure','pxx','pyy','pzz','pxy','pxz','pyz')}
+        if max(map(abs,initial_difference.values()))>1e-8:raise ValueError('initial same-state source gate failed: '+case['name'])
+        detail=dict(case=case,metrics=metrics,initial_state_difference=initial_difference)
         if case['phase']=='fluctuation':
             with gzip.open(folder/'born.csv.gz','rt') as stream:born=list(csv.DictReader(stream))
             if len(born)!=round(p['duration_ps']/p['born_observation_ps'])+1 or any(
@@ -138,6 +143,7 @@ def analyze(data, write=True):
         if write:
             dest=data/relative;dest.parent.mkdir(exist_ok=True);dest.write_bytes(gzip.compress(payload,mtime=0))
     report=dict(schema='matterweave-copper-response-v1',conditions=responses,cases=case_index,receipt_sha256=receipts,prefixes=prefixes,
+        maximum_initial_state_difference=max(abs(x) for d in details.values() for x in d['initial_state_difference'].values()),
         environment_sha256=digest(data/'environment.json'),program_sha256=digest(__file__),
         note='All 120 matched run pairs; original eight parents per condition. Conditional replay is not independent replication. Pointwise t7 intervals have uncalibrated coverage. Infinitesimal configurational simple-shear curvature and finite-strain secants are distinct estimators.')
     if write:

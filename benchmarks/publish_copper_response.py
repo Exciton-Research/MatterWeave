@@ -11,7 +11,7 @@ import subprocess
 
 import numpy as np
 
-from benchmarks.copper_response import ROOT,PROTOCOL
+from benchmarks.copper_response import ROOT,PROTOCOL,cases
 from benchmarks.copper_response_analysis import analyze
 from benchmarks.research_followup import digest,write_json
 
@@ -23,7 +23,8 @@ def original_bytes(path):
 def publish(source,dest):
     if (dest/'evidence.json').exists():raise ValueError('published observations already exist')
     collection=json.loads((source/'collection.json').read_text())
-    if collection['planned']!=120 or collection['failed'] or len(collection['cases'])!=120 or any(
+    expected_names=sorted(c['name'] for c in cases(json.loads(PROTOCOL.read_text())))
+    if collection['planned']!=120 or collection['failed'] or sorted(c['name'] for c in collection['cases'])!=expected_names or any(
             c['status']!='completed' for c in collection['cases']):raise ValueError('publish only the complete cohort')
     oracle=json.loads((source/'oracle.json').read_text())
     if not oracle['passed'] or oracle['configurations']!=72:raise ValueError('all 72 frozen-configuration gates required')
@@ -95,6 +96,7 @@ def verify(dest):
             shifts.append((row['native'][h]['curvature']-row['native']['0.0001']['curvature'])/volume*units['GPa_per_eV_per_A3'])
         increments[h]=dict(maximum_absolute_GPa=max(map(abs,shifts)),minimum_GPa=min(shifts),maximum_GPa=max(shifts))
     result=dict(passed=True,exact_reanalysis=True,matched_pairs=len(saved['cases']),original_artifacts=len(evidence['artifacts']),
+        maximum_initial_state_difference=saved['maximum_initial_state_difference'],
         recorded_time_ns_per_engine=19.2,exact_prefix_pairs=len(saved['prefixes']),replayed_prefix_ns_per_engine=7.296,
         independent_new_parents=0,parents_reused=24,static_source_configurations=72,
         maximum_source_curvature_difference_GPa=max(abs(r['difference_GPa']) for r in oracle['results']),increment_sensitivity=increments,
