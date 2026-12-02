@@ -9,6 +9,9 @@
 \renewcommand{\theequation}{S\arabic{equation}}
 \input{generated/copper-confirmation-numbers}
 \input{generated/copper-path-numbers}
+\input{generated/copper-response-numbers}
+\input{generated/copper-response-sampling-numbers}
+\input{generated/copper-curvature-numbers}
 \title{Supporting information: Temperature, dilation and path dependence\\
 of the isothermal elasticity of FCC copper}
 \author{Author names and affiliations to be supplied}
@@ -284,12 +287,28 @@ This is a kinematic identity for the fixed deformations, without an
 assumption of hydrostatic instantaneous stress. It compares two declared
 stress-response measures at the same loaded states; it does not unload
 the reference state or identify an unstressed energy Hessian.
-The current analysis reports the
-prescribed central Cauchy-pressure slopes directly, using no retrospective
-conversion to a different elastic tensor. The unstrained six-component
+Each $F$ starts from the local unsheared cell of its own corner; this is
+not a pullback of all four states to one common cold reference volume.
+The primary analysis retains the prescribed central Cauchy-pressure
+slopes. A separate secondary analysis now applies the exact transformation
+to the already recorded states, preserving the original estimates. The unstrained six-component
 pressure measurements identify the reference loads independently of those
 strain-branch slopes. Their finite sampling and residual anisotropy remain
 in the data rather than being replaced by an assumed hydrostatic value.
+
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-piola-states}}
+\caption{Secondary second Piola shear response $G_S$ in GPa at the same
+A--D states. Intervals retain eight parents and the original reference cells.}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-fractions}}
+\caption{Cauchy and second Piola volume fractions and their paired change.
+Joint delta-method variance includes covariance between both measures of
+each parent, as well as the independent cold/warm parent blocks.
+All intervals are approximate pointwise 95\% intervals with uncalibrated
+coverage. Fractions are not clipped. No new MD enters this transformation.}
+\end{table}
 
 Eight additional deterministic source gates cover both new model/size
 campaigns, both temperatures and Nose--Hoover NVT/NPT. The largest observed
@@ -308,6 +327,294 @@ cohort there are 940 records and 59.456~ns per engine. Record count and
 nominal simulation time are not counts of independent configurations.
 No timing result in the earlier archive is reinterpreted as a performance
 measurement under this concurrently running follow-up workload.
+
+\section{Further targeted sampling and an independent shear estimator}
+\subsection{Fixed design and retained observations}
+The separate response protocol retains eight original parents in each of
+three conditions: universal-3 with 108 atoms at 300~K (uniaxial response),
+universal-3 with 108 atoms at 600~K (simple shear), and Mishin with 864 atoms
+at 600~K/$V_{600}$ (simple shear). Each condition has both signs of strain
+$h=0.005$ at 2 and 1~fs, and an unstrained 2-fs control, all lasting
+160~ps. This gives 120 native/source pairs and 19.200~ns per engine.
+The primary interval is $[64,160)$~ps, with halves $[64,112)$ and
+$[112,160)$~ps. Cells, initial phases, masses, bath seeds and 0.1-ps
+Langevin damping remain fixed to the original parent preparation.
+There are no new independent parents and no new NPT reference volumes.
+Changing timestep changes the number of random draws; a common seed does
+not define a common Brownian path. Parent pairing remains explicit.
+
+All 384120 scalar rows per engine, including initial and terminal
+observations, are retained. There are 80 exactly replayed native/source
+scalar prefixes, totaling 6.912~ns per engine, which are not new independent
+observations. Alongside the preceding studies, the archive contains 1060
+run records and 78.656~ns per engine. Record count and aggregate time
+remain distinct from the count of independent parent preparations.
+Every new initial-state energy and pressure component agrees between
+programs within the fixed $10^{-8}$ limit in its corresponding unit;
+the largest absolute field difference is
+$\ResponseInitialGateMaximum$.
+
+The source data, checkpoints, initial arrays and individual diagnostic
+records are retained under \texttt{benchmarks/results/copper-response}.
+All reported comparisons retain the full declared cohort. The original
+396- and 544-pair archives and their diagnoses remain unchanged.
+In particular, longer fixed-cell sampling does not re-estimate the
+reference expansion or remove the previously measured NPT sensitivities.
+
+\subsection{Configurational curvature along the measured shear path}
+For an instantaneous configuration, let $U(\gamma)$ denote the full EAM
+energy when coordinates and periodic cell are transformed together by
+$F_{xy}=\gamma$, with $\det F=1$. Differentiating the configurational
+canonical partition function gives the simple-shear response
+\begin{equation}
+ G_\gamma=\frac{\langle U''\rangle}{V}
+ -\frac{\langle (U')^2\rangle-\langle U'\rangle^2}{Vk_BT},
+ \qquad U'=-W_{xy},
+\end{equation}
+where $W_{xy}$ is the potential virial, excluding kinetic stress.
+This is the canonical derivative identity underlying the
+stress-fluctuation formulation~\cite{krief2021}, applied here to the
+specified simple-shear deformation gradient. We label its first term
+the affine simple-shear term $\mathcal B_\gamma$, rather than equating
+it with a Born tensor defined using Green strain.
+
+Physical momentum integration, including the constraint of zero total
+momentum, contributes a constant along this volume-preserving path.
+There is therefore no additional kinetic term in $G_\gamma$.
+The local second-Piola shear tangent instead adds the measured total
+normal pressure, $G_S=G_\gamma+\langle P_{yy}\rangle$; its pressure
+contains both potential and kinetic contributions. These statements
+refer to local reference cells, as in the preceding stress transformation.
+They do not identify either component of the configurational estimator
+with a temperature--volume path contribution.
+
+The native unstrained controls sample $W_{xy}$ and a central energy
+curvature with increment $\delta=10^{-4}$ every 0.2~ps. Each primary
+estimate uses 480 observations, and each half uses 240. The variance is
+the population moment within the declared window. Estimating its mean
+from a finite correlated trajectory can bias the variance downward and
+the resulting modulus upward. We also retain
+$\langle W_{xy}\rangle^2/(Vk_BT)$, the mean-stress centering term.
+It measures the difference from an uncentered second moment, not a bias
+correction or an assumption of exactly zero shear stress. Half-window
+agreement does not bound this finite-window effect.
+
+The fluctuation controls use 2~fs. Comparisons with the 2-fs strain
+secants hold timestep fixed; comparisons with the 1-fs profile also
+change timestep. At 300~K the new strain branches measure $C_{11}$ and
+$C_{12}$. The 108-atom cold $C_{44}$ fluctuation estimate therefore has
+a secondary comparison with the earlier 2-fs shear secant over
+$[32,96)$~ps, at the same parent volumes and with the same parent
+identities. That comparison does not have a common analysis window.
+All method differences use the paired parent estimates. The native
+fluctuation estimator and its source energy-curvature controls do not
+constitute a separately sampled source fluctuation estimator.
+
+\subsection{Analytic and independent energy-curvature controls}
+An ideal gas has zero configurational simple-shear response under this
+definition. A relaxation model
+$U(x,\gamma)=k(x-a\gamma)^2/2+G_0V\gamma^2/2$ gives $G_\gamma=G_0$:
+its affine $ka^2/V$ contribution is canceled by the negative canonical
+covariance term. A separate many-body test uses $F(\rho)=\rho^2$,
+$\rho(r)=(3-r)^2$ and zero pair energy. For two atoms,
+$U=2(3-r)^4$, so its analytic shear curvature is
+\begin{equation}
+ \begin{aligned}
+ U''&=24(3-r)^2(r')^2-8(3-r)^3r'',\\
+ r'&=\frac{d_xd_y}{r},\qquad
+ r''=\frac{d_y^2}{r}-\frac{(d_xd_y)^2}{r^3}.
+ \end{aligned}
+\end{equation}
+The numerical energy curvature agrees with this expression, and its
+first energy derivative agrees with $-W_{xy}$. These controls test
+the geometric derivative, many-body embedding and covariance sign
+without an external copper potential file.
+
+The initial, 64-ps and 160-ps configurations from all 24 unstrained
+controls supply 72 independent implementation checks against LAMMPS
+energies at the same frozen coordinates and deformation gradients.
+The fixed limits are $10^{-7}$~eV for the central energy and
+0.02~GPa for the energy-curvature difference. The largest observed
+curvature difference is $\ResponseCurvatureGateMaximum$~GPa.
+These are numerical implementation checks, not 72 additional
+independent thermal replicas. The native increment sweep spans
+$10^{-3}$ to $10^{-5}$; Table~\ref{tab:responseincrements} retains
+all deviations from the declared $10^{-4}$ increment.
+
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-increments}}
+\caption{Minimum, maximum and maximum absolute changes of the native
+affine energy curvature relative to $\delta=10^{-4}$, over all 72 saved
+configurations. Large universal-3 changes motivate the separate cutoff
+diagnosis below; these extrema do not bound the production-window mean.}
+\label{tab:responseincrements}
+\end{table}
+
+\subsection{Post hoc static diagnosis of increment sensitivity}
+The 72-configuration sweep exposes large universal-3 changes that cannot
+be dismissed as native/source disagreement. A separate diagnostic selects
+the maximum absolute $10^{-5}$-minus-$10^{-4}$ curvature change per volume
+within each cold universal-3, warm universal-3 and Mishin group. It also
+selects the largest warm universal-3 change among noninitial saved
+boundaries. The four selected configurations are cold universal-3 parent
+3 at 160~ps, warm universal-3 parent 5 at 0~ps, warm universal-3 parent 7
+at 160~ps, and Mishin parent 7 at 64~ps. Selection follows inspection of
+the original sweep; it is not a preregistered confirmatory comparison.
+
+The committed diagnostic evaluates the five original increments and
+adds $3\times10^{-6}$ and $10^{-6}$. LAMMPS independently evaluates all
+three strained energies at all seven increments for every selected
+configuration: 84 energies in total. Their maximum absolute difference
+from native energies is $\CurvatureEnergyMaximum$~eV, below the fixed
+$10^{-7}$-eV energy limit. The original 0.02-GPa curvature limit applies
+to the registered $10^{-4}$ oracle; it is not retrospectively imposed on
+the additional tiny-increment differences. All results, inputs, compressed
+coordinate files and source screens are retained in
+\texttt{benchmarks/results/copper-curvature-diagnostic}. Exact static
+reanalysis recomputes native derivatives and cutoff diagnostics and
+reparses every retained source energy, without rerunning trajectories.
+
+For universal-3 the radial cutoff is approximately 4.95~angstrom.
+Density and pair energy approach numerical zero there, but their
+one-sided radial derivatives are nonzero. In the selected warm initial
+configuration, the nearest pair lies only
+$4.44056\times10^{-6}$~angstrom outside the cutoff. Its inside-cutoff
+energy derivative, including both embedding contributions, is
+$0.00290856$~eV/angstrom, whereas its outside contribution is zero.
+Finite increments can therefore cross a force discontinuity. A local
+diagnosis freezes the central embedding derivatives and approximates a
+near-cutoff pair's energy contribution as
+\begin{equation}
+ \left[\phi_c+(F'_i+F'_j)f_c+
+ \{\phi'_c+(F'_i+F'_j)f'_c\}(r(\gamma)-r_c)\right]
+ H(r_c-r(\gamma)),
+\end{equation}
+where $f$ is the tabulated density contribution, $\phi$ the pair energy,
+and $H$ the step function. Its central second difference, summed over
+near-cutoff pairs, predicts a strongly increment-dependent contribution.
+Figure~\ref{fig:curvaturediagnostic} anchors this linearized prediction
+to the full measured curvature at $10^{-4}$; it is not a correction to
+any reported trajectory or ensemble mean.
+
+In the selected warm initial configuration, $U''/V$ is
+$\CurvatureWarmNominal$~GPa at $10^{-4}$,
+$\CurvatureWarmIntermediate$~GPa at $3\times10^{-6}$ and
+$\CurvatureWarmSmall$~GPa at $10^{-6}$. The large nonmonotonic changes
+track the cutoff model in both programs. A negative instantaneous
+finite-increment curvature is not an estimate of ensemble instability.
+The Mishin cutoff derivatives in the selected configuration are much
+smaller, and its coarse-increment changes are correspondingly small.
+At tiny increments cancellation of large total energies is also visible:
+the maximum native/source curvature difference in this additional sweep
+is about 0.513~GPa, despite energy differences of order $10^{-11}$~eV.
+Thus merely reducing the increment need not improve this numerical estimate.
+
+The selected 0- and 160-ps configurations are outside the primary
+half-open averaging interval; the selected Mishin 64-ps configuration is
+at its included lower boundary. None of these few static configurations estimates
+or bounds the increment bias of the full production average. We retain
+the registered $10^{-4}$ results and every parent. Their intervals are
+conditional on that increment and omit a convergence uncertainty.
+The observed agreement with finite-strain secants therefore does not
+establish a converged microscopic decomposition for universal-3.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{copper-curvature-diagnostic.pdf}
+\caption{Post hoc selected instantaneous energy curvatures versus
+increment, with the same frozen coordinates in MatterWeave and LAMMPS.
+The dashed curve is the linearized cutoff prediction anchored at
+$10^{-4}$, marked by a vertical dotted line. These four selected
+configurations do not supply replica intervals or an ensemble error bound.}
+\label{fig:curvaturediagnostic}
+\end{figure}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-curvature-diagnostic}}
+\caption{All 28 static curvature comparisons in GPa. The final column
+is the linearized cutoff contribution's change relative to $10^{-4}$,
+not a corrected modulus. All 84 underlying energies are retained.}
+\end{table}
+\FloatBarrier
+
+\subsection{Complete responses and sampling comparisons}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-profiles}}
+\caption{All targeted finite-strain profile means and approximate
+pointwise 95\% parent-level intervals, in GPa, over $[64,160)$~ps.
+$G_S$ is the secondary local second-Piola response at the same strained
+states. Neither parent reuse nor the two strain signs increase the
+independent replica count beyond eight per condition.}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-controls}}
+\caption{Paired timestep changes and late-minus-early changes for every
+targeted response and both programs, in GPa. Intervals are unadjusted
+pointwise intervals with uncalibrated coverage; an interval containing
+zero does not establish equilibration or a zero-timestep limit.}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-engine-gaps}}
+\caption{All targeted native-minus-source responses, paired by parent.
+The programs start from the same states, but their stochastic trajectories
+need not coincide. No global equivalence claim follows from these intervals.}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-windows}}
+\caption{Paired changes from each profile's earlier window to $[64,160)$~ps,
+in GPa. The earlier interval is $[32,96)$~ps for universal-3 and
+$[16,48)$~ps for Mishin. The Mishin 1-fs earlier window comes from the new
+1-fs trajectory; it is not a previously recorded 1-fs study. Shared
+observations and parent identities are retained in the differences.}
+\end{table}
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{copper-response-sampling.pdf}
+\caption{Targeted 1-fs-minus-2-fs and late-minus-early response changes.
+Every declared parent is included. Bars are approximate pointwise 95\%
+intervals with uncalibrated coverage. The original conditional studies
+remain separate rather than being replaced by these longer windows.}
+\end{figure}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-fluctuation}}
+\caption{Native affine simple-shear and negative stress-fluctuation
+terms, their total Cauchy response, and its local Green-shear counterpart,
+in GPa. Intervals of the totals use the combined per-parent estimates,
+preserving covariance between terms. These components are not a volume
+versus temperature partition.}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-method-checks}}
+\caption{All fluctuation-estimator window changes, mean-stress centering
+terms and paired differences from finite-strain secants, in GPa.
+The earlier cold secant uses $[32,96)$~ps; new profiles use $[64,160)$~ps.
+The fluctuation controls use 2~fs, so the 1-fs comparison additionally
+changes timestep. Centering terms are diagnostics, not calibrated bias
+corrections. Every interval has uncalibrated pointwise coverage.}
+\end{table}
+As a secondary analysis, the universal-3 108-atom controls also give the
+600-K/$V_{600}$ minus 300-K/$V_{300}$ changes of the two configurational
+terms and their sum. The temperature groups have independent parents.
+Covariance between affine and fluctuation terms is retained within each
+group, so the component-sum variance equals the directly evaluated total
+variance. Both temperature and volume change between these endpoints.
+\begin{table}[htbp]
+\centering\small\input{generated/copper-response-endpoint}
+\caption{Secondary changes between the two universal-3 108-atom endpoints.
+These are changes of the estimator components along the combined thermal
+and volume change, not separate volume and fixed-volume heating contributions.
+Intervals use the independent cold/warm parent groups and have uncalibrated
+pointwise coverage conditional on $\delta=10^{-4}$. They do not include
+an increment-convergence uncertainty.}
+\end{table}
+\begin{table}[htbp]
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/copper-response-thermal}}
+\caption{Targeted internal temperatures, scalar pressures and
+internal-temperature variance ratios relative to $2T_{\rm target}^2/g$,
+$g=3N-3$. For strain profiles, the two signs are averaged within each
+parent before forming the eight-parent interval. Unstrained controls
+are reported separately. Pressure is not imposed to vanish, and thermal
+variance agreement does not certify configurational equilibration.
+Full records retain all pressure components and center-momentum diagnostics.}
+\end{table}
+\FloatBarrier
 
 \section{Thermal degrees and sampling diagnostics}
 Both implementations use $g=3N-3$ for temperature. Reported temperature

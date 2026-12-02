@@ -8,44 +8,44 @@
 \input{generated/followup-numbers}
 \input{generated/copper-confirmation-numbers}
 \input{generated/copper-path-numbers}
-\title{Temperature, dilation and path dependence of the isothermal elasticity\\
+\input{generated/copper-response-numbers}
+\input{generated/copper-response-sampling-numbers}
+\input{generated/copper-curvature-numbers}
+\title{Temperature, dilation and stress convention in the isothermal elasticity\\
 of FCC copper under two embedded-atom models}
 \author{Author names and affiliations to be supplied}
-\date{Working manuscript, 1 December 2026}
+\date{Working manuscript, 2 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Heating changes crystal stiffness through both the sampled atomic
-configurations and the volume occupied by the crystal. We separate these
-contributions along a specified volume path for initially defect-free FCC copper
-under the existing Foiles--Baskes--Daw universal-3 embedded-atom potential,
-with a shear comparison against the Mishin EAM1 potential.
-Eight independent parents at each of three cell sizes, 108, 256 and 864
-atoms, supply zero-pressure lattice averages and paired isothermal strain
-responses at 300 and 600~K. Additional warm branches at each cold parent's
-mean volume distinguish heating at fixed volume from dilation at 600~K.
-The 864-atom logarithmic expansion coefficient is
-$\ConfirmLargeAlphaMean\,[\ConfirmLargeAlphaLower,\ConfirmLargeAlphaUpper]
-\times10^{-6}$~K$^{-1}$, compared with
-$17.827\times10^{-6}$~K$^{-1}$ from the matching-temperature copper expansion
-certificate. The shear response changes from
-$\ConfirmColdShearMean$ to $\ConfirmWarmShearMean$~GPa. Its fixed-volume
-and dilation contributions are respectively
-$\ConfirmShearTemperatureMean$ and $\ConfirmShearVolumeMean$~GPa, with
-shared-parent covariance retained in their uncertainty. Matched LAMMPS
-calculations, cell-size and sampling-window comparisons, and all recorded
-replicas are retained. Reversing the order of heating and dilation gives a shear volume fraction
-$\PathBaseReverseShareMean\,[\PathBaseReverseShareLower,\PathBaseReverseShareUpper]$,
-consistent with the original route, whereas longitudinal and bulk responses
-show resolved finite path interactions. Unstrained fixed-volume heating
-produces $\PathBasePressureBMean$~GPa of compression. A 1372-atom cell
-retains overlapping universal-3 fractions. In Mishin EAM1, the original
-and reverse fractions are $\PathMishinOriginalShareMean$ and
-$\PathMishinReverseShareMean$, with a resolved shear interaction of
+Heating changes crystal stiffness through the sampled atomic configurations
+and the volume occupied by the crystal. We quantify the temperature--volume
+partition for initially defect-free FCC copper under the Foiles--Baskes--Daw
+universal-3 and Mishin EAM1 potentials, and test how it depends on loading
+path and stress convention. Eight independent parents per temperature and
+model/size condition define reference volumes at 300 and 600~K. Paired
+isothermal strain branches complete both orders of heating and dilation.
+For universal-3 copper with 864 atoms, dilation accounts for approximately
+57\% of the Cauchy shear softening on either path; a 1372-atom cell retains
+overlapping fractions. Mishin EAM1 instead assigns original and reverse
+fractions $\PathMishinOriginalShareMean$ and $\PathMishinReverseShareMean$,
+with a resolved interaction
 $\PathMishinInteractionMean\,[\PathMishinInteractionLower,\PathMishinInteractionUpper]$~GPa.
-The assignment therefore depends on potential and path. The result
-characterizes specified classical models and loaded stress tangents,
-rather than establishing a universal partition or a new potential fit.
+The intermediate states carry roughly 2~GPa of compression or tension.
+Transforming the same saved pressure tensors to second Piola--Kirchhoff
+stress raises the universal-3 fractions to about 84\%, and the Mishin
+fractions to $\StressMishinOriginalMean$ and $\StressMishinReverseMean$.
+This shift follows the exact normal-stress correction for simple shear;
+it does not unload the crystal. Matched LAMMPS calculations and
+parent-covariance propagation retain the same pattern. The measured
+partition therefore depends on model, path and mechanical observable.
+An independent configurational shear estimate agrees within parent
+intervals at the declared energy-strain increment. Static controls expose
+cutoff-crossing sensitivity in universal-3 energy curvature, preventing a
+convergence claim for its microscopic component partition.
+These conditional classical-model results do not define a universal
+volume fraction of copper's thermal softening or identify its microscopic
+mechanism.
 \end{abstract}
 
 \section{Introduction}
@@ -211,6 +211,36 @@ lengths referred to 293~K are $117\times10^{-6}$ at 300~K and
 $5480\times10^{-6}$ at 600~K~\cite{nist7361990}. Applying the same logarithmic
 ratio gives $17.827\times10^{-6}$~K$^{-1}$. The experimental certificate and
 the periodic classical crystal differ in specimen and model assumptions.
+
+\subsection{Independent configurational shear response}
+Further controls extend the affected 108-atom universal-3 conditions and
+864-atom Mishin 600-K condition to 160~ps at 2 and 1~fs, retaining their
+original parent cells and phases. Their primary interval is
+$[64,160)$~ps. Unstrained 2-fs runs at the same three conditions supply
+a second shear estimator. For the volume-preserving path
+$F_{xy}=\gamma$, canonical differentiation gives
+\begin{equation}
+ G_\gamma=\frac{\langle U''\rangle}{V}
+ -\frac{\langle (U')^2\rangle-\langle U'\rangle^2}{Vk_BT},
+ \qquad U'=-W_{xy},
+\end{equation}
+where $U$ is the full EAM energy, primes denote derivatives along this
+path, and $W_{xy}$ is the potential virial. The momentum integral is
+constant along $\det F=1$, so no separate kinetic term is added to this
+simple-shear curvature. The local Green-shear tangent adds the measured
+total $P_{yy}$ instead. This specifies the mechanical convention of
+the canonical stress-fluctuation relation~\cite{krief2021}.
+
+We evaluate energy curvature at increment $10^{-4}$ and sample it with
+the potential virial every 0.2~ps. Population stress variances, finite-window
+centering terms, half-window changes, analytic controls and numerical
+increment sweeps are retained in the supplement. LAMMPS frozen-configuration
+energies independently check the curvature. The fluctuation estimator is
+an infinitesimal response, whereas the primary $\pm0.005$ branches are
+finite secants. Both reuse the original parents; differences are paired
+by parent, and neither method supplies additional independent replicas.
+Its affine and fluctuation terms are not identified with the volume and
+temperature contributions defined below.
 
 \subsection{Temperature--volume contrasts and uncertainty}
 For each stiffness component, denote the response at the cold equilibrium
@@ -406,8 +436,7 @@ $(\partial P/\partial T)_V=3\alpha_L B_T$. Using the measured expansion
 and a bulk modulus of order 120~GPa gives a pressure change of order
 2~GPa over 300~K. This is a thermodynamic scale check on the measured
 prestress, not an independently fitted pressure prediction. The slopes
-at B and D describe loaded Cauchy-stress responses. We do not transform
-them into unstressed energy derivatives or infer a phonon mechanism.
+at B and D describe loaded Cauchy-stress responses. They do not identify unstressed energy derivatives or a phonon mechanism.
 The intermediate pressure scale is appreciable beside the roughly 3-GPa
 fixed-volume shear change. Transforming to second Piola--Kirchhoff stress adds a
 normal-stress term to the simple-shear slope; the supporting information
@@ -488,6 +517,133 @@ Intervals are approximate pointwise intervals; fractions are not clipped.
 The same C--A total underlies both paths within each model and cell.}
 \label{tab:pathfractions}
 \end{table}
+
+\subsection{How stress convention changes the assigned volume share}
+The normal pressure at the intermediate states is large enough to change
+an apparent thermal partition. For $F_{xy}=\gamma$, the exact transformation
+from Cauchy stress $\boldsymbol\sigma=-\boldsymbol P$ to second
+Piola--Kirchhoff stress gives
+\begin{equation}
+ S_{xy}=-P_{xy}+\gamma P_{yy},\qquad
+ G_S=C_{44}^{\rm Cauchy}+
+ \frac{\langle P_{yy}\rangle_{+h}+\langle P_{yy}\rangle_{-h}}{2}.
+\end{equation}
+We apply this identity to every saved strain-branch mean, without new
+trajectories or a hydrostatic approximation. The Cauchy secants above
+remain the primary observable; $G_S$ is a secondary stress measure at the
+same deformations. In the infinitesimal limit it is conjugate to Green
+shear at the loaded reference state~\cite{krief2021}.
+Here each deformation gradient is measured from that corner's own
+unsheared reference cell. We compare local responses at the four states,
+not tensors pulled back to a single common cold configuration.
+
+Figure~\ref{fig:stressconvention} shows a substantial change in assignment.
+For universal-3 with 864 atoms the original and reverse second-Piola
+volume fractions are
+$\StressBaseOriginalMean\,[\StressBaseOriginalLower,\StressBaseOriginalUpper]$
+and $\StressBaseReverseMean\,[\StressBaseReverseLower,\StressBaseReverseUpper]$,
+compared with approximately 0.57 for the Cauchy response.
+The paired change of the original-route fraction is
+$\StressBaseOriginalShiftMean\,[\StressBaseOriginalShiftLower,\StressBaseOriginalShiftUpper]$,
+with covariance between the two stress measures retained.
+The 1372-atom fractions are
+$\StressLargeOriginalMean\,[\StressLargeOriginalLower,\StressLargeOriginalUpper]$
+and $\StressLargeReverseMean\,[\StressLargeReverseLower,\StressLargeReverseUpper]$.
+Mishin gives
+$\StressMishinOriginalMean\,[\StressMishinOriginalLower,\StressMishinOriginalUpper]$
+and $\StressMishinReverseMean\,[\StressMishinReverseLower,\StressMishinReverseUpper]$.
+Its fixed-cold-volume heating contribution becomes
+$\StressMishinHeatingMean\,[\StressMishinHeatingLower,\StressMishinHeatingUpper]$~GPa
+under this measure, while its interaction remains resolved at
+$\StressMishinInteractionMean\,[\StressMishinInteractionLower,\StressMishinInteractionUpper]$~GPa.
+Thus the potential-dependent path interaction survives the transformation,
+whereas the assigned volume fraction changes strongly. The correction
+raises the response at compressed B and lowers it at tensile D. Corrections
+at near-zero-pressure A and C are much smaller, so the dilation contrasts
+change more than the endpoint total. This geometric stress correction
+explains why a numerical thermal partition requires a
+specified mechanical observable. It neither selects a unique stress
+measure nor removes the physical load at B and D. The supplement retains
+both programs' transformed state means and paired changes of fractions,
+including covariance between the two stress measures of each parent.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{copper-response-conventions.pdf}
+\caption{Volume fractions of the same shear softening under Cauchy
+and second Piola--Kirchhoff stress. Filled circles denote Cauchy response;
+open squares denote second Piola response. Colors identify programs.
+The left and right panels use the original and reverse paths. Bars are
+approximate pointwise 95\% parent-level intervals with uncalibrated coverage.
+The transformation changes the observable at the same loaded states.}
+\label{fig:stressconvention}
+\end{figure}
+
+\subsection{Affine curvature and stress fluctuations}
+The independent configurational calculation gives universal-3 shear
+responses of $\ResponseColdBornTotalMean$~GPa at 300~K and
+$\ResponseWarmBornTotalMean$~GPa at 600~K for 108 atoms, using the declared
+energy-strain increment $\delta=10^{-4}$ (Fig.~\ref{fig:fluctuation}).
+The affine contribution decreases from $\ResponseColdBornAffineMean$ to
+$\ResponseWarmBornAffineMean$~GPa, while the negative fluctuation term
+changes from $\ResponseColdBornFluctuationMean$ to
+$\ResponseWarmBornFluctuationMean$~GPa. The independent-temperature
+endpoint changes are
+$\ResponseEndpointAffineMean\,[\ResponseEndpointAffineLower,\ResponseEndpointAffineUpper]$~GPa
+and
+$\ResponseEndpointFluctuationMean\,[\ResponseEndpointFluctuationLower,\ResponseEndpointFluctuationUpper]$~GPa,
+respectively, with a total of
+$\ResponseEndpointTotalMean\,[\ResponseEndpointTotalLower,\ResponseEndpointTotalUpper]$~GPa.
+At this increment both terms contribute appreciably to the net endpoint
+softening. Temperature and volume both change between these endpoints;
+these two terms are not the fixed-volume and dilation assignments of the
+four-corner experiment.
+
+At 600~K, the configurational estimate minus the 2-fs secant is
+$\ResponseWarmBornMinusLongMean$~GPa for universal-3, with interval
+$[\ResponseWarmBornMinusLongLower,\ResponseWarmBornMinusLongUpper]$~GPa.
+The Mishin difference is $\ResponseMishinBornMinusLongMean$~GPa, with interval
+$[\ResponseMishinBornMinusLongLower,\ResponseMishinBornMinusLongUpper]$~GPa.
+Both intervals include zero. The cold universal-3 difference
+from the earlier 2-fs shear secant is
+$\ResponseColdBornMinusPreviousMean\,[\ResponseColdBornMinusPreviousLower,\ResponseColdBornMinusPreviousUpper]$~GPa;
+this secondary comparison uses different windows, $[64,160)$ versus
+$[32,96)$~ps. Agreement within these pointwise intervals does not prove
+method equivalence or bound finite-window variance bias.
+
+The curvature-increment controls impose a further qualification.
+Native and source energy curvatures agree at $\delta=10^{-4}$ to within
+$\ResponseCurvatureGateMaximum$~GPa on all 72 saved configurations,
+but some universal-3 configurations retain large changes with increment.
+A separate post hoc static diagnosis of four selected configurations
+reproduces all 84 strained energies within
+$\CurvatureEnergyMaximum$~eV. In universal-3 the tabulated density and pair
+energy vanish at the radial cutoff while their one-sided derivatives do
+not. A pair crossing this force discontinuity contributes an
+increment-dependent energy curvature. A local linearized cutoff model
+tracks the large changes seen in both programs; the supplement retains
+the full sweep and its selection rule. At the smallest increments,
+cancellation of total energies also becomes visible. These checks do not
+bound the increment dependence of the production-window average.
+The component values above therefore remain finite-increment diagnostics,
+without a converged microscopic allocation of the softening. This
+limitation does not change the directly measured finite-strain path
+contrasts or their exact stress transformation.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{copper-response-fluctuation.pdf}
+\caption{Independent configurational shear estimates in MatterWeave.
+The upper panel separates the affine simple-shear energy term at
+$\delta=10^{-4}$ and the negative potential-virial fluctuation term.
+The lower panel compares their total with native finite-strain Cauchy
+secants. The cold secant uses the earlier $[32,96)$~ps interval;
+all new estimates use $[64,160)$~ps. The 1-fs comparison also changes
+timestep. Bars show unadjusted approximate eight-parent 95\% intervals,
+conditional on the stated increment; they omit any increment bias.
+The three states differ in temperature, potential or atom count and
+do not isolate a model effect.}
+\label{fig:fluctuation}
+\end{figure}
+\FloatBarrier
 
 \subsection{Physical context and the meaning of the comparison}
 The static zero-pressure calculation gives lattice spacing
@@ -605,6 +761,24 @@ the physical partition using the longer NPT volumes. They do not identify a
 single cause of an earlier program difference or establish general
 ensemble equivalence.
 
+The further 160-ps controls use $[64,160)$~ps and retain the same parent
+cells. Every new 1-fs-minus-2-fs response interval, in both programs,
+includes zero, as do all new native-minus-source response intervals.
+For universal-3 108-atom/600-K shear, the 2-fs engine contrast is now
+$\ResponseWarmShearLongGapMean\,[\ResponseWarmShearLongGapLower,\ResponseWarmShearLongGapUpper]$~GPa.
+The earlier resolved interval remains a result of its earlier window.
+Sampling sensitivity is still visible: the source cold $C_{11}$
+late-minus-early change at 2~fs is
+$\ResponseColdLongitudinalSourceLongHalfMean\,[\ResponseColdLongitudinalSourceLongHalfLower,\ResponseColdLongitudinalSourceLongHalfUpper]$~GPa.
+The native cold 1-fs $C_{12}$ shift from $[32,96)$ to $[64,160)$~ps is
+$\ResponseColdTransverseNativeFineWindowMean\,[\ResponseColdTransverseNativeFineWindowLower,\ResponseColdTransverseNativeFineWindowUpper]$~GPa.
+Both intervals exclude zero. The Mishin source 2-fs half-window change
+is $\ResponseMishinShearSourceLongHalfMean\,[\ResponseMishinShearSourceLongHalfLower,\ResponseMishinShearSourceLongHalfUpper]$~GPa,
+whose interval includes zero. Longer sampling reduces several earlier
+discrepancies without certifying equilibration. The original four-corner
+fractions retain their common $[16,48)$~ps window; the new C estimate
+is not substituted into that partition alone.
+
 
 
 The supporting information retains every component's replica interval,
@@ -631,7 +805,7 @@ For this copper EAM tabulation, dilation alone does not account for the
 300--600-K shear softening. Heating at the cold volume changes $C_{44}$
 by $\ConfirmShearTemperatureMean$~GPa, and subsequent dilation at 600~K
 contributes $\ConfirmShearVolumeMean$~GPa. The dilation fraction of the
-total change is \ConfirmShearVolumeFraction. Longitudinal and bulk
+total change is \ConfirmShearVolumeFraction. Under the Cauchy convention, longitudinal and bulk
 responses assign larger fractions to dilation, while the $V_{300}$
 fixed-volume $C_{12}$ contrast remains unresolved around zero at the reported sampling
 precision. Thermal response therefore cannot be represented by one common
@@ -652,18 +826,30 @@ matching-temperature certificate point even though the implementation
 controls agree closely. Independent parents and covariance-consistent
 contrasts distinguish this model discrepancy from sampling precision.
 Direct pressure controls show that the intermediate reference states
-are loaded; the reported fractions describe their Cauchy-stress tangents.
+are loaded. Transforming the same data to second Piola stress raises the
+universal-3 shear volume share from about 57\% to 84\%; Mishin retains
+unequal path assignments at still larger shares. Stress convention is
+therefore as consequential for this partition as the selected path and model.
 These classical models, finite strains and observation windows do not
 establish a unique material-wide partition or resolve quantum, electronic
 or defect-mediated contributions.
+The independent configurational estimate supports the sampled total shear
+response at its declared increment, but universal-3 cutoff sensitivity
+prevents a converged assignment to affine and fluctuation components.
 
 \section*{Data and author information}
 Scalar observations from 396 native and 396 matched source runs, the
 396 native final checkpoints, and original inputs and receipts are archived
 under \texttt{benchmarks/results/copper-confirmation}. The follow-up archive
 \texttt{benchmarks/results/copper-path} retains all 544 additional native/source
-pairs and their native final checkpoints. Together these contain 940 records
-and 59.456~ns per engine, including the conditional replayed prefixes.
+pairs and their native final checkpoints. The targeted response archive
+\path{benchmarks/results/copper-response} adds 120 matched 160-ps pairs,
+including all unstrained curvature records and 72 frozen-configuration
+source energy checks. The three archives contain 1060 records and
+78.656~ns per engine, including 11.008~ns of conditional replayed prefixes.
+Aggregate duration is not a count of independent thermal observations.
+The separate post hoc cutoff diagnosis retains 84 additional static
+source energies and all selected configurations; these are not MD records.
 Six movies across the two copper archives replay
 every recorded coordinate frame with physical-time labels; movie display
 time is not simulation time. Detailed methods, numerical controls and

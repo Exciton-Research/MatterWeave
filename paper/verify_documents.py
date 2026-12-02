@@ -8,6 +8,7 @@ document-inspection dependency, not an engine dependency.
 import argparse
 from datetime import date
 import hashlib
+import gzip
 import json
 from pathlib import Path
 import re
@@ -100,6 +101,7 @@ def main():
     parser.add_argument("--development-tools-log", type=Path)
     parser.add_argument("--gui-log", type=Path)
     parser.add_argument("--desktop-log", type=Path)
+    parser.add_argument("--response-tools-log", type=Path)
     parser.add_argument("--thermal-reanalysis", type=Path, help="analysis.json from a separate published-archive reanalysis")
     args = parser.parse_args()
     evidence = read(DATA / "evidence.json")
@@ -169,6 +171,43 @@ def main():
         if args.regenerate:
             subprocess.run([sys.executable,str(PAPER/'generate_copper_path.py')],cwd=ROOT,check=True)
             if copper_path!=read(PAPER/'copper-path-evidence.json'):raise ValueError('path regeneration changed outputs')
+    response=None
+    if (PAPER/'copper-response-evidence.json').exists():
+        response_folder=ROOT/'benchmarks/results/copper-response'
+        response=read(PAPER/'copper-response-evidence.json')
+        response_verification=read(response_folder/'verification.json')
+        if not response_verification['passed'] or not response_verification['exact_reanalysis'] or response_verification['matched_pairs']!=120 or response_verification['static_source_configurations']!=72:
+            raise ValueError('targeted response cohort or source oracle is incomplete')
+        if not response_verification['stress_exact_reanalysis'] or response_verification['stress_report_sha256']!=digest(response_folder/'stress-conventions.json'):
+            raise ValueError('same-state stress transformation is unverified')
+        manifest=read(response_folder/'evidence.json')
+        for name,expected in manifest['artifacts'].items():
+            stored=manifest['storage'].get(name,name);payload=(response_folder/stored).read_bytes()
+            if stored!=name:payload=gzip.decompress(payload)
+            if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('response observation changed: '+name)
+        check_files(response_folder,response['input_sha256']);check_files(PAPER,response['output_sha256'])
+        check_files(ROOT,response.get('helper_sha256',{}))
+        if response['generator_sha256']!=digest(PAPER/'generate_copper_response.py'):
+            raise ValueError('response generator changed')
+        if args.regenerate:
+            subprocess.run([sys.executable,str(PAPER/'generate_copper_response.py')],cwd=ROOT,check=True)
+            if response!=read(PAPER/'copper-response-evidence.json'):raise ValueError('response regeneration changed outputs')
+        history=PAPER/'history/copper-path-2026-12-02'
+        check_files(history,read(history/'manifest.json')['sha256'])
+    curvature=None
+    if (PAPER/'copper-curvature-evidence.json').exists():
+        from benchmarks.verify_copper_curvature import verify as verify_curvature
+        curvature_folder=ROOT/'benchmarks/results/copper-curvature-diagnostic'
+        curvature=read(PAPER/'copper-curvature-evidence.json')
+        check_files(curvature_folder,curvature['input_sha256']);check_files(PAPER,curvature['output_sha256'])
+        if curvature['generator_sha256']!=digest(PAPER/'generate_copper_curvature.py'):
+            raise ValueError('static curvature generator changed')
+        curvature_verification=read(curvature_folder/'verification.json')
+        if curvature_verification!=verify_curvature(ROOT/'benchmarks/results/copper-response',curvature_folder):
+            raise ValueError('static curvature reanalysis differs')
+        if args.regenerate:
+            subprocess.run([sys.executable,str(PAPER/'generate_copper_curvature.py')],cwd=ROOT,check=True)
+            if curvature!=read(PAPER/'copper-curvature-evidence.json'):raise ValueError('static curvature regeneration differs')
     shared = dict(date=str(date.today()), verifier_sha256=digest(__file__),
                   followup_evidence_sha256=digest(PAPER / "followup-evidence.json"),
                   artifact_integrity=dict(passed=True, artifacts=len(evidence["artifacts"])),
@@ -186,6 +225,15 @@ def main():
     if copper_path is not None:
         shared['copper_path']=dict(verification=path_verification,verification_sha256=digest(path_folder/'verification.json'),
             evidence_sha256=digest(PAPER/'copper-path-evidence.json'),generated_outputs_verified=len(copper_path['output_sha256']),deterministic=args.regenerate)
+    if response is not None:
+        shared['copper_response']=dict(verification=response_verification,
+            verification_sha256=digest(response_folder/'verification.json'),evidence_sha256=digest(PAPER/'copper-response-evidence.json'),
+            generated_outputs_verified=len(response['output_sha256']),deterministic=args.regenerate,
+            preceding_paper_manifest_sha256=digest(PAPER/'history/copper-path-2026-12-02/manifest.json'))
+    if curvature is not None:
+        shared['copper_curvature_diagnostic']=dict(verification=curvature_verification,
+            verification_sha256=digest(curvature_folder/'verification.json'),evidence_sha256=digest(PAPER/'copper-curvature-evidence.json'),
+            generated_outputs_verified=len(curvature['output_sha256']),deterministic=args.regenerate)
     full_validation=ROOT/'benchmarks/results/copper-path-validation'
     if (full_validation/'validation.json').exists():shared['full_test_matrices']=verify_full_matrices(full_validation)
     if args.docs_report:
@@ -202,7 +250,8 @@ def main():
         shared["published_thermal_reanalysis"] = dict(passed=True, exact_fields=list(keys),
             original_sha256=digest(DATA / "thermal/analysis.json"), repeated_sha256=digest(args.thermal_reanalysis))
     for name, path in (("scientific_tools", args.tools_log), ("development_tools", args.development_tools_log),
-                       ("gui_tests", args.gui_log), ("desktop_tests", args.desktop_log)):
+                       ("gui_tests", args.gui_log), ("desktop_tests", args.desktop_log),
+                       ("response_scientific_tools", args.response_tools_log)):
         if path:
             shared[name] = test_receipt(path)
     papers = (("manuscript", "verification.json", "historical-verification.json"),
@@ -226,6 +275,10 @@ def main():
             previous=read(PAPER/(stem+'-verification.json'))
             if previous['source_sha256']!=digest(PAPER/(stem+'.tex')) or previous['pdf']['pdf_sha256']!=digest(PAPER/(stem+'.pdf')):
                 raise ValueError('previous eight-parent copper document changed')
+    if response is not None:
+        figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in response['output_sha256'] if name.endswith('.pdf')})
+    if curvature is not None:
+        figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in curvature['output_sha256'] if name.endswith('.pdf')})
     for stem, output, historical in papers:
         report = dict(shared, pdf=inspect_pdf(stem, compiled=True), figures=figures,
                       source_sha256=digest(PAPER / ("research-main.tex" if stem == "manuscript" else stem + ".tex")),
