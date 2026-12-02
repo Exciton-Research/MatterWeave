@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-01",
-  "verifier_sha256": "971e5a71c6b130b2b50596716370007bd606007d5eeb96856f0e0ba2022f9207",
+  "date": "2026-12-02",
+  "verifier_sha256": "085cb2bc9bece6cd3f059ee444f3395752a5df3785aaa3f892960dd012f39c86",
   "followup_evidence_sha256": "4e9b8fb8e9bfefddc510234e9100fab54dc49b91749ec395c54a1929b8cd62e9",
   "artifact_integrity": {
     "passed": true,
@@ -93,9 +93,94 @@
     "generated_outputs_verified": 24,
     "deterministic": true
   },
+  "copper_path": {
+    "verification": {
+      "passed": true,
+      "exact_reanalysis": true,
+      "artifacts": 5035,
+      "trajectories_per_engine": 544,
+      "source_gates": 8,
+      "movies": {
+        "cu-path-reverse-N864-T300-r0-simple_xy_shear-+0.005.mp4": {
+          "decoded_frames": 241,
+          "physical_duration_ps": 48.0,
+          "display_seconds": 15.0625
+        },
+        "cu-path-stress-N864-T600-V300-r0.mp4": {
+          "decoded_frames": 241,
+          "physical_duration_ps": 48.0,
+          "display_seconds": 15.0625
+        }
+      },
+      "baseline_evidence_sha256": "5ccd31039126754f0d059b45e950ad25bbf5ea0ec17d4d9dce653155238c69a9",
+      "interpretation": "Complete-cohort integrity and specified covariance-aware inference, without equilibration or general material-accuracy certification."
+    },
+    "verification_sha256": "11183e367d05afaf46f22a6737205529e78d6f03e5e9f06a99be180ad73f477f",
+    "evidence_sha256": "a7aae5c5139445b92dec40fd9d8cab4da75b045b999c51b6fdf88111344559d6",
+    "generated_outputs_verified": 20,
+    "deterministic": true
+  },
+  "full_test_matrices": {
+    "passed": true,
+    "validation_sha256": "f417d77254cb5fa310447873ab9a501aaa4e7b0c54cbf14c5a3924932a901c78",
+    "matrices": [
+      {
+        "execution": "source314",
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.5",
+        "tests": 2414,
+        "skips": 0,
+        "passed": true,
+        "modules": 346,
+        "timeout_seconds": 180.0,
+        "results_sha256": "0c9c837a23bab8d34725cdb9bcd1f78bbd31a51e6e564ea2554dcb8c1556c77d",
+        "logs_sha256": "df445a33d28b4e45ac842fc91d4ac657bd17bbba257dd69e26ea7f2cb917c4af",
+        "runner_sha256": "dd5000fa1ceb7d7848c691bfbf5edf8d3a6354511587d50b18683be1f2735710"
+      },
+      {
+        "execution": "source310",
+        "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+        "numpy": "1.24.4",
+        "tests": 2414,
+        "skips": 0,
+        "passed": true,
+        "modules": 346,
+        "timeout_seconds": 600.0,
+        "results_sha256": "92c5392b84da1e9d30fe98a32d611feee7ec4b0e2dad1d56aab2e9a5eb7cbd85",
+        "logs_sha256": "59cb54b953a20b65520f4d8de0a4ff104b2ef655dd0cc80a7ba747c0f0d2257c",
+        "runner_sha256": "3346519d990874eac08abf59b103b128e7b8c4a18cf844c0ff7c2819767b466e"
+      },
+      {
+        "execution": "stdlib314",
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": null,
+        "tests": 2414,
+        "skips": 778,
+        "passed": true,
+        "modules": 346,
+        "timeout_seconds": 180.0,
+        "results_sha256": "ed4d321388c2a36ca3242fb136c63225a4a25ae67c3703557f9840bc2c5e6473",
+        "logs_sha256": "04133182d9a458755adfaf5b1bf05b551b6bb8b3d471ec32a5064cfe2f733db4",
+        "runner_sha256": "3346519d990874eac08abf59b103b128e7b8c4a18cf844c0ff7c2819767b466e"
+      },
+      {
+        "execution": "installed314",
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.5",
+        "tests": 2414,
+        "skips": 0,
+        "passed": true,
+        "modules": 346,
+        "timeout_seconds": 600.0,
+        "results_sha256": "f8e9a0bc7ced2fb8c6865b30720aef2bddd1a15c10c74f4a40983f8281ccf929",
+        "logs_sha256": "ac133dbf0c30f4ad7c51dc30049b879ec79cc79d59c5f1c3bd0f8c9463ab3c25",
+        "runner_sha256": "3346519d990874eac08abf59b103b128e7b8c4a18cf844c0ff7c2819767b466e"
+      }
+    ]
+  },
   "documentation": {
-    "documents": 338,
-    "local_links": 3095,
+    "documents": 339,
+    "local_links": 3108,
     "examples": [
       {
         "name": "harmonic-bond",
@@ -128,28 +213,28 @@
     ]
   },
   "scientific_tools": {
-    "tests": 14,
+    "tests": 9,
     "skips": 0,
     "passed": true,
-    "log_sha256": "c38c8bbc0ec8a78abd334388838be4f5c1e963892a7722542b89372392bde7d9"
+    "log_sha256": "6fa940a1b51680fb26bfb594873773c77ba010a2536e9fd3bd93a55ed78bbe2d"
   },
   "development_tools": {
-    "tests": 21,
+    "tests": 1,
     "skips": 0,
     "passed": true,
-    "log_sha256": "93b86dbc6cc5860753eb0d3c2eb1bc3e05ae049d064160a9b0e8aac94d4a1187"
+    "log_sha256": "366c46d503fb65a13b4ad5e1352e086b459373a88e3d2a75a839866a7cf5605e"
   },
   "gui_tests": {
-    "tests": 24,
-    "skips": 4,
+    "tests": 26,
+    "skips": 5,
     "passed": true,
-    "log_sha256": "0ca6726bcbc0cc07c316fb4d3e7e0d8f81f26f931db9bde2e24a0baac64b3f2a"
+    "log_sha256": "2a152924ffb50a89116034a9939be3ca4edd486da27fd53c88375121ba12e47e"
   },
   "desktop_tests": {
-    "tests": 4,
+    "tests": 5,
     "skips": 0,
     "passed": true,
-    "log_sha256": "3acd2177c422259ae0bc3116d9f1a51f6c90510a7aee7d7c1b5897aae2aaedf9"
+    "log_sha256": "0ea137fd1576af263110e7b4cd72ba9c7e269b7cead2e19493c4b2f7c57adf78"
   },
   "historical_copper_manuscript": {
     "source_sha256": "842c32fea6701fdd8b1a50100fc117e898933cd06e5d5bab9775b0be88bca241",
@@ -158,9 +243,9 @@
   },
   "pdf": {
     "pages": 16,
-    "words": 5637,
+    "words": 5738,
     "embedded_fonts": 28,
-    "pdf_sha256": "77619bec75d00d684f3a88acbe19748fe68ea46d695a734dbc6e819d720ccff8",
+    "pdf_sha256": "ad3ffcf889294faa811a23322ff52533da93b3c127c9f1bc63712992e5fd1bd5",
     "undefined_references": false,
     "bibtex_warnings": false,
     "overfull_boxes": false
@@ -243,10 +328,40 @@
       "words": 56,
       "embedded_fonts": 1,
       "pdf_sha256": "d60352054fd319e15c301832c02d89e693e854b457ac07a561c8bb638e958b01"
+    },
+    "copper-path-convergence": {
+      "pages": 1,
+      "words": 155,
+      "embedded_fonts": 3,
+      "pdf_sha256": "89f5ef4ff257f215ffc5f9bd0515df9130edc5466ab85d7f9fe8f26f16ff599f"
+    },
+    "copper-path-interaction": {
+      "pages": 1,
+      "words": 30,
+      "embedded_fonts": 3,
+      "pdf_sha256": "c62ede7893135e0e60e1896c9376d6e65581ce80c07ff855d934690634e1ab6a"
+    },
+    "copper-path-pressure": {
+      "pages": 1,
+      "words": 55,
+      "embedded_fonts": 2,
+      "pdf_sha256": "e8d21e04d0696dccd99594ab0feb8aeab3cf35a59b10481434653fa620f7ad9c"
+    },
+    "copper-path-scheme": {
+      "pages": 1,
+      "words": 54,
+      "embedded_fonts": 3,
+      "pdf_sha256": "fa6d88193417203f0552531cf0919f7a944e23c9a671f0973eafda834d73a79f"
+    },
+    "copper-path-shear": {
+      "pages": 1,
+      "words": 49,
+      "embedded_fonts": 2,
+      "pdf_sha256": "b3540fa6ff45722b10db50f9ff45ecae4060b6b6b144fd253eaead2a79a1d8a3"
     }
   },
-  "source_sha256": "95b24d898a888fc4afc9af83cf023cef0edf1159da2c6df3fd660cb67434472f",
-  "bibliography_sha256": "2146e883bac8a688348688c12339b5853c8ffbaa63ed30c8f66a7312c04ad2bb",
+  "source_sha256": "34aea797ce564cc1fe3b650a06f15ea2b01a6178824eddbe1dd9df9f4202aff7",
+  "bibliography_sha256": "8be2a749830e3ed6ad454ed64dc4023aafa876d4571214ad6029b6c0798838b6",
   "historical_validation": {
     "file": "historical-software-validation-verification.json",
     "sha256": "b1d45fc452b72bc0550dea9b61f1cb260da9f76efc50fbb1f71554cf42039aea",

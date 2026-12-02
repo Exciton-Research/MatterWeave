@@ -533,6 +533,18 @@ independent scalar EAM evaluator remains available. The separate copper
 supporting information gives the ensemble, volume-path, replica and timing
 conventions, including the limits of its finite-cell material comparisons.
 
+
+The later complete local matrix discovers 2,414 tests in 346 modules.
+All pass on Python 3.14/NumPy 2.5.5, Python 3.10/NumPy 1.24.4 and an
+isolated installed Python 3.14 wheel. The standard-library matrix passes
+with 778 optional skips. The first Python 3.10 run retained a 180-second
+neural-module timeout; the unchanged six-test module passed in 253 seconds,
+and the complete 600-second matrix passed. The original records and the
+test helper import correction are retained. No numerical tolerance was
+relaxed, and force/integration files remained fixed during the material
+follow-up. These complete runs concern the recorded 310-module runtime;
+they do not revise the frozen 309-module snapshot above.
+
 \subsection{Calibrated interleaved throughput measurements}
 
 An additional benchmark compares the explicit NumPy and reference models

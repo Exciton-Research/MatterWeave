@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tarfile
 
 import fitz
 
@@ -71,6 +72,24 @@ def test_receipt(path):
     skips = re.findall(r"^OK \(skipped=(\d+)\)$", content, re.M)
     return dict(tests=int(counts[-1]), skips=int(skips[-1]) if skips else 0,
                 passed=True, log_sha256=digest(path))
+
+
+def verify_full_matrices(folder):
+    report=read(folder/'validation.json')
+    if not report['passed'] or report['runtime_modules']!=310:raise ValueError('full runtime validation failed')
+    check_files(folder,report['artifacts'])
+    for entry in report['matrices']:
+        base=folder/entry['execution'];result=read(base/'results.json')
+        if not result['passed'] or any(c['status']!='passed' for c in result['cases']):raise ValueError('incomplete test matrix')
+        if result['runtime_sha256']!=report['runtime_sha256']:raise ValueError('tested runtime differs')
+        if sum(c['tests'] for c in result['cases'])!=2414:raise ValueError('test count differs')
+        with tarfile.open(base/'logs.tar.gz','r:gz') as archive:
+            members={m.name:m for m in archive.getmembers()}
+            if set(members)!={c['log'] for c in result['cases']}:raise ValueError('missing module logs')
+            for c in result['cases']:
+                if hashlib.sha256(archive.extractfile(members[c['log']]).read()).hexdigest()!=c['log_sha256']:
+                    raise ValueError('module log differs')
+    return dict(passed=True,validation_sha256=digest(folder/'validation.json'),matrices=report['matrices'])
 
 
 def main():
@@ -137,6 +156,19 @@ def main():
             subprocess.run([sys.executable, str(PAPER / "generate_copper_confirmation.py")], check=True, cwd=ROOT)
             if confirmation != read(PAPER / "copper-confirmation-evidence.json"):
                 raise ValueError("Copper confirmation regeneration changed outputs")
+    copper_path=None
+    if (PAPER/'copper-path-evidence.json').exists():
+        path_folder=ROOT/'benchmarks/results/copper-path';copper_path=read(PAPER/'copper-path-evidence.json')
+        path_verification=read(path_folder/'verification.json')
+        if not path_verification['passed'] or not path_verification['exact_reanalysis']:raise ValueError('path archive unverified')
+        check_files(path_folder,read(path_folder/'evidence.json')['artifacts'])
+        check_files(path_folder,copper_path['input_sha256']);check_files(ROOT,copper_path['helper_sha256'])
+        check_files(PAPER,copper_path['output_sha256'])
+        if copper_path['source_evidence_sha256']!=digest(path_folder/'evidence.json') or copper_path['generator_sha256']!=digest(PAPER/'generate_copper_path.py'):
+            raise ValueError('path figure definitions or observations changed')
+        if args.regenerate:
+            subprocess.run([sys.executable,str(PAPER/'generate_copper_path.py')],cwd=ROOT,check=True)
+            if copper_path!=read(PAPER/'copper-path-evidence.json'):raise ValueError('path regeneration changed outputs')
     shared = dict(date=str(date.today()), verifier_sha256=digest(__file__),
                   followup_evidence_sha256=digest(PAPER / "followup-evidence.json"),
                   artifact_integrity=dict(passed=True, artifacts=len(evidence["artifacts"])),
@@ -151,6 +183,11 @@ def main():
         shared["copper_confirmation"] = dict(verification=confirmation_verification,
             verification_sha256=digest(confirmation_folder / "verification.json"), evidence_sha256=digest(PAPER / "copper-confirmation-evidence.json"),
             generated_outputs_verified=len(confirmation["output_sha256"]), deterministic=args.regenerate)
+    if copper_path is not None:
+        shared['copper_path']=dict(verification=path_verification,verification_sha256=digest(path_folder/'verification.json'),
+            evidence_sha256=digest(PAPER/'copper-path-evidence.json'),generated_outputs_verified=len(copper_path['output_sha256']),deterministic=args.regenerate)
+    full_validation=ROOT/'benchmarks/results/copper-path-validation'
+    if (full_validation/'validation.json').exists():shared['full_test_matrices']=verify_full_matrices(full_validation)
     if args.docs_report:
         docs = read(args.docs_report)
         if not all(case["passed"] for case in docs["examples"]):
@@ -183,6 +220,12 @@ def main():
             raise ValueError("Historical copper manuscript differs from its original verification")
         shared["historical_copper_manuscript"] = dict(source_sha256=digest(PAPER / "historical-copper-elasticity.tex"),
             pdf_sha256=digest(PAPER / "historical-copper-elasticity.pdf"), verification_sha256=digest(PAPER / "historical-copper-elasticity-verification.json"))
+    if copper_path is not None:
+        figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in copper_path['output_sha256'] if name.endswith('.pdf')})
+        for stem in ('historical-copper-confirmation','historical-copper-confirmation-si'):
+            previous=read(PAPER/(stem+'-verification.json'))
+            if previous['source_sha256']!=digest(PAPER/(stem+'.tex')) or previous['pdf']['pdf_sha256']!=digest(PAPER/(stem+'.pdf')):
+                raise ValueError('previous eight-parent copper document changed')
     for stem, output, historical in papers:
         report = dict(shared, pdf=inspect_pdf(stem, compiled=True), figures=figures,
                       source_sha256=digest(PAPER / ("research-main.tex" if stem == "manuscript" else stem + ".tex")),
