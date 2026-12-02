@@ -1,16 +1,47 @@
 """Independent controls for the frozen Cu response experiment."""
 import json
-from unittest import TestCase
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase,skipUnless
+from unittest.mock import patch
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np=None
+if np is not None:
+    from benchmarks.copper_response import PROTOCOL, cases, shear_curvature, prior
+    from benchmarks.copper_stress_conventions import shear_responses, fraction_shift
+    from benchmarks.copper_elasticity import state_for
+    from benchmarks.copper_response_analysis import configurational_modulus,analyze,source_oracle
 
-from benchmarks.copper_response import PROTOCOL, cases, shear_curvature, prior
-from benchmarks.copper_stress_conventions import shear_responses, fraction_shift
-from benchmarks.copper_elasticity import state_for
-from benchmarks.copper_response_analysis import configurational_modulus
 
-
+@skipUnless(np is not None,'requires arrays extra')
 class CopperResponse(TestCase):
+    def test_publisher_rejects_partial_cohort_without_creating_destination(self):
+        from benchmarks.publish_copper_response import publish
+        with TemporaryDirectory() as temp:
+            folder=Path(temp);dest=folder/'published'
+            (folder/'collection.json').write_text(json.dumps(dict(planned=120,failed=0,cases=[])))
+            with self.assertRaisesRegex(ValueError,'complete cohort'):publish(folder,dest)
+            self.assertFalse(dest.exists())
+
+    def test_incomplete_cohort_is_rejected_before_inference(self):
+        with TemporaryDirectory() as temp:
+            folder=Path(temp);p=json.loads(PROTOCOL.read_text())
+            (folder/'environment.json').write_text(json.dumps(dict(settings=p)))
+            (folder/'collection.json').write_text(json.dumps(dict(planned=120,failed=0,cases=[])))
+            with self.assertRaisesRegex(ValueError,'incomplete cohort'):analyze(folder,write=False)
+
+    def test_oracle_rejects_missing_boundary_configurations(self):
+        from benchmarks import copper_response_analysis as analysis
+        case=next(c for c in cases(json.loads(PROTOCOL.read_text())) if c['phase']=='fluctuation')
+        with TemporaryDirectory() as temp:
+            folder=Path(temp);dest=folder/'raw'/case['name'];dest.mkdir(parents=True)
+            np.savez(dest/'curvature-configurations.npz',positions=np.zeros((2,108,3)),lengths=[12.,12.,12.],steps=[0,80000])
+            with patch.object(analysis.experiment,'cases',return_value=[case]):
+                with self.assertRaisesRegex(ValueError,'boundary'):source_oracle(folder,Path('/unreached'))
+
     def test_gaussian_relaxation_and_ideal_gas_have_analytic_response(self):
         # U=k*(x-a*gamma)^2/2+G0*V*gamma^2/2. At gamma=0,
         # <x>=0 and <x^2>=kBT/k; two symmetric quadrature points

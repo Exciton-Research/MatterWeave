@@ -5,6 +5,7 @@ import argparse
 import csv
 from dataclasses import replace
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -37,12 +38,12 @@ def analyze(data, write=True):
     environment=json.loads((data/'environment.json').read_text());p=environment['settings']
     if p!=json.loads(experiment.PROTOCOL.read_text()):raise ValueError('protocol differs')
     plan=experiment.cases(p);collection=json.loads((data/'collection.json').read_text())
-    if collection['planned']!=len(plan) or collection['failed'] or sorted(c['name'] for c in collection['cases'])!=sorted(c['name'] for c in plan):
+    if collection['planned']!=len(plan) or collection['failed'] or any(c['status']!='completed' for c in collection['cases']) or sorted(c['name'] for c in collection['cases'])!=sorted(c['name'] for c in plan):
         raise ValueError('incomplete cohort')
     details={};summary=[];receipts={}
     for case in plan:
         folder=data/'raw'/case['name'];receipt=verify_case(folder)
-        if any(receipt.get(k)!=v for k,v in case.items()):raise ValueError('case identity differs')
+        if receipt['status']!='completed' or any(receipt.get(k)!=v for k,v in case.items()):raise ValueError('case identity differs')
         s=experiment.settings(case,p);metrics={}
         for engine,relative in (('native','energies.csv.gz'),('lammps','lammps/energies.csv.gz')):
             rows=measurements(folder/relative);metrics[engine]=describe(rows,case,s,'nvt')
@@ -99,13 +100,44 @@ def analyze(data, write=True):
             zip(replicas['native'][profile],replicas['lammps'][profile])) for key in replicas['native'][profile][0]['means']}
             for profile in ('long','fine')}
         unstrained=sorted([d for d in selected if d['case']['phase']=='fluctuation'],key=lambda d:d['case']['replica'])
+        record['thermal']={}
+        for engine in ('native','lammps'):
+            record['thermal'][engine]={}
+            for profile in ('long','fine','unstrained'):
+                rows=unstrained if profile=='unstrained' else [d for d in selected if d['case']['phase']=='strain' and d['case']['variant']==profile]
+                def parent_values(getter):
+                    return [float(np.mean([getter(d['metrics'][engine]) for d in rows if d['case']['replica']==r])) for r in range(8)]
+                record['thermal'][engine][profile]=dict(
+                    internal_temperature=interval(parent_values(lambda m:m['means']['internal_temperature'])),
+                    pressure=interval(parent_values(lambda m:m['means']['pressure'])),
+                    kinetic_variance_ratio=interval(parent_values(lambda m:m['kinetic_variance_ratio'])),
+                    maximum_com_kinetic_fraction=max(d['metrics'][engine]['maximum_com_kinetic_fraction'] for d in rows),
+                    maximum_absolute_momentum=max(d['metrics'][engine]['maximum_absolute_momentum'] for d in rows))
         record['fluctuation']={key:interval(d['fluctuation']['full'][key] for d in unstrained) for key in ('born','fluctuation','total','green_total')}
         record['fluctuation']['half_difference']=interval(d['fluctuation']['late']['total']-d['fluctuation']['early']['total'] for d in unstrained)
         if condition['mode']=='simple_xy_shear':
             record['fluctuation']['minus_strain']={profile:interval(d['fluctuation']['full']['total']-v['means']['C44']
                 for d,v in zip(unstrained,replicas['native'][profile])) for profile in ('long','fine')}
+        else:
+            previous=json.loads((experiment.ROOT/'benchmarks/results/copper-path/analysis.json').read_text())
+            rows=sorted([r for r in previous['replica_stiffness'] if r['campaign']=='convergence' and
+                r['variant']=='long2' and r['particles']==108 and r['target']==300 and r['mode']=='simple_xy_shear'],
+                key=lambda r:r['replica'])
+            if len(rows)!=8:raise ValueError('all eight earlier cold shear controls required')
+            record['fluctuation']['previous_strain_reference']=dict(archive='copper-path',variant='long2',window_ps=[32,96],
+                estimate=interval(r['engines']['native']['full']['C44'] for r in rows),
+                difference=interval(d['fluctuation']['full']['total']-r['engines']['native']['full']['C44'] for d,r in zip(unstrained,rows)),
+                note='Secondary same-state/parent C44 comparison against the earlier window, not a new matched-window cold shear run.')
         record['replicas']=replicas;responses.append(record)
-    report=dict(schema='matterweave-copper-response-v1',conditions=responses,details=details,receipt_sha256=receipts,
+    prefixes=verify_prefixes(data,plan)
+    case_index={}
+    for name,detail in details.items():
+        payload=(json.dumps(detail,indent=2,allow_nan=False)+'\n').encode('ascii')
+        relative='case-analysis/'+name+'.json.gz'
+        case_index[name]=dict(path=relative,decompressed_sha256=hashlib.sha256(payload).hexdigest())
+        if write:
+            dest=data/relative;dest.parent.mkdir(exist_ok=True);dest.write_bytes(gzip.compress(payload,mtime=0))
+    report=dict(schema='matterweave-copper-response-v1',conditions=responses,cases=case_index,receipt_sha256=receipts,prefixes=prefixes,
         environment_sha256=digest(data/'environment.json'),program_sha256=digest(__file__),
         note='All 120 matched run pairs; original eight parents per condition. Conditional replay is not independent replication. Pointwise t7 intervals have uncalibrated coverage. Infinitesimal configurational simple-shear curvature and finite-strain secants are distinct estimators.')
     if write:
@@ -114,15 +146,43 @@ def analyze(data, write=True):
     return report
 
 
+def verify_prefixes(data, plan):
+    old=experiment.prior.cases(json.loads(experiment.prior.PROTOCOL.read_text()))
+    prefixes={};archive=experiment.ROOT/'benchmarks/results/copper-path'
+    for c in plan:
+        if c['model']=='u3' and c['phase']=='strain':
+            candidates=[v for v in old if v['campaign']=='convergence' and v.get('variant')==('long2' if c['variant']=='long' else 'fine1') and
+                v['ensemble']=='NVT' and v['particles']==108 and v['target']==c['target'] and v['replica']==c['replica'] and
+                v['mode']==c['mode'] and v['amount']==c['amount']]
+        elif c['model']=='mishin' and c['variant']=='long':
+            candidates=[v for v in old if v['campaign']=='mishin' and v['ensemble']=='NVT' and
+                v['target']==v['reference_temperature']==600 and v['replica']==c['replica'] and v['amount']==c['amount']]
+        else:continue
+        if len(candidates)!=1:raise ValueError('ambiguous historical prefix')
+        previous=archive/'raw'/candidates[0]['name'];verify_case(previous)
+        entry=dict(previous_case=candidates[0]['name'],previous_receipt_sha256=digest(previous/'complete.json'),engines={})
+        for engine,relative in (('native','energies.csv.gz'),('lammps','lammps/energies.csv.gz')):
+            a=measurements(previous/relative);b=measurements(data/'raw'/c['name']/relative)[:len(a)]
+            if a!=b:raise ValueError('historical prefix differs: '+c['name']+' / '+engine)
+            entry['engines'][engine]=dict(exact=True,observations=len(a),duration_ps=a[-1]['step']*experiment.settings(c,json.loads(experiment.PROTOCOL.read_text()))['dt_ps'])
+        prefixes[c['name']]=entry
+    if len(prefixes)!=88:raise ValueError('expected all 88 replayed matched prefixes')
+    return prefixes
+
+
 def source_oracle(folder, lmp):
     """Independent LAMMPS frozen-configuration energy curvature and h sweep."""
     p=json.loads(experiment.PROTOCOL.read_text());results=[]
     for case in experiment.cases(p):
         if case['phase']!='fluctuation':continue
         raw=folder/'raw'/case['name'];saved=np.load(raw/'curvature-configurations.npz')
+        dt=experiment.settings(case,p)['dt_ps']
+        expected=[0,round(p['discard_ps']/dt),round(p['duration_ps']/dt)]
+        if saved['positions'].shape!=(3,case['particles'],3) or saved['steps'].tolist()!=expected:
+            raise ValueError('oracle needs the initial, discard-boundary and terminal configurations')
         spec=p['models'][case['model']];potential=experiment.ROOT.parent/'potentials'/spec['file']
         model=experiment.prior.load_model(potential,spec)
-        for index,(positions,step) in enumerate(zip(saved['positions'],saved['steps'])):
+        for positions,step in zip(saved['positions'],saved['steps']):
             cell=Cell(tuple(saved['lengths']));native={}
             for h in (1e-3,3e-4,1e-4,3e-5,1e-5):
                 native[str(h)]=experiment.shear_curvature(model,(1,)*case['particles'],h)(positions,cell)
@@ -167,4 +227,4 @@ if __name__=='__main__':
     parser.add_argument('--oracle',type=Path,help='also run the frozen-configuration oracle with this LAMMPS binary')
     args=parser.parse_args();r=analyze(args.data.resolve())
     if args.oracle:source_oracle(args.data.resolve(),args.oracle.resolve())
-    print('Analyzed',len(r['details']),'matched run pairs')
+    print('Analyzed',len(r['cases']),'matched run pairs')
