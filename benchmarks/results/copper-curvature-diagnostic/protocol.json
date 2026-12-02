@@ -1,0 +1,43 @@
+{
+  "selection": "Post hoc maxima of the absolute 1e-5 minus 1e-4 curvature change per volume, within cold u3, warm u3, warm u3 noninitial boundaries, and Mishin groups.",
+  "cases": [
+    {
+      "label": "cold",
+      "case": "cu-response-u3-N108-T300-unstrained-r3",
+      "step": 80000,
+      "selection_score_eV_per_A3": 0.04873426964204692
+    },
+    {
+      "label": "warm",
+      "case": "cu-response-u3-N108-T600-unstrained-r5",
+      "step": 0,
+      "selection_score_eV_per_A3": 0.3941678876997684
+    },
+    {
+      "label": "warm-later",
+      "case": "cu-response-u3-N108-T600-unstrained-r7",
+      "step": 80000,
+      "selection_score_eV_per_A3": 0.028216250162441288
+    },
+    {
+      "label": "mishin",
+      "case": "cu-response-mishin-N864-T600-unstrained-r7",
+      "step": 32000,
+      "selection_score_eV_per_A3": 0.00011891345431830421
+    }
+  ],
+  "increments": [
+    0.001,
+    0.0003,
+    0.0001,
+    3e-05,
+    1e-05,
+    3e-06,
+    1e-06
+  ],
+  "energy_gate_eV": 1e-07,
+  "oracle_sha256": "11cfbc908f2760569ea0f56ef2484381d2b8cd3024f06dac07fb7644c17085b1",
+  "helper_sha256": "b6090c0d7b96dbbb4c76fe5030830d499b3e85d17bb73f0f2120f3410fd1997f",
+  "lammps_sha256": "ced9101056e5df4f4a9c7d975c523c4379d2440ad30b5770686ebbc6f1e86b88",
+  "scope": "Static explanation of observed increment sensitivity, selected after the registered study. No new trajectories, independent replicas, error bound on an ensemble mean, or corrected production estimator."
+}

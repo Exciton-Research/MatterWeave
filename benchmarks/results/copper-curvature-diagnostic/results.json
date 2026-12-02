@@ -1,0 +1,1012 @@
+{
+  "passed": true,
+  "static_energy_evaluations": 84,
+  "results": [
+    {
+      "label": "cold",
+      "case": "cu-response-u3-N108-T300-unstrained-r3",
+      "step": 80000,
+      "selection_score_eV_per_A3": 0.04873426964204692,
+      "model": "u3",
+      "volume_A3": 1294.2600061301337,
+      "increments": {
+        "0.001": {
+          "native_GPa": 70.8255780850991,
+          "source_GPa": 70.8255779725119,
+          "native_minus_source_GPa": 1.1258720450494011e-07,
+          "maximum_energy_difference_eV": 1.0231815394945443e-12,
+          "derivative_plus_virial_eV": -0.006284930119407506,
+          "linearized_cutoff_GPa": -1.1919174792032508,
+          "source_energies_eV": [
+            -378.1716288885525,
+            -378.17183428780146,
+            -378.1714675484295
+          ]
+        },
+        "0.0003": {
+          "native_GPa": 69.28667565673946,
+          "source_GPa": 69.28667995694518,
+          "native_minus_source_GPa": -4.300205719800684e-06,
+          "maximum_energy_difference_eV": 2.6716406864579767e-12,
+          "derivative_plus_virial_eV": -0.00378056830281652,
+          "linearized_cutoff_GPa": -2.7795679573185867,
+          "source_energies_eV": [
+            -378.17183405330536,
+            -378.17183428780146,
+            -378.1717841486501
+          ]
+        },
+        "0.0001": {
+          "native_GPa": 64.60680288897528,
+          "source_GPa": 64.60683736880667,
+          "native_minus_source_GPa": -3.447983137963791e-05,
+          "maximum_energy_difference_eV": 1.9895196601282805e-12,
+          "derivative_plus_virial_eV": -0.0031532909438721224,
+          "linearized_cutoff_GPa": -7.518416029785869,
+          "source_energies_eV": [
+            -378.1718400584579,
+            -378.17183428780146,
+            -378.1718232981171
+          ]
+        },
+        "3e-05": {
+          "native_GPa": 56.875732829651675,
+          "source_GPa": 56.87506043384699,
+          "native_minus_source_GPa": 0.0006723958046854086,
+          "maximum_energy_difference_eV": 2.5579538487363607e-12,
+          "derivative_plus_virial_eV": -0.0018831367812843641,
+          "linearized_cutoff_GPa": -15.428847422526305,
+          "source_energies_eV": [
+            -378.1718366332074,
+            -378.17183428780146,
+            -378.1718315288955
+          ]
+        },
+        "1e-05": {
+          "native_GPa": 72.4148936985296,
+          "source_GPa": 72.4148936985296,
+          "native_minus_source_GPa": 0.0,
+          "maximum_energy_difference_eV": 2.3874235921539366e-12,
+          "derivative_plus_virial_eV": 1.5768723808651242e-07,
+          "linearized_cutoff_GPa": 0.0027668391692870237,
+          "source_energies_eV": [
+            -378.1718351281019,
+            -378.17183428780146,
+            -378.17183338900327
+          ]
+        },
+        "3e-06": {
+          "native_GPa": 72.45455723245,
+          "source_GPa": 72.42015558662904,
+          "native_minus_source_GPa": 0.034401645820961745,
+          "maximum_energy_difference_eV": 1.3073986337985843e-12,
+          "derivative_plus_virial_eV": -9.716075645427313e-08,
+          "linearized_cutoff_GPa": 0.002766863732387523,
+          "source_energies_eV": [
+            -378.17183454603384,
+            -378.17183428780146,
+            -378.1718340243039
+          ]
+        },
+        "1e-06": {
+          "native_GPa": 72.44986609892896,
+          "source_GPa": 72.10506778513258,
+          "native_minus_source_GPa": 0.3447983137963791,
+          "maximum_energy_difference_eV": 2.1600499167107046e-12,
+          "derivative_plus_virial_eV": -2.1369531311155043e-08,
+          "linearized_cutoff_GPa": 0.002765912301371739,
+          "source_energies_eV": [
+            -378.1718343744642,
+            -378.17183428780146,
+            -378.17183420055625
+          ]
+        }
+      },
+      "cutoff": {
+        "cutoff_A": 4.949999999999989,
+        "density_at_cutoff": 2.5283933475540865e-19,
+        "density_derivative_at_cutoff": -1.5882619245978437e-05,
+        "pair_energy_at_cutoff_eV": 3.500427823691075e-20,
+        "pair_derivative_at_cutoff_eV_per_A": -2.199834461422245e-06,
+        "closest_pairs": [
+          {
+            "i": 58,
+            "j": 82,
+            "distance_A": 4.950035005189298,
+            "gap_A": 3.500518930898977e-05,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.002860072374424883
+          },
+          {
+            "i": 39,
+            "j": 59,
+            "distance_A": 4.949433364825134,
+            "gap_A": -0.0005666351748550014,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028684837203129805
+          },
+          {
+            "i": 20,
+            "j": 28,
+            "distance_A": 4.949278167990533,
+            "gap_A": -0.0007218320094555253,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.002873654675139219
+          },
+          {
+            "i": 49,
+            "j": 73,
+            "distance_A": 4.951537139693805,
+            "gap_A": 0.001537139693816414,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.00285616661374843
+          },
+          {
+            "i": 26,
+            "j": 70,
+            "distance_A": 4.947816281230991,
+            "gap_A": -0.0021837187689977,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028721506058395417
+          },
+          {
+            "i": 20,
+            "j": 88,
+            "distance_A": 4.9467479096990985,
+            "gap_A": -0.0032520903008901314,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028374385747293946
+          },
+          {
+            "i": 80,
+            "j": 84,
+            "distance_A": 4.944308123168837,
+            "gap_A": -0.0056918768311513546,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028792416173738715
+          },
+          {
+            "i": 3,
+            "j": 87,
+            "distance_A": 4.957641787019535,
+            "gap_A": 0.007641787019545987,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028877105202971846
+          }
+        ],
+        "increments": {
+          "0.001": {
+            "linearized_cutoff_curvature_eV": -9.628470988799933,
+            "near_cutoff_pair_counts": [
+              7,
+              7,
+              9
+            ]
+          },
+          "0.0003": {
+            "linearized_cutoff_curvature_eV": -22.453726793510814,
+            "near_cutoff_pair_counts": [
+              7,
+              7,
+              8
+            ]
+          },
+          "0.0001": {
+            "linearized_cutoff_curvature_eV": -60.734783982622695,
+            "near_cutoff_pair_counts": [
+              7,
+              7,
+              8
+            ]
+          },
+          "3e-05": {
+            "linearized_cutoff_curvature_eV": -124.63632121388055,
+            "near_cutoff_pair_counts": [
+              7,
+              7,
+              8
+            ]
+          },
+          "1e-05": {
+            "linearized_cutoff_curvature_eV": 0.022350901918112214,
+            "near_cutoff_pair_counts": [
+              7,
+              7,
+              7
+            ]
+          },
+          "3e-06": {
+            "linearized_cutoff_curvature_eV": 0.022351100342168143,
+            "near_cutoff_pair_counts": [
+              7,
+              7,
+              7
+            ]
+          },
+          "1e-06": {
+            "linearized_cutoff_curvature_eV": 0.022343414553434304,
+            "near_cutoff_pair_counts": [
+              7,
+              7,
+              7
+            ]
+          }
+        },
+        "note": "First-order energy continuation near the cutoff, with embedding derivatives frozen at the central configuration. Diagnostic only; no potential or trajectory is modified."
+      },
+      "maximum_energy_difference_eV": 2.6716406864579767e-12,
+      "passed": true
+    },
+    {
+      "label": "warm",
+      "case": "cu-response-u3-N108-T600-unstrained-r5",
+      "step": 0,
+      "selection_score_eV_per_A3": 0.3941678876997684,
+      "model": "u3",
+      "volume_A3": 1314.7297512225623,
+      "increments": {
+        "0.001": {
+          "native_GPa": 64.95555751536504,
+          "source_GPa": 64.95555723827937,
+          "native_minus_source_GPa": 2.770856821663094e-07,
+          "maximum_energy_difference_eV": 1.6484591469634324e-12,
+          "derivative_plus_virial_eV": 0.0038943135031872522,
+          "linearized_cutoff_GPa": -1.2266899570891865,
+          "source_energies_eV": [
+            -373.45838152352337,
+            -373.4565580326579,
+            -373.4542015231364
+          ]
+        },
+        "0.0003": {
+          "native_GPa": 63.14588459506995,
+          "source_GPa": 63.14588228602259,
+          "native_minus_source_GPa": 2.3090473560040066e-06,
+          "maximum_energy_difference_eV": 1.6484591469634324e-12,
+          "derivative_plus_virial_eV": 0.004185921047225261,
+          "linearized_cutoff_GPa": -3.0230766516779166,
+          "source_energies_eV": [
+            -373.4571618026085,
+            -373.4565580326579,
+            -373.4559076275289
+          ]
+        },
+        "0.0001": {
+          "native_GPa": 57.570281987386394,
+          "source_GPa": 57.57021964310791,
+          "native_minus_source_GPa": 6.234427848741962e-05,
+          "maximum_energy_difference_eV": 1.9326762412674725e-12,
+          "derivative_plus_virial_eV": 0.0036842394117315713,
+          "linearized_cutoff_GPa": -8.599972545230456,
+          "source_energies_eV": [
+            -373.4567646495943,
+            -373.4565580326579,
+            -373.45634669156817
+          ]
+        },
+        "3e-05": {
+          "native_GPa": 38.7484699607097,
+          "source_GPa": 38.74833911469312,
+          "native_minus_source_GPa": 0.0001308460165793047,
+          "maximum_energy_difference_eV": 2.0463630789890885e-12,
+          "derivative_plus_virial_eV": 0.003422151081434066,
+          "linearized_cutoff_GPa": -27.450772387853785,
+          "source_energies_eV": [
+            -373.4566205754155,
+            -373.4565580326579,
+            -373.45649520373183
+          ]
+        },
+        "1e-05": {
+          "native_GPa": -5.582375967184094,
+          "source_GPa": -5.589510923499876,
+          "native_minus_source_GPa": 0.007134956315782468,
+          "maximum_energy_difference_eV": 2.8990143619012088e-12,
+          "derivative_plus_virial_eV": 0.002959506284887059,
+          "linearized_cutoff_GPa": -71.86651852308295,
+          "source_energies_eV": [
+            -373.4565789256067,
+            -373.4565580326579,
+            -373.45653714429574
+          ]
+        },
+        "3e-06": {
+          "native_GPa": -50.62509349668565,
+          "source_GPa": -50.71360697848878,
+          "native_minus_source_GPa": 0.08851348180312817,
+          "maximum_energy_difference_eV": 2.0463630789890885e-12,
+          "derivative_plus_virial_eV": 0.0014426235469509052,
+          "linearized_cutoff_GPa": -117.14534034881089,
+          "source_energies_eV": [
+            -373.4565642971765,
+            -373.4565580326579,
+            -373.4565517718846
+          ]
+        },
+        "1e-06": {
+          "native_GPa": 65.77321380422771,
+          "source_GPa": 65.86326665093175,
+          "native_minus_source_GPa": -0.09005284670405057,
+          "maximum_energy_difference_eV": 3.126388037344441e-12,
+          "derivative_plus_virial_eV": -4.1295815256248147e-07,
+          "linearized_cutoff_GPa": 0.0033832556951206476,
+          "source_energies_eV": [
+            -373.45656011849206,
+            -373.4565580326579,
+            -373.45655594628323
+          ]
+        }
+      },
+      "cutoff": {
+        "cutoff_A": 4.949999999999989,
+        "density_at_cutoff": 2.5283933475540865e-19,
+        "density_derivative_at_cutoff": -1.5882619245978437e-05,
+        "pair_energy_at_cutoff_eV": 3.500427823691075e-20,
+        "pair_derivative_at_cutoff_eV_per_A": -2.199834461422245e-06,
+        "closest_pairs": [
+          {
+            "i": 15,
+            "j": 75,
+            "distance_A": 4.950004440560034,
+            "gap_A": 4.4405600450048155e-06,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0029085628577518235
+          },
+          {
+            "i": 57,
+            "j": 89,
+            "distance_A": 4.950019756334123,
+            "gap_A": 1.9756334133980147e-05,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.00294513784607407
+          },
+          {
+            "i": 5,
+            "j": 25,
+            "distance_A": 4.949919816265178,
+            "gap_A": -8.018373481100127e-05,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028922069271614262
+          },
+          {
+            "i": 66,
+            "j": 85,
+            "distance_A": 4.950462392248228,
+            "gap_A": 0.0004623922482389631,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.002896988176886914
+          },
+          {
+            "i": 8,
+            "j": 12,
+            "distance_A": 4.950583625078345,
+            "gap_A": 0.0005836250783559649,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028668567723794023
+          },
+          {
+            "i": 65,
+            "j": 77,
+            "distance_A": 4.947844801365174,
+            "gap_A": -0.0021551986348145036,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.002858099120884811
+          },
+          {
+            "i": 43,
+            "j": 84,
+            "distance_A": 4.952902587740462,
+            "gap_A": 0.0029025877404738054,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.002867225589706926
+          },
+          {
+            "i": 84,
+            "j": 104,
+            "distance_A": 4.953047780152869,
+            "gap_A": 0.0030477801528805415,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028710006729060753
+          }
+        ],
+        "increments": {
+          "0.001": {
+            "linearized_cutoff_curvature_eV": -10.066092264026127,
+            "near_cutoff_pair_counts": [
+              12,
+              10,
+              9
+            ]
+          },
+          "0.0003": {
+            "linearized_cutoff_curvature_eV": -24.80705766045546,
+            "near_cutoff_pair_counts": [
+              12,
+              10,
+              10
+            ]
+          },
+          "0.0001": {
+            "linearized_cutoff_curvature_eV": -70.5704946943553,
+            "near_cutoff_pair_counts": [
+              11,
+              10,
+              10
+            ]
+          },
+          "3e-05": {
+            "linearized_cutoff_curvature_eV": -225.25822925183286,
+            "near_cutoff_pair_counts": [
+              11,
+              10,
+              10
+            ]
+          },
+          "1e-05": {
+            "linearized_cutoff_curvature_eV": -589.729297094995,
+            "near_cutoff_pair_counts": [
+              11,
+              10,
+              10
+            ]
+          },
+          "3e-06": {
+            "linearized_cutoff_curvature_eV": -961.2826757382016,
+            "near_cutoff_pair_counts": [
+              11,
+              10,
+              10
+            ]
+          },
+          "1e-06": {
+            "linearized_cutoff_curvature_eV": 0.02776265003480438,
+            "near_cutoff_pair_counts": [
+              10,
+              10,
+              10
+            ]
+          }
+        },
+        "note": "First-order energy continuation near the cutoff, with embedding derivatives frozen at the central configuration. Diagnostic only; no potential or trajectory is modified."
+      },
+      "maximum_energy_difference_eV": 3.126388037344441e-12,
+      "passed": true
+    },
+    {
+      "label": "warm-later",
+      "case": "cu-response-u3-N108-T600-unstrained-r7",
+      "step": 80000,
+      "selection_score_eV_per_A3": 0.028216250162441288,
+      "model": "u3",
+      "volume_A3": 1314.8280331221429,
+      "increments": {
+        "0.001": {
+          "native_GPa": 67.96282646802632,
+          "source_GPa": 67.96282648187957,
+          "native_minus_source_GPa": -1.3853248516340557e-08,
+          "maximum_energy_difference_eV": 2.3874235921539366e-12,
+          "derivative_plus_virial_eV": -0.005635108602537464,
+          "linearized_cutoff_GPa": -0.9323604744610506,
+          "source_energies_eV": [
+            -373.4969877325461,
+            -373.49912954622545,
+            -373.5007136222149
+          ]
+        },
+        "0.0003": {
+          "native_GPa": 66.53861991388906,
+          "source_GPa": 66.53861798982678,
+          "native_minus_source_GPa": 1.92406228162219e-06,
+          "maximum_energy_difference_eV": 6.821210263296962e-13,
+          "derivative_plus_virial_eV": -0.0033523226695135744,
+          "linearized_cutoff_GPa": -2.4177519426812233,
+          "source_energies_eV": [
+            -373.49854677536496,
+            -373.49912954622545,
+            -373.4996631725943
+          ]
+        },
+        "0.0001": {
+          "native_GPa": 64.69971592442005,
+          "source_GPa": 64.69970137850912,
+          "native_minus_source_GPa": 1.4545910942157585e-05,
+          "maximum_energy_difference_eV": 7.958078640513122e-13,
+          "derivative_plus_virial_eV": -0.0018621302852084298,
+          "linearized_cutoff_GPa": -4.42200033848051,
+          "source_energies_eV": [
+            -373.4989409742463,
+            -373.49912954622545,
+            -373.4993128086164
+          ]
+        },
+        "3e-05": {
+          "native_GPa": 69.22540628357628,
+          "source_GPa": 69.22487524238316,
+          "native_minus_source_GPa": 0.0005310411931217703,
+          "maximum_energy_difference_eV": 3.069544618483633e-12,
+          "derivative_plus_virial_eV": -4.4332654125511795e-07,
+          "linearized_cutoff_GPa": 0.0029164320379654555,
+          "source_energies_eV": [
+            -373.4990735712795,
+            -373.49912954622545,
+            -373.49918500988616
+          ]
+        },
+        "1e-05": {
+          "native_GPa": 69.22045759535627,
+          "source_GPa": 69.22115025778209,
+          "native_minus_source_GPa": -0.0006926624258170278,
+          "maximum_energy_difference_eV": 1.5916157281026244e-12,
+          "derivative_plus_virial_eV": 9.995162475462394e-10,
+          "linearized_cutoff_GPa": 0.002916417773229019,
+          "source_energies_eV": [
+            -373.4991109447244,
+            -373.49912954622545,
+            -373.4991480909201
+          ]
+        },
+        "3e-06": {
+          "native_GPa": 69.13540634571511,
+          "source_GPa": 69.13232784604483,
+          "native_minus_source_GPa": 0.0030784996702948233,
+          "maximum_energy_difference_eV": 7.958078640513122e-13,
+          "derivative_plus_virial_eV": -2.500589171283707e-07,
+          "linearized_cutoff_GPa": 0.002916380041588251,
+          "source_energies_eV": [
+            -373.4991239717423,
+            -373.49912954622545,
+            -373.4991351156026
+          ]
+        },
+        "1e-06": {
+          "native_GPa": 69.030737356925,
+          "source_GPa": 68.5181671618204,
+          "native_minus_source_GPa": 0.5125701951046007,
+          "maximum_energy_difference_eV": 2.5579538487363607e-12,
+          "derivative_plus_virial_eV": 1.8574062732312768e-07,
+          "linearized_cutoff_GPa": 0.0029157537803912374,
+          "source_energies_eV": [
+            -373.4991276886336,
+            -373.49912954622545,
+            -373.499131403255
+          ]
+        }
+      },
+      "cutoff": {
+        "cutoff_A": 4.949999999999989,
+        "density_at_cutoff": 2.5283933475540865e-19,
+        "density_derivative_at_cutoff": -1.5882619245978437e-05,
+        "pair_energy_at_cutoff_eV": 3.500427823691075e-20,
+        "pair_derivative_at_cutoff_eV_per_A": -2.199834461422245e-06,
+        "closest_pairs": [
+          {
+            "i": 4,
+            "j": 64,
+            "distance_A": 4.950121042176812,
+            "gap_A": 0.00012104217682296081,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.002885772192862338
+          },
+          {
+            "i": 13,
+            "j": 53,
+            "distance_A": 4.952116988185989,
+            "gap_A": 0.00211698818600059,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.002839580303990131
+          },
+          {
+            "i": 5,
+            "j": 65,
+            "distance_A": 4.952147492323874,
+            "gap_A": 0.002147492323885558,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028975593998709966
+          },
+          {
+            "i": 6,
+            "j": 38,
+            "distance_A": 4.947778979032243,
+            "gap_A": -0.0022210209677453463,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.002893256236101135
+          },
+          {
+            "i": 66,
+            "j": 106,
+            "distance_A": 4.9528708644610715,
+            "gap_A": 0.002870864461082867,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028977223156570753
+          },
+          {
+            "i": 58,
+            "j": 82,
+            "distance_A": 4.9528946862662995,
+            "gap_A": 0.002894686266310842,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028850286056711703
+          },
+          {
+            "i": 38,
+            "j": 66,
+            "distance_A": 4.946228012317512,
+            "gap_A": -0.003771987682476663,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0028825746405037145
+          },
+          {
+            "i": 83,
+            "j": 87,
+            "distance_A": 4.953900390103583,
+            "gap_A": 0.003900390103594553,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": 0.0029088728922351936
+          }
+        ],
+        "increments": {
+          "0.001": {
+            "linearized_cutoff_curvature_eV": -7.651426582947228,
+            "near_cutoff_pair_counts": [
+              6,
+              6,
+              8
+            ]
+          },
+          "0.0003": {
+            "linearized_cutoff_curvature_eV": -19.841308154870976,
+            "near_cutoff_pair_counts": [
+              6,
+              6,
+              7
+            ]
+          },
+          "0.0001": {
+            "linearized_cutoff_curvature_eV": -36.289194862329886,
+            "near_cutoff_pair_counts": [
+              6,
+              6,
+              7
+            ]
+          },
+          "3e-05": {
+            "linearized_cutoff_curvature_eV": 0.023933731892213594,
+            "near_cutoff_pair_counts": [
+              6,
+              6,
+              6
+            ]
+          },
+          "1e-05": {
+            "linearized_cutoff_curvature_eV": 0.02393361482849569,
+            "near_cutoff_pair_counts": [
+              6,
+              6,
+              6
+            ]
+          },
+          "3e-06": {
+            "linearized_cutoff_curvature_eV": 0.023933305183366903,
+            "near_cutoff_pair_counts": [
+              6,
+              6,
+              6
+            ]
+          },
+          "1e-06": {
+            "linearized_cutoff_curvature_eV": 0.023928165763902054,
+            "near_cutoff_pair_counts": [
+              6,
+              6,
+              6
+            ]
+          }
+        },
+        "note": "First-order energy continuation near the cutoff, with embedding derivatives frozen at the central configuration. Diagnostic only; no potential or trajectory is modified."
+      },
+      "maximum_energy_difference_eV": 3.069544618483633e-12,
+      "passed": true
+    },
+    {
+      "label": "mishin",
+      "case": "cu-response-mishin-N864-T600-unstrained-r7",
+      "step": 32000,
+      "selection_score_eV_per_A3": 0.00011891345431830421,
+      "model": "mishin",
+      "volume_A3": 10508.867372500139,
+      "increments": {
+        "0.001": {
+          "native_GPa": 71.94802603767405,
+          "source_GPa": 71.94802597527655,
+          "native_minus_source_GPa": 6.239749715399828e-08,
+          "maximum_energy_difference_eV": 1.4097167877480388e-11,
+          "derivative_plus_virial_eV": -1.7459442939404823e-05,
+          "linearized_cutoff_GPa": 2.713367433798606e-10,
+          "source_energies_eV": [
+            -2983.9015742531715,
+            -2983.908805172796,
+            -2983.9113169357015
+          ]
+        },
+        "0.0003": {
+          "native_GPa": 71.9479588486654,
+          "source_GPa": 71.94796270036275,
+          "native_minus_source_GPa": -3.851697358266437e-06,
+          "maximum_energy_difference_eV": 1.546140993013978e-11,
+          "derivative_plus_virial_eV": -1.5992195825376143e-06,
+          "linearized_cutoff_GPa": 6.959880892254248e-10,
+          "source_energies_eV": [
+            -2983.907131413315,
+            -2983.908805172796,
+            -2983.9100542085457
+          ]
+        },
+        "0.0001": {
+          "native_GPa": 71.94783621062159,
+          "source_GPa": 71.9478244244277,
+          "native_minus_source_GPa": 1.1786193906866342e-05,
+          "maximum_energy_difference_eV": 6.366462912410498e-12,
+          "derivative_plus_virial_eV": -5.307858952363631e-08,
+          "linearized_cutoff_GPa": 6.333831537154923e-11,
+          "source_energies_eV": [
+            -2983.908294444689,
+            -2983.908805172796,
+            -2983.9092687094676
+          ]
+        },
+        "3e-05": {
+          "native_GPa": 71.94680241505145,
+          "source_GPa": 71.94677930486733,
+          "native_minus_source_GPa": 2.31101841218664e-05,
+          "maximum_energy_difference_eV": 5.002220859751105e-12,
+          "derivative_plus_virial_eV": 1.1517793030435541e-07,
+          "linearized_cutoff_GPa": 6.455278766443983e-08,
+          "source_energies_eV": [
+            -2983.9086569094984,
+            -2983.908805172796,
+            -2983.908949188926
+          ]
+        },
+        "1e-05": {
+          "native_GPa": 71.92878417482389,
+          "source_GPa": 71.9307947608433,
+          "native_minus_source_GPa": -0.0020105860194066113,
+          "maximum_energy_difference_eV": 1.318767317570746e-11,
+          "derivative_plus_virial_eV": -1.90844778114041e-06,
+          "linearized_cutoff_GPa": -5.241021496931374e-13,
+          "source_energies_eV": [
+            -2983.908756223642,
+            -2983.908805172796,
+            -2983.908853650147
+          ]
+        },
+        "3e-06": {
+          "native_GPa": 71.8796057029929,
+          "source_GPa": 71.86188789515904,
+          "native_minus_source_GPa": 0.017717807833854442,
+          "maximum_energy_difference_eV": 1.0913936421275139e-11,
+          "derivative_plus_virial_eV": 1.729531025951303e-06,
+          "linearized_cutoff_GPa": -5.24104221105289e-13,
+          "source_energies_eV": [
+            -2983.9087905376264,
+            -2983.908805172796,
+            -2983.9088197655437
+          ]
+        },
+        "1e-06": {
+          "native_GPa": 70.50223872877872,
+          "source_GPa": 70.3497115135134,
+          "native_minus_source_GPa": 0.1525272152653291,
+          "maximum_energy_difference_eV": 1.000444171950221e-11,
+          "derivative_plus_virial_eV": -8.729658044437372e-06,
+          "linearized_cutoff_GPa": -5.240941291716023e-13,
+          "source_energies_eV": [
+            -2983.908800299163,
+            -2983.908805172796,
+            -2983.9088100418144
+          ]
+        }
+      },
+      "cutoff": {
+        "cutoff_A": 5.50679,
+        "density_at_cutoff": 8.238922322854853e-17,
+        "density_derivative_at_cutoff": -4.541928580729513e-15,
+        "pair_energy_at_cutoff_eV": 3.815864458410921e-15,
+        "pair_derivative_at_cutoff_eV_per_A": -2.863813501502507e-13,
+        "closest_pairs": [
+          {
+            "i": 363,
+            "j": 391,
+            "distance_A": 5.506807687289019,
+            "gap_A": 1.7687289019185926e-05,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": -2.8625307855986115e-13
+          },
+          {
+            "i": 410,
+            "j": 673,
+            "distance_A": 5.506825024594113,
+            "gap_A": 3.502459411297565e-05,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": -2.8587734485834207e-13
+          },
+          {
+            "i": 506,
+            "j": 512,
+            "distance_A": 5.506715193903713,
+            "gap_A": -7.480609628629509e-05,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": -2.855993848759615e-13
+          },
+          {
+            "i": 249,
+            "j": 826,
+            "distance_A": 5.506662302952564,
+            "gap_A": -0.00012769704743575971,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": -2.8613792162515277e-13
+          },
+          {
+            "i": 318,
+            "j": 324,
+            "distance_A": 5.506997494753412,
+            "gap_A": 0.00020749475341208523,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": -2.8595532744253293e-13
+          },
+          {
+            "i": 407,
+            "j": 452,
+            "distance_A": 5.5070329770627735,
+            "gap_A": 0.00024297706277387476,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": -2.856692495138912e-13
+          },
+          {
+            "i": 588,
+            "j": 594,
+            "distance_A": 5.5064171568104,
+            "gap_A": -0.00037284318959951435,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": -2.8570090629445697e-13
+          },
+          {
+            "i": 795,
+            "j": 798,
+            "distance_A": 5.506381874990409,
+            "gap_A": -0.000408125009590421,
+            "energy_radial_derivative_inside_cutoff_eV_per_A": -2.8575123081963205e-13
+          }
+        ],
+        "increments": {
+          "0.001": {
+            "linearized_cutoff_curvature_eV": 1.7797300178733355e-08,
+            "near_cutoff_pair_counts": [
+              90,
+              88,
+              90
+            ]
+          },
+          "0.0003": {
+            "linearized_cutoff_curvature_eV": 4.5650687741272995e-08,
+            "near_cutoff_pair_counts": [
+              89,
+              88,
+              88
+            ]
+          },
+          "0.0001": {
+            "linearized_cutoff_curvature_eV": 4.154435545445595e-09,
+            "near_cutoff_pair_counts": [
+              88,
+              88,
+              88
+            ]
+          },
+          "3e-05": {
+            "linearized_cutoff_curvature_eV": 4.2340942296550885e-06,
+            "near_cutoff_pair_counts": [
+              88,
+              88,
+              89
+            ]
+          },
+          "1e-05": {
+            "linearized_cutoff_curvature_eV": -3.4376484239548553e-11,
+            "near_cutoff_pair_counts": [
+              88,
+              88,
+              88
+            ]
+          },
+          "3e-06": {
+            "linearized_cutoff_curvature_eV": -3.4376620105938775e-11,
+            "near_cutoff_pair_counts": [
+              88,
+              88,
+              88
+            ]
+          },
+          "1e-06": {
+            "linearized_cutoff_curvature_eV": -3.4375958163988086e-11,
+            "near_cutoff_pair_counts": [
+              88,
+              88,
+              88
+            ]
+          }
+        },
+        "note": "First-order energy continuation near the cutoff, with embedding derivatives frozen at the central configuration. Diagnostic only; no potential or trajectory is modified."
+      },
+      "maximum_energy_difference_eV": 1.546140993013978e-11,
+      "passed": true
+    }
+  ],
+  "artifacts": {
+    "cold/in.run": "288836096dda2a18f274d3a7172f5449acea2a3d1e35f5249b7d19d594b00b15",
+    "cold/screen.txt.gz": "81749b413d9faa2562efa8d2f4568aab547ee362870e4b94f78e8e9559f15a79",
+    "cold/state-0-0.data.gz": "adb20f0d8da0b8879e28f07189e273e94c03fe4173743145b704ecd8384eb3dd",
+    "cold/state-0-1.data.gz": "39853854ec900a28147b3e0362b28ff19c1be56d7ec0d709431a5c4b865723ad",
+    "cold/state-0-2.data.gz": "663bbae2acb2eb4b3f2e480b0b750e507a5405a68f5180149c6ef7e248a71c5d",
+    "cold/state-1-0.data.gz": "e2e3498c75d093f1c9d470a39eb264165cbe7f260af9db6c26f328e62a801c4d",
+    "cold/state-1-1.data.gz": "39853854ec900a28147b3e0362b28ff19c1be56d7ec0d709431a5c4b865723ad",
+    "cold/state-1-2.data.gz": "f4bacf1773896c952b672e7cff060f86351d2228400fb38201bd34fdc244b6b9",
+    "cold/state-2-0.data.gz": "4be107d9732af8f54412c46d9edd6d6a3ca2875fadfe7d2f9b5f71c75cb45b43",
+    "cold/state-2-1.data.gz": "39853854ec900a28147b3e0362b28ff19c1be56d7ec0d709431a5c4b865723ad",
+    "cold/state-2-2.data.gz": "497197b67688d965201ec9f574182f01a6122e00589e6d822dbccdc763b46a56",
+    "cold/state-3-0.data.gz": "54592873d378d018b0ec801645b8c112ed4f172ecbaa10110ff05b25a985f388",
+    "cold/state-3-1.data.gz": "39853854ec900a28147b3e0362b28ff19c1be56d7ec0d709431a5c4b865723ad",
+    "cold/state-3-2.data.gz": "56c48b7e39c079ae724187b30367227282019cc2500a36d8ce0749be07fcc452",
+    "cold/state-4-0.data.gz": "3b167ee2d6a7d6445da6f4e8ddbf5238fe174690b1aec6c1b4906c14bf82ae5d",
+    "cold/state-4-1.data.gz": "39853854ec900a28147b3e0362b28ff19c1be56d7ec0d709431a5c4b865723ad",
+    "cold/state-4-2.data.gz": "06f60cd0034111abd011bb1723dd79dfdea666b4ac56e4298f8c5899d2d82319",
+    "cold/state-5-0.data.gz": "0726b5bba89c21e9ecde165845db20dd3f3edff8982aa064b99c11f33e12770e",
+    "cold/state-5-1.data.gz": "39853854ec900a28147b3e0362b28ff19c1be56d7ec0d709431a5c4b865723ad",
+    "cold/state-5-2.data.gz": "cbafa680de2b19f6ec7f7b4a93f46a7296bb5ac547a8886df61e899fb4f72e45",
+    "cold/state-6-0.data.gz": "4e4be7f759d68caf131db29ac9f50017f7e074a360bbdc30b325c133bb38f5a5",
+    "cold/state-6-1.data.gz": "39853854ec900a28147b3e0362b28ff19c1be56d7ec0d709431a5c4b865723ad",
+    "cold/state-6-2.data.gz": "c41cfd65226cff83d6a8650e8c2dbfe7186011c1267ad8f7ba49857f076404d2",
+    "mishin/in.run": "a626cd1f6561d416e2dfb813f2f342a521f27fbbba4ddc2bdf661125e76833bf",
+    "mishin/screen.txt.gz": "8a095f99c5a7a4f9f3e7bb98ce64dde2294ec5502280c84bf27b58d3ae4ec6da",
+    "mishin/state-0-0.data.gz": "bb87140338613c2b49f166bd063059e506d1299b34932ff9850effb4884d293c",
+    "mishin/state-0-1.data.gz": "f10e88874ee908841130a63e7cbc8b3ae9b62589cac4e636c6d47d5083fe0e06",
+    "mishin/state-0-2.data.gz": "b50c903723ad81bfca40ca2ae8ce2585f8339d7263279f7f1aa572c79351bacb",
+    "mishin/state-1-0.data.gz": "d12ede0c69025ec938303542dfbe00068e66b9b0cdf6730bdadb8e932864972d",
+    "mishin/state-1-1.data.gz": "f10e88874ee908841130a63e7cbc8b3ae9b62589cac4e636c6d47d5083fe0e06",
+    "mishin/state-1-2.data.gz": "76817c884d121958e70eb6b8d7957e47588cc0bfba8af10eba4d33f0e94ef998",
+    "mishin/state-2-0.data.gz": "6ba6619935a7a9c1b33ffb781d1aa5d5e60347c16768c713552362259668f351",
+    "mishin/state-2-1.data.gz": "f10e88874ee908841130a63e7cbc8b3ae9b62589cac4e636c6d47d5083fe0e06",
+    "mishin/state-2-2.data.gz": "ac536c79025a203084207e7dd2b909c5eb8ef0ba3883b0d6e6814eaf59469b0f",
+    "mishin/state-3-0.data.gz": "2346fbaf1ffc8733e04bd2597a157115d888286f67009dd40b557b995179b739",
+    "mishin/state-3-1.data.gz": "f10e88874ee908841130a63e7cbc8b3ae9b62589cac4e636c6d47d5083fe0e06",
+    "mishin/state-3-2.data.gz": "a4b85622b8828306e9ff6b30034ef7cb70efce23e5995b796a42728b40a01305",
+    "mishin/state-4-0.data.gz": "40d90eb1bee8b0694dbf58b7b5d53dfba4d246ea63fdb6bee278b522f221eace",
+    "mishin/state-4-1.data.gz": "f10e88874ee908841130a63e7cbc8b3ae9b62589cac4e636c6d47d5083fe0e06",
+    "mishin/state-4-2.data.gz": "2f808da6d010861c783274dd63cdbea37c3168a39a505302db40d7807ac92483",
+    "mishin/state-5-0.data.gz": "759e1f530ad48435e6de72856734b1ae8164de3018c2a183c89c026e65a6d427",
+    "mishin/state-5-1.data.gz": "f10e88874ee908841130a63e7cbc8b3ae9b62589cac4e636c6d47d5083fe0e06",
+    "mishin/state-5-2.data.gz": "72ce9c9410bc804e06592218a01cd81d3cbb4bf9378406ccfb51db092143dde9",
+    "mishin/state-6-0.data.gz": "4f28645d552c0a6bf291243514d800b4e2aa1f866fdd758da9dea9a15cc443d5",
+    "mishin/state-6-1.data.gz": "f10e88874ee908841130a63e7cbc8b3ae9b62589cac4e636c6d47d5083fe0e06",
+    "mishin/state-6-2.data.gz": "4ff82629b354cb6268f1484594155b1a755c7453efc85f1e1394ff4961495685",
+    "protocol.json": "dd9d5222a9a045ee058eabba19ee33cc5deb1c318461f45267fe763d6d1ae861",
+    "warm/in.run": "288836096dda2a18f274d3a7172f5449acea2a3d1e35f5249b7d19d594b00b15",
+    "warm/screen.txt.gz": "c0f2cf86ca2f7736f64ebf2c9f830644556918baa376c90404c3a23cee48aa3b",
+    "warm/state-0-0.data.gz": "b474de2290b2c7f64848ed6dade3879d77d0ded997e190a8187963d36c08756b",
+    "warm/state-0-1.data.gz": "888ddc3b8ba52b8a9117aa4cff76ac29fe0eb0976cb46eb93a17c2bf129974be",
+    "warm/state-0-2.data.gz": "b5cd4c30dfbf86ae7ca5f7755fbd94ae3a650480f36f275d84b437ba0d53da17",
+    "warm/state-1-0.data.gz": "de01bab692b1e72de59c584ff242a621c51b1cadccb2d27b30b0c33ba266943d",
+    "warm/state-1-1.data.gz": "888ddc3b8ba52b8a9117aa4cff76ac29fe0eb0976cb46eb93a17c2bf129974be",
+    "warm/state-1-2.data.gz": "ed4ecb35f19a02d59eb4a6170dea889ec216ac2759d6d8330d694fee9c286d40",
+    "warm/state-2-0.data.gz": "4d74ab3ff9243b2d62bf819c97a2bf7d630d0414664f57559c00a7512ef05116",
+    "warm/state-2-1.data.gz": "888ddc3b8ba52b8a9117aa4cff76ac29fe0eb0976cb46eb93a17c2bf129974be",
+    "warm/state-2-2.data.gz": "a39ab43f0d54e9c83d2736069e3d0c3ddf7056b5449ee5c6dc94cce1de2dccb2",
+    "warm/state-3-0.data.gz": "fc5fd17dd19362fae37253ffa752b8b957b3aab217a5da25f48d3843b0184336",
+    "warm/state-3-1.data.gz": "888ddc3b8ba52b8a9117aa4cff76ac29fe0eb0976cb46eb93a17c2bf129974be",
+    "warm/state-3-2.data.gz": "d9763460b75de0edcd6cf8534bb57f9a161b67a1032108dcb024c3c780ab3110",
+    "warm/state-4-0.data.gz": "bd103d050d12bda249e5e415b9c05836635f61290d837a0e06dd266b1ad18999",
+    "warm/state-4-1.data.gz": "888ddc3b8ba52b8a9117aa4cff76ac29fe0eb0976cb46eb93a17c2bf129974be",
+    "warm/state-4-2.data.gz": "8eb7654ebb206021a7230f8a2d09412f49bff3093881ea5fad1bf476f285da0d",
+    "warm/state-5-0.data.gz": "dc4cd2339b9d18014ea8484311e875c8e8f790983e343e95e7dd3f60981a60eb",
+    "warm/state-5-1.data.gz": "888ddc3b8ba52b8a9117aa4cff76ac29fe0eb0976cb46eb93a17c2bf129974be",
+    "warm/state-5-2.data.gz": "3732b40834fee504b0648e4f333992a889ab905e99404057bd085bd82ea7d44b",
+    "warm/state-6-0.data.gz": "395e0f6aaf9b0ada1980f2e9cb90f7f25a5ad1e1ae50cd74113013830b223896",
+    "warm/state-6-1.data.gz": "888ddc3b8ba52b8a9117aa4cff76ac29fe0eb0976cb46eb93a17c2bf129974be",
+    "warm/state-6-2.data.gz": "acaf6dcb8ca2d87c86ff86fac2ae30099e66f0ed10ddd7022c13f903309b171d",
+    "warm-later/in.run": "288836096dda2a18f274d3a7172f5449acea2a3d1e35f5249b7d19d594b00b15",
+    "warm-later/screen.txt.gz": "414b3a8d60e2bb18f07e9210bfc194418955dcbfbbf58e19ebc1d4ffa3f243e2",
+    "warm-later/state-0-0.data.gz": "d6db9077112378ac81e5d42dce6dd15183b06c96974bb36a173693a9bbf9e4dd",
+    "warm-later/state-0-1.data.gz": "6662101bdeb89195c9a654a29b7a58fccdf51ce3690565d64fe625a7e612bed9",
+    "warm-later/state-0-2.data.gz": "89f143b42823a3aebf0b537b2f9e5d6ff7cd39c5c3bf4a0fdad894e6cf7f0bef",
+    "warm-later/state-1-0.data.gz": "a5fb90e932fa197ca5e140084b7130d95f2eb5a17fb9d62cce9b5acbf431f81c",
+    "warm-later/state-1-1.data.gz": "6662101bdeb89195c9a654a29b7a58fccdf51ce3690565d64fe625a7e612bed9",
+    "warm-later/state-1-2.data.gz": "92ef1217d9cd5aebe2456b6cc47fa39cf6bab99b5bd77a07e1b7f1f77ee27560",
+    "warm-later/state-2-0.data.gz": "3ab7602486fac9f757904f4fa1b0629c015af23fb5cc11b124fccc603e38a362",
+    "warm-later/state-2-1.data.gz": "6662101bdeb89195c9a654a29b7a58fccdf51ce3690565d64fe625a7e612bed9",
+    "warm-later/state-2-2.data.gz": "a04eb3c0b8510e574f174c3025eeb4f8816ba68c93424d39bc3fe5c33bb6e6d9",
+    "warm-later/state-3-0.data.gz": "b5c9b342940062aa87bd4354f05700a0fe3004ac20b03e4f6212903c3fcb0272",
+    "warm-later/state-3-1.data.gz": "6662101bdeb89195c9a654a29b7a58fccdf51ce3690565d64fe625a7e612bed9",
+    "warm-later/state-3-2.data.gz": "29e36318129ba8b9e7b700a3055dc0d39cd5f442e554a9f34662e227da0d1acb",
+    "warm-later/state-4-0.data.gz": "ecf7472e0513dc4e0e58d3617e7cfff6b5aac87178d7e798f288b8027d6b4426",
+    "warm-later/state-4-1.data.gz": "6662101bdeb89195c9a654a29b7a58fccdf51ce3690565d64fe625a7e612bed9",
+    "warm-later/state-4-2.data.gz": "38cf23c21ed164f0b7449ab199ffd804dc4a879e95d5dfbd16e060e2d0098417",
+    "warm-later/state-5-0.data.gz": "b51250d05fc4b707fa3d11f8c3d60443c422cb3bc978aea6a9b2d74022d77c1d",
+    "warm-later/state-5-1.data.gz": "6662101bdeb89195c9a654a29b7a58fccdf51ce3690565d64fe625a7e612bed9",
+    "warm-later/state-5-2.data.gz": "1806700620b61d5a9a7ae10c4f61c92233d4516d4572826f6b007eb133752df8",
+    "warm-later/state-6-0.data.gz": "47d2763988f6ed65c1209bc307cca3a061c283d5f84f98ffda8ec517565d57fe",
+    "warm-later/state-6-1.data.gz": "6662101bdeb89195c9a654a29b7a58fccdf51ce3690565d64fe625a7e612bed9",
+    "warm-later/state-6-2.data.gz": "4cd8740cfebec67d0d97a59c60869f80745f7fbbaba5f5096982f1bbd2c7cad1"
+  },
+  "helper_sha256": "b6090c0d7b96dbbb4c76fe5030830d499b3e85d17bb73f0f2120f3410fd1997f",
+  "source_oracle_sha256": "11cfbc908f2760569ea0f56ef2484381d2b8cd3024f06dac07fb7644c17085b1",
+  "note": "All frozen energy discrepancies are retained. Curvature differences amplify energy cancellation at small increments. Static agreement and a few selected configurations do not establish convergence of a sampled modulus."
+}
