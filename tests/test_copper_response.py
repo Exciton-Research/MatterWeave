@@ -1,0 +1,58 @@
+"""Independent controls for the frozen Cu response experiment."""
+import json
+from unittest import TestCase
+
+import numpy as np
+
+from benchmarks.copper_response import PROTOCOL, cases, shear_curvature, prior
+from benchmarks.copper_stress_conventions import shear_responses, fraction_shift
+from benchmarks.copper_elasticity import state_for
+
+
+class CopperResponse(TestCase):
+    def test_design_keeps_parents_and_physical_windows(self):
+        p=json.loads(PROTOCOL.read_text());plan=cases(p)
+        self.assertEqual(len(plan),120)
+        self.assertEqual(sum(c['phase']=='fluctuation' for c in plan),24)
+        for condition in p['conditions']:
+            selected=[c for c in plan if c['name'].startswith('cu-response-'+condition['name']+'-')]
+            self.assertEqual(len({c['root_name'] for c in selected}),8)
+            for replica in range(8):
+                rows=[c for c in selected if c['replica']==replica]
+                self.assertEqual(len({c['bath_seed'] for c in rows}),1)
+                self.assertEqual(len({c['root_name'] for c in rows}),1)
+        for profile in p['profiles']:
+            for t in (p['duration_ps'],p['discard_ps'],p['born_observation_ps']):
+                self.assertAlmostEqual(t/profile['dt_ps'],round(t/profile['dt_ps']))
+
+    def test_piola_identity_matches_full_tensor_transformation(self):
+        rng=np.random.default_rng(917)
+        h=.005;stress=[];pressure=[]
+        for gamma in (h,-h):
+            a=rng.normal(size=(3,3));p=(a+a.T)/2
+            f=np.eye(3);f[0,1]=gamma;inv=np.linalg.inv(f)
+            stress.append((inv@(-p)@inv.T)[0,1]);pressure.append(dict(pxy=p[0,1],pyy=p[1,1]))
+        result=shear_responses(*pressure,h)
+        self.assertAlmostEqual(result['second_piola'],(stress[0]-stress[1])/(2*h))
+        self.assertAlmostEqual(result['second_piola']-result['cauchy'],result['normal_pressure'])
+
+    def test_common_stress_shift_leaves_fraction_shift_zero(self):
+        a=np.arange(8)*.01
+        c=[70+a,67+a,63+a,66+a];s=[x+2 for x in c]
+        for path in ('original','reverse'):
+            result=fraction_shift(c,s,path)
+            self.assertAlmostEqual(result['mean'],0.)
+            self.assertLess(result['standard_error'],1e-8)
+
+    def test_energy_curvature_has_independent_force_derivative(self):
+        p=json.loads(PROTOCOL.read_text());spec=p['models']['u3']
+        model=prior.load_model(prior.ROOT.parent/'potentials'/spec['file'],spec)
+        state=state_for(3,3.64);positions=np.asarray(state.positions)
+        positions=positions+np.random.default_rng(18).normal(0,.02,positions.shape)
+        value=shear_curvature(model,state.types,1e-4)(positions,state.cell)
+        self.assertAlmostEqual(value['derivative'],-value['virial_xy'],delta=1e-5)
+        # Smaller increments amplify cancellation in the extensive energy.
+        # Compare the declared production increment with a larger increment.
+        other=shear_curvature(model,state.types,3e-4)(positions,state.cell)
+        self.assertAlmostEqual(value['curvature'],other['curvature'],delta=.002)
+        with self.assertRaises(ValueError):shear_curvature(model,state.types,0.)
