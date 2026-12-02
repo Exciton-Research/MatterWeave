@@ -31,6 +31,9 @@ def publish(source,dest):
     artifacts={};storage={}
     for name in ('environment.json','collection.json','analysis.json','summary.json','oracle.json'):
         shutil.copyfile(source/name,dest/name);artifacts[name]=digest(source/name)
+    if (source/'supplementary-execution.json').exists():
+        shutil.copyfile(source/'supplementary-execution.json',dest/'supplementary-execution.json')
+        artifacts['supplementary-execution.json']=digest(source/'supplementary-execution.json')
     for subtree in ('raw','case-analysis','oracle'):
         for path in sorted((source/subtree).rglob('*')):
             if not path.is_file():continue
@@ -61,6 +64,13 @@ def verify(dest):
         if hashlib.sha256(gzip.decompress((dest/entry['path']).read_bytes())).hexdigest()!=entry['decompressed_sha256']:
             raise ValueError('saved case analysis differs: '+name)
     env=json.loads((dest/'environment.json').read_text())
+    if (dest/'supplementary-execution.json').exists():
+        supplemental=json.loads((dest/'supplementary-execution.json').read_text())
+        if supplemental['status']!='completed' or supplemental['coordinator_sha256']!=digest(ROOT/'benchmarks/copper_response_supplement.py') or supplemental['environment_sha256']!=digest(dest/'environment.json'):
+            raise ValueError('supplementary execution differs')
+        if len(supplemental['results'])!=8 or any(r['status']!='completed' or
+                r['receipt_sha256']!=digest(dest/'raw'/r['name']/'complete.json') for r in supplemental['results']):
+            raise ValueError('supplementary case receipts differ')
     for name,expected in {**env['dependencies'],**env['runtime_sha256']}.items():
         if digest(ROOT/name)!=expected:raise ValueError('frozen producer changed: '+name)
     matrices=json.loads((ROOT/'benchmarks/results/copper-path-validation/validation.json').read_text())
