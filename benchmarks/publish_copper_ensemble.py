@@ -64,12 +64,14 @@ def publish(source, dest, gates, workers):
     env = json.loads((source/'environment.json').read_text())
     if digest(gates/'results.json') != env['gates_sha256']:
         raise ValueError('Implementation gates differ from production')
+    from benchmarks.copper_ensemble_media import verify as verify_media
+    verify_media(source)
     dest.mkdir(parents=True); artifacts = {}; storage = {}
     names = ('environment.json', 'collection.json', 'analysis.json', 'summary.json', 'oracle.json',
              'sweeps-environment.json', 'curvature-collection.json')
     for name in names:
         store_original(source, dest, Path(name), artifacts, storage)
-    for subtree in ('raw', 'curvature-cases', 'oracle'):
+    for subtree in ('raw', 'curvature-cases', 'oracle', 'media'):
         for path in sorted((source/subtree).rglob('*')):
             if path.is_file():
                 store_original(source, dest, path.relative_to(source), artifacts, storage)
@@ -189,10 +191,12 @@ def verify(dest, workers):
     if saved != analyze(dest, write=False):
         raise ValueError('Exact complete-cohort statistical reanalysis differs')
     oracle = verify_oracle(dest, plan, env)
+    from benchmarks.copper_ensemble_media import verify as verify_media
+    movies = verify_media(dest)
     report = dict(passed=True, exact_reanalysis=True, matched_pairs=224, independent_new_parents=32,
         particles=864, recorded_time_ns_per_engine=35.84, scalar_rows_per_engine=717024,
         unstrained_branches_recomputed=len(reproduced), configurations_recomputed=64*81,
-        primary_configurations=64*48, source_controls=oracle, implementation_gates=8,
+        primary_configurations=64*48, source_controls=oracle, implementation_gates=8, movies=movies,
         frozen_producer_commit=PRODUCER, maximum_initial_state_difference=saved['maximum_initial_state_difference'],
         runtime_sha256=env['runtime_sha256'], previous_full_runtime_validation_sha256=digest(matrices_path),
         evidence_sha256=digest(dest/'evidence.json'), analysis_sha256=digest(dest/'analysis.json'),

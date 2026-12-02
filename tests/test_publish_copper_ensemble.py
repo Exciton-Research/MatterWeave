@@ -4,11 +4,17 @@ import gzip
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 
-from benchmarks.publish_copper_ensemble import check_artifacts, complete_collection, store_original
+try:
+    import numpy as np
+except ImportError:
+    np = None
+if np is not None:
+    from benchmarks.publish_copper_ensemble import check_artifacts, complete_collection, store_original
 
 
+@skipUnless(np is not None, 'requires arrays extra')
 class EnsembleArchive(TestCase):
     def test_lossless_storage_and_duplicate_protection(self):
         with TemporaryDirectory() as tmp:

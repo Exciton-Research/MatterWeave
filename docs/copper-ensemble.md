@@ -136,6 +136,7 @@ python -m benchmarks.copper_ensemble_sweeps \
 python -m benchmarks.copper_ensemble_analysis --data build/copper-ensemble
 python -m benchmarks.copper_ensemble_oracle \
   --data build/copper-ensemble --lmp build/reference-extra/lmp
+python -m benchmarks.copper_ensemble_media --data build/copper-ensemble
 python -m benchmarks.publish_copper_ensemble \
   --source build/copper-ensemble --gates build/copper-ensemble-gates \
   --dest benchmarks/results/copper-ensemble --workers 8

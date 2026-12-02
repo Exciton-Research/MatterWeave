@@ -13,6 +13,7 @@ from benchmarks.research_followup import digest, write_json
 
 
 def verify(data):
+    from matterweave_gui import media as renderer, trajectory as coordinate_reader
     from matterweave_gui.trajectory import Trajectory
     from matterweave_gui.media import render_frame
     from matterweave.checkpoint import restart
@@ -22,8 +23,13 @@ def verify(data):
     for name, expected in manifest['artifacts'].items():
         if digest(media/name) != expected:
             raise ValueError('Movie artifact differs: '+name)
+    current_helpers = {Path(module.__file__).name:Path(module.__file__) for module in (renderer, coordinate_reader)}
+    if {Path(name).name for name in manifest['helpers_sha256']} != set(current_helpers) or len(manifest['helpers_sha256']) != 2:
+        raise ValueError('Both recorded coordinate helpers are required')
     for name, expected in manifest['helpers_sha256'].items():
-        if digest(Path(name)) != expected:
+        # Original absolute paths identify the actual rendering environment;
+        # verification resolves the installed helpers in the current checkout.
+        if digest(current_helpers[Path(name).name]) != expected:
             raise ValueError('Coordinate renderer differs from recorded helper')
     cases = [c for c in experiment.parents(json.loads(experiment.PROTOCOL.read_text())) if c['replica'] == 0]
     if len(cases) != 4 or len(manifest['movies']) != 4:
