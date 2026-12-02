@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 import numpy as np
 
@@ -199,6 +200,8 @@ def verify(dest, workers):
         primary_configurations=64*48, source_controls=oracle, implementation_gates=8, movies=movies,
         frozen_producer_commit=PRODUCER, maximum_initial_state_difference=saved['maximum_initial_state_difference'],
         runtime_sha256=env['runtime_sha256'], previous_full_runtime_validation_sha256=digest(matrices_path),
+        reanalysis_environment=dict(python=sys.version, numpy=np.__version__,
+            extended_sum_mantissa_bits=int(np.finfo(np.longdouble).nmant)),
         evidence_sha256=digest(dest/'evidence.json'), analysis_sha256=digest(dest/'analysis.json'),
         verifier_sha256=digest(__file__), cross_route_diagnostic_states=sum(c['cross_route_diagnostic_passed'] for c in saved['conditions']),
         note='Every original receipt and all 5184 configuration sweeps reproduce. Earlier full matrices are reused only for identical 310 runtime modules. '

@@ -162,3 +162,10 @@ native static states. It does not require rerunning MD. All 310 runtime modules
 must still match the pre-collection commit and the earlier four complete test
 matrices before their validation can be reused. Tests of the added derivative,
 statistics, reader and archive tools are separate from those runtime matrices.
+
+Use the recorded numerical environment for an exact floating-point comparison.
+Production used Python 3.14.4 and NumPy 2.5.5; the final verification also records
+the extended-precision accumulator's mantissa bits. Separate Python 3.10 /
+NumPy 1.24.4 helper tests establish compatibility, not bit-identical tiny energy
+differences across library versions or platforms. The stored raw observations,
+potential files and derivative definitions remain the scientific inputs.
