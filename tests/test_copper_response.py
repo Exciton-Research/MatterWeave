@@ -7,9 +7,23 @@ import numpy as np
 from benchmarks.copper_response import PROTOCOL, cases, shear_curvature, prior
 from benchmarks.copper_stress_conventions import shear_responses, fraction_shift
 from benchmarks.copper_elasticity import state_for
+from benchmarks.copper_response_analysis import configurational_modulus
 
 
 class CopperResponse(TestCase):
+    def test_gaussian_relaxation_and_ideal_gas_have_analytic_response(self):
+        # U=k*(x-a*gamma)^2/2+G0*V*gamma^2/2. At gamma=0,
+        # <x>=0 and <x^2>=kBT/k; two symmetric quadrature points
+        # integrate the required first and second moments exactly.
+        k,a,kbt,volume,g0=2.,3.,.4,5.,7.
+        x=np.array([-1.,1.])*np.sqrt(kbt/k)
+        r=configurational_modulus([k*a*a+g0*volume]*2,k*a*x,volume,kbt,conversion=1.)
+        self.assertAlmostEqual(r['total'],g0)
+        self.assertAlmostEqual(r['fluctuation'],-k*a*a/volume)
+        self.assertEqual(configurational_modulus([0.,0.],[0.,0.],1.,1.)['total'],0.)
+        for args in (([1.],[1.],1.,1.),([1.,2.],[1.,2.],0.,1.),([1.,2.],[1.,float('nan')],1.,1.)):
+            with self.assertRaises(ValueError):configurational_modulus(*args)
+
     def test_design_keeps_parents_and_physical_windows(self):
         p=json.loads(PROTOCOL.read_text());plan=cases(p)
         self.assertEqual(len(plan),120)
