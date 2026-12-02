@@ -17,8 +17,8 @@ DATA=ROOT/'benchmarks/results/copper-response'
 LABELS={'baseline':'u3 / 864','large':'u3 / 1372','mishin':'Mishin / 864'}
 
 
-def estimate(value):
-    return '--' if value is None else f"{value['mean']:.4f} [{value['lower']:.4f}, {value['upper']:.4f}]"
+def estimate(value,precision=4):
+    return '--' if value is None else f"{value['mean']:.{precision}f} [{value['lower']:.{precision}f}, {value['upper']:.{precision}f}]"
 
 
 def table(name,columns,rows):
@@ -35,7 +35,7 @@ def stress(report):
                 for i,r in enumerate(rows):
                     axis.errorbar([i+offset+eo],[r['mean']],yerr=[[r['mean']-r['lower']],[r['upper']-r['mean']]],
                         fmt=marker,color=color,mfc=color if convention=='cauchy' else 'white',capsize=3,markersize=4,
-                        label=(engine+' / '+('Cauchy' if convention=='cauchy' else 'second Piola')) if i==0 else None)
+                        label=(('MatterWeave' if engine=='native' else 'LAMMPS')+' / '+('Cauchy' if convention=='cauchy' else 'second Piola')) if i==0 else None)
         axis.set_xticks(range(3),LABELS.values(),fontsize=8);axis.set_title(path.capitalize()+' route')
         axis.grid(alpha=.2);axis.set_ylim(.51,.99)
     axes[0].set_ylabel('Volume contribution / total shear change')
@@ -46,19 +46,20 @@ def stress(report):
     states=[['Model / atoms','Engine','A','B','C','D']]
     numbers=[]
     for row in report['paths']:
-        label=LABELS[row['campaign']];engine=row['engine']
-        states.append([label,engine,*[estimate(row['second_piola']['states'][key]) for key in 'ABCD']])
+        label=LABELS[row['campaign']];engine=row['engine'];engine_label='MatterWeave' if engine=='native' else 'LAMMPS'
+        states.append([label,engine_label,*[estimate(row['second_piola']['states'][key]) for key in 'ABCD']])
         for path in ('original','reverse'):
-            fractions.append([label,engine,path,estimate(row['cauchy']['volume_fractions'][path]),
+            fractions.append([label,engine_label,path,estimate(row['cauchy']['volume_fractions'][path]),
                 estimate(row['second_piola']['volume_fractions'][path]),estimate(row['fraction_shift'][path])])
         if engine=='native':
             prefix='Stress'+{'baseline':'Base','large':'Large','mishin':'Mishin'}[row['campaign']]
             values={path.capitalize():row['second_piola']['volume_fractions'][path] for path in ('original','reverse')}
             values.update(Interaction=row['second_piola']['contrasts']['mixed_difference'],
-                Heating=row['second_piola']['contrasts']['temperature_at_cold_volume'])
+                Heating=row['second_piola']['contrasts']['temperature_at_cold_volume'],
+                OriginalShift=row['fraction_shift']['original'],ReverseShift=row['fraction_shift']['reverse'])
             for name,value in values.items():
                 for bound in ('mean','lower','upper'):
-                    numbers.append('\\newcommand{\\'+prefix+name+bound.capitalize()+'}{'+f'{value[bound]:.6f}'+'}')
+                    numbers.append('\\newcommand{\\'+prefix+name+bound.capitalize()+'}{'+f'{value[bound]:.4f}'+'}')
     table('copper-response-fractions.tex','lllrrr',fractions)
     table('copper-response-piola-states.tex','llrrrr',states)
     (PAPER/'generated/copper-response-numbers.tex').write_text('\n'.join(numbers)+'\n',encoding='ascii')
@@ -66,10 +67,25 @@ def stress(report):
 
 def main():
     report=json.loads((DATA/'stress-conventions.json').read_text());stress(report)
-    outputs=[PAPER/'copper-response-conventions.pdf',PAPER/'copper-response-conventions.png',
-        *(PAPER/'generated').glob('copper-response-*.tex')]
+    inputs={'stress-conventions.json':digest(DATA/'stress-conventions.json')};helpers={}
+    if (DATA/'analysis.json').exists():
+        verification=json.loads((DATA/'verification.json').read_text())
+        if not verification['passed'] or not verification['exact_reanalysis'] or verification['matched_pairs']!=120:
+            raise ValueError('complete targeted response verification required')
+        from paper.copper_response_outputs import generate
+        generate(json.loads((DATA/'analysis.json').read_text()),verification,PAPER,table,estimate)
+        inputs.update({name:digest(DATA/name) for name in ('analysis.json','verification.json','oracle.json')})
+        helpers['paper/copper_response_outputs.py']=digest(PAPER/'copper_response_outputs.py')
+    # The earlier static study owns copper-response-figure.{pdf,png}.
+    # Record only products written by this generator.
+    outputs=[PAPER/('copper-response-conventions.'+suffix) for suffix in ('pdf','png')]
+    outputs += [PAPER/'generated'/('copper-response-'+name+'.tex') for name in ('fractions','piola-states','numbers')]
+    if (DATA/'analysis.json').exists():
+        outputs += [PAPER/('copper-response-'+name+'.'+suffix) for name in ('sampling','fluctuation') for suffix in ('pdf','png')]
+        outputs += [PAPER/'generated'/('copper-response-'+name+'.tex') for name in (
+            'profiles','controls','engine-gaps','windows','thermal','fluctuation','method-checks','endpoint','increments','sampling-numbers')]
     write_json(PAPER/'copper-response-evidence.json',dict(generator_sha256=digest(__file__),
-        input_sha256={'stress-conventions.json':digest(DATA/'stress-conventions.json')},
+        input_sha256=inputs,helper_sha256=helpers,
         output_sha256={str(f.relative_to(PAPER)):digest(f) for f in sorted(outputs)},
         convention=report['convention'],versions=dict(numpy=np.__version__,matplotlib=matplotlib.__version__)))
 
