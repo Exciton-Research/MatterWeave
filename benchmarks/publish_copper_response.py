@@ -75,7 +75,8 @@ def verify(dest):
     for name,expected in {**env['dependencies'],**env['runtime_sha256']}.items():
         if digest(ROOT/name)!=expected:raise ValueError('frozen producer changed: '+name)
     matrices=json.loads((ROOT/'benchmarks/results/copper-path-validation/validation.json').read_text())
-    if not matrices['passed'] or matrices['runtime_sha256']!=env['runtime_sha256']:
+    validated_runtime={'matterweave/'+name:value for name,value in matrices['runtime_sha256'].items()}
+    if not matrices['passed'] or validated_runtime!=env['runtime_sha256']:
         raise ValueError('production runtime differs from the four previously verified full test matrices')
     original_commit='6c36ee0'
     # Supplement the collector stamp with the full already committed helper chain.

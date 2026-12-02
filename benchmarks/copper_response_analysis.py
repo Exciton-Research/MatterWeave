@@ -39,11 +39,11 @@ def configurational_modulus(curvatures, virials, volume, kbt, conversion=160.217
 def analyze(data, write=True):
     environment=json.loads((data/'environment.json').read_text());p=environment['settings']
     if p!=json.loads(experiment.PROTOCOL.read_text()):raise ValueError('protocol differs')
-    for name,expected in p['previous_archives'].items():
-        if digest(experiment.ROOT/name)!=expected:raise ValueError('previous scientific analysis changed: '+name)
     plan=experiment.cases(p);collection=json.loads((data/'collection.json').read_text())
     if collection['planned']!=len(plan) or collection['failed'] or any(c['status']!='completed' for c in collection['cases']) or sorted(c['name'] for c in collection['cases'])!=sorted(c['name'] for c in plan):
         raise ValueError('incomplete cohort')
+    for name,expected in p['previous_archives'].items():
+        if digest(experiment.ROOT/name)!=expected:raise ValueError('previous scientific analysis changed: '+name)
     details={};summary=[];receipts={}
     for case in plan:
         folder=data/'raw'/case['name'];receipt=verify_case(folder)

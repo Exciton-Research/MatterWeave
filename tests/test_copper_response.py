@@ -12,7 +12,7 @@ except ImportError:
 if np is not None:
     from benchmarks.copper_response import PROTOCOL, cases, shear_curvature, prior
     from benchmarks.copper_stress_conventions import shear_responses, fraction_shift
-    from benchmarks.copper_elasticity import state_for
+    from matterweave import Cell,EAM,State
     from benchmarks.copper_response_analysis import configurational_modulus,analyze,source_oracle
 
 
@@ -100,15 +100,18 @@ class CopperResponse(TestCase):
             self.assertAlmostEqual(result['mean'],0.)
             self.assertLess(result['standard_error'],1e-8)
 
-    def test_energy_curvature_has_independent_force_derivative(self):
-        p=json.loads(PROTOCOL.read_text());spec=p['models']['u3']
-        model=prior.load_model(prior.ROOT.parent/'potentials'/spec['file'],spec)
-        state=state_for(3,3.64);positions=np.asarray(state.positions)
-        positions=positions+np.random.default_rng(18).normal(0,.02,positions.shape)
+    def test_energy_curvature_matches_analytic_many_body_potential(self):
+        # F(rho)=rho^2, rho(r)=(3-r)^2, pair term=0. For two atoms,
+        # U=2*(3-r)^4. Interior quadratic tables interpolate these exactly.
+        radial=np.arange(31)*.1
+        model=EAM(('X',),(tuple((np.arange(101)*.1)**2),),(tuple((3-radial)**2),),
+                  ((0.,)*31,),.1,.1,3.,array_backend='numpy')
+        state=State((0,1),(1.,1.),((0.,0.,0.),(1.3,.7,.2)),((0.,0.,0.),)*2,Cell((8.,)*3))
+        positions=np.asarray(state.positions);delta=positions[0]-positions[1];r=np.linalg.norm(delta)
+        first=delta[0]*delta[1]/r;second=delta[1]**2/r-(delta[0]*delta[1])**2/r**3
+        exact=24*(3-r)**2*first**2-8*(3-r)**3*second
         value=shear_curvature(model,state.types,1e-4)(positions,state.cell)
-        self.assertAlmostEqual(value['derivative'],-value['virial_xy'],delta=1e-5)
-        # Smaller increments amplify cancellation in the extensive energy.
-        # Compare the declared production increment with a larger increment.
-        other=shear_curvature(model,state.types,3e-4)(positions,state.cell)
-        self.assertAlmostEqual(value['curvature'],other['curvature'],delta=.002)
+        self.assertAlmostEqual(value['energy'],2*(3-r)**4,places=11)
+        self.assertAlmostEqual(value['derivative'],-value['virial_xy'],delta=1e-6)
+        self.assertAlmostEqual(value['curvature'],exact,delta=1e-5)
         with self.assertRaises(ValueError):shear_curvature(model,state.types,0.)
