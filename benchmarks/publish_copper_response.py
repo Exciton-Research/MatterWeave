@@ -37,7 +37,7 @@ def publish(source,dest):
     if (source/'supplementary-execution.json').exists():
         shutil.copyfile(source/'supplementary-execution.json',dest/'supplementary-execution.json')
         artifacts['supplementary-execution.json']=digest(source/'supplementary-execution.json')
-    for subtree in ('raw','case-analysis','oracle'):
+    for subtree in ('raw','case-analysis','oracle','execution-history'):
         for path in sorted((source/subtree).rglob('*')):
             if not path.is_file():continue
             relative=path.relative_to(source);target=dest/relative;target.parent.mkdir(parents=True,exist_ok=True)
@@ -51,7 +51,8 @@ def publish(source,dest):
     write_json(dest/'protocol.json',json.loads(PROTOCOL.read_text()));artifacts['protocol.json']=digest(dest/'protocol.json')
     write_json(dest/'evidence.json',dict(artifacts=artifacts,storage=storage,publisher_sha256=digest(__file__),
         origin='All 120 declared matched run pairs and all 72 static source-curvature configurations. Original text bytes verified after lossless decompression.',
-        original_failures='Local sandbox worker-socket failure occurred before any run. Retry used the unchanged frozen collector and settings. No scientific case was omitted.'))
+        original_failures=('Retained execution history includes the initial sandbox worker-socket failure and one primary directory-ownership collision with the supplementary pool. All complete receipts were verified before explicit resume of the unchanged collector. No scientific case was omitted or rerun.'
+            if (source/'execution-history/recovery.json').exists() else 'No execution-recovery history supplied. All declared scientific cases are present.')))
     return verify(dest)
 
 
@@ -82,6 +83,20 @@ def verify(dest):
         if len(supplemental['results'])!=8 or any(r['status']!='completed' or
                 r['receipt_sha256']!=digest(dest/'raw'/r['name']/'complete.json') for r in supplemental['results']):
             raise ValueError('supplementary case receipts differ')
+    recovery=None
+    if (dest/'execution-history/recovery.json').exists():
+        recovery=json.loads((dest/'execution-history/recovery.json').read_text())
+        original=json.loads((dest/'execution-history/first-collection.json').read_text())
+        failures=[row for row in original['cases'] if row['status']!='completed']
+        if original['planned']!=120 or original['failed']!=1 or len(failures)!=1 or '[Errno 17] File exists:' not in failures[0]['error'] or failures[0]['name']!=recovery['failed_case']:
+            raise ValueError('scheduling recovery does not match original failure')
+        if not (dest/'supplementary-execution.json').exists() or recovery['failed_case'] not in [row['name'] for row in supplemental['results']]:
+            raise ValueError('recovered case is not a completed supplementary case')
+        if recovery['complete_case_receipts_verified']!=120 or recovery['complete_receipt_sha256']!=saved['receipt_sha256'] or any(
+                recovery[key]!=0 for key in ('scientific_cases_omitted','new_seeds','simulation_reruns')):
+            raise ValueError('recovery changed the scientific cohort or receipts')
+        if not recovery.get('resume_completed') or not recovery.get('complete_receipts_unchanged') or recovery['resumed_collection_sha256']!=digest(dest/'collection.json'):
+            raise ValueError('recovered collection differs from the retained explicit resume')
     for name,expected in {**env['dependencies'],**env['runtime_sha256']}.items():
         if digest(ROOT/name)!=expected:raise ValueError('frozen producer changed: '+name)
     matrices=json.loads((ROOT/'benchmarks/results/copper-path-validation/validation.json').read_text())
@@ -114,6 +129,8 @@ def verify(dest):
         maximum_source_curvature_difference_GPa=max(abs(r['difference_GPa']) for r in oracle['results']),increment_sensitivity=increments,
         frozen_producer_commit=original_commit,supplementary_helpers_sha256=helpers,runtime_sha256=env['runtime_sha256'],
         previous_full_runtime_validation_sha256=digest(ROOT/'benchmarks/results/copper-path-validation/validation.json'),
+        scheduling_recovery=None if recovery is None else dict(original_failed_attempts=1,failed_case=recovery['failed_case'],
+            complete_case_receipts_verified=120,simulation_reruns=0,history_sha256=digest(dest/'execution-history/recovery.json')),
         evidence_sha256=digest(dest/'evidence.json'),analysis_sha256=digest(dest/'analysis.json'),verifier_sha256=digest(__file__),
         note='Earlier complete matrices are reused only for the identical 310 runtime modules. New benchmark/analysis tests have separate receipts. Finite-sampling and finite-strain discrepancies remain results, not publication filters.')
     write_json(dest/'verification.json',result);return result
