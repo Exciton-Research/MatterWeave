@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "engine_commit": "cbaa5dcca444440bc1c13158be0de18140da989d",
+  "gui_commit": "c733336a7925d0e7aa66f2eed84c9b861c86fc54",
+  "previous_closure_sha256": "c7a8e312734728b5d6353acb9a762a234b42839dc4cdcd0f6d8257de9b31caa0",
+  "previous_closure_baseline_commit": "3dd7dad2ae97b11e93e84ec03afdb28d47d3ecd4",
+  "unchanged_git_trees": {
+    "matterweave": "4bd68692fd6f632e87ab111be74969552ee8ff1f",
+    "benchmarks/results/copper-confirmation": "f06345dac2675264c68d5b5d8c2b11f8a04b1730",
+    "benchmarks/results/copper-path": "1d7421941a93449e3ae495f93836176bbd5c8ad7",
+    "benchmarks/results/copper-path-validation": "f1b46aef63947c866c2855d638b1f5e0e7e05c17"
+  },
+  "new_or_changed_engine_blob_files_verified": 1893,
+  "gui_blob_files_verified": 72,
+  "runtime_modules": 310,
+  "force_and_integration_files_unchanged": true,
+  "new_response_verification_sha256": "0c321df05651c646186c96eaf8c7d814d05f9ccab183efc9b50cfafc38aee00d",
+  "papers": {
+    "manuscript": {
+      "pdf_sha256": "3e82a1295734d31c86b66b56ef037da53fa18c9afc8796d11dea3e986cff0a2c",
+      "source_sha256": "203e074cbf1994a18f894172455f3ab155c51898d901efb61081fc3f95a6df5d",
+      "pages": 14,
+      "verification_sha256": "4b53015e8d2b375caa9cafbf3710e3ab8d141f15f52858813a7dd6d5dda8eda6"
+    },
+    "software-validation": {
+      "pdf_sha256": "ad3ffcf889294faa811a23322ff52533da93b3c127c9f1bc63712992e5fd1bd5",
+      "source_sha256": "34aea797ce564cc1fe3b650a06f15ea2b01a6178824eddbe1dd9df9f4202aff7",
+      "pages": 16,
+      "verification_sha256": "e47a41fd343ee6582dfb11edb095024129622b39d6c0ed6409bfdc5238c38527"
+    },
+    "copper-elasticity": {
+      "pdf_sha256": "37cdcc1df7d55a416044d1c0c1c524a0c7feb4f332afb5b9398c2c9659c53a43",
+      "source_sha256": "5ecfd45ced4b7829d2e31f199f9080862462cea2bda3a2fa5d2fbb691629a792",
+      "pages": 18,
+      "verification_sha256": "453a1453b3021010f21a637e269b10baa7195fa26b12862b1b4bb99b70ef051b"
+    },
+    "copper-confirmation-si": {
+      "pdf_sha256": "34e0408cc00951db2f90f97fadad7c1a037bf7c9cea63fd8c4ba68c39f36c966",
+      "source_sha256": "cdfc2ee6ae06c00ae9d927ad56683a4f23550ae3729f46f30bed19937189e643",
+      "pages": 26,
+      "verification_sha256": "a70d115f9e458221b82217fe3fb518a7d516eeb8be41afb8fa98dc8f67902ce1"
+    }
+  },
+  "package_sha256": "d8b277ebc5c0bc6be48893ece5390b40132d71c3074a09675500d70b1914e709",
+  "gui_scientific_view_sha256": "d73977937b3fac98de9fb87183163bc2b06a0e01300c3b02d9295a8d4a88d4db",
+  "gui_package_sha256": "549220a3a7ce36f0b4e7e88579b88b4e71f3c4f687835af047e4ca77a6268a44",
+  "production": {
+    "new_case_pairs": 120,
+    "total_case_pairs": 1060,
+    "new_ns_per_engine": 19.2,
+    "total_ns_per_engine": 78.656,
+    "new_scalar_rows_per_engine": 384120,
+    "total_scalar_rows_per_engine": 1574180,
+    "new_replayed_prefix_ns_per_engine": 6.912,
+    "total_replayed_prefix_ns_per_engine": 11.008,
+    "new_independent_parents": 0,
+    "parents_reused": 24
+  },
+  "exact_prefix_pairs": 80,
+  "static_source_configurations": 72,
+  "posthoc_static_energy_evaluations": 84,
+  "curvature_diagnostic_verification_sha256": "53d4535bc1375dbfdb75b996d3689d245c08371703ea22a1693fe359225cf0eb",
+  "parent_tracked_tree_unchanged": true,
+  "workflow_directories_created": false,
+  "scope": "Post-commit byte checks chain the unchanged earlier archives/runtime to their existing full closure. New and changed engine blobs and every GUI blob are checked against Git. This sidecar excludes itself; local integrity does not establish equilibration, calibrated uncertainty or material-wide accuracy."
+}
