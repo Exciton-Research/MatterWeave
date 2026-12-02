@@ -18,6 +18,22 @@ if np is not None:
 
 @skipUnless(np is not None,'requires arrays extra')
 class CopperResponse(TestCase):
+    def test_replay_requires_matching_strain_and_bath_stream(self):
+        from benchmarks.copper_response_analysis import historical_prefix
+        p=json.loads(PROTOCOL.read_text());plan=cases(p);old=prior.cases(json.loads(prior.PROTOCOL.read_text()))
+        strain=next(c for c in plan if c['model']=='mishin' and c['phase']=='strain' and c['variant']=='long')
+        previous=historical_prefix(strain,old)
+        self.assertEqual(previous['bath_seed'],strain['bath_seed'])
+        with self.assertRaisesRegex(ValueError,'bath stream'):
+            historical_prefix(dict(strain,bath_seed=strain['bath_seed']+1),old)
+        unstrained=next(c for c in plan if c['model']=='mishin' and c['phase']=='fluctuation')
+        prestress=next(c for c in old if c['model']=='mishin' and c['ensemble']=='NVT' and c['amount']==0 and
+            c['target']==c['reference_temperature']==600 and c['replica']==unstrained['replica'])
+        self.assertEqual(prestress['root_name'],unstrained['root_name'])
+        self.assertNotEqual(prestress['bath_seed'],unstrained['bath_seed'])
+        self.assertIsNone(historical_prefix(unstrained,old))
+        self.assertEqual(sum(historical_prefix(c,old) is not None for c in plan),80)
+
     def test_optional_scheduling_does_not_extend_the_frozen_plan(self):
         from benchmarks.copper_response_supplement import selection
         p=json.loads(PROTOCOL.read_text());original=cases(p);selected=selection(p)

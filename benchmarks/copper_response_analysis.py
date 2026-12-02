@@ -160,6 +160,9 @@ def analyze(data, write=True):
         if write:
             dest=data/relative;dest.parent.mkdir(exist_ok=True);dest.write_bytes(gzip.compress(payload,mtime=0))
     report=dict(schema='matterweave-copper-response-v1',conditions=responses,cases=case_index,receipt_sha256=receipts,prefixes=prefixes,
+        prefix_accounting=dict(replayed_strain_pairs=len(prefixes),
+            duration_ns_per_engine=sum(row['engines']['native']['duration_ps'] for row in prefixes.values())/1000,
+            note='Only matching strain profiles and bath seeds are replays. The eight Mishin unstrained controls share old parent states but use the strain bath seed, which differs from the earlier prestress seed. No new independent parents.'),
         universal3_endpoint=endpoint_report,
         maximum_initial_state_difference=max(abs(x) for d in details.values() for x in d['initial_state_difference'].values()),
         environment_sha256=digest(data/'environment.json'),program_sha256=digest(__file__),
@@ -170,27 +173,36 @@ def analyze(data, write=True):
     return report
 
 
+def historical_prefix(c, old):
+    """A common parent does not imply a replay of a different bath stream."""
+    if c['phase']!='strain':return None
+    if c['model']=='u3':
+        candidates=[v for v in old if v['campaign']=='convergence' and v.get('variant')==('long2' if c['variant']=='long' else 'fine1') and
+            v['ensemble']=='NVT' and v['particles']==108 and v['target']==c['target'] and v['replica']==c['replica'] and
+            v['mode']==c['mode'] and v['amount']==c['amount'] and v['bath_seed']==c['bath_seed']]
+    elif c['model']=='mishin' and c['variant']=='long':
+        candidates=[v for v in old if v['campaign']=='mishin' and v['ensemble']=='NVT' and
+            v['target']==v['reference_temperature']==600 and v['replica']==c['replica'] and
+            v['mode']==c['mode'] and v['amount']==c['amount'] and v['bath_seed']==c['bath_seed']]
+    else:return None
+    if len(candidates)!=1:raise ValueError('ambiguous historical prefix or different bath stream')
+    return candidates[0]
+
+
 def verify_prefixes(data, plan):
     old=experiment.prior.cases(json.loads(experiment.prior.PROTOCOL.read_text()))
     prefixes={};archive=experiment.ROOT/'benchmarks/results/copper-path'
     for c in plan:
-        if c['model']=='u3' and c['phase']=='strain':
-            candidates=[v for v in old if v['campaign']=='convergence' and v.get('variant')==('long2' if c['variant']=='long' else 'fine1') and
-                v['ensemble']=='NVT' and v['particles']==108 and v['target']==c['target'] and v['replica']==c['replica'] and
-                v['mode']==c['mode'] and v['amount']==c['amount']]
-        elif c['model']=='mishin' and c['variant']=='long':
-            candidates=[v for v in old if v['campaign']=='mishin' and v['ensemble']=='NVT' and
-                v['target']==v['reference_temperature']==600 and v['replica']==c['replica'] and v['amount']==c['amount']]
-        else:continue
-        if len(candidates)!=1:raise ValueError('ambiguous historical prefix')
-        previous=archive/'raw'/candidates[0]['name'];verify_case(previous)
-        entry=dict(previous_case=candidates[0]['name'],previous_receipt_sha256=digest(previous/'complete.json'),engines={})
+        original=historical_prefix(c,old)
+        if original is None:continue
+        previous=archive/'raw'/original['name'];verify_case(previous)
+        entry=dict(previous_case=original['name'],previous_receipt_sha256=digest(previous/'complete.json'),engines={})
         for engine,relative in (('native','energies.csv.gz'),('lammps','lammps/energies.csv.gz')):
             a=measurements(previous/relative);b=measurements(data/'raw'/c['name']/relative)[:len(a)]
             if a!=b:raise ValueError('historical prefix differs: '+c['name']+' / '+engine)
             entry['engines'][engine]=dict(exact=True,observations=len(a),duration_ps=a[-1]['step']*experiment.settings(c,json.loads(experiment.PROTOCOL.read_text()))['dt_ps'])
         prefixes[c['name']]=entry
-    if len(prefixes)!=88:raise ValueError('expected all 88 replayed matched prefixes')
+    if len(prefixes)!=80:raise ValueError('expected all 80 replayed matched strain prefixes')
     return prefixes
 
 

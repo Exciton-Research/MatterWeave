@@ -12,37 +12,37 @@
   },
   "executions": {
     "py314": {
-      "tests": 9,
+      "tests": 10,
       "skips": 0,
       "passed": true,
       "log": "py314.log",
-      "sha256": "d518115f608ac5951041d3a2456860929bd7bbb8b3fd061015dce4d54826d571"
+      "sha256": "64e2166268448c380499d9b9f1019140013452d12a6d4aa68359712eaf1e77cd"
     },
     "py310": {
-      "tests": 9,
+      "tests": 10,
       "skips": 0,
       "passed": true,
       "log": "py310.log",
-      "sha256": "5262292b302816959995640323de7d119f89ff4b20226e165207c41c8622359c"
+      "sha256": "b344dad52fdd811ded09df4639531a705b2742d4d4bf7dd493fcdbb8af7424f6"
     },
     "stdlib": {
-      "tests": 9,
-      "skips": 9,
+      "tests": 10,
+      "skips": 10,
       "passed": true,
       "log": "stdlib.log",
-      "sha256": "246ca600dfb1162e7189ef9d9af9e5944874c97807786cc71a47e1d8de339b11"
+      "sha256": "2b8fa3780611846d814bd381a3cfd1eb9fb16b6cb9413a4ce82e2f42513238b8"
     }
   },
   "program_sha256": {
     "benchmarks/copper_response.py": "e1a8d3ee85ce19f1a00e58fd38238218a95e08dbd6fa0701dc2456c019071625",
-    "benchmarks/copper_response_analysis.py": "d9c8c762cacb1c45c934d37612070edaf01426bfec2009c25ab46a4ed87706d5",
+    "benchmarks/copper_response_analysis.py": "12089aa7f52f2fc122cc50092eeb5fbd96a311a220c2ce86cb53417e3fd28840",
     "benchmarks/copper_response_supplement.py": "9103b8e0080a47aaaedbac9b0ee45d2c1ff130724a1943a9a37bc5bbe5f29f54",
     "benchmarks/copper_stress_conventions.py": "509bdd0231d98836b0209896750e187a69215e59dd41ec91ed980c1484e7e601",
-    "benchmarks/publish_copper_response.py": "31b488ef42cbccef49d3379d0a4af720a0b5f7216bc6d52a071396abc807c7a3",
-    "tests/test_copper_response.py": "95026070d64c1736564ea9e0aa0b54f22318e0e70a3d48b9204f3d1563507ddc"
+    "benchmarks/publish_copper_response.py": "98560c9de4c9c64a6b6ba3b15f0892c85659fb804d2b74f73a10307574139a13",
+    "tests/test_copper_response.py": "6adb40eb6c169273096e64dd91f5e29da7815c8ff038678d3806a41a365f7c2c"
   },
   "runtime_modules": 310,
   "previous_full_runtime_validation_sha256": "f417d77254cb5fa310447873ab9a501aaa4e7b0c54cbf14c5a3924932a901c78",
   "full_runtime_matrices_reused_on_identical_bytes": true,
-  "scope": "Nine new scientific-helper tests, separately executed; the standard-library execution explicitly skips all nine NumPy-dependent cases. No new combined full-suite count is claimed."
+  "scope": "Ten scientific-helper tests, separately executed; the standard-library execution explicitly skips all ten NumPy-dependent cases. No new combined full-suite count is claimed."
 }
