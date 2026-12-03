@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "verifier_sha256": "e22fd0014064af5e22c57eb6f84dafd191e92a1dd2cfc432b20831eaa29846df",
+  "verifier_sha256": "65a8873b4e9b1b7e498a6a6d273d6b692e2f662ab0252d038b84c5119d8f9f3f",
   "followup_evidence_sha256": "4e9b8fb8e9bfefddc510234e9100fab54dc49b91749ec395c54a1929b8cd62e9",
   "artifact_integrity": {
     "passed": true,
@@ -13,6 +13,22 @@
   },
   "author_metadata": "pending",
   "scope": "Document and evidence integrity; no claim of calibrated uncertainty or absolute physical accuracy.",
+  "copper_diagnostic_studies": {
+    "mechanism": {
+      "passed": true,
+      "verification_sha256": "406e4d469a101d645da48ff60966fe94820e4af7a0ca770fa9ef727c2dffdfdf",
+      "evidence_sha256": "9c7baec104a2ed298f8a91f977b84821dddca7e62fda458dcbfbdb57da05cd91",
+      "generated_outputs_verified": 5,
+      "deterministic": true,
+      "scope": "Exploratory split of original [64,160) ps data, with AB/CD covariance. D and R are invariant under the stated single-element EAM gauges, not unique electronic or phonon mechanisms."
+    }
+  },
+  "copper_review_claims": {
+    "passed": true,
+    "claims": 16,
+    "evidence_sha256": "98cd275b6da82294aee1c6bfd87e30dfef70a52ebe25dbf0d71f00627bd37c7c",
+    "preceding_paper_manifest_sha256": "701712a292f16d1318556bf158e1f1182833d87432c16acd86b43d6b8d839751"
+  },
   "copper_temperature": {
     "verification": {
       "passed": true,
@@ -984,8 +1000,8 @@
     ]
   },
   "documentation": {
-    "documents": 341,
-    "local_links": 3121,
+    "documents": 342,
+    "local_links": 3123,
     "examples": [
       {
         "name": "harmonic-bond",
@@ -1017,29 +1033,17 @@
       }
     ]
   },
-  "gui_tests": {
-    "tests": 36,
-    "skips": 7,
-    "passed": true,
-    "log_sha256": "14c4a83344d100c25fbf10fa65229448ddb71c263d06f4e2448e6e8c1709c1a7"
-  },
-  "desktop_tests": {
-    "tests": 36,
-    "skips": 0,
-    "passed": true,
-    "log_sha256": "c661f1389138e6ecc54c2a49a5d0879301980382b048d6e12e9e4831f7ebd701"
-  },
-  "response_scientific_tools": {
-    "tests": 10,
-    "skips": 0,
-    "passed": true,
-    "log_sha256": "64e2166268448c380499d9b9f1019140013452d12a6d4aa68359712eaf1e77cd"
-  },
   "ensemble_scientific_tools": {
     "tests": 18,
     "skips": 0,
     "passed": true,
     "log_sha256": "4e0b2bc40fb28af53191289451456bdefa1f7f996b74327d3579ee32a9b44182"
+  },
+  "sampling_scientific_tools": {
+    "tests": 8,
+    "skips": 0,
+    "passed": true,
+    "log_sha256": "0f378758c7a77039b3b4cd34810ce4612d28ef15009b2b8e68081a1172ad3daa"
   },
   "historical_copper_manuscript": {
     "source_sha256": "842c32fea6701fdd8b1a50100fc117e898933cd06e5d5bab9775b0be88bca241",
@@ -1050,7 +1054,7 @@
     "pages": 17,
     "words": 6020,
     "embedded_fonts": 28,
-    "pdf_sha256": "c2cff99e317acda3d287ee50df1cc8c3e6c7688b0cbf8c4a11f79b07489e819d",
+    "pdf_sha256": "c0265f49a301e17d02ddf681bc44d4d59b1afa842a71eb0bd2010debaa9fe48c",
     "undefined_references": false,
     "bibtex_warnings": false,
     "overfull_boxes": false
@@ -1217,10 +1221,16 @@
       "words": 128,
       "embedded_fonts": 1,
       "pdf_sha256": "066b2a43204b488c9ae7ca684e26e34d4c8d1e96f2d7f76cfdbcc6c762900b0b"
+    },
+    "copper-mechanism-components": {
+      "pages": 1,
+      "words": 78,
+      "embedded_fonts": 2,
+      "pdf_sha256": "caa919f0ece6047efe95adb7bb43bd05a18192463f8a61159ca20d073abce5ca"
     }
   },
   "source_sha256": "82f5841c66a5241ef2afc3cc092c1bf97d5dd6427caadab9187dfddca0b9c76f",
-  "bibliography_sha256": "e6dd17e8f408545561627c6e39ffe9d21658c407773f4ffc59128f0fc790019b",
+  "bibliography_sha256": "1a526a0cf4553a611aab3815c8f5c81d81f0f744de07475d83879c5c58be77f4",
   "historical_validation": {
     "file": "historical-software-validation-verification.json",
     "sha256": "b1d45fc452b72bc0550dea9b61f1cb260da9f76efc50fbb1f71554cf42039aea",
