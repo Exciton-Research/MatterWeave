@@ -10,12 +10,16 @@ import statistics
 from tempfile import TemporaryDirectory
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np=None
+if np is not None:
+    from benchmarks.verify_copper_precision import (FIELDS,check_decision,population_variance,
+        scalar_interval,source_rows,verify_coordinates,verify_estimators,verify_main_statistics,verify_statistics)
 
-from benchmarks.verify_copper_precision import (FIELDS,check_decision,population_variance,
-    scalar_interval,source_rows,verify_coordinates,verify_estimators,verify_main_statistics,verify_statistics)
 
-
+@unittest.skipUnless(np is not None,'requires arrays extra')
 class Verification(unittest.TestCase):
     def test_companion_responses_paired_components_and_all_diagnostics(self):
         from benchmarks import copper_native_precision as study

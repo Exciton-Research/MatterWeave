@@ -5,15 +5,19 @@ import json
 import math
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np=None
+if np is not None:
+    from benchmarks import copper_precision as cohort
+    from benchmarks.copper_density_symmetry import DensityQuadratic, density_shear_gradient
+    from benchmarks.copper_ensemble_curvature import FrozenShear
+    from benchmarks.copper_mechanism import split_regular
+    from benchmarks.copper_density_response import guarded_ratio, summarize
 
-from benchmarks import copper_precision as cohort
-from benchmarks.copper_density_symmetry import DensityQuadratic, density_shear_gradient
-from benchmarks.copper_ensemble_curvature import FrozenShear
-from benchmarks.copper_mechanism import split_regular
-from benchmarks.copper_density_response import guarded_ratio, summarize
 
-
+@unittest.skipUnless(np is not None,'requires arrays extra')
 class DensitySymmetry(unittest.TestCase):
     def test_thermal_summary_retains_reference_blocks_and_ratio_covariance(self):
         p=json.loads(cohort.PROTOCOL.read_text()); records=[]

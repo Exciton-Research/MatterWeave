@@ -4,12 +4,16 @@
 import json
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np=None
+if np is not None:
+    from benchmarks import copper_precision as study
+    from benchmarks.copper_precision_statistics import decision, interval, paths
 
-from benchmarks import copper_precision as study
-from benchmarks.copper_precision_statistics import decision, interval, paths
 
-
+@unittest.skipUnless(np is not None,'requires arrays extra')
 class PrecisionTests(unittest.TestCase):
     def setUp(self):
         self.p=json.loads(study.PROTOCOL.read_text())

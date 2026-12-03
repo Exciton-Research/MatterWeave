@@ -3,12 +3,16 @@
 
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np=None
+if np is not None:
+    from benchmarks.copper_precision_stress import fractions,fraction_shift,joint_covariance,stress_group
+    from benchmarks.copper_precision_statistics import T15
 
-from benchmarks.copper_precision_stress import fractions,fraction_shift,joint_covariance,stress_group
-from benchmarks.copper_precision_statistics import T15
 
-
+@unittest.skipUnless(np is not None,'requires arrays extra')
 class Stress(unittest.TestCase):
     def test_exact_shared_parent_fraction_is_not_assigned_independent_noise(self):
         x=np.linspace(-.4,.4,16)

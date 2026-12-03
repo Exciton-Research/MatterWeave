@@ -63,6 +63,13 @@ Rendering needs the separate GUI source or installed package, Pillow and
 imageio-ffmpeg; plotting needs Matplotlib. These remain optional research
 tools, outside the core engine's mandatory dependencies.
 
+The precision research controls require NumPy. With the arrays extra present,
+all 21 controls run; without it, their classes are explicitly skipped so
+standard-library-only test discovery still works. No physics assertion is
+weakened in the NumPy runs. The density controls additionally use the two
+identified original copper tables from `../potentials`, as specified by the
+registered source-checkout design.
+
 After compiling the rendered manuscripts with Tectonic and retaining their
 logs, `paper.verify_copper_precision_documents` checks bibliography/reference
 resolution, overfull text, embedded fonts, generated results, raw evidence,
