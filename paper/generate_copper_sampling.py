@@ -16,6 +16,7 @@ from benchmarks.research_followup import digest, write_json
 
 matplotlib.rcParams['font.family'] = 'DejaVu Sans'
 DATA = ROOT/'benchmarks/results/copper-sampling'
+PRODUCTION_VALIDATION = ROOT/'benchmarks/results/copper-sampling-validation/production.json'
 
 
 def number(value):
@@ -51,6 +52,11 @@ def generate():
     if (not verification['passed'] or not verification['complete_reanalysis'] or
             verification['analysis_sha256'] != digest(DATA/'analysis.json') or report['configurations_checked'] != 5832):
         raise ValueError('complete registered archive and reanalysis required')
+    production_path = PRODUCTION_VALIDATION
+    production = json.loads(production_path.read_text())
+    if (not production['passed'] or production['archive_verification_sha256'] != digest(DATA/'verification.json')
+            or production['verifier_sha256'] != digest(ROOT/'benchmarks/verify_copper_sampling.py')):
+        raise ValueError('registered gate provenance and terminal checkpoints must be verified')
     outputs = []; macros = []; fig, axes = plt.subplots(2, 2, figsize=(7.0, 6.8))
     primary = [['Condition', 'Energy response (GPa)', 'Virial response (GPa)', 'Analytic response (GPa)']]
     strain_table = [['Condition', 'Cauchy (GPa)', 'Second Piola (GPa)']]
@@ -107,6 +113,7 @@ def generate():
     path = PAPER/'generated/copper-sampling-numbers.tex'; path.write_text('\n'.join(macros)+'\n', encoding='ascii'); outputs.append(path)
     evidence = dict(input_sha256={name: digest(DATA/name) for name in ('analysis.json', 'evidence.json', 'verification.json')},
         generator_sha256=digest(__file__), output_sha256={str(p.relative_to(PAPER)): digest(p) for p in outputs},
+        production_validation_sha256=digest(production_path),
         rendering=dict(numpy=np.__version__, matplotlib=matplotlib.__version__, font_family='DejaVu Sans'), scope=report['scope'])
     write_json(PAPER/'copper-sampling-evidence.json', evidence); return evidence
 
