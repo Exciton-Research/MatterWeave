@@ -2,6 +2,19 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
+- A fresh common-window copper confirmation adds 32 independent 864-atom
+  parents, 224 matched native/source pairs and four recorded-coordinate movies.
+  All states use [64,160) ps. Energy, conjugate-virial and analytic derivatives
+  retain cutoff contributions, every increment, shell width and numerical
+  diagnostic result. Joint covariance propagates physical component shares.
+- The materials article now centers on shear softening, temperature-volume
+  paths and stress convention, with temperature-matched primary ultrasonic
+  reference values. Earlier paper versions and observations remain preserved.
+- The separate desktop adds a Curvature view, parent-interval plots, numerical
+  decision tables, CSV export and optional PNG/PDF/SVG figures with provenance.
+  Real data exports are checked on Python 3.10 and 3.14; all 36 desktop tests
+  pass with the isolated Tk, array and media dependencies.
+
 - Explicit thermal-degree accounting supports conditional zero-momentum
   simulations while preserving the default full-3N convention. Matched
   source controls and exact restart checks cover the selected thermostats.
@@ -18,8 +31,8 @@
   Two additional movies retain all saved frames and physical-time labels.
   The complete study resolves a Mishin shear path interaction while retaining
   unresolved universal-3 shear interactions, source window shifts and reference loads.
-- Complete local source, installed-wheel and standard-library matrices retain
-  2414 current tests, runtime inventories and every module log. Original
+- Earlier complete source, installed-wheel and standard-library matrices retain
+  2414 tests, runtime inventories and every module log. Original
   import/deadline failures remain beside their passing follow-up checks.
 - Desktop paired comparisons match explicit parent identities across two
   conditions, including different timesteps with matching physical windows.

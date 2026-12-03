@@ -30,6 +30,13 @@ Both measures retain the original loads, parents and Cauchy results.
 Targeted 160-ps controls and an independent configurational shear estimate
 add sampling checks; a separate static diagnosis exposes universal-3
 cutoff sensitivity that limits interpretation of its curvature components.
+The [fresh common-window confirmation](docs/copper-ensemble.md) uses 32 new
+864-atom parents and 224 matched pairs, with every state measured over the
+same [64,160) ps window. Independent energy, virial and analytic cutoff-aware
+derivatives retain all increments and numerical diagnostic outcomes. Four
+additional movies show actual new NPT coordinates. The material article
+distinguishes temperature-matched ultrasonic reference values from numerical
+implementation checks; detailed controls remain in its supplement.
 
 ## Installation choices
 

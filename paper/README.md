@@ -19,6 +19,14 @@ author review, not a submitted or accepted publication.
   numbers recorded in `followup-evidence.json`.
 - Material-specific article: [copper elasticity PDF](copper-elasticity.pdf),
   [source](copper-elasticity.tex), and [Supporting Information](copper-confirmation-si.pdf).
+  The [fresh common-window confirmation](../docs/copper-ensemble.md) now supplies
+  the primary shear experiment: 32 independent new 864-atom parents, both copper
+  potentials, all four temperature/volume corners and 224 matched pairs over
+  a common [64,160) ps window. The article centers on the physical path and stress
+  observable, with derivative convergence and a temperature-matched primary
+  experimental reference. Routine implementation checks and earlier campaigns
+  are in the supplement. The derivative and shell figures retain every state,
+  including numerical diagnostics whose convergence is not established.
   The [study guide](../docs/copper-confirmation.md) describes the temperature--volume
   experiment, its frozen protocol, 396 matched trajectory pairs, four coordinate
   movies, and all controls. Eight independent parents per condition supply
@@ -54,6 +62,15 @@ author review, not a submitted or accepted publication.
   sensitivity in energy curvature. Component values are conditional on
   the declared increment and do not establish a converged microscopic
   allocation, even when their total agrees with strain measurements.
+- `copper-ensemble-evidence.json` records the fresh figures, tables and numerical
+  statements. `reference-data/chang-himmel-1966-c44.json` identifies the primary
+  author report and the two smoothed 300/600-K shear values, with its reported
+  uncertainty kept separate from model parent intervals. The separate
+  `benchmarks/results/copper-cancellation-control/` reexamines all four earlier
+  selected configurations: it distinguishes tiny-increment energy cancellation
+  from cutoff crossings without adding fresh parents or changing the registered
+  increment set. The immediately preceding article and supplement remain exact
+  snapshots in `history/copper-response-2026-12-02/`.
 - The [static copper study](../docs/copper-elasticity.md) supplies the separately
   archived zero-temperature reference. The earlier
   [four-parent finite-temperature study](../docs/copper-temperature.md) and
@@ -165,6 +182,10 @@ Paths below are relative to the repository root.
 | Same-state stress conversion, response figures and derived numbers | `paper/copper-response-evidence.json` |
 | Fresh draft-distribution and scientific-helper checks | `benchmarks/results/copper-response-package/` |
 | Post hoc cutoff diagnosis: four configurations, 84 source energies | `benchmarks/results/copper-curvature-diagnostic/` |
+| Fresh common-window confirmation: 32 new parents and 224 matched pairs | `benchmarks/results/copper-ensemble/` |
+| Energy, virial, cutoff-shell and component figures and numeric statements | `paper/copper-ensemble-evidence.json` |
+| Earlier-state cancellation control and primary experimental transcription | `benchmarks/results/copper-cancellation-control/`, `paper/reference-data/chang-himmel-1966-c44.json` |
+| Separate fresh-cohort scientific-tool tests: 18 cases | `benchmarks/results/copper-ensemble-validation/` |
 | Original frozen software audit | `paper/evidence.json`, `benchmarks/results/audit-fixes/` |
 | Historical harmonic and timing evidence | `paper/workflow-evidence.json`, `paper/throughput-evidence.json` |
 
@@ -208,6 +229,10 @@ momentum-controlled copper figures use `paper/generate_copper_confirmation.py`
 and the reverse-path, prestress and convergence figures use
 `paper/generate_copper_path.py`. These generators require their complete
 verified observation archives.
+The fresh copper figures and tables use `paper/generate_copper_ensemble.py`,
+with all 224 matched pairs, 5184 saved configuration sweeps and 960 source
+evaluations verified before generation. `--ensemble-tools-log` attaches the
+separate fresh scientific-tool test execution to document verification.
 Byte-identical figure regeneration requires matching NumPy/Matplotlib
 versions and font settings. Figure-evidence receipts record the producing
 package versions and generator code; the latter fixes the font family.

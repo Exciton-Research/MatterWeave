@@ -82,6 +82,18 @@ combined full-suite run.
 The three focused execution logs and helper fingerprints are retained in
 the [scientific-helper validation record](../benchmarks/results/copper-response-validation/README.md).
 
+The [fresh common-window confirmation](copper-ensemble.md) adds 18 separate
+scientific-tool tests on those two Python/NumPy environments, with explicit
+NumPy skips in the standard-library execution. They include analytic
+cutoff-boundary controls, recording invariance, paired component covariance,
+whole-interval numerical decisions and complete-cohort archival gates. The
+[fresh validation record](../benchmarks/results/copper-ensemble-validation/README.md)
+retains both executions and the unchanged-runtime comparison. Complete raw-data
+reanalysis, 960 source energy/virial evaluations and four recorded-coordinate
+movies have separate receipts. The four-state cancellation diagnosis and
+72-configuration preflight reuse earlier configurations; they add no independent
+parents. Exact tiny-difference reanalysis uses the recorded numerical environment.
+
 The [copper confirmation](copper-confirmation.md) retains 396 trajectories
 per implementation, eight independent parents per condition, fixed-volume
 warm controls and four coordinate movies. Twelve deterministic matched
