@@ -20,13 +20,13 @@ DATA = ROOT/'benchmarks/results/copper-sampling'
 PRODUCTION_VALIDATION = ROOT/'benchmarks/results/copper-sampling-validation/production.json'
 
 
-def number(value):
-    rounded = round(value, 3)
-    return f'{0. if rounded == 0 else rounded:.3f}'
+def number(value, digits=3):
+    rounded = round(value, digits)
+    return f'{0. if rounded == 0 else rounded:.{digits}f}'
 
 
-def estimate(v):
-    return number(v['mean'])+' ['+number(v['lower'])+', '+number(v['upper'])+']'
+def estimate(v, digits=3):
+    return number(v['mean'], digits)+' ['+number(v['lower'], digits)+', '+number(v['upper'], digits)+']'
 
 
 def condition(key):
@@ -107,9 +107,11 @@ def generate():
         path.write_text('\\begin{tabular}{l'+'r'*(len(rows[0])-1)+'}\n\\toprule\n'+
             '\n'.join(' & '.join(row)+r' \\' for row in rows)+'\n\\bottomrule\n\\end{tabular}\n', encoding='ascii'); outputs.append(path)
     path = PAPER/'generated/copper-sampling-diagnostics.tex'
-    lines = [r'\begin{longtable}{p{.20\linewidth}p{.34\linewidth}p{.29\linewidth}l}',
+    lines = [r'\begin{longtable}{>{\raggedright\arraybackslash}p{.20\linewidth}'
+        r'>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}l}',
         r'\caption{All registered pointwise diagnostic contrasts. Each interval retains eight reused parent clusters. '
-        r'The margin column requires the whole interval within $\pm0.2$ GPa; a zero-containing interval alone does not establish equivalence.}'
+        r'The margin column requires the whole interval within $\pm0.2$ GPa; a zero-containing interval alone does not establish equivalence. '
+        r'The small strain-amplitude contrast retains six decimal places; other rows show three, with full precision in the CSV.}'
         r'\label{tab:si-sampling-diagnostics}\\', r'\toprule',
         r'Condition & Contrast & GPa: mean [interval] & Margin \\', r'\midrule\endfirsthead',
         r'\toprule', r'Condition & Contrast & GPa: mean [interval] & Margin \\', r'\midrule\endhead']
@@ -119,10 +121,12 @@ def generate():
         for row in report['diagnostics']:
             label = row['name'].replace(' minus ', ' $-$ ').replace('prefix160', '160-ps prefix').replace('prefix320', '320-ps prefix')
             label = label.replace('source ', '').replace('curvature ', '')
-            lines.append(' & '.join((condition(row['context']), label, estimate(row['estimate']), 'yes' if row['within_margin'] else 'no'))+r' \\')
+            digits = 6 if row['name'] == 'h .0025 minus .005 strain' else 3
+            lines.append(' & '.join((condition(row['context']), label, estimate(row['estimate'], digits), 'yes' if row['within_margin'] else 'no'))+r' \\')
             v = row['estimate']; writer.writerow((condition(row['context']), row['name'], v['mean'], v['lower'], v['upper'], row['within_margin']))
     lines.extend((r'\bottomrule', r'\end{longtable}')); path.write_text('\n'.join(lines)+'\n', encoding='ascii'); outputs.extend((path, csv_path))
     families = {'new native minus original native window': 'OriginalDifference',
+        'cadence 1.0 minus 0.05 ps: energy': 'OnePsCadenceDifference',
         'NH minus Langevin': 'SamplerDifference', '1 fs minus 2 fs': 'TimestepDifference',
         'h .0025 minus .005 strain': 'AmplitudeDifference',
         'N2048 minus N864 curvature': 'SizeDifference', 'N2048 minus N864 strain': 'StrainSizeDifference'}
@@ -133,8 +137,9 @@ def generate():
         if family is None:
             continue
         prefix = macro_key(row['context'])+family
+        digits = 6 if family == 'AmplitudeDifference' else 3
         for bound in ('mean', 'lower', 'upper'):
-            macros.append('\\newcommand{\\Sampling'+prefix+bound.capitalize()+'}{'+number(row['estimate'][bound])+'}')
+            macros.append('\\newcommand{\\Sampling'+prefix+bound.capitalize()+'}{'+number(row['estimate'][bound], digits)+'}')
         macros.append('\\newcommand{\\Sampling'+prefix+'ZeroDecision}{'+decision(row['estimate'])+'}')
         macros.append('\\newcommand{\\Sampling'+prefix+'MarginDecision}{'+('meets' if row['within_margin'] else 'does not meet')+'}')
     macros.extend(('\\newcommand{\\SamplingDiagnostics}{'+str(len(report['diagnostics']))+'}',

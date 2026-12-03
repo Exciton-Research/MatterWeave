@@ -280,6 +280,12 @@ def main():
         current=verify_diagnostic(study_folder,recompute=False)
         if not recorded['complete_reanalysis'] or any(recorded[k]!=v for k,v in current.items() if k!='complete_reanalysis'):
             raise ValueError('complete diagnostic archive reanalysis receipt changed: '+kind)
+        if kind=='sampling':
+            from benchmarks.verify_copper_sampling import verify as verify_production
+            production_path=ROOT/'benchmarks/results/copper-sampling-validation/production.json'
+            if (study_evidence['production_validation_sha256']!=digest(production_path) or
+                    read(production_path)!=verify_production(study_folder)):
+                raise ValueError('registered gates or terminal checkpoints changed')
         if args.regenerate:
             subprocess.run([sys.executable,str(generator)],cwd=ROOT,check=True)
             if study_evidence!=read(evidence_path):
