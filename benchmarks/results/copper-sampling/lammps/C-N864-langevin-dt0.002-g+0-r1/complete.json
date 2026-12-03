@@ -1,0 +1,32 @@
+{
+  "case": {
+    "engine": "lammps",
+    "state": "C",
+    "replica": 1,
+    "sampler": "langevin",
+    "dt_ps": 0.002,
+    "gamma": 0.0,
+    "side": 6,
+    "particles": 864,
+    "seed": 23100454,
+    "name": "C-N864-langevin-dt0.002-g+0-r1"
+  },
+  "passed": true,
+  "seconds": 637.7118356428109,
+  "parent_checkpoint_sha256": "685a7e27fb61668cf3da401b2b8f19d7e04de2c1a73ef94d3f522dfa7fae07f8",
+  "original_compressed_sha256": {
+    "system.data": "34a2e41f440d0a4e518d3b2a09cfb03d517a4466eba5dfc1ba1dc82e9fba3158",
+    "screen.txt": "a899175c66a9cee1f1598596780abda5c29fdda9522b66bb531c2986a849ca68",
+    "coordinates.dump": "839e321740f9f52a34c27958ee1d8112b65c666883734b446da732e1494d4984"
+  },
+  "maximum_initial_field_difference": 2.4016344468691386e-12,
+  "sha256": {
+    "checkpoint.lmp": "957d702a12c946da5e1db3a4b8343129cf177a672d27a190dec4269fed728b68",
+    "configurations.npz": "92833c23af0ce4f3c69392aeb1e13cfee0691f8d57fb0b02ef37559b856146c8",
+    "coordinates.dump.gz": "efe449c2b06a7660188766ee5f7fb36dfc31c2e278c5b5aef9c9a6dafb9c6490",
+    "energies.csv.gz": "cebf542b1bac6c63b87bd81061ce40afebac06a092fa34f68e2154bf8359a962",
+    "in.run": "c2b8030fc426d058bf88020e74c205f0e049c2ead42375921ca15ab8651177ee",
+    "screen.txt.gz": "902231f23467a2c7073190f570c9d022cda065f0525895c58f1a0103f9cabfa5",
+    "system.data.gz": "e4e9ba41ccb313fd7febc728600f10565c51d304d6cf26bcb98f6382ed81cdbb"
+  }
+}
