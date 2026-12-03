@@ -104,6 +104,7 @@ def main():
     parser.add_argument("--desktop-log", type=Path)
     parser.add_argument("--response-tools-log", type=Path)
     parser.add_argument("--ensemble-tools-log", type=Path)
+    parser.add_argument("--sampling-tools-log", type=Path)
     parser.add_argument("--thermal-reanalysis", type=Path, help="analysis.json from a separate published-archive reanalysis")
     args = parser.parse_args()
     evidence = read(DATA / "evidence.json")
@@ -263,12 +264,61 @@ def main():
             subprocess.run([sys.executable,str(PAPER/'generate_copper_ensemble.py')],cwd=ROOT,check=True)
             if ensemble!=read(PAPER/'copper-ensemble-evidence.json'):
                 raise ValueError('fresh-cohort regeneration changed outputs')
+    diagnostic_studies={}
+    for kind in ('mechanism','sampling'):
+        evidence_path=PAPER/('copper-'+kind+'-evidence.json')
+        if not evidence_path.exists():
+            continue
+        study_folder=ROOT/'benchmarks/results'/('copper-'+kind)
+        study_evidence=read(evidence_path)
+        check_files(study_folder,study_evidence['input_sha256']);check_files(PAPER,study_evidence['output_sha256'])
+        generator=PAPER/('generate_copper_'+kind+'.py')
+        if study_evidence['generator_sha256']!=digest(generator):
+            raise ValueError('diagnostic figure generator changed: '+kind)
+        from benchmarks.publish_copper_sampling import verify as verify_diagnostic
+        recorded=read(study_folder/'verification.json')
+        current=verify_diagnostic(study_folder,recompute=False)
+        if not recorded['complete_reanalysis'] or any(recorded[k]!=v for k,v in current.items() if k!='complete_reanalysis'):
+            raise ValueError('complete diagnostic archive reanalysis receipt changed: '+kind)
+        if args.regenerate:
+            subprocess.run([sys.executable,str(generator)],cwd=ROOT,check=True)
+            if study_evidence!=read(evidence_path):
+                raise ValueError('diagnostic figure regeneration differs: '+kind)
+        diagnostic_studies[kind]=dict(passed=True,verification_sha256=digest(study_folder/'verification.json'),
+            evidence_sha256=digest(evidence_path),generated_outputs_verified=len(study_evidence['output_sha256']),
+            deterministic=args.regenerate,scope=recorded['scope'])
+    review=None
+    if (PAPER/'copper-review-evidence.json').exists():
+        review=read(PAPER/'copper-review-evidence.json')
+        if review['original_analysis_sha256']!=digest(ROOT/'benchmarks/results/copper-ensemble/analysis.json') or review['generator_sha256']!=digest(PAPER/'generate_copper_review.py'):
+            raise ValueError('reviewed interval claim inputs changed')
+        check_files(PAPER,review['output_sha256'])
+        from generate_copper_review import decision
+        original=read(ROOT/'benchmarks/results/copper-ensemble/analysis.json')
+        for row in original['conditions']:
+            meta=row['condition'];prefix=('UThree' if meta['model']=='u3' else 'Mishin')+meta['corner']
+            for label,estimate in (('EnergyMinusStrain',row['method_minus_strain']['energy']),
+                    ('EnergyHalfDifference',row['estimators']['energy']['0.0001']['half_difference'])):
+                if review['claims'][prefix+label]!=dict(estimate=estimate,decision=decision(estimate)):
+                    raise ValueError('reviewed publication claim differs from full-precision interval')
+        snapshot=PAPER/'history/copper-ensemble-2026-12-03'
+        check_files(snapshot,read(snapshot/'manifest.json')['sha256'])
+        if args.regenerate:
+            subprocess.run([sys.executable,str(PAPER/'generate_copper_review.py')],cwd=ROOT,check=True)
+            if review!=read(PAPER/'copper-review-evidence.json'):
+                raise ValueError('reviewed interval decision regeneration differs')
     shared = dict(date=str(date.today()), verifier_sha256=digest(__file__),
                   followup_evidence_sha256=digest(PAPER / "followup-evidence.json"),
                   artifact_integrity=dict(passed=True, artifacts=len(evidence["artifacts"])),
                   followup_verification_sha256=digest(DATA / "verification.json"),
                   generator=dict(outputs_verified=len(derived["output_sha256"]), deterministic=args.regenerate),
                   author_metadata="pending", scope="Document and evidence integrity; no claim of calibrated uncertainty or absolute physical accuracy.")
+    if diagnostic_studies:
+        shared['copper_diagnostic_studies']=diagnostic_studies
+    if review is not None:
+        shared['copper_review_claims']=dict(passed=True,claims=len(review['claims']),
+            evidence_sha256=digest(PAPER/'copper-review-evidence.json'),
+            preceding_paper_manifest_sha256=digest(PAPER/'history/copper-ensemble-2026-12-03/manifest.json'))
     if temperature is not None:
         shared["copper_temperature"] = dict(verification=observations_temperature,
             verification_sha256=digest(folder / "verification.json"), evidence_sha256=digest(PAPER / "copper-temperature-evidence.json"),
@@ -316,7 +366,8 @@ def main():
     for name, path in (("scientific_tools", args.tools_log), ("development_tools", args.development_tools_log),
                        ("gui_tests", args.gui_log), ("desktop_tests", args.desktop_log),
                        ("response_scientific_tools", args.response_tools_log),
-                       ("ensemble_scientific_tools", args.ensemble_tools_log)):
+                       ("ensemble_scientific_tools", args.ensemble_tools_log),
+                       ("sampling_scientific_tools", args.sampling_tools_log)):
         if path:
             shared[name] = test_receipt(path)
     papers = (("manuscript", "verification.json", "historical-verification.json"),
@@ -346,6 +397,9 @@ def main():
         figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in curvature['output_sha256'] if name.endswith('.pdf')})
     if ensemble is not None:
         figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in ensemble['output_sha256'] if name.endswith('.pdf')})
+    for kind in diagnostic_studies:
+        study_evidence=read(PAPER/('copper-'+kind+'-evidence.json'))
+        figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in study_evidence['output_sha256'] if name.endswith('.pdf')})
     for stem, output, historical in papers:
         report = dict(shared, pdf=inspect_pdf(stem, compiled=True), figures=figures,
                       source_sha256=digest(PAPER / ("research-main.tex" if stem == "manuscript" else stem + ".tex")),
