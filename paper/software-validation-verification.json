@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "verifier_sha256": "65a8873b4e9b1b7e498a6a6d273d6b692e2f662ab0252d038b84c5119d8f9f3f",
+  "verifier_sha256": "ebcc10a10610c73834a0c5379fcf21ef8b5f14c979eb9779553346a29f46cfd5",
   "followup_evidence_sha256": "4e9b8fb8e9bfefddc510234e9100fab54dc49b91749ec395c54a1929b8cd62e9",
   "artifact_integrity": {
     "passed": true,
@@ -21,6 +21,14 @@
       "generated_outputs_verified": 5,
       "deterministic": true,
       "scope": "Exploratory split of original [64,160) ps data, with AB/CD covariance. D and R are invariant under the stated single-element EAM gauges, not unique electronic or phonon mechanisms."
+    },
+    "sampling": {
+      "passed": true,
+      "verification_sha256": "5ce1582c1177b98ce9de98932b41e0e13918fb811fd6472d9ca059dfe35accd9",
+      "evidence_sha256": "8bbfe9cd4456c15fa2dc80f3ea80491c46c840583910a2d2d6903827c952546a",
+      "generated_outputs_verified": 9,
+      "deterministic": true,
+      "scope": "Diagnostic selection after the original cohort, eight reused parent clusters per state. Native exact continuations and fresh source branches use different bath phases. All registered conditions, fixed windows, cadences and failed diagnostics retained. The larger-size check is restricted to Mishin C; no four-corner size extrapolation or new independent confirmation."
     }
   },
   "copper_review_claims": {
@@ -1000,8 +1008,8 @@
     ]
   },
   "documentation": {
-    "documents": 342,
-    "local_links": 3123,
+    "documents": 343,
+    "local_links": 3168,
     "examples": [
       {
         "name": "harmonic-bond",
@@ -1040,10 +1048,10 @@
     "log_sha256": "4e0b2bc40fb28af53191289451456bdefa1f7f996b74327d3579ee32a9b44182"
   },
   "sampling_scientific_tools": {
-    "tests": 8,
+    "tests": 9,
     "skips": 0,
     "passed": true,
-    "log_sha256": "0f378758c7a77039b3b4cd34810ce4612d28ef15009b2b8e68081a1172ad3daa"
+    "log_sha256": "ca13fbf14d955a4abd5d024f98a9ca8b58761c6ea1c4e65285b492ef6cb6d8fe"
   },
   "historical_copper_manuscript": {
     "source_sha256": "842c32fea6701fdd8b1a50100fc117e898933cd06e5d5bab9775b0be88bca241",
@@ -1227,6 +1235,12 @@
       "words": 78,
       "embedded_fonts": 2,
       "pdf_sha256": "caa919f0ece6047efe95adb7bb43bd05a18192463f8a61159ca20d073abce5ca"
+    },
+    "copper-sampling-controls": {
+      "pages": 1,
+      "words": 128,
+      "embedded_fonts": 2,
+      "pdf_sha256": "386fcecfcaa6adc14bb66e77ce2ce29771bbd9303583c2dcddd1b3a0680a6904"
     }
   },
   "source_sha256": "82f5841c66a5241ef2afc3cc092c1bf97d5dd6427caadab9187dfddca0b9c76f",
