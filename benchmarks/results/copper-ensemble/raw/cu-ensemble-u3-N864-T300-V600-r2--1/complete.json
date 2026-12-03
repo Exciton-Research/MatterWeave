@@ -1,0 +1,33 @@
+{
+  "model": "u3",
+  "campaign": "u3",
+  "side": 6,
+  "particles": 864,
+  "target": 300,
+  "replica": 2,
+  "seed": 104829787,
+  "ensemble": "NVT",
+  "phase": "branches",
+  "name": "cu-ensemble-u3-N864-T300-V600-r2--1",
+  "root_name": "cu-ensemble-u3-N864-T600-r2-NPT",
+  "reference_temperature": 600,
+  "mode": "simple_xy_shear",
+  "amount": -0.005,
+  "reference": "V600",
+  "bath_seed": 106529787,
+  "response": "strain",
+  "status": "completed",
+  "native_seconds": 2679.331101904856,
+  "source_seconds": 96.7335274158977,
+  "parent_sha256": "6c61d74d5439c8297793ce3fdd3a035db2708972c352b1fda3059bec56f3ec30",
+  "sha256": {
+    "checkpoint.npz": "9809a100a5186f211cfc14e2ca8de0b3b4b27506f13b03bab7648700017d5775",
+    "energies.csv.gz": "7c7f8a5321e18b5c719a0b4ba334fff5fee506fd10c2dac01698e6d57fa99ed6",
+    "initial.npz": "9eb41565d401432f1b7c5d1b4c6f9f95413984bebbd273a47f7353278389f566",
+    "lammps/energies.csv.gz": "f0554af6d0fafd23e05f83fe5758f7a41d764425c0bf36421c1b3e205cce3498",
+    "lammps/in.run": "c6a00582d9acc6a5abf932b6702d07e7d66d689f7e8c80b4ff8f06d4c24e9b1c",
+    "lammps/screen.txt": "ce9843ea241c707c4287fb11ab5ce1e0f4ba8b2e0370376596056f9f5288079e",
+    "lammps/system.data": "6fac9f1e312aab7cd769fa3bbe87470132bdabb2ca94854f3f396b08b4611c1a",
+    "run.json": "369e5e972fd85bffe432f7282d9e0cf531b4c6ec4636d56f08547bb1691918c8"
+  }
+}
