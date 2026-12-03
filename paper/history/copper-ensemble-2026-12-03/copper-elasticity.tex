@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref,placeins}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\input{generated/copper-ensemble-numbers}
+\title{Temperature, dilation and stress convention in the shear softening\\
+of FCC copper under two embedded-atom models}
+\author{Author names and affiliations to be supplied}
+\date{Working manuscript, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A heated crystal changes both its volume and the configurations sampled at
+that volume. We separate these effects on the isothermal shear response of
+initially defect-free FCC copper under two established embedded-atom
+potentials. A fresh common-window experiment uses 32 independent 864-atom
+parent preparations at 300 and 600~K and completes both orders of heating
+and dilation. The universal-3 potential assigns volume fractions
+$\EnsembleUThreeNativeCauchyOriginalMean$ and
+$\EnsembleUThreeNativeCauchyReverseMean$ to the two Cauchy-stress paths;
+Mishin EAM1 assigns $\EnsembleMishinNativeCauchyOriginalMean$ and
+$\EnsembleMishinNativeCauchyReverseMean$. Transforming the same loaded-state
+tensors to second Piola stress changes these assignments. Paired-parent
+covariance distinguishes the path interaction from uncertainty in the
+reference cells. An independent configurational response resolves regular
+affine curvature, a cutoff boundary contribution and virial fluctuations.
+The fluctuation shares of its total thermal change are
+$\EnsembleUThreeAnalyticFluctuationShareMean$ and
+$\EnsembleMishinAnalyticFluctuationShareMean$ for universal-3 and Mishin,
+respectively, distinct from their volume-path assignments.
+All recorded derivative increments and cutoff-shell widths are retained.
+The full declared cross-route diagnostic is met in
+\EnsembleConvergedStates\ of eight states, which bounds interpretation of
+the microscopic decomposition. Temperature-matched ultrasonic reference
+values distinguish agreement between implementations from agreement with
+copper. The resulting thermal partition is conditional on the potential,
+path and stress observable; it is not a universal material fraction.
+\end{abstract}
+
+\section{Introduction}
+Thermal softening of a crystal combines changes in atomic configurations
+with changes in lattice spacing. An elastic measurement along a
+zero-pressure heating path observes their combined effect. It cannot
+by itself identify how much of the change arises at fixed volume and how
+much follows dilation. This distinction matters when interpreting an
+empirical metallic potential: errors in expansion and in the response at
+a given volume can produce similar apparent softening.
+
+Copper is a useful test because its thermal expansion and ultrasonic
+elastic properties have established experimental references, and several
+embedded-atom potentials reproduce selected static properties
+\cite{daw1984,foiles1986,mishin2001}. Elastic information entered the
+calibration of these potential families. Agreement with that information
+is therefore not held-out validation of a newly developed interaction.
+Prior EAM work examined thermal properties, expansion and reference-volume
+sensitivity \cite{foiles1989,lin2011}; pressure-dependent copper elasticity
+also predates this study \cite{adams1989elastic}. Quasiharmonic electronic
+structure calculations provide a distinct description of thermal changes
+\cite{narasimhan2002}. We do not claim that separating heating and dilation
+is a new thermodynamic construction.
+
+The question here is whether a measured assignment survives reversing the
+path through temperature--volume space, changing the potential, or changing
+the mechanical stress observable. Stress-fluctuation calculations of EAM
+copper already resolve affine, fluctuation and kinetic terms for specified
+strain conventions \cite{krief2021}. Those terms differ from finite
+heating and dilation contributions. A fourth state and a shared-parent
+analysis let us test both distinctions explicitly.
+
+We focus the new experiment on shear at two temperatures and matched cell
+size. Longer common windows and independent preparations separate this
+confirmation from earlier reused-parent sensitivity tests. Microscopic
+curvature is evaluated by energy differences, conjugate potential virials,
+and an analytic derivative including a cutoff boundary term. Matched
+LAMMPS calculations test implementation \cite{thompson2022}; smoothed
+ultrasonic reference values test the selected models against
+temperature-matched material data \cite{chang1966,chang1966report}. These comparisons
+answer different questions.
+
+\section{Models and methods}
+\subsection{Four states and independent preparations}
+We use the original \texttt{Cu\_u3.eam} universal-3 tabulation
+\cite{foiles1986} and \texttt{Cu\_mishin1.eam.alloy} Mishin EAM1 tabulation
+\cite{mishin2001}, without refitting or modifying their cutoffs. Their
+byte digests and all seeds are in the prospective protocol. The energy is
+\begin{equation}
+ U=\sum_i F(\rho_i)+\sum_{i<j}\phi(r_{ij}),\qquad
+ \rho_i=\sum_{j\ne i} f(r_{ij}).
+\end{equation}
+Each periodic cubic cell contains 864 atoms, with mass 63.55~amu. For each
+potential, eight independent cold and eight independent warm parents start
+from FCC coordinates with independently seeded displacements and Maxwell
+velocities. Center velocity is removed once without rescaling the remaining
+kinetic energy; the specified thermal count is $3N-3$.
+
+All NPT preparations and NVT branches last 160~ps at a 2-fs step. Every
+primary mean uses the common half-open interval $[64,160)$~ps. Isotropic
+zero-pressure NPT uses three-member particle and piston Nose--Hoover
+chains, damping times 0.1 and 1~ps, and the MTK correction. A parent's
+reference cell is the cube of its mean instantaneous lattice length, not
+its final volume or mean volume. Final parent coordinates are mapped
+affinely to that reference cell. At each volume preparation, branches
+run at both temperatures, with simple shear $\gamma=-0.005,0,+0.005$.
+NVT uses Langevin damping of 0.1~ps and zero net random force. Strain signs
+and the unstrained branch share the specified bath stream within a
+parent and target temperature. They remain correlated measurements of one
+parent. Common random streams can affect difference precision
+\cite{mukherji2026}; no noise-reduction factor is estimated here.
+Uniform random forces and a finite integration step do not imply an exact
+canonical stationary distribution. Thermal-moment and window diagnostics
+are retained separately from the numerical derivative checks.
+
+Write the selected response as
+\begin{align}
+ A&=G(300~{\rm K},V_{300}), & B&=G(600~{\rm K},V_{300}),\\
+ C&=G(600~{\rm K},V_{600}), & D&=G(300~{\rm K},V_{600}).
+\end{align}
+The reference-volume labels denote ensembles of parent-specific cells.
+A/B share cold parents; C/D share independent warm parents. There are
+32 new parents and 224 matched native/source case pairs, including all
+unstrained branches. Both programs use the same native-parent branch
+preparations; each program's NPT lattice means are retained separately. Earlier
+size, timestep and bath sensitivities are retained in the supporting
+information, with their distinct windows and dependence structure.
+
+\subsection{Mechanical observable and path contrasts}
+Pressure is positive in compression, including kinetic and potential terms.
+For $F=I+\gamma\,\mathbf e_x\otimes\mathbf e_y$, the Cauchy shear secant is
+\begin{equation}
+ G_\gamma^{(h)}=-\frac{\langle P_{xy}\rangle_{+h}-\langle P_{xy}\rangle_{-h}}{2h}.
+\end{equation}
+The same tensors also give second Piola stress,
+$S=JF^{-1}\sigma F^{-T}$, where $J=1$ and $\sigma=-P$. Consequently
+$S_{xy}=\sigma_{xy}-\gamma\sigma_{yy}$ and
+\begin{equation}
+ G_S^{(h)}=G_\gamma^{(h)}+
+ \frac{\langle P_{yy}\rangle_{+h}+\langle P_{yy}\rangle_{-h}}{2}.
+ \label{eq:stress}
+\end{equation}
+This is an exact same-state transformation for this secant. It changes
+the loaded-state observable without unloading the intermediate crystal.
+In the local limit it is the corresponding Green-shear tangent.
+
+Heating then dilating gives $\Delta_T=B-A$, $\Delta_V=C-B$; reversing the
+order gives $\Delta_V^{\rm rev}=D-A$, $\Delta_T^{\rm rev}=C-D$. Both sums
+recover $\Delta G=C-A$. The interaction and volume fractions are
+\begin{equation}
+ I=A-B+C-D,\qquad f_V=\frac{C-B}{C-A},\qquad
+ f_V^{\rm rev}=\frac{D-A}{C-A}.
+ \label{eq:paths}
+\end{equation}
+A nonzero $I$ excludes an additive temperature-only plus volume-only
+response on this rectangle. An unresolved interval does not prove
+separability. Ratios retain values outside $[0,1]$ and are withheld when
+the total interval includes zero.
+
+All uncertainty propagates the joint covariance of the parent means, with
+paired A/B and C/D blocks and independent blocks between preparations.
+Each paired covariance is its sample covariance divided by eight. The
+variance of either path sum equals that of the direct C--A contrast;
+component sums obey the same identity. Approximate pointwise intervals use
+the Student critical value for seven degrees of freedom, with independent-
+group variance propagation for cross-preparation differences. Coverage
+and residual sampling bias are uncalibrated. Frames, time blocks, strain
+signs and repeated numerical derivatives are never additional parents.
+
+\subsection{Configurational response and the cutoff}
+Canonical differentiation along the volume-preserving shear gives
+\begin{equation}
+ G_\gamma=\frac{\langle U''\rangle}{V}
+ -\frac{\operatorname{Var}(U')}{Vk_BT},\qquad U'=-W_{xy}^{\rm potential}.
+ \label{eq:fluctuation}
+\end{equation}
+The momentum integral is constant along $\det F=1$; no separate kinetic
+term is added to this particular shear curvature. The local Green tangent
+adds total $P_{yy}$. These conventions specify how the configurational
+formula relates to a general elastic fluctuation expression
+\cite{krief2021} and to Eq.~\eqref{eq:stress}.
+
+For each unstrained branch, all 48 configurations at 2-ps cadence in the
+primary window supply affine curvature. All 480 potential-virial samples
+at 0.2-ps cadence supply the population variance. We retain five strain
+increments $h=10^{-3},3\times10^{-4},10^{-4},3\times10^{-5},10^{-5}$.
+Energy second differences are accumulated from embedding and pair energy
+terms to reduce cancellation of the bulk cohesive energy; the bulk-total
+version is also retained. An independent numerical route differentiates
+the conjugate potential virial. The primary increment is $10^{-4}$.
+
+Cubic-Hermite table derivatives give the regular analytic EAM curvature,
+including $F''(\rho)(\rho')^2$ and $F'(\rho)\rho''$. If the energy is
+continuous at $r_c$ but its force jumps, differentiating the cutoff also
+contributes
+\begin{equation}
+ U''_{\rm boundary}=-\sum_{i<j}q_c(r'_{ij})^2\delta(r_{ij}-r_c),\quad
+ q_c=\phi'_c+(F'_i+F'_j)f'_c.
+ \label{eq:boundary}
+\end{equation}
+We approximate the delta by
+$\mathbf1[|r-r_c|<\epsilon]/(2\epsilon)$ at five shell half widths from
+0.0003 to 0.03~angstrom, with primary $\epsilon=0.003$~angstrom. This route
+requires a numerically continuous cutoff energy; a nonzero energy jump
+cannot be represented by this force-only boundary term. The potential
+itself is unchanged. Configuration-level finite differences and shell
+kernels differ; convergence is assessed across parent ensembles.
+
+The prospectively declared numerical checks compare paired parent
+intervals with a $\pm0.2$-GPa margin: two neighboring energy increments
+against the primary, virial against energy, two neighboring shell widths
+against the primary, and primary analytic-plus-shell against energy.
+The full interval must lie inside the margin for every check. All states
+and parameter values remain in the analysis irrespective of these
+outcomes. Half-window shifts, cutoff occupancy, energy cancellation and
+variance-centering terms remain in the supplement. Within each estimator,
+component shares use its own total C--A change and joint covariance; they are distinct from
+the path fractions in Eq.~\eqref{eq:paths}.
+
+\section{Results and discussion}
+\subsection{The measured dilation}
+Table~\ref{tab:expansion} gives the actual reference-length change underlying
+the interventions. The native logarithmic 300--600-K expansion coefficients
+are $\EnsembleUThreeNativeAlphaMean$
+$[\EnsembleUThreeNativeAlphaLower,\EnsembleUThreeNativeAlphaUpper]$ and
+$\EnsembleMishinNativeAlphaMean$
+$[\EnsembleMishinNativeAlphaLower,\EnsembleMishinNativeAlphaUpper]$
+in $10^{-6}$~K$^{-1}$ for universal-3 and Mishin, respectively. They use
+$\alpha=\log(\bar a_{600}/\bar a_{300})/(300~{\rm K})$, where the bars average
+eight independent parent means. The source NPT values provide a separately
+evaluated expansion comparison from matched initializations; subsequent
+source/native branches share native reference
+cells. Printed pooled means do not replace the parent-specific cells in the
+elastic inference.
+
+\begin{table}[htbp]\centering\small
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-expansion}}
+\caption{Fresh NPT mean lattice lengths and logarithmic expansion. Lengths
+are means of parent means; expansion brackets propagate independent cold
+and warm parent variance. The underlying reference volume for each parent
+is its own cube of mean length, not the cube of the printed pooled mean.}
+\label{tab:expansion}
+\end{table}
+
+\subsection{Heating, dilation and the stress observable}
+Figure~\ref{fig:paths} and Table~\ref{tab:main} report the fresh confirmation.
+Universal-3 gives a Cauchy C--A change of
+$\EnsembleUThreeNativeCauchyTotalMean$
+$[\EnsembleUThreeNativeCauchyTotalLower,\EnsembleUThreeNativeCauchyTotalUpper]$~GPa;
+the corresponding Mishin change is
+$\EnsembleMishinNativeCauchyTotalMean$
+$[\EnsembleMishinNativeCauchyTotalLower,\EnsembleMishinNativeCauchyTotalUpper]$~GPa.
+The two finite paths assign volume shares
+$\EnsembleUThreeNativeCauchyOriginalMean$ and
+$\EnsembleUThreeNativeCauchyReverseMean$ for universal-3, and
+$\EnsembleMishinNativeCauchyOriginalMean$ and
+$\EnsembleMishinNativeCauchyReverseMean$ for Mishin. Their interactions are
+$\EnsembleUThreeNativeCauchyInteractionMean$
+$[\EnsembleUThreeNativeCauchyInteractionLower,\EnsembleUThreeNativeCauchyInteractionUpper]$~GPa
+and $\EnsembleMishinNativeCauchyInteractionMean$
+$[\EnsembleMishinNativeCauchyInteractionLower,\EnsembleMishinNativeCauchyInteractionUpper]$~GPa,
+respectively. The interval, rather than the difference of rounded
+fractions, determines whether an interaction is resolved.
+
+Mishin resolves a negative interaction: dilation reduces shear response
+more at 600 K than at 300 K. Reversing the path consequently reduces its
+assigned volume fraction. Universal-3 does not resolve an interaction at
+this precision; that result does not establish exact additivity. Thus the
+same temperature--volume construction gives a potential-dependent answer
+even at matched size and observation window.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{copper-ensemble-paths.pdf}
+\caption{Fresh common-window shear responses (top) and volume fractions
+(bottom). A/B share cold parents and C/D share warm parents. The same
+loaded-state tensors give Cauchy (filled circles) and second Piola (open
+squares) estimates. Colors distinguish implementations. Brackets and bars
+are pointwise parent-level intervals with uncalibrated coverage. The
+fractions retain their shared numerator/denominator covariance.}
+\label{fig:paths}
+\end{figure}
+\begin{table}[htbp]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-main}}
+\caption{Native finite-strain changes and path assignments in the fresh
+864-atom confirmation. Changes and interactions are in GPa; fractions are
+dimensionless. Brackets are approximate pointwise 95\% parent intervals.}
+\label{tab:main}
+\end{table}
+
+At fixed reference volume the temperature contrast and at fixed temperature
+the volume contrast answer operational questions about this rectangle.
+Neither is automatically a microscopic fluctuation contribution. The
+second Piola original/reverse fractions are
+$\EnsembleUThreeNativePiolaOriginalMean$ /
+$\EnsembleUThreeNativePiolaReverseMean$ for universal-3 and
+$\EnsembleMishinNativePiolaOriginalMean$ /
+$\EnsembleMishinNativePiolaReverseMean$ for Mishin. Equation~\eqref{eq:stress}
+accounts for this same-state change using normal pressure at the loaded
+intermediates. Reporting a volume fraction without its stress convention
+would omit part of the physical definition.
+For both models the stress transformation changes the assigned volume
+share much more than reversing the path does. The total A-to-C change
+remains nearly unchanged because the endpoint normal pressures are near
+zero, whereas B and D retain their thermal reference-volume loads. Mishin's
+interaction remains resolved after the transformation; universal-3's
+remains unresolved.
+
+The supplement retains every source/native state difference and comparisons
+with the earlier 864-atom study. Fresh parents, longer common windows and
+newly estimated NPT reference cells change together here; their separate
+causal effects cannot be inferred from that comparison. The earlier
+1372-atom universal-3 extension is a size sensitivity, not a size extrapolation
+for the fresh cohort or a matched large-cell Mishin experiment.
+
+\subsection{Microscopic decomposition and numerical resolution}
+Figure~\ref{fig:components} resolves the C--A change by the energy-difference
+and analytic-plus-boundary definitions. The full six-check diagnostic is
+met in \EnsembleConvergedStates\ of eight states; the five checks in the
+original MD protocol are met in \EnsembleProtocolStates\ of eight states. The complete
+increment and shell sweeps, paired diagnostic intervals, method-minus-strain
+contrasts and early/late shifts are retained in the supporting information.
+Passing a declared numerical margin is a finite-sample diagnostic, not a
+proof of an asymptotic derivative, equilibration or calibrated coverage.
+A failed check limits a converged microscopic allocation even when a
+particular total agrees with finite-strain response.
+
+For universal-3, the analytic regular, cutoff-boundary and fluctuation
+contributions to C--A are
+$\EnsembleUThreeAnalyticRegularChangeMean$,
+$\EnsembleUThreeAnalyticCutoffBoundaryChangeMean$ and
+$\EnsembleUThreeAnalyticFluctuationChangeMean$~GPa. Their shares of that
+estimator's total change are
+$\EnsembleUThreeAnalyticRegularShareMean$,
+$\EnsembleUThreeAnalyticCutoffBoundaryShareMean$ and
+$\EnsembleUThreeAnalyticFluctuationShareMean$, respectively.
+The boundary term is small in the overall thermal change but cannot be
+omitted from the derivative definition. Mishin instead gives regular and
+fluctuation changes of $\EnsembleMishinAnalyticRegularChangeMean$ and
+$\EnsembleMishinAnalyticFluctuationChangeMean$~GPa, with a boundary
+contribution negligible at the reported precision. Its fluctuation share
+is $\EnsembleMishinAnalyticFluctuationShareMean$
+$[\EnsembleMishinAnalyticFluctuationShareLower,
+\EnsembleMishinAnalyticFluctuationShareUpper]$, compared with
+$\EnsembleUThreeAnalyticFluctuationShareMean$
+$[\EnsembleUThreeAnalyticFluctuationShareLower,
+\EnsembleUThreeAnalyticFluctuationShareUpper]$ for universal-3.
+Neither microscopic fluctuation share is the volume fraction or its
+complement: those quantities compare different interventions and use
+their respective estimator's total change.
+
+Numerical agreement between derivative routes is also distinct from
+agreement with finite strain. For Mishin, energy-curvature minus native
+strain response is $\EnsembleMishinAEnergyMinusStrainMean$
+$[\EnsembleMishinAEnergyMinusStrainLower,
+\EnsembleMishinAEnergyMinusStrainUpper]$~GPa at A and
+$\EnsembleMishinDEnergyMinusStrainMean$
+$[\EnsembleMishinDEnergyMinusStrainLower,
+\EnsembleMishinDEnergyMinusStrainUpper]$~GPa at D. Both paired intervals
+exclude zero despite all six numerical checks passing. This comparison
+changes both deformation amplitude and estimation procedure; the cohort
+does not identify their separate contributions to these residuals.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{copper-ensemble-components.pdf}
+\caption{Contributions to C--A under the primary energy increment and the
+primary analytic cutoff shell. Energy affine curvature includes cutoff
+crossings; the analytic route separates regular curvature and the boundary
+term. Both use the same dense potential-virial fluctuation estimate.
+These conditional component changes are not the fixed-volume and dilation
+contrasts. Their summed uncertainties require joint covariance.}
+\label{fig:components}
+\end{figure}
+
+The independent derivative routes distinguish two effects that agreement
+between programs alone cannot separate. Second differences can amplify
+bulk-energy cancellation; per-term accumulation and the conjugate-virial
+route expose it. Cutoff crossings instead reflect the specified tabulation
+and its mechanical path. Excluding crossing configurations would change
+the sampled ensemble. Omitting the boundary term would omit part of the
+ensemble derivative of the specified truncated interaction. Retaining both
+terms and their sampling uncertainty makes the limitation explicit.
+
+The source controls evaluate all five increments, both signs and zero at
+the first primary configuration of all 64 unstrained branches. Agreement
+of 960 static energy/virial observations tests implementation of the path.
+It does not establish a source fluctuation-trajectory ensemble, convergence
+of a small energy difference, or agreement with experiment. Earlier
+archived configurations provide a separate preflight, without increasing
+the count of new parents.
+
+\subsection{Temperature-matched experimental context}
+Chang and Himmel reported high-temperature ultrasonic constants for copper
+\cite{chang1966}. Their January 1966 author report tabulates smoothed
+$C_{44}=75.8$ and 67.7~GPa at 300 and 600~K, respectively
+\cite{chang1966report}. The nominal difference is $-8.1$~GPa. The report
+quotes $\pm0.5\%$ uncertainty without specifying coverage or the covariance
+between the smoothed endpoints. We therefore do not treat these as
+95\% intervals or propagate independent endpoint errors.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{copper-ensemble-experiment.pdf}
+\caption{Own-volume A/C shear responses and their temperature change,
+compared with temperature-matched smoothed ultrasonic values from the
+primary author report. Experimental symbols and the nominal change line
+have no assigned 95\% uncertainty bars. Model bars reflect parent sampling
+only. Lines connect the two temperatures as guides; two points do not
+establish a temperature law.}
+\label{fig:experiment}
+\end{figure}
+
+Only A and C approximate the zero-pressure heating path appropriate to this
+comparison. Loaded B and D states are model-defined interventions, not
+additional experimental observations. Under cubic hydrostatic symmetry
+the thermoelastic correction affects the volumetric sector and the
+adiabatic/isothermal shear values coincide \cite{li2021thermoelastic};
+this does not justify the same identification for longitudinal or bulk
+constants. The supplement tabulates model-minus-reference differences
+with model sampling intervals only. Uncertainty in the experimental fit,
+empirical potential and finite-size/finite-window bias is not absorbed into
+those narrow intervals. Shared calibration information further limits an
+interpretation as independent predictive validation.
+
+Both potentials lie below the smoothed experimental endpoints.
+The native model-minus-report differences at 300 and 600 K are
+$\EnsembleUThreeNativeReferenceColdDifferenceMean$ and
+$\EnsembleUThreeNativeReferenceWarmDifferenceMean$~GPa for universal-3,
+and $\EnsembleMishinNativeReferenceColdDifferenceMean$ and
+$\EnsembleMishinNativeReferenceWarmDifferenceMean$~GPa for Mishin.
+Their 300--600-K changes are less negative than the nominal experimental
+change by $\EnsembleUThreeNativeReferenceChangeDifferenceMean$ and
+$\EnsembleMishinNativeReferenceChangeDifferenceMean$~GPa, respectively.
+Mishin is closer in absolute shear response at these endpoints, whereas
+universal-3 is closer in the thermal decrement. This ranking concerns
+these observables and smoothed reference values; it is not a combined
+experimental-model confidence statement.
+
+\section{Conclusions}
+The fresh four-corner experiment measures how thermal shear changes divide
+between heating and dilation under two identified copper potentials.
+Reversing the path tests an interaction, while transforming the same loaded
+stress tensors changes the measured response and its assigned volume share.
+The resulting fraction requires a potential, a reference-volume path and
+a stress convention to be physically defined. Matching a numerical
+implementation does not remove discrepancy from temperature-matched copper
+reference values.
+
+The configurational decomposition adds a second level of qualification:
+regular affine curvature, a cutoff boundary contribution and virial
+fluctuations depend on a resolved derivative definition and adequate
+sampling near the cutoff. Every declared increment and shell width is
+reported, including inconclusive diagnostics. These results concern
+classical, initially defect-free periodic crystals, two temperatures,
+finite shear and finite observation windows. They do not establish a
+universal microscopic origin of copper's softening or resolve electronic,
+quantum or defect-mediated contributions.
+
+\section*{Data and author information}
+The complete fresh archive is
+\path{benchmarks/results/copper-ensemble}: 224 matched case pairs,
+35.84~ns per engine, 32 independent new parents, 64 unstrained branches,
+5184 saved configuration sweeps and 960 static source energy/virial evaluations.
+The earlier confirmation, path and targeted-response archives retain all
+1060 records per engine, original checkpoints, six coordinate movies and
+all earlier diagnostic discrepancies. Their combined 78.656~ns per engine
+includes 11.008~ns of conditional replayed prefixes; aggregate duration is
+not a count of independent samples. Exact pre-confirmation article and
+supplement snapshots remain under \path{paper/history/}. The supporting
+information contains the detailed controls and reproduction commands.
+Author names, affiliations, funding, contributions and conflict declarations
+remain to be supplied before external submission.
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
