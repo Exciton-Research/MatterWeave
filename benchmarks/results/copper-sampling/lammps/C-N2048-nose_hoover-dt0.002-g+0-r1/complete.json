@@ -1,0 +1,32 @@
+{
+  "case": {
+    "engine": "lammps",
+    "state": "C",
+    "replica": 1,
+    "sampler": "nose_hoover",
+    "dt_ps": 0.002,
+    "gamma": 0.0,
+    "side": 8,
+    "particles": 2048,
+    "seed": 23100454,
+    "name": "C-N2048-nose_hoover-dt0.002-g+0-r1"
+  },
+  "passed": true,
+  "seconds": 1754.1066115340218,
+  "parent_checkpoint_sha256": "685a7e27fb61668cf3da401b2b8f19d7e04de2c1a73ef94d3f522dfa7fae07f8",
+  "original_compressed_sha256": {
+    "system.data": "85e26be383a79b5d63c16c4e5ccfa4706cdf4fd0c09bf4b4d560120895049ffa",
+    "screen.txt": "b3ba5473b4b414fd5c046f6946022d5a3afda1bbc0f0f78e8cb6116420f84ba9",
+    "coordinates.dump": "5d26ee23c020c3fbd31f911704ad44c55c0c6c78f96f58b8617563ab67758ca8"
+  },
+  "maximum_initial_field_difference": 5.9117155615240335e-12,
+  "sha256": {
+    "checkpoint.lmp": "d974311ade21a819532d8330538196bdf1611b5e92146b7db7a1308312a602e6",
+    "configurations.npz": "48a81b47a40738dc4869a1fc6e8979e0d120f2c2e8f760d4570fe1fa8d4c99c5",
+    "coordinates.dump.gz": "12eafaf6810759c70ca41c210224bf9c82e82937fa7cf9bae50f3abbd1ff686a",
+    "energies.csv.gz": "d277eb8c4a2ae7d3a4c65753b68169c06689f8b3e10a2f214cd54a9f7831f4b0",
+    "in.run": "c8d270dce518292a69ba69de2405d1a876e8193d59320c39cb31740295e6c2f1",
+    "screen.txt.gz": "e9dfa590f953d76e072abea0bcb4d23ac68e3ec0494ec93a96b46013e71a9619",
+    "system.data.gz": "6c1354304b4c9f27ebbbd8ed37b1b4226475db3a435310608d3d320f03cea256"
+  }
+}
