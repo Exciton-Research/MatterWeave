@@ -1,0 +1,29 @@
+{
+  "case": {
+    "engine": "lammps",
+    "state": "C",
+    "replica": 2,
+    "sampler": "nose_hoover",
+    "dt_ps": 0.002,
+    "gamma": 0.005,
+    "side": 6,
+    "particles": 864,
+    "seed": 23100591,
+    "name": "C-N864-nose_hoover-dt0.002-g+0.005-r2"
+  },
+  "passed": true,
+  "seconds": 809.455459248973,
+  "parent_checkpoint_sha256": "e6e0fbefcee668aa9eb9f1740bdadd6f345f9d792cd9a3bdc57400c6a9ffe72e",
+  "original_compressed_sha256": {
+    "system.data": "281563bee5e272a28736256248d00f7f70e593c1ee1a304494ed0c126f4f4b19",
+    "screen.txt": "495c7b647766fec7e33816402b182469cad0a9200724071b39b64f7238201c7b"
+  },
+  "maximum_initial_field_difference": 3.559819106158102e-12,
+  "sha256": {
+    "checkpoint.lmp": "d63ae1ca556f5e538f838d7263f87cee2432657e089d53692b5d72a8f5c36c55",
+    "energies.csv.gz": "c0a3acf02492033c811ddfa555777a3b6174136ae05faa6d79952d32151410e7",
+    "in.run": "29f4685de88e0b3ec74511effdc798708582c6c089646f92b329782fa36b88ef",
+    "screen.txt.gz": "4f2120dd522074033212fe78b37d588785e0f8a395d8d39e21c01151bb5a904d",
+    "system.data.gz": "f1b1bbf05619af874d8e09bd111fdce6a9f3198290a5b0def71e0a67bffe0ce8"
+  }
+}
