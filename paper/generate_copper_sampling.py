@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from benchmarks.research_followup import digest, write_json
+from paper.generate_copper_review import decision
 
 matplotlib.rcParams['font.family'] = 'DejaVu Sans'
 DATA = ROOT/'benchmarks/results/copper-sampling'
@@ -92,7 +93,11 @@ def generate():
     fig.tight_layout(rect=(0., .035, 1., 1.))
     pdf = PAPER/'copper-sampling-controls.pdf'; png = PAPER/'copper-sampling-controls.png'
     fig.savefig(pdf, metadata={'CreationDate': None, 'ModDate': None}); fig.savefig(png, dpi=180); plt.close(fig); outputs.extend((pdf, png))
-    for name, rows in (('responses', primary), ('strain', strain_table)):
+    thermal_table = [['Condition', 'Energy C minus A (GPa)', 'Virial C minus A (GPa)', 'Analytic C minus A (GPa)']]
+    for row in report['thermal_changes']:
+        thermal_table.append([condition(row['condition']).replace(' A ', ' '),
+            *(estimate(row['estimates'][route]) for route in ('energy', 'virial', 'analytic'))])
+    for name, rows in (('responses', primary), ('strain', strain_table), ('thermal', thermal_table)):
         path = PAPER/'generated'/('copper-sampling-'+name+'.tex')
         path.write_text('\\begin{tabular}{l'+'r'*(len(rows[0])-1)+'}\n\\toprule\n'+
             '\n'.join(' & '.join(row)+r' \\' for row in rows)+'\n\\bottomrule\n\\end{tabular}\n', encoding='ascii'); outputs.append(path)
@@ -108,6 +113,21 @@ def generate():
             lines.append(' & '.join((condition(row['context']), label, estimate(row['estimate']), 'yes' if row['within_margin'] else 'no'))+r' \\')
             v = row['estimate']; writer.writerow((condition(row['context']), row['name'], v['mean'], v['lower'], v['upper'], row['within_margin']))
     lines.extend((r'\bottomrule', r'\end{longtable}')); path.write_text('\n'.join(lines)+'\n', encoding='ascii'); outputs.extend((path, csv_path))
+    families = {'new native minus original native window': 'OriginalDifference',
+        'NH minus Langevin': 'SamplerDifference', '1 fs minus 2 fs': 'TimestepDifference',
+        'h .0025 minus .005 strain': 'AmplitudeDifference',
+        'N2048 minus N864 curvature': 'SizeDifference', 'N2048 minus N864 strain': 'StrainSizeDifference'}
+    for row in report['diagnostics']:
+        family = families.get(row['name'])
+        if row['name'] == 'source energy curvature minus source strain':
+            family = 'FineResidual' if row['context'][-1] == .0025 else 'BaseResidual'
+        if family is None:
+            continue
+        prefix = macro_key(row['context'])+family
+        for bound in ('mean', 'lower', 'upper'):
+            macros.append('\\newcommand{\\Sampling'+prefix+bound.capitalize()+'}{'+number(row['estimate'][bound])+'}')
+        macros.append('\\newcommand{\\Sampling'+prefix+'ZeroDecision}{'+decision(row['estimate'])+'}')
+        macros.append('\\newcommand{\\Sampling'+prefix+'MarginDecision}{'+('meets' if row['within_margin'] else 'does not meet')+'}')
     macros.extend(('\\newcommand{\\SamplingDiagnostics}{'+str(len(report['diagnostics']))+'}',
         '\\newcommand{\\SamplingDiagnosticsWithinMargin}{'+str(sum(r['within_margin'] for r in report['diagnostics']))+'}'))
     path = PAPER/'generated/copper-sampling-numbers.tex'; path.write_text('\n'.join(macros)+'\n', encoding='ascii'); outputs.append(path)
