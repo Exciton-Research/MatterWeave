@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "engine_commit": "12c8369b196b4cd183e9aac46f110db650bf25b5",
+  "gui_commit": "602bd3feaea3d01f46397e4e451ec7fb6bd0b97d",
+  "previous_closure_sha256": "77aca5fc15da497c274e6dfd339dac0503136e4842c15c9cac2088ee4bbcbda9",
+  "previous_closure_baseline_commit": "39f9e9d747c6e77a0ffbb282b71c9eca7585a0d3",
+  "unchanged_git_trees": {
+    "matterweave": "4bd68692fd6f632e87ab111be74969552ee8ff1f",
+    "benchmarks/results/copper-confirmation": "f06345dac2675264c68d5b5d8c2b11f8a04b1730",
+    "benchmarks/results/copper-path": "1d7421941a93449e3ae495f93836176bbd5c8ad7",
+    "benchmarks/results/copper-path-validation": "f1b46aef63947c866c2855d638b1f5e0e7e05c17",
+    "benchmarks/results/copper-response": "eb7bbf9976739f71233ebe6d035bf99371ac912c",
+    "benchmarks/results/copper-response-validation": "fdf360479452c1dd2d2599b3e6d6cbd9da59c70a",
+    "benchmarks/results/copper-curvature-diagnostic": "a3c7e698c640a509e1f6443617ce7d60ed7a3120",
+    "benchmarks/results/copper-response-package": "77f9f2daae6401a6f0a2340a37ab025bc429b0bf"
+  },
+  "new_or_changed_engine_blob_files_verified": 3504,
+  "gui_blob_files_verified": 91,
+  "runtime_modules": 310,
+  "force_and_integration_files_unchanged": true,
+  "new_ensemble_verification_sha256": "016cfa533eb5a1eb35031e85b6e8b99202c50d835d2496f1d03fdbd3cc7bbae2",
+  "papers": {
+    "manuscript": {
+      "pdf_sha256": "938a5eaa7ebb8fe5ddb6a2946aa0e58333143e40af367c4290a2f6b448995b46",
+      "source_sha256": "203e074cbf1994a18f894172455f3ab155c51898d901efb61081fc3f95a6df5d",
+      "pages": 14,
+      "verification_sha256": "e4420180f9a283669116cefc4ec2fa8d4522b8ec4f3ec26d9ced6022490b4e64"
+    },
+    "software-validation": {
+      "pdf_sha256": "c2cff99e317acda3d287ee50df1cc8c3e6c7688b0cbf8c4a11f79b07489e819d",
+      "source_sha256": "82f5841c66a5241ef2afc3cc092c1bf97d5dd6427caadab9187dfddca0b9c76f",
+      "pages": 17,
+      "verification_sha256": "47599516577ff6783db99ed19e2ec164724053f43cda53db8d8e713f5028ab14"
+    },
+    "copper-elasticity": {
+      "pdf_sha256": "234e29f3fd3f51402d54eabc9d355f8a0500a8694fb0d468033e74a1a11ef7a2",
+      "source_sha256": "f5551112096de750b0da096812a7c70b184dbdcf80896f362d1c4a82ae8a58ce",
+      "pages": 10,
+      "verification_sha256": "8770535528dd8d94a9a181e388518eafd608c96b16038cd69e702538a2966528"
+    },
+    "copper-confirmation-si": {
+      "pdf_sha256": "81a4e91873375c2d5e376bd214942503e4d5313253d8f842cff630f87c81cfa6",
+      "source_sha256": "2bbc111181a5c553677944fec4db12a3947d95f9ff744277cf2c972388d22c2d",
+      "pages": 38,
+      "verification_sha256": "d7d541386c23da5cc76dbf42a69950ceb99b0e50e769f0db551c0264b6cf33b9"
+    }
+  },
+  "package_sha256": "78bd1185cde6b2c1751c1f75468cb31653f3af081d5a465570e1e78f5a0d089e",
+  "gui_package_sha256": "612f61013158b7c63e18270ad762367c45e101b35bd19125bba2d4985020fa35",
+  "gui_scientific_view_sha256": "a19891517686c6dede1758552a983585ee4d03c0d1214173107823599825c1e3",
+  "gui_fresh_reader_sha256": "5a5106acc14e98f958ef7e2ccf72ec23e46b77c692d9cbb1d7b8354f76250490",
+  "production": {
+    "new_case_pairs": 224,
+    "total_case_pairs": 1284,
+    "new_ns_per_engine": 35.84,
+    "total_ns_per_engine": 114.49600000000001,
+    "new_scalar_rows_per_engine": 717024,
+    "total_scalar_rows_per_engine": 2291204,
+    "new_replayed_prefix_ns_per_engine": 0.0,
+    "total_replayed_prefix_ns_per_engine": 11.008,
+    "new_independent_parents": 32,
+    "parents_reused": 0
+  },
+  "primary_configuration_records": 3072,
+  "configuration_records_recomputed": 5184,
+  "static_source_configurations": 64,
+  "static_source_energy_virial_evaluations": 960,
+  "new_recorded_coordinate_movies": 4,
+  "cross_route_diagnostic_states": 8,
+  "scientific_helper_tests": 18,
+  "distinct_gui_tests": 36,
+  "real_tk_tests": 7,
+  "parent_tracked_tree_unchanged": true,
+  "workflow_directories_created": false,
+  "scope": "Post-commit byte checks chain the unchanged earlier archives and 310 runtime modules to their previous full closure. Every new or changed engine blob and every GUI blob is checked against Git. This sidecar excludes itself. Numerical diagnostic failures remain scientific results; local integrity does not establish equilibration, calibrated uncertainty or universal material accuracy."
+}
