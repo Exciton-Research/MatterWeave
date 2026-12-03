@@ -65,7 +65,9 @@ def generate():
         rows = [r for r in report['conditions'] if r['condition'][1] == state]
         labels = []
         for i, row in enumerate(rows):
-            key = row['condition']; labels.append(condition(key).replace(' '+state+' ', ' '))
+            key = row['condition']
+            labels.append(('MW' if key[0] == 'native' else 'LMP')+'\n'+
+                ('L' if key[2] == 'langevin' else 'NH')+f' {1000*key[3]:g}fs\nN{key[4]}')
             errorbar(axes[0, column], i, row['estimators']['energy'], '#2478a5')
             primary.append([condition(key), *(estimate(row['estimators'][route]) for route in ('energy', 'virial', 'analytic'))])
             prefix = macro_key(key)
@@ -85,11 +87,11 @@ def generate():
         axes[1, column].axhline(0., color='black', linewidth=.7)
         axes[1, column].set(title='Late minus early / energy route', ylabel='GPa')
         for ax in axes[:, column]:
-            ax.set_xticks(range(len(rows))); ax.set_xticklabels(labels, rotation=40, ha='right', fontsize=6); ax.grid(axis='y', alpha=.2)
+            ax.set_xticks(range(len(rows))); ax.set_xticklabels(labels, fontsize=8); ax.grid(axis='y', alpha=.2)
     for row in report['strain_conditions']:
         strain_table.append([condition(row['condition']), estimate(row['estimates']['cauchy']), estimate(row['estimates']['second_piola'])])
     fig.text(.5, .005, 'Blue circles: curvature; orange squares/triangles: strain h=0.005/0.0025. Green band: +/-0.2 GPa.',
-        ha='center', fontsize=7)
+        ha='center', fontsize=8)
     fig.tight_layout(rect=(0., .035, 1., 1.))
     pdf = PAPER/'copper-sampling-controls.pdf'; png = PAPER/'copper-sampling-controls.png'
     fig.savefig(pdf, metadata={'CreationDate': None, 'ModDate': None}); fig.savefig(png, dpi=180); plt.close(fig); outputs.extend((pdf, png))
@@ -102,7 +104,10 @@ def generate():
         path.write_text('\\begin{tabular}{l'+'r'*(len(rows[0])-1)+'}\n\\toprule\n'+
             '\n'.join(' & '.join(row)+r' \\' for row in rows)+'\n\\bottomrule\n\\end{tabular}\n', encoding='ascii'); outputs.append(path)
     path = PAPER/'generated/copper-sampling-diagnostics.tex'
-    lines = [r'\begin{longtable}{p{.20\linewidth}p{.34\linewidth}p{.30\linewidth}l}', r'\toprule',
+    lines = [r'\begin{longtable}{p{.20\linewidth}p{.34\linewidth}p{.29\linewidth}l}',
+        r'\caption{All registered pointwise diagnostic contrasts. Each interval retains eight reused parent clusters. '
+        r'The margin column requires the whole interval within $\pm0.2$ GPa; a zero-containing interval alone does not establish equivalence.}'
+        r'\label{tab:si-sampling-diagnostics}\\', r'\toprule',
         r'Condition & Contrast & GPa: mean [interval] & Margin \\', r'\midrule\endhead']
     csv_path = PAPER/'copper-sampling-diagnostics.csv'
     with csv_path.open('w', newline='', encoding='ascii') as stream:

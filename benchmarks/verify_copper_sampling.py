@@ -107,5 +107,6 @@ def verify(data):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, required=True); parser.add_argument('--out', type=Path, required=True)
-    args = parser.parse_args(); result = verify(args.data.resolve()); write_json(args.out, result)
+    args = parser.parse_args(); result = verify(args.data.resolve())
+    args.out.parent.mkdir(parents=True, exist_ok=True); write_json(args.out, result)
     print('Verified 13 registered gates, all 16 native checkpoints and 136 complete original source scalar tables.')
