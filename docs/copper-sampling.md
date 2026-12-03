@@ -1,6 +1,7 @@
 # Diagnostic sampling follow-up for copper shear
 
-The registered design is `paper/copper-sampling-protocol.json`. It follows the
+The registered design is `paper/copper-sampling-protocol.json`, with analysis
+definitions in `paper/copper-sampling-analysis-protocol.json`. It follows the
 complete common-window study and addresses two findings: the Mishin A
 curvature-minus-strain interval excludes zero, while the D interval includes
 zero; the Mishin C curvature has a positive late-minus-early window contrast.
