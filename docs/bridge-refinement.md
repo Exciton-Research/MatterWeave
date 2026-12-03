@@ -5,6 +5,13 @@ large-system coarse default-initialization comparisons. Those records remain
 unchanged. The new experiments investigate the sampling connections and
 numerical initialization separately, retaining every numerical mismatch.
 
+![Overlap and free-energy comparisons across nested alchemical schedules](../paper/followup-bridge-figure.png)
+
+Each color in the first three panels identifies one of four paired replicas.
+The final panel shows the eleven-state bottleneck and its fifteen-state
+refinement. Common configurations remain paired; replayed observations do
+not add replicas.
+
 ## Fresh eleven-state collection
 
 The committed `paper/followup-protocol.json` defines four fresh replicas at

@@ -5,6 +5,9 @@ or the [stretched-bond tutorial](first-simulation.md) for a minimal example
 with an analytic solution. The guides below organize the existing detailed
 documentation by task.
 
+The [visual gallery](gallery.md) brings together recorded simulation videos,
+animated previews and figures from the copper and fluid studies.
+
 ## Start and run
 
 - [Installation and optional dependencies](installation.md)

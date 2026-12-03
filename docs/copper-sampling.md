@@ -60,6 +60,13 @@ This resolves a regular contribution, not the complete microscopic origin
 of the independently measured finite-strain interaction. The two groups do
 not identify unique electronic or phonon mechanisms.
 
+![Gauge-invariant thermal changes and mixed curvature contrasts for both copper models](../paper/copper-mechanism-components.png)
+
+The figure uses the original four-corner configurations. It is separate
+from the conditional longer-trajectory experiment described above.
+The [visual gallery](gallery.md) also includes recorded-coordinate videos
+and the temperature-matched experimental comparison.
+
 The explicit `F''(rho)*(rho')^2` contribution increases between A and C:
 +0.02396 GPa for universal-3 and +0.01378 GPa for Mishin. It therefore
 opposes the total softening in these configurations. The remaining regular

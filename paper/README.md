@@ -89,6 +89,12 @@ author review, not a submitted or accepted publication.
   `historical-copper-elasticity.{tex,pdf}` retain their original observations,
   figures and interpretation. They use different momentum and sampling settings.
 
+![Current copper shear responses and path assignments](copper-ensemble-paths.png)
+
+The [visual gallery](../docs/gallery.md) includes four recorded copper videos,
+two animated previews and the mechanism, experimental-reference and fluid
+sampling figures. Each visual retains its study and physical-time labels.
+
 ## Additional completed studies
 
 The original 192-trajectory frozen confirmation remains intact. A separate

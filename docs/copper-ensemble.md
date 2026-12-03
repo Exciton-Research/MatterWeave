@@ -17,6 +17,13 @@ from matched initial states; it does not add independent parents.
 Fresh seeds are checked against the previous cohorts. No old parent or
 trajectory is counted as new replication.
 
+[![Recorded Mishin copper NPT parent at 600 K](media/mishin-T600.gif)](media/mishin-T600.mp4)
+
+One 864-atom Mishin parent, with all 81 saved frames from 0 to 160 ps.
+The loop is a display of recorded coordinates, not an equilibration test.
+[Full video](media/mishin-T600.mp4) and
+[all four model/temperature recordings](gallery.md#recorded-fcc-copper-trajectories).
+
 Before production, eight deterministic source gates cover both potentials
 and temperatures in NPT and Nose-Hoover NVT, including exact native restart.
 The recording code must reproduce the earlier native collector's trajectory
@@ -186,6 +193,11 @@ differences across library versions or platforms. The stored raw observations,
 potential files and derivative definitions remain the scientific inputs.
 
 ## Verified fresh-cohort results
+
+![Shear response and dilation fractions along both paths and stress conventions](../paper/copper-ensemble-paths.png)
+
+The upper panels show all four states; the lower panels show the two
+orders of heating and dilation. Bars retain parent-level uncertainty.
 
 All 224 pairs, 32 independent new parents, 5184 saved configuration sweeps and 960 static source evaluations are verified. All source observations and numerical diagnostic outcomes remain available.
 

@@ -5,6 +5,13 @@ can represent an atom, a coarse-grained bead, a sphere or a rigid body.
 Compose explicit interactions, run simulations, analyze physical observations
 and continue saved array-backed runs.
 
+[![Recorded FCC copper at 600 K: animated preview](docs/media/mishin-T600.gif)](docs/media/mishin-T600.mp4)
+
+Recorded FCC copper: Mishin EAM1, 864 atoms, 600 K, NPT parent 0.
+The preview shows all 81 saved frames from 0 to 160 ps, played at 20 frames/s.
+[Full MP4](docs/media/mishin-T600.mp4) |
+[Simulation videos and scientific figures](docs/gallery.md).
+
 The project supports a defined set of physics and workflows. LAMMPS provides
 reference calculations for comparable models. Supported combinations, bounds
 and intentional differences are documented in [native coverage](docs/native-coverage.md).
@@ -43,6 +50,13 @@ the original Mishin A/C parents. A completed exploratory split of the original
 curvature shows that the explicit nonlinear-density term opposes heating-induced
 softening. The remaining regular term retains embedding and pair contributions;
 the complete microscopic interaction remains unresolved.
+
+![Copper shear responses and volume assignments under two stress conventions](paper/copper-ensemble-paths.png)
+
+The same loaded states give different volume assignments under Cauchy and
+second Piola stress. These are results for two identified copper models;
+the [study guide](docs/copper-ensemble.md) gives the states, parent intervals
+and limitations.
 
 ## Installation choices
 
