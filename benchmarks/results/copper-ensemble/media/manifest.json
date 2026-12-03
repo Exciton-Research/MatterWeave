@@ -1,0 +1,65 @@
+{
+  "movies": {
+    "u3-T300": {
+      "source": "raw/cu-ensemble-u3-N864-T300-r0-NPT/trajectory.dump.gz",
+      "decoded_frames": 81,
+      "physical_duration_ps": 160.0,
+      "display_duration_seconds": 3.375,
+      "trajectory_sha256": "f987f18230df48048b34820e05b368824614d1ee06c40cfb6699b208d4e1d01f",
+      "checkpoint_sha256": "7147bb62d0754ecebce298a697f5a1a85bc2f52ee9a2e4b9b81432b472601ad0",
+      "final_frame_equals_checkpoint": true
+    },
+    "u3-T600": {
+      "source": "raw/cu-ensemble-u3-N864-T600-r0-NPT/trajectory.dump.gz",
+      "decoded_frames": 81,
+      "physical_duration_ps": 160.0,
+      "display_duration_seconds": 3.375,
+      "trajectory_sha256": "64ea27c1d7033da0fd67597b7abd7e5f02eff8ca71b24aea3ae09bb198cf903c",
+      "checkpoint_sha256": "9cbc82abbbd948414d5e12ca2a5d85a7b8f30c16ffb3a1898b5561b2b18f1b7a",
+      "final_frame_equals_checkpoint": true
+    },
+    "mishin-T300": {
+      "source": "raw/cu-ensemble-mishin-N864-T300-r0-NPT/trajectory.dump.gz",
+      "decoded_frames": 81,
+      "physical_duration_ps": 160.0,
+      "display_duration_seconds": 3.375,
+      "trajectory_sha256": "3e7671aea442841a2219ce1c408a8351cfa515c978d78315b8b6150e0f783a61",
+      "checkpoint_sha256": "e021834024dd0e6dc4515a453b7904f2adf1db29ce97b4d5aaee2da40fca232b",
+      "final_frame_equals_checkpoint": true
+    },
+    "mishin-T600": {
+      "source": "raw/cu-ensemble-mishin-N864-T600-r0-NPT/trajectory.dump.gz",
+      "decoded_frames": 81,
+      "physical_duration_ps": 160.0,
+      "display_duration_seconds": 3.375,
+      "trajectory_sha256": "e57700cd726c4dc96e178320b594cbf790080831f5780e0c89ac928602b34638",
+      "checkpoint_sha256": "00e5967f920372140218dd81519fee5e8c7ff8c3edc28cf7abce881004d8aff6",
+      "final_frame_equals_checkpoint": true
+    }
+  },
+  "artifacts": {
+    "mishin-T300.mp4": "74577fc1844879f2a259f212013bce800deabdbf26ba2fca5c7d878fec838877",
+    "mishin-T300.mp4.json": "3a7fdfefe2477c2a86290fe0015757904b6871b1cdb7968327f7c05ec947940c",
+    "mishin-T300.png": "735f541651b80f06c7a8a0fda214feb895aa0560ebde0856c2cdf549861adc29",
+    "mishin-T600.mp4": "7155f8d3a8a216fae840cdc7ebf56a48b7c045b72d2b9a926fefaebc0d08c4e8",
+    "mishin-T600.mp4.json": "fe29d94b3e262d3f12308a14b79fc78fe7651b66732bb01041707347f6842009",
+    "mishin-T600.png": "d14527b2429b2034d2a9fe9568134ff08010b5b8c23121f17faf1b4e2711ab0f",
+    "u3-T300.mp4": "1d430ad733c1b2a8213a29a340bc4d0567ff64e801b2ca12ac15ec683e26a1c3",
+    "u3-T300.mp4.json": "2ea0d5b348892ad805ac8cd013feeede03cb6a233704038e74d3289d398f8fc5",
+    "u3-T300.png": "029202887af0bc52166e65bcc8dcec0adb74ca96158f871f8494619fd4d1d193",
+    "u3-T600.mp4": "16672496313d02b36b696f18a05071c9264fc43c59993c038c1d71264cf50bd0",
+    "u3-T600.mp4.json": "cc0973812066661152a964d9375a17ef158b1be8936b7f7c736eb992e44544b6",
+    "u3-T600.png": "fb45f9e498c5f95f9ad8fcc427b5f6ac1521b3ff25371850a8061145bf6d21e6"
+  },
+  "helpers_sha256": {
+    "/home/tshi/lammps/matterweave-gui/matterweave_gui/media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "/home/tshi/lammps/matterweave-gui/matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884"
+  },
+  "program_sha256": "40b5aa34a32e1f85956d04157c2d2cca425f4a5f44f3d653727de0e532253d66",
+  "environment": {
+    "pillow": "13.0.0",
+    "imageio_ffmpeg": "0.8.2",
+    "ffmpeg_sha256": "0d709a0bed1a43f24cd2c420878c63afea4580671b6949ad19ed124572f3bc3d"
+  },
+  "scope": "One fresh NPT parent per potential and temperature. Actual coordinate frames, physical-time labels, no interpolation. Movies illustrate trajectories, not ensemble uncertainty or equilibration."
+}
