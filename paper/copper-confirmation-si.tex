@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,booktabs,graphicx,hyperref,placeins}
+\usepackage{amsmath,booktabs,graphicx,hyperref,placeins,longtable,array}
 \usepackage[numbers,sort&compress]{natbib}
 \setlength{\emergencystretch}{2em}
 \renewcommand{\thesection}{S\arabic{section}}
@@ -14,12 +14,20 @@
 \input{generated/copper-curvature-numbers}
 \input{generated/copper-ensemble-numbers}
 \input{generated/copper-mechanism-numbers}
+\input{generated/copper-sampling-numbers}
 \title{Supporting information: Temperature, dilation and path dependence\\
 of the isothermal elasticity of FCC copper}
 \author{Author names and affiliations to be supplied}
 \date{December 2026}
 \begin{document}
 \maketitle
+
+The primary independent four-corner cohort is presented first.
+Sections~\ref{sec:si-mechanism} and~\ref{sec:si-sampling} then give the
+exploratory curvature split and the conditional post-review sampling study.
+The earlier campaigns are preserved from Section~\ref{sec:si-history};
+their windows and reuse of parents remain specific to those campaigns.
+
 \section{Fresh common-window confirmation}
 The fresh experiment is defined by
 \path{paper/copper-ensemble-protocol.json}, committed before collection,
@@ -245,6 +253,17 @@ shares of their estimator's C--A total. They are not component-specific volume
 fractions. The archive additionally retains reverse-path and interaction
 contrasts, complete covariance matrices and their variance-closure checks.}
 \end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{copper-ensemble-components.pdf}
+\caption{Contributions to C--A under the primary energy increment and the
+primary analytic cutoff shell. Energy affine curvature includes cutoff
+crossings; the analytic route separates regular curvature and the boundary
+term. Both use the same dense potential-virial fluctuation estimate.
+These conditional component changes are not the fixed-volume and dilation
+contrasts. Their summed uncertainties require joint covariance.}
+\label{fig:si-fresh-components}
+\end{figure}
 \begin{table}[htbp]\centering\scriptsize
 \resizebox{\linewidth}{!}{\input{generated/copper-ensemble-experiment}}
 \caption{Model minus smoothed author-report shear values at matching
@@ -300,7 +319,155 @@ saved report without recomputing uncertainty, distinguishes parameter
 curves from reference bands, and exports the selected values, diagnostic
 margins and source hash. Figure export is optional; it changes no estimates.
 
+\section{Exploratory gauge-invariant regular-curvature split}
+\label{sec:si-mechanism}
+This analysis uses all 3072 primary configurations of the original 64
+unstrained branches, with the same $[64,160)$~ps window. It adds no
+trajectories or independent parents. Its definition was recorded with the
+targeted follow-up analysis protocol after review of the original cohort.
+The two groups $D$ and $R$ are defined in Eq.~\ref{eq:si-gauge-split}:
+\begin{equation}
+ D=\sum_i F''(\rho_i)(\rho'_i)^2,\qquad
+ R=\sum_i F'(\rho_i)\rho''_i+
+ \sum_{i<j}[\phi''(r_{ij})(r'_{ij})^2+\phi'(r_{ij})r''_{ij}].
+ \label{eq:si-gauge-split}
+\end{equation}
+For simple shear $r'=xy/r$ and $r''=y^2/r-x^2y^2/r^3$.
+We use derivatives of the original cubic-Hermite tables, retaining the
+original cutoff boundary and potential-virial fluctuation terms separately.
+Both groups are invariant under $f\mapsto sf$,
+$F(t)\mapsto F(t/s)+at/s$ and $\phi\mapsto\phi-2af$.
+This avoids the arbitrary pair/embedding allocation associated with EAM
+gauge freedom \cite{brommer2007}. These transformations are applied to
+derivatives algebraically, not to a new table: retabulating an equivalent
+analytic interaction could introduce interpolation differences.
+
+Every configuration is tested at $a=-0.7,0,0.7$ and $s=0.25,1,4$.
+The maximum split-closure and gauge errors are both
+$9.1\times10^{-13}$~eV, below the recorded $10^{-8}$~eV tolerance.
+An independent two-atom control has $F(\rho)=\rho^2$,
+$f(r)=(3-r)^2$ and zero pair energy. With $u=3-r$, its exact
+$D=16u^2(r')^2$ and $R=8u^2(r')^2-8u^3r''$ reproduce the
+split and the finite difference of $U=2(3-r)^4$.
+
+The following GPa intervals retain the joint covariance of all components,
+paired AB/CD parent blocks and independent cold/warm preparations.
+The fluctuation interaction and summed analytic interaction remain
+unresolved for both models; a resolved regular component alone does not
+determine a precise share of that total interaction.
+
+\begin{table}[htbp]\centering
+\resizebox{\linewidth}{!}{\input{generated/copper-mechanism-u3}}
+\caption{Universal-3 exploratory component contrasts. Five decimals expose
+the small $D$ term; they do not imply calibrated physical precision.}
+\end{table}
+\begin{table}[htbp]\centering
+\resizebox{\linewidth}{!}{\input{generated/copper-mechanism-mishin}}
+\caption{Mishin EAM1 exploratory component contrasts, with the same
+definitions. The cutoff boundary is negligible at this displayed precision.}
+\end{table}
+
+
+\section{Targeted diagnostic sampling study}
+\label{sec:si-sampling}
+The design in \path{paper/copper-sampling-protocol.json} and its separately
+recorded analysis definitions follow review of the original results.
+Selection is conditional on the original Mishin A residual and C window
+shift, not an independent prospective confirmation of those observations.
+There are 16 exact native continuations and 136 fresh source branches,
+all 800~ps: 12.8~ns and 108.8~ns, respectively. These durations are
+computational effort, not independent sample counts. Eight original
+parent clusters per selected state are reused; no NPT parent is added.
+The complete four-corner interaction is not repeated in this study.
+
+At 864 atoms, source unstrained A has Langevin/Nose--Hoover at 2~fs;
+source unstrained C has both at 1 and 2~fs. Source A strain branches
+compare Langevin at $h=0.005,0.0025$ and Nose--Hoover at $h=0.005$;
+source C uses Nose--Hoover at $h=0.005$. An additional 2048-atom C
+Nose--Hoover triplet has $\gamma=-0.005,0,+0.005$. All signed branches
+retain their parent identity. Langevin signed amplitudes share a bath seed
+within parent and state. This paired construction does not estimate a
+noise-reduction gain or add independent parent clusters.
+
+The 2048-atom cell is fresh FCC at the same lattice length per unit cell
+as the corresponding original parent. Positions have independent uniform
+$\pm0.015$-angstrom perturbations. Maxwell velocities have their center of
+mass removed without temperature rescaling. It is a size/preparation
+sensitivity at matched lattice length, not an exact tiled continuation of
+an 864-atom microstate or a thermodynamic-limit extrapolation.
+Nose--Hoover uses three chain variables, one thermostat loop and 0.1-ps
+damping. Langevin uses 0.1-ps damping and zero net random force. All thermal
+estimates subtract three degrees of freedom. Source branches start with
+native checkpoint coordinates and velocities but new bath phases; they
+are not exact source checkpoint continuations. Native branches preserve
+the complete original physical and counter-based random phase.
+
+Elapsed time begins at each new branch's start. The primary window is
+$[320,800)$~ps; halves are $[320,560)$ and $[560,800)$~ps, and prefixes
+are $[320,480)$ and $[320,640)$~ps. Scalars and potential virials are
+recorded every 0.05~ps, coordinates every 10~ps. Primary curvature uses
+48 configurations and 9600 potential-virial samples per parent. The
+endpoint at 800~ps is retained for integrity checks and excluded from
+inference. Additional virial cadences are 0.2, 1 and 2~ps; no preferred
+cadence, sampler, timestep or outcome-dependent extension is selected.
+
+The same canonical definition uses the nominal target temperature,
+population variance ($ddof=0$), $h=10^{-4}$ and a 0.003-angstrom analytic
+shell. At every saved unstrained configuration, energy and potential
+virial must reproduce the recorded engine fields within $10^{-7}$~eV;
+regular split closure and each gauge transformation must agree within
+$10^{-8}$~eV. The 13 short implementation gates compare same-state
+fields, with all five recorded scalar-time points compared in eight
+deterministic Nose--Hoover gates.
+Langevin random streams differ between engines. Every source scalar table
+is independently decoded from the original console with the recorded unit
+conversions; all 16 terminal native checkpoints are checked against their
+last coordinates and scalar fields. These checks validate
+recording and derivatives, not canonical sampling or physical accuracy.
+
+All intervals use eight original parent clusters and pointwise $t_7$
+scaling with uncalibrated coverage. Source curvature and finite-strain
+contrasts retain parent covariance; A/C thermal differences propagate
+independent cold/warm group variances. Repeated halves and prefixes,
+thermostat branches, signed strains and configurations are not additional
+independent parents. The new-minus-original native contrast changes elapsed
+time, window length and recording cadence together; it does not isolate
+one of those effects. All numerical margins are $\pm0.2$~GPa using the
+whole interval. Failure or unresolved outcomes remain in the complete table.
+
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-sampling-responses}}
+\caption{All primary diagnostic curvature conditions. MW denotes the
+native exact continuation; LMP denotes a fresh source branch; L and NH
+mean Langevin and Nose--Hoover. Every estimate has eight reused parents.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-sampling-moments}}
+\caption{Primary unstrained thermal moments and total normal pressure.
+The kinetic-variance ratio is the recorded population variance divided by
+$(3N-3)(k_BT_{\rm target})^2/2$. A canonical value of one is a descriptive
+reference, not a separately registered acceptance test. The response
+formula retains the nominal target temperature for every sampler.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-sampling-strain}}
+\caption{All source finite-strain conditions, including the smaller A
+amplitude and the larger C cell. Same-state normal pressure gives the
+second Piola transformation; it does not unload the states.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-sampling-thermal}}
+\caption{Diagnostic C--A curvature contrasts. Cold and warm groups have
+independent original parent preparations; both variances enter each interval.
+The larger cell is C-only and has no corresponding thermal contrast.}
+\end{table}
+\FloatBarrier
+\begingroup\scriptsize
+\input{generated/copper-sampling-diagnostics}
+\endgroup
+
 \section{Earlier campaigns and controls}
+\label{sec:si-history}
 The following sections preserve the earlier studies' definitions,
 observations and numerical limitations. Their original ``primary'' windows
 refer to the specific historical campaign being described. They do not
@@ -1165,58 +1332,13 @@ frames/s. Their approximately 15.06-s display durations represent 48~ps,
 without coordinate interpolation; source steps, decoded frame counts and
 final checkpoint coordinates are verified.
 
-\section{Exploratory gauge-invariant regular-curvature split}
-This analysis uses all 3072 primary configurations of the original 64
-unstrained branches, with the same $[64,160)$~ps window. It adds no
-trajectories or independent parents. Its definition was recorded with the
-targeted follow-up analysis protocol after review of the original cohort.
-The two groups $D$ and $R$ are defined in Eq.~\ref{eq:si-gauge-split}:
-\begin{equation}
- D=\sum_i F''(\rho_i)(\rho'_i)^2,\qquad
- R=\sum_i F'(\rho_i)\rho''_i+
- \sum_{i<j}[\phi''(r_{ij})(r'_{ij})^2+\phi'(r_{ij})r''_{ij}].
- \label{eq:si-gauge-split}
-\end{equation}
-For simple shear $r'=xy/r$ and $r''=y^2/r-x^2y^2/r^3$.
-We use derivatives of the original cubic-Hermite tables, retaining the
-original cutoff boundary and potential-virial fluctuation terms separately.
-Both groups are invariant under $f\mapsto sf$,
-$F(t)\mapsto F(t/s)+at/s$ and $\phi\mapsto\phi-2af$.
-This avoids the arbitrary pair/embedding allocation associated with EAM
-gauge freedom \cite{brommer2007}. These transformations are applied to
-derivatives algebraically, not to a new table: retabulating an equivalent
-analytic interaction could introduce interpolation differences.
-
-Every configuration is tested at $a=-0.7,0,0.7$ and $s=0.25,1,4$.
-The maximum split-closure and gauge errors are both
-$9.1\times10^{-13}$~eV, below the recorded $10^{-8}$~eV tolerance.
-An independent two-atom control has $F(\rho)=\rho^2$,
-$f(r)=(3-r)^2$ and zero pair energy. With $u=3-r$, its exact
-$D=16u^2(r')^2$ and $R=8u^2(r')^2-8u^3r''$ reproduce the
-split and the finite difference of $U=2(3-r)^4$.
-
-The following GPa intervals retain the joint covariance of all components,
-paired AB/CD parent blocks and independent cold/warm preparations.
-The fluctuation interaction and summed analytic interaction remain
-unresolved for both models; a resolved regular component alone does not
-determine a precise share of that total interaction.
-
-\begin{table}[htbp]\centering
-\resizebox{\linewidth}{!}{\input{generated/copper-mechanism-u3}}
-\caption{Universal-3 exploratory component contrasts. Five decimals expose
-the small $D$ term; they do not imply calibrated physical precision.}
-\end{table}
-\begin{table}[htbp]\centering
-\resizebox{\linewidth}{!}{\input{generated/copper-mechanism-mishin}}
-\caption{Mishin EAM1 exploratory component contrasts, with the same
-definitions. The cutoff boundary is negligible at this displayed precision.}
-\end{table}
-
 \section{Scope}
-Two established potentials, two temperatures, finite cells up to 1372 atoms,
+Two established potentials, two temperatures, finite cells up to 2048 atoms,
 finite strains and finite observation windows delimit the study. Only the
 original universal-3 campaign measures the complete tensor response; the
-larger-cell and Mishin comparisons are shear extensions. Both specified
+larger-cell and Mishin comparisons are shear extensions. The new 2048-atom
+source sensitivity covers only C and does not supply a large-cell
+four-corner confirmation. Both specified
 volume paths include loaded intermediate reference states. Approximate
 pointwise intervals have no simultaneous-coverage guarantee. Experimental
 context also requires the thermodynamic and specimen distinctions stated

@@ -8,6 +8,7 @@
 \input{generated/copper-ensemble-numbers}
 \input{generated/copper-review-numbers}
 \input{generated/copper-mechanism-numbers}
+\input{generated/copper-sampling-numbers}
 \title{Temperature, dilation and stress convention in the shear softening\\
 of FCC copper under two embedded-atom models}
 \author{Author names and affiliations to be supplied}
@@ -15,34 +16,31 @@ of FCC copper under two embedded-atom models}
 \begin{document}
 \maketitle
 \begin{abstract}
-A heated crystal changes both its volume and the configurations sampled at
-that volume. We separate these effects on the isothermal shear response of
-initially defect-free FCC copper under two established embedded-atom
-potentials. A fresh common-window experiment uses 32 independent 864-atom
-parent preparations at 300 and 600~K and completes both orders of heating
-and dilation. The universal-3 potential assigns volume fractions
-$\EnsembleUThreeNativeCauchyOriginalMean$ and
+A heated crystal changes both its volume and its sampled configurations.
+We ask how these changes divide the shear softening of initially
+defect-free FCC copper under two established embedded-atom potentials.
+A common-window experiment uses 32 independent 864-atom parents at 300
+and 600~K and completes both orders of heating and dilation. Universal-3
+assigns volume fractions $\EnsembleUThreeNativeCauchyOriginalMean$ and
 $\EnsembleUThreeNativeCauchyReverseMean$ to the two Cauchy-stress paths;
 Mishin EAM1 assigns $\EnsembleMishinNativeCauchyOriginalMean$ and
-$\EnsembleMishinNativeCauchyReverseMean$. Transforming the same loaded-state
-tensors to second Piola stress changes these assignments. Paired-parent
-covariance distinguishes the path interaction from uncertainty in the
-reference cells. An independent configurational response resolves regular
-affine curvature, a cutoff boundary contribution and virial fluctuations.
-The fluctuation shares of its total thermal change are
-$\EnsembleUThreeAnalyticFluctuationShareMean$ and
-$\EnsembleMishinAnalyticFluctuationShareMean$ for universal-3 and Mishin,
-respectively, distinct from their volume-path assignments.
-All recorded derivative increments and cutoff-shell widths are retained.
-The full declared cross-route diagnostic is met in
-\EnsembleConvergedStates\ of eight states, which bounds interpretation of
-the microscopic decomposition. These checks do not resolve an observed
-time-window shift. An exploratory gauge-invariant split associates the
-resolved Mishin regular interaction with radial and geometric curvature;
-the full fluctuation interaction remains unresolved. Temperature-matched ultrasonic reference
-values distinguish agreement between implementations from agreement with
-copper. The resulting thermal partition is conditional on the potential,
-path and stress observable; it is not a universal material fraction.
+$\EnsembleMishinNativeCauchyReverseMean$. Transforming the same loaded
+states to second Piola stress changes these assignments more than reversing
+the path. A configurational estimator separates regular affine curvature,
+a cutoff boundary term and virial fluctuations. In an exploratory
+gauge-invariant split, the explicit nonlinear-density contribution opposes
+the own-volume thermal softening, while the remaining regular contribution
+softens. Mishin resolves a regular mixed contrast, but its fluctuation and
+summed analytic interactions remain unresolved. A conditional 800-ps study
+reuses the original Mishin parents: native A curvature changes by
+$\SamplingNativeALangevinTwoFsSmallOriginalDifferenceMean$~GPa across
+windows, while halving source A strain amplitude changes its response by
+$\SamplingSourceALangevinTwoFsSmallAmplitudeDifferenceMean$~GPa.
+The native warm-window and larger-cell comparisons remain inconclusive at the
+prespecified $\pm0.2$-GPa margin. Temperature-matched ultrasonic reference
+values distinguish numerical consistency from agreement with copper.
+The resulting thermal partition describes an identified potential, path,
+stress observable and sampling protocol.
 \end{abstract}
 
 \section{Introduction}
@@ -79,8 +77,8 @@ are also established \cite{griesser2023}. Our material-specific question is
 which parts of the thermal and mixed contrasts survive changes of path,
 stress definition and sampling, rather than a new elastic estimator.
 
-We focus the new experiment on shear at two temperatures and matched cell
-size. Longer common windows and independent preparations separate this
+The primary four-corner experiment measures shear at two temperatures and
+matched cell size. Longer common windows and independent preparations separate this
 confirmation from earlier reused-parent sensitivity tests. Microscopic
 curvature is evaluated by energy differences, conjugate potential virials,
 and an analytic derivative including a cutoff boundary term. Matched
@@ -189,8 +187,8 @@ adds total $P_{yy}$. These conventions specify how the configurational
 formula relates to a general elastic fluctuation expression
 \cite{krief2021} and to Eq.~\eqref{eq:stress}.
 
-For each unstrained branch, all 48 configurations at 2-ps cadence in the
-primary window supply affine curvature. All 480 potential-virial samples
+In the primary cohort, all 48 configurations at 2-ps cadence in each
+unstrained branch's primary window supply affine curvature. All 480 potential-virial samples
 at 0.2-ps cadence supply the population variance. We retain five strain
 increments $h=10^{-3},3\times10^{-4},10^{-4},3\times10^{-5},10^{-5}$.
 Energy second differences are accumulated from embedding and pair energy
@@ -319,12 +317,14 @@ The supplement retains every source/native state difference and comparisons
 with the earlier 864-atom study. Fresh parents, longer common windows and
 newly estimated NPT reference cells change together here; their separate
 causal effects cannot be inferred from that comparison. The earlier
-1372-atom universal-3 extension is a size sensitivity, not a size extrapolation
-for the fresh cohort or a matched large-cell Mishin experiment.
+1372-atom extension covers universal-3. The conditional 2048-atom source
+check below covers only Mishin C; neither repeats a large-cell four-corner
+confirmation.
 
-\subsection{Microscopic decomposition and numerical resolution}
-Figure~\ref{fig:components} resolves the C--A change by the energy-difference
-and analytic-plus-boundary definitions. The full six-check diagnostic is
+\subsection{Microscopic decomposition}
+The energy-difference and analytic-plus-boundary decompositions of C--A
+are compared in the supporting information. Figure~\ref{fig:mechanism}
+further resolves the analytic regular contribution. The full six-check diagnostic is
 met in \EnsembleConvergedStates\ of eight states; the five checks in the
 original MD protocol are met in \EnsembleProtocolStates\ of eight states. The complete
 increment and shell sweeps, paired diagnostic intervals, method-minus-strain
@@ -380,16 +380,7 @@ $[\ReviewMishinCEnergyHalfDifferenceLower,
 reuse those configurations and therefore cannot establish equilibration
 or exclude a common sampling bias.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=.97\linewidth]{copper-ensemble-components.pdf}
-\caption{Contributions to C--A under the primary energy increment and the
-primary analytic cutoff shell. Energy affine curvature includes cutoff
-crossings; the analytic route separates regular curvature and the boundary
-term. Both use the same dense potential-virial fluctuation estimate.
-These conditional component changes are not the fixed-volume and dilation
-contrasts. Their summed uncertainties require joint covariance.}
-\label{fig:components}
-\end{figure}
+
 
 The independent derivative routes distinguish two effects that agreement
 between programs alone cannot separate. Second differences can amplify
@@ -423,6 +414,18 @@ $\sum_i\rho''_i=2\sum_{i<j}[f''(r)(r')^2+f'(r)r'']$.
 We test these identities on every primary configuration using derivative
 transformations, without retabulating or changing the interaction.
 
+The nonlinear density contribution increases on going from A to C:
+$\MechanismUThreeChangeNonlinearDensityMean$~GPa for universal-3 and
+$\MechanismMishinChangeNonlinearDensityMean$~GPa for Mishin. In this
+original cohort it therefore opposes the net thermal softening. The
+remaining regular changes are instead
+$\MechanismUThreeChangeRemainingRegularMean$ and
+$\MechanismMishinChangeRemainingRegularMean$~GPa, respectively.
+This does not reduce the mechanism to a pair interaction: $R$ retains
+the embedding derivative $F'\rho''$ as well as pair curvature and geometric
+terms. It identifies which specified part of the many-body response
+contributes to softening without an arbitrary pair/embedding energy split.
+
 For Mishin, the regular mixed contrast is concentrated in $R$:
 $\MechanismMishinInteractionRemainingRegularMean$
 $[\MechanismMishinInteractionRemainingRegularLower,
@@ -433,8 +436,10 @@ $R$ gives $\MechanismUThreeInteractionRemainingRegularMean$
 $[\MechanismUThreeInteractionRemainingRegularLower,
 \MechanismUThreeInteractionRemainingRegularUpper]$~GPa and remains
 unresolved. Thus the resolved regular interaction of Mishin is associated
-with radial and geometric curvature of the thermally sampled environments,
-rather than the explicitly nonlinear density term.
+with the remaining radial and geometric curvature, while the explicit
+$F''(\rho)(\rho')^2$ contribution is small. Because $R$ also depends
+on $F'(\rho)$, this does not remove embedding nonlinearity from the
+response.
 This is a statement about this decomposition of these configurations.
 The fluctuation interaction still spans zero, as does the total interaction
 of the analytic-plus-boundary estimator; it prevents a precise microscopic
@@ -452,13 +457,120 @@ added. The full numerical tables are retained in the supplement.}
 \label{fig:mechanism}
 \end{figure}
 
-The source controls evaluate all five increments, both signs and zero at
-the first primary configuration of all 64 unstrained branches. Agreement
-of 960 static energy/virial observations tests implementation of the path.
-It does not establish a source fluctuation-trajectory ensemble, convergence
-of a small energy difference, or agreement with experiment. Earlier
-archived configurations provide a separate preflight, without increasing
-the count of new parents.
+The original cohort's static source controls are retained in the
+supporting information. They test energy and virial derivatives. The
+conditional study below separately adds source fluctuation trajectories.
+
+\subsection{Targeted sampling and mechanical-response diagnostics}
+The original A residual and C time-window shift motivate a separate,
+conditional diagnostic study of Mishin A/C. Sixteen native trajectories
+continue the exact saved Langevin phase for 800~ps. Another 136 LAMMPS
+trajectories use freshly initialized bath phases: A compares Langevin and
+Nose--Hoover at 2~fs; C compares both at 1 and 2~fs. At A, Langevin strain
+amplitudes 0.0025 and 0.005 test mechanical nonlinearity. Matched
+Nose--Hoover strain branches at A/C and a 2048-atom C cell test the
+curvature/strain residual and one finite-size sensitivity. The larger
+cells have the same parent-specific lattice length per unit cell,
+without a new NPT preparation. Thus these branches add no independent
+reference-cell parents and do not repeat the four-corner interaction at
+larger size.
+
+Both protocols were recorded before production. All trajectories stop
+at the fixed 800-ps endpoint; the primary $[320,800)$~ps window is measured
+from the new branch start. Native elapsed zero is the original branch's
+160-ps endpoint. Forty-eight configurations and 9600 potential-virial
+samples per primary parent supply the same energy, virial and
+analytic-plus-boundary responses. Registered half windows, prefixes and
+virial cadences are retained. Every paired diagnostic uses eight original
+parent clusters and a whole-interval $\pm0.2$-GPa margin; an interval
+containing zero does not establish equivalence. This study diagnoses the
+selected discrepancies and does not replace the original independent
+four-corner cohort.
+
+At A, source Langevin energy curvature minus the $h=0.005$ strain response
+is $\SamplingSourceALangevinTwoFsSmallBaseResidualMean$
+$[\SamplingSourceALangevinTwoFsSmallBaseResidualLower,
+\SamplingSourceALangevinTwoFsSmallBaseResidualUpper]$~GPa. At $h=0.0025$
+the residual is $\SamplingSourceALangevinTwoFsSmallFineResidualMean$
+$[\SamplingSourceALangevinTwoFsSmallFineResidualLower,
+\SamplingSourceALangevinTwoFsSmallFineResidualUpper]$~GPa.
+Both intervals include zero and meet the registered practical margin.
+Reducing the amplitude changes the strain response by
+$\SamplingSourceALangevinTwoFsSmallAmplitudeDifferenceMean$
+$[\SamplingSourceALangevinTwoFsSmallAmplitudeDifferenceLower,
+\SamplingSourceALangevinTwoFsSmallAmplitudeDifferenceUpper]$~GPa.
+This interval \SamplingSourceALangevinTwoFsSmallAmplitudeDifferenceZeroDecision{}
+but \SamplingSourceALangevinTwoFsSmallAmplitudeDifferenceMarginDecision{}
+the practical margin. Its magnitude is much smaller than the original
+A curvature-minus-strain residual. Two amplitudes establish this particular
+finite-amplitude contrast, without a zero-strain extrapolation.
+The source Nose--Hoover residual at $h=0.005$ is
+$\SamplingSourceANHTwoFsSmallBaseResidualMean$
+$[\SamplingSourceANHTwoFsSmallBaseResidualLower,
+\SamplingSourceANHTwoFsSmallBaseResidualUpper]$~GPa; its interval
+\SamplingSourceANHTwoFsSmallBaseResidualMarginDecision{} the margin.
+Thus the matched longer Langevin comparison does not reproduce the
+original resolved A residual, while the Nose--Hoover curvature-minus-strain
+comparison remains inconclusive.
+
+The exact native A continuation separately gives a new-minus-original
+curvature contrast of
+$\SamplingNativeALangevinTwoFsSmallOriginalDifferenceMean$
+$[\SamplingNativeALangevinTwoFsSmallOriginalDifferenceLower,
+\SamplingNativeALangevinTwoFsSmallOriginalDifferenceUpper]$~GPa;
+its interval \SamplingNativeALangevinTwoFsSmallOriginalDifferenceZeroDecision.
+These measurements expose sensitivity of the original curvature estimate
+to observation conditions. The new-minus-original comparison changes
+elapsed time, window length and recording cadence together and cannot
+identify one of those effects alone.
+
+At C, the native late-minus-early energy response is
+$\SamplingNativeCLangevinTwoFsSmallHalfMean$
+$[\SamplingNativeCLangevinTwoFsSmallHalfLower,
+\SamplingNativeCLangevinTwoFsSmallHalfUpper]$~GPa. Its interval
+\SamplingNativeCLangevinTwoFsSmallHalfDecision{} the $\pm0.2$-GPa criterion.
+The new-minus-original native C contrast is
+$\SamplingNativeCLangevinTwoFsSmallOriginalDifferenceMean$
+$[\SamplingNativeCLangevinTwoFsSmallOriginalDifferenceLower,
+\SamplingNativeCLangevinTwoFsSmallOriginalDifferenceUpper]$~GPa;
+its interval \SamplingNativeCLangevinTwoFsSmallOriginalDifferenceZeroDecision.
+The later window does not reproduce a resolved positive half-window shift,
+but its uncertainty still prevents a practical-equivalence conclusion.
+All repeated windows retain the same eight parent clusters.
+
+Recording cadence also changes the inferred fluctuation response. For
+source C Langevin at 2~fs, using 1-ps rather than 0.05-ps virial observations
+changes the energy-route estimate by
+$\SamplingSourceCLangevinTwoFsSmallOnePsCadenceDifferenceMean$
+$[\SamplingSourceCLangevinTwoFsSmallOnePsCadenceDifferenceLower,
+\SamplingSourceCLangevinTwoFsSmallOnePsCadenceDifferenceUpper]$~GPa.
+Each cadence comparison holds affine configurations fixed; this change
+therefore comes entirely from the finite-record potential-virial variance.
+Agreement between derivative routes cannot detect that shared sensitivity.
+All cadence outcomes are retained alongside the registered 0.05-ps primary
+estimate, without selecting a preferred result after inspection.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{copper-sampling-controls.pdf}
+\caption{Conditional Mishin sampling controls. Primary energy-route
+curvature responses (blue circles) and matched source finite-strain
+responses (orange squares at $h=0.005$, triangles at $h=0.0025$) are shown
+above. Native exact continuations and fresh source branches have distinct
+bath phases. Below are the registered late-minus-early contrasts, with
+the $\pm0.2$-GPa band. Each pointwise interval uses eight reused parent
+clusters; it has no calibrated or simultaneous-coverage guarantee.
+All sampler, timestep, cadence, prefix, size/preparation and paired
+curvature-minus-strain outcomes remain in the supporting information.}
+\label{fig:sampling}
+\end{figure}
+
+The curvature and strain contrasts between 2048 and 864 atoms at C include
+zero but are not wholly inside the practical margin. That sensitivity
+remains inconclusive and changes size and fresh preparation together at
+a matched lattice length. Neither these intervals nor a passed pointwise
+diagnostic establish exact canonical sampling. The original B/D
+fluctuation uncertainty and full four-corner microscopic interaction remain
+unresolved by this selected A/C study.
 
 \subsection{Temperature-matched experimental context}
 Chang and Himmel reported high-temperature ultrasonic constants for copper
@@ -492,6 +604,12 @@ empirical potential and finite-size/finite-window bias is not absorbed into
 those narrow intervals. Shared calibration information further limits an
 interpretation as independent predictive validation.
 
+The ultrasonic constants are small-amplitude responses; the primary
+computed quantity is a secant at an identified finite strain. The
+amplitude and curvature controls retain this distinction. Endpoint
+discrepancies can include force-field, finite-deformation, finite-size and
+finite-window effects rather than a pure force-field error.
+
 Both potentials lie below the smoothed experimental endpoints.
 The native model-minus-report differences at 300 and 600 K are
 $\EnsembleUThreeNativeReferenceColdDifferenceMean$ and
@@ -516,21 +634,41 @@ a stress convention to be physically defined. Matching a numerical
 implementation does not remove discrepancy from temperature-matched copper
 reference values.
 
-The configurational decomposition adds a second level of qualification:
-regular affine curvature, a cutoff boundary contribution and virial
-fluctuations depend on a resolved derivative definition and adequate
-sampling near the cutoff. Every declared increment and shell width is
-reported, including inconclusive diagnostics. These results concern
-classical, initially defect-free periodic crystals, two temperatures,
-finite shear and finite observation windows. They do not establish a
-universal microscopic origin of copper's softening or resolve electronic,
-quantum or defect-mediated contributions.
+The regular decomposition supplies a narrower physical statement.
+In the primary four-corner cohort, the explicit nonlinear-density
+curvature increases between A and C, opposing softening; the remaining regular curvature
+and virial fluctuations decrease. The remaining term includes embedding
+as well as pair and geometric contributions. Its resolved Mishin regular
+interaction does not assign the complete finite-strain interaction because
+the summed analytic and fluctuation interactions remain unresolved.
+
+The conditional longer study finds a small A strain-amplitude effect and
+a changed native A curvature estimate across observation windows.
+The matched source Langevin residual meets the declared margin at both
+amplitudes, while the warm native window and larger-cell comparisons
+remain inconclusive. Coarsening the same virial record can alter the
+fluctuation response even when derivative routes agree. The microscopic
+shares therefore remain conditional on the stated derivative and sampling
+definitions. These results concern classical, initially defect-free
+periodic crystals, two temperatures, finite strains and finite observation
+windows; electronic, quantum and defect-mediated contributions remain
+outside the calculation.
 
 \section*{Data and author information}
 The complete fresh archive is
 \path{benchmarks/results/copper-ensemble}: 224 matched case pairs,
 35.84~ns per engine, 32 independent new parents, 64 unstrained branches,
 5184 saved configuration sweeps and 960 static source energy/virial evaluations.
+The conditional study contains 16 exact native continuations
+(12.8~ns) and 136 source branches (108.8~ns), all 800~ps, with 5832 saved
+unstrained configurations and 2432152 scalar rows across both engines.
+It adds no independent NPT parents. Its complete archive is
+\path{benchmarks/results/copper-sampling}.
+
+The separate
+\path{benchmarks/results/copper-mechanism} archive reanalyzes 3072 original
+primary configurations; it is an exploratory decomposition, not new MD.
+
 The earlier confirmation, path and targeted-response archives retain all
 1060 records per engine, original checkpoints, six coordinate movies and
 all earlier diagnostic discrepancies. Their combined 78.656~ns per engine
@@ -538,6 +676,7 @@ includes 11.008~ns of conditional replayed prefixes; aggregate duration is
 not a count of independent samples. Exact pre-confirmation article and
 supplement snapshots remain under \path{paper/history/}. The supporting
 information contains the detailed controls and reproduction commands.
+
 Author names, affiliations, funding, contributions and conflict declarations
 remain to be supplied before external submission.
 \bibliographystyle{unsrtnat}
