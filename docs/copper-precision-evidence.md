@@ -53,3 +53,30 @@ python -m benchmarks.publish_copper_precision archive --data build/copper-precis
 Its separate receipt records the file size and streaming SHA-256 digest.
 The archive is kept outside Git. An archive checksum identifies retained
 bytes; it is not a download location or evidence that those bytes are public.
+
+## Checking completed cases during collection
+
+Independent raw decoding and scalar-estimator checks can run as soon as each
+case and its analysis are complete, without waiting for the whole campaign:
+
+```bash
+python -m benchmarks.copper_precision_audit --watch --workers 1 \
+  --parent-verification build/copper-precision-final-parent-verification.json
+```
+
+This read-only consumer verifies the frozen programs and retains one hashed
+audit per registered trajectory. It can import the exact current 64-parent
+preflight instead of repeating those completed checks. All imported entries
+retain that proof's hash. Native/source companion cases keep their original
+parent linkage and never add independent preparations. An unchanged run can
+use `--resume` with the same parent preflight. Without `--watch`, it audits
+the currently available completed cases and reports an explicitly partial
+status. Files still being written are left for a later poll.
+
+The per-case checks cover original printed columns, coordinate decoding,
+native endpoints and saved window/cadence estimators. They do not produce
+partial interaction conclusions or replace the final complete-cohort
+raw/statistical verifier. Its final interval counts and scientific outcomes
+remain separate. Status and hashed receipts are retained under
+`build/copper-precision-continuous-audit/`; failures preserve their evidence
+and stop this consumer without changing a simulation.
