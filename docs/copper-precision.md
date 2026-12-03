@@ -6,6 +6,11 @@ preparation-confounded size comparison, and an unresolved full microscopic
 temperature-volume interaction. Registration is a study design, not a result.
 The previous observations and their uncertainty remain published unchanged.
 
+The separately registered [native warm-state companion](copper-native-precision.md)
+directly tests the package's earlier C half-window question, with sixteen
+native/source pairs at 2 fs. It reuses sixteen of this study's new warm parents;
+they are not additional independent parents across the combined campaigns.
+
 The collection uses 16 new independent NPT parents per temperature and model,
 64 in total. Each runs for 400 ps at 1 fs; its mean lattice length uses
 [160,400) ps. Both 864-atom and 2048-atom branches receive fresh FCC

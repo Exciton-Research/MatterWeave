@@ -46,6 +46,7 @@ animated previews and figures from the copper and fluid studies.
 - [Fresh common-window copper confirmation and cutoff-aware curvature](copper-ensemble.md)
 - [Diagnostic copper sampling, timestep and strain controls](copper-sampling.md)
 - [Independent copper precision confirmation and balanced-size design](copper-precision.md)
+- [Native/source warm-state precision companion](copper-native-precision.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability
