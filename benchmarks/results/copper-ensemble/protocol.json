@@ -1,0 +1,100 @@
+{
+  "study": "Fresh common-window four-corner copper shear and ensemble curvature",
+  "date": "2026-12-02",
+  "side": 6,
+  "replicas": 8,
+  "temperatures_K": [
+    300,
+    600
+  ],
+  "strain": 0.005,
+  "configuration_ps": 2.0,
+  "virial_ps": 0.2,
+  "models": {
+    "u3": {
+      "file": "Cu_u3.eam",
+      "format": "funcfl",
+      "sha256": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+      "citation": "Foiles, Baskes and Daw, Phys Rev B 33, 7983 (1986)",
+      "seed_base": 104729513
+    },
+    "mishin": {
+      "file": "Cu_mishin1.eam.alloy",
+      "format": "setfl",
+      "sha256": "213fbe42fa3df6dfc12138426db23659ff16e46feefe7f5fb7c34fb769911d41",
+      "citation": "Mishin et al., Phys Rev B 63, 224106 (2001); original LAMMPS tabulation",
+      "seed_base": 154858631
+    }
+  },
+  "settings": {
+    "dt_ps": 0.002,
+    "observation_ps": 0.05,
+    "units": {
+      "kb_eV_per_K": 8.617343e-05,
+      "amu_to_eV_ps2_per_A2": 0.00010364269,
+      "GPa_per_eV_per_A3": 160.2176634,
+      "lammps_bar_per_eV_per_A3": 1602176.5
+    },
+    "initial_lattice_A": 3.615,
+    "initial_displacement_A": 0.015,
+    "npt": {
+      "duration_ps": 160.0,
+      "discard_ps": 64.0,
+      "tdamp_ps": 0.1,
+      "pdamp_ps": 1.0,
+      "tchain": 3,
+      "pchain": 3,
+      "mtk": true,
+      "pressure_GPa": 0.0
+    },
+    "nvt": {
+      "duration_ps": 160.0,
+      "discard_ps": 64.0,
+      "langevin_damp_ps": 0.1,
+      "zero_random_force": true,
+      "strain": 0.005,
+      "modes": [
+        "isotropic",
+        "uniaxial_x",
+        "simple_xy_shear"
+      ]
+    },
+    "recordings": {
+      "cases": []
+    },
+    "trajectory_ps": 2.0
+  },
+  "energy_increments": [
+    0.001,
+    0.0003,
+    0.0001,
+    3e-05,
+    1e-05
+  ],
+  "cutoff_shell_halfwidths_A": [
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "primary_energy_increment": 0.0001,
+  "primary_shell_halfwidth_A": 0.003,
+  "uncertainty": "Eight independently seeded parents per model and reference temperature. A/B share cold parents; C/D share warm parents. Approximate pointwise t7 intervals with uncalibrated coverage. Keep within-parent covariance; frame count is not replica count.",
+  "convergence": {
+    "margin_GPa": 0.2,
+    "criterion": "Each paired pointwise interval for energy versus force curvature at h=1e-4, energy h=3e-4 and 3e-5 versus h=1e-4, and regular-plus-cutoff-shell widths .001 and .01 versus .003 must lie wholly within +/-0.2 GPa to meet this declared diagnostic. Report each state and failure; no data-dependent extension, selecting a preferred increment, or global coverage claim."
+  },
+  "controls": "Eight deterministic 80-step NPT/Nose-Hoover-NVT source gates, two potentials and both temperatures. Unstrained recorded configurations compare analytic regular curvature, finite energy and virial derivatives, and explicit cutoff-shell terms. Fixed model tables unchanged.",
+  "counts": {
+    "independent_parents": 32,
+    "npt_pairs": 32,
+    "nvt_strain_pairs": 128,
+    "nvt_unstrained_pairs": 64,
+    "total_pairs": 224,
+    "duration_ns_per_engine": 35.84,
+    "primary_configurations_per_unstrained": 48,
+    "primary_configurations_total": 3072
+  },
+  "scope": "New independent replication at matched N=864 for both identified models. All cases last 160 ps; all means use [64,160), halves [64,112) and [112,160). No reuse of previous parent states or streams; no changes to either force field. All outcomes and source/native initial states retained. No equilibration certificate or unique material-wide microscopic partition."
+}

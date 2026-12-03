@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-02",
+  "md_protocol_sha256": "4b7778acd95903e75d3ee3594b69d935272b3e5212a301191a05c57531a96408",
+  "mechanical_path": "Fxy=gamma, detF=1; potential energy derivative equals -potential virial xy; no extra kinetic term. Local Green shear adds total Pyy.",
+  "primary_configurations": "All 48 configurations per unstrained branch in [64,160) ps at 2-ps cadence. All 480 potential-virial observations per branch in that same interval at 0.2-ps cadence supply the population variance. Same sampling grid for all curvature routes.",
+  "energy_increments": [
+    0.001,
+    0.0003,
+    0.0001,
+    3e-05,
+    1e-05
+  ],
+  "shell_halfwidths_A": [
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "primary_increment": 0.0001,
+  "primary_shell_halfwidth_A": 0.003,
+  "regular": "Analytic cubic-Hermite EAM second derivative inside the cutoff, including Fpp*(rho_prime)^2 and Fp*rho_second and pair terms.",
+  "boundary": "For numerically continuous cutoff energy: -sum q_c*(r_prime)^2*1[abs(r-rc)<epsilon]/(2*epsilon), q_c=phip_c+(Fp_i+Fp_j)*fp_c. Cutoff energy-jump bound 1e-12 eV, else this route is not valid.",
+  "numerical_routes": "Energy second differences of per-atom embedding and per-pair energy terms, accumulated in np.longdouble; also retain bulk-total energy differences. Virial route uses the analytic conjugate first derivative at +/-h. Neither force field is modified.",
+  "static_oracle": {
+    "selection": "First primary (64 ps) saved configuration of every one of the 64 unstrained branches, all five increments and both signs plus zero.",
+    "configurations": 64,
+    "source_energy_evaluations": 960,
+    "energy_gate_eV": 1e-07,
+    "potential_virial_gate_eV": 1e-07
+  },
+  "diagnostic_margin_GPa": 0.2,
+  "declared_protocol_tests": [
+    "energy 3e-4 minus 1e-4",
+    "energy 3e-5 minus 1e-4",
+    "virial minus energy at 1e-4",
+    "shell .001 minus .003",
+    "shell .01 minus .003"
+  ],
+  "additional_cross_route_test": "Analytic regular plus shell .003 minus energy at 1e-4; report its paired pointwise interval against the same +/-0.2 GPa margin. All six checks must pass for a cross-route convergence diagnostic.",
+  "inference": "Each state retains eight complete parents. State/path contrasts and components retain parent covariance. Whole and half windows, all increments, shell occupancy, covariance centering term and method discrepancies retained. No best-increment selection or outcome-dependent extension.",
+  "registration": "MD protocol and collector were committed before collection. This derivative-analysis definition is frozen before any fresh-parent collection completes or any production configurational-curvature outcome is examined. Motivation comes from the separately archived earlier study."
+}
