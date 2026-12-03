@@ -29,6 +29,16 @@ author review, not a submitted or accepted publication.
   and increment. All eight fresh states meet the six declared numerical checks;
   these checks do not establish exact canonical sampling or remove every
   curvature-versus-strain residual.
+  The [diagnostic review follow-up](../docs/copper-sampling.md) corrects the
+  original prose: the paired Mishin A curvature-minus-strain interval excludes
+  zero, while D includes zero. Its generated decisions use full-precision
+  intervals, and the original paper is retained in
+  `history/copper-ensemble-2026-12-03/`. The original Mishin C window shift is
+  now explicit in the main article. The completed exploratory, gauge-invariant
+  regular-curvature split resolves a remaining radial/geometric Mishin
+  contribution, while the fluctuation interaction remains unresolved. A
+  separately registered 800-ps sampling study is still being collected;
+  registered trajectories are not presented as completed results.
   The [earlier study guide](../docs/copper-confirmation.md) describes the temperature--volume
   experiment, its frozen protocol, 396 matched trajectory pairs, four coordinate
   movies, and all controls. Eight independent parents per condition supply
@@ -235,6 +245,12 @@ The fresh copper figures and tables use `paper/generate_copper_ensemble.py`,
 with all 224 matched pairs, 5184 saved configuration sweeps and 960 source
 evaluations verified before generation. `--ensemble-tools-log` attaches the
 separate fresh scientific-tool test execution to document verification.
+The reviewed interval decisions use `paper/generate_copper_review.py`;
+the gauge-invariant split uses `paper/generate_copper_mechanism.py` and
+`benchmarks/results/copper-mechanism/`. Complete archive reanalysis is recorded
+before figure generation. `--sampling-tools-log` attaches the separate eight
+scientific regression and analytic controls; these do not enlarge the frozen
+core runtime test count.
 Byte-identical figure regeneration requires matching NumPy/Matplotlib
 versions and font settings. Figure-evidence receipts record the producing
 package versions and generator code; the latter fixes the font family.

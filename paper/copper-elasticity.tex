@@ -6,6 +6,8 @@
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 \setlength{\emergencystretch}{2em}
 \input{generated/copper-ensemble-numbers}
+\input{generated/copper-review-numbers}
+\input{generated/copper-mechanism-numbers}
 \title{Temperature, dilation and stress convention in the shear softening\\
 of FCC copper under two embedded-atom models}
 \author{Author names and affiliations to be supplied}
@@ -34,7 +36,10 @@ respectively, distinct from their volume-path assignments.
 All recorded derivative increments and cutoff-shell widths are retained.
 The full declared cross-route diagnostic is met in
 \EnsembleConvergedStates\ of eight states, which bounds interpretation of
-the microscopic decomposition. Temperature-matched ultrasonic reference
+the microscopic decomposition. These checks do not resolve an observed
+time-window shift. An exploratory gauge-invariant split associates the
+resolved Mishin regular interaction with radial and geometric curvature;
+the full fluctuation interaction remains unresolved. Temperature-matched ultrasonic reference
 values distinguish agreement between implementations from agreement with
 copper. The resulting thermal partition is conditional on the potential,
 path and stress observable; it is not a universal material fraction.
@@ -69,6 +74,10 @@ copper already resolve affine, fluctuation and kinetic terms for specified
 strain conventions \cite{krief2021}. Those terms differ from finite
 heating and dilation contributions. A fourth state and a shared-parent
 analysis let us test both distinctions explicitly.
+Analytic elastic derivatives for finite strain and many-body interactions
+are also established \cite{griesser2023}. Our material-specific question is
+which parts of the thermal and mixed contrasts survive changes of path,
+stress definition and sampling, rather than a new elastic estimator.
 
 We focus the new experiment on shear at two temperatures and matched cell
 size. Longer common windows and independent preparations separate this
@@ -356,10 +365,20 @@ $[\EnsembleMishinAEnergyMinusStrainLower,
 \EnsembleMishinAEnergyMinusStrainUpper]$~GPa at A and
 $\EnsembleMishinDEnergyMinusStrainMean$
 $[\EnsembleMishinDEnergyMinusStrainLower,
-\EnsembleMishinDEnergyMinusStrainUpper]$~GPa at D. Both paired intervals
-exclude zero despite all six numerical checks passing. This comparison
+\EnsembleMishinDEnergyMinusStrainUpper]$~GPa at D. The paired interval at A
+\ReviewMishinAEnergyMinusStrainDecision, whereas the interval at D
+\ReviewMishinDEnergyMinusStrainDecision. This comparison
 changes both deformation amplitude and estimation procedure; the cohort
 does not identify their separate contributions to these residuals.
+
+Time sampling remains a separate limitation of this original cohort. At
+Mishin C, the late-minus-early energy-based response is
+$\ReviewMishinCEnergyHalfDifferenceMean$
+$[\ReviewMishinCEnergyHalfDifferenceLower,
+\ReviewMishinCEnergyHalfDifferenceUpper]$~GPa; its interval
+\ReviewMishinCEnergyHalfDifferenceDecision. The derivative-route checks
+reuse those configurations and therefore cannot establish equilibration
+or exclude a common sampling bias.
 
 \begin{figure}[htbp]
 \centering\includegraphics[width=.97\linewidth]{copper-ensemble-components.pdf}
@@ -380,6 +399,58 @@ and its mechanical path. Excluding crossing configurations would change
 the sampled ensemble. Omitting the boundary term would omit part of the
 ensemble derivative of the specified truncated interaction. Retaining both
 terms and their sampling uncertainty makes the limitation explicit.
+
+\subsection{Gauge-invariant resolution of regular curvature}
+A separate exploratory analysis of the original configurations writes
+\begin{equation}
+ \begin{aligned}
+ U''_{\rm regular}&=D+R,\qquad
+ D=\sum_i F''(\rho_i)(\rho'_i)^2,\\
+ R&=\sum_i F'(\rho_i)\rho''_i+
+       \sum_{i<j}\left[\phi''(r_{ij})(r'_{ij})^2+
+                           \phi'(r_{ij})r''_{ij}\right].
+ \end{aligned}
+ \label{eq:gauge-split}
+\end{equation}
+Separating pair and embedding energies alone would depend on EAM gauge
+\cite{brommer2007}. Both $D$ and $R$ instead remain invariant under the
+stated single-element transformations
+$f\mapsto sf$, $F(t)\mapsto F(t/s)+at/s$ and
+$\phi\mapsto\phi-2af$, with $s>0$.
+The factor $s^2$ in $(\rho')^2$ cancels that in $F''$;
+the transfer terms in $R$ cancel because
+$\sum_i\rho''_i=2\sum_{i<j}[f''(r)(r')^2+f'(r)r'']$.
+We test these identities on every primary configuration using derivative
+transformations, without retabulating or changing the interaction.
+
+For Mishin, the regular mixed contrast is concentrated in $R$:
+$\MechanismMishinInteractionRemainingRegularMean$
+$[\MechanismMishinInteractionRemainingRegularLower,
+\MechanismMishinInteractionRemainingRegularUpper]$~GPa.
+The corresponding $D$ contrast is only
+$\MechanismMishinInteractionNonlinearDensityMean$~GPa. For universal-3,
+$R$ gives $\MechanismUThreeInteractionRemainingRegularMean$
+$[\MechanismUThreeInteractionRemainingRegularLower,
+\MechanismUThreeInteractionRemainingRegularUpper]$~GPa and remains
+unresolved. Thus the resolved regular interaction of Mishin is associated
+with radial and geometric curvature of the thermally sampled environments,
+rather than the explicitly nonlinear density term.
+This is a statement about this decomposition of these configurations.
+The fluctuation interaction still spans zero, as does the total interaction
+of the analytic-plus-boundary estimator; it prevents a precise microscopic
+allocation of the independently measured finite-strain interaction.
+Gauge invariance does not identify unique electronic or phonon mechanisms.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{copper-mechanism-components.pdf}
+\caption{Exploratory gauge-invariant split of the original curvature:
+thermal C--A changes (top) and mixed interactions (bottom). The remaining
+regular contribution resolves the Mishin regular interaction, while the
+fluctuation interaction remains unresolved. Pointwise parent intervals
+retain joint AB/CD and component covariance; no independent parents are
+added. The full numerical tables are retained in the supplement.}
+\label{fig:mechanism}
+\end{figure}
 
 The source controls evaluate all five increments, both signs and zero at
 the first primary configuration of all 64 unstrained branches. Agreement

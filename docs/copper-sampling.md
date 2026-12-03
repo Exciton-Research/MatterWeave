@@ -47,6 +47,23 @@ sum must reproduce the earlier analytic result. Linear density-transfer and
 density-rescaling controls test their gauge invariance. This is an exploratory
 analysis of the existing four-corner data; it adds no independent parents.
 
+The completed mechanism archive is `benchmarks/results/copper-mechanism`.
+All 3072 primary configurations reproduce the original regular curvature;
+maximum closure and gauge errors are both 9.1e-13 eV. For Mishin the remaining
+regular mixed contrast is -0.41602 [-0.48211,-0.34994] GPa, compared with
++0.00123 [0.00098,0.00148] GPa from the nonlinear density term. The
+fluctuation interaction and summed analytic interaction still include zero.
+This resolves a regular contribution, not the complete microscopic origin
+of the independently measured finite-strain interaction. The two groups do
+not identify unique electronic or phonon mechanisms.
+
+The original paper's A/D interval wording is corrected using generated
+full-precision decisions, with a regression against the original parent
+values. The reviewed sources, PDFs and receipts remain byte-exact under
+`paper/history/copper-ensemble-2026-12-03`. The original Mishin C late-minus-
+early response is 0.689 [0.179,1.198] GPa; agreeing derivative routes on the
+same data cannot remove that sampling qualification.
+
 From the engine checkout, with the recorded NumPy environment, original
 potential file and matching source executable available:
 
