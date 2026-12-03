@@ -6,8 +6,11 @@ publisher already reanalyzes every primary estimator from retained data.
 """
 
 import argparse
+import gzip
+import io
 import json
 from pathlib import Path
+import re
 
 import numpy as np
 
@@ -35,13 +38,39 @@ def verify_gates(gate_path, environment, p):
         maximum_initial_gate_error=max(errors), maximum_NH_trace_error=max(traces))
 
 
+def verify_source_rows(folder, case, p):
+    """Decode the original source console and compare every retained scalar."""
+    text = gzip.decompress((folder/'screen.txt.gz').read_bytes()).decode('ascii')
+    matches = re.findall(r'^\s*Step\s+PotEng\s+KinEng[^\n]*\n(.*?)^\s*Loop time', text, re.M | re.S)
+    if len(matches) != 1:
+        raise ValueError('one complete source thermodynamic table required')
+    original = np.loadtxt(io.StringIO(matches[0]), dtype=float, ndmin=2)
+    count = round(p['duration_ps']/p['scalar_ps'])+1
+    if original.shape != (count, 13) or not np.isfinite(original).all():
+        raise ValueError('original source scalar count differs')
+    bar = p['units']['lammps_bar_per_eV_per_A3']
+    decoded = np.column_stack((original[:, 0], original[:, 0]*case['dt_ps'], original[:, 1:5],
+        original[:, 5:11]*(p['units']['GPa_per_eV_per_A3']/bar),
+        original[:, 11:13]*original[:, 4, None]/bar))
+    rows = read_rows(folder/'energies.csv.gz')
+    recorded = np.column_stack([rows[key] for key in study.FIELDS])
+    if decoded.shape != recorded.shape:
+        raise ValueError('source recording shape differs')
+    error = float(np.max(abs(decoded-recorded)))
+    if error > 1e-10:
+        raise ValueError('retained source scalars differ from original console')
+    return dict(case=case['name'], rows=count, fields=14, maximum_difference=error,
+        original_console_sha256=digest(folder/'screen.txt.gz'), scalar_sha256=digest(folder/'energies.csv.gz'))
+
+
 def verify(data):
     environment, p = verify_registration(data)
     gate_path = data/'implementation-gates/results.json'
     gate_summary = verify_gates(gate_path, environment, p)
-    checkpoints = []
+    checkpoints = []; source_records = []
     for case in study.cases(p):
         if case['engine'] != 'native':
+            source_records.append(verify_source_rows(data/'lammps'/case['name'], case, p))
             continue
         folder = data/'native'/case['name']; path = folder/'checkpoint.npz'; before = digest(path)
         frame = next(iter(restart(path, steps=0, pressure=True)))
@@ -60,8 +89,8 @@ def verify(data):
             raise ValueError('terminal checkpoint fields differ or checkpoint was changed')
         checkpoints.append(dict(case=case['name'], checkpoint_sha256=before,
             step=frame.step, positions_exact=True, maximum_field_error=error, input_unchanged=True))
-    if len(checkpoints) != 16:
-        raise ValueError('all native terminal checkpoints required')
+    if len(checkpoints) != 16 or len(source_records) != 136:
+        raise ValueError('all native checkpoints and original source scalar tables required')
     published = json.loads((data/'verification.json').read_text())
     if not published['passed'] or not published['complete_reanalysis']:
         raise ValueError('complete archive reanalysis required first')
@@ -69,7 +98,9 @@ def verify(data):
         environment_sha256=digest(data/'environment.json'), gates_sha256=digest(gate_path),
         **gate_summary,
         native_terminal_checkpoints=checkpoints,
+        source_scalar_tables=source_records, source_scalar_rows_verified=sum(r['rows'] for r in source_records),
         scope='Precollection gate provenance and all 16 native terminal physical checkpoints. '
+            'Every source scalar is decoded again from its original console with the registered unit conversions. '
             'The separately recorded complete archive reanalysis verifies every estimator; these checks add no independent parents.')
 
 
@@ -77,4 +108,4 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, required=True); parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(); result = verify(args.data.resolve()); write_json(args.out, result)
-    print('Verified 13 registered gates and all 16 native terminal checkpoints.')
+    print('Verified 13 registered gates, all 16 native checkpoints and 136 complete original source scalar tables.')
