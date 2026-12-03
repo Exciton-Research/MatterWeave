@@ -3,6 +3,7 @@
 
 import copy
 import gzip
+import json
 import math
 from pathlib import Path
 import statistics
@@ -12,10 +13,39 @@ import unittest
 import numpy as np
 
 from benchmarks.verify_copper_precision import (FIELDS,check_decision,population_variance,
-    scalar_interval,source_rows,verify_coordinates,verify_estimators,verify_main_statistics)
+    scalar_interval,source_rows,verify_coordinates,verify_estimators,verify_main_statistics,verify_statistics)
 
 
 class Verification(unittest.TestCase):
+    def test_companion_responses_paired_components_and_all_diagnostics(self):
+        from benchmarks import copper_native_precision as study
+        from benchmarks.copper_native_precision_analysis import summarize
+        from benchmarks.research_followup import digest,write_json
+        p=json.loads(study.PROTOCOL.read_text()); rng=np.random.default_rng(82711); records=[]
+        with TemporaryDirectory() as temporary:
+            folder=Path(temporary); entries={}
+            for case in study.cases(p):
+                windows={}
+                for window in ('primary','early','late'):
+                    values=rng.normal(0,.005,4)+[.01,80.,.001,-20.]
+                    windows[window]={}
+                    for cadence in (.05,.2,1.,2.):
+                        fluct=float(values[3]+cadence*.01); total=float(sum(values[:3])+fluct)
+                        windows[window][str(cadence)]=dict(nonlinear_density_GPa=float(values[0]),
+                            remaining_regular_GPa=float(values[1]),fluctuation_GPa=fluct,
+                            analytic=dict(boundary_GPa=float(values[2]),total_GPa=total),
+                            energy=dict(total_GPa=total+.0001),virial=dict(total_GPa=total-.0001))
+                row=dict(case=case,windows=windows); records.append(row)
+                ident=case['engine']+'/'+case['name']; path=folder/(ident+'.json.gz'); path.parent.mkdir(exist_ok=True)
+                path.write_bytes(gzip.compress(json.dumps(row).encode('ascii'),mtime=0))
+                entries[ident]=dict(path=path.relative_to(folder).as_posix(),sha256=digest(path))
+            report=dict(cases=entries,**summarize(records)); write_json(folder/'analysis.json',report)
+            checked=verify_statistics(folder,'native')
+            self.assertEqual(checked['intervals_checked'],27)
+            report['paired_components']['values']['R']['mean']+=.01
+            write_json(folder/'analysis.json',report)
+            with self.assertRaises(ValueError): verify_statistics(folder,'native')
+
     def test_all_registered_paths_sizes_samplers_and_diagnostics(self):
         from benchmarks import copper_precision as study
         from benchmarks.copper_precision_analysis import summarize
