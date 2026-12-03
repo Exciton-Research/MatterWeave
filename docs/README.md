@@ -12,6 +12,7 @@ animated previews and figures from the copper and fluid studies.
 
 - [Installation and optional dependencies](installation.md)
 - [User guide](user-guide.md)
+- [Local browser workbench and desktop analysis tools](workbench.md)
 - [First simulation and timestep refinement](first-simulation.md)
 - [JSON run files](run-files.md)
 - [Python API, units and numerical conventions](reference.md)
@@ -44,6 +45,7 @@ animated previews and figures from the copper and fluid studies.
 - [Stress conventions and independent shear response](copper-response.md)
 - [Fresh common-window copper confirmation and cutoff-aware curvature](copper-ensemble.md)
 - [Diagnostic copper sampling, timestep and strain controls](copper-sampling.md)
+- [Independent copper precision confirmation and balanced-size design](copper-precision.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability

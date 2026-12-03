@@ -43,6 +43,12 @@ author review, not a submitted or accepted publication.
   at both amplitudes, while the native A curvature changes across windows.
   The native C window and C size/preparation comparisons remain inconclusive.
   All 222 pointwise diagnostic outcomes are retained.
+  The [independent precision confirmation](../docs/copper-precision.md) is now
+  registered and running: 64 new NPT parents, 576 fixed-endpoint source
+  branches, balanced fresh preparation at two sizes, and the complete
+  microscopic four-corner interaction. Its results will remain separate from
+  the earlier conditional cohort; no resolved-comparison claim is made before
+  the complete registered analysis.
   The [earlier study guide](../docs/copper-confirmation.md) describes the temperature--volume
   experiment, its frozen protocol, 396 matched trajectory pairs, four coordinate
   movies, and all controls. Eight independent parents per condition supply

@@ -85,6 +85,13 @@ python -m benchmarks.copper_precision collect --out build/copper-precision \
 ```
 
 Commit the collector, protocols and pinned helpers before collection.
+The benchmark checkout is nested inside the LAMMPS source tree, so
+`../potentials` supplies the two original tables identified by their recorded
+hashes. The retained collection pins its actual reference executable by hash.
+An independent replication with a different compiled binary needs a separately
+committed registration recording that build and the same physical design,
+followed by all deterministic gates at the unchanged tolerances. A new build
+is not a byte-identical continuation of the retained campaign.
 `--resume` accepts only the identical registered environment and verifies
 completed case hashes. An incomplete failed case is retained and blocks
 silent replacement; inspect it rather than deleting evidence or substituting
