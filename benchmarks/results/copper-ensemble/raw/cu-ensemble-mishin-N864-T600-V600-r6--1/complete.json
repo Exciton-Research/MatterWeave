@@ -1,0 +1,33 @@
+{
+  "model": "mishin",
+  "campaign": "mishin",
+  "side": 6,
+  "particles": 864,
+  "target": 600,
+  "replica": 6,
+  "seed": 154959453,
+  "ensemble": "NVT",
+  "phase": "branches",
+  "name": "cu-ensemble-mishin-N864-T600-V600-r6--1",
+  "root_name": "cu-ensemble-mishin-N864-T600-r6-NPT",
+  "reference_temperature": 600,
+  "mode": "simple_xy_shear",
+  "amount": -0.005,
+  "reference": "own_npt_volume",
+  "bath_seed": 155859453,
+  "response": "strain",
+  "status": "completed",
+  "native_seconds": 2452.7234730259515,
+  "source_seconds": 125.1540579511784,
+  "parent_sha256": "22a7bfe4a964fbe40a706ad5772b85df4d56444664cd048815eebaa5e3adf05b",
+  "sha256": {
+    "checkpoint.npz": "5c354b55dbbb39dd943a4faef1a17e5866a037aa3b14d609c94c178916dcb73e",
+    "energies.csv.gz": "14433464d9a65b1ededed07714e72f69d55db320f5634de25f6f60f3494f472e",
+    "initial.npz": "58c01f9e263128d55607479c8029fc6c0813be0e49af39f81ccbff34d5fbc9da",
+    "lammps/energies.csv.gz": "f95fe1c4be043a9113909de90eb1279c10207663aa0332d182a24197150907ce",
+    "lammps/in.run": "8a37a283019886783a8a527ae5e61fccf0d1e00ed627b02a16ab0c2e642c26c2",
+    "lammps/screen.txt": "80813ef7c9754655493c1536b18e02d16289ea553bb8d890dfaabe151ed113f1",
+    "lammps/system.data": "13f2b938e31dd3dda673e540f1754618874df19d4f700090b1493c79bd2c4d65",
+    "run.json": "93920702100777c6e7b8016a646e610031370544dc5dcc0458398e3715201bf4"
+  }
+}
