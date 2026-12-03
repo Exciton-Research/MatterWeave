@@ -2,6 +2,12 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
+- The copper review corrects the original Mishin A/D interval wording and
+  preserves the preceding paper byte-for-byte. An exploratory gauge-invariant
+  split resolves the remaining regular Mishin interaction while retaining
+  unresolved fluctuation and total analytic interactions. Diagnostic sampling
+  and analysis protocols record a separate conditional follow-up; its branches
+  reuse the original parent clusters.
 - A fresh common-window copper confirmation adds 32 independent 864-atom
   parents, 224 matched native/source pairs and four recorded-coordinate movies.
   All states use [64,160) ps. Energy, conjugate-virial and analytic derivatives

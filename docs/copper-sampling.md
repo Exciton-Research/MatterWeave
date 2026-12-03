@@ -25,7 +25,8 @@ phase and counter-based random stream. Source runs are new branches from
 the corresponding native checkpoint coordinates and velocities. They are
 not exact continuations of earlier source trajectories. The 2048-atom cells
 start from newly perturbed FCC configurations at each original parent's
-lattice length per unit cell; this isolates size at a matched lattice length.
+lattice length per unit cell. This compares size and fresh preparation at
+a matched lattice length; it does not isolate their separate effects.
 
 Every analysis uses elapsed time since the new branch begins. Primary means
 use [320,800) ps, with [320,560) and [560,800) ps halves. Native elapsed zero
@@ -39,7 +40,9 @@ Paired intervals retain the eight original parent clusters. Numerical margins
 are +/-0.2 GPa using the whole interval; inconclusive and failed comparisons
 are reported. A null contrast is not proof of exact canonical sampling.
 This targeted design does not establish a thermodynamic size limit or repeat
-the complete four-corner interaction at the larger size.
+the complete four-corner interaction at the larger size. The new-minus-
+original native contrast changes elapsed time, window length and recording
+cadence together; it does not isolate one of those effects.
 
 The separate mechanism analysis splits regular EAM curvature into
 `sum F''(rho)*(rho')^2` and the remaining radial/geometric curvature. Their
@@ -57,6 +60,14 @@ This resolves a regular contribution, not the complete microscopic origin
 of the independently measured finite-strain interaction. The two groups do
 not identify unique electronic or phonon mechanisms.
 
+The explicit `F''(rho)*(rho')^2` contribution increases between A and C:
++0.02396 GPa for universal-3 and +0.01378 GPa for Mishin. It therefore
+opposes the total softening in these configurations. The remaining regular
+contribution decreases by 3.81490 and 2.89369 GPa, respectively. It contains
+`F'(rho)*rho''` as well as pair and geometric terms, so this result does not
+identify a purely pair-driven mechanism or remove embedding nonlinearity
+from the response.
+
 The original paper's A/D interval wording is corrected using generated
 full-precision decisions, with a regression against the original parent
 values. The reviewed sources, PDFs and receipts remain byte-exact under
@@ -64,8 +75,24 @@ values. The reviewed sources, PDFs and receipts remain byte-exact under
 early response is 0.689 [0.179,1.198] GPa; agreeing derivative routes on the
 same data cannot remove that sampling qualification.
 
+Recorded pressure is positive in compression, in GPa, with tensor order
+xx, yy, zz, xy, xz, yz. Potential virials are in eV. Source extraction uses
+[`compute pressure NULL virial`](https://docs.lammps.org/compute_pressure.html)
+to exclude kinetic contributions; native extraction subtracts the kinetic
+momentum tensor from total pressure times volume. The conventions follow
+LAMMPS `src/compute_pressure.cpp`. The explicit three-variable chain and one
+thermostat loop follow [`fix nvt`](https://docs.lammps.org/fix_nh.html) and
+`src/fix_nh.cpp`. Uniform Langevin noise and zero net random force follow
+[`fix langevin`](https://docs.lammps.org/fix_langevin.html) and
+`src/fix_langevin.cpp`. Native counter-based random streams differ from source
+streams, so only deterministic Nose-Hoover gates compare time traces.
+
 From the engine checkout, with the recorded NumPy environment, original
-potential file and matching source executable available:
+potential file and matching source executable available. The collector expects
+`../potentials/Cu_mishin1.eam.alloy` relative to the engine checkout, with
+SHA-256 `213fbe42fa3df6dfc12138426db23659ff16e46feefe7f5fb7c34fb769911d41`.
+Use the unchanged table from the adjacent LAMMPS source tree. Choose worker
+counts appropriate to the machine when starting a fresh collection:
 
 ```bash
 python -m benchmarks.copper_sampling --run-gates \
@@ -79,6 +106,32 @@ python -m benchmarks.copper_sampling \
 Commit the collector and protocol before production. Use new output directories;
 an explicit unchanged `--resume` can reuse verified completed cases. Retain
 partial and failed outputs before recovery. The implementation gates compare
-same-state fields and deterministic Nose-Hoover traces; Langevin random streams
+same-state fields and all five recorded scalar-time points in each
+deterministic Nose-Hoover gate; Langevin random streams
 differ between the two engines. Native recording separately preserves an exact
 restart trace and the original input checkpoint bytes.
+
+Complete reanalysis uses the full Git checkout, published raw archives and
+recorded registration commit. The source distribution includes programs,
+papers and inference summaries; obtain the raw trajectories from the repository
+for the commands below. Use fresh analysis directories and matching dependency
+versions for byte-identical receipts:
+
+```bash
+python -m benchmarks.copper_mechanism \
+  --data benchmarks/results/copper-ensemble \
+  --out build/copper-mechanism-reanalysis --workers 2
+python -m benchmarks.copper_sampling_analysis \
+  --data benchmarks/results/copper-sampling \
+  --out build/copper-sampling-reanalysis --workers 2
+python -m benchmarks.publish_copper_sampling verify \
+  --out benchmarks/results/copper-sampling --workers 2
+```
+
+The full source-table and terminal-checkpoint audit is a separate receipt:
+
+```bash
+python -m benchmarks.verify_copper_sampling \
+  --data benchmarks/results/copper-sampling \
+  --out build/copper-sampling-production-reanalysis.json
+```

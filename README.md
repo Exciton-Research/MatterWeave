@@ -37,6 +37,12 @@ derivatives retain all increments and numerical diagnostic outcomes. Four
 additional movies show actual new NPT coordinates. The material article
 distinguishes temperature-matched ultrasonic reference values from numerical
 implementation checks; detailed controls remain in its supplement.
+The [diagnostic follow-up](docs/copper-sampling.md) records a conditional
+800-ps sampling, thermostat, timestep and strain-amplitude design that reuses
+the original Mishin A/C parents. A completed exploratory split of the original
+curvature shows that the explicit nonlinear-density term opposes heating-induced
+softening. The remaining regular term retains embedding and pair contributions;
+the complete microscopic interaction remains unresolved.
 
 ## Installation choices
 

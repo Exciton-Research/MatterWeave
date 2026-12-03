@@ -248,7 +248,7 @@ separate fresh scientific-tool test execution to document verification.
 The reviewed interval decisions use `paper/generate_copper_review.py`;
 the gauge-invariant split uses `paper/generate_copper_mechanism.py` and
 `benchmarks/results/copper-mechanism/`. Complete archive reanalysis is recorded
-before figure generation. `--sampling-tools-log` attaches the separate eight
+before figure generation. `--sampling-tools-log` attaches the separate nine
 scientific regression and analytic controls; these do not enlarge the frozen
 core runtime test count.
 Byte-identical figure regeneration requires matching NumPy/Matplotlib
