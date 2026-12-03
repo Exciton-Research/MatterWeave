@@ -1,0 +1,112 @@
+{
+  "study": "Analysis definitions for the targeted copper sampling follow-up",
+  "date": "2026-12-03",
+  "md_protocol_sha256": "1d3302523465a66d73baad5f90f75ffbfe2b5aa8a044db9928fe55c7b122794a",
+  "derivative_helper_sha256": "d552c500a58068d15907a3f76a1401bd43145020c196eb98fdb9716ee01aeb55",
+  "primary_window_ps": [
+    320.0,
+    800.0
+  ],
+  "half_windows_ps": [
+    [
+      320.0,
+      560.0
+    ],
+    [
+      560.0,
+      800.0
+    ]
+  ],
+  "prefix_windows_ps": [
+    [
+      320.0,
+      480.0
+    ],
+    [
+      320.0,
+      640.0
+    ],
+    [
+      320.0,
+      800.0
+    ]
+  ],
+  "virial_cadences_ps": [
+    0.05,
+    0.2,
+    1.0,
+    2.0
+  ],
+  "curvature": {
+    "energy_increment": 0.0001,
+    "cutoff_shell_halfwidth_A": 0.003,
+    "routes": [
+      "energy",
+      "virial",
+      "analytic_plus_shell"
+    ],
+    "simple_shear": "mean(Upp)/V - population_variance(Wxy_potential)/(V*kB*T_target)",
+    "green_tangent": "simple_shear + mean(total_Pyy)",
+    "nominal_temperature_in_denominator": true,
+    "variance_ddof": 0,
+    "configurations_per_primary_parent": 48,
+    "virial_samples_per_primary_parent": 9600
+  },
+  "validation": {
+    "maximum_configuration_energy_error_eV": 1e-07,
+    "maximum_configuration_potential_virial_error_eV": 1e-07,
+    "maximum_regular_component_closure_error_eV": 1e-08,
+    "gauge_transfers": [
+      -0.7,
+      0.0,
+      0.7
+    ],
+    "gauge_density_scales": [
+      0.25,
+      1.0,
+      4.0
+    ],
+    "maximum_gauge_component_error_eV": 1e-08
+  },
+  "contrasts": {
+    "interval": "pointwise Student t7 across eight parent clusters, uncalibrated coverage",
+    "paired": [
+      "late minus early",
+      "NH minus Langevin at matched timestep",
+      "1 fs minus 2 fs within sampler",
+      "h .0025 minus h .005 at A Langevin",
+      "N2048 minus N864 at C NH",
+      "new native window minus original native window",
+      "source curvature minus source finite-strain at matched sampler/dt"
+    ],
+    "independent": "A and C belong to independent cold/warm parent clusters; propagate both group variances for C-A.",
+    "margin_GPa": 0.2,
+    "decision": "The whole paired interval must lie inside +/-margin. A zero-containing interval is unresolved, not equivalence."
+  },
+  "mechanism": {
+    "data": "original complete common-window archive",
+    "window_ps": [
+      64.0,
+      160.0
+    ],
+    "components": [
+      "nonlinear_density_curvature",
+      "remaining_radial_geometric_curvature"
+    ],
+    "definition": "D=sum_i F''(rho_i)*(rho'_i)^2; R=Upp_regular-D.",
+    "gauge": "f -> s*f; F(rho) -> F(rho/s)+a*rho/s; phi -> phi-2*a*f. Both D and R invariant under these stated transformations.",
+    "targets": [
+      "C-A",
+      "A-B+C-D"
+    ],
+    "covariance": "Retain paired AB and CD parent blocks and within-parent component covariance.",
+    "scope": "Exploratory decomposition of existing data. No claim that D or R uniquely identifies electronic or phonon mechanisms."
+  },
+  "claims": {
+    "rule": "A strictly positive or negative full-precision paired interval excludes zero; an interval touching or spanning zero includes zero.",
+    "old_mishin_A": "positive",
+    "old_mishin_D": "unresolved",
+    "old_mishin_C_half_window": "positive"
+  },
+  "scope": "Frozen before new production trajectories are collected. Every condition, fixed prefix, cadence and failed diagnostic is retained; no outcome-based extension or parameter selection."
+}
