@@ -66,5 +66,35 @@ class PrecisionTests(unittest.TestCase):
         self.assertFalse(wide['meets_precision_goal'])
         with self.assertRaises(ValueError): interval(np.zeros(8))
 
+    def test_full_cohort_known_interaction_size_sampler_and_strain(self):
+        from benchmarks.copper_precision_analysis import summarize
+        records=[]; truth=dict(zip('ABCD',(50.,46.,42.,46.5)))
+        for c in study.branches(self.p):
+            # Common parent noise cancels from paired AB/CD interaction blocks.
+            response=truth[c['state']]+c['replica']*.3+(c['side']==8)*.05+(c['sampler']=='nose_hoover')*.04
+            windows={}; scalar={}
+            for name in ('primary','early','late'):
+                value=dict(nonlinear_density_GPa=.3,remaining_regular_GPa=response+.2,
+                    fluctuation_GPa=-.5,analytic=dict(boundary_GPa=0.),
+                    energy=dict(total_GPa=response),virial=dict(total_GPa=response))
+                windows[name]={str(cadence):value for cadence in (.05,.2,1.,2.)}
+                scalar[name]=dict(means=dict(pxy=-c['gamma']*response,pyy=.1))
+            records.append(dict(case=c,windows=windows,scalar=scalar))
+        result=summarize(records,self.p)
+        for path in result['paths']:
+            interaction=path['microscopic']['contrasts']['interaction']['total']
+            self.assertAlmostEqual(interaction['estimate']['mean'],-.5)
+            self.assertLess(interaction['estimate']['halfwidth'],1e-6)
+            self.assertEqual(interaction['interaction'],'resolved_nonzero')
+            if 'microscopic_minus_finite_strain' in path:
+                residual=path['microscopic_minus_finite_strain']['contrasts']['interaction']['total']
+                self.assertEqual(residual['comparison'],'within_margin')
+        for item in result['diagnostics']:
+            expected=.05 if item['kind'].startswith('size') else 0.
+            self.assertAlmostEqual(item['result']['estimate']['mean'],expected)
+            self.assertEqual(item['result']['comparison'],'within_margin')
+        missing=records[:-1]
+        with self.assertRaises(ValueError): summarize(missing,self.p)
+
 
 if __name__=='__main__': unittest.main()
