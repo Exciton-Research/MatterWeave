@@ -19,10 +19,13 @@ author review, not a submitted or accepted publication.
   numbers recorded in `followup-evidence.json`.
 - Material-specific article: [copper elasticity PDF](copper-elasticity.pdf),
   [source](copper-elasticity.tex), and [Supporting Information](copper-confirmation-si.pdf).
-  The [fresh common-window confirmation](../docs/copper-ensemble.md) now supplies
-  the primary shear experiment: 32 independent new 864-atom parents, both copper
+  The [per-PDF receipt](copper-elasticity-verification.json) identifies the
+  completed evidence used by the actual build. Article templates and ongoing
+  trajectories do not establish new results.
+  The preserved [fresh common-window confirmation](../docs/copper-ensemble.md)
+  contains the preceding shear experiment: 32 independent new 864-atom parents, both copper
   potentials, all four temperature/volume corners and 224 matched pairs over
-  a common [64,160) ps window. The article centers on the physical path and stress
+  a common [64,160) ps window. That article centers on the physical path and stress
   observable, with derivative convergence and a temperature-matched primary
   experimental reference. Routine implementation checks and earlier campaigns
   are in the supplement. The derivative and shell figures retain every state
@@ -43,12 +46,24 @@ author review, not a submitted or accepted publication.
   at both amplitudes, while the native A curvature changes across windows.
   The native C window and C size/preparation comparisons remain inconclusive.
   All 222 pointwise diagnostic outcomes are retained.
-  The [independent precision confirmation](../docs/copper-precision.md) is now
-  registered and running: 64 new NPT parents, 576 fixed-endpoint source
+  The [independent precision confirmation](../docs/copper-precision.md) is
+  registered separately: 64 new NPT parents, 576 fixed-endpoint source
   branches, balanced fresh preparation at two sizes, and the complete
   microscopic four-corner interaction. Its results will remain separate from
   the earlier conditional cohort; no resolved-comparison claim is made before
-  the complete registered analysis.
+  the complete registered analysis. The separately registered
+  [native/source warm companion](../docs/copper-native-precision.md) adds
+  sixteen paired 1600-ps trajectories per engine, sharing sixteen of those
+  new warm parents. It does not increase the combined independent-parent
+  count or establish a native full four-corner interaction.
+  The [reporting guide](../docs/copper-precision-reporting.md) identifies
+  current status and the outcome-bound paper, figure and movie generators.
+  [Per-case independent audits](../docs/copper-precision-evidence.md#checking-completed-cases-during-collection)
+  check completed raw trajectories during collection, without reporting a
+  partial interaction or replacing complete-cohort statistical verification.
+  The exact pre-precision article and supplement remain in
+  `history/copper-sampling-2026-12-03/`; later results do not revise their
+  original intervals.
   The [earlier study guide](../docs/copper-confirmation.md) describes the temperature--volume
   experiment, its frozen protocol, 396 matched trajectory pairs, four coordinate
   movies, and all controls. Eight independent parents per condition supply
@@ -99,7 +114,7 @@ author review, not a submitted or accepted publication.
   `historical-copper-elasticity.{tex,pdf}` retain their original observations,
   figures and interpretation. They use different momentum and sampling settings.
 
-![Current copper shear responses and path assignments](copper-ensemble-paths.png)
+![Pre-precision common-window copper shear responses and path assignments](copper-ensemble-paths.png)
 
 The [visual gallery](../docs/gallery.md) includes four recorded copper videos,
 two animated previews and the mechanism, experimental-reference and fluid
