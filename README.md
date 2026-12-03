@@ -54,12 +54,14 @@ curvature shows that the explicit nonlinear-density term opposes heating-induced
 softening. The remaining regular term retains embedding and pair contributions;
 the complete microscopic interaction remains unresolved.
 
+<!-- copper-precision-results:start -->
 A separately [registered precision confirmation](docs/copper-precision.md)
 addresses those three uncertainties with 64 new independent reference-cell
 parents, balanced fresh preparation at 864 and 2048 atoms, and all four
 temperature--volume states. Its 576 source branches each run for 2400 ps at
 1 fs. The complete campaign is still running; registration and completed
 preparation do not establish a favorable comparison outcome.
+<!-- copper-precision-results:end -->
 
 ![Copper shear responses and volume assignments under two stress conventions](paper/copper-ensemble-paths.png)
 
