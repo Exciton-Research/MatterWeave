@@ -1,0 +1,24 @@
+{
+  "case": {
+    "engine": "native",
+    "state": "C",
+    "replica": 4,
+    "sampler": "langevin",
+    "dt_ps": 0.002,
+    "gamma": 0.0,
+    "side": 6,
+    "particles": 864,
+    "seed": null,
+    "name": "C-N864-continuation-r4"
+  },
+  "passed": true,
+  "seconds": 10908.930917416,
+  "parent_checkpoint_sha256": "28b55d89ebfd96923d6cc2a7bf5f8497f1964093333aebdad243f092e7cc5275",
+  "original_compressed_sha256": {},
+  "maximum_initial_field_difference": null,
+  "sha256": {
+    "checkpoint.npz": "fc858d1e9519a0eabd9a2fb4558be049de40908139fe22dcc7f807e2ba5debcb",
+    "configurations.npz": "605700c2557d71c1b10641843e4462cb91f7e5090d0abc397a4ac60eee9ceecc",
+    "energies.csv.gz": "86d9bf5836d0d0516b1806f40ccd7fc7b86228cc599c7867270d2af65fa2b5b6"
+  }
+}
