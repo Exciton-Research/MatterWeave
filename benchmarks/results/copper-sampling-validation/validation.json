@@ -1,46 +1,46 @@
 {
   "passed": true,
-  "distinct_tests": 8,
+  "distinct_tests": 9,
   "executions": [
     {
       "python": "3.14.4",
       "extra": "numpy",
-      "tests": 8,
-      "executed": 8,
+      "tests": 9,
+      "executed": 9,
       "skips": 0,
       "passed": true,
-      "log": "copper-sampling-tools-tests.log",
-      "sha256": "0f378758c7a77039b3b4cd34810ce4612d28ef15009b2b8e68081a1172ad3daa"
+      "log": "copper-sampling-tools-nine-tests.log",
+      "sha256": "ca13fbf14d955a4abd5d024f98a9ca8b58761c6ea1c4e65285b492ef6cb6d8fe"
     },
     {
       "python": "3.10.12",
       "extra": "numpy",
-      "tests": 8,
-      "executed": 8,
+      "tests": 9,
+      "executed": 9,
       "skips": 0,
       "passed": true,
-      "log": "copper-sampling-tools-tests-py310.log",
-      "sha256": "bc6f73cbc62c5b7ab6064cc75cf10a460abd77d68acc3f8c4e293a62f73ea7ab"
+      "log": "copper-sampling-tools-nine-tests-py310.log",
+      "sha256": "38c0ffecce594b2d622545f82e7f6e2ac58c9ac6270335a875acd37f476972e0"
     },
     {
       "python": "3.14.4",
       "extra": "stdlib",
-      "tests": 8,
+      "tests": 9,
       "executed": 1,
-      "skips": 7,
+      "skips": 8,
       "passed": true,
-      "log": "copper-sampling-tools-tests-stdlib.log",
-      "sha256": "7ffea8005d02bfe0530c753940e13d188f2c13246c3929ac104b75acbc7126d5"
+      "log": "copper-sampling-tools-nine-tests-stdlib.log",
+      "sha256": "bda3efb1d84aad9e0db34bfc93ae841787f175ca93048df4436d2d0fdade2a39"
     },
     {
       "python": "3.10.12",
       "extra": "stdlib",
-      "tests": 8,
+      "tests": 9,
       "executed": 1,
-      "skips": 7,
+      "skips": 8,
       "passed": true,
-      "log": "copper-sampling-tools-tests-stdlib-py310.log",
-      "sha256": "0bf5e3bd5bedbc7dacd602eb87a65a7c43de0623cf343c64552007e9e05fd949"
+      "log": "copper-sampling-tools-nine-tests-stdlib-py310.log",
+      "sha256": "12d97be0ae61e11b9a414a494f777e7d9511c563e79a0fb3e4cf361efb233160"
     }
   ],
   "helper_sha256": {
@@ -49,9 +49,10 @@
     "benchmarks/copper_mechanism.py": "09baa7f7c40dd24887657c1259635d5ecfb80c6656fbb5c973302bffae083b01",
     "paper/generate_copper_review.py": "131e60876ae600911fc281e7a9f671e264dab59b71bd706eb888c1a50ece9f1d",
     "tests/test_copper_sampling.py": "7a3eaefb2b93f6863836903caae210741604df056b1627a0bd07f7d0181dd130",
-    "tests/test_copper_sampling_analysis.py": "07fec33d8c97648a54d7688504e665a00fc01ff140a0d81053c94258b673889c",
+    "tests/test_copper_sampling_analysis.py": "78fe0e8fde7bafc0f8e2f43dccd0b81c080854d608b329da30396cbfdeda4135",
     "tests/test_copper_mechanism.py": "95896be5c1db544fade607410f5265e88ef2b0947a1d19619eab7ef2ed5d9854",
-    "tests/test_copper_review_claims.py": "db37bc3f21c6968e05e3ef74b2db72fedd7c8129192e0191adda889367ef900d"
+    "tests/test_copper_review_claims.py": "db37bc3f21c6968e05e3ef74b2db72fedd7c8129192e0191adda889367ef900d",
+    "benchmarks/verify_copper_sampling.py": "fd6614ed0fde9723da0280725606bedad5f79f437caaaf6a06f8145c72d00ad4"
   },
   "runtime_modules": 310,
   "runtime_sha256": {
@@ -425,5 +426,10 @@
     ],
     "reason": "All 310 runtime module bytes are unchanged; the eight new research-tool tests are separately executed, not added to the old 2414-test matrices."
   },
-  "scope": "Analytic two-atom control, gauge invariance, population variance/cadence and paired-parent covariance, exact recording/restart phase, registered factorial and full-precision publication-claim regression. Does not assert completion of the new MD cohort."
+  "scope": "Analytic two-atom control, gauge invariance, population variance/cadence and paired-parent covariance, exact recording/restart phase, registered factorial and full-precision publication-claim regression. Does not assert completion of the new MD cohort. The ninth regression rejects NaN/infinite recorded-source fields. Original eight-test receipts and logs are preserved separately; no estimator or MD settings changed.",
+  "initial_eight_test_execution": {
+    "path": "initial-eight-test-validation.json",
+    "sha256": "f83d1b94e4cd2f6e928bc585abcbac082cb91cf0ab9d029a283aea8918b6e637",
+    "source_commit": "c255d085f7a07825ecc4973f5f480af91059cd2c"
+  }
 }
