@@ -1,0 +1,230 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "A",
+        "replica": 0,
+        "sampler": "langevin",
+        "dt_ps": 0.002,
+        "gamma": 0.0,
+        "side": 6,
+        "particles": 864,
+        "seed": 23000317,
+        "name": "A-N864-langevin-dt0.002-g+0-r0"
+      },
+      "passed": true,
+      "initial_error": 6.821210263296962e-12,
+      "deterministic_NH_error": null
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "A",
+        "replica": 0,
+        "sampler": "nose_hoover",
+        "dt_ps": 0.002,
+        "gamma": 0.0,
+        "side": 6,
+        "particles": 864,
+        "seed": 23000317,
+        "name": "A-N864-nose_hoover-dt0.002-g+0-r0"
+      },
+      "passed": true,
+      "initial_error": 6.821210263296962e-12,
+      "deterministic_NH_error": 1.000444171950221e-11
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "A",
+        "replica": 0,
+        "sampler": "langevin",
+        "dt_ps": 0.002,
+        "gamma": -0.0025,
+        "side": 6,
+        "particles": 864,
+        "seed": 23000317,
+        "name": "A-N864-langevin-dt0.002-g-0.0025-r0"
+      },
+      "passed": true,
+      "initial_error": 5.4569682106375694e-12,
+      "deterministic_NH_error": null
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "A",
+        "replica": 0,
+        "sampler": "langevin",
+        "dt_ps": 0.002,
+        "gamma": 0.0025,
+        "side": 6,
+        "particles": 864,
+        "seed": 23000317,
+        "name": "A-N864-langevin-dt0.002-g+0.0025-r0"
+      },
+      "passed": true,
+      "initial_error": 3.3644198538240744e-12,
+      "deterministic_NH_error": null
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "A",
+        "replica": 0,
+        "sampler": "nose_hoover",
+        "dt_ps": 0.002,
+        "gamma": -0.005,
+        "side": 6,
+        "particles": 864,
+        "seed": 23000317,
+        "name": "A-N864-nose_hoover-dt0.002-g-0.005-r0"
+      },
+      "passed": true,
+      "initial_error": 2.284394895468722e-12,
+      "deterministic_NH_error": 2.7284841053187847e-12
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "A",
+        "replica": 0,
+        "sampler": "nose_hoover",
+        "dt_ps": 0.002,
+        "gamma": 0.005,
+        "side": 6,
+        "particles": 864,
+        "seed": 23000317,
+        "name": "A-N864-nose_hoover-dt0.002-g+0.005-r0"
+      },
+      "passed": true,
+      "initial_error": 2.2097879082139116e-12,
+      "deterministic_NH_error": 1.000444171950221e-11
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "C",
+        "replica": 0,
+        "sampler": "langevin",
+        "dt_ps": 0.002,
+        "gamma": 0.0,
+        "side": 6,
+        "particles": 864,
+        "seed": 23100317,
+        "name": "C-N864-langevin-dt0.002-g+0-r0"
+      },
+      "passed": true,
+      "initial_error": 2.7355895326763857e-12,
+      "deterministic_NH_error": null
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "C",
+        "replica": 0,
+        "sampler": "langevin",
+        "dt_ps": 0.001,
+        "gamma": 0.0,
+        "side": 6,
+        "particles": 864,
+        "seed": 23100317,
+        "name": "C-N864-langevin-dt0.001-g+0-r0"
+      },
+      "passed": true,
+      "initial_error": 2.7355895326763857e-12,
+      "deterministic_NH_error": null
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "C",
+        "replica": 0,
+        "sampler": "nose_hoover",
+        "dt_ps": 0.002,
+        "gamma": 0.0,
+        "side": 6,
+        "particles": 864,
+        "seed": 23100317,
+        "name": "C-N864-nose_hoover-dt0.002-g+0-r0"
+      },
+      "passed": true,
+      "initial_error": 2.7355895326763857e-12,
+      "deterministic_NH_error": 4.092726157978177e-12
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "C",
+        "replica": 0,
+        "sampler": "nose_hoover",
+        "dt_ps": 0.001,
+        "gamma": 0.0,
+        "side": 6,
+        "particles": 864,
+        "seed": 23100317,
+        "name": "C-N864-nose_hoover-dt0.001-g+0-r0"
+      },
+      "passed": true,
+      "initial_error": 2.7355895326763857e-12,
+      "deterministic_NH_error": 9.094947017729282e-12
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "C",
+        "replica": 0,
+        "sampler": "nose_hoover",
+        "dt_ps": 0.002,
+        "gamma": -0.005,
+        "side": 8,
+        "particles": 2048,
+        "seed": 23100317,
+        "name": "C-N2048-nose_hoover-dt0.002-g-0.005-r0"
+      },
+      "passed": true,
+      "initial_error": 4.661160346586257e-12,
+      "deterministic_NH_error": 8.810729923425242e-12
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "C",
+        "replica": 0,
+        "sampler": "nose_hoover",
+        "dt_ps": 0.002,
+        "gamma": 0.0,
+        "side": 8,
+        "particles": 2048,
+        "seed": 23100317,
+        "name": "C-N2048-nose_hoover-dt0.002-g+0-r0"
+      },
+      "passed": true,
+      "initial_error": 5.343281372915953e-12,
+      "deterministic_NH_error": 7.44648787076585e-12
+    },
+    {
+      "case": {
+        "engine": "lammps",
+        "state": "C",
+        "replica": 0,
+        "sampler": "nose_hoover",
+        "dt_ps": 0.002,
+        "gamma": 0.005,
+        "side": 8,
+        "particles": 2048,
+        "seed": 23100317,
+        "name": "C-N2048-nose_hoover-dt0.002-g+0.005-r0"
+      },
+      "passed": true,
+      "initial_error": 2.7284841053187847e-12,
+      "deterministic_NH_error": 9.72022462519817e-12
+    }
+  ],
+  "protocol_sha256": "1d3302523465a66d73baad5f90f75ffbfe2b5aa8a044db9928fe55c7b122794a",
+  "program_sha256": "ae0cffb1c06462beff56dbe30049c552da069d5a614baa056ed22fc656bf362f",
+  "lammps_sha256": "ced9101056e5df4f4a9c7d975c523c4379d2440ad30b5770686ebbc6f1e86b88",
+  "scope": "Same-state native/source fields in all gates; complete deterministic NH traces additionally compared. Langevin streams differ between engines."
+}
