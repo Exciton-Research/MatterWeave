@@ -3,7 +3,12 @@
 import importlib.util
 import json
 from pathlib import Path
-from unittest import TestCase
+from unittest import TestCase, skipUnless
+
+try:
+    import numpy as np
+except ImportError:
+    np = None
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('copper_review', ROOT/'paper/generate_copper_review.py')
@@ -11,6 +16,7 @@ review = importlib.util.module_from_spec(spec); spec.loader.exec_module(review)
 
 
 class CopperReviewClaims(TestCase):
+    @skipUnless(np is not None, 'requires arrays extra')
     def test_original_parent_residuals_distinguish_A_and_D(self):
         from benchmarks.copper_confirmation_analysis import interval
         report = json.loads((ROOT/'benchmarks/results/copper-ensemble/analysis.json').read_text())
