@@ -60,6 +60,7 @@ def generate():
         raise ValueError('registered gate provenance and terminal checkpoints must be verified')
     outputs = []; macros = []; fig, axes = plt.subplots(2, 2, figsize=(7.0, 6.8))
     primary = [['Condition', 'Energy response (GPa)', 'Virial response (GPa)', 'Analytic response (GPa)']]
+    moments = [['Condition', 'Temperature (K)', 'Kinetic variance ratio', 'Normal pressure (GPa)']]
     strain_table = [['Condition', 'Cauchy (GPa)', 'Second Piola (GPa)']]
     for column, state in enumerate(('A', 'C')):
         rows = [r for r in report['conditions'] if r['condition'][1] == state]
@@ -70,6 +71,8 @@ def generate():
                 ('L' if key[2] == 'langevin' else 'NH')+f' {1000*key[3]:g}fs\nN{key[4]}')
             errorbar(axes[0, column], i, row['estimators']['energy'], '#2478a5')
             primary.append([condition(key), *(estimate(row['estimators'][route]) for route in ('energy', 'virial', 'analytic'))])
+            moments.append([condition(key), estimate(row['scalar']['temperature']),
+                estimate(row['kinetic_variance_ratio']), estimate(row['scalar']['pyy'])])
             prefix = macro_key(key)
             for bound in ('mean', 'lower', 'upper'):
                 macros.append('\\newcommand{\\Sampling'+prefix+'Energy'+bound.capitalize()+'}{'+number(row['estimators']['energy'][bound])+'}')
@@ -99,7 +102,7 @@ def generate():
     for row in report['thermal_changes']:
         thermal_table.append([condition(row['condition']).replace(' A ', ' '),
             *(estimate(row['estimates'][route]) for route in ('energy', 'virial', 'analytic'))])
-    for name, rows in (('responses', primary), ('strain', strain_table), ('thermal', thermal_table)):
+    for name, rows in (('responses', primary), ('moments', moments), ('strain', strain_table), ('thermal', thermal_table)):
         path = PAPER/'generated'/('copper-sampling-'+name+'.tex')
         path.write_text('\\begin{tabular}{l'+'r'*(len(rows[0])-1)+'}\n\\toprule\n'+
             '\n'.join(' & '.join(row)+r' \\' for row in rows)+'\n\\bottomrule\n\\end{tabular}\n', encoding='ascii'); outputs.append(path)
@@ -108,7 +111,8 @@ def generate():
         r'\caption{All registered pointwise diagnostic contrasts. Each interval retains eight reused parent clusters. '
         r'The margin column requires the whole interval within $\pm0.2$ GPa; a zero-containing interval alone does not establish equivalence.}'
         r'\label{tab:si-sampling-diagnostics}\\', r'\toprule',
-        r'Condition & Contrast & GPa: mean [interval] & Margin \\', r'\midrule\endhead']
+        r'Condition & Contrast & GPa: mean [interval] & Margin \\', r'\midrule\endfirsthead',
+        r'\toprule', r'Condition & Contrast & GPa: mean [interval] & Margin \\', r'\midrule\endhead']
     csv_path = PAPER/'copper-sampling-diagnostics.csv'
     with csv_path.open('w', newline='', encoding='ascii') as stream:
         writer = csv.writer(stream, lineterminator='\n'); writer.writerow(('condition', 'contrast', 'mean_GPa', 'lower_GPa', 'upper_GPa', 'within_0.2_GPa'))
