@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import tarfile
+from tempfile import TemporaryDirectory
 
 import fitz
 
@@ -102,6 +103,7 @@ def main():
     parser.add_argument("--gui-log", type=Path)
     parser.add_argument("--desktop-log", type=Path)
     parser.add_argument("--response-tools-log", type=Path)
+    parser.add_argument("--ensemble-tools-log", type=Path)
     parser.add_argument("--thermal-reanalysis", type=Path, help="analysis.json from a separate published-archive reanalysis")
     args = parser.parse_args()
     evidence = read(DATA / "evidence.json")
@@ -208,6 +210,59 @@ def main():
         if args.regenerate:
             subprocess.run([sys.executable,str(PAPER/'generate_copper_curvature.py')],cwd=ROOT,check=True)
             if curvature!=read(PAPER/'copper-curvature-evidence.json'):raise ValueError('static curvature regeneration differs')
+    ensemble=None
+    if (PAPER/'copper-ensemble-evidence.json').exists():
+        ensemble_folder=ROOT/'benchmarks/results/copper-ensemble'
+        ensemble=read(PAPER/'copper-ensemble-evidence.json')
+        ensemble_verification=read(ensemble_folder/'verification.json')
+        if (not ensemble_verification['passed'] or not ensemble_verification['exact_reanalysis'] or
+                ensemble_verification['matched_pairs']!=224 or ensemble_verification['independent_new_parents']!=32 or
+                ensemble_verification['configurations_recomputed']!=5184 or ensemble_verification['source_controls']['evaluations']!=960 or
+                len(ensemble_verification['movies'])!=4):
+            raise ValueError('fresh common-window confirmation is incomplete')
+        from benchmarks.publish_copper_ensemble import check_artifacts
+        manifest=read(ensemble_folder/'evidence.json')
+        check_artifacts(ensemble_folder,manifest['artifacts'],manifest['storage'])
+        check_artifacts(ensemble_folder/'implementation-gates',manifest['gate_artifacts'],manifest['gate_storage'])
+        ensemble_storage=None
+        if 'control_storage_adjustment' in manifest:
+            from benchmarks.repack_copper_ensemble_controls import check_adjustment
+            ensemble_storage=check_adjustment(ensemble_folder)
+        if (ensemble_verification['verifier_sha256']!=digest(ROOT/'benchmarks/publish_copper_ensemble.py') or
+                ensemble_verification['analysis_sha256']!=digest(ensemble_folder/'analysis.json') or
+                ensemble_verification['evidence_sha256']!=digest(ensemble_folder/'evidence.json') or
+                ensemble['source_evidence_sha256']!=digest(ensemble_folder/'evidence.json')):
+            raise ValueError('fresh-cohort verification or observations changed')
+        check_files(ensemble_folder,ensemble['input_sha256']);check_files(PAPER,ensemble['output_sha256'])
+        if ensemble['reference_sha256']!=digest(PAPER/'reference-data/chang-himmel-1966-c44.json') or ensemble['generator_sha256']!=digest(PAPER/'generate_copper_ensemble.py'):
+            raise ValueError('fresh-cohort generator or experimental transcription changed')
+        history=PAPER/'history/copper-response-2026-12-02'
+        check_files(history,read(history/'manifest.json')['sha256'])
+        preflight_folder=ROOT/'benchmarks/results/copper-ensemble-preflight'
+        preflight=read(preflight_folder/'results.json')
+        if (not preflight['passed'] or preflight['configurations']!=72 or
+                preflight['program_sha256']!=digest(ROOT/'benchmarks/copper_ensemble_preflight.py') or
+                preflight['derivative_helper_sha256']!=digest(ROOT/'benchmarks/copper_ensemble_curvature.py')):
+            raise ValueError('archived-configuration derivative preflight changed')
+        old_manifest=read(ROOT/'benchmarks/results/copper-response/evidence.json')
+        if any(old_manifest['artifacts'][name]!=expected for name,expected in preflight['input_original_sha256'].items()):
+            raise ValueError('preflight original configurations or source observations changed')
+        cancellation_path=ROOT/'benchmarks/results/copper-cancellation-control/results.json'
+        cancellation=read(cancellation_path)
+        if (ensemble['cancellation_control_sha256']!=digest(cancellation_path) or cancellation['configurations']!=4 or
+                cancellation['program_sha256']!=digest(ROOT/'benchmarks/copper_cancellation_control.py') or
+                cancellation['derivative_helper_sha256']!=digest(ROOT/'benchmarks/copper_ensemble_curvature.py') or
+                cancellation['earlier_diagnostic_sha256']!=digest(ROOT/'benchmarks/results/copper-curvature-diagnostic/results.json') or
+                any(old_manifest['artifacts'][name]!=expected for name,expected in cancellation['original_configurations_sha256'].items())):
+            raise ValueError('tiny-increment cancellation control changed')
+        if args.regenerate:
+            from benchmarks.copper_cancellation_control import run as cancellation_control
+            with TemporaryDirectory(prefix='copper-cancellation-reanalysis-') as temporary:
+                if cancellation_control(Path(temporary)/'reanalysis')!=cancellation:
+                    raise ValueError('tiny-increment cancellation reanalysis differs')
+            subprocess.run([sys.executable,str(PAPER/'generate_copper_ensemble.py')],cwd=ROOT,check=True)
+            if ensemble!=read(PAPER/'copper-ensemble-evidence.json'):
+                raise ValueError('fresh-cohort regeneration changed outputs')
     shared = dict(date=str(date.today()), verifier_sha256=digest(__file__),
                   followup_evidence_sha256=digest(PAPER / "followup-evidence.json"),
                   artifact_integrity=dict(passed=True, artifacts=len(evidence["artifacts"])),
@@ -234,6 +289,15 @@ def main():
         shared['copper_curvature_diagnostic']=dict(verification=curvature_verification,
             verification_sha256=digest(curvature_folder/'verification.json'),evidence_sha256=digest(PAPER/'copper-curvature-evidence.json'),
             generated_outputs_verified=len(curvature['output_sha256']),deterministic=args.regenerate)
+    if ensemble is not None:
+        shared['copper_ensemble']=dict(verification=ensemble_verification,
+            verification_sha256=digest(ensemble_folder/'verification.json'), evidence_sha256=digest(PAPER/'copper-ensemble-evidence.json'),
+            generated_outputs_verified=len(ensemble['output_sha256']), deterministic=args.regenerate,
+            archived_preflight_sha256=digest(preflight_folder/'results.json'),
+            cancellation_control_sha256=digest(cancellation_path),
+            preceding_paper_manifest_sha256=digest(PAPER/'history/copper-response-2026-12-02/manifest.json'))
+        if ensemble_storage is not None:
+            shared['copper_ensemble']['lossless_control_storage']=ensemble_storage
     full_validation=ROOT/'benchmarks/results/copper-path-validation'
     if (full_validation/'validation.json').exists():shared['full_test_matrices']=verify_full_matrices(full_validation)
     if args.docs_report:
@@ -251,7 +315,8 @@ def main():
             original_sha256=digest(DATA / "thermal/analysis.json"), repeated_sha256=digest(args.thermal_reanalysis))
     for name, path in (("scientific_tools", args.tools_log), ("development_tools", args.development_tools_log),
                        ("gui_tests", args.gui_log), ("desktop_tests", args.desktop_log),
-                       ("response_scientific_tools", args.response_tools_log)):
+                       ("response_scientific_tools", args.response_tools_log),
+                       ("ensemble_scientific_tools", args.ensemble_tools_log)):
         if path:
             shared[name] = test_receipt(path)
     papers = (("manuscript", "verification.json", "historical-verification.json"),
@@ -279,6 +344,8 @@ def main():
         figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in response['output_sha256'] if name.endswith('.pdf')})
     if curvature is not None:
         figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in curvature['output_sha256'] if name.endswith('.pdf')})
+    if ensemble is not None:
+        figures.update({Path(name).stem:inspect_pdf(Path(name).stem) for name in ensemble['output_sha256'] if name.endswith('.pdf')})
     for stem, output, historical in papers:
         report = dict(shared, pdf=inspect_pdf(stem, compiled=True), figures=figures,
                       source_sha256=digest(PAPER / ("research-main.tex" if stem == "manuscript" else stem + ".tex")),
