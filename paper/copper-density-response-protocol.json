@@ -1,0 +1,49 @@
+{
+  "study": "Exploratory cubic-symmetry interpretation of the explicit EAM density curvature",
+  "date": "2026-12-03",
+  "status": "Secondary analysis motivated by earlier D/R observations and FCC symmetry, defined before examining the new complete interaction estimates; not a new primary acceptance test.",
+  "main_md_protocol_sha256": "3c9241cef9839aeb45ed535fbf6073c18e1294b35c9167e2279f6f309aaba028",
+  "main_analysis_protocol_sha256": "6843424df0d064b25460b05e243ac3a6646ff0ff6e6d0f1daa35405cff62211d",
+  "approximation_helper_sha256": "fe4cad155379eed198b5a88b5019bdec02ab2f3826ea1c9c119e26c83fa9182c",
+  "conditions": "All main-cohort unstrained Langevin cases: both models, both sizes, four corners, sixteen parents. NH controls and the separate 2-fs native companion are outside this secondary analysis.",
+  "cases": 256,
+  "primary_window_ps": [
+    800.0,
+    2400.0
+  ],
+  "static_controls": {
+    "side": 4,
+    "lattice_A": 3.615,
+    "seed": 92311,
+    "amplitudes_A": [
+      1e-05,
+      2e-05,
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "ideal_density_curvature_bound_eV": 1e-20,
+    "smallest_symmetric_relative_error_bound": 0.01,
+    "density_scales": [
+      0.25,
+      1.0,
+      4.0
+    ]
+  },
+  "observables": [
+    "Exact D from the already frozen analysis",
+    "Quadratic displacement approximation D2 about each actual parent-specific ideal FCC cell",
+    "Mean square site displacement after minimum imaging and COM translation removal",
+    "Maximum site displacement; never used to omit a frame"
+  ],
+  "definition": "D2=sum F_second(rho_ideal)*(J*u)^2, J=gradient_u of sum f_prime(r)*rx*ry/r at ideal FCC. The pair gradient is f_second*rx*ry*rvec/r^2 + f_prime*((ry,rx,0)/r-rx*ry*rvec/r^3).",
+  "interpretation": "Cubic reflection symmetry makes the ideal density-shear derivative zero. D2 is a local quadratic displacement approximation evaluated on actual thermal displacements, not a fitted phonon model. Under an additional classical harmonic covariance assumption, its mean is proportional to T at fixed V. Tabulated-knot and cutoff rearrangements can limit the local expansion.",
+  "contrasts": [
+    "D minus D2 for every state",
+    "D_B-2D_A and D_C-2D_D at each fixed reference volume",
+    "Same temperature-doubling residuals for D2 and mean square displacement",
+    "Four-corner I for D,D2 and D-D2 with independent cold/warm variances"
+  ],
+  "uncertainty": "Approximate pointwise t15 across sixteen parent clusters, paired AB/CD and exact/approximate quantities. Ratios retain joint covariance and are withheld when the denominator interval includes zero. No new practical-margin pass classification for the small D channel.",
+  "scope": "No change to models, source trajectories, primary margins, stopping rules or the gauge-invariant D/R definition. No inference of unique electronic mechanisms, harmonic thermal statistics, quantum zero-point motion or real-material calibration from this approximation."
+}

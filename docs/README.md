@@ -47,6 +47,7 @@ animated previews and figures from the copper and fluid studies.
 - [Diagnostic copper sampling, timestep and strain controls](copper-sampling.md)
 - [Independent copper precision confirmation and balanced-size design](copper-precision.md)
 - [Native/source warm-state precision companion](copper-native-precision.md)
+- [Cubic symmetry and the density-curvature channel](copper-density-response.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability
