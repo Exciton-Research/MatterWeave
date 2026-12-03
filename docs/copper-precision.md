@@ -91,3 +91,18 @@ silent replacement; inspect it rather than deleting evidence or substituting
 a seed. Every original source input, console, checkpoint, initial state,
 coordinate series and scalar series is retained locally with hashes.
 Public result documentation must identify which raw arrays it distributes.
+
+Analyze completed cases while collection proceeds, then summarize the entire
+registered cohort without selecting intermediate outcomes:
+
+```bash
+python -m benchmarks.copper_precision_analysis --data build/copper-precision \
+  --out build/copper-precision-analysis --workers 4 --watch
+```
+
+The analysis verifies the registered inputs and every completed case hash.
+It records every configuration check and propagates the full AB/CD and
+component covariance. `--resume` requires identical analysis helpers and
+protocols. Operational interruptions must preserve the interrupted attempt
+and repeat the same input, seed and endpoint; they never justify selecting a
+different parent or deleting an unfavorable comparison.
