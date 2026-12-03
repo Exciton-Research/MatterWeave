@@ -50,6 +50,7 @@ animated previews and figures from the copper and fluid studies.
 - [Cubic symmetry and the density-curvature channel](copper-density-response.md)
 - [Stress observables and thermal fractions in the precision study](copper-precision-stress.md)
 - [Publishing and independently checking precision evidence](copper-precision-evidence.md)
+- [Precision figures, manuscripts and recorded movies](copper-precision-reporting.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability

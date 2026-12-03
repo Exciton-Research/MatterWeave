@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref,placeins}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\input{generated/copper-precision-numbers}
+\title{Heating, dilation and the microscopic shear interaction\\
+in two embedded-atom descriptions of FCC copper}
+\author{Author names and affiliations to be supplied}
+\date{Working manuscript, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Heating changes both the spacing and the configurations of a crystal.
+We examine whether their contributions to copper shear softening are
+additive, and which terms of an embedded-atom response carry their
+interaction. Two established tabulations are evaluated at 300 and 600~K,
+at both reference volumes, in 864- and 2048-atom periodic crystals.
+Sixty-four fresh volume preparations supply sixteen parent clusters per
+temperature and potential. Each of 576 source-led fixed-volume branches
+lasts 2.4~ns; independent configuration derivatives retain density, regular,
+cutoff-boundary and fluctuation terms. The summed microscopic interaction
+at 864 atoms is \PrecisionUThreeSmallInteraction{}~GPa for universal-3 and
+\PrecisionMishinSmallInteraction{}~GPa for Mishin EAM1. The universal-3
+interaction \PrecisionUThreeSmallInteractionDecision{}; the Mishin
+interaction \PrecisionMishinSmallInteractionDecision.
+A secondary displacement expansion explains why the explicit nonlinear
+density channel vanishes in an ideal cubic configuration and activates
+quadratically under small displacements; its thermal residual is retained.
+A separately registered native/source warm-state study tests the earlier
+window uncertainty without pooling timesteps or adding fictitious parents.
+Stress transformations and temperature-matched ultrasonic references
+distinguish a model-defined thermal partition from a unique microscopic
+mechanism or quantitative prediction of real copper.
+\end{abstract}
+
+\section{Introduction}
+A shear measurement along thermal expansion combines two changes: a
+crystal dilates and its atomic configurations change at a given volume.
+An empirical potential can reproduce an apparent thermal decrement while
+assigning these changes differently. The question is therefore not just
+whether a computed modulus softens, but whether a proposed thermal
+partition survives reversing the order of heating and dilation, changing
+the stress observable, and resolving the complete microscopic response.
+
+Copper provides established expansion and ultrasonic measurements and
+widely used embedded-atom models \cite{daw1984,foiles1986,mishin2001}.
+Thermal EAM studies and pressure-dependent elasticity predate this work
+\cite{foiles1989,adams1989elastic,lin2011}; quasiharmonic electronic
+structure offers a different account of thermal changes
+\cite{narasimhan2002}. Separating temperature and volume interventions
+is not a new thermodynamic construction. Nor is the affine--fluctuation
+elastic estimator new: its strain and stress conventions, including
+kinetic terms, are established \cite{krief2021,griesser2023}.
+Our question concerns the potential-dependent nonadditivity on a specified
+temperature--volume rectangle and its microscopic allocation.
+
+Earlier, shorter copper cohorts resolved a Mishin finite-strain interaction
+and a regular-curvature interaction but left the summed microscopic
+interaction uncertain. A conditional 800-ps study also left a native
+warm-window contrast and a size/preparation contrast inconclusive at a
+fixed $\pm0.2$-GPa criterion. Those observations motivate the present
+independent, longer and balanced-preparation study; they are not silently
+replaced by it. We retain both complete four-corner paths at both sizes,
+and test the native warm observable in its own registered companion.
+
+\section{Models and methods}
+\subsection{Crystals, reference cells and interventions}
+We use the original \texttt{Cu\_u3.eam} universal-3 and
+\texttt{Cu\_mishin1.eam.alloy} Mishin EAM1 tables without refitting,
+smoothing or changing their cutoffs \cite{foiles1986,mishin2001}:
+\begin{equation}
+ U=\sum_i F(\rho_i)+\sum_{i<j}\phi(r_{ij}),\qquad
+ \rho_i=\sum_{j\ne i}f(r_{ij}).
+\end{equation}
+The crystals are initially defect-free periodic FCC, with mass
+63.55~amu per atom. Sixteen independently seeded preparations for each
+potential and temperature give 64 new NPT parents. Each runs 400~ps at
+1~fs and nominal zero pressure; its lattice length is averaged over
+$[160,400)$~ps. The reference cell uses the cube of that parent's mean
+length, not its endpoint or its mean volume. NPT uses three-member
+particle and piston Nose--Hoover chains, damping 0.1 and 1~ps, and the
+MTK correction. The actual length and expansion intervals are in
+Table~\ref{tab:expansion}.
+
+At each parent-specific lattice length, both sizes start from newly
+displaced FCC coordinates and Maxwell velocities. A uniform center
+velocity is removed once without kinetic rescaling; the thermal count
+is $3N-3$. Both sizes use the same preparation rule. They share a
+parent-specific lattice length per unit cell, rather than independently
+estimated 2048-atom NPT volumes. Their contrast is a matched-density size
+sensitivity, not a thermodynamic-limit extrapolation.
+
+For a selected shear observable $G$, define
+\begin{align}
+ A&=G(300~{\rm K},V_{300}), &B&=G(600~{\rm K},V_{300}),\\
+ C&=G(600~{\rm K},V_{600}), &D&=G(300~{\rm K},V_{600}).
+\end{align}
+A/B share cold reference-cell parents and C/D share independent warm
+parents. All four states are measured at both sizes for both potentials.
+Every NVT branch runs 2400~ps at 1~fs; its primary interval is
+$[800,2400)$~ps and its two fixed halves are $[800,1600)$ and
+$[1600,2400)$~ps. Langevin damping is 0.1~ps with zero net random force.
+The finite-step Langevin kernels use uniform random forces and do not
+guarantee an exact canonical stationary distribution; thermal moments
+and time-window diagnostics remain separate sampling checks.
+Mishin also has Nose--Hoover controls at 864 atoms and signed simple-shear
+branches $\gamma=\pm0.005$ at both sizes. In total, 576 NVT branches
+and 64 NPT preparations contribute 1408~ns of source-led dynamics.
+This aggregate is not one long trajectory or a count of independent samples.
+LAMMPS supplies these long trajectories \cite{thompson2022}; MatterWeave
+evaluates independent table-based configuration derivatives and short
+deterministic source comparisons. The companion below separately exercises
+long native dynamics.
+
+\begin{table}[htbp]\centering\small
+\resizebox{\linewidth}{!}{\input{generated/copper-precision-expansion}}
+\caption{Fresh NPT reference lengths and logarithmic expansion
+$\alpha=\log(\bar a_{600}/\bar a_{300})/300$~K. Brackets propagate
+sixteen independent parent means at each temperature. The pooled printed
+lengths do not replace the individual cells in response calculations.}
+\label{tab:expansion}
+\end{table}
+
+\subsection{Paths, stress observables and uncertainty}
+Heating before dilation gives $B-A$ and $C-B$; reversing the order gives
+$D-A$ and $C-D$. Both sum to $\Delta G=C-A$. Their nonadditivity is
+\begin{equation}
+ I=A-B+C-D,\qquad f_V=\frac{C-B}{C-A},\qquad
+ f_V^{rev}=\frac{D-A}{C-A}.
+ \label{eq:paths}
+\end{equation}
+The difference $f_V-f_V^{rev}=I/\Delta G$ does not define a universal
+volume fraction. A nonzero $I$ excludes a temperature-only plus
+volume-only response on this finite rectangle; two temperatures and
+volumes do not establish a local mixed derivative or a constitutive law.
+
+Pressure is positive in compression. For volume-preserving simple xy
+shear, $F=I+\gamma\,\mathbf e_x\otimes\mathbf e_y$, the Cauchy
+finite difference is
+$G_\gamma^{(h)}=-(\langle P_{xy}\rangle_{+h}-\langle P_{xy}\rangle_{-h})/(2h)$.
+Transforming the same loaded states to second Piola stress gives
+\begin{equation}
+ G_S^{(h)}=G_\gamma^{(h)}+
+ (\langle P_{yy}\rangle_{+h}+\langle P_{yy}\rangle_{-h})/2.
+ \label{eq:stress}
+\end{equation}
+The corresponding local Green-shear tangent adds the unstrained total
+$P_{yy}$ to the simple-shear curvature. Neither transformation unloads
+the intermediate B or D crystal.
+
+Uncertainty uses sixteen parent clusters, retaining all paired AB/CD,
+size, signed-strain, component and observable covariance. Cold and warm
+variance blocks are independent even when their replica indices coincide.
+Approximate pointwise 95\% intervals use $t_{15}=2.1314495$; coverage,
+residual finite-record bias and simultaneous coverage are uncalibrated.
+Time frames and numerical derivatives never become additional parents.
+Fractions use joint delta-method variance and are withheld if the
+denominator interval includes zero.
+
+The original $\pm0.2$-GPa criterion is unchanged. An interval wholly
+inside is within the margin; one wholly beyond either boundary resolves
+a material difference; other comparisons remain inconclusive. Separately,
+an interaction excluding zero is resolved as nonzero; a zero-containing
+interval wholly inside the margin is practically small; other interactions
+remain unresolved. Precision, zero exclusion and practical equivalence
+are different questions. All runs have fixed endpoints; there is no
+extension or choice of seed, window or sampler based on an outcome.
+
+\subsection{Microscopic curvature and a displacement interpretation}
+Canonical differentiation along this volume-preserving path gives
+\begin{equation}
+ G_\gamma=\frac{\langle D+R+U''_{boundary}\rangle}{V}
+ -\frac{\operatorname{Var}(W_{xy}^{potential})}{Vk_BT},
+ \label{eq:response}
+\end{equation}
+where $U'=-W_{xy}^{potential}$. The momentum integral is constant along
+$\det F=1$; no extra kinetic curvature is added to this particular
+simple-shear formula. The Green observable has the pressure correction
+above. We retain the EAM split
+\begin{align}
+ D&=\sum_i F''(\rho_i)(\rho'_i)^2,\\
+ R&=\sum_i F'(\rho_i)\rho''_i+
+ \sum_{i<j}[\phi''(r_{ij})(r'_{ij})^2+\phi'(r_{ij})r''_{ij}].
+ \label{eq:split}
+\end{align}
+Both terms remain invariant under the stated density-rescaling and linear
+density-transfer gauges, unlike a bare pair/embedding energy partition
+\cite{brommer2007}. In particular, $R$ contains embedding as well as
+pair and geometric curvature. It is not a pure pair or electronic channel.
+
+Every primary parent supplies 320 configurations at 5-ps cadence and
+32,000 potential-virial samples at 0.05-ps cadence. Population variance
+is used, at the declared target temperature. Cubic-Hermite table
+derivatives yield regular curvature; energy differences and conjugate
+virial differences provide numerical controls. The primary increment is
+$10^{-4}$. A continuous truncated energy with a force jump also has
+\begin{equation}
+ U''_{boundary}=-\sum_{i<j}q_c(r'_{ij})^2\delta(r_{ij}-r_c),\qquad
+ q_c=\phi'_c+(F'_i+F'_j)f'_c.
+\end{equation}
+The delta is represented by a symmetric shell of half width
+0.003~angstrom. The fixed first and last primary configurations additionally
+use increments $3\times10^{-4}$ and $3\times10^{-5}$ and shells 0.001
+and 0.01~angstrom. All saved configurations receive energy/virial and
+split/gauge checks; none is removed for crossing a cutoff.
+
+A secondary analysis asks why the explicit $D$ channel can be small
+despite nonlinear embedding. In ideal cubic FCC, reflection cancels
+$\rho'_{xy}=\sum_j f'(r)r_xr_y/r$, so $D$ vanishes. For site
+displacements $\mathbf u$, the first density-shear change is $J\mathbf u$,
+where each pair contributes
+\begin{equation}
+ \mathbf q=f''(r)\frac{r_xr_y\mathbf r}{r^2}
+ +f'(r)\left[\frac{(r_y,r_x,0)}r-
+             \frac{r_xr_y\mathbf r}{r^3}\right].
+\end{equation}
+The local quadratic prediction is
+$D_2=\sum_i F''(\rho_{i,ideal})(J\mathbf u)_i^2$.
+It is evaluated on recorded displacements without fitted coefficients.
+Only with an additional classical harmonic covariance assumption does
+$\langle D_2\rangle$ scale linearly with temperature at fixed volume.
+Agreement between $D_2$ and $D$ alone cannot establish harmonic statistics;
+the actual sampled displacements can be anharmonic. Table knots, cutoffs
+and larger displacements can limit the local expansion. No quantum
+zero-point or unique electronic mechanism is inferred from this symmetry.
+
+\section{Results and discussion}
+\subsection{Thermal partition and mechanical observable}
+Figure~\ref{fig:response} reports all Langevin four-corner responses at
+both sizes. The 864-atom simple-shear C--A changes are
+\PrecisionUThreeSmallTotal{}~GPa for universal-3 and
+\PrecisionMishinSmallTotal{}~GPa for Mishin. Their original/reverse
+volume fractions are respectively
+\PrecisionUThreeSmallCauchyOriginalFraction{} /
+\PrecisionUThreeSmallCauchyReverseFraction{} and
+\PrecisionMishinSmallCauchyOriginalFraction{} /
+\PrecisionMishinSmallCauchyReverseFraction{}.
+These fractions compare finite interventions; neither is the microscopic
+fluctuation share of Eq.~\eqref{eq:response}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{copper-precision-responses.pdf}
+\caption{Source-led simple-shear curvature (blue circles) and the
+same-state Green observable (green squares), at all four states and
+both sizes. All intervals retain sixteen parent clusters. Intermediate
+states carry thermal reference-volume loads; changing the stress
+observable does not unload them.}
+\label{fig:response}
+\end{figure}
+\begin{table}[htbp]\centering\small
+\resizebox{\linewidth}{!}{\input{generated/copper-precision-paths}}
+\caption{Thermal paths and full microscopic interaction in GPa. All
+pointwise intervals propagate independent cold/warm and paired within-parent
+covariance. The two path sums each equal the direct C--A change.}
+\label{tab:paths}
+\end{table}
+
+The full 2048-atom interactions are \PrecisionUThreeLargeInteraction{}
+and \PrecisionMishinLargeInteraction{}~GPa. Universal-3 at this size
+\PrecisionUThreeLargeInteractionDecision; Mishin
+\PrecisionMishinLargeInteractionDecision.
+The interaction's sign gives the direction of path dependence:
+negative $I$ means dilation reduces the shear response more at 600~K
+than at 300~K. A practically small zero-containing interval does not prove
+exact additivity; an unresolved interval does not identify its sign.
+
+At 864 atoms the Green original/reverse fractions become
+\PrecisionUThreeSmallGreenOriginalFraction{} /
+\PrecisionUThreeSmallGreenReverseFraction{} for universal-3 and
+\PrecisionMishinSmallGreenOriginalFraction{} /
+\PrecisionMishinSmallGreenReverseFraction{} for Mishin. The associated
+pressure contributions to the interactions are
+\PrecisionUThreeSmallPressureInteraction{} and
+\PrecisionMishinSmallPressureInteraction{}~GPa. The pressure correction
+is a mechanical explanation for changing a loaded state's apparent
+partition, rather than an extra thermal mechanism.
+
+\subsection{The complete microscopic interaction}
+Figure~\ref{fig:interaction} retains every term contributing to the
+summed interaction, rather than assigning the finite-strain result to
+the regular term alone. At 864 atoms Mishin gives
+$I_R=$ \PrecisionMishinSmallInteractionR{}~GPa and a fluctuation
+interaction of \PrecisionMishinSmallInteractionFluctuation{}~GPa.
+Its explicit density interaction is
+\PrecisionMishinSmallInteractionD{}~GPa. The analogous universal-3 values
+are \PrecisionUThreeSmallInteractionR{},
+\PrecisionUThreeSmallInteractionFluctuation{} and
+\PrecisionUThreeSmallInteractionD{}~GPa. The complete component intervals,
+including the boundary term, are given in the supplement.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{copper-precision-interaction.pdf}
+\caption{Four-corner microscopic interactions of the explicit density
+term D, remaining regular term R, cutoff boundary, fluctuations and their
+sum. Blue intervals use the frozen microscopic estimator; orange squares
+show the independently measured Mishin finite-strain interaction.
+The variance of the sum retains component covariance. No requirement
+forces every component to exclude zero.}
+\label{fig:interaction}
+\end{figure}
+
+The Mishin finite-strain interaction at 864 atoms is
+\PrecisionMishinSmallFiniteInteraction{}~GPa. Microscopic minus
+finite-strain interaction is \PrecisionMishinSmallInteractionResidual{}
+at 864 atoms and \PrecisionMishinLargeInteractionResidual{}~GPa at
+2048 atoms. These are paired method comparisons, not differences of
+independent rounded intervals. Numerical derivative agreement alone
+cannot validate finite-record fluctuation sampling; agreement of the
+total with strain alone cannot establish each microscopic allocation.
+
+The explicit D contribution to C--A is
+\PrecisionUThreeSmallThermalD{}~GPa for universal-3 and
+\PrecisionMishinSmallThermalD{}~GPa for Mishin. A positive value opposes
+net thermal softening, whereas a negative one contributes to it.
+The remaining regular changes are \PrecisionUThreeSmallThermalR{}
+and \PrecisionMishinSmallThermalR{}~GPa. Their embedding contribution
+prevents an interpretation of a small D value as evidence that embedding
+or electrons are unimportant.
+
+\subsection{Cubic symmetry and the density channel}
+Figure~\ref{fig:density} compares the exact D term with the displacement
+prediction in every Langevin state and size. The ideal-static controls
+recover zero to roundoff and the quadratic small-displacement limit for
+both potentials; these imposed perturbations are not thermal observations.
+The finite-temperature comparison is a separate secondary analysis of
+all 256 declared unstrained Langevin cases.
+
+At 864 atoms the predicted density interactions are
+\PrecisionUThreeSmallDensityQuadraticInteraction{} and
+\PrecisionMishinSmallDensityQuadraticInteraction{}~GPa. Their exact-minus-
+quadratic residual interactions are
+\PrecisionUThreeSmallDensityResidualInteraction{} and
+\PrecisionMishinSmallDensityResidualInteraction{}~GPa.
+At the cold reference volume, the exact temperature-doubling residuals
+$D_B-2D_A$ are \PrecisionUThreeSmallDensityColdDoubling{} and
+\PrecisionMishinSmallDensityColdDoubling{}~GPa. All warm-reference,
+size, quadratic and mean-square-displacement residuals are retained in
+the supplement. A displacement approximation and a thermal harmonic
+hypothesis are tested by different residuals.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{copper-precision-density.pdf}
+\caption{Exact density curvature D (blue circles) and the unfitted local
+quadratic displacement approximation (orange squares). Values are evaluated
+on the same recorded configurations, retaining their covariance. The
+approximation uses ideal-lattice derivatives at each parent's reference
+cell, with actual thermal displacements; it does not impose a harmonic
+distribution on those displacements.}
+\label{fig:density}
+\end{figure}
+
+\subsection{Size, warm windows and native sampling}
+The matched-density N2048-minus-N864 contrasts at C are
+\PrecisionUThreeSizeC{}~GPa for universal-3 and
+\PrecisionMishinSizeC{}~GPa for Mishin. The universal-3 interval
+\PrecisionUThreeSizeCDecision{}; the Mishin interval
+\PrecisionMishinSizeCDecision.
+The size changes of the full interaction are
+\PrecisionUThreeSizeInteraction{} and \PrecisionMishinSizeInteraction{}
+~GPa. All other states, source half windows, samplers and virial cadences
+remain in the complete diagnostic table. Two sizes do not determine a
+bulk limit, even when a particular contrast meets its practical criterion.
+
+A separately registered companion uses all sixteen new Mishin warm
+parents and fresh 864-atom initializations, paired between native and
+source programs, at 2~fs. Sixteen trajectories per program last 1600~ps;
+their primary interval is $[640,1600)$~ps and their halves are
+$[640,1120)$ and $[1120,1600)$~ps. This targets the earlier native
+warm-window uncertainty directly. It neither adds independent parents
+to the main cohort nor certifies native 1-fs sampling or a native full
+four-corner interaction. Random streams differ between implementations;
+the long trajectories are not claimed to be identical stochastic traces.
+
+The native late-minus-early contrast is \PrecisionNativeWarmHalf{}~GPa;
+its interval \PrecisionNativeWarmHalfDecision. The matched source
+contrast is \PrecisionSourceWarmHalf{}~GPa and
+\PrecisionSourceWarmHalfDecision. Native minus source over their shared
+primary interval gives \PrecisionNativeMinusSource{}~GPa and
+\PrecisionNativeMinusSourceDecision. These comparisons are not pooled
+with the main 1-fs cohort, whose windows and dynamics differ.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{copper-precision-diagnostics.pdf}
+\caption{Fixed primary sensitivity comparisons. Left: companion native
+and source late-minus-early shifts and the paired native-minus-source
+primary response, all at 2~fs. Center: the main C size contrasts at 1~fs.
+Right: main interaction size and NH-minus-Langevin contrasts. The green
+band marks $\pm0.2$~GPa; every classification uses unrounded interval
+bounds. All other comparisons remain in the supplement and CSV.}
+\label{fig:diagnostics}
+\end{figure}
+
+\subsection{Relation to copper measurements}
+Chang and Himmel's primary author report gives smoothed ultrasonic
+$C_{44}=75.8$ and 67.7~GPa at 300 and 600~K
+\cite{chang1966,chang1966report}. Its quoted $\pm0.5\%$ uncertainty
+does not specify coverage or the covariance of smoothed endpoints.
+We do not assign it a 95\% interval or combine independent endpoint
+errors. Figure~\ref{fig:experiment} compares the model-defined own-volume
+states with these references; B and D remain loaded interventions,
+not additional experimental observations.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.88\linewidth]{copper-precision-experiment.pdf}
+\caption{Own-volume A/C responses against smoothed temperature-matched
+ultrasonic reference values. Model intervals represent parent sampling,
+not force-field or experimental uncertainty. Reference symbols have no
+assigned 95\% uncertainty bars. Lines join only two temperatures and
+do not establish a thermal law.}
+\label{fig:experiment}
+\end{figure}
+
+Under cubic hydrostatic symmetry the thermoelastic correction acts in the
+volumetric sector, so the corresponding adiabatic and isothermal shear
+values coincide \cite{li2021thermoelastic}. This does not extend to
+general longitudinal constants. Elastic data informed the calibration
+of these potential families; comparison is not independent validation
+of a newly fitted interaction. Discrepancy can contain force-field,
+finite-size, finite-window and finite-deformation effects. Narrow
+parent intervals cannot absorb those sources of model error.
+
+\section{Conclusions}
+Completing both paths through a temperature--volume rectangle tests
+additivity directly. The full 864-atom microscopic interactions are
+\PrecisionUThreeSmallInteraction{} and \PrecisionMishinSmallInteraction{}
+~GPa for the two copper models. The universal-3 interaction
+\PrecisionUThreeSmallInteractionDecision{}; the Mishin interaction
+\PrecisionMishinSmallInteractionDecision.
+Their size dependence and method residuals are separate measured
+contrasts. Transforming the stress observable adds a specified pressure
+response and can change the apparent thermal partition without changing
+an atomic configuration.
+
+The gauge-invariant D/R split retains embedding in the remaining regular
+channel. Cubic reflection symmetry supplies a physical reason for the
+explicit density-shear channel to vanish in an ideal configuration and
+to activate quadratically under small displacements. Its measured thermal
+residual, temperature-doubling residual and the full fluctuation
+interaction limit stronger microscopic attribution. The native warm
+interval \PrecisionNativeWarmHalfDecision. The universal-3 C size interval
+\PrecisionUThreeSizeCDecision{}; the Mishin C size interval
+\PrecisionMishinSizeCDecision.
+These are fixed-criterion outcomes rather than a global convergence
+certificate. The calculations concern classical, initially defect-free
+periodic crystals, two temperatures and finite cells; quantum, electronic
+and defect-mediated processes remain outside their dynamical description.
+
+\section*{Data and author information}
+All 64 new NPT parents, 576 main NVT branches and 32 companion branches
+have fixed endpoints. The main study retains 153920 saved configurations
+and 28160640 scalar rows; the companion retains 10272 configurations
+and 1024032 scalar rows. Both together contain 672 retained MD cases,
+64 unique reference-cell parents and 1459.2~ns aggregate dynamics.
+The companion reuses sixteen main parents. Recovery repeats and
+deterministic controls are excluded from retained-production counts.
+
+Public archives are \path{benchmarks/results/copper-precision} and
+\path{benchmarks/results/copper-native-precision}. They contain every
+parent analysis and original receipt, numerical gates and an explicit
+complete-raw subset. The remaining original raw arrays are retained
+locally by hash; complete public raw-to-curvature reanalysis is not
+claimed. The supplement explains the public/private boundary and the
+independent decoder/statistical checks. All earlier findings and exact
+pre-precision manuscripts remain in the repository history archives.
+Author names, affiliations, funding, contributions and conflict
+declarations remain to be supplied before external submission.
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}
