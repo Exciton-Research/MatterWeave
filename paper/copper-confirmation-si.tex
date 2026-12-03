@@ -12,13 +12,301 @@
 \input{generated/copper-response-numbers}
 \input{generated/copper-response-sampling-numbers}
 \input{generated/copper-curvature-numbers}
+\input{generated/copper-ensemble-numbers}
 \title{Supporting information: Temperature, dilation and path dependence\\
 of the isothermal elasticity of FCC copper}
 \author{Author names and affiliations to be supplied}
-\date{1 December 2026}
+\date{December 2026}
 \begin{document}
 \maketitle
-\section{Complete cohort and reproducibility}
+\section{Fresh common-window confirmation}
+The fresh experiment is defined by
+\path{paper/copper-ensemble-protocol.json}, committed before collection,
+and the separately frozen derivative-analysis protocol. It contains two
+original copper tabulations, 864 atoms, two independent groups of eight
+parents per model, and six NVT branches per NPT parent. Every trajectory
+lasts 160~ps at 2~fs. The primary window is $[64,160)$~ps; early and late
+halves are $[64,112)$ and $[112,160)$~ps. All 224 matched pairs, 717024
+scalar rows per engine and original checkpoints remain archived. No old
+trajectory prefix or reused parent contributes to this cohort.
+
+All primary finite-strain state estimates and normal-pressure transformations
+are listed below. A/B share the independently seeded cold preparation;
+C/D share the warm preparation. Source branches use the same native NPT
+mean-length reference cells, while source NPT expansion is measured from
+its own trajectories with matched initial states. A change from earlier results can therefore combine fresh
+parent sampling, changed reference cells and the longer common window.
+It cannot be attributed to only one of those changes.
+
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-states}}
+\caption{Fresh state responses in GPa. The original Cauchy data and their
+same-state second Piola transformation use all eight parents per state.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-paths}}
+\caption{Both implementations and stress conventions: total C--A change
+and interaction in GPa, and dimensionless volume fractions. The joint
+covariance includes both paired parent blocks.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-replication}}
+\caption{Fresh minus earlier 864-atom state estimates, in GPa. These
+independent-cohort intervals propagate the two parent-group variances.
+Parents, window and reference-cell estimates change together. Earlier
+1372-atom and 108-atom results are not substituted for matched cells.}
+\end{table}
+\FloatBarrier
+
+\section{Derivative definitions and cutoff contribution}
+For an undeformed pair vector $(x,y,z)$ under simple shear,
+$r'=xy/r$ and $r''=y^2/r-x^2y^2/r^3$. Within the cutoff,
+\begin{align}
+ \rho_i'&=\sum_j f'(r_{ij})r_{ij}',\\
+ \rho_i''&=\sum_j\{f''(r_{ij})(r_{ij}')^2+f'(r_{ij})r_{ij}''\},\\
+ U''_{\rm regular}&=\sum_i\{F''(\rho_i)(\rho_i')^2+F'(\rho_i)\rho_i''\}
+ +\sum_{i<j}\{\phi''(r_{ij})(r_{ij}')^2+\phi'(r_{ij})r_{ij}''\}.
+\end{align}
+The second derivatives are analytic derivatives of the same cubic-Hermite
+interpolants used in the runtime. A candidate-pair union includes pairs
+just outside the undeformed cutoff so affine crossings are retained.
+The tabulated potential and its native force are unchanged.
+
+For a continuous energy with a force jump at the cutoff, differentiating
+$q(r)\mathbf1[r<r_c]$ gives a negative boundary contribution
+$-q_c(r')^2\delta(r-r_c)$. Here
+$q_c=\phi'_c+(F'_i+F'_j)f'_c$. The implementation requires the effective
+cutoff energy jump to be at most $10^{-12}$~eV; otherwise the force-only
+boundary expression is rejected. The finite-shell approximation is
+$\delta(r-r_c)\simeq\mathbf1[|r-r_c|<\epsilon]/(2\epsilon)$.
+Widths are 0.0003, 0.001, 0.003, 0.01 and 0.03~angstrom. The primary
+width is 0.003~angstrom; no width is selected after examining results.
+Midpoint quadrature of a uniform radial ensemble, compared with its
+independent analytic energy integral, tests the boundary sign and mean.
+A pair outside the original cutoff tests the
+candidate-union construction.
+
+Energy curvature uses the full embedding and pair energy terms. Differences
+are formed per term and accumulated in extended precision before division
+by $h^2$. The independently retained bulk-energy difference diagnoses
+cancellation; it is not silently substituted for the primary estimate.
+Virial differences use the analytic conjugate $U'=-W_{xy}^{\rm potential}$
+at $+h$ and $-h$. All five increments, including $10^{-5}$, remain in the
+archive. Their finite kernels weight cutoff crossings differently, so
+configuration-by-configuration equality is not an ensemble convergence
+criterion. The primary margin is assessed using paired parent means.
+
+An additional static calculation reexamines all four configurations selected
+by the earlier post hoc diagnosis, at all seven of its original increments.
+At $h=10^{-6}$ none of those four configurations has a cutoff crossing.
+The conjugate-virial derivative then recovers regular analytic curvature,
+while subtraction of large total energies can still be inaccurate. For
+example, the earlier warm initial configuration gives 66.551349~GPa from
+both regular and virial derivatives, compared with the earlier bulk-energy
+estimates 65.773214 and 65.863267~GPa in the two programs. Their mutual
+agreement did not certify the true small-increment curvature. Per-term
+accumulation reduces this cancellation but retains a finite residual.
+The table below reports all four states; the complete seven-increment
+control is archived separately. It adds no source evaluations, MD or
+independent parents and does not extend the fresh registered increment set.
+
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-cancellation}}
+\caption{Earlier selected configurations at $h=10^{-6}$: regular analytic,
+conjugate-virial and energy-difference curvature, in GPa. Crossing counts
+are zero, separating cancellation from a cutoff-crossing contribution at
+this increment. Cold, warm and warm later are 108-atom universal-3 samples
+at 300, 600 and 600~K; Mishin is the 864-atom 600-K sample. Times identify
+the selected snapshots, not averaging windows. The earlier source and
+native energy values are preserved.}
+\end{table}
+
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-methods}}
+\caption{Native Cauchy finite-strain secants and configurational shear
+estimates (GPa), at primary $h=10^{-4}$ and shell half width 0.003~angstrom.
+Each curve in the following figures uses the same potential-virial variance
+and common configuration grid.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-agreement}}
+\caption{Native-minus-source finite-strain differences and configurational
+method-minus-native-strain differences, in GPa. The latter differences
+retain covariance through the common parent, not independent-error addition.}
+\end{table}
+\FloatBarrier
+\begin{figure}[p]\centering
+\includegraphics[height=.84\textheight,width=\linewidth,keepaspectratio]{copper-ensemble-increments.pdf}
+\caption{Every energy and conjugate-virial increment, every model/corner
+condition, and finite-strain reference bands. The analytic reference uses
+the primary shell. The source bands are finite-strain MD results, not
+source fluctuation trajectories. Error bars are approximate pointwise
+parent intervals with uncalibrated coverage.}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[height=.84\textheight,width=\linewidth,keepaspectratio]{copper-ensemble-shells.pdf}
+\caption{Every cutoff-shell width for analytic regular plus boundary
+curvature, with the common fluctuation contribution included. Primary
+energy/virial estimates and both finite-strain secants are references.
+The horizontal variable has length units, unlike the dimensionless
+increments in the preceding figure.}
+\end{figure}
+\FloatBarrier
+
+\section{Numerical diagnostics and sampling qualifications}
+The declared margin is $\pm0.2$~GPa. Checks 1--6 below are: energy
+$3\times10^{-4}$ minus $10^{-4}$; energy $3\times10^{-5}$ minus $10^{-4}$;
+virial minus energy at $10^{-4}$; shell 0.001 minus 0.003~angstrom;
+shell 0.01 minus 0.003~angstrom; and primary analytic-plus-shell minus
+primary energy. The first five belong to the MD protocol; the sixth is
+an additional cross-route definition frozen before any fresh configuration
+curvature was examined. A check passes only when its whole paired
+pointwise interval lies inside the margin. All six must pass for the
+reported cross-route diagnostic. This is not a simultaneous confidence
+statement or a universal accuracy threshold. Diagnostic bounds are printed
+to five decimal places; decisions use the original unrounded estimates.
+
+\begin{table}[htbp]\centering\footnotesize
+\input{generated/copper-ensemble-checks-u3}
+\caption{Universal-3 paired numerical checks, in GPa. ``Not established''
+retains an inconclusive or margin-exceeding result; it is not an omitted case.}
+\end{table}
+\begin{table}[htbp]\centering\footnotesize
+\input{generated/copper-ensemble-checks-mishin}
+\caption{Mishin EAM1 paired numerical checks with the same prespecified margin.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-sampling}}
+\caption{Unstrained native temperature, pressure, canonical temperature
+variance ratio and finite-window centering contribution. The centering
+quantity is $\langle W_{xy}\rangle^2/(Vk_BT)$ in GPa, not an extra term
+added to the already centered fluctuation estimator. A variance ratio
+near one does not certify the configurational ensemble.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-halves}}
+\caption{Late minus early half-window shear estimates, in GPa. All
+primary definitions are held fixed. The intervals describe eight parent
+differences, not independent halves or independent recorded frames.}
+\end{table}
+\FloatBarrier
+
+The population virial variance uses divisor $n$, with all 480 samples per
+parent. Correlated finite-window data can bias the estimated variance and
+therefore the negative fluctuation contribution; an eight-parent interval
+does not remove that bias. Dense virial and coarser curvature cadences
+are specified prospectively and shared across all derivative routes.
+The original scalar series, all 81 configurations per branch including
+observations outside the primary window, and all 801 dense virial records
+remain available. No outcome-dependent extension or preferred increment
+is substituted after a failed diagnostic.
+
+\begin{table}[htbp]\centering\footnotesize
+\input{generated/copper-ensemble-crossings-u3}
+\caption{Universal-3 cutoff crossings among the 384 primary configurations
+per condition and bulk-minus-termwise affine differences. Crossing counts
+are configurations with at least one crossing, not independent pairs.}
+\end{table}
+\begin{table}[htbp]\centering\footnotesize
+\input{generated/copper-ensemble-crossings-mishin}
+\caption{Mishin crossing and energy-cancellation diagnostics at every increment.}
+\end{table}
+\begin{table}[htbp]\centering\footnotesize
+\input{generated/copper-ensemble-occupancy-u3}
+\caption{Universal-3 shell pair observations and boundary contributions
+in GPa. Repeated observations of the same pair do not become independent samples.}
+\end{table}
+\begin{table}[htbp]\centering\footnotesize
+\input{generated/copper-ensemble-occupancy-mishin}
+\caption{Mishin shell occupancy and boundary contributions at every recorded width.}
+\end{table}
+\FloatBarrier
+
+\section{Component contrasts and experimental reference}
+The energy decomposition has affine and fluctuation components; the
+analytic decomposition has regular, cutoff-boundary and fluctuation
+components. Each state retains the covariance among its components and
+with the shared-parent partner state. For a contrast vector $g$ on A--D
+and $m$ components, $J=g\otimes I_m$ maps the joint state covariance to
+the component-change covariance. The total variance is
+$\mathbf1^T J\Sigma J^T\mathbf1$ and agrees with the direct parent-total
+calculation. Within each decomposition, all component shares divide by
+that estimator's own total shear change;
+its delta-method gradient includes numerator--denominator covariance.
+These shares are never clipped, and a total interval containing zero
+withholds them. They remain conditional on the derivative definitions
+and their numerical diagnostic results.
+
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-components}}
+\caption{Microscopic component changes in GPa and their dimensionless
+shares of their estimator's C--A total. They are not component-specific volume
+fractions. The archive additionally retains reverse-path and interaction
+contrasts, complete covariance matrices and their variance-closure checks.}
+\end{table}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{generated/copper-ensemble-experiment}}
+\caption{Model minus smoothed author-report shear values at matching
+temperatures, in GPa. Brackets propagate model parent uncertainty only;
+they are not combined model--experiment confidence intervals.}
+\end{table}
+
+The experimental transcription is
+\path{paper/reference-data/chang-himmel-1966-c44.json}. It identifies
+UCRL-16697, January 1966, Table~I, printed page~14 (PDF page~18), column
+$C=C_{44}$. Values 0.758 and 0.677 in $10^{12}$~dyne/cm$^2$ convert to
+75.8 and 67.7~GPa at 300 and 600~K. Printed page~6 states $\pm0.5\%$
+uncertainty without coverage or endpoint covariance. These are smoothed
+tabulated experimental values, not raw points; the author report is
+identified separately from the final journal article
+\cite{chang1966report,chang1966}. The analysis uses these two points directly
+and retains the unspecified covariance of their experimental uncertainties.
+Only the own-volume A/C model states
+are compared with the near-zero-pressure experimental path. The cubic
+hydrostatic thermoelastic relation supplies the stated adiabatic/isothermal
+shear equivalence \cite{li2021thermoelastic}.
+\FloatBarrier
+
+\section{Fresh-cohort integrity and reproduction}
+Eight 80-step same-state implementation controls cover both potentials,
+temperatures and NPT/Nose--Hoover NVT. Their prescribed $10^{-8}$ field
+bounds and exact native checkpoint continuation pass before production.
+These short deterministic tests are not production parents or ensemble-
+sampling bounds. Native recording is independently checked to preserve
+the earlier integration trajectory exactly. At 64~ps in every unstrained
+branch, all five increments and both signs plus zero give 960 source
+energy/potential-virial observations. Every source/native field must meet
+the prescribed $10^{-7}$-eV bound. The energy derivative uses the potential
+virial, without a kinetic tensor or a Green-strain Born-tensor substitution.
+
+The archive verifies all original hashes after lossless decompression,
+all 5184 configuration sweeps, the complete statistical analysis, and all
+960 native static evaluations against source console observations. The 310
+runtime modules match the pre-collection commit and the runtime tested by
+the four previously completed full matrices; new scientific helper tests
+are recorded separately. The archived preflight on 72 earlier source
+configurations is not fresh MD or new independent parents.
+The eight short control-coordinate dumps are losslessly gzip-compressed
+with their original digests and preceding publication receipts retained;
+the complete verification repeats after this storage step.
+
+The local sequence runs implementation gates, MD, frozen-configuration
+sweeps, statistical analysis, static source controls and recorded-coordinate
+rendering. Publication then independently verifies the complete archive.
+Exact commands, requirements and fresh output-directory rules are in
+\path{docs/copper-ensemble.md}. The GUI Curvature tab reads the complete
+saved report without recomputing uncertainty, distinguishes parameter
+curves from reference bands, and exports the selected values, diagnostic
+margins and source hash. Figure export is optional; it changes no estimates.
+
+\section{Earlier campaigns and controls}
+The following sections preserve the earlier studies' definitions,
+observations and numerical limitations. Their original ``primary'' windows
+refer to the specific historical campaign being described. They do not
+replace the fresh confirmation's common $[64,160)$-ps window, add independent
+parents to it, or silently turn reused prefixes into independent evidence.
+
+\section{Earlier complete cohort and reproducibility}
 The frozen \texttt{copper-confirmation-protocol.json} identifies the
 potential bytes, independent seeds, thermodynamic settings, sampling
 windows and all 396 trajectories per engine. Eight independent parents
@@ -499,8 +787,10 @@ any reported trajectory or ensemble mean.
 In the selected warm initial configuration, $U''/V$ is
 $\CurvatureWarmNominal$~GPa at $10^{-4}$,
 $\CurvatureWarmIntermediate$~GPa at $3\times10^{-6}$ and
-$\CurvatureWarmSmall$~GPa at $10^{-6}$. The large nonmonotonic changes
-track the cutoff model in both programs. A negative instantaneous
+$\CurvatureWarmSmall$~GPa at $10^{-6}$. Changes in the crossing regime
+track the cutoff model in both programs; the later conjugate-virial control
+above additionally separates cancellation at crossing-free increments.
+A negative instantaneous
 finite-increment curvature is not an estimate of ensemble instability.
 The Mishin cutoff derivatives in the selected configuration are much
 smaller, and its coarse-increment changes are correspondingly small.

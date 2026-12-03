@@ -25,9 +25,11 @@ author review, not a submitted or accepted publication.
   a common [64,160) ps window. The article centers on the physical path and stress
   observable, with derivative convergence and a temperature-matched primary
   experimental reference. Routine implementation checks and earlier campaigns
-  are in the supplement. The derivative and shell figures retain every state,
-  including numerical diagnostics whose convergence is not established.
-  The [study guide](../docs/copper-confirmation.md) describes the temperature--volume
+  are in the supplement. The derivative and shell figures retain every state
+  and increment. All eight fresh states meet the six declared numerical checks;
+  these checks do not establish exact canonical sampling or remove every
+  curvature-versus-strain residual.
+  The [earlier study guide](../docs/copper-confirmation.md) describes the temperature--volume
   experiment, its frozen protocol, 396 matched trajectory pairs, four coordinate
   movies, and all controls. Eight independent parents per condition supply
   approximate pointwise intervals; correlated branches are not extra replicas.
@@ -35,15 +37,15 @@ author review, not a submitted or accepted publication.
   544 matched native/source records: paired window/timestep/bath controls,
   both temperature-volume routes, direct unstrained pressure, a larger
   1372-atom universal-3 cell and a second, Mishin EAM1 copper potential.
-  The extended material article and Supporting Information use both
-  copper archives. Longer replays do not add independent parents.
+  That earlier expanded material article used both copper archives, whose
+  controls remain in the current supplement. Longer replays do not add independent parents.
   The native Mishin shear volume fractions are 0.639 [0.635,0.643] on the
   original route and 0.569 [0.566,0.572] on the reverse route. The native
   interaction is -0.470 [-0.509,-0.432] GPa; LAMMPS also resolves a negative
   interaction. The
   corresponding universal-3 shear interaction intervals include zero at
   both 864 and 1372 atoms. These fractions describe loaded Cauchy-stress
-  responses. Source window sensitivity remains in the article and SI.
+  responses. Source window sensitivity remains in the retained article snapshots and SI.
 - The original eight-parent article and Supporting Information remain
   byte-identical in `historical-copper-confirmation.{tex,pdf}` and
   `historical-copper-confirmation-si.{tex,pdf}`, with their original verification.
@@ -59,9 +61,9 @@ author review, not a submitted or accepted publication.
   72 source-curvature configurations pass; the unstrained Mishin streams
   are not mistaken for earlier prestress replays. A separate post hoc
   84-energy diagnosis identifies strong universal-3 cutoff-crossing
-  sensitivity in energy curvature. Component values are conditional on
-  the declared increment and do not establish a converged microscopic
-  allocation, even when their total agrees with strain measurements.
+  sensitivity in energy curvature. Those earlier component values are conditional
+  on their declared increment and did not establish a converged microscopic
+  allocation, even when their total agreed with strain measurements.
 - `copper-ensemble-evidence.json` records the fresh figures, tables and numerical
   statements. `reference-data/chang-himmel-1966-c44.json` identifies the primary
   author report and the two smoothed 300/600-K shear values, with its reported
@@ -93,8 +95,8 @@ grid or calibrated interval coverage.
 
 The Supporting Information adds 48 extended thermal controls and continuation
 of the original three cold-start runs. Their continued mean is 1.5924, with
-an interval including the target 1.6. The material article includes static FCC
-copper: equilibrium structure, cubic stiffness, directional Young moduli,
+an interval including the target 1.6. The separately archived static FCC copper
+study reports equilibrium structure, cubic stiffness, directional Young moduli,
 94 matched source calculations and experimental temperature context.
 Elastic constants were fitting targets for the potential family, so the
 comparison is not held-out validation of a new force field.

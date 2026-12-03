@@ -40,6 +40,10 @@ virial, and analytic EAM curvature inside the cutoff supplemented by an
 explicit boundary contribution. The canonical total subtracts
 Var(Wxy)/(V*kB*T). No extra kinetic term is added along this path; the local
 second Piola tangent adds total Pyy, as in the preceding study.
+These canonical identities are applied to finite-step Langevin samples with
+uniform random forces. Numerical derivative checks do not establish exact
+canonical sampling; thermal moments and window contrasts remain separate
+diagnostics.
 
 For a smooth EAM configuration the regular second derivative is
 

@@ -12,7 +12,7 @@
 \input{generated/followup-numbers}
 \title{Supporting Information: MatterWeave software\\and numerical validation}
 \author{Author names and affiliations to be supplied}
-\date{Working manuscript, 1 December 2026}
+\date{Working manuscript, December 2026}
 \begin{document}
 \maketitle
 
@@ -545,6 +545,28 @@ relaxed, and force/integration files remained fixed during the material
 follow-up. These complete runs concern the recorded 310-module runtime;
 they do not revise the frozen 309-module snapshot above.
 
+The subsequent common-window copper study retains those exact 310 runtime
+module bytes. Its new derivative, covariance and archive tools have a
+separate 18-test execution on each of Python 3.10/NumPy 1.24.4 and
+Python 3.14/NumPy 2.5.5; the standard-library execution explicitly skips
+their array dependency. The controls include an analytic cutoff-boundary
+integral, outside-cutoff affine crossings, unchanged trajectory recording,
+paired component covariance and rejection of incomplete cohorts. These
+executions do not constitute a newly executed combined full-suite matrix.
+Their helper fingerprints and original logs are in
+\path{benchmarks/results/copper-ensemble-validation/}.
+
+The associated fresh scientific archive contains 224 matched case pairs
+from 32 independent parents. Lossless archival checks reproduce all
+5184 saved configuration sweeps and the complete statistical analysis;
+960 systematic source energy/virial observations separately test the
+deformation path. These are distinct from the numerical convergence
+decisions, whose unsuccessful outcomes are retained. Exact tiny-energy
+reanalysis uses the recorded numerical environment and extended-precision
+accumulator; compatibility on another environment is not a claim of
+bit-identical cancellation behavior. The companion material article and
+its supplement interpret these finite-window results.
+
 \subsection{Calibrated interleaved throughput measurements}
 
 An additional benchmark compares the explicit NumPy and reference models
@@ -630,6 +652,18 @@ the numeric observations. The companion copper article reports the separate
 finite-temperature design and records under
 \path{benchmarks/results/copper-temperature/}, including paired-strain
 sampling, fixed-phase controls and isolated trajectory costs.
+
+The Curvature view additionally compares saved energy, conjugate-virial
+and analytic-plus-cutoff estimates across strain increments or cutoff-shell
+widths. It preserves parent-level uncertainty, paired numerical decisions
+and the distinction between dimensionless strain and shell width in
+angstroms. Source finite-strain bands do not imply a source fluctuation
+trajectory. CSV and optional PNG/PDF/SVG exports retain source and definition
+hashes. The separate desktop's 36 distinct tests pass on Python 3.10,
+including seven actual Tk tests with the isolated array and media
+dependencies. Fresh-data checks cover all eight conditions and 40 curvature
+views; the numerical table and explanation remain accessible at the minimum
+window size. These interface checks do not establish physical convergence.
 
 \FloatBarrier
 \section{Conclusion}
