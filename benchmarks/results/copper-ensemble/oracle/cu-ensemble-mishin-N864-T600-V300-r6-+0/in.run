@@ -1,0 +1,180 @@
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-0-0.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-0-1.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-0-2.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-1-0.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-1-1.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-1-2.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-2-0.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-2-1.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-2-2.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-3-0.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-3-1.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-3-2.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-4-0.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-4-1.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
+clear
+units metal
+atom_style full
+boundary p p p
+read_data state-4-2.data
+pair_style eam/alloy
+pair_coeff * * "/home/tshi/lammps/potentials/Cu_mishin1.eam.alloy" Cu
+neighbor .3 bin
+compute pv all pressure NULL virial
+thermo_style custom step pe c_pv[4]
+thermo_modify norm no format float %.17g
+run 0
