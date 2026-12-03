@@ -37,8 +37,12 @@ author review, not a submitted or accepted publication.
   now explicit in the main article. The completed exploratory, gauge-invariant
   regular-curvature split resolves a remaining radial/geometric Mishin
   contribution, while the fluctuation interaction remains unresolved. A
-  separately registered 800-ps sampling study is still being collected;
-  registered trajectories are not presented as completed results.
+  separately registered 800-ps sampling study is complete: 16 exact native
+  continuations and 136 source branches, with no new independent parents.
+  Source A Langevin curvature-minus-strain intervals meet the practical margin
+  at both amplitudes, while the native A curvature changes across windows.
+  The native C window and C size/preparation comparisons remain inconclusive.
+  All 222 pointwise diagnostic outcomes are retained.
   The [earlier study guide](../docs/copper-confirmation.md) describes the temperature--volume
   experiment, its frozen protocol, 396 matched trajectory pairs, four coordinate
   movies, and all controls. Eight independent parents per condition supply
@@ -204,6 +208,10 @@ Paths below are relative to the repository root.
 | Energy, virial, cutoff-shell and component figures and numeric statements | `paper/copper-ensemble-evidence.json` |
 | Earlier-state cancellation control and primary experimental transcription | `benchmarks/results/copper-cancellation-control/`, `paper/reference-data/chang-himmel-1966-c44.json` |
 | Separate fresh-cohort scientific-tool tests: 18 cases | `benchmarks/results/copper-ensemble-validation/` |
+| Exploratory gauge-invariant split: 3072 original primary configurations | `benchmarks/results/copper-mechanism/` |
+| Conditional 800-ps follow-up: 16 native and 136 source trajectories | `benchmarks/results/copper-sampling/` |
+| Full source-table/checkpoint audit and nine separate research-tool tests | `benchmarks/results/copper-sampling-validation/` |
+| Four recorded videos and two verified GIF previews for the guides | `docs/media/manifest.json`, `docs/media/verification.json` |
 | Original frozen software audit | `paper/evidence.json`, `benchmarks/results/audit-fixes/` |
 | Historical harmonic and timing evidence | `paper/workflow-evidence.json`, `paper/throughput-evidence.json` |
 

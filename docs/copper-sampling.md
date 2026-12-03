@@ -82,6 +82,73 @@ values. The reviewed sources, PDFs and receipts remain byte-exact under
 early response is 0.689 [0.179,1.198] GPa; agreeing derivative routes on the
 same data cannot remove that sampling qualification.
 
+## Completed conditional study
+
+All 16 native continuations and 136 source branches completed their fixed
+800-ps durations, with no failed cases. The archive retains 2,432,152 scalar
+rows and 5832 saved unstrained configurations. A separate execution of the
+same registered analysis on the published archive reproduces every case
+and the cohort inference. All 2,176,136 source scalar
+rows match an independent decoding of the original consoles exactly; all
+16 terminal native checkpoints reproduce their final coordinates and scalar
+fields. Configuration energy, virial, regular closure and gauge checks pass
+at every saved unstrained frame. These recording and derivative checks
+remain separate from statistical and physical conclusions.
+
+![Primary Mishin curvature and finite-strain responses, with registered half-window contrasts](../paper/copper-sampling-controls.png)
+
+The source A Langevin curvature-minus-strain intervals include zero and lie
+inside the declared margin at both amplitudes. Halving the strain changes
+the response by only about -0.001385 GPa, much less than the original
+0.193-GPa residual. The native A curvature separately changes by
+-0.224 [-0.384,-0.063] GPa between original and longer windows. That contrast
+changes elapsed time, window length and cadence together, so it does not
+isolate one sampling effect. The later native C half-window contrast includes
+zero but remains inconclusive at the +/-0.2-GPa margin. The source NH residual
+and both C size/preparation comparisons also remain inconclusive at that margin.
+
+| Registered contrast | GPa: mean [pointwise interval] | Whole interval within +/-0.2 GPa |
+| --- | --- | --- |
+| Native A: new minus original curvature window | -0.224 [-0.384, -0.063] | no |
+| Native C: late minus early curvature | 0.003 [-0.233, 0.240] | no |
+| Source A Langevin: curvature minus strain, h=0.005 | 0.007 [-0.022, 0.036] | yes |
+| Source A Langevin: curvature minus strain, h=0.0025 | 0.008 [-0.021, 0.037] | yes |
+| Source A NH: curvature minus strain | -0.168 [-0.342, 0.005] | no |
+| Source A Langevin: h=0.0025 minus h=0.005 strain | -0.001385 [-0.001395, -0.001375] | yes |
+| Source C Langevin: 1 fs minus 2 fs curvature | 0.082 [-0.013, 0.177] | yes |
+| Source C NH: 1 fs minus 2 fs curvature | 0.083 [-0.115, 0.281] | no |
+| Source C: NH minus Langevin curvature, 2 fs | -0.005 [-0.152, 0.143] | yes |
+| Source C: 2048 minus 864 atoms, curvature | 0.075 [-0.062, 0.212] | no |
+| Source C: 2048 minus 864 atoms, strain | 0.050 [-0.208, 0.309] | no |
+| Source C Langevin, 2 fs: 1-ps minus 0.05-ps virial cadence | 0.419 [0.172, 0.666] | no |
+
+Coarsening virial observations holds the affine configurations fixed, so its
+response change comes entirely from the finite-record virial variance.
+The C Langevin 1-ps cadence comparison illustrates that sensitivity even
+when derivative routes agree. A failed margin can reflect wide uncertainty;
+it does not alone identify a systematic bias. No sampler, timestep or
+cadence is selected as preferred after inspecting these results.
+
+The complete primary energy-route C-A contrasts are:
+
+| Conditions | Curvature C-A (GPa) |
+| --- | --- |
+| Source Langevin, 2 fs, 864 atoms | -6.836 [-6.946, -6.725] |
+| Source Nose-Hoover, 2 fs, 864 atoms | -6.797 [-6.925, -6.670] |
+| Native exact continuation, 2 fs, 864 atoms | -6.801 [-6.912, -6.690] |
+
+Cold and warm groups have independent original reference-cell preparations;
+both group variances enter each thermal interval. These are conditional
+unstrained curvature measurements and do not supply the missing B/D
+continuations or new four-corner volume fractions. All 222 registered
+pointwise contrasts, including failed margins, remain in the
+[full-precision diagnostic CSV](../paper/copper-sampling-diagnostics.csv)
+and supporting information. Repeated branches are eight reused parent
+clusters per state, with uncalibrated coverage and no simultaneous guarantee.
+The 2048-atom result changes size and fresh preparation together at C.
+
+## Numerical conventions and reproduction
+
 Recorded pressure is positive in compression, in GPa, with tensor order
 xx, yy, zz, xy, xz, yz. Potential virials are in eV. Source extraction uses
 [`compute pressure NULL virial`](https://docs.lammps.org/compute_pressure.html)

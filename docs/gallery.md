@@ -54,6 +54,18 @@ The experimental symbols use the smoothed primary-report values at 300 and
 experimental-model confidence intervals. See the
 [materials paper and supporting information](../paper/README.md).
 
+## Longer Mishin sampling diagnostics
+
+![Conditional 800-ps Mishin responses and half-window contrasts](../paper/copper-sampling-controls.png)
+
+The upper panels compare curvature and source finite-strain responses; the
+lower panels retain the registered late-minus-early intervals and the
++/-0.2-GPa band. Eight original parent clusters contribute to each condition.
+The [completed diagnostic guide](copper-sampling.md#completed-conditional-study)
+reports the small A amplitude effect, changed curvature across observation
+windows, cadence sensitivity and inconclusive warm-window/size comparisons.
+These measurements are separate from the 160-ps NPT videos above.
+
 ## Fluid free-energy sampling
 
 ![Paired alchemical schedules, adjacent overlap, free-energy endpoints and independent solver comparisons](../paper/followup-bridge-figure.png)

@@ -45,8 +45,11 @@ additional movies show actual new NPT coordinates. The material article
 distinguishes temperature-matched ultrasonic reference values from numerical
 implementation checks; detailed controls remain in its supplement.
 The [diagnostic follow-up](docs/copper-sampling.md) records a conditional
-800-ps sampling, thermostat, timestep and strain-amplitude design that reuses
-the original Mishin A/C parents. A completed exploratory split of the original
+800-ps sampling, thermostat, timestep and strain-amplitude study: all 152
+branches are complete and reuse the original Mishin A/C parents. The small A
+amplitude effect and changed native curvature across windows leave distinct
+sampling questions; the warm native window and larger-cell comparisons remain
+inconclusive at the declared margin. A completed exploratory split of the original
 curvature shows that the explicit nonlinear-density term opposes heating-induced
 softening. The remaining regular term retains embedding and pair contributions;
 the complete microscopic interaction remains unresolved.

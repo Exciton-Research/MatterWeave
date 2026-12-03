@@ -2,6 +2,15 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
+- The README and study guides embed recorded-coordinate GIFs, full-video links
+  and result figures. Four verified MP4s, two complete-frame GIF previews and
+  figure PNGs are included for offline source-archive documentation.
+- The conditional copper sampling study completes 16 native continuations and
+  136 source branches, all 800 ps. Complete retained-data reanalysis and all
+  original-console/checkpoint audits pass. The small A amplitude effect,
+  changed curvature across windows and unresolved warm-window/size margins
+  are retained; the study adds no independent NPT parents.
+
 - The copper review corrects the original Mishin A/D interval wording and
   preserves the preceding paper byte-for-byte. An exploratory gauge-invariant
   split resolves the remaining regular Mishin interaction while retaining
