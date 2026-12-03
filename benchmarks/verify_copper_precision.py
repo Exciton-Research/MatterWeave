@@ -234,6 +234,88 @@ def check_decision(record):
         raise ValueError('Precision decision differs')
 
 
+def verify_main_statistics(report,records):
+    """Check every path and diagnostic from independent scalar parent sums."""
+    errors=[]
+    groups={}; signs={}
+    for row in records.values():
+        c=row['case']; key=(c['model'],c['sampler'],c['particles'],c['state'])
+        if c['gamma']==0: groups.setdefault(key,{})[c['replica']]=row
+        else: signs.setdefault(key,{}).setdefault(c['replica'],{})[1 if c['gamma']>0 else -1]=row
+    def rows(key):
+        if sorted(groups[key])!=list(range(16)): raise ValueError('Parent identities differ')
+        return [groups[key][r] for r in range(16)]
+    def components(row,window='primary',cadence='0.05'):
+        w=row['windows'][window][cadence]
+        return [w['nonlinear_density_GPa'],w['remaining_regular_GPa'],w['analytic']['boundary_GPa'],w['fluctuation_GPa']]
+    def matrix(key,window='primary',quantity='microscopic'):
+        result=[]
+        for state in 'ABCD':
+            if quantity=='microscopic': result.append([components(r,window) for r in rows((*key,state))]); continue
+            pairs=signs[(*key,state)]
+            if sorted(pairs)!=list(range(16)) or any(set(v)!={-1,1} for v in pairs.values()):
+                raise ValueError('Both strain signs required for every parent')
+            values=[]
+            for r in range(16):
+                plus=pairs[r][1]['scalar'][window]['means']; minus=pairs[r][-1]['scalar'][window]['means']
+                strain=json.loads(main.PROTOCOL.read_text())['strain']
+                cauchy=-(plus['pxy']-minus['pxy'])/(2*strain)
+                values.append([cauchy if quantity=='finite_strain' else cauchy+(plus['pyy']+minus['pyy'])/2])
+            result.append(values)
+        return result
+    def subtract(a,b):
+        return [[[x-y for x,y in zip(ra,rb,strict=True)] for ra,rb in zip(sa,sb,strict=True)]
+            for sa,sb in zip(a,b,strict=True)]
+    def totals(a): return [[[math.fsum(r)] for r in s] for s in a]
+    def check_path(path,a):
+        labels=path['component_order']
+        for s,state in enumerate('ABCD'):
+            for j,label in enumerate(labels):
+                errors.append(check_interval(path['states'][state][label],scalar_interval(r[j] for r in a[s])))
+        for name,weights in WEIGHTS.items():
+            outcome=path['contrasts'][name]
+            for j,label in enumerate((*labels,'total')):
+                values=[[r[j] if j<len(labels) else math.fsum(r) for r in state] for state in a]
+                cold=[weights[0]*x+weights[1]*y for x,y in zip(values[0],values[1],strict=True)]
+                warm=[weights[2]*x+weights[3]*y for x,y in zip(values[2],values[3],strict=True)]
+                item=outcome['total'] if label=='total' else outcome['components'][label]
+                errors.append(check_interval(item['estimate'],scalar_interval(cold,warm))); check_decision(item)
+    for path in report['paths']:
+        key=(path['model'],path['sampler'],path['particles']); window=path['window']; a=matrix(key,window)
+        check_path(path['microscopic'],a)
+        if 'finite_strain' in path:
+            f=matrix(key,window,'finite_strain')
+            check_path(path['finite_strain'],f); check_path(path['second_piola'],matrix(key,window,'second_piola'))
+            check_path(path['microscopic_minus_finite_strain'],subtract(totals(a),f))
+    for contrast in report['contrasts']:
+        model=contrast['model']
+        if contrast['kind']=='size':
+            a=(model,'langevin',2048); b=(model,'langevin',864)
+        elif contrast['kind']=='sampler':
+            a=(model,'nose_hoover',contrast['particles']); b=(model,'langevin',contrast['particles'])
+        else: raise ValueError('Unexpected contrast kind')
+        check_path(contrast['microscopic'],subtract(matrix(a),matrix(b)))
+        if 'finite_strain' in contrast:
+            check_path(contrast['finite_strain'],subtract(matrix(a,quantity='finite_strain'),matrix(b,quantity='finite_strain')))
+    for diagnostic in report['diagnostics']:
+        d=diagnostic; state=d['state']; model=d['model']; sampler=d['sampler']; kind=d['kind']
+        if kind in ('size','size_finite_strain'):
+            quantity='finite_strain' if kind=='size_finite_strain' else 'microscopic'
+            large=matrix((model,sampler,2048),quantity=quantity)['ABCD'.index(state)]
+            small=matrix((model,sampler,864),quantity=quantity)['ABCD'.index(state)]
+            values=[math.fsum(a)-math.fsum(b) for a,b in zip(large,small,strict=True)]
+        else:
+            selected=rows((model,sampler,d['particles'],state))
+            if kind=='half_window': values=[math.fsum(components(r,'late'))-math.fsum(components(r,'early')) for r in selected]
+            elif kind=='virial_cadence':
+                values=[math.fsum(components(r,cadence=str(d['cadence_ps'])))-math.fsum(components(r)) for r in selected]
+            elif kind=='curvature_route':
+                values=[r['windows']['primary']['0.05'][d['route']]['total_GPa']-math.fsum(components(r)) for r in selected]
+            else: raise ValueError('Unexpected diagnostic kind')
+        errors.append(check_interval(d['result']['estimate'],scalar_interval(values))); check_decision(d['result'])
+    return errors
+
+
 def verify_statistics(analysis,kind):
     report=json.loads((analysis/'analysis.json').read_text()); records={}
     for name,entry in report['cases'].items():
@@ -246,36 +328,35 @@ def verify_statistics(analysis,kind):
         def total(r,window):
             w=r['windows'][window]['0.05']
             return w['nonlinear_density_GPa']+w['remaining_regular_GPa']+w['analytic']['boundary_GPa']+w['fluctuation_GPa']
+        for engine,rows in groups.items():
+            if [r['case']['replica'] for r in rows]!=list(range(16)): raise ValueError('Companion parent identities differ')
+            errors.append(check_interval(report['engines'][engine]['response'],scalar_interval(total(r,'primary') for r in rows)))
+            for label,key in (('D','nonlinear_density_GPa'),('R','remaining_regular_GPa'),
+                    ('boundary',None),('fluctuation','fluctuation_GPa')):
+                def value(r):
+                    w=r['windows']['primary']['0.05']
+                    return w[key] if key else w['analytic']['boundary_GPa']
+                errors.append(check_interval(report['engines'][engine]['components'][label],scalar_interval(value(r) for r in rows)))
+        for label,key in (('D','nonlinear_density_GPa'),('R','remaining_regular_GPa'),
+                ('boundary',None),('fluctuation','fluctuation_GPa')):
+            def value(r):
+                w=r['windows']['primary']['0.05']
+                return w[key] if key else w['analytic']['boundary_GPa']
+            values=[value(a)-value(b) for a,b in zip(groups['native'],groups['lammps'],strict=True)]
+            errors.append(check_interval(report['paired_components']['values'][label],scalar_interval(values)))
         for d in report['diagnostics']:
             if d['kind']=='late_minus_early':
                 values=[total(r,'late')-total(r,'early') for r in groups[d['engine']]]
             elif d['kind']=='native_minus_source':
                 values=[total(a,'primary')-total(b,'primary') for a,b in zip(groups['native'],groups['lammps'],strict=True)]
-            else: continue
+            elif d['kind']=='curvature_route':
+                values=[r['windows']['primary']['0.05'][d['route']]['total_GPa']-total(r,'primary') for r in groups[d['engine']]]
+            elif d['kind']=='cadence':
+                values=[r['windows']['primary'][str(d['cadence_ps'])]['analytic']['total_GPa']-total(r,'primary') for r in groups[d['engine']]]
+            else: raise ValueError('Unexpected companion diagnostic')
             errors.append(check_interval(d['result']['estimate'],scalar_interval(values)))
             check_decision(d['result'])
-    else:
-        for path in report['paths']:
-            matrix=[]
-            for state in 'ABCD':
-                rows=sorted([r for r in records.values() if r['case']['gamma']==0 and
-                    (r['case']['model'],r['case']['sampler'],r['case']['particles'],r['case']['state'])==
-                    (path['model'],path['sampler'],path['particles'],state)],key=lambda r:r['case']['replica'])
-                if [r['case']['replica'] for r in rows]!=list(range(16)): raise ValueError('Parent identities differ')
-                values=[]
-                for r in rows:
-                    w=r['windows'][path['window']]['0.05']
-                    values.append([w['nonlinear_density_GPa'],w['remaining_regular_GPa'],w['analytic']['boundary_GPa'],w['fluctuation_GPa']])
-                matrix.append(values)
-            for name,weights in WEIGHTS.items():
-                outcome=path['microscopic']['contrasts'][name]
-                for j,label in enumerate((*COMPONENTS,'total')):
-                    values=[[v[j] if j<4 else sum(v) for v in state] for state in matrix]
-                    cold=[weights[0]*a+weights[1]*b for a,b in zip(values[0],values[1],strict=True)]
-                    warm=[weights[2]*a+weights[3]*b for a,b in zip(values[2],values[3],strict=True)]
-                    estimate=outcome['total']['estimate'] if label=='total' else outcome['components'][label]['estimate']
-                    errors.append(check_interval(estimate,scalar_interval(cold,warm)))
-                    check_decision(outcome['total'] if label=='total' else outcome['components'][label])
+    else: errors.extend(verify_main_statistics(report,records))
     return dict(intervals_checked=len(errors),maximum_interval_difference=max(errors,default=0.),
         method='Independent Python scalar means/variances and cold/warm sums; not the production matrix-transform implementation.')
 
@@ -291,6 +372,9 @@ def verify(data,out,kind,workers,parents_only=False,analysis=None):
         folders=[data/'raw'/c['engine']/c['name'] for c in cases]
         windows=p['windows_ps']
     report=json.loads((analysis/'analysis.json').read_text()) if analysis is not None else None
+    if report is not None:
+        expected={c['name'] if kind=='main' else c['engine']+'/'+c['name'] for c in cases if c['ensemble']=='NVT'}
+        if set(report['cases'])!=expected: raise ValueError('Complete exact registered analysis cohort required')
     records=[]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futures=[]
@@ -303,7 +387,9 @@ def verify(data,out,kind,workers,parents_only=False,analysis=None):
         cases=len(records),scalar_rows=sum(r['scalar_rows'] for r in records),
         coordinate_frames=sum((r['coordinates'] or {}).get('frames',0) for r in records),
         maximum_scalar_decode_difference=max(max(r['maximum_scalar_decode_difference'].values()) for r in records),
-        records=records,program_sha256=digest(__file__))
+        records=records,program_sha256=digest(__file__),
+        inputs=dict(environment_sha256=digest(data/'environment.json'),
+            analysis_sha256=digest(analysis/'analysis.json') if analysis is not None else None))
     if analysis is not None: result['independent_statistics']=verify_statistics(analysis,kind)
     write_json(out,result); print(json.dumps({k:v for k,v in result.items() if k!='records'}),flush=True)
 

@@ -12,10 +12,40 @@ import unittest
 import numpy as np
 
 from benchmarks.verify_copper_precision import (FIELDS,check_decision,population_variance,
-    scalar_interval,source_rows,verify_coordinates,verify_estimators)
+    scalar_interval,source_rows,verify_coordinates,verify_estimators,verify_main_statistics)
 
 
 class Verification(unittest.TestCase):
+    def test_all_registered_paths_sizes_samplers_and_diagnostics(self):
+        from benchmarks import copper_precision as study
+        from benchmarks.copper_precision_analysis import summarize
+        import json
+        p=json.loads(study.PROTOCOL.read_text()); records={}; rng=np.random.default_rng(39256)
+        for case in study.branches(p):
+            windows={}; scalar={}
+            for window in ('primary','early','late'):
+                components=rng.normal(size=4)+[.03,100.,.02,-20.]
+                windows[window]={}
+                for cadence in (.05,.2,1.,2.):
+                    fluct=float(components[3]+cadence*.01)
+                    total=float(sum(components[:3])+fluct)
+                    windows[window][str(cadence)]=dict(nonlinear_density_GPa=float(components[0]),
+                        remaining_regular_GPa=float(components[1]),fluctuation_GPa=fluct,
+                        analytic=dict(boundary_GPa=float(components[2]),total_GPa=total),
+                        energy=dict(total_GPa=total+.003),virial=dict(total_GPa=total-.002))
+                scalar[window]=dict(means=dict(pxy=-case['gamma']*(80.+rng.normal()),pyy=float(rng.normal())))
+            records[case['name']]=dict(case=case,windows=windows,scalar=scalar)
+        report=summarize(list(records.values()),p)
+        errors=verify_main_statistics(report,records)
+        self.assertEqual(len(errors),1264); self.assertLess(max(errors),1e-9)
+        # An incorrect size result or finite-stress result must fail, even if
+        # the original microscopic paths and all raw scalar values are intact.
+        for item in (report['contrasts'][0]['microscopic']['contrasts']['interaction']['total'],
+                report['paths'][0]['second_piola']['contrasts']['total']['total']):
+            item['estimate']['mean']+=.01
+            with self.assertRaises(ValueError): verify_main_statistics(report,records)
+            item['estimate']['mean']-=.01
+
     def test_source_compute_names_override_column_positions(self):
         labels=['Step','PotEng','KinEng','Volume','c_completed_pressure[6]','c_completed_temp',
             'c_completed_pressure[1]','c_completed_pressure[2]','c_completed_pressure[3]',

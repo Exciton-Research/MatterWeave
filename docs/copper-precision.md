@@ -141,3 +141,12 @@ This is independent record/statistical verification, not an independently
 implemented MD force field or a calibrated confidence-coverage proof.
 `--parents-only` checks just completed reference-cell preparation and cannot
 certify the full production cohort.
+
+The independent interval check covers 1,264 main-cohort state and contrast
+intervals, including every registered microscopic path, signed-strain and
+second-Piola path, size and sampler path, and all 132 scalar diagnostics.
+The companion check covers both engines' component/total responses, paired
+components and all 13 diagnostics. It does not independently reimplement the
+force-field derivatives, every covariance entry or guarded delta-method
+shares. Verification receipts bind the exact input environment and analysis
+report by hash.
