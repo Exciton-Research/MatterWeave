@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "dt": 0.002,
+  "time_unit": "ps",
+  "ensemble": "NPT",
+  "case": {
+    "model": "u3",
+    "campaign": "u3",
+    "side": 6,
+    "particles": 864,
+    "target": 300,
+    "replica": 3,
+    "seed": 104729924,
+    "ensemble": "NPT",
+    "phase": "parents",
+    "name": "cu-ensemble-u3-N864-T300-r3-NPT"
+  },
+  "units": {
+    "temperature": "K",
+    "internal_temperature": "K",
+    "full_temperature": "K",
+    "potential": "eV",
+    "kinetic": "eV",
+    "total": "eV",
+    "pressure": "GPa",
+    "lattice": "angstrom",
+    "volume": "angstrom^3",
+    "com_kinetic_fraction": "fraction",
+    "pxx": "GPa",
+    "pyy": "GPa",
+    "pzz": "GPa",
+    "pxy": "GPa",
+    "pxz": "GPa",
+    "pyz": "GPa",
+    "com_px": "eV ps/angstrom",
+    "com_py": "eV ps/angstrom",
+    "com_pz": "eV ps/angstrom"
+  },
+  "thermal_dof": 2589,
+  "extra_dof": 3,
+  "particles": 864,
+  "target_temperature": 300,
+  "sampling": {
+    "momentum": "initial mass-weighted projection; zero net Langevin random force in NVT",
+    "thermal_dof": 2589,
+    "temperature_kind": "3N-3 velocity degrees of freedom",
+    "independent_root": "cu-ensemble-u3-N864-T300-r3-NPT"
+  },
+  "observables": {
+    "internal_temperature": "Internal temperature",
+    "full_temperature": "Full 3N temperature",
+    "com_kinetic_fraction": "COM kinetic fraction"
+  },
+  "video_title": "FCC copper | target 300 K | 864 atoms | NPT",
+  "note": "Fresh independent copper parent; complete common-window four-corner cohort. No equilibration certificate.",
+  "model": "u3",
+  "elapsed_seconds": 1840.883221284952
+}
