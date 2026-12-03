@@ -118,3 +118,26 @@ component covariance. `--resume` requires identical analysis helpers and
 protocols. Operational interruptions must preserve the interrupted attempt
 and repeat the same input, seed and endpoint; they never justify selecting a
 different parent or deleting an unfavorable comparison.
+
+After collection and analysis, independently decode the original printed
+compute names and coordinate records, check native final checkpoints where
+present, and recompute scalar window means, population variances and parent
+intervals using a separate scalar implementation:
+
+```bash
+python -m benchmarks.verify_copper_precision main --data build/copper-precision \
+  --analysis build/copper-precision-analysis --out build/copper-precision-verification.json \
+  --workers 4
+python -m benchmarks.verify_copper_precision native --data build/copper-native-precision \
+  --analysis build/copper-native-precision-analysis \
+  --out build/copper-native-precision-verification.json --workers 4
+```
+
+The source decoder maps printed compute names rather than reusing the
+producer's column positions. The response check uses scalar sums and a
+separate population-variance calculation; parent intervals use independent
+Python cold/warm sums rather than the production covariance matrices.
+This is independent record/statistical verification, not an independently
+implemented MD force field or a calibrated confidence-coverage proof.
+`--parents-only` checks just completed reference-cell preparation and cannot
+certify the full production cohort.
