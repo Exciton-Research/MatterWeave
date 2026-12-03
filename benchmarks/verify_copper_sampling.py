@@ -57,7 +57,7 @@ def verify_source_rows(folder, case, p):
     if decoded.shape != recorded.shape:
         raise ValueError('source recording shape differs')
     error = float(np.max(abs(decoded-recorded)))
-    if error > 1e-10:
+    if not np.isfinite(error) or error > 1e-10:
         raise ValueError('retained source scalars differ from original console')
     return dict(case=case['name'], rows=count, fields=14, maximum_difference=error,
         original_console_sha256=digest(folder/'screen.txt.gz'), scalar_sha256=digest(folder/'energies.csv.gz'))
@@ -85,7 +85,7 @@ def verify(data):
         expected = np.array([rows[key][-1] for key in study.FIELDS])
         actual = np.array(study.native_values(frame, 800., p))
         error = float(np.max(abs(actual-expected)))
-        if not np.isfinite(actual).all() or error > 1e-7 or digest(path) != before:
+        if not np.isfinite(actual).all() or not np.isfinite(error) or error > 1e-7 or digest(path) != before:
             raise ValueError('terminal checkpoint fields differ or checkpoint was changed')
         checkpoints.append(dict(case=case['name'], checkpoint_sha256=before,
             step=frame.step, positions_exact=True, maximum_field_error=error, input_unchanged=True))

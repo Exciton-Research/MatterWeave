@@ -1,6 +1,11 @@
 """Sampling and paired-parent controls independent of the MD trajectories."""
 
 import json
+import csv
+import gzip
+import io
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
 
 try:
@@ -14,6 +19,32 @@ if np is not None:
 
 @skipUnless(np is not None, 'requires arrays extra')
 class CopperSamplingAnalysis(TestCase):
+    def test_source_console_audit_rejects_nonfinite_recorded_fields(self):
+        from benchmarks.verify_copper_sampling import verify_source_rows
+        p = dict(duration_ps=.2, scalar_ps=.05,
+            units=dict(GPa_per_eV_per_A3=1., lammps_bar_per_eV_per_A3=1.))
+        case = dict(name='transcription-control', dt_ps=.002)
+        steps = (0, 25, 50, 75, 100)
+        original = 'Step PotEng KinEng T Volume Pxx Pyy Pzz Pxy Pxz Pyz c_potential[4] c_potential[2]\n'
+        original += '\n'.join(f'{s} -1 2 300 10 1 2 3 4 5 6 7 8' for s in steps)
+        original += '\nLoop time of 0.1\n'
+        # Unit conversion is unity; the two potential virials are pressure*V.
+        baseline = [[s, s*.002, -1., 2., 300., 10., 1., 2., 3., 4., 5., 6., 70., 80.] for s in steps]
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/'screen.txt.gz').write_bytes(gzip.compress(original.encode('ascii'), mtime=0))
+            def save(rows):
+                stream = io.StringIO(); writer = csv.writer(stream, lineterminator='\n')
+                writer.writerow(study.FIELDS); writer.writerows(rows)
+                (folder/'energies.csv.gz').write_bytes(gzip.compress(stream.getvalue().encode('ascii'), mtime=0))
+            save(baseline)
+            self.assertEqual(verify_source_rows(folder, case, p)['maximum_difference'], 0.)
+            for value in (float('nan'), float('inf'), -float('inf')):
+                with self.subTest(value=value):
+                    altered = [row.copy() for row in baseline]; altered[2][9] = value; save(altered)
+                    with self.assertRaises(ValueError):
+                        verify_source_rows(folder, case, p)
+
     def test_population_variance_endpoint_and_cadence_on_known_signal(self):
         p = dict(scalar_ps=.05, units=dict(GPa_per_eV_per_A3=10., kb_eV_per_K=1.))
         times = np.arange(21)*.05
