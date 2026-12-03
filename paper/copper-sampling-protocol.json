@@ -1,0 +1,176 @@
+{
+  "study": "Targeted diagnostic sampling and mechanical-response controls after copper manuscript review",
+  "date": "2026-12-03",
+  "baseline_commit": "79f1b97c45f4de44428a6560140c7c1504604d95",
+  "baseline_archive": "benchmarks/results/copper-ensemble",
+  "model": {
+    "file": "Cu_mishin1.eam.alloy",
+    "format": "setfl",
+    "sha256": "213fbe42fa3df6dfc12138426db23659ff16e46feefe7f5fb7c34fb769911d41",
+    "citation": "Mishin et al., Phys Rev B 63, 224106 (2001); original LAMMPS tabulation",
+    "seed_base": 154858631
+  },
+  "replicas": 8,
+  "states": {
+    "A": {
+      "temperature_K": 300,
+      "reference_temperature_K": 300
+    },
+    "C": {
+      "temperature_K": 600,
+      "reference_temperature_K": 600
+    }
+  },
+  "duration_ps": 800.0,
+  "primary_window_ps": [
+    320.0,
+    800.0
+  ],
+  "half_windows_ps": [
+    [
+      320.0,
+      560.0
+    ],
+    [
+      560.0,
+      800.0
+    ]
+  ],
+  "prefix_windows_ps": [
+    [
+      320.0,
+      480.0
+    ],
+    [
+      320.0,
+      640.0
+    ],
+    [
+      320.0,
+      800.0
+    ]
+  ],
+  "scalar_ps": 0.05,
+  "configuration_ps": 10.0,
+  "units": {
+    "kb_eV_per_K": 8.617343e-05,
+    "amu_to_eV_ps2_per_A2": 0.00010364269,
+    "GPa_per_eV_per_A3": 160.2176634,
+    "lammps_bar_per_eV_per_A3": 1602176.5
+  },
+  "temperature_damping_ps": 0.1,
+  "extra_dof": 3,
+  "native": {
+    "states": [
+      "A",
+      "C"
+    ],
+    "sampler": "langevin",
+    "dt_ps": 0.002,
+    "kind": "exact continuation of all eight original unstrained checkpoints per state",
+    "cases": 16,
+    "steps_per_case": 400000
+  },
+  "source": {
+    "unstrained": {
+      "A": [
+        [
+          "langevin",
+          0.002
+        ],
+        [
+          "nose_hoover",
+          0.002
+        ]
+      ],
+      "C": [
+        [
+          "langevin",
+          0.002
+        ],
+        [
+          "langevin",
+          0.001
+        ],
+        [
+          "nose_hoover",
+          0.002
+        ],
+        [
+          "nose_hoover",
+          0.001
+        ]
+      ]
+    },
+    "mechanical": {
+      "A": [
+        [
+          "langevin",
+          0.002,
+          0.005
+        ],
+        [
+          "langevin",
+          0.002,
+          0.0025
+        ],
+        [
+          "nose_hoover",
+          0.002,
+          0.005
+        ]
+      ],
+      "C": [
+        [
+          "nose_hoover",
+          0.002,
+          0.005
+        ]
+      ]
+    },
+    "larger": {
+      "state": "C",
+      "particles": 2048,
+      "side": 8,
+      "sampler": "nose_hoover",
+      "dt_ps": 0.002,
+      "strain_amplitude": 0.005,
+      "reference": "same lattice length per FCC unit cell as each original parent",
+      "initial_displacement_A": 0.015
+    },
+    "cases": 136,
+    "new_independent_parents": 0,
+    "seed_base": 23000317
+  },
+  "curvature": {
+    "primary_increment": 0.0001,
+    "primary_shell_halfwidth_A": 0.003
+  },
+  "decisions": {
+    "margin_GPa": 0.2,
+    "half_window": "Whole paired parent interval inside +/-margin; failure or unresolved outcome retained.",
+    "sampler": "Paired source NH minus Langevin at matched timestep and cell, interpreted as diagnostic.",
+    "timestep": "Paired source 1-fs minus 2-fs within each sampler at C.",
+    "amplitude": "Paired Langevin finite-strain h=0.0025 minus h=0.005 at A.",
+    "size": "Paired N2048 minus N864 NH responses at C and matched parent-specific lattice lengths.",
+    "residual": "Curvature minus finite-strain response at matched engine/sampler/dt/state, retaining parent covariance.",
+    "inference": "Pointwise t7 intervals across eight original parent clusters. No multiple-testing or calibrated coverage claim; no added independent parents."
+  },
+  "gates": {
+    "duration_ps": 0.2,
+    "configuration_ps": 0.05,
+    "field_tolerance": 1e-07,
+    "scope": "Same-state native/source fields in all gates; complete deterministic NH traces additionally compared. Langevin streams differ between engines."
+  },
+  "mechanism": {
+    "scope": "Exploratory analysis of the existing complete four-corner archive, defined before examining new diagnostic trajectories.",
+    "components": [
+      "nonlinear_density_curvature",
+      "remaining_radial_geometric_curvature"
+    ],
+    "definition": "First term=sum F''(rho)*(rho')^2; second=regular curvature minus first. Linear density-transfer and density-rescaling gauge controls required.",
+    "contrast": "A-B+C-D and C-A with full paired AB/CD covariance."
+  },
+  "stopping": "All declared runs stop at 800 ps. No outcome-dependent extension, preferred timestep or omitted failure.",
+  "scope": "Diagnostic cohort selected after observing the Mishin C half-window shift and A residual. Existing checkpoints and reference-cell parents are reused; this is not fresh independent confirmation. Larger-cell runs initialize new thermal configurations conditional on the original reference lattice lengths."
+}

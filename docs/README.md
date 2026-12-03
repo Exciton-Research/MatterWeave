@@ -40,6 +40,7 @@ documentation by task.
 - [Copper convergence, reverse paths and prestress](copper-path.md)
 - [Stress conventions and independent shear response](copper-response.md)
 - [Fresh common-window copper confirmation and cutoff-aware curvature](copper-ensemble.md)
+- [Diagnostic copper sampling, timestep and strain controls](copper-sampling.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability
