@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "case": {
+    "model": "mishin",
+    "state": "C",
+    "ensemble": "NVT",
+    "side": 6,
+    "particles": 864,
+    "target": 600,
+    "replica": 0,
+    "sampler": "langevin",
+    "gamma": 0.0,
+    "dt_ps": 0.002,
+    "seed": 51239687,
+    "geometry_seed": 69127967,
+    "parent": "mishin-T600-r0-NPT",
+    "name": "warm-N864-dt0.002-r0",
+    "engine": "lammps"
+  },
+  "dt": 0.002,
+  "time_unit": "ps",
+  "units": {
+    "temperature": "K",
+    "potential": "eV",
+    "kinetic": "eV",
+    "volume": "A^3",
+    "wxy": "eV",
+    "wyy": "eV",
+    "pxx": "GPa",
+    "pyy": "GPa",
+    "pzz": "GPa",
+    "pxy": "GPa",
+    "pxz": "GPa",
+    "pyz": "GPa"
+  },
+  "note": "Companion warm-state confirmation; reuses all sixteen new main-cohort warm reference-cell parents, not additional parents across cohorts."
+}

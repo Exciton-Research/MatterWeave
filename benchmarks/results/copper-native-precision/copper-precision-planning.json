@@ -1,0 +1,32 @@
+{
+  "study": "Precision planning before fresh production",
+  "baseline_commit": "f815a2b8ce5d4fc0d070af71906bbb41cba89045",
+  "inputs": {
+    "benchmarks/results/copper-sampling/analysis.json": "9d55108767110f7f33722512fbbe5981ba29ff5a3bcf3ef62fea7ecbe8376b48",
+    "benchmarks/results/copper-mechanism/analysis.json": "79484f0ad674f36be6d5740acaca72912757082885b7c8597bb681736c3b7aed"
+  },
+  "old_mishin_interaction": {
+    "estimate_GPa": -0.258278990254,
+    "halfwidth_GPa": 0.74890175006,
+    "parents": 8,
+    "window_ps": 96.0
+  },
+  "old_warm_half_sd_GPa": 0.2828806881,
+  "assumptions": "Illustrative inverse-square-root scaling with independent-parent count and physical window length. Correlation times and old point estimates are uncertain; this is a planning calculation, not a guaranteed power or convergence claim.",
+  "projected_interaction_halfwidth_GPa": 0.11692258010399478,
+  "reason": "Old affine interaction halfwidth .0662 GPa versus total .7489 GPa: virial-variance sampling dominates. Add fresh parents and longer physical windows; balance preparation at both sizes; collect all four corners to estimate full microscopic interaction.",
+  "timing_pilot": "build/copper-precision-reference-pilot/results.json",
+  "timing_excluded_from_inference": true,
+  "selection": "Use established serial base styles; optimized package slower and Release base essentially same speed. No optimization used to change model or arithmetic tolerances.",
+  "counts": {
+    "independent_npt_parents": 64,
+    "npt_cases": 64,
+    "nvt_cases": 576,
+    "unstrained_nvt_cases": 320,
+    "all_cases": 640,
+    "source_duration_ns": 1408.0,
+    "primary_configurations_per_unstrained": 320,
+    "primary_virials_per_unstrained": 32000
+  },
+  "decisions": "New seeds and protocols frozen before all new NPT/NVT production. The existing +/-0.2 GPa margin is unchanged; resolved differences are scientific outcomes, not failures to conceal."
+}

@@ -1,0 +1,246 @@
+{
+  "study": "Native/source warm-state precision companion",
+  "date": "2026-12-03",
+  "motivation": "Directly address the old native Mishin C half-window uncertainty, alongside the separately registered source-led full-interaction study. Design chosen after the new NPT preparation, before any companion NVT outcome.",
+  "main_data": "build/copper-precision",
+  "main_environment_sha256": "dbc2015034ebf65253f1936073b67bd6d202f69080bf7b524442d4d086db9c5a",
+  "main_protocol_snapshot": {
+    "study": "Independent balanced-size copper precision confirmation",
+    "date": "2026-12-03",
+    "baseline_commit": "f815a2b8ce5d4fc0d070af71906bbb41cba89045",
+    "replicas": 16,
+    "models": {
+      "u3": {
+        "file": "Cu_u3.eam",
+        "format": "funcfl",
+        "sha256": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+        "citation": "Foiles, Baskes and Daw, Phys Rev B 33, 7983 (1986)",
+        "seed_base": 104729513
+      },
+      "mishin": {
+        "file": "Cu_mishin1.eam.alloy",
+        "format": "setfl",
+        "sha256": "213fbe42fa3df6dfc12138426db23659ff16e46feefe7f5fb7c34fb769911d41",
+        "citation": "Mishin et al., Phys Rev B 63, 224106 (2001); original LAMMPS tabulation",
+        "seed_base": 154858631
+      }
+    },
+    "states": {
+      "A": {
+        "temperature_K": 300,
+        "reference_temperature_K": 300
+      },
+      "B": {
+        "temperature_K": 600,
+        "reference_temperature_K": 300
+      },
+      "C": {
+        "temperature_K": 600,
+        "reference_temperature_K": 600
+      },
+      "D": {
+        "temperature_K": 300,
+        "reference_temperature_K": 600
+      }
+    },
+    "sides": [
+      6,
+      8
+    ],
+    "dt_ps": 0.001,
+    "strain": 0.005,
+    "scalar_ps": 0.05,
+    "configuration_ps": 5.0,
+    "units": {
+      "kb_eV_per_K": 8.617343e-05,
+      "amu_to_eV_ps2_per_A2": 0.00010364269,
+      "GPa_per_eV_per_A3": 160.2176634,
+      "lammps_bar_per_eV_per_A3": 1602176.5
+    },
+    "initial_lattice_A": 3.615,
+    "initial_displacement_A": 0.015,
+    "parent_seed_base": 324528431,
+    "bath_seed_base": 49979687,
+    "geometry_seed_base": 67867967,
+    "npt": {
+      "duration_ps": 400.0,
+      "mean_window_ps": [
+        160.0,
+        400.0
+      ],
+      "tdamp_ps": 0.1,
+      "pdamp_ps": 1.0,
+      "tchain": 3,
+      "pchain": 3,
+      "mtk": true,
+      "pressure_GPa": 0.0
+    },
+    "nvt": {
+      "duration_ps": 2400.0,
+      "primary_window_ps": [
+        800.0,
+        2400.0
+      ],
+      "half_windows_ps": [
+        [
+          800.0,
+          1600.0
+        ],
+        [
+          1600.0,
+          2400.0
+        ]
+      ],
+      "tdamp_ps": 0.1,
+      "extra_dof": 3,
+      "zero_random_force": true
+    },
+    "source": {
+      "kind": "LAMMPS serial reference dynamics; base eam and eam/alloy pair styles",
+      "sha256": "ced9101056e5df4f4a9c7d975c523c4379d2440ad30b5770686ebbc6f1e86b88",
+      "version": "13 Nov 2026; existing reference binary",
+      "selection": "Two timing repeats per size: Release matched base speed; OPT slower. Base styles retained. Timing pilot excluded from inference."
+    },
+    "case_timeout_seconds": 28800,
+    "gates": {
+      "steps": 80,
+      "deterministic_tolerance": 1e-08,
+      "field_tolerance": 1e-07,
+      "scope": "Eight deterministic NPT/Nose-Hoover-NVT native/source traces at 1 fs, both models and temperatures; exact native checkpoint continuation. Every production initial state also compared."
+    },
+    "counts": {
+      "independent_npt_parents": 64,
+      "npt_cases": 64,
+      "nvt_cases": 576,
+      "unstrained_nvt_cases": 320,
+      "all_cases": 640,
+      "source_duration_ns": 1408.0,
+      "primary_configurations_per_unstrained": 320,
+      "primary_virials_per_unstrained": 32000
+    },
+    "preparation": "New independently seeded FCC displacements and Maxwell velocities for every parent and (model,state,size,replica) branch; remove COM once without rescaling. Both sizes prepared afresh. Shear signs share initial states and bath seeds within a state/size/parent. NH controls share the unstrained initial physical state, with fresh auxiliary phase.",
+    "pairing": "AB share each 300-K NPT lattice parent; CD share each independent 600-K parent. Every size uses the same parent mean lattice length per FCC unit cell. Reuse numeric replica index across cold/warm groups does not make them paired.",
+    "scope": "Source-led ensemble confirmation plus independent MatterWeave configuration analysis. Two-size matched-density sensitivity, not a thermodynamic-limit extrapolation or independent N2048 NPT equation of state. No new long native trajectories; no material-wide unique microscopic attribution.",
+    "stopping": "All 64 fresh parents and 576 declared branches have fixed endpoints. No outcome-dependent extension, seed selection, preferred sampler, omitted failed comparison or changed original +/-0.2 GPa margin."
+  },
+  "main_protocol_sha256": "3c9241cef9839aeb45ed535fbf6073c18e1294b35c9167e2279f6f309aaba028",
+  "parent_receipt_sha256": {
+    "mishin-T600-r0-NPT": "dae02eddfa0ea102592de8fa8581f7f0d557cf4358b296d6122823a703604c6a",
+    "mishin-T600-r1-NPT": "daece2f5d8678e5b454d1d3a35fb4e12997dc8b0520e7d9855b32380f839b012",
+    "mishin-T600-r2-NPT": "a806e852b053e3ea2983cab6d514feba89b3e540a48fd9771da0ff629523d93c",
+    "mishin-T600-r3-NPT": "f77510a98f420c0330b22ac8aedac3ecb7c6f10cc5c0d43431b69c5bae881710",
+    "mishin-T600-r4-NPT": "4a68e861b310a7ad2ed8ad3726284b44ddfb6d5935434a7febca47db6d63afca",
+    "mishin-T600-r5-NPT": "c5833cbf8cfa44bfeb569ff23c0920b54dfcf53bce0897b28e1fb4087208c6bd",
+    "mishin-T600-r6-NPT": "b25d0b2be18f13ace836ec3ef3b713f0162cbf42d90e22586d71b045ef78da90",
+    "mishin-T600-r7-NPT": "9df7749540e738f479abe334f1e18fb60d104202c8d24bd3e411d75e841e76a8",
+    "mishin-T600-r8-NPT": "2967b462aebd47662e013cdfdbb16e76f27ef9e933df5a108e3f85d5de125252",
+    "mishin-T600-r9-NPT": "a425a547159a59e65df051c4d5b1a58ca7e763e22a60e51d93417879def7239f",
+    "mishin-T600-r10-NPT": "0028903161de096db84ac8fa10ccda665a9e1241801ef4f0e70586ceca6c4104",
+    "mishin-T600-r11-NPT": "8975ab4b6dac1b845dca6b65de2cab325a658f75bfe453473c10a56b1f71b4eb",
+    "mishin-T600-r12-NPT": "3efaa0695bf27ae88a467728f8081b4f127f2a23ef9974622fc8e158b58f875c",
+    "mishin-T600-r13-NPT": "b4b214916c8da33bed9070b90caf1ad2f3a8b11d5117401e2caebb7bc23ff296",
+    "mishin-T600-r14-NPT": "2b37bc966fbcaae8b09be152bc7dd2e449dc166e67a5bd0ff4b93ab8e973ad38",
+    "mishin-T600-r15-NPT": "60cee057a90761382505658b64de4112f4e4baaaa674ccba72b70d7395cc79e4"
+  },
+  "source_sha256": "ced9101056e5df4f4a9c7d975c523c4379d2440ad30b5770686ebbc6f1e86b88",
+  "replicas": 16,
+  "model": "mishin",
+  "state": "C",
+  "particles": 864,
+  "dt_ps": 0.002,
+  "duration_ps": 1600.0,
+  "scalar_ps": 0.05,
+  "configuration_ps": 5.0,
+  "windows_ps": {
+    "primary": [
+      640.0,
+      1600.0
+    ],
+    "early": [
+      640.0,
+      1120.0
+    ],
+    "late": [
+      1120.0,
+      1600.0
+    ]
+  },
+  "engines": [
+    "native",
+    "lammps"
+  ],
+  "source_timeout_seconds": 28800,
+  "native_timeout_seconds": 172800,
+  "counts": {
+    "new_independent_parents": 0,
+    "reused_new_main_warm_parents": 16,
+    "nvt_cases": 32,
+    "native_duration_ns": 25.6,
+    "source_duration_ns": 25.6,
+    "full_configurations_per_case": 321,
+    "primary_configurations_per_case": 192,
+    "primary_scalar_rows_per_case": 19200
+  },
+  "sampling": "Both engines start from identical freshly generated main-C/N864 configurations and velocities at each of the sixteen new warm NPT reference-cell lattices. Same Langevin damping .1 ps, zero net random force and 3N-3 thermal degrees. Engine random-number streams differ. This is not a continuation of old native checkpoints.",
+  "uncertainty": {
+    "critical_t": 2.131449545559323,
+    "degrees_freedom": 15,
+    "confidence": 0.95,
+    "margin_GPa": 0.2,
+    "halfwidth_goal_GPa": 0.15,
+    "interval": "Approximate pointwise t15 across sixteen reference-cell parents. Half-windows and engines retain the shared-parent covariance. These parents are NOT additional independent parents across the combined main and companion campaigns."
+  },
+  "primary_targets": [
+    "Native late minus early analytic total response",
+    "Paired native minus source analytic total over the primary window"
+  ],
+  "secondary_targets": [
+    "Source late minus early analytic total",
+    "Energy and virial derivative routes versus analytic-plus-shell",
+    "Native and source temperature/normal pressure and kinetic variance diagnostics",
+    "Virial cadences .2,1,2 ps versus .05 ps with fixed affine term",
+    "Native/source component contrasts at C"
+  ],
+  "curvature": {
+    "increment": 0.0001,
+    "shell_halfwidth_A": 0.003,
+    "components": [
+      "nonlinear_density",
+      "remaining_regular",
+      "cutoff_boundary",
+      "fluctuation"
+    ],
+    "variance_ddof": 0,
+    "definition": "Regular plus cutoff-shell affine curvature / volume minus population potential-virial variance / (volume*kB*T_target). D/R retain embedding and pair/geometric terms; no unique electronic attribution."
+  },
+  "validation": {
+    "maximum_energy_error_eV": 1e-07,
+    "maximum_potential_virial_error_eV": 1e-07,
+    "maximum_component_closure_error_eV": 1e-08,
+    "maximum_gauge_error_eV": 1e-08,
+    "gauge_transfers": [
+      -0.7,
+      0.0,
+      0.7
+    ],
+    "gauge_density_scales": [
+      0.25,
+      1.0,
+      4.0
+    ]
+  },
+  "virial_cadences_ps": [
+    0.05,
+    0.2,
+    1.0,
+    2.0
+  ],
+  "gates": "Exact native Langevin 80-step checkpoint trace at 2 fs, plus source initial-field comparison; all cases retain identical paired initial arrays and verified parents.",
+  "planning": {
+    "old_native_warm_half_interval_halfwidth_GPa": 0.236495742,
+    "new_projected_halfwidth_GPa": 0.10658749304403106,
+    "assumption": "Illustrative inverse-square-root scaling in physical window length and parent count; not a guaranteed power or equilibration claim."
+  },
+  "stopping": "Every declared native and source trajectory ends at 1600 ps. No outcome-dependent extension, seed replacement, omitted failures, changed margin or preferred window.",
+  "scope": "Companion check at the original native 2-fs timestep and C/N864 condition. It does not establish native 1-fs sampling, a native full four-corner interaction, exact canonical statistics or a thermodynamic-limit result. The source-led main campaign remains unchanged."
+}

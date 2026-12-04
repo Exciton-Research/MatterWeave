@@ -1,0 +1,29 @@
+{
+  "case": {
+    "model": "mishin",
+    "state": "C",
+    "ensemble": "NVT",
+    "side": 6,
+    "particles": 864,
+    "target": 600,
+    "replica": 0,
+    "sampler": "langevin",
+    "gamma": 0.0,
+    "dt_ps": 0.002,
+    "seed": 51239687,
+    "geometry_seed": 69127967,
+    "parent": "mishin-T600-r0-NPT",
+    "name": "warm-N864-dt0.002-r0",
+    "engine": "native"
+  },
+  "passed": true,
+  "seconds": 24856.76640445995,
+  "parent_receipt_sha256": "dae02eddfa0ea102592de8fa8581f7f0d557cf4358b296d6122823a703604c6a",
+  "sha256": {
+    "checkpoint.npz": "8f5280152eb3fd8c86b0cfd5246da40d4d41bd2808a8a54a4aa03a4369d303aa",
+    "configurations.npz": "aced21ef001e0e00850f9195c7c6c54edc83f2bf76eaa6359d09d149eb6debbb",
+    "energies.csv.gz": "a8afadda81ea4f6f811446270ed9942f86e9e36e294b885775f491a5a60253fa",
+    "initial.npz": "1e2382a1a08f0af9e3e8599c09dca39a1c29919ef721f2f8f0d5980663578947",
+    "run.json": "9252fea10779d794b692f4b0bee82cad42f94d13e65b9094ef436743988ba399"
+  }
+}
