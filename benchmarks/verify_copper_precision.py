@@ -96,9 +96,10 @@ def verify_coordinates(folder,case,settings):
 
 
 def native_final(folder,case,settings,last):
+    from matterweave import Cell
     from matterweave.checkpoint import restart
     frame=next(iter(restart(folder/'checkpoint.npz',steps=0,pressure=True)))
-    cell=frame.settings.cell; units=settings['units']; n=case['particles']
+    cell=frame.settings.cell or Cell(frame.settings.box); units=settings['units']; n=case['particles']
     masses=np.broadcast_to(frame.settings.masses,n)
     kinetic=.5*math.fsum(float(m)*math.fsum(float(v)**2 for v in xyz) for m,xyz in zip(masses,frame.velocities))
     expected=dict(step=float(frame.step),elapsed_ps=frame.step*settings['dt_ps'],potential=frame.potential_energy,

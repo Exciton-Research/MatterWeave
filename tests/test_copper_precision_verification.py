@@ -16,11 +16,34 @@ except ImportError:
     np=None
 if np is not None:
     from benchmarks.verify_copper_precision import (FIELDS,check_decision,population_variance,
-        scalar_interval,source_rows,verify_coordinates,verify_estimators,verify_main_statistics,verify_statistics)
+        scalar_interval,source_rows,verify_coordinates,verify_estimators,verify_main_statistics,verify_statistics,native_final)
 
 
 @unittest.skipUnless(np is not None,'requires arrays extra')
 class Verification(unittest.TestCase):
+    def test_native_checkpoint_geometry_and_analytic_free_particle_pressure(self):
+        from matterweave import Cell
+        from matterweave.array_md import periodic_md
+        from matterweave.checkpoint import restart,save_checkpoint
+        units=dict(kb_eV_per_K=1.,GPa_per_eV_per_A3=1.)
+        settings=dict(dt_ps=.002,configuration_ps=.002,nvt=dict(duration_ps=.004),units=units)
+        for cell in (Cell((8.,9.,10.)),Cell((8.,9.,10.),(.4,.2,-.1))):
+            frames=list(periodic_md([[1.,1.,1.],[3.,3.,3.]],[[.1,.2,.3],[-.1,-.2,-.3]],
+                cell,masses=[2.,2.],potentials=(),dt=.002,steps=2,pressure=True))
+            with TemporaryDirectory() as temporary:
+                folder=Path(temporary);save_checkpoint(folder/'checkpoint.npz',frames[-1])
+                restored=next(iter(restart(folder/'checkpoint.npz',steps=0,pressure=True)))
+                self.assertEqual(restored.settings.cell is None,cell.tilts==(0.,0.,0.))
+                np.savez_compressed(folder/'configurations.npz',positions=[f.positions for f in frames],steps=[0,1,2])
+                # Two masses of 2 with velocities +/- (.1,.2,.3):
+                # K=.28, P=4*v*v^T/V, and the potential virial vanishes.
+                last=dict(step=2.,elapsed_ps=.004,potential=0.,kinetic=.28,temperature=.56/3,volume=720.,
+                    pxx=.04/720,pyy=.16/720,pzz=.36/720,pxy=.08/720,pxz=.12/720,pyz=.24/720,wxy=0.,wyy=0.)
+                result=native_final(folder,dict(particles=2),settings,last)
+                self.assertTrue(result['coordinates_exact']);self.assertEqual(result['step'],2)
+                self.assertLess(result['maximum_field_difference'],1e-12)
+                with self.assertRaises(ValueError): native_final(folder,dict(particles=2),settings,dict(last,pxx=last['pxx']+.0001))
+
     def test_companion_responses_paired_components_and_all_diagnostics(self):
         from benchmarks import copper_native_precision as study
         from benchmarks.copper_native_precision_analysis import summarize

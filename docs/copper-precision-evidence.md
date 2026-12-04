@@ -80,3 +80,9 @@ raw/statistical verifier. Its final interval counts and scientific outcomes
 remain separate. Status and hashed receipts are retained under
 `build/copper-precision-continuous-audit/`; failures preserve their evidence
 and stop this consumer without changing a simulation.
+
+The native endpoint check supports both checkpoint geometry representations:
+orthogonal lengths in `settings.box` and an explicit `settings.cell` for a
+tilted cell. An analytic free-particle pressure control covers both, with
+the same endpoint tolerances. Restoring either representation does not alter
+the recorded checkpoint or trajectory.
