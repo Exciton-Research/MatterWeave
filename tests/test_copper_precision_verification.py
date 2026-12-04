@@ -21,6 +21,30 @@ if np is not None:
 
 @unittest.skipUnless(np is not None,'requires arrays extra')
 class Verification(unittest.TestCase):
+    def test_publication_roundtrip_replays_original_float64_reductions(self):
+        from benchmarks import copper_native_precision as study
+        from benchmarks.copper_native_precision_analysis import summarize
+        from benchmarks.copper_sampling_analysis import curvature_window
+        from benchmarks.publish_copper_precision import restore_curvature_scalars
+        p=json.loads(study.PROTOCOL.read_text()); times=np.arange(81)*.05; records=[]
+        settings=dict(scalar_ps=.05,units=dict(GPa_per_eV_per_A3=1.,kb_eV_per_K=1.))
+        for case in study.cases(p):
+            phase=.137*case['replica']+.01*(case['engine']=='native')
+            rows=dict(elapsed_ps=times,volume=np.full(len(times),2.),wxy=np.cos(2*np.pi*times/.8+phase),pyy=np.full(len(times),.03))
+            observations=[dict(elapsed_ps=float(t),regular_eV=160.+.001*case['replica']+.03*t,
+                nonlinear_density=.063,remaining_regular=160.+.001*case['replica']+.03*t-.063,
+                energy_curvature_eV={'0.0001':160.002+.001*case['replica']+.03*t},
+                virial_curvature_eV={'0.0001':160.002+.001*case['replica']+.03*t},cutoff_shell_eV={'0.003':.002}) for t in range(4)]
+            windows={name:{str(c):curvature_window(rows,observations,lo,hi,c,settings,600.) for c in (.05,.2,1.,2.)}
+                for name,(lo,hi) in dict(primary=(0.,4.),early=(0.,2.),late=(2.,4.)).items()}
+            records.append(dict(case=case,windows=windows))
+        original=summarize(records); encoded=json.dumps(records,sort_keys=True)
+        decoded=json.loads(encoded); restored=[restore_curvature_scalars(row) for row in decoded]
+        self.assertEqual(json.dumps(restored,sort_keys=True),encoded)
+        self.assertIsInstance(restored[0]['windows']['primary']['0.05']['nonlinear_density_GPa'],np.float64)
+        self.assertIs(type(restored[0]['windows']['primary']['0.05']['normal_pressure_GPa']),float)
+        self.assertEqual(summarize(restored),original)
+
     def test_native_checkpoint_geometry_and_analytic_free_particle_pressure(self):
         from matterweave import Cell
         from matterweave.array_md import periodic_md

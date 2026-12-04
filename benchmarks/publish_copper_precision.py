@@ -9,6 +9,8 @@ from pathlib import Path
 import shutil
 import tarfile
 
+import numpy as np
+
 from benchmarks import copper_precision as main
 from benchmarks import copper_native_precision as companion
 from benchmarks.research_followup import digest,write_json
@@ -50,6 +52,24 @@ def selected(case,kind):
         and case['sampler']=='langevin' and case['particles']==864 and case['state'] in ('A','C') and case['replica']==0)
 
 
+def restore_curvature_scalars(row):
+    """Recover the producer's float64 scalar types after lossless JSON decoding.
+
+    curvature_window multiplies by a NumPy volume conversion. Python float
+    and NumPy scalar reductions can round differently despite identical
+    values. Restore those types before replaying the frozen summary; leave
+    scalar means, counts, pressure and the archived bytes unchanged.
+    """
+    for cadences in row['windows'].values():
+        for value in cadences.values():
+            for key in list(value):
+                if key.endswith('_GPa') and key!='normal_pressure_GPa': value[key]=np.float64(value[key])
+            for route in ('energy','virial','analytic'):
+                for key in list(value[route]):
+                    if key.endswith('_GPa'): value[route][key]=np.float64(value[route][key])
+    return row
+
+
 def verify(folder,recompute=True):
     evidence=read(folder/'evidence.json'); kind=evidence['kind']
     if evidence['artifacts']!=artifacts(folder): raise ValueError('Published artifacts changed')
@@ -80,7 +100,7 @@ def verify(folder,recompute=True):
             row=read(path)
             if row['case']!=c or row['source_receipt_sha256']!=checked[ident]['receipt_sha256']:
                 raise ValueError('Case observations do not belong to verified parent: '+ident)
-            records.append(row); observations+=len(row['observations'])
+            records.append(restore_curvature_scalars(row)); observations+=len(row['observations'])
         if selected(c,kind):
             verify_case(folder/'selected-raw'/ident,c,settings,c.get('engine')!='native',
                 folder/report['cases'][ident]['path'],windows)

@@ -33,8 +33,13 @@ contains both engines at replica zero. These cases include all recorded
 scalar values, coordinates, inputs, original compressed logs and terminal
 checkpoints. Public verification independently decodes this subset and
 reconstructs every primary parent-inference table with the frozen analysis
-software. That reanalysis is distinct from the independent scalar statistical
-implementation used for the complete local cohort.
+software. The loader restores the original NumPy float64 curvature scalars
+before replaying that summary. JSON preserves their values but decodes them
+as Python floats, whose reductions can round differently. Restoring scalar
+types leaves every archived byte and numerical value unchanged; exact summary
+and decision comparisons remain required. That reanalysis is distinct from
+the independent scalar statistical implementation used for the complete local
+cohort.
 
 All remaining raw scalar series and coordinates are retained locally with
 their hashes. They are not claimed to be publicly distributed. The bundle

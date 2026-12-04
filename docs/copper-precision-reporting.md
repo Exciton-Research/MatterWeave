@@ -64,7 +64,7 @@ imageio-ffmpeg; plotting needs Matplotlib. These remain optional research
 tools, outside the core engine's mandatory dependencies.
 
 The precision research controls require NumPy. With the arrays extra present,
-all 22 controls run; without it, their classes are explicitly skipped so
+all 23 controls run; without it, their classes are explicitly skipped so
 standard-library-only test discovery still works. No physics assertion is
 weakened in the NumPy runs. The density controls additionally use the two
 identified original copper tables from `../potentials`, as specified by the
