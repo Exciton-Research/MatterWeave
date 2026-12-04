@@ -7,6 +7,41 @@ full microscopic interaction measurements. This companion supplies new
 MatterWeave dynamics at the original 2-fs timestep and a matched source arm.
 Neither registration nor passing implementation gates is a convergence result.
 
+## Completed warm-state results
+
+All 32 fixed-endpoint trajectories and their analyses are complete. Independent
+verification checked 1,024,032 scalar rows, the saved configurations, native
+terminal checkpoints and 27 statistical intervals. The new native half-window
+comparison meets the original +/-0.2 GPa margin and 0.15 GPa halfwidth goal.
+
+| Comparison | Mean (GPa) | Approximate pointwise 95% interval (GPa) |
+| --- | ---: | ---: |
+| Native late minus early | +0.005253 | [-0.100889, +0.111395] |
+| Source late minus early | -0.036457 | [-0.122746, +0.049833] |
+| Paired native minus source, primary window | +0.013859 | [-0.027512, +0.055230] |
+
+Each interval uses sixteen independent reference-cell parents and t15
+uncertainty. All three whole intervals lie inside the fixed margin. The
+native primary response is 64.930244 GPa [64.898986, 64.961501]; the source
+response is 64.916385 GPa [64.879312, 64.953457]. The primary window and
+half-windows are defined below. All thirteen registered diagnostics are
+retained, including inconclusive coarse-cadence comparisons.
+
+These results address the new experiment's warm-window criterion. The older
+eight-parent result remains an inconclusive historical observation. This
+experiment does not establish exact canonical sampling or resolve the main
+campaign's size and complete microscopic interaction comparisons. Those
+source trajectories remain in progress; their timestep and windows differ,
+and their observations are not pooled with this companion.
+
+The complete analysis is retained in
+`build/copper-native-precision-analysis/analysis.json`, with the independent
+receipt in `build/copper-native-precision-verification.json`. The
+[evidence guide](copper-precision-evidence.md) describes publication checks,
+the explicit public raw subset and the remaining locally retained raw data.
+
+## Registered design and reproduction
+
 All sixteen new Mishin 600-K NPT reference-cell parents from the main campaign
 are reused. They are independent of the older eight-parent cohort, but they
 are not sixteen additional independent parents across the main and companion

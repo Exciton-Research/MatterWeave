@@ -61,6 +61,12 @@ parents, balanced fresh preparation at 864 and 2048 atoms, and all four
 temperature--volume states. Its 576 source branches each run for 2400 ps at
 1 fs. The complete campaign is still running; registration and completed
 preparation do not establish a favorable comparison outcome.
+
+The separate [native warm-state companion](docs/copper-native-precision.md)
+has completed all 32 trajectories and independent verification. Its new
+native late-minus-early interval is [-0.100889, +0.111395] GPa, inside the
+original +/-0.2 GPa margin. This addresses the new warm-window criterion;
+the main size and complete microscopic interaction results remain pending.
 <!-- copper-precision-results:end -->
 
 ![Copper shear responses and volume assignments under two stress conventions](paper/copper-ensemble-paths.png)
