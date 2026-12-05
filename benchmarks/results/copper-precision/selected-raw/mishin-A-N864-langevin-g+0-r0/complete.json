@@ -1,0 +1,37 @@
+{
+  "case": {
+    "model": "mishin",
+    "state": "A",
+    "ensemble": "NVT",
+    "side": 6,
+    "particles": 864,
+    "target": 300,
+    "replica": 0,
+    "sampler": "langevin",
+    "gamma": 0.0,
+    "dt_ps": 0.001,
+    "seed": 51039687,
+    "geometry_seed": 68927967,
+    "parent": "mishin-T300-r0-NPT",
+    "name": "mishin-A-N864-langevin-g+0-r0"
+  },
+  "passed": true,
+  "seconds": 2987.819989386946,
+  "parent_receipt_sha256": "4d101e11958a914a3db06b9a5d7433ee244f872be8bb8a577a64aa0df794dad9",
+  "maximum_initial_field_difference": 2.2737367544323206e-12,
+  "original_compressed_sha256": {
+    "system.data": "37d8a130e14e73268e4d3e5b103a6313a3807197a5d085e2183ae31d149b06fd",
+    "screen.txt": "db9c3e441d744b32dd993aa5bb61ec61be58a2221f93f03a499d886f02c2f173",
+    "coordinates.dump": "1748d71b7a7e8d129c68e6d7febe13a995a1cec492c38da943ceb0762c4f3790"
+  },
+  "sha256": {
+    "checkpoint.lmp": "ee6a6506ef2494c5a4171446c429299b96320412b2293a14bdc1907ea2fb5bea",
+    "configurations.npz": "af46f776ed116d0ce18dfa46cc65902afdb8aef5bb511f8f89c07a571a44999a",
+    "coordinates.dump.gz": "d67aa75b3bfe31e8451a6701c5d239dd1a494b67d1f37846377e9b798f7d897f",
+    "energies.csv.gz": "5b2b7262a43432d579f90b86dc53befdab08ecdf0f9e7a1880a39a91909d5b40",
+    "in.run": "c2bb6d664c6bd8dc36328b641a13c9728a480b2a975482c00d470200fafdc3c3",
+    "initial.npz": "01303f6ed5a1c149f45349d5811acfb41492cbb830cfc2a6cfdbf992e68d1e97",
+    "screen.txt.gz": "36376dfdb17e87dbafc27510a9c703657c7c7cf753601c361bee33e0f1854dae",
+    "system.data.gz": "5201770efe7f610e15c4cb24f6239b064b8eb564f0dcd8fd8321e83a2fc0976b"
+  }
+}
