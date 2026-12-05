@@ -1,0 +1,88 @@
+{
+  "study": "Prospective analysis for independent copper precision confirmation",
+  "date": "2026-12-03",
+  "md_protocol_sha256": "3c9241cef9839aeb45ed535fbf6073c18e1294b35c9167e2279f6f309aaba028",
+  "derivative_helper_sha256": "d552c500a58068d15907a3f76a1401bd43145020c196eb98fdb9716ee01aeb55",
+  "split_helper_sha256": "09baa7f7c40dd24887657c1259635d5ecfb80c6656fbb5c973302bffae083b01",
+  "windows_ps": {
+    "primary": [
+      800.0,
+      2400.0
+    ],
+    "early": [
+      800.0,
+      1600.0
+    ],
+    "late": [
+      1600.0,
+      2400.0
+    ]
+  },
+  "virial_cadences_ps": [
+    0.05,
+    0.2,
+    1.0,
+    2.0
+  ],
+  "curvature": {
+    "primary_increment": 0.0001,
+    "primary_shell_halfwidth_A": 0.003,
+    "formula": "mean(Upp_regular+cutoff_shell)/V - population_variance(Wxy_potential)/(V*kB*T_target)",
+    "green": "simple_shear + mean(total_Pyy)",
+    "variance_ddof": 0,
+    "components": [
+      "nonlinear_density",
+      "remaining_regular",
+      "cutoff_boundary",
+      "fluctuation"
+    ],
+    "D": "sum F_second(rho)*(rho_prime)^2",
+    "R": "regular curvature minus D; includes embedding density second derivative and pair/geometric terms",
+    "numerical_controls": "All saved frames: energy/virial derivatives at 1e-4, analytic regular + shell .003, split/gauge closure. First and last configuration in primary window per case: h 3e-4 and 3e-5 and shell .001 and .01. Fixed anchors, not selected by outcomes."
+  },
+  "validation": {
+    "maximum_energy_error_eV": 1e-07,
+    "maximum_potential_virial_error_eV": 1e-07,
+    "maximum_component_closure_error_eV": 1e-08,
+    "maximum_gauge_error_eV": 1e-08,
+    "gauge_transfers": [
+      -0.7,
+      0.0,
+      0.7
+    ],
+    "gauge_density_scales": [
+      0.25,
+      1.0,
+      4.0
+    ]
+  },
+  "inference": {
+    "parents_per_temperature_model": 16,
+    "critical_t": 2.131449545559323,
+    "degrees_freedom": 15,
+    "confidence": 0.95,
+    "margin_GPa": 0.2,
+    "precision_halfwidth_goal_GPa": 0.15,
+    "interval": "Approximate pointwise t15 parent-cluster intervals; uncalibrated coverage. Independent cold/warm variances add; retain all AB/CD and component covariance. No multiplicity-adjusted global claim.",
+    "components": "Joint covariance of D,R,boundary,fluctuation,total and finite-strain response. Ratios only when denominator interval excludes zero.",
+    "decision": "Interval wholly inside +/-0.2: within margin; wholly outside: resolved material difference; otherwise inconclusive. Interaction excludes zero: resolved nonzero; includes zero but wholly within margin: practically small; otherwise unresolved. Report halfwidth separately; precision does not imply equivalence."
+  },
+  "primary_targets": [
+    "late minus early total response for each state/model/size/sampler",
+    "N2048 minus N864 total response for every state/model at Langevin 1 fs",
+    "Full I=A-B+C-D for analytic total and every microscopic component at both sizes/models",
+    "Full I N2048 minus N864 for each model",
+    "Mishin full I NH minus Langevin at N864",
+    "Mishin analytic minus finite-strain interaction at both sizes; state residuals retained"
+  ],
+  "secondary_targets": [
+    "C-A total and component contrasts and both temperature/volume paths",
+    "Green and second-Piola same-state responses",
+    "Virial cadence .2/1/2 ps minus .05 ps with affine term fixed",
+    "Target temperature, total pressure, kinetic population variance / (dof*(kBT)^2/2)",
+    "All pairwise component covariance and guarded change shares"
+  ],
+  "microscopic_claim": "D/R are invariant under the stated density rescaling and linear transfer gauges; no identification of unique electronic or phonon mechanisms. Full total interaction is primary; every component need not be nonzero.",
+  "data": "Keep every original source input, log, checkpoint, initial state, full recorded coordinate series and scalar series locally with hashes. Public report must state exactly which raw arrays are distributed; no claim of complete public raw reanalysis without them.",
+  "stopping": "All 64 fresh parents and 576 declared branches have fixed endpoints. No outcome-dependent extension, seed selection, preferred sampler, omitted failed comparison or changed original +/-0.2 GPa margin."
+}

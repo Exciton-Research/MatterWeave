@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "model": "u3",
+      "particles": 256,
+      "lattice_A": 3.615,
+      "ideal_density_curvature_eV": 3.790777242813793e-30,
+      "rows": [
+        {
+          "amplitude_A": 1e-05,
+          "symmetric_exact_density_eV": 3.237335370988124e-09,
+          "quadratic_density_eV": 3.2373353718737318e-09,
+          "relative_difference": -2.7356068686436986e-10
+        },
+        {
+          "amplitude_A": 2e-05,
+          "symmetric_exact_density_eV": 1.2949341472141601e-08,
+          "quadratic_density_eV": 1.2949341487494927e-08,
+          "relative_difference": -1.185645295878785e-09
+        },
+        {
+          "amplitude_A": 0.0001,
+          "symmetric_exact_density_eV": 3.237335276543043e-07,
+          "quadratic_density_eV": 3.237335371873732e-07,
+          "relative_difference": -2.944727003498139e-08
+        },
+        {
+          "amplitude_A": 0.001,
+          "symmetric_exact_density_eV": 3.237325843611052e-05,
+          "quadratic_density_eV": 3.2373353718737314e-05,
+          "relative_difference": -2.9432423844939715e-06
+        },
+        {
+          "amplitude_A": 0.01,
+          "symmetric_exact_density_eV": 0.003236940533962847,
+          "quadratic_density_eV": 0.0032373353718737315,
+          "relative_difference": -0.0001219638577810249
+        }
+      ],
+      "maximum_density_scale_error_eV": 0.0,
+      "passed": true
+    },
+    {
+      "model": "mishin",
+      "particles": 256,
+      "lattice_A": 3.615,
+      "ideal_density_curvature_eV": 2.604286001675138e-30,
+      "rows": [
+        {
+          "amplitude_A": 1e-05,
+          "symmetric_exact_density_eV": 1.8579105639022207e-09,
+          "quadratic_density_eV": 1.8579105665589474e-09,
+          "relative_difference": -1.4299540274424938e-09
+        },
+        {
+          "amplitude_A": 2e-05,
+          "symmetric_exact_density_eV": 7.431642230925438e-09,
+          "quadratic_density_eV": 7.4316422662357895e-09,
+          "relative_difference": -4.751352465944417e-09
+        },
+        {
+          "amplitude_A": 0.0001,
+          "symmetric_exact_density_eV": 1.8579121184900873e-07,
+          "quadratic_density_eV": 1.857910566558947e-07,
+          "relative_difference": 8.353099272326861e-07
+        },
+        {
+          "amplitude_A": 0.001,
+          "symmetric_exact_density_eV": 1.8582802242160045e-05,
+          "quadratic_density_eV": 1.857910566558947e-05,
+          "relative_difference": 0.00019896418251285847
+        },
+        {
+          "amplitude_A": 0.01,
+          "symmetric_exact_density_eV": 0.0018622149486815895,
+          "quadratic_density_eV": 0.001857910566558947,
+          "relative_difference": 0.0023167865020621726
+        }
+      ],
+      "maximum_density_scale_error_eV": 0.0,
+      "passed": true
+    }
+  ],
+  "program_sha256": "fe4cad155379eed198b5a88b5019bdec02ab2f3826ea1c9c119e26c83fa9182c",
+  "scope": "Static cubic-symmetry and local quadratic-displacement controls. Artificial symmetric perturbations, not thermal trajectories or a harmonic-phonon fit. No changes to the empirical tables or primary confirmation criteria."
+}

@@ -1,0 +1,2111 @@
+{
+  "schema": "matterweave-copper-density-response-v1",
+  "settings": {
+    "study": "Exploratory cubic-symmetry interpretation of the explicit EAM density curvature",
+    "date": "2026-12-03",
+    "status": "Secondary analysis motivated by earlier D/R observations and FCC symmetry, defined before examining the new complete interaction estimates; not a new primary acceptance test.",
+    "main_md_protocol_sha256": "3c9241cef9839aeb45ed535fbf6073c18e1294b35c9167e2279f6f309aaba028",
+    "main_analysis_protocol_sha256": "6843424df0d064b25460b05e243ac3a6646ff0ff6e6d0f1daa35405cff62211d",
+    "approximation_helper_sha256": "fe4cad155379eed198b5a88b5019bdec02ab2f3826ea1c9c119e26c83fa9182c",
+    "conditions": "All main-cohort unstrained Langevin cases: both models, both sizes, four corners, sixteen parents. NH controls and the separate 2-fs native companion are outside this secondary analysis.",
+    "cases": 256,
+    "primary_window_ps": [
+      800.0,
+      2400.0
+    ],
+    "static_controls": {
+      "side": 4,
+      "lattice_A": 3.615,
+      "seed": 92311,
+      "amplitudes_A": [
+        1e-05,
+        2e-05,
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "ideal_density_curvature_bound_eV": 1e-20,
+      "smallest_symmetric_relative_error_bound": 0.01,
+      "density_scales": [
+        0.25,
+        1.0,
+        4.0
+      ]
+    },
+    "observables": [
+      "Exact D from the already frozen analysis",
+      "Quadratic displacement approximation D2 about each actual parent-specific ideal FCC cell",
+      "Mean square site displacement after minimum imaging and COM translation removal",
+      "Maximum site displacement; never used to omit a frame"
+    ],
+    "definition": "D2=sum F_second(rho_ideal)*(J*u)^2, J=gradient_u of sum f_prime(r)*rx*ry/r at ideal FCC. The pair gradient is f_second*rx*ry*rvec/r^2 + f_prime*((ry,rx,0)/r-rx*ry*rvec/r^3).",
+    "interpretation": "Cubic reflection symmetry makes the ideal density-shear derivative zero. D2 is a local quadratic displacement approximation evaluated on actual thermal displacements, not a fitted phonon model. Under an additional classical harmonic covariance assumption, its mean is proportional to T at fixed V. Tabulated-knot and cutoff rearrangements can limit the local expansion.",
+    "contrasts": [
+      "D minus D2 for every state",
+      "D_B-2D_A and D_C-2D_D at each fixed reference volume",
+      "Same temperature-doubling residuals for D2 and mean square displacement",
+      "Four-corner I for D,D2 and D-D2 with independent cold/warm variances"
+    ],
+    "uncertainty": "Approximate pointwise t15 across sixteen parent clusters, paired AB/CD and exact/approximate quantities. Ratios retain joint covariance and are withheld when the denominator interval includes zero. No new practical-margin pass classification for the small D channel.",
+    "scope": "No change to models, source trajectories, primary margins, stopping rules or the gauge-invariant D/R definition. No inference of unique electronic mechanisms, harmonic thermal statistics, quantum zero-point motion or real-material calibration from this approximation."
+  },
+  "groups": [
+    {
+      "model": "u3",
+      "particles": 864,
+      "states": {
+        "A": {
+          "exact_density_GPa": {
+            "mean": 0.020801503448246064,
+            "standard_error": 1.5535456717391106e-05,
+            "halfwidth": 3.31130421603398e-05,
+            "lower": 0.020768390406085725,
+            "upper": 0.020834616490406403,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.02139033523147347,
+            "standard_error": 1.602110371815792e-05,
+            "halfwidth": 3.414817423942648e-05,
+            "lower": 0.021356187057234043,
+            "upper": 0.021424483405712895,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.020856496286878166,
+            "standard_error": 1.160598887879816e-05,
+            "halfwidth": 2.4737579721480893e-05,
+            "lower": 0.020831758707156686,
+            "upper": 0.020881233866599645,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.0005888317832274032,
+            "standard_error": 2.3445440572380347e-06,
+            "halfwidth": 4.99727736534382e-06,
+            "lower": -0.0005938290605927471,
+            "upper": -0.0005838345058620594,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.028307174271918,
+            "standard_error": 0.00011183731619575496,
+            "halfwidth": 0.00023837559678201623,
+            "lower": 1.028068798675136,
+            "upper": 1.0285455498687002,
+            "degrees_freedom": 15
+          }
+        },
+        "B": {
+          "exact_density_GPa": {
+            "mean": 0.041367142742270796,
+            "standard_error": 2.5346000243232854e-05,
+            "halfwidth": 5.402372070018515e-05,
+            "lower": 0.04131311902157061,
+            "upper": 0.04142116646297098,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.04385414108559175,
+            "standard_error": 2.8805089489586022e-05,
+            "halfwidth": 6.139659490237376e-05,
+            "lower": 0.04379274449068937,
+            "upper": 0.043915537680494124,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.0435470509026591,
+            "standard_error": 2.2593792771482828e-05,
+            "halfwidth": 4.815752933523859e-05,
+            "lower": 0.04349889337332386,
+            "upper": 0.04359520843199433,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.0024869983433209587,
+            "standard_error": 8.39026810334954e-06,
+            "halfwidth": 1.788343313600526e-05,
+            "lower": -0.002504881776456964,
+            "upper": -0.0024691149101849536,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0601201383140157,
+            "standard_error": 0.0001959262066217252,
+            "halfwidth": 0.0004176068240670382,
+            "lower": 1.0597025314899486,
+            "upper": 1.0605377451380829,
+            "degrees_freedom": 15
+          }
+        },
+        "C": {
+          "exact_density_GPa": {
+            "mean": 0.044486526765824076,
+            "standard_error": 4.228678392503707e-05,
+            "halfwidth": 9.013214638018554e-05,
+            "lower": 0.04439639461944389,
+            "upper": 0.04457665891220426,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.047393855247887584,
+            "standard_error": 5.136951575330915e-05,
+            "halfwidth": 0.00010949153100799327,
+            "lower": 0.04728436371687959,
+            "upper": 0.047503346778895575,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.046125261365015977,
+            "standard_error": 3.352068870960267e-05,
+            "halfwidth": 7.144765671691815e-05,
+            "lower": 0.04605381370829906,
+            "upper": 0.046196709021732896,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.0029073284820635022,
+            "standard_error": 1.5207993947319204e-05,
+            "halfwidth": 3.241507178788245e-05,
+            "lower": -0.0029397435538513848,
+            "upper": -0.0028749134102756197,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0653530112019671,
+            "standard_error": 0.0003166568734029238,
+            "halfwidth": 0.000674938148912898,
+            "lower": 1.0646780730530543,
+            "upper": 1.06602794935088,
+            "degrees_freedom": 15
+          }
+        },
+        "D": {
+          "exact_density_GPa": {
+            "mean": 0.02236974911733003,
+            "standard_error": 1.71664234891765e-05,
+            "halfwidth": 3.658936554488414e-05,
+            "lower": 0.022333159751785146,
+            "upper": 0.02240633848287491,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.02308096448558237,
+            "standard_error": 1.955484738903179e-05,
+            "halfwidth": 4.168017058083372e-05,
+            "lower": 0.023039284315001535,
+            "upper": 0.0231226446561632,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.02208623093261334,
+            "standard_error": 1.2975839143381155e-05,
+            "halfwidth": 2.7657346445410638e-05,
+            "lower": 0.022058573586167928,
+            "upper": 0.02211388827905875,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.0007112153682523414,
+            "standard_error": 6.502476208320721e-06,
+            "halfwidth": 1.385969995923551e-05,
+            "lower": -0.000725075068211577,
+            "upper": -0.000697355668293106,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0317936229200422,
+            "standard_error": 0.0002867142866213761,
+            "halfwidth": 0.0006111170359244975,
+            "lower": 1.0311825058841178,
+            "upper": 1.0324047399559666,
+            "degrees_freedom": 15
+          }
+        }
+      },
+      "temperature_doubling_residuals": {
+        "exact_density_GPa": {
+          "cold_reference": {
+            "mean": -0.00023586415422133938,
+            "standard_error": 3.728550885283172e-05,
+            "halfwidth": 7.947218090031628e-05,
+            "lower": -0.0003153363351216557,
+            "upper": -0.0001563919733210231,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": -0.0002529714688359803,
+            "standard_error": 5.223167779092951e-05,
+            "halfwidth": 0.00011132918589127769,
+            "lower": -0.000364300654727258,
+            "upper": -0.0001416422829447026,
+            "degrees_freedom": 15
+          }
+        },
+        "quadratic_density_GPa": {
+          "cold_reference": {
+            "mean": 0.0010734706226448129,
+            "standard_error": 4.0482402554055536e-05,
+            "halfwidth": 8.628619852699125e-05,
+            "lower": 0.0009871844241178217,
+            "upper": 0.001159756821171804,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": 0.001231926276722839,
+            "standard_error": 6.790808396242691e-05,
+            "halfwidth": 0.00014474265470151919,
+            "lower": 0.00108718362202132,
+            "upper": 0.0013766689314243582,
+            "degrees_freedom": 15
+          }
+        },
+        "mean_square_displacement_A2": {
+          "cold_reference": {
+            "mean": 0.0018340583289027717,
+            "standard_error": 3.851749077334373e-05,
+            "halfwidth": 8.20980882049289e-05,
+            "lower": 0.0017519602406978428,
+            "upper": 0.0019161564171077006,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": 0.0019527994997892975,
+            "standard_error": 3.9054712728321954e-05,
+            "halfwidth": 8.324314969673174e-05,
+            "lower": 0.0018695563500925657,
+            "upper": 0.0020360426494860293,
+            "degrees_freedom": 15
+          }
+        }
+      },
+      "interactions": {
+        "exact_density_GPa": {
+          "mean": 0.0015511383544693225,
+          "standard_error": 5.2330087601051456e-05,
+          "halfwidth": 0.00011153894143634068,
+          "lower": 0.0014395994130329817,
+          "upper": 0.0016626772959056632,
+          "degrees_freedom": 15
+        },
+        "quadratic_density_GPa": {
+          "mean": 0.0018490849081869293,
+          "standard_error": 6.496444208840928e-05,
+          "halfwidth": 0.00013846843056685492,
+          "lower": 0.0017106164776200744,
+          "upper": 0.001987553338753784,
+          "degrees_freedom": 15
+        },
+        "exact_minus_quadratic_GPa": {
+          "mean": -0.0002979465537176051,
+          "standard_error": 1.9768790671620117e-05,
+          "halfwidth": 4.213617989328208e-05,
+          "lower": -0.00034008273361088717,
+          "upper": -0.000255810373824323,
+          "degrees_freedom": 15
+        }
+      },
+      "maximum_site_displacement_A": 0.7314329445176413
+    },
+    {
+      "model": "u3",
+      "particles": 2048,
+      "states": {
+        "A": {
+          "exact_density_GPa": {
+            "mean": 0.020825119595071113,
+            "standard_error": 8.63445609855383e-06,
+            "halfwidth": 1.8403907527414485e-05,
+            "lower": 0.0208067156875437,
+            "upper": 0.020843523502598528,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.021416124063522966,
+            "standard_error": 9.878770683978447e-06,
+            "halfwidth": 2.105610128505062e-05,
+            "lower": 0.021395067962237915,
+            "upper": 0.021437180164808018,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.021463220064735014,
+            "standard_error": 1.2800791642174598e-05,
+            "halfwidth": 2.728424152851263e-05,
+            "lower": 0.021435935823206503,
+            "upper": 0.021490504306263526,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.0005910044684518526,
+            "standard_error": 2.6938076952929387e-06,
+            "halfwidth": 5.7417151879563414e-06,
+            "lower": -0.000596746183639809,
+            "upper": -0.0005852627532638963,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0283794033332578,
+            "standard_error": 0.00012585016372700865,
+            "halfwidth": 0.00026824327428449896,
+            "lower": 1.0281111600589734,
+            "upper": 1.0286476466075423,
+            "degrees_freedom": 15
+          }
+        },
+        "B": {
+          "exact_density_GPa": {
+            "mean": 0.04139181607431297,
+            "standard_error": 1.6505092033884103e-05,
+            "halfwidth": 3.517977091503707e-05,
+            "lower": 0.041356636303397934,
+            "upper": 0.04142699584522801,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.043871907048598814,
+            "standard_error": 1.8883960871079682e-05,
+            "halfwidth": 4.025020981702283e-05,
+            "lower": 0.04383165683878179,
+            "upper": 0.04391215725841584,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.04485945020248375,
+            "standard_error": 2.5826566650655807e-05,
+            "halfwidth": 5.504802375089789e-05,
+            "lower": 0.04480440217873285,
+            "upper": 0.044914498226234646,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.002480090974285837,
+            "standard_error": 8.099558559631634e-06,
+            "halfwidth": 1.726380041115797e-05,
+            "lower": -0.0024973547746969947,
+            "upper": -0.002462827173874679,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0599174235272306,
+            "standard_error": 0.0001954780904461125,
+            "halfwidth": 0.0004166516870481707,
+            "lower": 1.0595007718401825,
+            "upper": 1.0603340752142787,
+            "degrees_freedom": 15
+          }
+        },
+        "C": {
+          "exact_density_GPa": {
+            "mean": 0.0445014713536287,
+            "standard_error": 1.388991702348416e-05,
+            "halfwidth": 2.9605657327562016e-05,
+            "lower": 0.044471865696301134,
+            "upper": 0.04453107701095626,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.047426776733099245,
+            "standard_error": 1.6884924521339e-05,
+            "halfwidth": 3.5989364697811485e-05,
+            "lower": 0.04739078736840143,
+            "upper": 0.04746276609779706,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.04760547753514998,
+            "standard_error": 2.2453671086316363e-05,
+            "halfwidth": 4.785886703306752e-05,
+            "lower": 0.04755761866811691,
+            "upper": 0.04765333640218305,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.002925305379470561,
+            "standard_error": 9.548867125675348e-06,
+            "halfwidth": 2.0352928495627078e-05,
+            "lower": -0.002945658307966188,
+            "upper": -0.0029049524509749338,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0657350260674474,
+            "standard_error": 0.000215476644015096,
+            "halfwidth": 0.0004592775949646244,
+            "lower": 1.0652757484724829,
+            "upper": 1.066194303662412,
+            "degrees_freedom": 15
+          }
+        },
+        "D": {
+          "exact_density_GPa": {
+            "mean": 0.022395846760567113,
+            "standard_error": 1.244433614683375e-05,
+            "halfwidth": 2.6524474624956252e-05,
+            "lower": 0.022369322285942156,
+            "upper": 0.02242237123519207,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.0231054170874326,
+            "standard_error": 1.3543590005433001e-05,
+            "halfwidth": 2.886747876232196e-05,
+            "lower": 0.023076549608670276,
+            "upper": 0.023134284566194922,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.02272333564588458,
+            "standard_error": 8.914142545294299e-06,
+            "halfwidth": 1.900004507721856e-05,
+            "lower": 0.02270433560080736,
+            "upper": 0.022742335690961797,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.000709570326865489,
+            "standard_error": 3.450979516910008e-06,
+            "halfwidth": 7.355588723052369e-06,
+            "lower": -0.0007169259155885414,
+            "upper": -0.0007022147381424365,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.03168312118097,
+            "standard_error": 0.00015166232179766442,
+            "halfwidth": 0.00032326058687410364,
+            "lower": 1.031359860594096,
+            "upper": 1.0320063817678442,
+            "degrees_freedom": 15
+          }
+        }
+      },
+      "temperature_doubling_residuals": {
+        "exact_density_GPa": {
+          "cold_reference": {
+            "mean": -0.000258423115829254,
+            "standard_error": 2.122080699412957e-05,
+            "halfwidth": 4.523107942403958e-05,
+            "lower": -0.00030365419525329356,
+            "upper": -0.00021319203640521442,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": -0.0002902221675055369,
+            "standard_error": 2.6953488383497324e-05,
+            "halfwidth": 5.7450000566243864e-05,
+            "lower": -0.00034767216807178076,
+            "upper": -0.00023277216693929305,
+            "degrees_freedom": 15
+          }
+        },
+        "quadratic_density_GPa": {
+          "cold_reference": {
+            "mean": 0.0010396589215528776,
+            "standard_error": 2.612876850863366e-05,
+            "halfwidth": 5.5692151763751964e-05,
+            "lower": 0.0009839667697891256,
+            "upper": 0.0010953510733166295,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": 0.001215942558234046,
+            "standard_error": 3.379731786770043e-05,
+            "halfwidth": 7.203727781023407e-05,
+            "lower": 0.001143905280423812,
+            "upper": 0.00128797983604428,
+            "degrees_freedom": 15
+          }
+        },
+        "mean_square_displacement_A2": {
+          "cold_reference": {
+            "mean": 0.0019330100730137116,
+            "standard_error": 3.199546913935611e-05,
+            "halfwidth": 6.819672815703792e-05,
+            "lower": 0.0018648133448566737,
+            "upper": 0.0020012068011707497,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": 0.002158806243380822,
+            "standard_error": 3.0076262138071305e-05,
+            "halfwidth": 6.410603526631515e-05,
+            "lower": 0.002094700208114507,
+            "upper": 0.002222912278647137,
+            "degrees_freedom": 15
+          }
+        }
+      },
+      "interactions": {
+        "exact_density_GPa": {
+          "mean": 0.001538928113819716,
+          "standard_error": 2.432416879341605e-05,
+          "halfwidth": 5.18457385208349e-05,
+          "lower": 0.001487082375298881,
+          "upper": 0.001590773852340551,
+          "degrees_freedom": 15
+        },
+        "quadratic_density_GPa": {
+          "mean": 0.0018655766605908015,
+          "standard_error": 3.085966633144418e-05,
+          "halfwidth": 6.577582177826904e-05,
+          "lower": 0.0017998008388125325,
+          "upper": 0.0019313524823690706,
+          "degrees_freedom": 15
+        },
+        "exact_minus_quadratic_GPa": {
+          "mean": -0.00032664854677108795,
+          "standard_error": 1.306562693555719e-05,
+          "halfwidth": 2.784872459424102e-05,
+          "lower": -0.000354497271365329,
+          "upper": -0.00029879982217684693,
+          "degrees_freedom": 15
+        }
+      },
+      "maximum_site_displacement_A": 0.7919227640127496
+    },
+    {
+      "model": "mishin",
+      "particles": 864,
+      "states": {
+        "A": {
+          "exact_density_GPa": {
+            "mean": 0.011622882505305975,
+            "standard_error": 7.883760894850464e-06,
+            "halfwidth": 1.6803838576627383e-05,
+            "lower": 0.011606078666729348,
+            "upper": 0.011639686343882603,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.012134524118733548,
+            "standard_error": 8.300347101749258e-06,
+            "halfwidth": 1.76917710580081e-05,
+            "lower": 0.01211683234767554,
+            "upper": 0.012152215889791556,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.019425346806743522,
+            "standard_error": 1.3581042251092906e-05,
+            "halfwidth": 2.894730633431394e-05,
+            "lower": 0.01939639950040921,
+            "upper": 0.019454294113077836,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.000511641613427574,
+            "standard_error": 1.5906757086663795e-06,
+            "halfwidth": 3.3904450163692085e-06,
+            "lower": -0.0005150320584439432,
+            "upper": -0.0005082511684112048,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0440202000832413,
+            "standard_error": 0.0001350888835844613,
+            "halfwidth": 0.00028793513952621633,
+            "lower": 1.043732264943715,
+            "upper": 1.0443081352227674,
+            "degrees_freedom": 15
+          }
+        },
+        "B": {
+          "exact_density_GPa": {
+            "mean": 0.022805513322462896,
+            "standard_error": 1.8037236422977807e-05,
+            "halfwidth": 3.8445459376902114e-05,
+            "lower": 0.022767067863085994,
+            "upper": 0.0228439587818398,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.024625266443906772,
+            "standard_error": 1.9427146828446434e-05,
+            "halfwidth": 4.140798327900639e-05,
+            "lower": 0.024583858460627765,
+            "upper": 0.02466667442718578,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.03994987500151728,
+            "standard_error": 3.3747892959643254e-05,
+            "halfwidth": 7.19319311124163e-05,
+            "lower": 0.03987794307040487,
+            "upper": 0.040021806932629696,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.001819753121443878,
+            "standard_error": 4.986037980440412e-06,
+            "halfwidth": 1.062748838755124e-05,
+            "lower": -0.0018303806098314292,
+            "upper": -0.001809125633056327,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0797944381129743,
+            "standard_error": 0.00021819359658129954,
+            "halfwidth": 0.00046506864227716517,
+            "lower": 1.0793293694706971,
+            "upper": 1.0802595067552514,
+            "degrees_freedom": 15
+          }
+        },
+        "C": {
+          "exact_density_GPa": {
+            "mean": 0.02551888811058826,
+            "standard_error": 1.4219373526991671e-05,
+            "halfwidth": 3.0307877242244666e-05,
+            "lower": 0.025488580233346016,
+            "upper": 0.025549195987830505,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.0280268121398737,
+            "standard_error": 1.8223432242659923e-05,
+            "halfwidth": 3.8842326372148605e-05,
+            "lower": 0.027987969813501552,
+            "upper": 0.02806565446624585,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.042512565938121735,
+            "standard_error": 3.887004744950994e-05,
+            "halfwidth": 8.284954497212727e-05,
+            "lower": 0.04242971639314961,
+            "upper": 0.04259541548309386,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.002507924029285443,
+            "standard_error": 7.512746816072485e-06,
+            "halfwidth": 1.6013040787019948e-05,
+            "lower": -0.002523937070072463,
+            "upper": -0.002491910988498423,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0982771670308338,
+            "standard_error": 0.0002803273862065801,
+            "halfwidth": 0.000597503679937848,
+            "lower": 1.0976796633508958,
+            "upper": 1.0988746707107717,
+            "degrees_freedom": 15
+          }
+        },
+        "D": {
+          "exact_density_GPa": {
+            "mean": 0.013050241561713131,
+            "standard_error": 7.572552731217199e-06,
+            "halfwidth": 1.6140514077676906e-05,
+            "lower": 0.013034101047635454,
+            "upper": 0.013066382075790809,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.013744029739066216,
+            "standard_error": 7.715078322490352e-06,
+            "halfwidth": 1.6444300184426646e-05,
+            "lower": 0.013727585438881789,
+            "upper": 0.013760474039250643,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.02050117457298245,
+            "standard_error": 1.2216568406671877e-05,
+            "halfwidth": 2.6038999178695153e-05,
+            "lower": 0.020475135573803756,
+            "upper": 0.020527213572161144,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.0006937881773530835,
+            "standard_error": 1.816235991490908e-06,
+            "halfwidth": 3.871215378691782e-06,
+            "lower": -0.0006976593927317753,
+            "upper": -0.0006899169619743917,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0531628609380324,
+            "standard_error": 0.0001437713305097299,
+            "halfwidth": 0.00030644133707942304,
+            "lower": 1.0528564196009529,
+            "upper": 1.0534693022751118,
+            "degrees_freedom": 15
+          }
+        }
+      },
+      "temperature_doubling_residuals": {
+        "exact_density_GPa": {
+          "cold_reference": {
+            "mean": -0.0004402516881490538,
+            "standard_error": 2.3255813443597305e-05,
+            "halfwidth": 4.956859299596787e-05,
+            "lower": -0.0004898202811450217,
+            "upper": -0.00039068309515308594,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": -0.0005815950128380046,
+            "standard_error": 1.768601208734568e-05,
+            "halfwidth": 3.769684242632964e-05,
+            "lower": -0.0006192918552643343,
+            "upper": -0.0005438981704116749,
+            "degrees_freedom": 15
+          }
+        },
+        "quadratic_density_GPa": {
+          "cold_reference": {
+            "mean": 0.0003562182064396763,
+            "standard_error": 2.6189232721004864e-05,
+            "halfwidth": 5.582102818173317e-05,
+            "lower": 0.0003003971782579431,
+            "upper": 0.00041203923462140944,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": 0.0005387526617412711,
+            "standard_error": 2.3146815334030856e-05,
+            "halfwidth": 4.9336269024865634e-05,
+            "lower": 0.0004894163927164055,
+            "upper": 0.0005880889307661368,
+            "degrees_freedom": 15
+          }
+        },
+        "mean_square_displacement_A2": {
+          "cold_reference": {
+            "mean": 0.0010991813880302389,
+            "standard_error": 4.955674353487211e-05,
+            "halfwidth": 0.00010562769848680308,
+            "lower": 0.0009935536895434357,
+            "upper": 0.001204809086517042,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": 0.0015102167921568405,
+            "standard_error": 5.2016112780451005e-05,
+            "halfwidth": 0.00011086971994765478,
+            "lower": 0.0013993470722091857,
+            "upper": 0.0016210865121044954,
+            "degrees_freedom": 15
+          }
+        }
+      },
+      "interactions": {
+        "exact_density_GPa": {
+          "mean": 0.0012860157317182083,
+          "standard_error": 2.389734171751296e-05,
+          "halfwidth": 5.093597814386885e-05,
+          "lower": 0.0012350797535743395,
+          "upper": 0.0013369517098620772,
+          "degrees_freedom": 15
+        },
+        "quadratic_density_GPa": {
+          "mean": 0.0017920400756342627,
+          "standard_error": 2.8933735467064704e-05,
+          "halfwidth": 6.167079731260873e-05,
+          "lower": 0.001730369278321654,
+          "upper": 0.0018537108729468714,
+          "degrees_freedom": 15
+        },
+        "exact_minus_quadratic_GPa": {
+          "mean": -0.000506024343916055,
+          "standard_error": 1.0109482368389761e-05,
+          "halfwidth": 2.1547851599944346e-05,
+          "lower": -0.0005275721955159994,
+          "upper": -0.0004844764923161107,
+          "degrees_freedom": 15
+        }
+      },
+      "maximum_site_displacement_A": 0.6946669138520861
+    },
+    {
+      "model": "mishin",
+      "particles": 2048,
+      "states": {
+        "A": {
+          "exact_density_GPa": {
+            "mean": 0.011641895740098713,
+            "standard_error": 6.435298427008153e-06,
+            "halfwidth": 1.3716513907785154e-05,
+            "lower": 0.011628179226190928,
+            "upper": 0.011655612254006497,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.012160774159303,
+            "standard_error": 6.980289450620714e-06,
+            "halfwidth": 1.4878134777398057e-05,
+            "lower": 0.012145896024525602,
+            "upper": 0.0121756522940804,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.020013973074301736,
+            "standard_error": 1.1416777360670165e-05,
+            "halfwidth": 2.433428491715239e-05,
+            "lower": 0.019989638789384583,
+            "upper": 0.02003830735921889,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.0005188784192042872,
+            "standard_error": 1.204327965692734e-06,
+            "halfwidth": 2.5669642951801617e-06,
+            "lower": -0.0005214453834994674,
+            "upper": -0.0005163114549091071,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0445699249321647,
+            "standard_error": 9.685583172689899e-05,
+            "halfwidth": 0.00020644331851906911,
+            "lower": 1.0443634816136456,
+            "upper": 1.0447763682506839,
+            "degrees_freedom": 15
+          }
+        },
+        "B": {
+          "exact_density_GPa": {
+            "mean": 0.022790812529583957,
+            "standard_error": 1.490418347780578e-05,
+            "halfwidth": 3.17675151007019e-05,
+            "lower": 0.022759045014483257,
+            "upper": 0.022822580044684657,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.02461704327032025,
+            "standard_error": 1.4768043769566639e-05,
+            "halfwidth": 3.1477340181443e-05,
+            "lower": 0.024585565930138806,
+            "upper": 0.024648520610501694,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.0411502454726585,
+            "standard_error": 1.7513353902447146e-05,
+            "halfwidth": 3.732883021659056e-05,
+            "lower": 0.041112916642441905,
+            "upper": 0.04118757430287509,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.0018262307407362964,
+            "standard_error": 2.9694684311280104e-06,
+            "halfwidth": 6.329272138080554e-06,
+            "lower": -0.001832560012874377,
+            "upper": -0.0018199014685982159,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0801301286808325,
+            "standard_error": 0.00014732783963917334,
+            "halfwidth": 0.00031402185684715285,
+            "lower": 1.0798161068239853,
+            "upper": 1.0804441505376796,
+            "degrees_freedom": 15
+          }
+        },
+        "C": {
+          "exact_density_GPa": {
+            "mean": 0.02550674906288778,
+            "standard_error": 1.6101544214111347e-05,
+            "halfwidth": 3.431962909797098e-05,
+            "lower": 0.02547242943378981,
+            "upper": 0.02554106869198575,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.0280301322615542,
+            "standard_error": 1.852944423753269e-05,
+            "halfwidth": 3.9494575499555866e-05,
+            "lower": 0.027990637686054646,
+            "upper": 0.028069626837053756,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.043724461085617984,
+            "standard_error": 3.0275867847145087e-05,
+            "halfwidth": 6.453148476421152e-05,
+            "lower": 0.04365992960085377,
+            "upper": 0.0437889925703822,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.00252338319866642,
+            "standard_error": 5.9782139560923054e-06,
+            "halfwidth": 1.2742261419969347e-05,
+            "lower": -0.0025361254600863893,
+            "upper": -0.0025106409372464503,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0989300201466259,
+            "standard_error": 0.00022689690431329453,
+            "halfwidth": 0.0004836193035873888,
+            "lower": 1.0984464008430386,
+            "upper": 1.0994136394502132,
+            "degrees_freedom": 15
+          }
+        },
+        "D": {
+          "exact_density_GPa": {
+            "mean": 0.013072140571685858,
+            "standard_error": 7.53211155647143e-06,
+            "halfwidth": 1.6054315754143154e-05,
+            "lower": 0.013056086255931715,
+            "upper": 0.013088194887440001,
+            "degrees_freedom": 15
+          },
+          "quadratic_density_GPa": {
+            "mean": 0.013773387490711062,
+            "standard_error": 7.386458368542799e-06,
+            "halfwidth": 1.574386333292341e-05,
+            "lower": 0.013757643627378139,
+            "upper": 0.013789131354043985,
+            "degrees_freedom": 15
+          },
+          "mean_square_displacement_A2": {
+            "mean": 0.021105427845885157,
+            "standard_error": 1.2042277775098876e-05,
+            "halfwidth": 2.5667507491233634e-05,
+            "lower": 0.021079760338393923,
+            "upper": 0.02113109535337639,
+            "degrees_freedom": 15
+          },
+          "exact_minus_quadratic_GPa": {
+            "mean": -0.000701246919025203,
+            "standard_error": 1.297258051490155e-06,
+            "halfwidth": 2.7650400843218635e-06,
+            "lower": -0.0007040119591095249,
+            "upper": -0.0006984818789408812,
+            "degrees_freedom": 15
+          },
+          "quadratic_over_exact": {
+            "mean": 1.0536443832729354,
+            "standard_error": 0.00010960891432046423,
+            "halfwidth": 0.00023362587061760424,
+            "lower": 1.0534107574023177,
+            "upper": 1.0538780091435531,
+            "degrees_freedom": 15
+          }
+        }
+      },
+      "temperature_doubling_residuals": {
+        "exact_density_GPa": {
+          "cold_reference": {
+            "mean": -0.000492978950613471,
+            "standard_error": 2.186835972756836e-05,
+            "halfwidth": 4.661130540345338e-05,
+            "lower": -0.0005395902560169244,
+            "upper": -0.0004463676452100176,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": -0.0006375320804839402,
+            "standard_error": 2.3970070962649466e-05,
+            "halfwidth": 5.109099686036393e-05,
+            "lower": -0.0006886230773443041,
+            "upper": -0.0005864410836235762,
+            "degrees_freedom": 15
+          }
+        },
+        "quadratic_density_GPa": {
+          "cold_reference": {
+            "mean": 0.0002954949517142509,
+            "standard_error": 2.3489400905319293e-05,
+            "halfwidth": 5.006647288510356e-05,
+            "lower": 0.00024542847882914735,
+            "upper": 0.00034556142459935446,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": 0.0004833572801320738,
+            "standard_error": 2.722079236670682e-05,
+            "halfwidth": 5.8019745519781944e-05,
+            "lower": 0.00042533753461229185,
+            "upper": 0.0005413770256518558,
+            "degrees_freedom": 15
+          }
+        },
+        "mean_square_displacement_A2": {
+          "cold_reference": {
+            "mean": 0.001122299324055033,
+            "standard_error": 2.6081489913786066e-05,
+            "halfwidth": 5.5591379824249374e-05,
+            "lower": 0.0010667079442307837,
+            "upper": 0.0011778907038792823,
+            "degrees_freedom": 15
+          },
+          "warm_reference": {
+            "mean": 0.001513605393847677,
+            "standard_error": 3.3089010799889474e-05,
+            "halfwidth": 7.052755703243195e-05,
+            "lower": 0.001443077836815245,
+            "upper": 0.001584132950880109,
+            "degrees_freedom": 15
+          }
+        }
+      },
+      "interactions": {
+        "exact_density_GPa": {
+          "mean": 0.001285691701716678,
+          "standard_error": 2.5863993597860112e-05,
+          "halfwidth": 5.5127797400508175e-05,
+          "lower": 0.00123056390431617,
+          "upper": 0.0013408194991171862,
+          "degrees_freedom": 15
+        },
+        "quadratic_density_GPa": {
+          "mean": 0.001800475659825886,
+          "standard_error": 2.8701833533805148e-05,
+          "halfwidth": 6.117651004234832e-05,
+          "lower": 0.0017392991497835377,
+          "upper": 0.0018616521698682342,
+          "degrees_freedom": 15
+        },
+        "exact_minus_quadratic_GPa": {
+          "mean": -0.0005147839581092079,
+          "standard_error": 7.2550809592332986e-06,
+          "halfwidth": 1.5463839013553912e-05,
+          "lower": -0.0005302477971227618,
+          "upper": -0.000499320119095654,
+          "degrees_freedom": 15
+        }
+      },
+      "maximum_site_displacement_A": 0.7365116500201594
+    }
+  ],
+  "cases": {
+    "u3-A-N864-langevin-g+0-r1": {
+      "path": "cases/u3-A-N864-langevin-g+0-r1.json.gz",
+      "sha256": "1c6ea76e433b961bfeba57caba67a4ec67239ba5f7cc99366c4465f75ce5bece"
+    },
+    "u3-A-N864-langevin-g+0-r3": {
+      "path": "cases/u3-A-N864-langevin-g+0-r3.json.gz",
+      "sha256": "e84c631aef5b6fd160c1c85bb20d3fd6a07d946b575a9b047ad9d25b57c12d1b"
+    },
+    "u3-A-N864-langevin-g+0-r2": {
+      "path": "cases/u3-A-N864-langevin-g+0-r2.json.gz",
+      "sha256": "3fec712f8436368c43e24a54f27df4b3ccb2b108a1586b3d9f68f42605650341"
+    },
+    "u3-A-N864-langevin-g+0-r0": {
+      "path": "cases/u3-A-N864-langevin-g+0-r0.json.gz",
+      "sha256": "f11ee0ae7014d6faa9112416fb84c80b8c816e730c7de96ccfb0e786effe4b61"
+    },
+    "u3-A-N864-langevin-g+0-r4": {
+      "path": "cases/u3-A-N864-langevin-g+0-r4.json.gz",
+      "sha256": "8a68a7ae798e9fdc5370db3477f7a6dfbc51b3a645d645d87aff8e818cfb90ed"
+    },
+    "u3-A-N864-langevin-g+0-r7": {
+      "path": "cases/u3-A-N864-langevin-g+0-r7.json.gz",
+      "sha256": "89d0f4a5fbbcce0b026d3becafeda66c2b86929acbdb46293dd902ffb642f3fa"
+    },
+    "u3-A-N864-langevin-g+0-r5": {
+      "path": "cases/u3-A-N864-langevin-g+0-r5.json.gz",
+      "sha256": "95b6aabc92f676b620dbe0378e41149d212ba56932b51ec637566f0639958f5d"
+    },
+    "u3-A-N864-langevin-g+0-r6": {
+      "path": "cases/u3-A-N864-langevin-g+0-r6.json.gz",
+      "sha256": "c8198cd8f466b3acf341a93c60fc6340d8c81ddc13738366cba37c6755796c2c"
+    },
+    "u3-A-N864-langevin-g+0-r8": {
+      "path": "cases/u3-A-N864-langevin-g+0-r8.json.gz",
+      "sha256": "d65ca995db8489ad1972891546f874d7fcf8a93c6db19f232245955bf3757305"
+    },
+    "u3-A-N864-langevin-g+0-r9": {
+      "path": "cases/u3-A-N864-langevin-g+0-r9.json.gz",
+      "sha256": "ac6cfe2702c52d18a08feeb7cfd06e66203bb11aeee1e008070db1f3dcb1e92e"
+    },
+    "u3-A-N864-langevin-g+0-r11": {
+      "path": "cases/u3-A-N864-langevin-g+0-r11.json.gz",
+      "sha256": "7fb7064aa692a8003f39cd409ee29c965034bec8b8bf4494650c9ef3cb03a3ee"
+    },
+    "u3-A-N864-langevin-g+0-r10": {
+      "path": "cases/u3-A-N864-langevin-g+0-r10.json.gz",
+      "sha256": "beaccf5bb042ffc2c05c1085446bb381b5a9efb829dd46f711f84d2c23d51dd5"
+    },
+    "u3-A-N864-langevin-g+0-r12": {
+      "path": "cases/u3-A-N864-langevin-g+0-r12.json.gz",
+      "sha256": "f6a5b29e35a47ae9117da6f10ebd56c7b6e42720f291d693d945435c1018b341"
+    },
+    "u3-A-N864-langevin-g+0-r14": {
+      "path": "cases/u3-A-N864-langevin-g+0-r14.json.gz",
+      "sha256": "0a6a5fb2f1bcf28b5b3adcf08ac0d949e0e92c568b09a084052c2d28528b4f5c"
+    },
+    "u3-A-N864-langevin-g+0-r13": {
+      "path": "cases/u3-A-N864-langevin-g+0-r13.json.gz",
+      "sha256": "ed513b08febd2ca1bb908b6acf6ce8be8c0315702e54f1936e49f783ad0e4820"
+    },
+    "u3-A-N864-langevin-g+0-r15": {
+      "path": "cases/u3-A-N864-langevin-g+0-r15.json.gz",
+      "sha256": "9b15f4dd3c7b1472c335c59c474678d42ad4a9d230aa5e7afbf53967c2f64a0a"
+    },
+    "u3-A-N2048-langevin-g+0-r0": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r0.json.gz",
+      "sha256": "020b46f45e5881c47b2a1b5381be7ae7c1116dbec24828146daaca096a03dd41"
+    },
+    "u3-A-N2048-langevin-g+0-r2": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r2.json.gz",
+      "sha256": "d7531feba5365f5f7e556b5dcc4ac5e24c5defb03f32c36c0fcbd4342648bfa5"
+    },
+    "u3-A-N2048-langevin-g+0-r1": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r1.json.gz",
+      "sha256": "11592061858b0e062c26a0bf39343c043a7e3bc16906fb9b9baad8c31099d44f"
+    },
+    "u3-A-N2048-langevin-g+0-r3": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r3.json.gz",
+      "sha256": "9163b2b2929e20a599e4d35bd64653587865820b3453f1d8c16ef9aea09f50dc"
+    },
+    "u3-A-N2048-langevin-g+0-r4": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r4.json.gz",
+      "sha256": "a6d60789760f6eaeb1c03bf602311206d55c8e2419a3d6d7f2f2675e090e78a0"
+    },
+    "u3-A-N2048-langevin-g+0-r5": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r5.json.gz",
+      "sha256": "7d7b9138763b91bc188c215a479e3ff4c035a97528470966de9a0bb37d337921"
+    },
+    "u3-A-N2048-langevin-g+0-r6": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r6.json.gz",
+      "sha256": "50d660a7df41016e1f4f96a4563bbb7adfe269695d716b2da973822f34e13ed0"
+    },
+    "u3-A-N2048-langevin-g+0-r7": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r7.json.gz",
+      "sha256": "248274ed6b930b716a927733a4185916edccdaf3080befb8f430188db9722a8c"
+    },
+    "u3-A-N2048-langevin-g+0-r8": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r8.json.gz",
+      "sha256": "7321fab75c19b639cfa668531763540b2f28db0ff65212072c729c10a5785184"
+    },
+    "u3-A-N2048-langevin-g+0-r9": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r9.json.gz",
+      "sha256": "d53c15b575a14b3ae4aadda24328cce10f79d3ae154802a3a132ee5203883ccf"
+    },
+    "u3-A-N2048-langevin-g+0-r10": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r10.json.gz",
+      "sha256": "f0599c780d5f8058a05d3efedce91b9edefa7308f3dbf0d88de4f236ec3fa578"
+    },
+    "u3-A-N2048-langevin-g+0-r11": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r11.json.gz",
+      "sha256": "b063fc44f5557f20c799a244af532ac4f38501b1d83c8d0ace411ae5e8e9489b"
+    },
+    "u3-A-N2048-langevin-g+0-r12": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r12.json.gz",
+      "sha256": "2eff59461457723b79e4fe5c64be84845bbb1603901e379f292a4316274e4c72"
+    },
+    "u3-A-N2048-langevin-g+0-r13": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r13.json.gz",
+      "sha256": "f61d01a2fbd36dc24516921b44aa817dc8e7e183e2342352ba970cd7f7eac1db"
+    },
+    "u3-A-N2048-langevin-g+0-r14": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r14.json.gz",
+      "sha256": "73ecc8ec7c52eb6d76fe222131d99d0aca2110f1675cf866d07c86cc9337d6b7"
+    },
+    "u3-A-N2048-langevin-g+0-r15": {
+      "path": "cases/u3-A-N2048-langevin-g+0-r15.json.gz",
+      "sha256": "6bdfb6755b3901d4dab7db5eb4703f3f2d9640e86e63b1f5951bf4b58c1ad0b6"
+    },
+    "u3-B-N864-langevin-g+0-r1": {
+      "path": "cases/u3-B-N864-langevin-g+0-r1.json.gz",
+      "sha256": "aca157475e8a2e32f50e83badd106d8ea6a595e2808dc24453d20c2d4ac64865"
+    },
+    "u3-B-N864-langevin-g+0-r2": {
+      "path": "cases/u3-B-N864-langevin-g+0-r2.json.gz",
+      "sha256": "6dd04f144473f37d4371572c7dd2b3a09f576e4b4d5f2cbb218a2d2747241ebe"
+    },
+    "u3-B-N864-langevin-g+0-r0": {
+      "path": "cases/u3-B-N864-langevin-g+0-r0.json.gz",
+      "sha256": "9096eeb30217b333c736ad88a357a2afd366dc86c9e88839404341e6ddc65b0d"
+    },
+    "u3-B-N864-langevin-g+0-r3": {
+      "path": "cases/u3-B-N864-langevin-g+0-r3.json.gz",
+      "sha256": "aa0c3dc82f0082d007911896456860184b723828484a880a9770efe201739fe8"
+    },
+    "u3-B-N864-langevin-g+0-r6": {
+      "path": "cases/u3-B-N864-langevin-g+0-r6.json.gz",
+      "sha256": "401e0278aa318b961787c083a87cd8aad31b094ecbba9b932c794b4304b5e328"
+    },
+    "u3-B-N864-langevin-g+0-r7": {
+      "path": "cases/u3-B-N864-langevin-g+0-r7.json.gz",
+      "sha256": "4d8f65746520937be8ac4e817aae3a35e8367fa72c997c08de1cbecd857171ff"
+    },
+    "u3-B-N864-langevin-g+0-r5": {
+      "path": "cases/u3-B-N864-langevin-g+0-r5.json.gz",
+      "sha256": "8b725c2940064ea8bdf8b9337eec0b6916be6bd9ee96c6b9626c403f9a0b9f59"
+    },
+    "u3-B-N864-langevin-g+0-r4": {
+      "path": "cases/u3-B-N864-langevin-g+0-r4.json.gz",
+      "sha256": "d625896b1f315aa1edebe7d6a40baca533f1ea66f632ff3294cae561878ebc76"
+    },
+    "u3-B-N864-langevin-g+0-r10": {
+      "path": "cases/u3-B-N864-langevin-g+0-r10.json.gz",
+      "sha256": "1343e722d410b511ac4031abef5464342679d2f987ad76507dac17f854f03ffb"
+    },
+    "u3-B-N864-langevin-g+0-r8": {
+      "path": "cases/u3-B-N864-langevin-g+0-r8.json.gz",
+      "sha256": "bf1c560b1b5deb05543e81433a2045f2d3500125869e946a5f2ae190096d134a"
+    },
+    "u3-B-N864-langevin-g+0-r9": {
+      "path": "cases/u3-B-N864-langevin-g+0-r9.json.gz",
+      "sha256": "09cb1372ab20d00d3528c0876fa8b8dc3ea9e5ad9d3ff0826b3d6240425991eb"
+    },
+    "u3-B-N864-langevin-g+0-r11": {
+      "path": "cases/u3-B-N864-langevin-g+0-r11.json.gz",
+      "sha256": "0bbc58bdf2f3ecb3a42b573e68f019ded205df19b2f5d0719d1f455a27f879aa"
+    },
+    "u3-B-N864-langevin-g+0-r12": {
+      "path": "cases/u3-B-N864-langevin-g+0-r12.json.gz",
+      "sha256": "e44e6b43d8f610d14e24c445f8d7ca6b6d6f641b0cae6ef810aa68dd7a1e41c3"
+    },
+    "u3-B-N864-langevin-g+0-r13": {
+      "path": "cases/u3-B-N864-langevin-g+0-r13.json.gz",
+      "sha256": "5fc10bfb4d0f02291b62c63cc51f113bff17d4601a3985f3266531034c0111f8"
+    },
+    "u3-B-N864-langevin-g+0-r15": {
+      "path": "cases/u3-B-N864-langevin-g+0-r15.json.gz",
+      "sha256": "e3ee9455ae6ec3edf55624e2121f85d27d518f11fc7c9f16a139afb5fd59eba8"
+    },
+    "u3-B-N864-langevin-g+0-r14": {
+      "path": "cases/u3-B-N864-langevin-g+0-r14.json.gz",
+      "sha256": "04bee94db43c960cbd9fdc6c624c24fcca7a3e48633ee71a72931dd7d5de4587"
+    },
+    "u3-B-N2048-langevin-g+0-r1": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r1.json.gz",
+      "sha256": "056001737ae5f1158196e332e1e2a53ba2d5262ae1d9c0066cf8218bfb635253"
+    },
+    "u3-B-N2048-langevin-g+0-r2": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r2.json.gz",
+      "sha256": "ef088ab78784331522593dd532713aca776c84bdce821e2ba77295f10dcde6c3"
+    },
+    "u3-B-N2048-langevin-g+0-r0": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r0.json.gz",
+      "sha256": "2d5d4c43a71502d38511b9f0cd7643c02ca104e3c63b2ccbfd4265c3511ab8d0"
+    },
+    "u3-B-N2048-langevin-g+0-r3": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r3.json.gz",
+      "sha256": "a4ee6ddf986ab65a10e95f9ae4b3038fe928fc29ac756f7a3354d9d76d70275f"
+    },
+    "u3-B-N2048-langevin-g+0-r4": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r4.json.gz",
+      "sha256": "9c14fe5ce715146e13372d2e8aca6cee0f3ef910056020957c5fac7b9df2871e"
+    },
+    "u3-B-N2048-langevin-g+0-r6": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r6.json.gz",
+      "sha256": "e58e118e0d07d414d192c1ff16cccb60d330c190113d10f02778b44e90987df6"
+    },
+    "u3-B-N2048-langevin-g+0-r5": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r5.json.gz",
+      "sha256": "d84ae36f569ad30cc9051ba54b1507b6df356d8be5e524aa97726b1610e26121"
+    },
+    "u3-B-N2048-langevin-g+0-r7": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r7.json.gz",
+      "sha256": "7569e6e9413378bb92a6301b162f47331f27abe3c6f0602b2fac3ef28fc68cdd"
+    },
+    "u3-B-N2048-langevin-g+0-r8": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r8.json.gz",
+      "sha256": "6b08ec580fc2a6dfd0a7821d0a68870bd2f92b4be7083d3f4d2a9a2ee16d00d4"
+    },
+    "u3-B-N2048-langevin-g+0-r9": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r9.json.gz",
+      "sha256": "1f9264324e8a81ed11a4e2d4bfa832b263ffdaf9663ac69b99e8881983b20416"
+    },
+    "u3-B-N2048-langevin-g+0-r10": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r10.json.gz",
+      "sha256": "a6ba18d7df5b37d42142a0de0bc1558d37d4b1dbc37ebc23826c97bf297c1ac6"
+    },
+    "u3-B-N2048-langevin-g+0-r11": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r11.json.gz",
+      "sha256": "a51a6d9d67aedaf1dc57259166b45131b5ddd43662be71ffc50b979e8be067e6"
+    },
+    "u3-B-N2048-langevin-g+0-r12": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r12.json.gz",
+      "sha256": "e7386887f6ee065a5bb57c706db0f5162638bb4f22212667693cbf9f2efbfc1f"
+    },
+    "u3-B-N2048-langevin-g+0-r13": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r13.json.gz",
+      "sha256": "0cebe8624764a4b18958be781d0561b8f55992a71cf6d72f8610f776613cdd1a"
+    },
+    "u3-B-N2048-langevin-g+0-r14": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r14.json.gz",
+      "sha256": "e870e77daabd821bfd94aaafd629ff10bef979d7d1555b68172c520bf62c0b01"
+    },
+    "u3-B-N2048-langevin-g+0-r15": {
+      "path": "cases/u3-B-N2048-langevin-g+0-r15.json.gz",
+      "sha256": "e645c8dd2478befcd62c08984658596a7a8f7bdc587a319a46982384be42d7ce"
+    },
+    "u3-C-N864-langevin-g+0-r0": {
+      "path": "cases/u3-C-N864-langevin-g+0-r0.json.gz",
+      "sha256": "5ffe18005afb024b9cecdab6e2bc55a409bbae72af331109e90be891908a2b97"
+    },
+    "u3-C-N864-langevin-g+0-r1": {
+      "path": "cases/u3-C-N864-langevin-g+0-r1.json.gz",
+      "sha256": "72b234341f08c7d7bb15683b66b59a5e35fb11bd995fc22d291ab1e81e032910"
+    },
+    "u3-C-N864-langevin-g+0-r2": {
+      "path": "cases/u3-C-N864-langevin-g+0-r2.json.gz",
+      "sha256": "ea16015c97760709cb0cb8521a58351905c2c551cdd644540b289c4b2e408edc"
+    },
+    "u3-C-N864-langevin-g+0-r4": {
+      "path": "cases/u3-C-N864-langevin-g+0-r4.json.gz",
+      "sha256": "7bc7ff52bebe228931f63f7eba4bc35251e11c64c07b268454e4dd491812d50e"
+    },
+    "u3-C-N864-langevin-g+0-r3": {
+      "path": "cases/u3-C-N864-langevin-g+0-r3.json.gz",
+      "sha256": "ee2c82114b2cf005e5c5b8a81c06d7d32fbedb8faddd88947dcc5e876f7d8a08"
+    },
+    "u3-C-N864-langevin-g+0-r5": {
+      "path": "cases/u3-C-N864-langevin-g+0-r5.json.gz",
+      "sha256": "1a88e04e07df9950a37716d77a0ad066d78666c84356637006bdb59934712d38"
+    },
+    "u3-C-N864-langevin-g+0-r6": {
+      "path": "cases/u3-C-N864-langevin-g+0-r6.json.gz",
+      "sha256": "c13b129b7fa35b873ffc8bcbe4033075023b029321785ef72980fbb8e0b2832f"
+    },
+    "u3-C-N864-langevin-g+0-r8": {
+      "path": "cases/u3-C-N864-langevin-g+0-r8.json.gz",
+      "sha256": "620289330ef07a70faf5e4d7dfeeb231b9043675172540eb0cc0677ac9121f1f"
+    },
+    "u3-C-N864-langevin-g+0-r7": {
+      "path": "cases/u3-C-N864-langevin-g+0-r7.json.gz",
+      "sha256": "78ebd3bfc0b9862467b6eeeaee60f9a9f75e78a11102a601b8461a7df919283e"
+    },
+    "u3-C-N864-langevin-g+0-r10": {
+      "path": "cases/u3-C-N864-langevin-g+0-r10.json.gz",
+      "sha256": "ec139de6492e838eb1c8c70f02e36624b56862358111422b46ce63cfe1918281"
+    },
+    "u3-C-N864-langevin-g+0-r9": {
+      "path": "cases/u3-C-N864-langevin-g+0-r9.json.gz",
+      "sha256": "d876d754788747fac7cc6453a641c7e11060626234bf442bedd2c1a261530a41"
+    },
+    "u3-C-N864-langevin-g+0-r11": {
+      "path": "cases/u3-C-N864-langevin-g+0-r11.json.gz",
+      "sha256": "c20d3545dcdd7d6c19c20533b19cd6ea1473a9333d420d2c8c9e3b3150dd65d6"
+    },
+    "u3-C-N864-langevin-g+0-r12": {
+      "path": "cases/u3-C-N864-langevin-g+0-r12.json.gz",
+      "sha256": "8f73da60aebe72b90484b3d948a775046a3c1c5b0c74890be20d260d38001768"
+    },
+    "u3-C-N864-langevin-g+0-r13": {
+      "path": "cases/u3-C-N864-langevin-g+0-r13.json.gz",
+      "sha256": "f2499a289c01c60dcaf39e6bc8b294e410c318e384f7f09082b14e9c3db9261b"
+    },
+    "u3-C-N864-langevin-g+0-r14": {
+      "path": "cases/u3-C-N864-langevin-g+0-r14.json.gz",
+      "sha256": "2645327ae8c04f7f0c42d23a10923b80b817e1139698a05d1eccaa7f3f933802"
+    },
+    "u3-C-N864-langevin-g+0-r15": {
+      "path": "cases/u3-C-N864-langevin-g+0-r15.json.gz",
+      "sha256": "6c9f7e90334af9625fc5a59d5b00c15ed3c5117948d45e54b33c77b3baf27f5e"
+    },
+    "u3-C-N2048-langevin-g+0-r0": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r0.json.gz",
+      "sha256": "c8340c41b1e6233ec190e6eb17066d1020b3b2702a7f4e9d7875bb73e4d452bf"
+    },
+    "u3-C-N2048-langevin-g+0-r1": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r1.json.gz",
+      "sha256": "6f9606a31e6ed878d08b2d0198dc10133ed00c32e682af3006a4996ef2c22ea6"
+    },
+    "u3-C-N2048-langevin-g+0-r2": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r2.json.gz",
+      "sha256": "ba89e8e65e19e1ea4b5ff4b84a1e820fabaac0a3313b40eea8f090fc3422c94d"
+    },
+    "u3-C-N2048-langevin-g+0-r3": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r3.json.gz",
+      "sha256": "d5dbc12fb4d8b8ed965ae600fee498349c013345c5d3cb93df23aeb8391be004"
+    },
+    "u3-C-N2048-langevin-g+0-r4": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r4.json.gz",
+      "sha256": "cbff81c7c47d79eb8d5535c656f7047b71c14b74929d476f601155400d332ffd"
+    },
+    "u3-C-N2048-langevin-g+0-r5": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r5.json.gz",
+      "sha256": "caaad99a407dc06251679a58a405c149bd48ec4983649239b5741933045c23a5"
+    },
+    "u3-C-N2048-langevin-g+0-r6": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r6.json.gz",
+      "sha256": "9e6e9036059e5d5862e57c6e03adcf12658bc01ef292f320990ff76b3459caa7"
+    },
+    "u3-C-N2048-langevin-g+0-r7": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r7.json.gz",
+      "sha256": "bf6d19c35e812b80ae2fe0e52c2b31fd397b96a0bbbb50ce6ec80d627f3c41bd"
+    },
+    "u3-C-N2048-langevin-g+0-r8": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r8.json.gz",
+      "sha256": "d79b264277743d3380d75bdcf278006cd17977c952598c0597916fe3f3f84e69"
+    },
+    "u3-C-N2048-langevin-g+0-r9": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r9.json.gz",
+      "sha256": "0c0c83422d4bfbb8b413826d8a25981a84d3e10c9509a341037fdee8c9d30f24"
+    },
+    "u3-C-N2048-langevin-g+0-r10": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r10.json.gz",
+      "sha256": "2fdb4bd53cfc723e67288bc05ae93937f224ff4428b0e78bce109761dc628725"
+    },
+    "u3-C-N2048-langevin-g+0-r11": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r11.json.gz",
+      "sha256": "5400da94a9333084b08e1ba19d2644f9e17cf7069bd36dbf3ab05c3df06ed3b0"
+    },
+    "u3-C-N2048-langevin-g+0-r12": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r12.json.gz",
+      "sha256": "f1de7ce67d03e1b74c7977fa4b804fe923b8ead63d1488689cf6f696acc8d178"
+    },
+    "u3-C-N2048-langevin-g+0-r13": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r13.json.gz",
+      "sha256": "bdec8bc800e5640dbda3cc0dbf13a0f0efe3db987f9e06ff71a1720d87f38dca"
+    },
+    "u3-C-N2048-langevin-g+0-r14": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r14.json.gz",
+      "sha256": "db69da7d5307dbf35c12f448e7276bf3ff07ad2182e96df9709d714e7f994c04"
+    },
+    "u3-D-N864-langevin-g+0-r0": {
+      "path": "cases/u3-D-N864-langevin-g+0-r0.json.gz",
+      "sha256": "185ed0a3d39b3cefa0fbd178893aba07505183ff77966b99ea546534ce8463e2"
+    },
+    "u3-D-N864-langevin-g+0-r1": {
+      "path": "cases/u3-D-N864-langevin-g+0-r1.json.gz",
+      "sha256": "2fc1d37357067495f3fdd23d1c04d18d4fa71ac252dc567eb99a4f24a76afb2c"
+    },
+    "u3-C-N2048-langevin-g+0-r15": {
+      "path": "cases/u3-C-N2048-langevin-g+0-r15.json.gz",
+      "sha256": "1cde3bc7120751d2eac898ff3110cac18fabee528e16b34ee9beb3c64edb25a3"
+    },
+    "u3-D-N864-langevin-g+0-r2": {
+      "path": "cases/u3-D-N864-langevin-g+0-r2.json.gz",
+      "sha256": "590944fe9563c1be7d1967f1a6cbd1a259ae074998b5d4b7b4de024da5de062f"
+    },
+    "u3-D-N864-langevin-g+0-r3": {
+      "path": "cases/u3-D-N864-langevin-g+0-r3.json.gz",
+      "sha256": "89349788bffedd89abc55d9fff2faebfec8bea44e3affc1e469da99eeb988c20"
+    },
+    "u3-D-N864-langevin-g+0-r4": {
+      "path": "cases/u3-D-N864-langevin-g+0-r4.json.gz",
+      "sha256": "e2affe85838f997cc5949b581d7413b0607092850eff94c4036339a8a1cc3247"
+    },
+    "u3-D-N864-langevin-g+0-r5": {
+      "path": "cases/u3-D-N864-langevin-g+0-r5.json.gz",
+      "sha256": "ceead03ae0831a0b78201131062d3af7a4989fd455c69593bba4c6bd958af5ed"
+    },
+    "u3-D-N864-langevin-g+0-r6": {
+      "path": "cases/u3-D-N864-langevin-g+0-r6.json.gz",
+      "sha256": "fdd587a530411c5ba2812aa15361f4555686ab2c6da1721f0103687a8388d3d5"
+    },
+    "u3-D-N864-langevin-g+0-r7": {
+      "path": "cases/u3-D-N864-langevin-g+0-r7.json.gz",
+      "sha256": "63c41c244237a8265c0d92c9bf3231e665db532ee60a51c53758de73c8956454"
+    },
+    "u3-D-N864-langevin-g+0-r9": {
+      "path": "cases/u3-D-N864-langevin-g+0-r9.json.gz",
+      "sha256": "5419a2a03faab968fdd6c6328afd9da73b2f0df8c0cd0c9547a41442ef6e26e0"
+    },
+    "u3-D-N864-langevin-g+0-r8": {
+      "path": "cases/u3-D-N864-langevin-g+0-r8.json.gz",
+      "sha256": "49d517db37515d55b5e8947d10972459f689bb4a6949553076bf7fae0e7b821b"
+    },
+    "u3-D-N864-langevin-g+0-r10": {
+      "path": "cases/u3-D-N864-langevin-g+0-r10.json.gz",
+      "sha256": "4c1106752ef09ab3452561f7b93d0aabfa1f3b978245ce3489f7b62beade4213"
+    },
+    "u3-D-N864-langevin-g+0-r11": {
+      "path": "cases/u3-D-N864-langevin-g+0-r11.json.gz",
+      "sha256": "0e961572a64fc9a13cbd25744d4b8132d0fc896be79d3feab65ae46a2b5352ce"
+    },
+    "u3-D-N864-langevin-g+0-r13": {
+      "path": "cases/u3-D-N864-langevin-g+0-r13.json.gz",
+      "sha256": "02aeaf55d1757a58b37a10b9cbcdd47ffeb0afe058b7360256939bbf738479c9"
+    },
+    "u3-D-N864-langevin-g+0-r12": {
+      "path": "cases/u3-D-N864-langevin-g+0-r12.json.gz",
+      "sha256": "b2c6dc0da3e6b3f97ea9a0748ac1459683503c9cfb89ae7b282b3784946acbaa"
+    },
+    "u3-D-N864-langevin-g+0-r14": {
+      "path": "cases/u3-D-N864-langevin-g+0-r14.json.gz",
+      "sha256": "5d65ae399e8e07d88c64f8f4773a06cc62753ff2868976cd7c727fabf99c23c5"
+    },
+    "u3-D-N864-langevin-g+0-r15": {
+      "path": "cases/u3-D-N864-langevin-g+0-r15.json.gz",
+      "sha256": "2dab2b238841ba203ae16be49d8c4ac3ab567b30f54f8ff81ed70afdbebb13da"
+    },
+    "u3-D-N2048-langevin-g+0-r1": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r1.json.gz",
+      "sha256": "b748bf93bb340597d61fda77573bcd676b93de50d3810dcc48bc236245e8919d"
+    },
+    "u3-D-N2048-langevin-g+0-r0": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r0.json.gz",
+      "sha256": "a363b33e18001c4c110e5e88df9e921144de166a26470af69a5c6da417c2b088"
+    },
+    "u3-D-N2048-langevin-g+0-r2": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r2.json.gz",
+      "sha256": "2062baeea5c4a31fb2f8d1621075337111073dc5285bf6ef812651820076ffc9"
+    },
+    "u3-D-N2048-langevin-g+0-r4": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r4.json.gz",
+      "sha256": "112aa3449dfa093d8930b78a15016cba41cc6d69ae9db8081f54fc4d970f054b"
+    },
+    "u3-D-N2048-langevin-g+0-r3": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r3.json.gz",
+      "sha256": "85d90f662831c96ffaadb174c9ead49e24dda0a650f0a4f0f744dd5bf98a8acd"
+    },
+    "u3-D-N2048-langevin-g+0-r5": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r5.json.gz",
+      "sha256": "5a00f921f05a336273ac7825d10ba5b2ce4b2f44d88c0a210a1cd3e2f209b8a1"
+    },
+    "u3-D-N2048-langevin-g+0-r6": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r6.json.gz",
+      "sha256": "2151dabe4524e7210716f7c93dfcdb74632c70a9dc0f57fec4fdf1f2181cce91"
+    },
+    "u3-D-N2048-langevin-g+0-r9": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r9.json.gz",
+      "sha256": "9a5e47afbc6cb2ec36590bd5f6b45c57e53e1baa657b7bf093654d97122d1d79"
+    },
+    "u3-D-N2048-langevin-g+0-r7": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r7.json.gz",
+      "sha256": "6dc66ae58dea881b739bc25d7eef522b953367d4b039ff0747321f42bdc004ea"
+    },
+    "u3-D-N2048-langevin-g+0-r8": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r8.json.gz",
+      "sha256": "3c5eaeb5c63a69f0f7f9e31bb5b62c9cf2eeaa3a115c9e4750c00b6f48a0e8dc"
+    },
+    "u3-D-N2048-langevin-g+0-r10": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r10.json.gz",
+      "sha256": "5374d47409774b681b8ce9ddb9ec827810eae7d7676d55650a2de136bf172cde"
+    },
+    "u3-D-N2048-langevin-g+0-r11": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r11.json.gz",
+      "sha256": "e8c39bdfb26b9b8f45adeaa46affb6f99e57f798a026afe556bfddfec4f8660d"
+    },
+    "u3-D-N2048-langevin-g+0-r13": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r13.json.gz",
+      "sha256": "70e8c14e735ed1caa87cc796f5eae6f13a3496b2967a93246c1a46a35c486468"
+    },
+    "u3-D-N2048-langevin-g+0-r12": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r12.json.gz",
+      "sha256": "3b1dae1b8cc999e8d74bd303a52ca348cb2457d0d52f607b0de1c0a8ba645d04"
+    },
+    "u3-D-N2048-langevin-g+0-r14": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r14.json.gz",
+      "sha256": "03411e99550198f8be7446fd77796509567ec8016083d7a26e89980109449f88"
+    },
+    "mishin-A-N864-langevin-g+0-r0": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r0.json.gz",
+      "sha256": "5be458b185c007e572bc649324496ffdb78296eb23dc8c265c87c2aefedd7968"
+    },
+    "u3-D-N2048-langevin-g+0-r15": {
+      "path": "cases/u3-D-N2048-langevin-g+0-r15.json.gz",
+      "sha256": "e3ccefbb819b586e186aae13c3e8a27fc4e8939ee223f5224268d80dc27c6ca5"
+    },
+    "mishin-A-N864-langevin-g+0-r1": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r1.json.gz",
+      "sha256": "30a7bd45c96a14b669ccd641c5d76bcc64efd1ecd026e7f8e03df2b1df2bb414"
+    },
+    "mishin-A-N864-langevin-g+0-r2": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r2.json.gz",
+      "sha256": "748f3e9004fb6d58d41106c0159e7c42df9f5cd9893c0299ea6bc7f68acc46b4"
+    },
+    "mishin-A-N864-langevin-g+0-r3": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r3.json.gz",
+      "sha256": "7f69af6d6934f394e3174402d220e5ce66487548219aa0cbffcfb04fa7c5a28d"
+    },
+    "mishin-A-N864-langevin-g+0-r4": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r4.json.gz",
+      "sha256": "99ba0a6b7726469a56f4edec2872e9665eb30a41eaf44c69601c9defe7ff0049"
+    },
+    "mishin-A-N864-langevin-g+0-r5": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r5.json.gz",
+      "sha256": "f42bf58822cd7116c3362115ef5fd8973106d764851701f0c29d793a1fa4947e"
+    },
+    "mishin-A-N864-langevin-g+0-r7": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r7.json.gz",
+      "sha256": "f2e50ceb048b41d606abe2eefe01f509d72d9f91c1e4f84f0ebca534b7279476"
+    },
+    "mishin-A-N864-langevin-g+0-r8": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r8.json.gz",
+      "sha256": "97aa53bfb4aca59c0bcc330f8957f57585938a454308d8f684b480dcd3ebff1e"
+    },
+    "mishin-A-N864-langevin-g+0-r6": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r6.json.gz",
+      "sha256": "622c60e0e522346d0094ce8ca4618190637fa6a38ad0e0911e82bdff3ade50ed"
+    },
+    "mishin-A-N864-langevin-g+0-r11": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r11.json.gz",
+      "sha256": "ec3778a5f2e568b704aafe79a69c5dfe5e91424861e83bb8f434552306f8b54c"
+    },
+    "mishin-A-N864-langevin-g+0-r9": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r9.json.gz",
+      "sha256": "c33a36812212c274fd67f27374dcd1d3c468191d57417b7636d790f6a3ca9082"
+    },
+    "mishin-A-N864-langevin-g+0-r10": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r10.json.gz",
+      "sha256": "43c4b9725e274dc22803f0870402c37071449b02e650f7b0300baa7bdeaf6bdd"
+    },
+    "mishin-A-N864-langevin-g+0-r13": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r13.json.gz",
+      "sha256": "a706f7079f9ad3762daa3de2729370bdb40c9c6d3ecf5d22ee87ca7aa7caa0cf"
+    },
+    "mishin-A-N864-langevin-g+0-r12": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r12.json.gz",
+      "sha256": "b24fa86ed2e3054db1f2226a15e99d5e77c666ccaa73ae4886474f9e3ebb68e8"
+    },
+    "mishin-A-N864-langevin-g+0-r15": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r15.json.gz",
+      "sha256": "9a989a12d94868bca7bb97acc54cd33ffbc33ad35f4f56ecff79feafc3122d76"
+    },
+    "mishin-A-N864-langevin-g+0-r14": {
+      "path": "cases/mishin-A-N864-langevin-g+0-r14.json.gz",
+      "sha256": "63386485483fd3355a239441021f11468eff350d7050284801e260c9c71bcb80"
+    },
+    "mishin-A-N2048-langevin-g+0-r0": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r0.json.gz",
+      "sha256": "9b2af337262f95f26eb48927e9788dd56d2f20683f0ea51c057ebf66e0c88e83"
+    },
+    "mishin-A-N2048-langevin-g+0-r1": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r1.json.gz",
+      "sha256": "886bb06797615e3929af7286d4a2031692b115326fa954ab00dc46b18309b4b4"
+    },
+    "mishin-A-N2048-langevin-g+0-r2": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r2.json.gz",
+      "sha256": "82d838646b39c0e30ae0e1e1eebdcbcb83dde0aa61df35c37505e3ddbba73114"
+    },
+    "mishin-A-N2048-langevin-g+0-r3": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r3.json.gz",
+      "sha256": "d322f5d1e243df8a51a6dbaae8c45e5b36595e06d9f8d919a96a1739c1c4d70c"
+    },
+    "mishin-A-N2048-langevin-g+0-r4": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r4.json.gz",
+      "sha256": "5055ec37b022e116de6387d7623c9176ed167233dc77d19aa0508d92b6d18d58"
+    },
+    "mishin-A-N2048-langevin-g+0-r5": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r5.json.gz",
+      "sha256": "ce6b079fda402166e3d88483311d074df4e0b9b9278f3e8eb2ae52326fbbaf4f"
+    },
+    "mishin-A-N2048-langevin-g+0-r7": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r7.json.gz",
+      "sha256": "d79622d5fb2ad053479f58805b218206a1def1c3b9799f3289cebd2425b2d091"
+    },
+    "mishin-A-N2048-langevin-g+0-r6": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r6.json.gz",
+      "sha256": "eb36a5340f6b3df8fd76188b86601b6d4e6d0426f4e0771c4e9d425e2c9d03e8"
+    },
+    "mishin-A-N2048-langevin-g+0-r8": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r8.json.gz",
+      "sha256": "c267f5786347a260aacf4858dd571bebf9010432f74023e4f976eb3a7f3e926f"
+    },
+    "mishin-A-N2048-langevin-g+0-r11": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r11.json.gz",
+      "sha256": "164e67e87337b23f580b56c1bf4b6f58ee0c22472689fb8b08d7c93de59bcf28"
+    },
+    "mishin-A-N2048-langevin-g+0-r9": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r9.json.gz",
+      "sha256": "c28f8a77c77dc0eff688a5eb1d7de6e735b8cf3b59f732d9f23d484b34aa851f"
+    },
+    "mishin-A-N2048-langevin-g+0-r10": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r10.json.gz",
+      "sha256": "5fd7a93348dd09058845917c6b180d1c0c4397f81419478615a6fb446b9a128f"
+    },
+    "mishin-A-N2048-langevin-g+0-r12": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r12.json.gz",
+      "sha256": "ba5b9e3d23a4fcfd02d1f6c4329105f91fd2b96d40a832f7dddfc02bf4add574"
+    },
+    "mishin-A-N2048-langevin-g+0-r13": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r13.json.gz",
+      "sha256": "5d8645f0eb57ff01ecbdfa76a1893289afe087d864eb1a47b793ad3217f757f7"
+    },
+    "mishin-A-N2048-langevin-g+0-r15": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r15.json.gz",
+      "sha256": "46401b5061013b1b169ace889f8fe4443fe029de640d7996c5bf4271d4902200"
+    },
+    "mishin-A-N2048-langevin-g+0-r14": {
+      "path": "cases/mishin-A-N2048-langevin-g+0-r14.json.gz",
+      "sha256": "2d1d09aa9dc32e12a69680a0424f47f2fda7794602c6deb5e0d10a95fad450a5"
+    },
+    "mishin-B-N864-langevin-g+0-r0": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r0.json.gz",
+      "sha256": "a8206a7ff28aa7ec9189bcf1cc920ad9e9e199e6225a6063aa17fdff6f3d5222"
+    },
+    "mishin-B-N864-langevin-g+0-r3": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r3.json.gz",
+      "sha256": "42d271bac4cc8ac5d6a6ea619b782d92dc42845c987fe19d3a7dce6c3ba041b1"
+    },
+    "mishin-B-N864-langevin-g+0-r4": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r4.json.gz",
+      "sha256": "3325b8eaadfeb71060e92d58dedc8297383139460182029ce4fc1177d6d171f7"
+    },
+    "mishin-B-N864-langevin-g+0-r1": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r1.json.gz",
+      "sha256": "b86be58d6d792feec664d3ac09a5c93d42376dd3dcc610c10ea02408f1a5d433"
+    },
+    "mishin-B-N864-langevin-g+0-r2": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r2.json.gz",
+      "sha256": "71fbe6bec9f03f85df11c2ffc8bac9384fc944f58b4a7c73b4f8f4ddbdd98fff"
+    },
+    "mishin-B-N864-langevin-g+0-r5": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r5.json.gz",
+      "sha256": "02cc88710ce0fce409d1055744a8473310d6d773806de6186008c61cf04fb137"
+    },
+    "mishin-B-N864-langevin-g+0-r6": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r6.json.gz",
+      "sha256": "54b6a1bde1cdfd7b842cb2eb5870297fa24e589f890b19edea7f3a71be068df8"
+    },
+    "mishin-B-N864-langevin-g+0-r8": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r8.json.gz",
+      "sha256": "d9dee3d35f67e670a163122b68be2301c983dd2399d78c153fb0b20f7dbe691a"
+    },
+    "mishin-B-N864-langevin-g+0-r7": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r7.json.gz",
+      "sha256": "0fb778f42b9de71390427f70a633d4a3466fb14b2ea796ab5a67616bf9990b46"
+    },
+    "mishin-B-N864-langevin-g+0-r9": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r9.json.gz",
+      "sha256": "f26f039c7c45e3e7443d35aed95c3f5411feaf5426bde04228d10a074cce2414"
+    },
+    "mishin-B-N864-langevin-g+0-r11": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r11.json.gz",
+      "sha256": "1be9bffbdad693873bf3ca7431ecbd2f05006dc1e00df768df00981e49cdb5a6"
+    },
+    "mishin-B-N864-langevin-g+0-r12": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r12.json.gz",
+      "sha256": "f55ec8726d5f00c729e8940322b04a477dee486c159090cf2b71de4b24ddb586"
+    },
+    "mishin-B-N864-langevin-g+0-r10": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r10.json.gz",
+      "sha256": "60c13030f8baf378742a6dcccbae83bf76c685aa7f1f4d449907854cc5584320"
+    },
+    "mishin-B-N864-langevin-g+0-r14": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r14.json.gz",
+      "sha256": "287c7c34e997037a2a7127ca36b3feb0f4b98b7546c87cb3c2ea4a2897e2f1a8"
+    },
+    "mishin-B-N864-langevin-g+0-r13": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r13.json.gz",
+      "sha256": "98f53b5868cff3ac16ab6fc5e87e86cb8f378d43891b377f6577215bacc4a6d2"
+    },
+    "mishin-B-N864-langevin-g+0-r15": {
+      "path": "cases/mishin-B-N864-langevin-g+0-r15.json.gz",
+      "sha256": "63056820490e42b65d5caec1d2dbddb0f329bae2987a8dbe7d6bfaa527edce36"
+    },
+    "mishin-B-N2048-langevin-g+0-r0": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r0.json.gz",
+      "sha256": "89c20c98e15bc6e3f12bf07f8127cb727ee24ccafc2f624848dbe9aea4f4e5d0"
+    },
+    "mishin-B-N2048-langevin-g+0-r1": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r1.json.gz",
+      "sha256": "2d18003a27d5b010da0ff0da2e9b211436d6d92e32860da817c8b8f094e538d7"
+    },
+    "mishin-B-N2048-langevin-g+0-r3": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r3.json.gz",
+      "sha256": "0af16ca7fd1c7b35cd3d8ab37302bd0baeb8b5a298a801b4ae4293a0d1e6b2ab"
+    },
+    "mishin-B-N2048-langevin-g+0-r2": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r2.json.gz",
+      "sha256": "cb46faf46d82e7a61219310ea08af9528c102a573d1ea997bf8f6463305ee305"
+    },
+    "mishin-B-N2048-langevin-g+0-r4": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r4.json.gz",
+      "sha256": "da8bc3a8bcd27c680e80bace9240c327acde2c82ebeeee3db6752d7942381796"
+    },
+    "mishin-B-N2048-langevin-g+0-r5": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r5.json.gz",
+      "sha256": "c0f5ae90f9494cf900ed894fd295f7d21d718d10efa18a0839d3460f0d009637"
+    },
+    "mishin-B-N2048-langevin-g+0-r6": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r6.json.gz",
+      "sha256": "1fb1ae433947ad23981f3f7418fb20d67f9312790951e36fbfd11e7209ab8189"
+    },
+    "mishin-B-N2048-langevin-g+0-r7": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r7.json.gz",
+      "sha256": "cb5fd0aebe4024572e30d3afa072b2ff6a525dd10cbe427ad91b8b03996f4f75"
+    },
+    "mishin-B-N2048-langevin-g+0-r8": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r8.json.gz",
+      "sha256": "23165b7c86e96a21015f74ca37e827ad31a3c9aa783a56500776eae596971db4"
+    },
+    "mishin-B-N2048-langevin-g+0-r9": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r9.json.gz",
+      "sha256": "8c2cd42e05d163383562d4e8a943e2433491484cfdc419ac54e6922e8d7ac4d7"
+    },
+    "mishin-B-N2048-langevin-g+0-r10": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r10.json.gz",
+      "sha256": "732acc256bb2b5efe35e6b654bce93d0d0e4e6593f84b9dbaa0231b115caca3f"
+    },
+    "mishin-B-N2048-langevin-g+0-r11": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r11.json.gz",
+      "sha256": "ab92151998ed49fb9b4d5392e81499fc7065e7be10e2cd1cf96e7b52cae9c427"
+    },
+    "mishin-B-N2048-langevin-g+0-r12": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r12.json.gz",
+      "sha256": "ad21dfb2f35ae64c0f2e04f5e7c3b3492de6a3326d1aeacf26136c6707ac9218"
+    },
+    "mishin-B-N2048-langevin-g+0-r13": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r13.json.gz",
+      "sha256": "d916071648da78c65f0fbb24ea68e994183487c3d09e20398caa59ea5fe819d0"
+    },
+    "mishin-B-N2048-langevin-g+0-r14": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r14.json.gz",
+      "sha256": "ed4f2ca146cdd0ac5e91bc8d5e158e9ca66950b71b1d95f2fe17de3fdc60f033"
+    },
+    "mishin-B-N2048-langevin-g+0-r15": {
+      "path": "cases/mishin-B-N2048-langevin-g+0-r15.json.gz",
+      "sha256": "3d229a7bbca9270a46d8f11cc8f5c7c125fd33bc36d119c115a6157b30b1f1cc"
+    },
+    "mishin-C-N864-langevin-g+0-r0": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r0.json.gz",
+      "sha256": "001b31e1666dd613f65e6f23571ede856bb4d8bae20495a14d876b025213f7b2"
+    },
+    "mishin-C-N864-langevin-g+0-r1": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r1.json.gz",
+      "sha256": "877e7f49776c1aa07b18c7ebeae437e07b318ec44ffe1689035b6a0cef1ceddc"
+    },
+    "mishin-C-N864-langevin-g+0-r2": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r2.json.gz",
+      "sha256": "13e7eb424bcd0f8e34c9f4d905d452e2886d1fbe036955feff917970e867e62d"
+    },
+    "mishin-C-N864-langevin-g+0-r3": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r3.json.gz",
+      "sha256": "80fc4c6d91c8cc870a1ee6c136a14dd5b9eabd94a24c0b401d17771aa9742595"
+    },
+    "mishin-C-N864-langevin-g+0-r4": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r4.json.gz",
+      "sha256": "dd9ccd20229f1c35070988d2e236bf8748403d7737b511519f6b237aaedc2cc1"
+    },
+    "mishin-C-N864-langevin-g+0-r6": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r6.json.gz",
+      "sha256": "e15fcdd4005dc135b49f3160326bb4f93a5ff818fc9230730cc29d9b663c0f32"
+    },
+    "mishin-C-N864-langevin-g+0-r5": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r5.json.gz",
+      "sha256": "5f0870e3131566cbd81952e1e634dd626ce1c5664f7881940c40e000b5d41177"
+    },
+    "mishin-C-N864-langevin-g+0-r7": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r7.json.gz",
+      "sha256": "4275442c846eb8662370dbf2bc08dc26b3ce23eff85da3926e77dd3e3bae5fe3"
+    },
+    "mishin-C-N864-langevin-g+0-r8": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r8.json.gz",
+      "sha256": "fd2199466c924615874ccf1678777344d2c6607f4af3209bbd7a38040d58a89a"
+    },
+    "mishin-C-N864-langevin-g+0-r9": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r9.json.gz",
+      "sha256": "7a90db7745f884de2668982fa057c930b322c1123fa695024e3fc9a83655a8f6"
+    },
+    "mishin-C-N864-langevin-g+0-r10": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r10.json.gz",
+      "sha256": "3a7e0aa2c11f14f684e3d030b95fd81cb4748749b205dfbf2e5385468ab98d43"
+    },
+    "mishin-C-N864-langevin-g+0-r12": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r12.json.gz",
+      "sha256": "0603e3695267c3eaa339576ac30ea454d5c1c6bf0d64751531164b3cdf150b87"
+    },
+    "mishin-C-N864-langevin-g+0-r11": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r11.json.gz",
+      "sha256": "f51d126d18759ec0873cf379178c18dbb2ee2d7dd23c43b58bc9b6bee1287a91"
+    },
+    "mishin-C-N864-langevin-g+0-r13": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r13.json.gz",
+      "sha256": "8c2622de2b691044cd61acfb4324e8cf03a63273ae1b19585a89ea42ac9e07bb"
+    },
+    "mishin-C-N864-langevin-g+0-r14": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r14.json.gz",
+      "sha256": "936780ccc93a044c4ae0e56dafb1324f16020fb11b17bc876560f2938716847b"
+    },
+    "mishin-C-N864-langevin-g+0-r15": {
+      "path": "cases/mishin-C-N864-langevin-g+0-r15.json.gz",
+      "sha256": "b3804f53ccc02fe2dd8997b899be6dd37be4f035b63db4f4afa1026e91454d25"
+    },
+    "mishin-C-N2048-langevin-g+0-r0": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r0.json.gz",
+      "sha256": "d49e4c85d20a42d86a5a302b8bdd8f66b5a5aa19de1efae45b4371ec09e12d30"
+    },
+    "mishin-C-N2048-langevin-g+0-r1": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r1.json.gz",
+      "sha256": "e369cfdb108c315929242146deaafba615c676d2c2f48ed6bb9fa3cd1b77d6aa"
+    },
+    "mishin-C-N2048-langevin-g+0-r2": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r2.json.gz",
+      "sha256": "7b4497629c093ba95131c5c0ef9bc2c80ac7801118913ae1d3d4ebd73a67e168"
+    },
+    "mishin-C-N2048-langevin-g+0-r3": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r3.json.gz",
+      "sha256": "43e8d50691eeec86f5964d676e20d80a6d4cea094e50e114fc1c5ab06970d9e4"
+    },
+    "mishin-C-N2048-langevin-g+0-r4": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r4.json.gz",
+      "sha256": "3bb431c2c17f1d57a53b7e7658a0e700cba6c259b67b058e7227cba82f14688d"
+    },
+    "mishin-C-N2048-langevin-g+0-r5": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r5.json.gz",
+      "sha256": "c2fd86f0afb784949e428f22fa06638cc9130a1c4fdfc883f743fc945831fa2d"
+    },
+    "mishin-C-N2048-langevin-g+0-r6": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r6.json.gz",
+      "sha256": "407294ba565f308c3a8f641f5cdafdc12a2aa3741462cc6580dcf82ac97ce1ae"
+    },
+    "mishin-C-N2048-langevin-g+0-r7": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r7.json.gz",
+      "sha256": "4680371c30643bb7bda59c272177d31a81ddff03ee562a1ae372aa50af89e285"
+    },
+    "mishin-C-N2048-langevin-g+0-r8": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r8.json.gz",
+      "sha256": "e9c09a48f44eca99ebe3b5d6620d40cc300b3d8af4de945f3fc448e3c9b462b6"
+    },
+    "mishin-C-N2048-langevin-g+0-r9": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r9.json.gz",
+      "sha256": "fe31c775541233f2af8e3fc17b41e8112ae6f96e2a078da32d862c8cd40a45f5"
+    },
+    "mishin-C-N2048-langevin-g+0-r10": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r10.json.gz",
+      "sha256": "b37c7fbda7780ff541173b445bed45c44af9ff45cd343ccf051c007e7e494657"
+    },
+    "mishin-C-N2048-langevin-g+0-r11": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r11.json.gz",
+      "sha256": "079d5859f34a06a744a5fbe3cdcbbe2871f633020f80d497fc2572c563fd5ed6"
+    },
+    "mishin-C-N2048-langevin-g+0-r12": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r12.json.gz",
+      "sha256": "06c785632b9e4c4d39cd36b23ce9d53d807f3d3cef27cf829644918bc5111bea"
+    },
+    "mishin-C-N2048-langevin-g+0-r13": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r13.json.gz",
+      "sha256": "8bc37a8a903ff3cf110c64ee21407256e9d51b111ab45de49de5f493f68ea68c"
+    },
+    "mishin-D-N864-langevin-g+0-r0": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r0.json.gz",
+      "sha256": "d2cfa591b45cf145e58165bf42aaf960b8c8f74022addb6d219998a52de78025"
+    },
+    "mishin-C-N2048-langevin-g+0-r14": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r14.json.gz",
+      "sha256": "1cd1cd1e19bffaa2bc39dc4fa95585071477668526e955c38d830522ff239a01"
+    },
+    "mishin-D-N864-langevin-g+0-r1": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r1.json.gz",
+      "sha256": "669f501ad6efbfe03098efc9d28c94d1186f4189a165590b5f1975dacea4dfd9"
+    },
+    "mishin-C-N2048-langevin-g+0-r15": {
+      "path": "cases/mishin-C-N2048-langevin-g+0-r15.json.gz",
+      "sha256": "a5f91c985bd0212844fc6cc62a93417e347db695ad2d1d49e9e6a506d8c7c3bf"
+    },
+    "mishin-D-N864-langevin-g+0-r2": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r2.json.gz",
+      "sha256": "ecd3a57b73e61ee893ee657b9fe49ce09aca2d3ca4c4f389c0876f358608c461"
+    },
+    "mishin-D-N864-langevin-g+0-r3": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r3.json.gz",
+      "sha256": "eec500e47af150386a012f2b382844482b222c584f804c7155ad2ee9b9c01128"
+    },
+    "mishin-D-N864-langevin-g+0-r4": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r4.json.gz",
+      "sha256": "24bb3477a5b8e18f4bce6b8a66e2dc94a67f256a794a64b2bd5a11dec194843d"
+    },
+    "mishin-D-N864-langevin-g+0-r5": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r5.json.gz",
+      "sha256": "432297afb40004aa07f01465287a3ca60c5aaaacd793bad418fd03faffc4337d"
+    },
+    "mishin-D-N864-langevin-g+0-r7": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r7.json.gz",
+      "sha256": "a961ba35120f4bd5fb7dc81c388a2b474fea8c1fa60bb0f67e102ebcc48c7aae"
+    },
+    "mishin-D-N864-langevin-g+0-r9": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r9.json.gz",
+      "sha256": "e51f5bc2d7c005f651dab4612cfc4090b574bdaa6d5dc7bdd60112bfba7c330b"
+    },
+    "mishin-D-N864-langevin-g+0-r6": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r6.json.gz",
+      "sha256": "8f960f493e131420b199046d2f0f48172f5e5994413bc849b438df09554f1aa1"
+    },
+    "mishin-D-N864-langevin-g+0-r8": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r8.json.gz",
+      "sha256": "f70bad523e7a500624c1014dd665f7663af97ba95138a01ecb046d88399304b9"
+    },
+    "mishin-D-N864-langevin-g+0-r11": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r11.json.gz",
+      "sha256": "af2a6e2be0266ef8e84f53f255efd81ef7ae8ace2fc78fac7515b6e46eeb4220"
+    },
+    "mishin-D-N864-langevin-g+0-r10": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r10.json.gz",
+      "sha256": "6aeccdae78d4ae4e3bb017fbf56975f62eb2c560d9c9341dcc4ee65da3dc7ab0"
+    },
+    "mishin-D-N864-langevin-g+0-r12": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r12.json.gz",
+      "sha256": "c16bccbbea90fbef16fd3a4eef86f7e262598014fcad20d8e1116be06286a780"
+    },
+    "mishin-D-N864-langevin-g+0-r13": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r13.json.gz",
+      "sha256": "a69c1c2846b3737bffbd34c7ab9feb25874874c92944e408af55e68927bf292f"
+    },
+    "mishin-D-N864-langevin-g+0-r14": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r14.json.gz",
+      "sha256": "0b5734e67be60b3a76b3c223be1e7dc7682170ab03cd57155dea689a1cbe868f"
+    },
+    "mishin-D-N864-langevin-g+0-r15": {
+      "path": "cases/mishin-D-N864-langevin-g+0-r15.json.gz",
+      "sha256": "0ab1ced8c15e29e2eaced3d6a73734e893c8374e99c074faad9319981d673abd"
+    },
+    "mishin-D-N2048-langevin-g+0-r0": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r0.json.gz",
+      "sha256": "883963479ead0a2088d0da439abe8685cec908a8f32570d04e3fdd298ca18d13"
+    },
+    "mishin-D-N2048-langevin-g+0-r1": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r1.json.gz",
+      "sha256": "5240d58712352bf401a0c4243fbbc4bdafda083bf6be2a5fcc2d3220729df796"
+    },
+    "mishin-D-N2048-langevin-g+0-r3": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r3.json.gz",
+      "sha256": "38fc56b5202ee380578e5a28a026c7d6878bc362209214fbf1e5f918b1b7680a"
+    },
+    "mishin-D-N2048-langevin-g+0-r2": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r2.json.gz",
+      "sha256": "05040a009b70ba0bcbcbc95a6ba1728890761eba764d4b772813f78f0a58cdab"
+    },
+    "mishin-D-N2048-langevin-g+0-r4": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r4.json.gz",
+      "sha256": "c0fa1c458978b3f5d7af69eb6aa844520fae407675fef7a53ef7f9518413d8c5"
+    },
+    "mishin-D-N2048-langevin-g+0-r5": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r5.json.gz",
+      "sha256": "127b14025d76ab13543d1c45f631e9289103d470cb3e73bd39c37df999b6be81"
+    },
+    "mishin-D-N2048-langevin-g+0-r7": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r7.json.gz",
+      "sha256": "90be9209d08317b38a669e3cf0d1331a8d28fafdcf031de5e2babf75bfc44bfb"
+    },
+    "mishin-D-N2048-langevin-g+0-r6": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r6.json.gz",
+      "sha256": "3e8b0fd357b43eb45a1ab963d70b950576be8ae5b96c274efa566eb96e02c11e"
+    },
+    "mishin-D-N2048-langevin-g+0-r9": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r9.json.gz",
+      "sha256": "ffa286f647b37a260f9553a0959a8b728e4240dd9fd42c5f5e699509157b7e45"
+    },
+    "mishin-D-N2048-langevin-g+0-r8": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r8.json.gz",
+      "sha256": "df2e9985a41b6fb84bad9045644a46c6895180d462d692136d289cc357a640b2"
+    },
+    "mishin-D-N2048-langevin-g+0-r10": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r10.json.gz",
+      "sha256": "59e45fbb6c397c0d9e33a06a57927dfb20fc2d03dde81cdea56d1e696b27eeee"
+    },
+    "mishin-D-N2048-langevin-g+0-r11": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r11.json.gz",
+      "sha256": "4150f762b2424dd3e38c395960f2a45345de891724eb6b509b3ec3e422f51ba3"
+    },
+    "mishin-D-N2048-langevin-g+0-r12": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r12.json.gz",
+      "sha256": "99861b6e5e2c83780517cf4074bcd36fed7cbccff6974370a5faa1218c9fb532"
+    },
+    "mishin-D-N2048-langevin-g+0-r13": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r13.json.gz",
+      "sha256": "809346cf78ab9fa644ac3559cf7735b70a4531dcb26f03bec64b75edce45508c"
+    },
+    "mishin-D-N2048-langevin-g+0-r15": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r15.json.gz",
+      "sha256": "c4c27aa1b9e379a07fa643d0e1cfaca05fae90f149dbeae71068eedf37cb9fbe"
+    },
+    "mishin-D-N2048-langevin-g+0-r14": {
+      "path": "cases/mishin-D-N2048-langevin-g+0-r14.json.gz",
+      "sha256": "727367814c52709b002e1c42cbde8bc24fb594c0c06de5b183e3afd9c39a15c2"
+    }
+  },
+  "primary_analysis_sha256": "7c2afe72f1a7433cb3d06eeb67a8c078469674bdc171e3469f5fb942d42b90b5",
+  "program_sha256": "356996aebbadae1bd2ff47176674b513b1e9ce0a8d0324a689ec83797b5aa52b",
+  "scope": "No change to models, source trajectories, primary margins, stopping rules or the gauge-invariant D/R definition. No inference of unique electronic mechanisms, harmonic thermal statistics, quantum zero-point motion or real-material calibration from this approximation."
+}

@@ -1,0 +1,119 @@
+{
+  "study": "Independent balanced-size copper precision confirmation",
+  "date": "2026-12-03",
+  "baseline_commit": "f815a2b8ce5d4fc0d070af71906bbb41cba89045",
+  "replicas": 16,
+  "models": {
+    "u3": {
+      "file": "Cu_u3.eam",
+      "format": "funcfl",
+      "sha256": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+      "citation": "Foiles, Baskes and Daw, Phys Rev B 33, 7983 (1986)",
+      "seed_base": 104729513
+    },
+    "mishin": {
+      "file": "Cu_mishin1.eam.alloy",
+      "format": "setfl",
+      "sha256": "213fbe42fa3df6dfc12138426db23659ff16e46feefe7f5fb7c34fb769911d41",
+      "citation": "Mishin et al., Phys Rev B 63, 224106 (2001); original LAMMPS tabulation",
+      "seed_base": 154858631
+    }
+  },
+  "states": {
+    "A": {
+      "temperature_K": 300,
+      "reference_temperature_K": 300
+    },
+    "B": {
+      "temperature_K": 600,
+      "reference_temperature_K": 300
+    },
+    "C": {
+      "temperature_K": 600,
+      "reference_temperature_K": 600
+    },
+    "D": {
+      "temperature_K": 300,
+      "reference_temperature_K": 600
+    }
+  },
+  "sides": [
+    6,
+    8
+  ],
+  "dt_ps": 0.001,
+  "strain": 0.005,
+  "scalar_ps": 0.05,
+  "configuration_ps": 5.0,
+  "units": {
+    "kb_eV_per_K": 8.617343e-05,
+    "amu_to_eV_ps2_per_A2": 0.00010364269,
+    "GPa_per_eV_per_A3": 160.2176634,
+    "lammps_bar_per_eV_per_A3": 1602176.5
+  },
+  "initial_lattice_A": 3.615,
+  "initial_displacement_A": 0.015,
+  "parent_seed_base": 324528431,
+  "bath_seed_base": 49979687,
+  "geometry_seed_base": 67867967,
+  "npt": {
+    "duration_ps": 400.0,
+    "mean_window_ps": [
+      160.0,
+      400.0
+    ],
+    "tdamp_ps": 0.1,
+    "pdamp_ps": 1.0,
+    "tchain": 3,
+    "pchain": 3,
+    "mtk": true,
+    "pressure_GPa": 0.0
+  },
+  "nvt": {
+    "duration_ps": 2400.0,
+    "primary_window_ps": [
+      800.0,
+      2400.0
+    ],
+    "half_windows_ps": [
+      [
+        800.0,
+        1600.0
+      ],
+      [
+        1600.0,
+        2400.0
+      ]
+    ],
+    "tdamp_ps": 0.1,
+    "extra_dof": 3,
+    "zero_random_force": true
+  },
+  "source": {
+    "kind": "LAMMPS serial reference dynamics; base eam and eam/alloy pair styles",
+    "sha256": "ced9101056e5df4f4a9c7d975c523c4379d2440ad30b5770686ebbc6f1e86b88",
+    "version": "13 Nov 2026; existing reference binary",
+    "selection": "Two timing repeats per size: Release matched base speed; OPT slower. Base styles retained. Timing pilot excluded from inference."
+  },
+  "case_timeout_seconds": 28800,
+  "gates": {
+    "steps": 80,
+    "deterministic_tolerance": 1e-08,
+    "field_tolerance": 1e-07,
+    "scope": "Eight deterministic NPT/Nose-Hoover-NVT native/source traces at 1 fs, both models and temperatures; exact native checkpoint continuation. Every production initial state also compared."
+  },
+  "counts": {
+    "independent_npt_parents": 64,
+    "npt_cases": 64,
+    "nvt_cases": 576,
+    "unstrained_nvt_cases": 320,
+    "all_cases": 640,
+    "source_duration_ns": 1408.0,
+    "primary_configurations_per_unstrained": 320,
+    "primary_virials_per_unstrained": 32000
+  },
+  "preparation": "New independently seeded FCC displacements and Maxwell velocities for every parent and (model,state,size,replica) branch; remove COM once without rescaling. Both sizes prepared afresh. Shear signs share initial states and bath seeds within a state/size/parent. NH controls share the unstrained initial physical state, with fresh auxiliary phase.",
+  "pairing": "AB share each 300-K NPT lattice parent; CD share each independent 600-K parent. Every size uses the same parent mean lattice length per FCC unit cell. Reuse numeric replica index across cold/warm groups does not make them paired.",
+  "scope": "Source-led ensemble confirmation plus independent MatterWeave configuration analysis. Two-size matched-density sensitivity, not a thermodynamic-limit extrapolation or independent N2048 NPT equation of state. No new long native trajectories; no material-wide unique microscopic attribution.",
+  "stopping": "All 64 fresh parents and 576 declared branches have fixed endpoints. No outcome-dependent extension, seed selection, preferred sampler, omitted failed comparison or changed original +/-0.2 GPa margin."
+}
