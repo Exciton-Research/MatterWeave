@@ -5,11 +5,12 @@ can represent an atom, a coarse-grained bead, a sphere or a rigid body.
 Compose explicit interactions, run simulations, analyze physical observations
 and continue saved array-backed runs.
 
-[![Recorded FCC copper at 600 K: animated preview](docs/media/mishin-T600.gif)](docs/media/mishin-T600.mp4)
+[![Recorded FCC copper at 600 K: latest precision-study preview](docs/media/precision/main-C.gif)](docs/media/precision/main-C.mp4)
 
-Recorded FCC copper: Mishin EAM1, 864 atoms, 600 K, NPT parent 0.
-The preview shows all 81 saved frames from 0 to 160 ps, played at 20 frames/s.
-[Full MP4](docs/media/mishin-T600.mp4) |
+Recorded FCC copper: Mishin EAM1, 864 atoms, 600 K, source NVT replica 0.
+The latest precision-study preview shows the first 81 primary frames from
+800 to 1200 ps at 20 frames/s. The full video retains all 320 primary frames.
+[Full MP4](docs/media/precision/main-C.mp4) |
 [Simulation videos and scientific figures](docs/gallery.md).
 
 The project supports a defined set of physics and workflows. LAMMPS provides
@@ -52,21 +53,26 @@ sampling questions; the warm native window and larger-cell comparisons remain
 inconclusive at the declared margin. A completed exploratory split of the original
 curvature shows that the explicit nonlinear-density term opposes heating-induced
 softening. The remaining regular term retains embedding and pair contributions;
-the complete microscopic interaction remains unresolved.
+the complete microscopic interaction was unresolved in that earlier cohort.
 
 <!-- copper-precision-results:start -->
-A separately [registered precision confirmation](docs/copper-precision.md)
-addresses those three uncertainties with 64 new independent reference-cell
-parents, balanced fresh preparation at 864 and 2048 atoms, and all four
-temperature--volume states. Its 576 source branches each run for 2400 ps at
-1 fs. The complete campaign is still running; registration and completed
-preparation do not establish a favorable comparison outcome.
+The [independent precision studies](docs/copper-precision-results.md) have completed 64 fresh NPT preparations, 576 source four-corner branches and 32 native/source warm branches. The complete results retain the original margin and every inconclusive comparison. The companion reuses sixteen main warm parents. Full parent analyses and an explicit raw subset are published; the remaining full raw arrays are retained locally by hash.
 
-The separate [native warm-state companion](docs/copper-native-precision.md)
-has completed all 32 trajectories and independent verification. Its new
-native late-minus-early interval is [-0.100889, +0.111395] GPa, inside the
-original +/-0.2 GPa margin. This addresses the new warm-window criterion;
-the main size and complete microscopic interaction results remain pending.
+![Full microscopic four-corner interactions](paper/copper-precision-interaction.png)
+
+![Recorded 300 K primary crystal motion](docs/media/precision/main-A.gif)
+
+![Recorded 600 K primary crystal motion](docs/media/precision/main-C.gif)
+
+These GIFs show the first 81 recorded primary frames, without interpolation.
+Full videos: [300 K](docs/media/precision/main-A.mp4),
+[600 K](docs/media/precision/main-C.mp4),
+[native warm](docs/media/precision/warm-native.mp4) and
+[source warm](docs/media/precision/warm-lammps.mp4).
+The [results and interpretation](docs/copper-precision-results.md) distinguish
+recorded motion from ensemble uncertainty and sampling convergence.
+
+![Registered window, size and sampler comparisons](paper/copper-precision-diagnostics.png)
 <!-- copper-precision-results:end -->
 
 ![Copper shear responses and volume assignments under two stress conventions](paper/copper-ensemble-paths.png)
@@ -159,6 +165,11 @@ The optional [local workbench](docs/workbench.md) provides an orbitable
 particle view, recorded playback, measurements, run controls and scientific
 comparison tables. It opens in your browser; the existing Tk analysis and
 movie tools remain available with `matterweave-gui --desktop`.
+
+![Browser workbench with recorded copper playback and measurements](docs/workbench.png)
+
+This interface screenshot shows an earlier 2048-atom, 800-ps diagnostic run
+at 640 ps. The latest precision-study results and movies are linked above.
 
 Correctness checks include independent analytic results, energy/force and
 cell derivatives, matched reference trajectories and checkpoint continuation.

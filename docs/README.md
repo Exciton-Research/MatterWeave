@@ -121,3 +121,5 @@ The run-file guide covers built-in interactions, minimization, Langevin
 thermostats, NPT temperature and pressure ramps, trajectory output, and restart. Python functions for custom
 forces and custom integrators are supplied directly through the Python API.
 [Run files](run-files.md) and [first simulation](first-simulation.md)
+
+- [Completed copper precision results](copper-precision-results.md)

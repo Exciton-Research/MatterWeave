@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "movies": [
+    {
+      "name": "main-A",
+      "video_frames": 320,
+      "preview_frames": 81,
+      "preview_pixels_exact": true,
+      "maximum_lossy_video_mean_absolute_RGB_error": 3.0215601325757575,
+      "physical_time_ps": [
+        800.0,
+        2395.0
+      ]
+    },
+    {
+      "name": "main-C",
+      "video_frames": 320,
+      "preview_frames": 81,
+      "preview_pixels_exact": true,
+      "maximum_lossy_video_mean_absolute_RGB_error": 3.018238636363636,
+      "physical_time_ps": [
+        800.0,
+        2395.0
+      ]
+    },
+    {
+      "name": "warm-lammps",
+      "video_frames": 192,
+      "preview_frames": 81,
+      "preview_pixels_exact": true,
+      "maximum_lossy_video_mean_absolute_RGB_error": 3.0084789299242423,
+      "physical_time_ps": [
+        640.0,
+        1595.0
+      ]
+    },
+    {
+      "name": "warm-native",
+      "video_frames": 192,
+      "preview_frames": 81,
+      "preview_pixels_exact": true,
+      "maximum_lossy_video_mean_absolute_RGB_error": 3.009770359848485,
+      "physical_time_ps": [
+        640.0,
+        1595.0
+      ]
+    }
+  ],
+  "manifest_sha256": "39f395c7c3ad4945c7f870f73eee7a709d70487e07714e2eda1fad0fa8bafd17",
+  "scope": "Actual registered primary-window coordinates. Videos retain every primary frame; GIF previews use the first 81 primary frames. No interpolation. Display radii are arbitrary. Individual crystal motion does not establish equilibration or ensemble uncertainty."
+}

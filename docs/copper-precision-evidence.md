@@ -5,6 +5,33 @@ analysis, and the independent raw-record/statistical verification. An
 incomplete campaign cannot produce a passing publication receipt. Existing
 evidence and earlier studies remain in place.
 
+## Checked-in evidence and compressed implementation gates
+
+The completed main and native bundles are under
+`benchmarks/results/copper-precision/` and
+`benchmarks/results/copper-native-precision/`. All parent analyses and the
+declared raw subset are distributed. The main implementation-gate text dumps
+are stored losslessly in a separate archive to keep large trajectory text
+out of Git diffs. After cloning, restore them before verifying the main bundle
+or rebuilding its evidence-bound papers, from the repository root:
+
+```bash
+sha256sum -c benchmarks/archives/SHA256SUMS
+tar -xzf benchmarks/archives/copper-precision-implementation-gates.tar.gz \
+  -C benchmarks/results
+python -m benchmarks.publish_copper_precision verify \
+  --out benchmarks/results/copper-precision
+```
+
+The [archive manifest](../benchmarks/archives/copper-precision-implementation-gates.json)
+records every member's original SHA-256 hash. Extracted bytes match the
+original publication receipt; neither scientific observations nor registered
+programs are rewritten. This archive contains implementation controls, not
+the remaining full production raw cohort. The separate secondary bundle
+contains the complete pressure-convention and density-displacement analyses.
+
+## Publishing a newly completed cohort
+
 ```bash
 python -m benchmarks.publish_copper_precision publish --kind main \
   --data build/copper-precision --analysis build/copper-precision-analysis \

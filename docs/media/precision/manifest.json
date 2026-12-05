@@ -1,0 +1,151 @@
+{
+  "sources": [
+    {
+      "name": "main-A",
+      "source": "selected-raw/mishin-A-N864-langevin-g+0-r0/configurations.npz",
+      "archive": "main",
+      "coordinates_sha256": "af46f776ed116d0ce18dfa46cc65902afdb8aef5bb511f8f89c07a571a44999a",
+      "receipt_sha256": "0d7818220aca2b01da1a6e3dc0f73dd641ff668ff5468f1673508b03204936d7",
+      "case": {
+        "model": "mishin",
+        "state": "A",
+        "ensemble": "NVT",
+        "side": 6,
+        "particles": 864,
+        "target": 300,
+        "replica": 0,
+        "sampler": "langevin",
+        "gamma": 0.0,
+        "dt_ps": 0.001,
+        "seed": 51039687,
+        "geometry_seed": 68927967,
+        "parent": "mishin-T300-r0-NPT",
+        "name": "mishin-A-N864-langevin-g+0-r0"
+      },
+      "dt_ps": 0.001,
+      "primary_window_ps": [
+        800.0,
+        2400.0
+      ],
+      "frames": 320
+    },
+    {
+      "name": "main-C",
+      "source": "selected-raw/mishin-C-N864-langevin-g+0-r0/configurations.npz",
+      "archive": "main",
+      "coordinates_sha256": "bea2484a50f311e5e7f7ab525a7be3f84dd4422280fd198794cfd08fb85b4064",
+      "receipt_sha256": "43ddda6d75884be4ed99fc335d05ca2cf5ea7c5604993b7016adcb2c0044b0ee",
+      "case": {
+        "model": "mishin",
+        "state": "C",
+        "ensemble": "NVT",
+        "side": 6,
+        "particles": 864,
+        "target": 600,
+        "replica": 0,
+        "sampler": "langevin",
+        "gamma": 0.0,
+        "dt_ps": 0.001,
+        "seed": 51239687,
+        "geometry_seed": 69127967,
+        "parent": "mishin-T600-r0-NPT",
+        "name": "mishin-C-N864-langevin-g+0-r0"
+      },
+      "dt_ps": 0.001,
+      "primary_window_ps": [
+        800.0,
+        2400.0
+      ],
+      "frames": 320
+    },
+    {
+      "name": "warm-lammps",
+      "source": "selected-raw/lammps/warm-N864-dt0.002-r0/configurations.npz",
+      "archive": "native",
+      "coordinates_sha256": "2ad99d0c4669e2d0496b08cc405647e59f45b9e26ae950ca4017fa62893175bb",
+      "receipt_sha256": "7284b3984371f270f4dc4435e3b86d0edec5b707961f2325ca4dd9946ac84310",
+      "case": {
+        "model": "mishin",
+        "state": "C",
+        "ensemble": "NVT",
+        "side": 6,
+        "particles": 864,
+        "target": 600,
+        "replica": 0,
+        "sampler": "langevin",
+        "gamma": 0.0,
+        "dt_ps": 0.002,
+        "seed": 51239687,
+        "geometry_seed": 69127967,
+        "parent": "mishin-T600-r0-NPT",
+        "name": "warm-N864-dt0.002-r0",
+        "engine": "lammps"
+      },
+      "dt_ps": 0.002,
+      "primary_window_ps": [
+        640.0,
+        1600.0
+      ],
+      "frames": 192
+    },
+    {
+      "name": "warm-native",
+      "source": "selected-raw/native/warm-N864-dt0.002-r0/configurations.npz",
+      "archive": "native",
+      "coordinates_sha256": "aced21ef001e0e00850f9195c7c6c54edc83f2bf76eaa6359d09d149eb6debbb",
+      "receipt_sha256": "488b8af627c499c59f96885c99de6657b74ebe3955c171bcdfb826dfc01e4c50",
+      "case": {
+        "model": "mishin",
+        "state": "C",
+        "ensemble": "NVT",
+        "side": 6,
+        "particles": 864,
+        "target": 600,
+        "replica": 0,
+        "sampler": "langevin",
+        "gamma": 0.0,
+        "dt_ps": 0.002,
+        "seed": 51239687,
+        "geometry_seed": 69127967,
+        "parent": "mishin-T600-r0-NPT",
+        "name": "warm-N864-dt0.002-r0",
+        "engine": "native"
+      },
+      "dt_ps": 0.002,
+      "primary_window_ps": [
+        640.0,
+        1600.0
+      ],
+      "frames": 192
+    }
+  ],
+  "environment": {
+    "program_sha256": "b26b988a284143160709b8be906558eb36e90e1301aed81caa44a0ab31153984",
+    "pillow": "13.0.0",
+    "imageio_ffmpeg": "0.8.2",
+    "ffmpeg_sha256": "0d709a0bed1a43f24cd2c420878c63afea4580671b6949ad19ed124572f3bc3d",
+    "gui_helpers_sha256": {
+      "media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+      "trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
+      "workspace.py": "c139a1b05b9836654f86960d7abf67663dbce291f8f713c027644dc2b74b0dff"
+    }
+  },
+  "artifacts": {
+    "main-A.mp4": "165a2ed81d39544857b6201a0fbb6dc6725714f4dd8d1956d1cedbca46a29572",
+    "main-A.png": "d5ff9669b203c935ffbbe2643d38645ad39f458487f5700a1c32a6766a2ed1bf",
+    "main-A.gif": "3f58dc5eac514adce5a8686b3f932ac676387d1d0ac43571611ed621646aeda3",
+    "main-A.json": "ecf4316e543a22b2d130cb4f7c1ef1cc628b531bd9995a902c8289fe4ced9a92",
+    "main-C.mp4": "c8069bb77270737cd5e13d14af93b9b4656b00c91b884400cda4b22d9c5510d9",
+    "main-C.png": "1c1b62b8c3020fda5aea79e32db1e5ecfe795d76633d95c8c0b42e5319b2d81c",
+    "main-C.gif": "b7c5cc8f34a8de67d17dbe684971bdd7cef450a3a78ce597b1587086984a9091",
+    "main-C.json": "9f4e10aeae2daea0b67b9f94c64425664e74854446e8e39002d6d5adc9387385",
+    "warm-lammps.mp4": "ff763286c657ef7b8f436db23a98b9b755ac7efa88d183ccd62ef5636aad3fed",
+    "warm-lammps.png": "48303463369c73cf6cd939d304f5ed880e30627fa853855b669df8257f143ced",
+    "warm-lammps.gif": "f2c2e028f8d8a4b22be0965b1b6af2c12f50fb8157d09dd0e1994dea57fdfc45",
+    "warm-lammps.json": "e502993b89c2453bb46c763b7708cce7fe63cbafd8b2820afaab71928a3d72d7",
+    "warm-native.mp4": "9151b834743fbfeaa87e7a7c4f1137eaa932f5774f276e9d335fff01932302fa",
+    "warm-native.png": "79307cf048dd18f977b635d2782b5b6a663ae79ef6472c18b19786b9a242e240",
+    "warm-native.gif": "8efb43847425af2e979bc3b88cc2ce5ab36bf4c561388863d056e139c2f6300a",
+    "warm-native.json": "ef5ec09501ab2bc2c1195e4e611ea225c884954f1b056ac4f37321a33b2bd346"
+  }
+}

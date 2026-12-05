@@ -1,11 +1,11 @@
 # Precision results, manuscripts and recorded movies
 
-The independent precision campaigns are running. Their registered design,
+The independent precision campaigns have completed their fixed endpoints; see the [complete outcomes](copper-precision-results.md). Their registered design,
 analysis, independent verifier, publisher and report generators are separate
-from the earlier results. Templates under `paper/templates/` are prepared
-for completed data; they are not completed experimental papers. The active
-paper PDFs retain the earlier findings until the new cohorts finish and pass
-integrity checks. The original intervals and manuscripts remain archived.
+from the earlier results. Templates under `paper/templates/` supply the
+outcome-bound article and supplement. The active
+paper PDFs now use the complete verified precision outcomes, including every
+failed and inconclusive comparison. The original intervals and manuscripts remain archived.
 
 After [publishing the verified cohorts](copper-precision-evidence.md), generate
 the complete secondary [stress](copper-precision-stress.md) and
