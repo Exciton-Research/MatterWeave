@@ -166,10 +166,15 @@ particle view, recorded playback, measurements, run controls and scientific
 comparison tables. It opens in your browser; the existing Tk analysis and
 movie tools remain available with `matterweave-gui --desktop`.
 
+The frontend now uses React, Next.js and TypeScript. From the GUI checkout,
+`make install`, `make build`, then `make up` install and launch it. Browser
+clients and installed Python packages use the prebuilt interface without Node.
+
 ![Browser workbench with recorded copper playback and measurements](docs/workbench.png)
 
-This interface screenshot shows an earlier 2048-atom, 800-ps diagnostic run
-at 640 ps. The latest precision-study results and movies are linked above.
+This interface screenshot shows the completed 864-atom, 600-K source precision
+branch at recorded frame 240 and 1200 ps elapsed. The statistical results and
+full recorded movies are linked above.
 
 Correctness checks include independent analytic results, energy/force and
 cell derivatives, matched reference trajectories and checkpoint continuation.
