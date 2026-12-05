@@ -46,12 +46,16 @@ author review, not a submitted or accepted publication.
   at both amplitudes, while the native A curvature changes across windows.
   The native C window and C size/preparation comparisons remain inconclusive.
   All 222 pointwise diagnostic outcomes are retained.
-  The [independent precision confirmation](../docs/copper-precision.md) is
-  registered separately: 64 new NPT parents, 576 fixed-endpoint source
+  The [independent precision confirmation](../docs/copper-precision-results.md)
+  is now complete: 64 new NPT parents, 576 fixed-endpoint source
   branches, balanced fresh preparation at two sizes, and the complete
-  microscopic four-corner interaction. Its results will remain separate from
-  the earlier conditional cohort; no resolved-comparison claim is made before
-  the complete registered analysis. The separately registered
+  microscopic four-corner interaction. Its results remain separate from
+  the earlier conditional cohort. The main article and supplement now use
+  these verified outcomes: the new size and native warm-window comparisons
+  meet the original practical margin; the full microscopic interaction is
+  resolved as nonzero for Mishin and practically small for universal-3.
+  Earlier inconclusive intervals remain unchanged in their historical studies.
+  The separately registered
   [native/source warm companion](../docs/copper-native-precision.md) adds
   sixteen paired 1600-ps trajectories per engine, sharing sixteen of those
   new warm parents. It does not increase the combined independent-parent
