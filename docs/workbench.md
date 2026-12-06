@@ -16,7 +16,16 @@ the statistical comparisons. Earlier inconclusive intervals remain unchanged.
 
 ## Install and open
 
-From the GUI checkout with Python 3.10+, Node 22.6+ and Make installed:
+From the GUI checkout with Python 3.10+ and Make installed:
+
+```sh
+make launch
+```
+
+This installs both Python packages, fetches a missing sibling engine checkout,
+and opens the bundled browser interface. Existing checkouts are used as-is.
+Use `make up` for subsequent launches. Node is only required when developing
+or rebuilding the frontend; the full source workflow with Node 22.6+ is:
 
 ```sh
 make install
@@ -45,6 +54,22 @@ optional for reference-backend runs and required for checkpoints, NVT/NPT and
 multiple workers. GUI requirements remain separate from the engine.
 
 Choose **Library** for the real model-fluid example or a JSON engine input.
+Choose **Builder** to generate a simple-cubic, BCC or FCC model lattice,
+import a structure, or edit a complete JSON run file. Inspect initial particle
+centers, validate with the engine, save under a new name and choose **Use in
+simulation**. Text structures can be uploaded from the browser to a remote
+workspace. The lattice form uses reduced units; imports require explicitly
+chosen force models and compatible units. Advanced fields remain available
+in the JSON editor, including bonded topology, charges, minimization and
+staged protocols. Python callbacks still require the Python API.
+
+The builder supports up to 10,000 preview particles and 2 MiB inputs/uploads.
+It preserves existing files, shows no inferred bonds, and provides no automatic
+force-field assignment, molecular packing or interactive atom placement.
+The [system-builder guide](https://github.com/Exciton-Research/MatterWeave-GUI/blob/main/docs/system-builder.md)
+describes the workflow and temperature convention. Input validation does not
+establish dynamical stability, equilibration or material accuracy.
+
 **Simulate** keeps the trajectory, playback and recorded measurements in view.
 **Runs** opens saved results. **Studies** reads registered protocols and
 published comparison bounds, preserving inconclusive results and parent
