@@ -8,12 +8,20 @@ playback and a run inspector. The browser is the only GUI. Its Analysis page
 provides replica and paired comparisons, thermal diagnostics, four-state
 scientific results, curvature plots and scientific/movie exports.
 
-![React workbench showing recorded precision-study copper at 1200 ps elapsed](workbench.png)
+![React workbench showing recorded precision-study copper at 1200 ps elapsed](browser-workbench/copper.png)
 
 The screenshot shows a completed 864-atom, 600-K source precision branch at
-frame 240 and 1200 ps elapsed. It illustrates recorded coordinates; the
+frame index 240 and 1200 ps elapsed. It illustrates recorded coordinates; the
 [complete independent precision results](copper-precision-results.md) supply
 the statistical comparisons. Earlier inconclusive intervals remain unchanged.
+
+[![Current browser workflow screen recording](browser-workbench/walkthrough.gif)](browser-workbench/walkthrough.mp4)
+
+The recording covers a real 1,500-step model-fluid run, playback, the builder
+and recorded copper analysis. These current interface captures are identified
+in [the documentation media record](browser-workbench/README.md).
+
+![Recorded copper curvature in the browser Analysis page](browser-workbench/curvature.png)
 
 ## Install and open
 

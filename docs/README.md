@@ -12,7 +12,7 @@ animated previews and figures from the copper and fluid studies.
 
 - [Installation and optional dependencies](installation.md)
 - [User guide](user-guide.md)
-- [Local browser workbench and desktop analysis tools](workbench.md)
+- [Browser workbench and scientific analysis](workbench.md)
 - [First simulation and timestep refinement](first-simulation.md)
 - [JSON run files](run-files.md)
 - [Python API, units and numerical conventions](reference.md)

@@ -171,11 +171,20 @@ The frontend now uses React, Next.js and TypeScript. From the GUI checkout,
 `make install`, `make build`, then `make up` install and launch it. Browser
 clients and installed Python packages use the prebuilt interface without Node.
 
-![Browser workbench with recorded copper playback and measurements](docs/workbench.png)
+![Browser workbench with recorded copper playback and measurements](docs/browser-workbench/copper.png)
 
 This interface screenshot shows the completed 864-atom, 600-K source precision
-branch at recorded frame 240 and 1200 ps elapsed. The statistical results and
+branch at recorded frame index 240 and 1200 ps elapsed. The statistical results and
 full recorded movies are linked above.
+
+[![Current browser workflow: simulation, playback, builder and analysis](docs/browser-workbench/walkthrough.gif)](docs/browser-workbench/walkthrough.mp4)
+
+[Browser walkthrough (MP4)](docs/browser-workbench/walkthrough.mp4): a real
+1,500-step model-fluid run, recorded playback, model building and the saved
+copper analysis. This screen recording demonstrates the interface; the
+scientific coordinate movies above retain their original source records.
+
+![Current browser analysis of recorded copper curvature](docs/browser-workbench/curvature.png)
 
 Correctness checks include independent analytic results, energy/force and
 cell derivatives, matched reference trajectories and checkpoint continuation.
