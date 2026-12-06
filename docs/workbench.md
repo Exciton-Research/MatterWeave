@@ -63,6 +63,25 @@ chosen force models and compatible units. Advanced fields remain available
 in the JSON editor, including bonded topology, charges, minimization and
 staged protocols. Python callbacks still require the Python API.
 
+Guided panels assign types, masses and charges, edit common pair/bonded
+interactions, configure minimization, and assemble staged dynamics. Select
+atoms in the preview or a table, delete atoms to create vacancies, replicate
+cells/topology, or add vacuum for an orthogonal surface. Scientific preflight
+flags overlaps, missing typed coefficients, unit ambiguity and selected
+numerical-control concerns. Explicit unit annotations preserve numerical
+labels through GUI checkpoint continuation; they perform no conversion.
+
+Staged runs retain every CLI frame in `trajectory-stages.dump`. The playback
+copy keeps the final recorded state at each step so repeated stage-boundary
+labels do not break the viewer. Measurements retain all original rows.
+
+The [three recorded builder examples](https://github.com/Exciton-Research/MatterWeave-GUI/blob/main/docs/builder-examples.md)
+cover a 64-particle LJ fluid, 108-atom Cu_u3.eam crystal and harmonic bonded
+dimer. Each has 1000 primary steps, a matched-duration half-timestep control,
+an actual LAMMPS comparison, and recorded MP4/GIF media. The analytic dimer
+error decreases by a factor of four. These are short usage/numerical checks;
+they do not add independent parents or alter the copper precision results.
+
 The builder supports up to 10,000 preview particles and 2 MiB inputs/uploads.
 It preserves existing files, shows no inferred bonds, and provides no automatic
 force-field assignment, molecular packing or interactive atom placement.
