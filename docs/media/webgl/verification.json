@@ -1,0 +1,247 @@
+{
+  "schema": "matterweave-webgl-media-verification-v1",
+  "passed": true,
+  "movies": [
+    {
+      "name": "main-C",
+      "decoded_frames": 320,
+      "display_seconds": 16.0,
+      "preview_frames": 81,
+      "sampled_browser_frame_RGB_mean_absolute_errors": {
+        "0": 2.043603515625,
+        "160": 2.1143141276041666,
+        "319": 2.2246975911458335
+      },
+      "source_steps_exact": true,
+      "source_times_exact": true,
+      "source_sha256": "bea2484a50f311e5e7f7ab525a7be3f84dd4422280fd198794cfd08fb85b4064",
+      "source_coordinate_file": "benchmarks/results/copper-precision/selected-raw/mishin-C-N864-langevin-g+0-r0/configurations.npz"
+    },
+    {
+      "name": "main-A",
+      "decoded_frames": 320,
+      "display_seconds": 16.0,
+      "preview_frames": 81,
+      "sampled_browser_frame_RGB_mean_absolute_errors": {
+        "0": 2.0187828776041665,
+        "160": 2.0694251302083333,
+        "319": 2.1931009114583335
+      },
+      "source_steps_exact": true,
+      "source_times_exact": true,
+      "source_sha256": "af46f776ed116d0ce18dfa46cc65902afdb8aef5bb511f8f89c07a571a44999a",
+      "source_coordinate_file": "benchmarks/results/copper-precision/selected-raw/mishin-A-N864-langevin-g+0-r0/configurations.npz"
+    },
+    {
+      "name": "warm-lammps",
+      "decoded_frames": 192,
+      "display_seconds": 9.6,
+      "preview_frames": 81,
+      "sampled_browser_frame_RGB_mean_absolute_errors": {
+        "0": 2.0421295572916667,
+        "96": 2.095420572916667,
+        "191": 2.2314287109375
+      },
+      "source_steps_exact": true,
+      "source_times_exact": true,
+      "source_sha256": "2ad99d0c4669e2d0496b08cc405647e59f45b9e26ae950ca4017fa62893175bb",
+      "source_coordinate_file": "benchmarks/results/copper-native-precision/selected-raw/lammps/warm-N864-dt0.002-r0/configurations.npz"
+    },
+    {
+      "name": "warm-native",
+      "decoded_frames": 192,
+      "display_seconds": 9.6,
+      "preview_frames": 81,
+      "sampled_browser_frame_RGB_mean_absolute_errors": {
+        "0": 2.05517578125,
+        "96": 2.0936611328125,
+        "191": 2.2384635416666665
+      },
+      "source_steps_exact": true,
+      "source_times_exact": true,
+      "source_sha256": "aced21ef001e0e00850f9195c7c6c54edc83f2bf76eaa6359d09d149eb6debbb",
+      "source_coordinate_file": "benchmarks/results/copper-native-precision/selected-raw/native/warm-N864-dt0.002-r0/configurations.npz"
+    },
+    {
+      "name": "mishin-T300",
+      "decoded_frames": 81,
+      "display_seconds": 4.05,
+      "preview_frames": 81,
+      "sampled_browser_frame_RGB_mean_absolute_errors": {
+        "0": 1.9937493489583333,
+        "40": 2.0536233723958333,
+        "80": 2.1890458984375
+      },
+      "source_steps_exact": true,
+      "source_times_exact": true,
+      "source_sha256": "3e7671aea442841a2219ce1c408a8351cfa515c978d78315b8b6150e0f783a61",
+      "source_coordinate_file": "benchmarks/results/copper-ensemble/raw/cu-ensemble-mishin-N864-T300-r0-NPT/trajectory.dump.gz"
+    },
+    {
+      "name": "mishin-T600",
+      "decoded_frames": 81,
+      "display_seconds": 4.05,
+      "preview_frames": 81,
+      "sampled_browser_frame_RGB_mean_absolute_errors": {
+        "0": 2.0187333984375,
+        "40": 2.0998219401041665,
+        "80": 2.2310940755208333
+      },
+      "source_steps_exact": true,
+      "source_times_exact": true,
+      "source_sha256": "e57700cd726c4dc96e178320b594cbf790080831f5780e0c89ac928602b34638",
+      "source_coordinate_file": "benchmarks/results/copper-ensemble/raw/cu-ensemble-mishin-N864-T600-r0-NPT/trajectory.dump.gz"
+    },
+    {
+      "name": "u3-T300",
+      "decoded_frames": 81,
+      "display_seconds": 4.05,
+      "preview_frames": 81,
+      "sampled_browser_frame_RGB_mean_absolute_errors": {
+        "0": 2.0021432291666668,
+        "40": 2.0874856770833334,
+        "80": 2.229740234375
+      },
+      "source_steps_exact": true,
+      "source_times_exact": true,
+      "source_sha256": "f987f18230df48048b34820e05b368824614d1ee06c40cfb6699b208d4e1d01f",
+      "source_coordinate_file": "benchmarks/results/copper-ensemble/raw/cu-ensemble-u3-N864-T300-r0-NPT/trajectory.dump.gz"
+    },
+    {
+      "name": "u3-T600",
+      "decoded_frames": 81,
+      "display_seconds": 4.05,
+      "preview_frames": 81,
+      "sampled_browser_frame_RGB_mean_absolute_errors": {
+        "0": 2.02333203125,
+        "40": 2.1027513020833335,
+        "80": 2.2069781901041665
+      },
+      "source_steps_exact": true,
+      "source_times_exact": true,
+      "source_sha256": "64ea27c1d7033da0fd67597b7abd7e5f02eff8ca71b24aea3ae09bb198cf903c",
+      "source_coordinate_file": "benchmarks/results/copper-ensemble/raw/cu-ensemble-u3-N864-T600-r0-NPT/trajectory.dump.gz"
+    }
+  ],
+  "artifacts": {
+    "main-A.gif": "28aeeaab4c08ae437e39c9420994fcbbba66d56bcae0e2baa297511c4776625e",
+    "main-A.json": "80f778d96417c2feb7d6f247beadf2a9b5d63eb293be604f9c4eafcbc28aaee0",
+    "main-A.mp4": "54c2a507751fac861acd4ec89a092600c332d763f08280c47ba499a0dbd9b3e2",
+    "main-A.png": "7133ce12f84d51e4440d95ca21e951f2ef096c6423c6e270e46c04c0ecba52f4",
+    "main-C.gif": "138b2429a61cc76a19d050cef63e5c9774cd8cb87324e425243a516116b906ee",
+    "main-C.json": "02748f9796ef25710440b68e2fa53812d1e0cae5f2cd82d8e5fc8d0b4bcdb4c3",
+    "main-C.mp4": "b5d4ce31106c1e1dce45e3358df00e306398429466fc9d653fed39cfb2986772",
+    "main-C.png": "5c3ea7595a6d20e1de7a1428a5d0d8a55e73c446aed52a5b2df2f152f7d464c2",
+    "mishin-T300.gif": "b9b2a915e26a580e0c97d5bfc957bce26ab406a57eed8cfd2fa198c3c17a00ae",
+    "mishin-T300.json": "c748e5071fd796ffda63a18e41c4f82e25b2771c6c23c3df4211da195520015b",
+    "mishin-T300.mp4": "b53c19c64decfa89bf95a16623adba75dbdbba7319ffcd71d8502035970bafb4",
+    "mishin-T300.png": "62dc1e9305a51a6642224cee932bdbc4ab8104094659a35a4673708dd95482da",
+    "mishin-T600.gif": "44753d944da805a5ec3684f77e80481e081895068391abd5ce4eded2c6006638",
+    "mishin-T600.json": "080d77bff2a85375e470a13cc87ed9abf36bbc2f0a612905a5005646ce1fbd94",
+    "mishin-T600.mp4": "2ba0d41c37ab418ec98360b8ac49de478cd2bc369414c0c01b104d0f28857af2",
+    "mishin-T600.png": "8f161121b4ec04f9a79bd95115cbbcfa1d60a8bf0bc7471fa8be9743816d2c28",
+    "u3-T300.gif": "bc377c482d075fa570ba0737a5545d246add7df286cdad0430c5738a23f9c1bc",
+    "u3-T300.json": "76295ec10202b97d7687ae1f9edfd3e988fc6ae7de01f6c00a311e08bf257c64",
+    "u3-T300.mp4": "8f110b427e6b5efabe561829dd081b3bda3b5b9e0aa6c6060aa00023030c12b7",
+    "u3-T300.png": "8aa7c940d813d4d62fbcb2fc3d009cd0784cc34e1b9a276d159b903201672eef",
+    "u3-T600.gif": "4fcf29cf903148b3229d03beaf43252cf309401b951f03b9b945899adf0d2bcd",
+    "u3-T600.json": "ff7a1825700dc8fe18fc987fabab5731040eaf67c57f6a4b41f3607b750ca4a4",
+    "u3-T600.mp4": "00c72645d2b9da9b6f3176f91cd10ad40ffea2698ffbb765e4ad590aca548cfc",
+    "u3-T600.png": "9e0efe2639d1d78b11dbf68eba0a413b167a1aac2c206fcc1145688c8a233eaf",
+    "warm-lammps.gif": "8726689ed404dc70f6be9cc128c58e47d5db84fc64e531e60892d3d3a8a2aa1e",
+    "warm-lammps.json": "6fd6d77c29566ef843767507616e47dfdd50bd6f164dc9852a8fc3bde7d44fcc",
+    "warm-lammps.mp4": "b1e487cbe5fe5bc12084ea3ec0c822822f39c8d3fa6cc0beae4beee78cf8147a",
+    "warm-lammps.png": "7ea16c3a0b6c0caaea57e51f42fd32da1dafc050d45ee4b09e62efdea9a14d7f",
+    "warm-native.gif": "1c3af3c2caba80a79d08f0e5ba23c61e9b29e07e55580e260b03b3ff7bdb7351",
+    "warm-native.json": "a03ada213586af6a44b0c5cf55b1c6562457f549281673c37d972e7e6f7b3512",
+    "warm-native.mp4": "029a0024b20c696a1e93150a80ea9264cfe159572ee70899c1f90a9fe7346cdc",
+    "warm-native.png": "582d57c558580b0f75fc54cbc7de5f7e0f6c93136932418aed747f7668f2521d"
+  },
+  "scope": "Original recorded scientific coordinates, steps and physical times. Current unchanged browser WebGL shader. Every source frame retained, no interpolation or new simulation. Fixed camera and arbitrary display radii. Videos illustrate trajectories, not equilibration or ensemble uncertainty.",
+  "archived_original_artifacts_verified": 26,
+  "renderer_gui_commit": "ac17756dac9d2e7ffe17a7d89d0a425d10a239ea",
+  "renderer_source_sha256": "463668ae8b5e73ddd5b371f43121fca5517301c6ff7cdd8cd0417c7d9a8437da",
+  "rendering_program_sha256": {
+    "matterweave/devtools/render_webgl_media.py": "95657ae3cdee075301c6671f0aa7346e91a11a281faf77c32b7449913f7206c0",
+    "matterweave-gui/experiments/render_webgl_movies.py": "29a6127508f2b00f2f9dab3c2025456dc5f4a92f5656f8c62feccd627709134d",
+    "matterweave-gui/experiments/render_webgl_movies.mjs": "5d5981d418cd0a359d50cd761c69ab8269b627f4cc38ab3f0e9174cd2e859df2",
+    "matterweave-gui/experiments/webgl-movie.html": "59bc4e3c658a206cb253f3c1eab386940a6e24fc5413cffd6187d61776a1b60d"
+  },
+  "browser_playback": {
+    "passed": true,
+    "movies": [
+      {
+        "name": "main-C",
+        "played": true,
+        "duration": 16,
+        "width": 1280,
+        "height": 800,
+        "decoded_frames": 317,
+        "error": null
+      },
+      {
+        "name": "main-A",
+        "played": true,
+        "duration": 16,
+        "width": 1280,
+        "height": 800,
+        "decoded_frames": 317,
+        "error": null
+      },
+      {
+        "name": "warm-native",
+        "played": true,
+        "duration": 9.6,
+        "width": 1280,
+        "height": 800,
+        "decoded_frames": 192,
+        "error": null
+      },
+      {
+        "name": "warm-lammps",
+        "played": true,
+        "duration": 9.6,
+        "width": 1280,
+        "height": 800,
+        "decoded_frames": 192,
+        "error": null
+      },
+      {
+        "name": "mishin-T300",
+        "played": true,
+        "duration": 4.05,
+        "width": 1280,
+        "height": 800,
+        "decoded_frames": 77,
+        "error": null
+      },
+      {
+        "name": "mishin-T600",
+        "played": true,
+        "duration": 4.05,
+        "width": 1280,
+        "height": 800,
+        "decoded_frames": 79,
+        "error": null
+      },
+      {
+        "name": "u3-T300",
+        "played": true,
+        "duration": 4.05,
+        "width": 1280,
+        "height": 800,
+        "decoded_frames": 79,
+        "error": null
+      },
+      {
+        "name": "u3-T600",
+        "played": true,
+        "duration": 4.05,
+        "width": 1280,
+        "height": 800,
+        "decoded_frames": 82,
+        "error": null
+      }
+    ]
+  }
+}
