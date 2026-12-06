@@ -5,13 +5,17 @@ can represent an atom, a coarse-grained bead, a sphere or a rigid body.
 Compose explicit interactions, run simulations, analyze physical observations
 and continue saved array-backed runs.
 
-[![Recorded FCC copper at 600 K: latest precision-study preview](docs/media/precision/main-C.gif)](docs/media/precision/main-C.mp4)
+[![Recorded FCC copper at 600 K: latest precision-study preview](docs/media/webgl/main-C.gif)](docs/media/webgl/main-C.mp4)
 
 Recorded FCC copper: Mishin EAM1, 864 atoms, 600 K, source NVT replica 0.
 The latest precision-study preview shows the first 81 primary frames from
 800 to 1200 ps at 20 frames/s. The full video retains all 320 primary frames.
-[Full MP4](docs/media/precision/main-C.mp4) |
+[Full MP4](docs/media/webgl/main-C.mp4) |
 [Simulation videos and scientific figures](docs/gallery.md).
+
+These movies now use the browser workbench's WebGL renderer.
+[Watch the interactive browser workflow (MP4)](docs/browser-workbench/walkthrough.mp4)
+for run controls, playback, model building and analysis.
 
 The project supports a defined set of physics and workflows. LAMMPS provides
 reference calculations for comparable models. Supported combinations, bounds
@@ -60,15 +64,15 @@ The [independent precision studies](docs/copper-precision-results.md) have compl
 
 ![Full microscopic four-corner interactions](paper/copper-precision-interaction.png)
 
-![Recorded 300 K primary crystal motion](docs/media/precision/main-A.gif)
+![Recorded 300 K primary crystal motion](docs/media/webgl/main-A.gif)
 
-![Recorded 600 K primary crystal motion](docs/media/precision/main-C.gif)
+![Recorded 600 K primary crystal motion](docs/media/webgl/main-C.gif)
 
 These GIFs show the first 81 recorded primary frames, without interpolation.
-Full videos: [300 K](docs/media/precision/main-A.mp4),
-[600 K](docs/media/precision/main-C.mp4),
-[native warm](docs/media/precision/warm-native.mp4) and
-[source warm](docs/media/precision/warm-lammps.mp4).
+Full WebGL videos: [300 K](docs/media/webgl/main-A.mp4),
+[600 K](docs/media/webgl/main-C.mp4),
+[native warm](docs/media/webgl/warm-native.mp4) and
+[source warm](docs/media/webgl/warm-lammps.mp4).
 The [results and interpretation](docs/copper-precision-results.md) distinguish
 recorded motion from ensemble uncertainty and sampling convergence.
 

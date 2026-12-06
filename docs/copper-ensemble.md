@@ -17,11 +17,11 @@ from matched initial states; it does not add independent parents.
 Fresh seeds are checked against the previous cohorts. No old parent or
 trajectory is counted as new replication.
 
-[![Recorded Mishin copper NPT parent at 600 K](media/mishin-T600.gif)](media/mishin-T600.mp4)
+[![Recorded Mishin copper NPT parent at 600 K](media/webgl/mishin-T600.gif)](media/webgl/mishin-T600.mp4)
 
 One 864-atom Mishin parent, with all 81 saved frames from 0 to 160 ps.
 The loop is a display of recorded coordinates, not an equilibration test.
-[Full video](media/mishin-T600.mp4) and
+[Full video](media/webgl/mishin-T600.mp4) and
 [all four model/temperature recordings](gallery.md#recorded-fcc-copper-trajectories).
 
 Before production, eight deterministic source gates cover both potentials

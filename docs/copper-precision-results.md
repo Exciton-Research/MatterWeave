@@ -24,8 +24,12 @@ The complete raw cohort is retained and independently checked locally. Public bu
 
 ![Fixed primary sensitivity comparisons](../paper/copper-precision-diagnostics.png)
 
-![Recorded main A crystal motion](media/precision/main-A.gif)
+![Recorded main A crystal motion](media/webgl/main-A.gif)
 
-![Recorded main C crystal motion](media/precision/main-C.gif)
+![Recorded main C crystal motion](media/webgl/main-C.gif)
 
-The full videos retain all primary frames: [main A](media/precision/main-A.mp4), [main C](media/precision/main-C.mp4), [native warm](media/precision/warm-native.mp4) and [source warm](media/precision/warm-lammps.mp4). Each GIF shows the first 81 primary frames. No interpolation is used; motion illustrates a trajectory, not equilibration.
+The full videos retain all primary frames: [main A](media/webgl/main-A.mp4), [main C](media/webgl/main-C.mp4), [native warm](media/webgl/warm-native.mp4) and [source warm](media/webgl/warm-lammps.mp4). Each GIF shows the first 81 primary frames. No interpolation is used; motion illustrates a trajectory, not equilibration.
+
+The current previews use the browser workbench's shaded WebGL renderer with
+the same recorded coordinates, steps and times. [Rendering provenance](media/webgl/README.md)
+identifies the source records and complete-frame verification.

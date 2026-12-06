@@ -4,29 +4,50 @@ These visuals come from retained simulation coordinates and verified
 analysis. Follow the study links for the models, protocols, complete
 observations and interpretation.
 
+## Precision-study copper in the current WebGL renderer
+
+These movies use the browser workbench's shaded WebGL particle renderer,
+a fixed camera and recorded coordinates. Main A/C are 864-atom Mishin EAM1
+source NVT trajectories at 300/600 K. They retain every primary frame from
+800 to 2395 ps: 320 frames, 5 ps apart, at 20 display frames/s. The GIFs show
+the first 81 frames, 800 to 1200 ps. The two warm companion movies each retain
+192 frames from 640 to 1595 ps. No new simulations or parents were created.
+
+| 300 K | 600 K |
+| --- | --- |
+| [![WebGL copper at 300 K](media/webgl/main-A.gif)](media/webgl/main-A.mp4) | [![WebGL copper at 600 K](media/webgl/main-C.gif)](media/webgl/main-C.mp4) |
+| [Full MP4](media/webgl/main-A.mp4) | [Full MP4](media/webgl/main-C.mp4) |
+
+Warm companions: [MatterWeave](media/webgl/warm-native.mp4) and
+[LAMMPS](media/webgl/warm-lammps.mp4). The
+[precision results](copper-precision-results.md) retain the statistical design,
+parent-level intervals and unresolved comparisons.
+
 ## Recorded FCC copper trajectories
 
 The four videos below show individual 864-atom NPT parents from the
 [primary common-window copper study](copper-ensemble.md). Each retains all
-81 saved coordinate frames, two ps apart, from 0 to 160 ps. They belong
-to the primary cohort, separately from the later 800-ps diagnostic study.
+81 saved coordinate frames, two ps apart, from 0 to 160 ps. They use the same
+current WebGL renderer and belong to the primary cohort, separately from the
+later 800-ps diagnostic study.
 
 | Mishin EAM1, 300 K | Mishin EAM1, 600 K |
 | --- | --- |
-| [![Recorded 300-K Mishin copper, animated preview](media/mishin-T300.gif)](media/mishin-T300.mp4) | [![Recorded 600-K Mishin copper, animated preview](media/mishin-T600.gif)](media/mishin-T600.mp4) |
-| [Full MP4](media/mishin-T300.mp4) | [Full MP4](media/mishin-T600.mp4) |
+| [![WebGL Mishin copper at 300 K](media/webgl/mishin-T300.gif)](media/webgl/mishin-T300.mp4) | [![WebGL Mishin copper at 600 K](media/webgl/mishin-T600.gif)](media/webgl/mishin-T600.mp4) |
+| [Full MP4](media/webgl/mishin-T300.mp4) | [Full MP4](media/webgl/mishin-T600.mp4) |
 
 | Universal-3, 300 K | Universal-3, 600 K |
 | --- | --- |
-| [![Final recorded universal-3 copper frame at 300 K](media/u3-T300.png)](media/u3-T300.mp4) | [![Final recorded universal-3 copper frame at 600 K](media/u3-T600.png)](media/u3-T600.mp4) |
-| [Full MP4](media/u3-T300.mp4) | [Full MP4](media/u3-T600.mp4) |
+| [![WebGL universal-3 copper at 300 K](media/webgl/u3-T300.gif)](media/webgl/u3-T300.mp4) | [![WebGL universal-3 copper at 600 K](media/webgl/u3-T600.gif)](media/webgl/u3-T600.mp4) |
+| [Full MP4](media/webgl/u3-T300.mp4) | [Full MP4](media/webgl/u3-T600.mp4) |
 
-Click a preview or MP4 link to open the full video. GIF previews loop at
-20 frames/s (4.05 seconds); the original videos play at 24 frames/s
-(3.375 seconds). These display durations differ from the 160-ps physical
-interval. Particle radii are for display and periodic coordinates are
-wrapped. The images illustrate selected trajectories; they do not measure
-ensemble uncertainty, establish equilibration or classify defects.
+Click a preview to open its MP4. These new movies and previews use 20 display
+frames/s; the complete 81-frame NPT movies last 4.05 seconds. Display duration
+is separate from physical time. Periodic coordinates wrap into the recorded
+cell. Particle radii are arbitrary; positions are not interpolated. Individual
+crystal motion does not establish equilibration, identify defects or quantify
+ensemble uncertainty. The [rendering record](media/webgl/README.md) identifies
+all source frames and checks video decoding against actual browser renders.
 
 ## Heating, dilation and the stress observable
 
@@ -79,23 +100,21 @@ analysis result rather than a simulation movie.
 
 ## Reproduce the previews
 
-The full MP4s and posters retain their original archive bytes. GIFs render
-the recorded coordinates with palette quantization and no interpolation.
-The [media manifest](media/manifest.json) records input and output digests,
-all source steps, frame rates and rendering versions. The
-[frame-verification receipt](media/verification.json) records the complete
-decoded-frame comparison.
+The current README/gallery movies are in `docs/media/webgl`. Their
+[verification receipt](media/webgl/verification.json) records source hashes,
+exact frame/time lists, decoded frame counts and comparison with the actual
+WebGL renders. The archived original media and their scientific receipts
+retain their original bytes.
 
-From a full Git checkout with the matching sibling `matterweave-gui`
-checkout and its optional Pillow dependency available:
+With the sibling GUI checkout, its frontend development dependencies,
+Playwright/Chromium and the media/array extras installed:
 
 ```sh
-PYTHONPATH=.:../matterweave-gui python3 devtools/build_science_media.py
-PYTHONPATH=.:../matterweave-gui python3 devtools/build_science_media.py --verify
+python devtools/render_webgl_media.py --out build/new-webgl-media
 ```
 
-Verification decodes both GIFs and compares every frame with a fresh render
-of its original coordinates. Existing different media are retained; choose
-a fresh `--out` directory for a new rendering environment. The source archive
-includes the displayed media and figures for offline reading. Complete raw
-trajectories for regeneration remain in the repository evidence archives.
+Choose a fresh output directory. The command uses the unchanged browser
+`ParticleScene` renderer, preserves every recorded frame and verifies MP4
+frame counts and sampled decoded pixels. It creates new presentations of
+existing trajectories; it does not advance any simulation or create new
+scientific replication. See [the rendering guide](media/webgl/README.md).

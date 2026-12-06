@@ -33,7 +33,22 @@ supplement. Generated decisions can remain inconclusive: rendering never
 changes a margin, sampling window, model or outcome to make the paper pass.
 Author metadata remains pending before external submission.
 
-Build recorded-coordinate movies from the explicit public raw subset:
+The current README and gallery show WebGL renderings of the same retained
+coordinates. Build and verify fresh copies with the sibling GUI and its
+frontend development dependencies available:
+
+```bash
+python devtools/render_webgl_media.py --out build/new-webgl-media
+```
+
+The [rendering record](media/webgl/README.md) documents source hashes, exact
+frame/time selections, the shared browser renderer and decoded-frame checks.
+Both main movies retain 320 primary frames; warm companions retain 192.
+Previews use the first 81 recorded frames, at 20 display frames/s, without
+interpolation. Physical-time labels come from the original recordings.
+
+The original archived rendering can still be reproduced from its explicit
+public raw subset:
 
 ```bash
 python -m devtools.build_precision_media \
