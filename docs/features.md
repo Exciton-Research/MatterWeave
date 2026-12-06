@@ -755,7 +755,7 @@ stopping reason. [Relax a molecular chain](../examples/relax-chain.json) and
 ## Installation choices
 
 The reference engine uses the Python standard library. NumPy, MPI and the
-separate desktop GUI are optional; LAMMPS is needed only to reproduce external
+separate browser workbench are optional; LAMMPS is needed only to reproduce external
 comparisons. No simulation command installs packages automatically.
 [Minimal, optional and offline installation](installation.md)
 

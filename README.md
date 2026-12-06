@@ -163,8 +163,9 @@ soft-core execution and its numerical range safeguards.
 
 The optional [local workbench](docs/workbench.md) provides an orbitable
 particle view, recorded playback, measurements, run controls and scientific
-comparison tables. It opens in your browser; the existing Tk analysis and
-movie tools remain available with `matterweave-gui --desktop`.
+comparison tables. The browser is the only GUI: its Analysis page provides
+replica and paired comparisons, thermal diagnostics, curvature plots and
+scientific/movie exports.
 
 The frontend now uses React, Next.js and TypeScript. From the GUI checkout,
 `make install`, `make build`, then `make up` install and launch it. Browser

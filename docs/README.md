@@ -76,7 +76,7 @@ animated previews and figures from the copper and fluid studies.
 ## Working with MatterWeave in Python
 
 [Install only the features you need](installation.md): the reference engine
-uses the standard library; NumPy, MPI and the desktop GUI are optional.
+uses the standard library; NumPy, MPI and the browser workbench are optional.
 
 MatterWeave keeps the simulation state, force models, and integration code
 accessible from Python. This is useful when your workflow needs custom

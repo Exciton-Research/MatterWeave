@@ -4,8 +4,9 @@ The separate MatterWeave GUI now uses React, Next.js, TypeScript, Chart.js and
 Lucide, matching RoboGoGoGo Studio's frontend foundation. It opens a browser
 workbench with persistent
 navigation, run settings, a large orbitable particle view, recorded plots,
-playback and a run inspector. The existing Tk interface remains available for
-its detailed replica, paired-strain, curvature and movie-export tools.
+playback and a run inspector. The browser is the only GUI. Its Analysis page
+provides replica and paired comparisons, thermal diagnostics, four-state
+scientific results, curvature plots and scientific/movie exports.
 
 ![React workbench showing recorded precision-study copper at 1200 ps elapsed](workbench.png)
 
@@ -98,8 +99,9 @@ recorded copper protocol and a matching measurement-file receipt.
 
 Close the browser tab normally. Press Ctrl+C in the launching terminal to
 close the local server and request a cooperative stop for an active run.
-Closing just the tab lets the local simulation continue. Use
-`matterweave-gui --desktop` for the Tk analysis and export tools.
+Closing just the tab lets the local simulation continue. Use **Analysis** in
+the same browser for scientific comparisons and exports. Optional media and
+plots extras supply MP4 and PNG/PDF/SVG rendering; CSV needs no plotting extra.
 
 To use a remote machine, run `make up BROWSER=0` there, then on your computer:
 
@@ -115,10 +117,13 @@ separate terminals for Next.js hot reload through the same Python API.
 
 The [GUI workbench guide](https://github.com/Exciton-Research/matterweave-gui/blob/main/docs/workbench.md)
 describes recording, analysis, file boundaries and current coverage. Its
-React migration validation records 47 passing Python tests on a real Python
-3.10/Tk display, two frontend regressions, and a browser flow against actual
+historical React migration record reports 47 passing Python tests, two
+frontend regressions, and a browser flow against actual
 model-fluid and copper data. It checks both 222 historical diagnostic rows
 and the completed precision study's 132 diagnostics and five interactions,
 including compressed reports and recorded physical times. The original
 trajectory reader and scientific movie renderer remain unchanged. These are software and
 reporting checks, rather than a material-accuracy or equilibration certificate.
+The completed browser-only migration adds the Analysis page and removes the
+desktop modules. Current GUI validation covers 73 Python tests, five frontend
+tests, MP4 and figure export, and real Chromium workflows without a Tk display.

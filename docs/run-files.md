@@ -1024,7 +1024,7 @@ for protocols; set the timestep in the relevant stage instead.
 For a cooperative stop, pass `--stop-file PATH` and create that file from
 another process. The CLI stops after a completed frame and writes its final
 checkpoint. The stop path must be separate from every input and output path.
-This mechanism is also used by the desktop GUI.
+This mechanism is also used by the browser workbench.
 
 System format `lammps_binary_dump` imports a selected binary custom frame.
 Options include `frame`, `columns`, `endian`, `bigint_bytes`, `mass_by_type`,

@@ -32,14 +32,15 @@ matterweave chain --steps 100
 | Reference simulations, custom forces, minimization | None | `python -m pip install .` |
 | Array backend, checkpoints, NVT, NPT, staged protocols | NumPy >= 1.24 | `python -m pip install '.[arrays]'` |
 | Distributed fluids | NumPy, mpi4py, compatible MPI runtime/launcher | `python -m pip install '.[mpi]'`, plus your system's MPI |
-| Separate desktop GUI | Tk and the core engine; NumPy optional | See the GUI repository README |
+| Browser workbench | Core engine and a browser; NumPy optional | See the GUI repository README |
 | Comparisons against LAMMPS | NumPy and an external LAMMPS executable | Development/verification only |
-| Headless desktop testing | Tk and a virtual display such as Xvfb | Local development only |
+| Browser UI testing | Node, Playwright and Chromium | Local development only |
 
 Choose the reference backend for a standard-library installation. Requesting
 an unavailable array feature produces an installation hint; it does not change
 the environment. The core package never imports the GUI. The separate GUI
-requires Tk to launch; installing the core alone does not install it.
+serves its prebuilt React interface from Python and needs no Tk or Node at
+runtime; installing the core alone does not install it.
 
 MPI must match mpi4py and the launcher used on each host. Use your cluster's
 module/environment instructions. MPI is not needed for multiple NumPy CPU
@@ -62,8 +63,9 @@ python -m pip install --no-index --find-links wheelhouse 'matterweave[arrays]'
 
 For a standard-library runtime, build wheels for `.` and install `matterweave`
 without the arrays extra instead. Include the GUI
-wheel separately if needed. Tk and MPI are system components and must be
-provided independently; pip does not install them for this project.
+wheel separately if needed. MPI is a system component and must be provided
+independently; pip does not install it for this project. Optional GUI media
+and plots extras supply MP4 and publication-figure export.
 
 Save `python -m pip freeze` with published results. The benchmark profiler also
 records Python and NumPy versions and the operating system. General installation
