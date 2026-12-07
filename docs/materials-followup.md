@@ -89,25 +89,13 @@ python -m benchmarks.materials_followup_controls \
 
 The source seeds are 202612101-202612104. Shared source seeds across
 grid/temperature branches do not multiply the independent group count.
-Retained scheduling records identify twelve already fixed late-queue source
-cases collected on four additional spare workers. The unchanged collector
-and job inputs are reused; the main queue verifies and reuses their complete
-records. This adds no trajectories or independent seed groups.
-A subsequent private-output backfill uses the same spare workers for the
-remaining twelve fixed queued cases. Complete outputs are supplied while
-the main queue remains safely behind. In-progress files are never replaced;
-any full duplicate replays stay local and add no independent seed groups.
-The retained scheduling/completion records identify the actual case status.
-After source backfill, the same four spare workers collect the sixteen
-already fixed 64-bead melt cases. Native scheduling records identify this
-work separately from the original twelve-worker dispatcher. The frozen
-native collector and all seed groups, windows and model parameters remain
-unchanged. Complete private records are supplied only while enough earlier
-jobs remain to keep the main queue safely behind.
-The same spare capacity then collects the thirty-two already fixed fluid
-cases while the earlier long silicon jobs run. Fluid scheduling and replay
-records remain separate. This changes neither the 96-case native design
-nor the sixteen seed groups per fluid state.
+The retained scheduling, completion and replay records describe spare-worker
+collection of already fixed source, 64-bead melt and fluid cases. They
+identify any full duplicate replays without adding cases or independent
+groups. The main dispatcher verifies completed supplied records; in-progress
+output is never replaced. Scheduling changes neither the frozen producers
+nor the declared seeds, windows, model parameters or stopping rules.
+
 The hot stage must disorder the original rocksalt, and every step enforces
 a cell face above twice the cutoff. Source structural statistics use 30
 primary frames per trajectory. The first-seed final endpoint guards use

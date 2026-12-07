@@ -20,19 +20,12 @@ and polymer use sixteen seed groups per state. Silicon and salt use four.
 Salt continuations add zero new independent native parents. The independent
 source cohort has four different seed groups shared across original/doubled
 grids and temperatures; its 32 branches are not 32 independent groups.
-Source queue records retain the scheduling of twelve disjoint existing
-cases on four spare workers, with the same frozen collector and inputs.
-They add no cases or independent groups.
-The same spare workers then backfill twelve remaining fixed cases using
-private output. Scheduling records identify completed cases supplied to
-the main queue or any full duplicate replays retained locally. In-progress
-main output is never overwritten, and duplicates never add seed groups.
-Native scheduling records also identify sixteen already fixed 64-bead
-cases collected on the same spare workers after source backfill. The
-original native case list, producer and seed-group counts are unchanged.
-Separate fluid queue records identify the thirty-two fixed fluid cases
-collected on that spare capacity while long earlier jobs run. These are
-members of the same 96-case native cohort, not additional trajectories.
+Scheduling, completion and replay records identify already fixed source,
+64-bead melt and fluid cases collected on spare workers. Completed records
+are verified and reused by the main dispatcher. In-progress output is
+never replaced; any full duplicate replay remains local and adds no
+independent group. Every selected case belongs to the fixed 96-native or
+32-source design, with unchanged producers, inputs and windows.
 
 Salt continuation primary time [4,12) ps is measured after the refined
 restart and corresponds to original parent age [12,20) ps. Source primary
