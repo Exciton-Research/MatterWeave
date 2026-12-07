@@ -1,0 +1,150 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,booktabs,longtable,graphicx,hyperref,placeins}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\title{Supporting Information:\\Finite-window density underprediction in molten NaCl\\after electrostatic refinement}
+\author{@@AUTHORS@@}
+\date{Author review draft, December 2026}
+\begin{document}\maketitle
+@@AUTHOR_STATUS@@
+\section{Model parameters and numerical conventions}
+The short-range pair law is $A\exp[(\sigma-r)/b]-C/r^6+D/r^8$,
+with $b=0.317$ \AA. Signed $D$ is negative. The 9 \AA\ cutoff uses an
+energy shift, not a force shift or an analytic tail correction. Coulomb
+charges are $\pm e$; no parameter is fitted to a density reference.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Pair & $A$ (eV) & $\sigma$ (\AA) & $C$ (eV \AA$^6$) & $D$ (eV \AA$^8$)\\\midrule
+@@PAIR_TABLE@@
+\bottomrule\end{tabular}\end{center}
+Both meshes use $\alpha=0.6$ \AA$^{-1}$ and order five. The 216-ion meshes
+are $36^3/72^3$; the 512-ion meshes are $48^3/96^3$. Native thermostat
+and piston chains are reset at refinement without changing saved positions,
+velocities or cells. Source branches instead use fresh 2 ps hot preparations
+and 40 ps NPT. Their preparation histories and statistical windows differ.
+The exact source executable, compiler, FFT context and unrelated pre-existing
+granular-wall patch are in the reference-build record. No atomistic pair,
+electrostatic or NPT routine is changed by that patch.
+
+\section{Complete original comparison set}
+The original follow-up has 96 native trajectories: 32 fresh 108-atom
+argon-scaled fluid runs, 32 fresh eight-bead-melt runs, sixteen fresh silicon
+runs, and sixteen salt continuations. It also has 32 source salt branches
+from four seed groups shared across size, temperature and grid. Continuations
+add no independent native salt parents.
+
+The fluid uses the linearly force-shifted Lennard--Jones law at $2.5\sigma$~\cite{verlet},
+$\epsilon/k_B=119.8$ K, $\sigma=3.405$ \AA, $\rho^*=0.8$ and 5 fs steps.
+Sixteen fresh groups per target use $[50,250)$ ps at 89.85 and 119.8 K.
+Their reference is the same-model NIST 10000-particle equation of state;
+it is not an experimental argon reference. The WCA/FENE eight-bead chains~\cite{kg}
+use $\rho^*=0.85$, $T^*=0.8$, 64/512 beads, $\Delta t=0.005\tau$ and
+$[1000,2000)\tau$, with sixteen groups per cell. They do not probe an
+entangled-chain limit. Original Stillinger--Weber silicon~\cite{sw} uses four groups
+per 64/216-atom state, 295.65/900 K, zero pressure, 1 fs steps and
+$[10,30)$ ps. Its experimental lattice comparison is specific to the
+295.65 K vacuum reference. The full original model references and all
+parameter files are retained with the collection.
+
+Fresh fluid/melt intervals use $t_{15}=2.1314495456$; salt/silicon use
+$t_3=3.1824463053$. Size intervals envelope independent-group and
+paired-seed constructions. Pressure, energy, shape, bath and density
+diagnostics retain their original practical margins. These are pointwise
+checks without familywise error control. The new central two-state
+interval adjustment does not retroactively change this table.
+\small
+\begin{longtable}{lllll}\toprule
+Comparison & State & Contrast and 95\% interval & Margin & Outcome\\\midrule\endhead
+@@DECISION_TABLE@@
+\bottomrule\end{longtable}\normalsize
+@@DECISION_COUNTS@@
+
+\section{Measured salt bath and structure observations}
+All intervals below are pointwise seed intervals. Target labels alone do
+not establish the measured thermodynamic state. In particular, finite-window
+pressure intervals can depart from 1 bar. Coordination counts opposite-charge
+neighbors within 3.8 \AA. Number-density Bragg order is a finite-cell
+disorder diagnostic, not a melting-point or equilibration determination.
+\small\begin{longtable}{llll}\toprule
+Cohort & Target / ions & Temperature (K) & Pressure (bar)\\\midrule\endhead
+@@BATH_TABLE@@
+\bottomrule\end{longtable}
+\begin{longtable}{llll}\toprule
+Cohort & Target / ions & Unlike coordination & Bragg order\\\midrule\endhead
+@@STRUCTURE_TABLE@@
+\bottomrule\end{longtable}\normalsize
+
+\section{Every retrospective source window}
+These windows were selected after the collection for sensitivity analysis.
+They add no observations or independent replicas. The table includes both
+grids for every size and temperature. Each entry uses four seed means;
+the 40 intervals are pointwise, dependent, and not a simultaneous band.
+The calibration context is separate from statistical uncertainty.
+\small\begin{longtable}{llll}\toprule
+State / mesh & Window (ps) & Density (g/cm$^3$) & Difference from reference (\%)\\\midrule\endhead
+@@WINDOW_TABLE@@
+\bottomrule\end{longtable}
+\begin{longtable}{lll}\toprule
+State & Mesh & Late minus early density (g/cm$^3$)\\\midrule\endhead
+@@HALF_TABLE@@
+\bottomrule\end{longtable}\normalsize
+The half-window contrast compares $[25,40)$ minus $[10,25)$ ps. Inclusion
+of zero does not prove stationarity, and a pointwise interval crossing a
+practical bound is not evidence that the underlying process has drifted.
+No new pass/fail threshold is assigned retrospectively.
+
+\section{Endpoint numerical checks and retained adverse evidence}
+Seven first-seed lower-temperature final states were selected before
+collection for force/energy, derivative and NVE checks; salt/silicon also
+have matched short NPT branches. Every selection passes the recorded
+guards. This is not an assertion that all state points or model properties
+have been validated.
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Endpoint & Maximum force residual & Limit\\\midrule
+@@GUARD_TABLE@@
+\bottomrule\end{tabular}\end{center}
+Force units are eV/\AA\ for physical models and reduced units for polymer.
+@@OLD_FORCE_PARAGRAPH@@
+The source files retain every energy residual, independent energy derivative,
+both NVE timesteps, numerical tolerance and matched branch input. Local
+source agreement does not determine the absolute density or a mechanism.
+
+\section{Reproduction and public evidence}
+The evidence revision is \href{@@EVIDENCE_URL@@}{@@EVIDENCE_SHORT@@}.
+The analysis-code revision is \href{@@CODE_URL@@}{recorded separately}.
+@@VERSION_STATUS@@
+Relative to the engine checkout, the important locations are:
+\begin{itemize}
+\item \path{benchmarks/results/materials-followup}: complete unchanged evidence;
+\item \path{benchmarks/results/salt-submission}: retrospective results,
+      all 160 seed-window rows and figure files;
+\item \path{benchmarks/salt-submission-analysis.json}: retrospective design;
+\item \path{paper/submission}: manuscript, SI, author metadata and cover letter;
+\item \path{docs/media/materials-followup}: four verified coordinate recordings.
+\end{itemize}
+The data include 112 restorable native final/initial checkpoints, all 32
+compressed source coordinate histories, and every selected scalar, RDF,
+structure, preparation and numerical-control record. Four native coordinate
+histories are published; unselected native histories remain local and can
+be regenerated. A source archive was tested separately for reanalysis,
+checkpoint restoration, figure regeneration and PDF rebuilding.
+
+Install the arrays extra and scientific dependencies from the recorded
+environment. NumPy, SciPy and Matplotlib are needed for the retrospective
+analysis; PyMuPDF checks the PDFs and Tectonic builds them. From the engine
+checkout, the complete sequence is:
+\begin{verbatim}
+python -m benchmarks.analyze_salt_submission
+python paper/generate_salt_submission.py
+tectonic --keep-logs paper/submission/manuscript.tex
+tectonic --keep-logs paper/submission/supporting-information.tex
+python paper/verify_salt_submission.py
+\end{verbatim}
+Use the verifier's \texttt{--require-ready} option before journal upload.
+It must fail while required author metadata and author confirmations are
+missing. An integrity pass is not author approval or peer review.
+\begin{thebibliography}{20}
+@@SI_BIBLIOGRAPHY@@
+\end{thebibliography}
+\end{document}

@@ -3,6 +3,7 @@ recursive-include release *.json
 recursive-include docs *.md *.json *.png *.gif *.mp4
 recursive-include devtools *.py
 recursive-include paper *.md *.tex *.bib *.json *.csv *.py *.pdf *.png
+include paper/submission/submission-source.zip
 recursive-include examples *
 recursive-include tests *.py
 recursive-include tests/fixtures *
@@ -18,6 +19,8 @@ include benchmarks/materials-precision-protocol.json
 include benchmarks/materials-salt-thermal-protocol.json
 include benchmarks/materials-followup-literature.json
 include benchmarks/materials-followup-data.md
+include benchmarks/salt-submission-analysis.json
+include benchmarks/salt-submission-data.md
 include benchmarks/materials-followup-reference-build.json
 include benchmarks/materials-followup-reference-wall.patch
 include benchmarks/materials-campaign-data.md
@@ -43,6 +46,7 @@ recursive-include docs/media/system-expansion *.mjs
 recursive-include benchmarks/results/materials-campaign *
 recursive-include docs/media/materials-campaign *.mjs
 recursive-include benchmarks/results/materials-followup *
+recursive-include benchmarks/results/salt-submission *
 recursive-include docs/media/materials-followup *.mjs
 include benchmarks/results/copper-ensemble/analysis.json
 include benchmarks/results/copper-mechanism/analysis.json
