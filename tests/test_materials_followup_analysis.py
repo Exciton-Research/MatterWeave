@@ -1,6 +1,9 @@
 """Seed counts, paired sensitivity and uncertainty scope in the follow-up."""
 
 from unittest import TestCase, skipUnless
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 try:
     import numpy as np
@@ -8,7 +11,9 @@ except ImportError:
     np=None
 
 if np is not None:
-    from benchmarks.analyze_materials_followup import interval,independent,size_contrast
+    from benchmarks.analyze_materials_followup import interval,independent,size_contrast,read_parent
+    from benchmarks.materials_followup import SALT
+    from benchmarks.system_studies import digest
 
 
 @skipUnless(np is not None,'requires NumPy')
@@ -39,3 +44,25 @@ class FollowupIntervals(TestCase):
         self.assertAlmostEqual(result['mean'],0)
         self.assertAlmostEqual(result['standard_error'],np.sqrt(5/6))
         self.assertEqual(result['groups'],[4,4])
+
+    def test_reanalysis_rejects_decimated_but_self_consistent_trace(self):
+        # Explicit toy observations exercise the fixed cadence and arithmetic,
+        # without running dynamics or supplying scientific measurements.
+        with TemporaryDirectory() as temporary:
+            folder=Path(temporary)
+            for sample,valid in ((.02,True),(.04,False)):
+                times=np.arange(round(12/sample)+1)*sample
+                values=2*times+3
+                np.savetxt(folder/'scalars.csv',np.column_stack((times/.002,times,values)),
+                    delimiter=',',header='step,time,toy',comments='')
+                (folder/'rdf.csv').write_text('r,g\n1,1\n')
+                mask=(times>=4)&(times<12);late=times>=8
+                note=dict(family='salt',dt=.002,protocol_sha256=digest(SALT),sample_rows=int(mask.sum()),
+                    means=dict(toy=float(values[mask].mean())),late_minus_early=dict(toy=float(
+                        values[mask&late].mean()-values[mask&~late].mean())),
+                    artifacts={p.name:digest(p) for p in folder.glob('*.csv')})
+                (folder/'summary.json').write_text(json.dumps(note))
+                if valid:
+                    self.assertAlmostEqual(read_parent(folder,digest(SALT))['late_minus_early']['toy'],8.)
+                else:
+                    with self.assertRaisesRegex(ValueError,'cadence'):read_parent(folder,digest(SALT))

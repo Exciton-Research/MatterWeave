@@ -52,13 +52,18 @@ def read_parent(folder,protocol_sha,source=False):
         if not (folder/name).is_file():raise ValueError('Missing observations: '+str(folder/name))
     rows=np.genfromtxt(folder/'scalars.csv',delimiter=',',names=True)
     if source:
-        warm,end=note['warm'],note['end']
+        p=json.loads(SALT.read_text());d=p['design']
+        warm,end,sample,dt=d['source_warm_ps'],d['source_end_ps'],d['source_sample_ps'],p['salt']['dt']
+        if (note['warm'],note['end'])!=(warm,end):raise ValueError('Source primary window changed')
     else:
         p=json.loads((SALT if note['family']=='salt' else PRECISION).read_text())[note['family']]
-        warm,end=p['warm'],p['end']
+        warm,end,sample,dt=p['warm'],p['end'],p['sample'],p['dt']
+        if 'hot_time' in p and not (folder/'preparation.csv').is_file():raise ValueError('Missing hot-stage trace')
+    if note['dt']!=dt:raise ValueError('Production timestep changed')
+    if len(rows)!=round(end/sample)+1:raise ValueError('Incomplete fixed scalar cadence')
     if not all(np.isfinite(rows[k]).all() for k in rows.dtype.names):
         raise ValueError('Non-finite retained trajectory')
-    stride=rows['step'][1]-rows['step'][0]
+    stride=round(sample/dt)
     np.testing.assert_allclose(np.diff(rows['step']),stride,rtol=0,atol=0)
     np.testing.assert_allclose(rows['time'],rows['step']*note['dt'],rtol=1e-13,atol=1e-12)
     np.testing.assert_allclose([rows['time'][0],rows['time'][-1]],[0,end],rtol=0,atol=1e-12)
@@ -73,6 +78,7 @@ def read_parent(folder,protocol_sha,source=False):
         structural=np.genfromtxt(folder/'structure.csv',delimiter=',',names=True)
         if len(structural)!=note['structure']['samples'] or len(structural)!=30:
             raise ValueError('Incomplete primary source structure frames')
+        np.testing.assert_allclose(structural['time'],np.arange(warm,end),rtol=0,atol=1e-12)
         for key in ('crystal_order','unlike_coordination'):
             np.testing.assert_allclose(structural[key].mean(),note['structure'][key],rtol=2e-12,atol=1e-12)
         if note['hot_order']>=.1:raise ValueError('Salt source preparation did not melt')
