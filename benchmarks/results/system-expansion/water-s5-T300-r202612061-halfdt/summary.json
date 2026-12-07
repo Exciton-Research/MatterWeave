@@ -1,0 +1,49 @@
+{
+  "case": "water-s5-T300-r202612061-halfdt",
+  "family": "water",
+  "side": 5,
+  "target": 300,
+  "seed": 202612061,
+  "half_dt": true,
+  "particles": 375,
+  "dt": 0.00025,
+  "time_unit": "ps",
+  "steps": 16000,
+  "sample_rows": 300,
+  "lengths": [
+    15.521523257331413,
+    15.521523257331413,
+    15.521523257331413
+  ],
+  "means": {
+    "temperature": 300.4550853698128,
+    "potential_per_particle": -0.15462030113443886,
+    "total_per_particle": -0.1288326208482483,
+    "pressure": 0.000572271850263703,
+    "coordination": 5.150346666666667,
+    "hbonds": 1.78296,
+    "rigid_error": 8.136594435252201e-11,
+    "msd": 2.6011109211353847
+  },
+  "late_minus_early": {
+    "temperature": 1.4767698727726497,
+    "potential_per_particle": -4.8672773302338435e-06,
+    "total_per_particle": 0.00012188201462626225,
+    "pressure": 0.00043129143365707963,
+    "coordination": 0.06111999999999895,
+    "hbonds": -0.007840000000000291,
+    "rigid_error": -4.1402437034313066e-14,
+    "msd": 2.2755643571011577
+  },
+  "end_msd": 5.7645539211840084,
+  "max_rigid_error": 8.164846576619311e-11,
+  "elapsed_seconds": 277.9899113259744,
+  "protocol_sha256": "0573536064b3e731128a9fe89ba344c24a1baddddb1756bea51e82cbb44db736",
+  "collector_sha256": "c7c7046ee5244e622bd0f1fd9477daf2f280ead33f14eec5702d54259e66ba3a",
+  "artifacts": {
+    "scalars.csv": "13e8e3a06f3a4042594dce2bf205f280813759c3c935c8652858b199385ed843",
+    "configurations.npz": "31bf3de4a95481da421f28994aa4d23f4bf0bf4a737c52b39d22aad4d56e33ad",
+    "rdf.csv": "ca92f313f5c4fd04e27e40e88d3afec6e21423b1ce02b751b0bfc5604ce4cb7e",
+    "final-checkpoint.npz": "5738bc464b144b8d176ea13badcc18674d5b492fd1297e92f8c8c40a78bfd200"
+  }
+}
