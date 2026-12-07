@@ -22,6 +22,15 @@ remain unchanged. Zero inclusion alone does not establish equivalence.
 Every outcome is reported after its complete fixed cohort; there is no
 optional stopping or pooling with the preceding observations.
 
+The protocol copies retain unchanged model and helper tables for families
+and controls that are not rerun here. The `design` fields and environment
+job lists identify the actual collected cases. Inherited inactive entries
+do not add trajectories. The preserved reference file's four-group context
+describes the preceding campaign; the new precision intervals use the
+sixteen/four-group counts above. External reference uncertainties are unchanged.
+The original analytic LJ check evaluates the force-shifted law at 1.3 sigma;
+its legacy protocol label does not denote a pair-minimum or cutoff evaluation.
+
 The silicon diagnostics additionally declare practical bounds of 1% of the
 temperature target and 100 bar for pressure. These assess the finite-window
 bath variables; they are not experimental model-accuracy tolerances.
