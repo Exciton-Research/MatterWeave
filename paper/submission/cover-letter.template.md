@@ -19,6 +19,12 @@ finite-window evidence, including every original inconclusive diagnostic.
 The manuscript distinguishes numerical consistency from thermodynamic
 accuracy and describes the remaining limits on equilibrium interpretation.
 
+Earlier public working reports in the same repository contain the underlying
+observations and controls. This draft adds the retrospective window analysis
+and focused physical presentation. The corresponding author must disclose
+these versions and confirm compliance with the journal's prior-publication
+policy before sending this letter.
+
 The original evidence is available at @@EVIDENCE_URL@@. Analysis code and
 manuscript-generation materials are available at @@CODE_URL@@. The
 supporting information retains all original 22 comparisons and the new

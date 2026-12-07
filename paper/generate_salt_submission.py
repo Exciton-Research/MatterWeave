@@ -52,7 +52,7 @@ def missing_metadata(meta):
             missing.append(label)
     for key, label in (
             ('all_authors_approve', 'Approval by every author'),
-            ('originality_and_exclusive_submission_confirmed', 'Originality and exclusive-submission declaration'),
+            ('originality_and_exclusive_submission_confirmed', 'Originality, prior-version compliance and exclusive-submission declaration'),
             ('references_and_scientific_claims_reviewed', 'Human author review of references and scientific claims'),
             ('ai_disclosure_reviewed', 'Review of the computational-assistance disclosure'),
             ('journal_choice_confirmed', 'Target-journal confirmation'),
