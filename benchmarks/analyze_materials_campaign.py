@@ -186,6 +186,9 @@ def publish(data, controls, out):
             raise ValueError('Finish every family numerical control before publishing')
     if not (controls/'static.json').is_file():
         raise ValueError('Finish the analytic and static controls before publishing')
+    salt = json.loads((controls/'salt.json').read_text())
+    if not salt['passed'] and not (controls/'salt-refinement/results.json').is_file():
+        raise ValueError('Retain the completed salt refinement report alongside its original failures')
     out.mkdir(parents=True, exist_ok=False)
     p = json.loads(PROTOCOL.read_text())
     for job in jobs_for(data, None):
@@ -318,12 +321,17 @@ def main():
                  or f.name in ('protocol.json', 'environment.json')]
     artifacts = {str(f.relative_to(data)):digest(f) for f in files}
     numerical = None
+    refined = None
     if (data/'controls').is_dir() and args.family == 'all':
         numerical = {family:json.loads((data/'controls'/(family+'.json')).read_text())['passed'] for family in FAMILIES}
+        path = data/'controls/salt-refinement/results.json'
+        if path.is_file():
+            refined = json.loads(path.read_text())['passed']
     write_json(args.out/'verification.json', dict(passed=True, protocol_sha256=digest(PROTOCOL),
         analysis_protocol_sha256=digest(ANALYSIS), families=list(reports),
         thermal_trajectories=sum(r['thermal_trajectories'] for r in reports.values()),
         numerical_control_status=numerical,
+        separate_salt_mesh_refinement_passed=refined,
         parent_statistics_recomputed_from_all_scalar_traces=True, artifacts=artifacts,
         scope='Analysis and data integrity, not a claim that every practical comparison passed or every physical model is accurate.'))
 

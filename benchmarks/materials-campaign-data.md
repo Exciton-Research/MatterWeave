@@ -58,6 +58,14 @@ identified by SHA256 and a pinned public source URL in the methods guide.
 Absolute paths in original source inputs record the original local setup;
 the driver creates new inputs for the supplied potential location.
 
+All four original salt source-force checks exceed their fixed bound at
+36^3/48^3 meshes. Those failures are retained. The separately registered
+`controls/salt-refinement` doubles the meshes at the same endpoints and
+reuses the original numerical bounds. Its short controls add no independent
+parents and do not replace the original thermal salt trajectories or density
+statistics. The original and refined outcomes remain separate in every
+verification receipt and in the scientific report.
+
 Recompute all seed statistics and figures from this repository root:
 
 ```bash
