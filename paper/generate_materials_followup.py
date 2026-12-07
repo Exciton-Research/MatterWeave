@@ -326,7 +326,7 @@ density. Protocol and producer identities accompany the evidence.
 \section{Results and physical interpretation}
 \subsection{Fresh precision for the four unresolved comparisons}
 '''
-    tex+=abstract.split('The refined')[0]+'\n'
+    tex+=abstract.split('The refined')[0].rstrip()+'\n'
     tex+=r'\begin{center}\small\begin{tabular}{llll}\toprule Comparison & Contrast and 95\% interval & Margin & Outcome\\\midrule'+'\n'
     for row in primary:
         name=f'Fluid {row["target"]:g} K' if row['family']=='argon' else 'Melt '+row['comparison']
