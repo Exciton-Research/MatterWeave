@@ -237,8 +237,8 @@ not asserted to sample equilibrium. Sixteen fresh seed groups use
 $\Delta t=0.005\tau$ and primary window $[1000,2000)\tau$.
 The chain statistic is
 $R_g^2=N_c^{-1}\sum_i|\mathbf r_i-\mathbf r_{\rm cm}|^2$, averaged over
-unwrapped chains. Short eight-bead chains do not establish entanglement
-physics or asymptotic chain-length scaling.
+unwrapped chains, with $N_c=8$ beads per chain. Short eight-bead chains do
+not establish entanglement physics or asymptotic chain-length scaling.
 
 \subsection{Silicon and molten sodium chloride}
 The original Stillinger--Weber silicon parameters~\cite{sw} describe
@@ -254,8 +254,8 @@ finite-cell sampling and classical model error.
 
 The salt short-range law is
 \begin{equation}
- u_{ij}^{\rm sr}(r)=A_{ij}\exp[(\sigma_{ij}-r)/0.317\,\mathrm{\AA}]
-                 -C_{ij}/r^6+D_{ij}/r^8.
+ u_{ij}^{\rm sr}(r)=A_{ij}\exp[(\sigma_{ij}-r)/\rho]
+                 -C_{ij}/r^6+D_{ij}/r^8,\quad\rho=0.317\,\text{\AA}.
 \end{equation}
 We retain Shah et al.'s Table I and Eq. (1) conventions~\cite{shah},
 including negative tabulated $D$ with the explicit positive sign before
