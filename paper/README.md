@@ -1,5 +1,16 @@
 # MatterWeave scientific working papers
 
+The focused [molten-NaCl author-review manuscript](submission/manuscript.pdf)
+centers on finite-window density underprediction after electrostatic
+refinement. Its [SI](submission/supporting-information.pdf) preserves all
+original diagnostics and the forty retrospective source-window combinations.
+The [submission package](submission/README.md),
+[cover letter](submission/cover-letter.md) and
+[preparation guide](../docs/paper-submission.md) are complete for author
+review. Author identities, declarations, reuse licenses and final journal
+confirmation remain unprovided. It has not been submitted; an integrity
+check must not be described as author approval or editorial acceptance.
+
 The latest [material article](materials-followup.pdf) studies sampling
 precision and electrostatic resolution in fluids, silicon, molten NaCl and
 short-chain melts. It adds 80 fresh native trajectories, sixteen refined

@@ -5,6 +5,12 @@ can represent an atom, a coarse-grained bead, a sphere or a rigid body.
 Compose explicit interactions, run simulations, analyze physical observations
 and continue saved array-backed runs.
 
+The [focused molten-NaCl manuscript](paper/submission/manuscript.pdf) and
+[supporting information](paper/submission/supporting-information.pdf) now
+separate the density discrepancy from numerical and window sensitivity.
+The [submission guide](docs/paper-submission.md) gives the author-review
+package and the metadata and confirmations still needed before submission.
+
 [![Recorded refined-mesh molten NaCl continuation in the browser renderer](docs/media/materials-followup/salt.gif)](docs/media/materials-followup/salt.mp4)
 
 The [fixed precision and salt follow-up](docs/materials-followup-results.md)

@@ -2,6 +2,13 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
+- A focused molten-NaCl author-review package adds a physical manuscript,
+  SI, cover letter, portable sources and signed-value/claim verification.
+  Retrospective reanalysis retains all forty source state/window combinations
+  and 160 seed means without adding trajectories or changing original
+  decisions. Readiness remains false while actual author identities,
+  declarations, reuse licenses and required confirmations are missing.
+
 - A separate fixed follow-up adds 80 fresh native material trajectories,
   sixteen doubled-mesh salt thermal continuations and 32 long source
   controls from four separate source seed groups. Three of four targeted
