@@ -19,3 +19,7 @@ benchmarks/results/system-expansion/** -text
 benchmarks/results/system-expansion/**/scalars.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Third-party reference output retains the executable's original spacing.
 benchmarks/results/system-expansion/controls/**/screen.txt -whitespace
+
+# Preserve the fresh-material observations and reference console output.
+benchmarks/results/materials-campaign/** -text
+benchmarks/results/materials-campaign/controls/**/screen.txt -whitespace

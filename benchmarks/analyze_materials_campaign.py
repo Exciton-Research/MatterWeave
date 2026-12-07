@@ -201,6 +201,7 @@ def publish(data, controls, out):
     shutil.copyfile(PROTOCOL, out/'protocol.json')
     shutil.copyfile(ANALYSIS, out/'analysis-protocol.json')
     shutil.copyfile(REFERENCES, out/'reference.json')
+    shutil.copyfile(ROOT/'benchmarks/materials-campaign-data.md', out/'README.md')
     shutil.copyfile(data/'environment.json', out/'environment.json')
     shutil.copytree(controls, out/'controls', ignore=shutil.ignore_patterns('dump'))
 
@@ -223,11 +224,10 @@ def figures(data, reports, out):
                 if water_cutoff:
                     rows = [s for s in report['states'] if s['side'] == p['sides'][-1] and s['variant'] == ('base' if index == 0 else 'longcut')]
                 values = [r['observations'][key] for r in rows]
-                separation = (p['temperatures'][1]-p['temperatures'][0])*.025
-                axis.errorbar([r['target']+(index-.5)*separation for r in rows], [v['mean'] for v in values],
-                    yerr=[v['high']-v['mean'] for v in values], fmt='o-', capsize=3, color=colors[index],
+                axis.errorbar([r['target'] for r in rows], [v['mean'] for v in values],
+                    yerr=[v['high']-v['mean'] for v in values], fmt='o-' if index == 0 else 's--', capsize=3, color=colors[index],
                     label=('6 A' if index == 0 else '7.5 A') if water_cutoff else f'N={rows[0]["particles"]}')
-            axis.set(xlabel='Temperature (reduced)' if family == 'polymer' else 'Temperature (K)', ylabel=label)
+            axis.set(xlabel='Target temperature (reduced)' if family == 'polymer' else 'Target temperature (K)', ylabel=label)
             axis.legend(frameon=False)
         if family == 'argon':
             by_temperature(axes[0, 0], 'pressure_reduced', 'Reduced pressure')

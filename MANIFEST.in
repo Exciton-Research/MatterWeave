@@ -10,6 +10,10 @@ include benchmarks/*.py
 include benchmarks/system-expansion-protocol.json
 include benchmarks/polymer-relaxation-protocol.json
 include benchmarks/water-spatial-protocol.json
+include benchmarks/materials-campaign-protocol.json
+include benchmarks/materials-campaign-references.json
+include benchmarks/materials-analysis-protocol.json
+include benchmarks/materials-campaign-data.md
 include benchmarks/requirements-science.txt
 prune benchmarks/results
 include benchmarks/results/*/README.md
@@ -25,6 +29,8 @@ recursive-include benchmarks/results/scope-audit *
 recursive-include benchmarks/results/audit-fixes *
 recursive-include benchmarks/results/system-expansion *.md *.json *.csv *.npz *.png *.pdf *.run *.data *.txt
 recursive-include docs/media/system-expansion *.mjs
+recursive-include benchmarks/results/materials-campaign *
+recursive-include docs/media/materials-campaign *.mjs
 include benchmarks/results/copper-ensemble/analysis.json
 include benchmarks/results/copper-mechanism/analysis.json
 include benchmarks/results/copper-sampling/analysis.json
