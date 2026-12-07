@@ -131,11 +131,9 @@ negative tabulated D with the explicit +D/r8 term; C and D carry eV A6 and
 eV A8. This campaign uses PPPM, while that paper uses damped shifted-force
 Coulomb, so its simulation predictions are not matched references.
 [Malescio et al. (1985)](https://doi.org/10.1080/00319108508081001) reported
-pressure overprediction, equivalently atmospheric-density underprediction,
-for an earlier Born-Mayer pair model. That study supplies qualitative context
-only: different parameters, temperature and approximation prevent a numerical
-match. Our runs do not isolate polarization, many-body physics, cutoff bias
-or the microscopic cause of a density discrepancy.
+atmospheric-density underprediction with an earlier Born-Mayer pair model.
+Different conditions and parameters prevent a quantitative match. We do not
+identify a microscopic cause here.
 
 ![Salt density, source grid contrasts and disorder](../benchmarks/results/materials-followup/salt-source.png)
 
@@ -397,16 +395,12 @@ is a structural diagnostic, not proof of phase coexistence or a melting point.
 The full temperature and pressure observations are given below. Density
 window and grid decisions remain separate from the experimental comparison.
 
-An earlier Born--Mayer pair-model analysis reported pressure overprediction
-at experimental NaCl density, equivalently an underestimated atmospheric
-equilibrium density~\cite{malescio}. Its Table I gives 1.3 kbar at 1148 K
-versus experimental zero pressure. This is qualitative context only:
-temperature, parameters, approximation and truncation differ from the present
-model. That work's structural inversion discusses many-body effects; our
-density comparison does not isolate polarization or establish a microscopic
-cause. Finite cells, finite windows, cutoff conventions and physical pair-model
-transferability remain separate possible contributors. Agreement between
-engines at matched numerical settings cannot remove a shared model bias.
+An earlier Born--Mayer pair theory predicts 1.3 kbar at 1148 K and
+experimental NaCl density, versus experimental zero~\cite{malescio}.
+Its atmospheric-density underprediction provides qualitative context only;
+conditions and parameters differ. Our comparison does not isolate polarization
+or establish a microscopic cause. Finite cells, windows, cutoff conventions
+and model choices remain separate possible contributors.
 
 \section{Complete diagnostics and numerical controls}
 '''
