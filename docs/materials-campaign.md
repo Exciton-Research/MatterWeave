@@ -92,6 +92,13 @@ cutoff and window contrasts pair the parents. Size contrasts use independent
 group standard errors and the conservative same t multiplier. These
 exploratory intervals have no multiple-comparison correction.
 
+An [additional analysis record](../benchmarks/materials-analysis-protocol.json),
+fixed before computing the new size contrasts, addresses shared seeds across
+sizes. It retains the declared independent-group interval and adds a paired
+seed sensitivity interval. Practical size checks require the envelope of both
+intervals to lie inside the margin. This conservative clarification leaves
+all collection parameters and original intervals unchanged.
+
 Practical checks require the entire interval to fall inside both bounds.
 The large-polymer early/late Rg^2 margin is 0.05 sigma^2; its size-comparison
 margin is 0.10 sigma^2. These are about 3% and 6% of the earlier planning

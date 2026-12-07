@@ -1,0 +1,13 @@
+{
+  "schema": "matterweave-materials-analysis-v1",
+  "timing": "Fixed before computing or inspecting new campaign size contrasts. Collection has started; initial argon and small-silicon runs are complete. This additional conservative size sensitivity clarifies shared seeds, without changing any collection parameter or deleting the original analysis rule.",
+  "base_protocol": "materials-campaign-protocol.json",
+  "parent_interval": "Mean +/- t(0.975,3) times sample standard deviation / sqrt(4). Four independent seed groups within state, never frames.",
+  "paired": "Temperature, cutoff and early/late contrasts use the aligned four seed differences.",
+  "size_registered": "Retain the originally specified independent-group standard error with t(3).",
+  "size_sensitivity": "Shared seeds may correlate preparations across sizes. Also compute the paired-seed interval. Report the envelope of the registered and paired intervals, and require both intervals to lie within the practical margin before a size-equivalence statement. No independence assumption across sizes is needed for the paired interval.",
+  "reference_lj": "Conservative t(3) multiplier on sqrt(simulation_seed_SE^2 + published_reference_SE^2), widened by the half-step of displayed reference rounding. Rounded pressure half-steps are 0.00005 (T*=0.75), 0.0005 (T*=1); energy half-step is 0.0005 at both states.",
+  "reference_experiment": "Report simulation-minus-reference differences with simulation seed intervals. CODATA metrological standard uncertainty and Janz historical calibration accuracy are shown separately, not treated as trajectory standard errors or proof of model accuracy.",
+  "decisions": "A full pointwise interval inside both practical bounds meets the stated margin. A resolved nonzero difference may still be practically small. An interval merely including zero is inconclusive unless the whole interval lies inside both bounds.",
+  "interpretation": "All results remain finite-cell, finite-window observations of specified Hamiltonians. No familywise error control, transport plateau, new independent parents from branches, or generic force-field transferability is claimed."
+}

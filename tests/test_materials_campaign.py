@@ -11,10 +11,25 @@ if np is not None:
     from benchmarks.materials_campaign import (DIAMOND, build_system, lattice,
         observations, salt_observations, shuffled_chains, tetrahedral_order)
     from matterweave.array_md import periodic_md
+    from benchmarks.analyze_materials_campaign import decision, size_contrast
 
 
 @skipUnless(np is not None, 'requires NumPy')
 class MaterialPreparations(TestCase):
+    def test_shared_seed_sensitivity_covers_negative_size_correlation(self):
+        result = size_contrast([1., 2., 3., 4.], [4., 3., 2., 1.])
+        self.assertAlmostEqual(result['mean'], 0.)
+        self.assertLess(result['low'], result['registered_interval']['low'])
+        self.assertEqual(result['low'], result['paired_sensitivity_interval']['low'])
+        self.assertEqual(result['high'], result['paired_sensitivity_interval']['high'])
+
+    def test_zero_inclusion_is_not_a_practical_margin_check(self):
+        self.assertEqual(decision(dict(low=-.06, high=.06), .05)['status'], 'inconclusive')
+        result = decision(dict(low=.01, high=.04), .05)
+        self.assertEqual(result['status'], 'within_margin')
+        self.assertTrue(result['excludes_zero'])
+        self.assertEqual(decision(dict(low=.06, high=.09), .05)['status'], 'beyond_margin')
+
     def test_tail_swaps_preserve_occupancy_and_bond_length(self):
         for side in (4, 8):
             x, accepted = shuffled_chains(side, np.random.default_rng(7741), 100)
