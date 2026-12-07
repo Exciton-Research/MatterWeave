@@ -2,6 +2,15 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
+- Additional-system studies collect 48 independent FCC aluminium, eight-bead
+  polymer and SPC/E-parameterized water parents across two sizes and two
+  temperatures, with source comparisons and numerical controls. Separate
+  longer polymer continuations and water spatial-electrostatics controls
+  preserve the original observations and remaining sampling limitations.
+  Published traces, six current WebGL movies, a scientific results guide and
+  a verified six-page study report are included in the source distribution.
+  Reduced-time movies explicitly display tau.
+
 - The README and study guides embed recorded-coordinate GIFs, full-video links
   and result figures. Four verified MP4s, two complete-frame GIF previews and
   figure PNGs are included for offline source-archive documentation.

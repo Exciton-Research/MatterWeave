@@ -13,6 +13,16 @@ The latest precision-study preview shows the first 81 primary frames from
 [Full MP4](docs/media/webgl/main-C.mp4) |
 [Simulation videos and scientific figures](docs/gallery.md).
 
+[![Rigid water at 350 K in the current WebGL renderer](docs/media/system-expansion/water-T350.gif)](docs/media/system-expansion/water-T350.mp4)
+
+New [aluminium, polymer and water studies](docs/system-expansion-results.md)
+add 48 independent primary trajectories across two sizes and temperatures,
+with matched source calculations, longer chain-relaxation measurements and
+electrostatic precision controls. See the
+[six recorded simulation movies](docs/media/system-expansion/README.md) and
+[scientific study report](paper/system-expansion.pdf) for the observations
+and their stated sampling limits.
+
 These movies now use the browser workbench's WebGL renderer.
 [Watch the interactive browser workflow (MP4)](docs/browser-workbench/walkthrough.mp4)
 for run controls, playback, model building and analysis.

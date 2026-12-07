@@ -7,6 +7,10 @@ and rigid water with SPC/E parameters. The fixed
 sizes, windows, comparisons and numerical checks before collection. The
 twenty-step cost pilots and initialization pilots are excluded from results.
 
+The completed [results](system-expansion-results.md) include the measured
+responses, all window diagnostics, a longer polymer follow-up and a water
+electrostatic precision study. The original records remain unchanged.
+
 ## Systems and measurements
 
 | System | Sizes | Temperatures | Preparation + sampling | Main observations |
@@ -85,7 +89,9 @@ establish matching rigid-water dynamics.
 
 ## Reproduction
 
-Install the engine's array extra. Supply LAMMPS's `Al_mm.eam.fs` with SHA256
+The collectors require the engine's array extra; regenerating figures also
+requires Matplotlib. These source-checkout tools are not installed as engine
+runtime commands. Supply LAMMPS's `Al_mm.eam.fs` with SHA256
 `6c9b9351a06ee7986ac54266485f5bc759c1f82f1fba5cfc860ad97caba163b5`.
 The collector checks this hash. Run from the engine checkout, selecting new
 output directories:
@@ -99,6 +105,34 @@ python -m benchmarks.system_study_controls \
   --al-potential ../potentials/Al_mm.eam.fs
 python -m unittest tests.test_system_studies -v
 ```
+
+The exact table is available in the
+[pinned LAMMPS source](https://raw.githubusercontent.com/lammps/lammps/06428256f980b63d014d81b9ad973a6141976a1b/potentials/Al_mm.eam.fs).
+The corresponding reference source revision is
+`06428256f980b63d014d81b9ad973a6141976a1b`.
+
+The original polymer chain-shape window differences motivated a separately
+fixed follow-up. Its sixteen exact continuations run from 40 to 240 tau,
+with primary window [160,240), without adding independent parents. The
+water energy-conservation floor motivated a separately fixed comparison
+of timestep, mesh and Ewald split settings. Run these into new directories
+after the original campaign:
+
+```bash
+python -m benchmarks.polymer_relaxation \
+  --production build/system-expansion/production \
+  --out build/system-expansion/polymer-relaxation --workers 4
+python -m benchmarks.water_spatial \
+  --production build/system-expansion/production \
+  --out build/system-expansion/water-spatial
+```
+
+Their [polymer protocol](../benchmarks/polymer-relaxation-protocol.json) and
+[water protocol](../benchmarks/water-spatial-protocol.json) are preserved
+alongside the original protocol. The follow-up observations are dependent
+on the original parents. In particular, the later 512-bead, higher-temperature
+gyration window difference still excludes zero. The refined water settings
+have short NVE evidence, rather than a new thermal-ensemble study.
 
 The local reference needs the MOLECULE and KSPACE packages. Per-case output
 retains scalar CSVs, RDF CSVs, sampled full-precision coordinates, complete

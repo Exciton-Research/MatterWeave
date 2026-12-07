@@ -1,5 +1,19 @@
 # MatterWeave scientific working papers
 
+The completed additional-system study reports temperature response in
+FCC aluminium, short-chain melts and rigid water with SPC/E parameters:
+[report PDF](system-expansion.pdf), [source](system-expansion.tex),
+[results and figures](../docs/system-expansion-results.md),
+[data selection](../benchmarks/results/system-expansion/README.md), and
+[PDF verification](system-expansion-verification.json).
+It retains 48 independent primary trajectories and distinguishes the sixteen
+longer polymer continuations from new independent parents. The original
+chain-relaxation signal and water spatial-error floor remain in the evidence;
+the separate follow-ups measure their sensitivity. The later higher-temperature
+polymer window still differs, so the report makes no general chain-equilibration
+claim. This exploratory study report supplements the fluid and copper articles
+below; it is not a submitted or accepted paper.
+
 The main article, `manuscript.pdf`, studies an intermediate-coupling sampling
 bottleneck in a Lennard-Jones fluid. It connects local excluded-volume
 structure to configurational overlap, replica uncertainty and the cost of

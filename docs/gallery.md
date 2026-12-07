@@ -4,6 +4,21 @@ These visuals come from retained simulation coordinates and verified
 analysis. Follow the study links for the models, protocols, complete
 observations and interpretation.
 
+## Aluminium, short-chain melts and rigid water
+
+The [additional-system study](system-expansion-results.md) measures
+fixed-volume thermal pressure, chain conformation and water's radial/angular
+neighbors. It includes 48 independent primary runs, separately fixed longer
+polymer continuations and water spatial-precision controls.
+
+| FCC aluminium at 600 K | Eight-bead melt at reduced temperature 1.2 | Water at 350 K |
+| --- | --- | --- |
+| [![Recorded Al trajectory](media/system-expansion/aluminium-T600.gif)](media/system-expansion/aluminium-T600.mp4) | [![Recorded polymer continuation](media/system-expansion/polymer-T1p2.gif)](media/system-expansion/polymer-T1p2.mp4) | [![Recorded water trajectory](media/system-expansion/water-T350.gif)](media/system-expansion/water-T350.mp4) |
+
+[All six movies, model/time definitions and rendering checks](media/system-expansion/README.md).
+Polymer time is explicitly reduced tau. Movies retain the final window
+endpoint, use arbitrary display radii and do not establish equilibration.
+
 ## Precision-study copper in the current WebGL renderer
 
 These movies use the browser workbench's shaded WebGL particle renderer,

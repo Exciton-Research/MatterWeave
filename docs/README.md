@@ -7,6 +7,8 @@ documentation by task.
 
 The [visual gallery](gallery.md) brings together recorded simulation videos,
 animated previews and figures from the copper and fluid studies.
+The completed [aluminium, polymer and water studies](system-expansion-results.md)
+add physical observations, sampling diagnostics and six more WebGL movies.
 
 ## Start and run
 
@@ -21,6 +23,9 @@ animated previews and figures from the copper and fluid studies.
 - [Distributed-fluid scope](mpi.md)
 
 ## Models and scientific workflows
+
+- [Additional-system methods: aluminium, short-chain melts and water](system-expansion.md)
+- [Completed temperature responses, numerical controls and videos](system-expansion-results.md)
 
 - [Supported combinations and limitations](native-coverage.md)
 - [Model and backend support matrix](support-matrix.md)
