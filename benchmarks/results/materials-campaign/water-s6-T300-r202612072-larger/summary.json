@@ -1,0 +1,50 @@
+{
+  "case": "water-s6-T300-r202612072-larger",
+  "family": "water",
+  "side": 6,
+  "target": 300.0,
+  "seed": 202612072,
+  "variant": "larger",
+  "particles": 648,
+  "dt": 0.0005,
+  "time_unit": "ps",
+  "ensemble": "NVT",
+  "protocol_sha256": "c2a6067a76b268d5cd5240105f10d9e7deece789f4b6a65b867be554faa92066",
+  "program_sha256": "8d275723a57a466b6bdcaaa0a72c6f4ca2282945b831657a48789b61303200d0",
+  "preparation": {
+    "spacing": 3.1043046514662826,
+    "variant": "larger"
+  },
+  "sample_rows": 300,
+  "elapsed_seconds": 773.4084506111685,
+  "means": {
+    "temperature": 298.3638287991196,
+    "potential_per_particle": -0.15814353212494253,
+    "pressure": 0.0002794539220148615,
+    "volume": 6461.699510324964,
+    "density_g_cm3": 1.0,
+    "coordination": 5.151141975308642,
+    "hbonds": 1.7924537037037036,
+    "rigid_error": 8.148160294633537e-11,
+    "msd": 5.376199527276936
+  },
+  "late_minus_early": {
+    "temperature": -3.354840027442094,
+    "potential_per_particle": -0.00043561113701390264,
+    "pressure": -0.0003285583897523885,
+    "volume": 0.0,
+    "density_g_cm3": 0.0,
+    "coordination": -0.060061728395060854,
+    "hbonds": 0.002191358024691281,
+    "rigid_error": 2.385203146105617e-14,
+    "msd": 4.9307724019843935
+  },
+  "end_msd": 10.876592364435416,
+  "max_rigid_error": 8.164957598921774e-11,
+  "artifacts": {
+    "scalars.csv": "e2ad2551926bcf1433695df8811224033f212ddb879dc1863e5ec4c7c5ec83a2",
+    "rdf.csv": "87f404dff5e2e5935e68e68a309119b2a835daf44160222dc22d531f9805cf4b",
+    "final-checkpoint.npz": "2e7d1a4cf3c2cf8bc6eb32dea55cb2511d761bc155fc7d99df4c783fb6ba2bb1",
+    "configurations.npz": "3d206b1de2f6d44fd76eada26cc9adddb96dee3f0f455bc8fdcd58e16d260225"
+  }
+}
