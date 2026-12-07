@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "new_trajectories": 0,
+  "source_groups_per_state": 4,
+  "secondary_window_combinations": 40,
+  "seed_window_rows": 160,
+  "analysis_sha256": "7f55d6bd0ba940b4dd60bd40677bcbf2f4e0eb0315c335696b62e201a68eb7dd",
+  "protocol_sha256": "fe8d4b92066301bf22da697b71c9585419c2ecef31f163639d56a06c0c9cbac9",
+  "inputs": {
+    "benchmarks/results/materials-followup/verification.json": "941fd7bd7d11f0ad19f201c0f3345c13b63b1efaa43f665786c6d6ef55ce5597",
+    "benchmarks/results/materials-followup/salt-source.json": "d6a8a1549b7dbd2a11314ae10225757975157d622093a318230a7f98ce283860",
+    "benchmarks/results/materials-followup/salt.json": "4c530e980eb8b8e1427e7b26785887e11dfd1022e0048ed570a1b597b176da75",
+    "benchmarks/results/materials-followup/decisions.json": "ede3d76a6eda1518f38f38754cb0331f5e38595e442497fe2923f4d6dcb65a89"
+  },
+  "artifacts": {
+    "README.md": "85fdb2e529b37477c58a2e46bb89e41e741e632542972157d3ad1906c98fa060",
+    "density.pdf": "e0c95fa89deed398064f4561b1289043480519d9c47d249e057c89b81a5da98f",
+    "density.png": "2bc1a9df7db1aa0e498e86ee4ffe1a2886a275e1b17e2168822bb99ca745f3f3",
+    "results.json": "9bfabe6eb08843cca095548213062f32aec6c7861074789d7a4ebd86b7ae154d",
+    "seed-window-means.csv": "e2a2e9383bef8e0bc286cd8731f9ffd5d817449ef2a871845454e25663c0b121",
+    "traces.pdf": "5d9689a8a4ca7ca623ae15c0da71cd2a5830baa0392161de14cc59c27120ac9f",
+    "traces.png": "dce472e9848adc4a055eafccf1a0767ebab0ec10557cb0c5e08df8a8bade977d",
+    "windows.pdf": "5c5e69f8a677b24ff1442cbe7867f4ee2a3f745bb97ed0f6fedc585cbb440a33",
+    "windows.png": "02c2aa30f07e3817ce687d04101c4cd8838329616d340b315ed1045a0b2cc993"
+  },
+  "scope": "Finite-window density underprediction and sensitivity to the tested mesh and windows. No established equilibrium density, isolated engine effect, first discovery of rigid-ion density error or microscopic cause."
+}
