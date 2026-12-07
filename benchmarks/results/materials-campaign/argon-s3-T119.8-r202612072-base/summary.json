@@ -1,0 +1,49 @@
+{
+  "case": "argon-s3-T119.8-r202612072-base",
+  "family": "argon",
+  "side": 3,
+  "target": 119.8,
+  "seed": 202612072,
+  "variant": "base",
+  "particles": 108,
+  "dt": 0.005,
+  "time_unit": "ps",
+  "ensemble": "NVT",
+  "protocol_sha256": "c2a6067a76b268d5cd5240105f10d9e7deece789f4b6a65b867be554faa92066",
+  "program_sha256": "8d275723a57a466b6bdcaaa0a72c6f4ca2282945b831657a48789b61303200d0",
+  "preparation": {
+    "spacing": 5.822468098434152,
+    "variant": "base"
+  },
+  "sample_rows": 800,
+  "elapsed_seconds": 18.083762584021315,
+  "means": {
+    "temperature": 120.19012278893803,
+    "potential_per_particle": -0.042226765998905,
+    "pressure": 0.0005682017993249085,
+    "volume": 5329.483441874999,
+    "density_g_cm3": 1.344258455988239,
+    "pressure_reduced": 2.172820027594671,
+    "energy_reduced": -4.090323184558297,
+    "msd": 71.51321416557842
+  },
+  "late_minus_early": {
+    "temperature": 0.4909049726091581,
+    "potential_per_particle": 2.2030267599407183e-05,
+    "pressure": -2.0755070294665176e-06,
+    "volume": 0.0,
+    "density_g_cm3": 0.0,
+    "pressure_reduced": -0.0079367985923251,
+    "energy_reduced": 0.002133976216086353,
+    "msd": 73.74502576566711
+  },
+  "end_msd": 156.3347892840271,
+  "max_rigid_error": 0.0,
+  "artifacts": {
+    "scalars.csv": "74dca5cdd2b118b7a857390682b13a423ccc12c3cf0691dab4ce94dfeb5b19ca",
+    "rdf.csv": "f4983e4db907d5148a0c569da4ca48c7390e4bc11f2d761c0075c030b9d3cbae",
+    "final-checkpoint.npz": "958c5907f003784c404446c32b75cf9252183bcdc8dd6bbec05f94335dec84b3",
+    "configurations.npz": "8197f22b0eb137290d855bf190f9c2545d4c63e7859f5df471ffe5ea52835bb1",
+    "preparation.csv": "25af2864f90d70f1e299827020622d811538f817cab71136981dc4a1a8cc3e5b"
+  }
+}
