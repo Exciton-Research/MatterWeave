@@ -94,6 +94,7 @@ def verify_inputs(data):
         if sha.hexdigest()!=note['artifacts']['configurations.dump']:
             raise ValueError('Compressed source history changed')
     control=json.loads((data/'controls/results.json').read_text())
+    if control['lammps_sha256']!=reference_note['binary_sha256']:raise ValueError('Endpoint reference executable differs')
     for key,path in (('program_sha256',ROOT/'benchmarks/materials_followup_controls.py'),
                      ('controls_program_sha256',ROOT/'benchmarks/materials_controls.py')):
         if control[key]!=digest(path):raise ValueError('Endpoint-control producer changed')
@@ -122,7 +123,10 @@ def figures(data,reports,source,out):
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False})
     colors=('#237a95','#d27730');refs=json.loads((data/'reference.json').read_text())
     def save(fig,name):
-        for ext in ('png','pdf'):fig.savefig(out/(name+'.'+ext),dpi=150)
+        for ext in ('png','pdf'):
+            # Calendar metadata must not obscure identical regenerated figures.
+            metadata={'CreationDate':None,'ModDate':None} if ext=='pdf' else None
+            fig.savefig(out/(name+'.'+ext),dpi=150,metadata=metadata)
         plt.close(fig)
     primary=[dict(family=f,**d) for f,r in reports.items() for d in r['decisions'] if d['primary']]
     fig,axes=plt.subplots(1,2,figsize=(10.5,4.4),layout='constrained')
