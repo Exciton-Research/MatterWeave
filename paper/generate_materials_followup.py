@@ -39,6 +39,9 @@ def generate(data):
     si=next(r for r in reports['silicon']['states'] if r['side']==3 and r['target']==295.65)
     polymer=next(r for r in reports['polymer']['states'] if r['side']==8)
     source_large=[r for r in source['states'] if r['side']==4 and r['grid']=='doubled']
+    si_response=next(r for r in reports['silicon']['temperature_response'] if r['side']==3)
+    salt_response=next(r for r in reports['salt']['temperature_response'] if r['side']==4)
+    source_response=next(r for r in source['temperature_response'] if r['side']==4 and r['grid']=='doubled')
     numerical='pass' if controls['passed'] else 'do not all pass'
     abstract=(f'Of the four targeted comparisons, {counts["within_margin"]} fall wholly within the unchanged practical bounds, '
         f'{counts["beyond_margin"]} lie beyond a bound and {counts["inconclusive"]} remain inconclusive. '
@@ -88,6 +91,10 @@ finite-window comparisons, not proof of the thermodynamic limit.
     md+=f'The 216-atom silicon lattice at target 295.65 K is **{stat(si["observations"]["lattice_A"])} A**, '
     md+=f'with simulation-minus-CODATA difference **{stat(si["reference_relative_difference_percent"])}%**. '
     md+=f'Its measured temperature is {stat(si["observations"]["temperature"])} K and pressure {stat(native_pressure(si))} bar.\n\n'
+    md+=f'The paired 900-minus-295.65 K lattice and tetrahedral-order changes are {stat(si_response["high_minus_low"]["lattice_A"])} A '
+    md+=f'and {stat(si_response["high_minus_low"]["tetrahedral_order"])}, respectively. '
+    md+=f'The finite-interval volume expansion per kelvin is {stat(si_response["secant_volume_expansion_per_K"])} /K; '
+    md+='this is a secant over the two targets, not an instantaneous expansion coefficient.\n\n'
     md+=f'The 512-bead, eight-bead-chain melt has Rg2 **{stat(polymer["observations"]["rg2"])} sigma2** '
     md+=f'and mean bond length {stat(polymer["observations"]["bond_length"])} sigma at T*=0.8. '
     md+='The two cell sizes contain eight and 64 chains. Neither these short chains nor two sizes establish entanglement physics or asymptotic chain scaling.\n\n'
@@ -100,6 +107,10 @@ finite-window comparisons, not proof of the thermodynamic limit.
     md+='\nIn the 512-ion native continuations, mean number-density Bragg order is '
     md+=stat(salt[0]['observations']['crystal_order'])+' and '+stat(salt[1]['observations']['crystal_order'])
     md+=' at 1083 and 1300 K, respectively. Unlike coordination and partial RDFs accompany this disorder diagnostic.\n'
+    md+=f'\nThe paired native 1300-minus-1083 K density change is {stat(salt_response["high_minus_low"]["density_g_cm3"])} g/cm3; '
+    md+=f'the unlike-coordination change is {stat(salt_response["high_minus_low"]["unlike_coordination"])} neighbors. '
+    md+=f'The independent fine-grid source cohort gives density change {stat(source_response["high_minus_low"]["density_g_cm3"])} g/cm3. '
+    md+='Thermal response and absolute density agreement are separate physical comparisons.\n'
     md+='''
 Native salt means use [4,12) ps after the doubled-mesh restart, corresponding
 to original parent ages [12,20) ps. Source means use [10,40) ps after their
@@ -335,6 +346,10 @@ pointwise intervals across seeds, not simultaneous confidence bands.}\end{figure
 '''
     tex+=f'At target 295.65 K, the 216-atom lattice is {stat(si["observations"]["lattice_A"])}~\\AA. '
     tex+=f'Its simulation-minus-CODATA relative difference is {stat(si["reference_relative_difference_percent"])} percent. '
+    tex+=f'The paired 900-minus-295.65 K lattice change is {stat(si_response["high_minus_low"]["lattice_A"])}~\\AA, '
+    tex+=f'and tetrahedral-order change is {stat(si_response["high_minus_low"]["tetrahedral_order"])}. '
+    tex+=f'The finite-interval volume expansion per kelvin is {stat(si_response["secant_volume_expansion_per_K"])}~K$^{{-1}}$. '
+    tex+='This is a secant over two target temperatures, not an instantaneous expansion coefficient. The joint lattice/order observations connect thermal dilation to local angular structure within the specified classical model. '
     tex+='The comparison is a finite-temperature classical prediction, rather than the zero-temperature energy-minimum lattice. The measured bath variables for all states are:\n'
     tex+=r'\begin{center}\small\begin{tabular}{llll}\toprule Atoms & Target (K) & Measured temperature (K) & Measured pressure (bar)\\\midrule'+'\n'
     for row in reports['silicon']['states']:
@@ -353,6 +368,10 @@ it does not represent uncertainty in the classical potential.}\end{figure}\Float
 '''
     tex+='The largest refined native cell has densities '+stat(salt[0]['observations']['density_g_cm3'])+' and '+stat(salt[1]['observations']['density_g_cm3'])+r' g/cm$^3$ at targets 1083 and 1300 K. '
     tex+='Corresponding independent doubled-grid source densities are '+stat(source_large[0]['observations']['density_g_cm3'])+' and '+stat(source_large[1]['observations']['density_g_cm3'])+r' g/cm$^3$. '
+    tex+=f'The paired native higher-minus-lower-temperature density change is {stat(salt_response["high_minus_low"]["density_g_cm3"])} g/cm$^3$, '
+    tex+=f'with unlike-coordination change {stat(salt_response["high_minus_low"]["unlike_coordination"])} neighbors. '
+    tex+=f'The independent fine-grid source cohort gives density change {stat(source_response["high_minus_low"]["density_g_cm3"])} g/cm$^3$. '
+    tex+='Thermal density response and absolute density agreement are separate physical comparisons. '
     tex+=r'''The historical Janz correlation is
 $\rho=2.1389-0.0005426T$ g/cm$^3$ over 1080--1300 K~\cite{janz}.
 Its approximately 1\% calibration-accuracy context remains separate from

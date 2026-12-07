@@ -65,6 +65,11 @@ def main():
     for row in reports['salt']['states']:
         if row['side']==4:required += [f'{row["observations"]["density_g_cm3"][k]:.5g}' for k in ('mean','low','high')]
     for row in controls['parents']:required.append(f'{max(r["max_force"] for r in row["matched"]):.4g}')
+    for family,keys in (('silicon',('lattice_A','tetrahedral_order')),('salt',('density_g_cm3','unlike_coordination'))):
+        row=next(r for r in reports[family]['temperature_response'] if r['side']==(3 if family=='silicon' else 4))
+        required += [f'{row["high_minus_low"][key][k]:.5g}' for key in keys for k in ('mean','low','high')]
+    row=next(r for r in source['temperature_response'] if r['side']==4 and r['grid']=='doubled')
+    required += [f'{row["high_minus_low"]["density_g_cm3"][k]:.5g}' for k in ('mean','low','high')]
     pdf=ROOT/'paper/materials-followup.pdf';document=fitz.open(pdf)
     text='\n'.join(page.get_text() for page in document);plain=normalize(text)
     if len(document)<7 or '\ufffd' in text:raise ValueError('Incomplete PDF layout or extraction')
