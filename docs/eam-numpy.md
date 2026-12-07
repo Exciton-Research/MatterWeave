@@ -43,7 +43,7 @@ With the arrays extra installed and a local copy of the recorded LAMMPS
 `Cu_u3.eam` tabulation, run from the package checkout:
 
 ```sh
-python examples/copper_thermal.py ../potentials/Cu_u3.eam \
+python examples/copper_thermal.py /path/to/lammps/potentials/Cu_u3.eam \
   --out build/copper-usage
 python -m matterweave --resume build/copper-usage/checkpoint.npz \
   --steps 20 --pressure --temperature

@@ -12,6 +12,7 @@ import subprocess
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_path as prior
 from benchmarks.copper_confirmation import FIELDS, native_row, metadata
 from benchmarks.copper_confirmation_analysis import verify_case
@@ -125,7 +126,7 @@ def job(out, p, case, lmp):
     parent = (prior.BASELINE if case['parent_archive'] == 'baseline' else ROOT/'benchmarks/results/copper-path')/'raw'/case['root_name']
     parent_receipt = verify_case(parent)
     s = settings(case, p); spec = p['models'][case['model']]
-    potential = (ROOT.parent/'potentials'/spec['file']).resolve()
+    potential = (lammps_potentials()/spec['file']).resolve()
     state = strain_state(parent, case, case['mode'], case['amount'])
     state = replace(state, velocities=np.asarray(state.velocities)*np.sqrt(case['target']/case['reference_temperature']), removed_dof=3)
     np.savez_compressed(folder/'initial.npz', positions=state.positions, velocities=state.velocities,
@@ -151,7 +152,7 @@ def collect(out, lmp, workers, resume=False):
         if digest(ROOT/name) != value:
             raise ValueError('previous scientific result changed: '+name)
     for spec in p['models'].values():
-        if digest(ROOT.parent/'potentials'/spec['file']) != spec['sha256']:
+        if digest(lammps_potentials()/spec['file']) != spec['sha256']:
             raise ValueError('potential changed')
     stamp = dict(settings=p, dependencies=dependencies, runtime_sha256=runtime, lammps_sha256=digest(lmp))
     if out.exists():

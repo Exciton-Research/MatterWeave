@@ -12,6 +12,7 @@ import shutil
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from matterweave import EDIP,State,Cell,evaluate,NoseHoover,IsotropicNPT,Langevin
 from matterweave.array_md import periodic_md
 from benchmarks.native_physics import reference
@@ -101,7 +102,7 @@ def ensembles(args):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--lmp',required=True);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--potentials',type=Path,default=Path(__file__).resolve().parents[2]/'potentials');args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);records=[]
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--lmp',required=True);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--potentials',type=Path,default=lammps_potentials());args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);records=[]
     for name,component,bath in product(('single','mixed'),('pair','angle','combined'),('static','nve','nvt','npt')):
         p=model() if name=='single' else heterogeneous();rows=[]
         for record in p.records:

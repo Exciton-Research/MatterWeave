@@ -11,6 +11,7 @@ import shutil
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks.copper_elasticity import EAM, GPA, native, state_for
 from benchmarks.reference_throughput import provenance
 from benchmarks.research_followup import ROOT, digest, write_json
@@ -168,7 +169,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("thermal", "bridge", "refinement", "copper", "continuation", "out"):
         parser.add_argument("--"+name, type=Path, required=True)
-    parser.add_argument("--potential", type=Path, default=ROOT.parent/"potentials/Cu_u3.eam")
+    parser.add_argument("--potential", type=Path, default=lammps_potentials()/"Cu_u3.eam")
     parser.add_argument("--with-media", action="store_true")
     publish(parser.parse_args())
 

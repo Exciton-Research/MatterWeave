@@ -141,7 +141,7 @@ Use a new output directory:
 ```bash
 python -m benchmarks.materials_campaign \
   --out build/materials-campaign/production \
-  --si-potential ../potentials/Si.sw --workers 12
+  --si-potential /path/to/lammps/potentials/Si.sw --workers 12
 python -m unittest tests.test_materials_campaign -v
 ```
 
@@ -156,12 +156,12 @@ with a compatible local LAMMPS executable. The static scans are separate:
 python -m benchmarks.materials_controls \
   --production build/materials-campaign/production \
   --out build/materials-campaign/controls \
-  --si-potential ../potentials/Si.sw --lmp build/reference-facet-audit/lmp \
+  --si-potential /path/to/lammps/potentials/Si.sw --lmp build/reference-facet-audit/lmp \
   --static-only
 python -m benchmarks.materials_controls \
   --production build/materials-campaign/production \
   --out build/materials-campaign/controls \
-  --si-potential ../potentials/Si.sw --lmp build/reference-facet-audit/lmp
+  --si-potential /path/to/lammps/potentials/Si.sw --lmp build/reference-facet-audit/lmp
 python -m benchmarks.analyze_materials_campaign \
   --data build/materials-campaign/production \
   --controls build/materials-campaign/controls \
@@ -184,7 +184,7 @@ python -m benchmarks.materials_salt_refinement \
   --production benchmarks/results/materials-campaign \
   --original-controls benchmarks/results/materials-campaign/controls/salt.json \
   --out build/materials-campaign/refined-controls \
-  --si-potential ../potentials/Si.sw --lmp build/reference-facet-audit/lmp
+  --si-potential /path/to/lammps/potentials/Si.sw --lmp build/reference-facet-audit/lmp
 ```
 
 The collector retains scalar and RDF CSVs, coordinates, complete checkpoints,

@@ -66,8 +66,7 @@ class CopperEnsemble(TestCase):
         s['observation_ps']=.002;p['configuration_ps']=p['virial_ps']=.002
         parent=cohort.parents(p)[0];case=cohort.children(parent,p)[2]
         case=dict(case,side=3,particles=108)
-        state=initial(case,s);spec=p['models'][case['model']]
-        potential=cohort.ROOT.parent/'potentials'/spec['file']
+        state=initial(case,s)
         # Analytic synthetic potential keeps the test runnable from a source archive.
         from matterweave import EAM
         radial=np.arange(51)*.1

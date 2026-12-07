@@ -122,8 +122,8 @@ size limit, or a material-wide microscopic allocation.
 ## Local execution
 
 Commit the protocol and producer before running. From the engine checkout,
-with NumPy, the identified potential tables in `../potentials/`, and the
-matching LAMMPS executable:
+with NumPy, the identified potential tables in the [LAMMPS source checkout](installation.md#checks-without-extras),
+and the matching LAMMPS executable:
 
 ```bash
 python -m benchmarks.copper_ensemble_gates \

@@ -10,6 +10,7 @@ import shutil
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks.analyze_materials_followup import analyze_native,analyze_source
 from benchmarks.materials_followup import PRECISION,SALT
 from benchmarks.system_studies import ROOT,digest,write_json
@@ -254,7 +255,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--native',type=Path);parser.add_argument('--source',type=Path)
     parser.add_argument('--parents',type=Path);parser.add_argument('--controls',type=Path)
-    parser.add_argument('--si-potential',type=Path,default=ROOT.parent/'potentials/Si.sw')
+    parser.add_argument('--si-potential',type=Path,default=lammps_potentials()/'Si.sw')
     parser.add_argument('--data',type=Path);parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
     if args.data is not None:

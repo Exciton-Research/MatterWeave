@@ -9,6 +9,7 @@ import subprocess
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_response as experiment
 from benchmarks.native_physics import write_data
 from benchmarks.research_followup import digest,write_json
@@ -77,7 +78,7 @@ def run(data,out,lmp):
         with np.load(raw/'curvature-configurations.npz') as arrays:
             index=arrays['steps'].tolist().index(selected['step']);positions=arrays['positions'][index];lengths=arrays['lengths']
         cell=Cell(tuple(lengths));model_name='mishin' if 'mishin' in selected['case'] else 'u3'
-        spec=p['models'][model_name];potential=(experiment.ROOT.parent/'potentials'/spec['file']).resolve()
+        spec=p['models'][model_name];potential=(lammps_potentials()/spec['file']).resolve()
         model=experiment.prior.load_model(potential,spec);commands=[];native={}
         for k,h in enumerate(INCREMENTS):
             native[str(h)]=experiment.shear_curvature(model,(1,)*len(positions),h)(positions,cell)

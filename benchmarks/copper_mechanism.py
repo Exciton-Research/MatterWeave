@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_ensemble as cohort
 from benchmarks.copper_ensemble_curvature import FrozenShear, table_second
 from benchmarks.copper_ensemble_statistics import component_paths
@@ -63,7 +64,7 @@ def analyze_case(data, case, out):
     old = json.loads(gzip.decompress(original.read_bytes()))
     if old['case'] != case or old['source_case_receipt_sha256'] != digest(folder/'complete.json'):
         raise ValueError('original parent identity differs')
-    spec = p['models'][case['model']]; potential = ROOT.parent/'potentials'/spec['file']
+    spec = p['models'][case['model']]; potential = lammps_potentials()/spec['file']
     if digest(potential) != spec['sha256']:
         raise ValueError('potential differs')
     model = cohort.prior.load_model(potential, spec)

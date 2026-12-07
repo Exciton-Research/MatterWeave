@@ -13,6 +13,7 @@ import sys
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_ensemble as experiment
 from benchmarks.copper_ensemble_analysis import analyze
 from benchmarks.copper_ensemble_case import ANALYSIS_PROTOCOL, analyze_case
@@ -127,7 +128,7 @@ def verify_oracle(folder, plan, env):
             raise ValueError('Static source selection differs')
         if row['model'] not in models:
             spec = p['models'][row['model']]
-            models[row['model']] = experiment.prior.load_model(ROOT.parent/'potentials'/spec['file'], spec)
+            models[row['model']] = experiment.prior.load_model(lammps_potentials()/spec['file'], spec)
         with np.load(raw/'configurations.npz') as arrays:
             index = arrays['steps'].tolist().index(32000)
             frozen = FrozenShear(models[row['model']], arrays['positions'][index], Cell(tuple(arrays['lengths'])),

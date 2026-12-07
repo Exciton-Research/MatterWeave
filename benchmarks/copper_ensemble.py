@@ -13,6 +13,7 @@ import time
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_path as prior
 from benchmarks.copper_confirmation import initial,metadata,native_row,FIELDS
 from benchmarks.copper_confirmation_analysis import verify_case
@@ -97,7 +98,7 @@ def job(out,p,case,lmp):
     out=Path(out);folder=out/'raw'/case['name']
     if (folder/'complete.json').exists():return verify_case(folder)
     folder.mkdir(parents=True,exist_ok=False);s=p['settings'];parent_digest=None
-    spec=p['models'][case['model']];potential=ROOT.parent/'potentials'/spec['file']
+    spec=p['models'][case['model']];potential=lammps_potentials()/spec['file']
     if case['ensemble']=='NPT':state=initial(case,s)
     else:
         parent=out/'raw'/case['root_name'];verify_case(parent);parent_digest=digest(parent/'complete.json')
@@ -129,7 +130,7 @@ def collect(out,lmp,workers,resume=False,gates=None):
     for name in (*helpers,*runtime):
         if subprocess.check_output(['git','show','HEAD:'+name],cwd=ROOT)!=(ROOT/name).read_bytes():raise ValueError('commit frozen producer before collection: '+name)
     for spec in p['models'].values():
-        if digest(ROOT.parent/'potentials'/spec['file'])!=spec['sha256']:raise ValueError('potential changed')
+        if digest(lammps_potentials()/spec['file'])!=spec['sha256']:raise ValueError('potential changed')
     gate_report=json.loads(gates.read_text())
     if not gate_report['passed'] or len(gate_report['cases'])!=8 or gate_report['protocol_sha256']!=digest(PROTOCOL) or gate_report['runtime_sha256']!=runtime or gate_report['lammps_sha256']!=digest(lmp):
         raise ValueError('eight matching deterministic source gates required')

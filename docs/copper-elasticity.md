@@ -62,7 +62,7 @@ accuracy of another parameterization.
 Use the arrays extra and a LAMMPS build containing MANYBODY/EAM:
 
 ```sh
-python3 -m benchmarks.copper_elasticity --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --out build/copper-reproduction
+python3 -m benchmarks.copper_elasticity --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --out build/copper-reproduction
 python3 paper/generate_followup.py
 tectonic paper/historical-copper-elasticity.tex
 ```

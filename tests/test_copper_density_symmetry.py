@@ -11,6 +11,7 @@ except ImportError:
     np=None
 if np is not None:
     from benchmarks import copper_precision as cohort
+    from benchmarks.reference_paths import lammps_potentials
     from benchmarks.copper_density_symmetry import DensityQuadratic, density_shear_gradient
     from benchmarks.copper_ensemble_curvature import FrozenShear
     from benchmarks.copper_mechanism import split_regular
@@ -54,6 +55,8 @@ class DensitySymmetry(unittest.TestCase):
 
     def test_cubic_zero_quadratic_limit_translation_and_density_gauge(self):
         p=json.loads(cohort.PROTOCOL.read_text())
+        if not all((lammps_potentials()/spec['file']).is_file() for spec in p['models'].values()):
+            self.skipTest('set LAMMPS_SOURCE to run this control with the registered copper potentials')
         for name in p['models']:
             model=cohort.potential(next(c for c in cohort.parents(p) if c['model']==name),p)
             approximation=DensityQuadratic(model,4,3.615)

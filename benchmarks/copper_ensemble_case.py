@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_ensemble as cohort
 from benchmarks.copper_ensemble_curvature import FrozenShear
 from benchmarks.copper_confirmation_analysis import verify_case
@@ -38,7 +39,7 @@ def analyze_case(data,case,write=True):
     cell=Cell(tuple(lengths));volume=cell.volume
     if not np.all(virials[:,1]==virials[0,1]) or not np.isclose(virials[0,1],volume,rtol=1e-14,atol=0.):
         raise ValueError('unstrained reference volume changed')
-    spec=p['models'][case['model']];potential=cohort.ROOT.parent/'potentials'/spec['file']
+    spec=p['models'][case['model']];potential=lammps_potentials()/spec['file']
     if digest(potential)!=spec['sha256']:raise ValueError('potential changed')
     model=cohort.prior.load_model(potential,spec);rows=measurements(folder/'energies.csv.gz')
     scalar={int(r['step']):r for r in rows};virial={int(r[0]):r for r in virials};energy_error=virial_error=0.

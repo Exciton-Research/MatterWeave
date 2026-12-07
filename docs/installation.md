@@ -78,6 +78,13 @@ Run the suite locally both without NumPy and with NumPy.
 Array-specific cases explicitly skip when NumPy is absent. The reference tests
 still execute. Run MPI checks and external LAMMPS comparisons separately.
 
+For benchmark programs that read upstream potential tables or conversion
+tools, set `LAMMPS_SOURCE` to the absolute path of a separate LAMMPS source
+checkout. A containing LAMMPS checkout is also detected automatically. Any
+explicit file or directory arguments still take precedence. The copper
+density-symmetry control uses the registered LAMMPS potential files and skips
+if they are absent. It still verifies their checksums before running.
+
 Developers can additionally use `python3 -S -m unittest discover -s tests -v`
 from the source tree to exclude site-packages. This is a dependency check, not
 a replacement for testing an installed package.

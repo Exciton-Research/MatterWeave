@@ -10,6 +10,7 @@ import subprocess
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks.native_physics import reference
 from benchmarks.reference_throughput import provenance
 from benchmarks.research_followup import digest, write_json
@@ -190,7 +191,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--lmp", type=Path, required=True)
-    parser.add_argument("--potential", type=Path, default=ROOT.parent/"potentials/Cu_u3.eam")
+    parser.add_argument("--potential", type=Path, default=lammps_potentials()/"Cu_u3.eam")
     args = parser.parse_args()
     collect(args.out.resolve(), args.lmp.resolve(), args.potential.resolve())
 

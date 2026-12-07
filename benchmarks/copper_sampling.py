@@ -13,6 +13,7 @@ import time
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks.copper_elasticity import state_for
 from benchmarks.copper_path import load_model, pair_commands
 from benchmarks.copper_temperature import snapshot
@@ -84,7 +85,7 @@ def initial_state(case, p):
 
 
 def model(p):
-    spec = p['model']; path = ROOT.parent/'potentials'/spec['file']
+    spec = p['model']; path = lammps_potentials()/spec['file']
     if digest(path) != spec['sha256']:
         raise ValueError('Potential changed')
     return load_model(path, spec)
@@ -177,7 +178,7 @@ def source_run(folder, case, p, lmp, *, duration=None, coordinates=None):
             f"fix bath all langevin {temperature} {temperature} .1 {case['seed']} zero yes"])
     columns = 'step pe ke c_full vol '+' '.join(f'c_tensor[{i}]' for i in range(1,7))+' c_potential[4] c_potential[2]'
     commands = ['units metal', 'atom_style full', 'boundary p p p', 'atom_modify sort 0 0', 'read_data system.data',
-        *pair_commands(ROOT.parent/'potentials'/p['model']['file'], p['model']),
+        *pair_commands(lammps_potentials()/p['model']['file'], p['model']),
         'neighbor .3 bin', 'neigh_modify every 1 delay 0 check yes',
         'compute full all temp', 'compute_modify full extra/dof 3',
         'compute tensor all pressure full', 'compute potential all pressure NULL virial', *fixes,

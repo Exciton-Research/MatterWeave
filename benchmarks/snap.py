@@ -11,6 +11,7 @@ import platform
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from matterweave import SNAP,State,Cell,evaluate,NoseHoover,IsotropicNPT,Langevin
 from matterweave.array_md import periodic_md
 from benchmarks.native_physics import reference
@@ -137,7 +138,7 @@ def ensembles(args):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--lmp',required=True);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--potentials',type=Path,default=Path(__file__).resolve().parents[2]/'potentials');args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);records=[]
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--lmp',required=True);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--potentials',type=Path,default=lammps_potentials());args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);records=[]
     for chemical,quadratic,bath in product((False,True),(False,True),('nve','nvt','npt')):records.append(compare(args,f'cluster-{chemical}-{quadratic}',model(chemical,quadratic),bath=bath))
     for chemical,quadratic,normalize,zero,self_all,outer,inner in product((False,True),repeat=7):
         p=model(chemical,quadratic,bnormflag=int(normalize),bzeroflag=int(zero),wselfallflag=int(self_all),switchflag=int(outer),switchinnerflag=int(inner),inner_parameters=(('A',.8,.4),('B',.9,.35)))

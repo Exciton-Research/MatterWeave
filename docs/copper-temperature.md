@@ -136,12 +136,12 @@ used for the archived results. The LAMMPS executable and potential must also
 be available at the paths below. Use fresh output paths:
 
 ```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature pilot --out build/cu-temperature-pilot --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 2
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature npt --out build/cu-temperature --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 16
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature nvt --out build/cu-temperature --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 24 --resume
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature pilot --out build/cu-temperature-pilot --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --workers 2
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature npt --out build/cu-temperature --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --workers 16
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature nvt --out build/cu-temperature --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --workers 24 --resume
 python3 -m benchmarks.copper_temperature_analysis --data build/cu-temperature
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature_controls drift --data build/cu-temperature --out build/cu-temperature/timestep-controls --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 6
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature_controls timing --data build/cu-temperature --out build/cu-temperature/throughput --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature_controls drift --data build/cu-temperature --out build/cu-temperature/timestep-controls --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --workers 6
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -m benchmarks.copper_temperature_controls timing --data build/cu-temperature --out build/cu-temperature/throughput --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam
 ```
 
 Pilot seeds differ from production and pilot observations are excluded.

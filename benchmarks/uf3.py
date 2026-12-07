@@ -11,6 +11,7 @@ import shutil
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from matterweave import UF3,Cell,State,evaluate,NoseHoover,IsotropicNPT,Langevin
 from matterweave.uf3 import _Basis,_PairSpline,_TensorSpline
 from matterweave.array_md import periodic_md
@@ -96,7 +97,7 @@ def ensembles(args):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--lmp',required=True);parser.add_argument('--out',type=Path,required=True)
-    parser.add_argument('--nb-file',type=Path,default=Path('../potentials/Nb.uf3'));args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);rows=[]
+    parser.add_argument('--nb-file',type=Path,default=lammps_potentials()/'Nb.uf3');args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);rows=[]
     for order,nonuniform,alloy in product((2,3),(False,True),(False,True)):
         p=model(alloy,nonuniform,order);s=system(alloy);label=f'{order}-{nonuniform}-{alloy}'
         for bath in ('static','nve','nvt','npt'):rows.append(compare(args,label,p,s,bath))

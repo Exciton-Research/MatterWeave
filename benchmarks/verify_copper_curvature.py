@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks.copper_curvature_diagnostic import INCREMENTS,cutoff_terms,selections
 from benchmarks import copper_response as experiment
 from benchmarks.research_followup import digest,write_json
@@ -31,7 +32,7 @@ def verify(data,out):
             positions=arrays['positions'][arrays['steps'].tolist().index(row['step'])];lengths=arrays['lengths']
         cell=Cell(tuple(lengths));spec=p['models'][row['model']]
         if not row['passed'] or row['volume_A3']!=cell.volume:raise ValueError('configuration metadata differs')
-        potential=experiment.ROOT.parent/'potentials'/spec['file']
+        potential=lammps_potentials()/spec['file']
         if digest(potential)!=spec['sha256']:raise ValueError('potential changed')
         model=experiment.prior.load_model(potential,spec)
         if row['cutoff']!=cutoff_terms(model,positions,lengths):raise ValueError('cutoff calculation differs')

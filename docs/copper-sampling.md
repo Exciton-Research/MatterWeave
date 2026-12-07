@@ -163,9 +163,9 @@ streams, so only deterministic Nose-Hoover gates compare time traces.
 
 From the engine checkout, with the recorded NumPy environment, original
 potential file and matching source executable available. The collector expects
-`../potentials/Cu_mishin1.eam.alloy` relative to the engine checkout, with
+`potentials/Cu_mishin1.eam.alloy` in the [LAMMPS source checkout](installation.md#checks-without-extras), with
 SHA-256 `213fbe42fa3df6dfc12138426db23659ff16e46feefe7f5fb7c34fb769911d41`.
-Use the unchanged table from the adjacent LAMMPS source tree. Choose worker
+Use the unchanged table from that source tree. Choose worker
 counts appropriate to the machine when starting a fresh collection:
 
 ```bash

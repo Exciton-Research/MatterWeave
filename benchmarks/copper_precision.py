@@ -18,6 +18,7 @@ import time
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks.copper_elasticity import state_for
 from benchmarks.copper_path import load_model, pair_commands
 from benchmarks.copper_sampling import FIELDS, compress_original, native_values, read_dump
@@ -84,7 +85,7 @@ def initial(case, p, lattice=None):
 
 
 def potential(case,p):
-    spec=p['models'][case['model']]; path=ROOT.parent/'potentials'/spec['file']
+    spec=p['models'][case['model']]; path=lammps_potentials()/spec['file']
     if digest(path)!=spec['sha256']: raise ValueError('Potential changed')
     return load_model(path,spec)
 
@@ -136,7 +137,7 @@ def source_run(folder,state,case,p,lmp,*,duration=None):
     dt=p['dt_ps']; spec=p['models'][case['model']]
     write_data(folder/'system.data',replace(state,masses=(63.55,)*case['particles']),{})
     commands=['units metal','atom_style full','boundary p p p','atom_modify sort 0 0',
-        'read_data system.data',*pair_commands(ROOT.parent/'potentials'/spec['file'],spec),
+        'read_data system.data',*pair_commands(lammps_potentials()/spec['file'],spec),
         'neighbor .3 bin','neigh_modify every 1 delay 0 check yes',
         'compute full all temp','compute_modify full extra/dof 3',
         'compute tensor all pressure full','compute potential all pressure NULL virial',*fixes(case),
@@ -211,7 +212,7 @@ def gate_job(out,p,lmp,model,t,ensemble):
     spec=p['models'][model]
     control=['unfix integrate',*fixes(case)]
     thermo,coordinates,boxes=reference(source,str(lmp),replace(state,masses=(63.55,)*case['particles']),{},
-        pair_commands(ROOT.parent/'potentials'/spec['file'],spec),p['dt_ps'],80,fixes=control,
+        pair_commands(lammps_potentials()/spec['file'],spec),p['dt_ps'],80,fixes=control,
         units='metal',independent_thermo=True,record_boxes=True,extra_dof=3)
     frames=list(native_frames(state,case,p,80)); errors=np.zeros(7)
     for f,trow,x,b in zip(frames,thermo,coordinates,boxes,strict=True):

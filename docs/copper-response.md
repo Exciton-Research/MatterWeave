@@ -181,8 +181,9 @@ with their saved parent-level intervals.
 ## Reproduction
 
 Commit the protocol and collector before production. The collector expects
-the identified copper tables in `../potentials/`, the two earlier complete
-copper archives, and a compatible LAMMPS executable. Run from the engine root:
+the identified copper tables in the [LAMMPS source checkout](installation.md#checks-without-extras),
+the two earlier complete copper archives, and a compatible LAMMPS executable.
+Run from the engine root:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m benchmarks.copper_response \

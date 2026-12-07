@@ -12,6 +12,7 @@ import shutil
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from matterweave import EIM,State,Cell,evaluate,NoseHoover,IsotropicNPT,Langevin
 from matterweave.array_md import periodic_md
 from benchmarks.native_physics import reference
@@ -94,7 +95,7 @@ def ensembles(args):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--lmp',required=True);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--potentials',type=Path,default=Path(__file__).resolve().parents[2]/'potentials');args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);records=[]
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--lmp',required=True);parser.add_argument('--out',type=Path,required=True);parser.add_argument('--potentials',type=Path,default=lammps_potentials());args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=True);records=[]
     for kind,baseline,bath in product((1,2),(False,True),('nve','nvt','npt')):
         p=model(kind,baseline=baseline);records.append(compare(args,f'cluster-{kind}-baseline-{baseline}',p,bath=bath))
     for kind,basis,tilt,bath in product((1,2),('single','mixed'),(False,True),('nve','nvt','npt')):

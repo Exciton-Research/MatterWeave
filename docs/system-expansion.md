@@ -98,11 +98,11 @@ output directories:
 
 ```bash
 python -m benchmarks.system_studies --out build/system-expansion/production \
-  --al-potential ../potentials/Al_mm.eam.fs --workers 4
+  --al-potential /path/to/lammps/potentials/Al_mm.eam.fs --workers 4
 python -m benchmarks.system_study_controls \
   --production build/system-expansion/production \
   --out build/system-expansion/controls --lmp /path/to/lmp \
-  --al-potential ../potentials/Al_mm.eam.fs
+  --al-potential /path/to/lammps/potentials/Al_mm.eam.fs
 python -m unittest tests.test_system_studies -v
 ```
 

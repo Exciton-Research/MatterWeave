@@ -8,6 +8,7 @@ import sys
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_response as earlier
 from benchmarks.copper_ensemble_curvature import FrozenShear
 from benchmarks.research_followup import digest, write_json
@@ -26,7 +27,7 @@ def run(out):
         inputs[relative] = digest(path)
         with np.load(path) as arrays:
             index = arrays['steps'].tolist().index(row['step']); cell = Cell(tuple(arrays['lengths']))
-            spec = p['models'][row['model']]; potential = root.parent/'potentials'/spec['file']
+            spec = p['models'][row['model']]; potential = lammps_potentials()/spec['file']
             if digest(potential) != spec['sha256']:
                 raise ValueError('Potential changed')
             model = earlier.prior.load_model(potential, spec)

@@ -12,6 +12,7 @@ import subprocess
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_response as experiment
 from benchmarks.copper_confirmation_analysis import describe, interval, independent_difference, verify_case
 from benchmarks.copper_path_analysis import elastic
@@ -216,7 +217,7 @@ def source_oracle(folder, lmp):
         expected=[0,round(p['discard_ps']/dt),round(p['duration_ps']/dt)]
         if saved['positions'].shape!=(3,case['particles'],3) or saved['steps'].tolist()!=expected:
             raise ValueError('oracle needs the initial, discard-boundary and terminal configurations')
-        spec=p['models'][case['model']];potential=experiment.ROOT.parent/'potentials'/spec['file']
+        spec=p['models'][case['model']];potential=lammps_potentials()/spec['file']
         model=experiment.prior.load_model(potential,spec)
         for positions,step in zip(saved['positions'],saved['steps']):
             cell=Cell(tuple(saved['lengths']));native={}

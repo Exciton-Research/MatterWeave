@@ -30,13 +30,13 @@ NumPy installed and a local LAMMPS executable:
 
 ```sh
 python -m benchmarks.copper_momentum --out build/copper-momentum-confirmed \
-  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
+  --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam
 python -m benchmarks.copper_confirmation pilot --out build/copper-confirmation-pilot \
-  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 6
+  --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --workers 6
 python -m benchmarks.copper_confirmation npt --out build/copper-confirmation \
-  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 16
+  --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --workers 16
 python -m benchmarks.copper_confirmation nvt --out build/copper-confirmation \
-  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam --workers 16 --resume
+  --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --workers 16 --resume
 ```
 
 Native parents define the common branch reference cells and starting phases
@@ -129,13 +129,13 @@ unreserved CPU; keep all repeats and alternate engine order.
 ```sh
 python -m benchmarks.copper_confirmation_controls timestep \
   --data build/copper-confirmation --out build/copper-confirmation-controls/timestep \
-  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
+  --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam
 python -m benchmarks.copper_confirmation_controls timing \
   --data build/copper-confirmation --out build/copper-confirmation-controls/timing \
-  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
+  --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam
 python -m benchmarks.copper_confirmation_controls backend \
   --data build/copper-confirmation --out build/copper-confirmation-controls/backend \
-  --lmp build/reference-extra/lmp --potential ../potentials/Cu_u3.eam
+  --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam
 python -m benchmarks.copper_confirmation_analysis --data build/copper-confirmation
 ```
 
@@ -152,11 +152,12 @@ first declared case. From a checkout with NumPy and the two local inputs:
 import json
 from pathlib import Path
 from benchmarks import copper_temperature as previous
+from benchmarks.reference_paths import lammps_potentials
 from matterweave import EAM
 
 settings = json.loads(previous.PROTOCOL.read_text())
 case = previous.cases(settings)[0]
-potential = Path("../potentials/Cu_u3.eam").resolve()
+potential = lammps_potentials() / "Cu_u3.eam"
 lmp = Path("build/reference-extra/lmp").resolve()
 previous.short_control(Path("build/copper-default-regression"),
     previous.initial(case, settings), EAM.from_funcfl(potential, element="Cu"),

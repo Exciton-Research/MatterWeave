@@ -10,6 +10,7 @@ import sys
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks.copper_ensemble_curvature import FrozenShear
 from benchmarks import copper_response as earlier
 from benchmarks.research_followup import digest,write_json
@@ -28,7 +29,7 @@ def run(data,out):
         with np.load(config) as arrays:
             positions=arrays['positions'][arrays['steps'].tolist().index(row['step'])];cell=Cell(tuple(arrays['lengths']))
         model_name='mishin' if 'mishin' in row['case'] else 'u3';spec=p['models'][model_name]
-        potential=earlier.ROOT.parent/'potentials'/spec['file']
+        potential=lammps_potentials()/spec['file']
         if digest(potential)!=spec['sha256']:raise ValueError('potential changed')
         model=earlier.prior.load_model(potential,spec)
         curve=FrozenShear(model,positions,cell).sweep([.001,.0003,.0001,.00003,.00001],[.0003,.001,.003,.01,.03])

@@ -13,6 +13,7 @@ import time
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_confirmation as original
 from benchmarks.copper_confirmation_analysis import verify_case
 from benchmarks.copper_temperature import snapshot, strain_state
@@ -320,7 +321,7 @@ if __name__ == '__main__':
     parser.add_argument('phase', choices=('gates', 'primary', 'robust_roots', 'robust_branches'))
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--baseline', type=Path, default=BASELINE)
-    parser.add_argument('--potentials', type=Path, default=ROOT.parent/'potentials')
+    parser.add_argument('--potentials', type=Path, default=lammps_potentials())
     parser.add_argument('--lmp', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=16)
     parser.add_argument('--resume', action='store_true')

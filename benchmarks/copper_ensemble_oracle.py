@@ -9,6 +9,7 @@ import subprocess
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_ensemble as experiment
 from benchmarks.copper_ensemble_case import ANALYSIS_PROTOCOL
 from benchmarks.copper_ensemble_curvature import FrozenShear
@@ -23,7 +24,7 @@ def source_case(data,case,out,lmp,p,ap):
     with np.load(raw/'configurations.npz') as arrays:
         step=round(64/p['settings']['dt_ps']);index=arrays['steps'].tolist().index(step)
         positions=arrays['positions'][index];lengths=arrays['lengths']
-    spec=p['models'][case['model']];potential=(experiment.ROOT.parent/'potentials'/spec['file']).resolve()
+    spec=p['models'][case['model']];potential=(lammps_potentials()/spec['file']).resolve()
     if digest(potential)!=spec['sha256']:raise ValueError('potential differs')
     cell=Cell(tuple(lengths));model=experiment.prior.load_model(potential,spec)
     frozen=FrozenShear(model,positions,cell,max(ap['energy_increments']),max(ap['shell_halfwidths_A']))

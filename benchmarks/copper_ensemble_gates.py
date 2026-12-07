@@ -6,6 +6,7 @@ from concurrent.futures import ProcessPoolExecutor,as_completed
 import json
 from pathlib import Path
 
+from benchmarks.reference_paths import lammps_potentials
 from benchmarks import copper_ensemble as cohort
 from benchmarks.research_followup import digest,write_json
 
@@ -14,7 +15,7 @@ def run(out,lmp,workers):
     p=json.loads(cohort.PROTOCOL.read_text());out.mkdir(parents=True,exist_ok=False)
     records=[]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        futures=[pool.submit(cohort.prior.gate,str(out),str(cohort.ROOT.parent/'potentials'),str(lmp),p,
+        futures=[pool.submit(cohort.prior.gate,str(out),str(lammps_potentials()),str(lmp),p,
             dict(name=model+'-864',model=model,side=p['side']),target,ensemble)
             for model in p['models'] for target in p['temperatures_K'] for ensemble in ('NPT','NVT')]
         for future in as_completed(futures):

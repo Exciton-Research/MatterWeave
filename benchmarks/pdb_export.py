@@ -13,6 +13,7 @@ import sys
 
 import numpy as np
 
+from benchmarks.reference_paths import lammps_source
 from matterweave import Cell,State,PDBWriter,write_pdb,read_pdb,iter_lammps_dump,ParticleSprings
 from matterweave.array_md import periodic_md
 from benchmarks.extxyz_import import compare as source_import,analytic
@@ -31,7 +32,7 @@ def decimal_coordinate(x):
 
 
 def source_controls(args):
-    rows=[];converter=Path(__file__).resolve().parents[2]/'tools/python/dump2pdb.py';tools=converter.parent/'pizza'
+    rows=[];converter=lammps_source()/'tools/python/dump2pdb.py';tools=converter.parent/'pizza'
     for name,cell in (('orthogonal',Cell((4.,5.,6.))),('triclinic',Cell((4.,5.,6.),(.6,-.4,.3))),('partial',Cell((4.,5.,6.),(.6,-.4,.3),(True,False,True))),('open',Cell((4.,5.,6.),periodic=(False,)*3))):
         source_import(args,name,cell,save_screen=True);root=args.out/name;raw=[replace(data,state=replace(data.state,cell=cell)) for data in iter_lammps_dump(root/'raw.dump')]
         for labels,preserve in product((False,True),repeat=2):

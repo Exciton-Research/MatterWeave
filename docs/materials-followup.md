@@ -64,7 +64,7 @@ engine checkout into a new output directory:
 python -m benchmarks.materials_followup \
   --out build/materials-followup/production \
   --parents build/materials-campaign/production \
-  --si-potential ../potentials/Si.sw --workers 12
+  --si-potential /path/to/lammps/potentials/Si.sw --workers 12
 ```
 
 The parent directory must contain all sixteen original salt checkpoints.
@@ -84,7 +84,7 @@ python -m benchmarks.materials_source_followup \
 python -m benchmarks.materials_followup_controls \
   --production build/materials-followup/production \
   --out build/materials-followup/controls --lmp /path/to/lmp \
-  --si-potential ../potentials/Si.sw
+  --si-potential /path/to/lammps/potentials/Si.sw
 ```
 
 The source seeds are 202612101-202612104. Shared source seeds across
