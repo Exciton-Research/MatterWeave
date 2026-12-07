@@ -54,7 +54,7 @@ def read_parent(folder, protocol):
     note = json.loads((folder/'summary.json').read_text())
     if note['protocol_sha256'] != digest(PROTOCOL):
         raise ValueError('Parent protocol changed')
-    for filename in ('scalars.csv', 'rdf.csv', 'preparation.csv', 'configurations.npz', 'configurations.dump.gz'):
+    for filename in ('scalars.csv', 'rdf.csv', 'preparation.csv', 'configurations.npz', 'configurations.dump.gz', 'final-checkpoint.npz'):
         file = folder/filename
         if file.exists() and digest(file) != note['artifacts'][filename]:
             raise ValueError('Recorded data changed: '+str(file))
@@ -192,6 +192,8 @@ def publish(data, controls, out):
         source = data/name_of(*job[:5]); note = read_parent(source, p)
         destination = out/source.name; destination.mkdir()
         files = ['summary.json', 'scalars.csv', 'rdf.csv']
+        if note['variant'] == 'base' and note['seed'] == p['seeds'][0] and note['target'] == p[note['family']]['temperatures'][0]:
+            files.append('final-checkpoint.npz')
         if (source/'preparation.csv').exists():
             files.append('preparation.csv')
         if selected_movie(note):

@@ -9,9 +9,11 @@ independent replicas. The original system-expansion evidence is separate.
 
 Each case directory contains its scalar trace, averaged radial distribution
 and summary with source hashes. Every hot-stage trace is included. Five
-selected coordinate histories support the recorded movies. All complete
-checkpoints and other coordinate histories remain in the local production
-directory and can be regenerated with the fixed collection command.
+selected coordinate histories support the recorded movies. Ten complete
+first-seed, lower-temperature checkpoints, one for each family/size, support
+direct numerical-control reruns. All checkpoints and other coordinate
+histories also remain in the local production directory and can be
+regenerated with the fixed collection command.
 NPT coordinates are compressed LAMMPS dumps with an instantaneous cell for
 every frame. Fixed-cell coordinates are NumPy arrays with positions, steps,
 types, cell lengths and the compatibility field `elapsed_ps`. Polymer values
@@ -74,6 +76,10 @@ python paper/verify_materials_campaign.py
 ```
 
 The PDF verifier also requires the published movie receipts and PyMuPDF.
+For direct numerical-control reruns, use
+`--production benchmarks/results/materials-campaign` with a new output
+directory. Supply the pinned silicon potential and a compatible local
+LAMMPS executable, as in the methods guide.
 The analysis verification manifest checks data integrity and recomputation;
 it does not assert that every practical comparison passed. Numerical source
 agreement does not establish universal force-field accuracy. Physical
