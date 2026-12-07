@@ -28,6 +28,9 @@ def copy_cohorts(native,source,parents,controls,out,si_potential):
         raise ValueError('Pinned silicon potential changed')
     out.mkdir(parents=True,exist_ok=False)
     (out/'inputs').mkdir();shutil.copyfile(si_potential,out/'inputs/Si.sw')
+    (out/'reference-build').mkdir()
+    for name in ('materials-followup-reference-build.json','materials-followup-reference-wall.patch'):
+        shutil.copyfile(ROOT/'benchmarks'/name,out/'reference-build'/name)
     for kind,data in (('native',native),('source',source)):
         destination=out/kind;destination.mkdir()
         shutil.copyfile(data/'environment.json',destination/'environment.json')
@@ -69,6 +72,12 @@ def verify_inputs(data):
     for relative,sha in dict(env['programs'],**env['native_modules']).items():
         if digest(ROOT/relative)!=sha:raise ValueError('Native producer changed: '+relative)
     source_env=json.loads((data/'source/environment.json').read_text())
+    reference=ROOT/'benchmarks/materials-followup-reference-build.json'
+    if digest(reference)!=digest(data/'reference-build'/reference.name):raise ValueError('Reference build record changed')
+    reference_note=json.loads(reference.read_text())
+    if source_env['lammps_sha256']!=reference_note['binary_sha256']:raise ValueError('Reference executable identity differs')
+    patch=data/'reference-build'/reference_note['preexisting_unrelated_wall_audit']['patch_file']
+    if digest(patch)!=reference_note['preexisting_unrelated_wall_audit']['patch_sha256']:raise ValueError('Reference patch changed')
     if source_env['program_sha256']!=digest(ROOT/'benchmarks/materials_source_followup.py'):
         raise ValueError('Source producer changed')
     for relative,sha in source_env['programs'].items():

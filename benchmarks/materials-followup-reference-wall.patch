@@ -1,0 +1,16 @@
+--- a/src/GRANULAR/fix_wall_gran_region.cpp
++++ b/src/GRANULAR/fix_wall_gran_region.cpp
+@@ -339,11 +339,11 @@
+     for (m = 0; m < nold; m++)
+       if (walls[i][m] == iwall) break;
+     if (m < nold)
+-      c2r[m] = inew;
++      c2r[inew] = m;
+     else {
+       iadd = ncontact[i];
+ 
+-      c2r[iadd] = inew;
++      c2r[inew] = iadd;
+       for (j = 0; j < size_history; j++) history_many[i][iadd][j] = 0.0;
+       walls[i][iadd] = iwall;
+       ncontact[i]++;

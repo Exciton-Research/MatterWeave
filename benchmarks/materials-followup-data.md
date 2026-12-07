@@ -11,6 +11,7 @@ comparisons, papers and movies remain unchanged.
 | `source/` | All 32 source inputs, system data, console outputs, hot-stage traces/endpoints, scalar/structure/RDF records and compressed coordinate histories |
 | `controls/` | Seven first-seed lower-temperature endpoint selections, matched source inputs/output, energy-gradient and both NVE-timestep records |
 | `inputs/Si.sw` | Original pinned silicon potential, with its source header and unchanged bytes |
+| `reference-build/` | Source revision, compiler/FFT context, executable identity and its unrelated pre-existing granular-wall audit patch |
 | Root JSON/PDF/PNG files | Protocol/reference copies, seed intervals, every comparison, figures and evidence identities |
 
 The 96 native trajectories comprise 32 fresh argon-scaled fluid, 32 fresh

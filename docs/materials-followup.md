@@ -120,6 +120,14 @@ environment and version in the retained console output; rebuilding another versi
 trajectories. The source coordinate dumps are compressed without changing
 their original decompressed byte identities.
 
+The [reference build record](../benchmarks/materials-followup-reference-build.json)
+identifies LAMMPS 13 Nov 2026, source revision, compiler, double-precision
+KISS FFT and the exact executable digest. This pre-existing validation build
+contains a two-assignment granular region-wall contact-history patch,
+retained with the evidence. That fix is not invoked in any material
+trajectory here; the patch changes no pair, bonded, electrostatic or NPT
+routine used in this follow-up.
+
 The four targeted fresh comparisons retain the original margins. Eighteen
 additional declared diagnostics retain fluid energy checks, silicon bath
 bounds, native salt density-window bounds and source density-grid bounds.

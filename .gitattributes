@@ -30,4 +30,7 @@ benchmarks/results/materials-followup/** -text
 benchmarks/results/materials-followup/**/screen.txt -whitespace
 # Retain the pinned third-party potential's original header spacing.
 benchmarks/results/materials-followup/inputs/Si.sw -whitespace
+# Unified patches require a leading context space even on empty lines.
+benchmarks/materials-followup-reference-wall.patch -whitespace
+benchmarks/results/materials-followup/reference-build/*.patch -whitespace
 docs/media/materials-followup/** -text
