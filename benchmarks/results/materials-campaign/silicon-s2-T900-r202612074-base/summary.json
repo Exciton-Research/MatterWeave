@@ -1,0 +1,50 @@
+{
+  "case": "silicon-s2-T900-r202612074-base",
+  "family": "silicon",
+  "side": 2,
+  "target": 900.0,
+  "seed": 202612074,
+  "variant": "base",
+  "particles": 64,
+  "dt": 0.001,
+  "time_unit": "ps",
+  "ensemble": "NPT",
+  "protocol_sha256": "c2a6067a76b268d5cd5240105f10d9e7deece789f4b6a65b867be554faa92066",
+  "program_sha256": "8d275723a57a466b6bdcaaa0a72c6f4ca2282945b831657a48789b61303200d0",
+  "preparation": {
+    "spacing": 5.4309,
+    "variant": "base"
+  },
+  "sample_rows": 200,
+  "elapsed_seconds": 104.83183588413522,
+  "means": {
+    "temperature": 919.750353666001,
+    "potential_per_particle": -4.213932852187904,
+    "pressure": 1.9462221406984883e-06,
+    "volume": 1293.4738455048573,
+    "density_g_cm3": 2.3076971168657128,
+    "lattice_A": 5.447782399127187,
+    "tetrahedral_order": 0.983118194986198,
+    "coordination": 4.0,
+    "msd": 0.07741645674657253
+  },
+  "late_minus_early": {
+    "temperature": -12.398474723414552,
+    "potential_per_particle": -0.0018904185069805735,
+    "pressure": -0.00012577502228708836,
+    "volume": 0.6757107934870419,
+    "density_g_cm3": -0.0012165997402782125,
+    "lattice_A": 0.0009515541572540087,
+    "tetrahedral_order": 0.0011495703595957307,
+    "coordination": 0.0,
+    "msd": -0.002166186044278054
+  },
+  "end_msd": 0.08697606130381758,
+  "max_rigid_error": 0.0,
+  "artifacts": {
+    "scalars.csv": "2f36979e3e421657dc3c0b126f90ea45b5fc3ef20b41b0a64ed061227f6890a3",
+    "rdf.csv": "d5c6b7df60b7fd1832210b3387c6a2db01db8af00a22e90afe73e1a1518b8fa8",
+    "final-checkpoint.npz": "5e323f22061b70c5160609a468a192c5a344bb3f58a085cd1b35125140769551",
+    "configurations.dump.gz": "0a42f46d5e35ffc97619cc6d99af9d6f1ee9e7ff049037149195f6d4c598dc58"
+  }
+}
