@@ -26,6 +26,12 @@ def label(row):
 def status(value):return value.replace('_',' ')
 
 
+def outcome_counts(rows):
+    counts=Counter(row['status'] for row in rows)
+    return (f'{counts["within_margin"]} within margin, '
+        f'{counts["beyond_margin"]} beyond margin and {counts["inconclusive"]} inconclusive')
+
+
 def native_pressure(row):
     return {k:row['observations']['pressure'][k]*1.6021765e6 for k in ('mean','low','high')}
 
@@ -42,6 +48,8 @@ def generate(data):
     si_response=next(r for r in reports['silicon']['temperature_response'] if r['side']==3)
     salt_response=next(r for r in reports['salt']['temperature_response'] if r['side']==4)
     source_response=next(r for r in source['temperature_response'] if r['side']==4 and r['grid']=='doubled')
+    salt_windows=outcome_counts(reports['salt']['decisions'])
+    source_grids=outcome_counts(source['decisions'])
     numerical='pass' if controls['passed'] else 'do not all pass'
     abstract=(f'Of the four targeted comparisons, {counts["within_margin"]} fall wholly within the unchanged practical bounds, '
         f'{counts["beyond_margin"]} lie beyond a bound and {counts["inconclusive"]} remain inconclusive. '
@@ -51,6 +59,7 @@ def generate(data):
         f'Independent fine-grid source calculations give corresponding differences of '
         f'{source_large[0]["reference"]["relative_difference_percent"]["mean"]:.3g} and '
         f'{source_large[1]["reference"]["relative_difference_percent"]["mean"]:.3g} percent. '
+        f'The native density-window checks are {salt_windows}; source-grid checks are {source_grids}. '
         f'The new endpoint numerical guards {numerical}.')
     md=f'''# Sampling precision and refined salt thermal results
 
@@ -111,6 +120,9 @@ finite-window comparisons, not proof of the thermodynamic limit.
     md+=f'the unlike-coordination change is {stat(salt_response["high_minus_low"]["unlike_coordination"])} neighbors. '
     md+=f'The independent fine-grid source cohort gives density change {stat(source_response["high_minus_low"]["density_g_cm3"])} g/cm3. '
     md+='Thermal response and absolute density agreement are separate physical comparisons.\n'
+    md+=f'\nThe four native density-window checks are **{salt_windows}**. '
+    md+=f'The four paired source-grid checks are **{source_grids}**. '
+    md+='A bounded source-grid response does not establish native thermal equilibration; the finite native continuation windows retain their own uncertainty.\n'
     md+='''
 Native salt means use [4,12) ps after the doubled-mesh restart, corresponding
 to original parent ages [12,20) ps. Source means use [10,40) ps after their
@@ -394,7 +406,11 @@ pressure, unlike coordination and disorder. A low finite-cell Bragg order
 is a structural diagnostic, not proof of phase coexistence or a melting point.
 The full temperature and pressure observations are given below. Density
 window and grid decisions remain separate from the experimental comparison.
-
+'''
+    tex+=f'The four native density-window checks are {salt_windows}. '
+    tex+=f'The four paired source-grid checks are {source_grids}. '
+    tex+='A bounded source-grid response does not establish native thermal equilibration; the finite native continuation windows retain their own uncertainty.\n'
+    tex+=r'''
 An earlier Born--Mayer pair theory predicts 1.3 kbar at 1148 K and
 experimental NaCl density, versus experimental zero~\cite{malescio}.
 Its atmospheric-density underprediction provides qualitative context only;
