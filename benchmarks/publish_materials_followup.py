@@ -25,11 +25,13 @@ def copy_cohorts(native,source,parents,controls,out,si_potential):
         raise ValueError('Retained failed cases require a separate explicit failure report')
     if not (controls/'results.json').exists():raise ValueError('Complete endpoint guards before publication')
     for cohort in (native,source):
-        for stem in ('queue','queue-backfill'):
+        for stem in ('queue','queue-backfill','queue-fluid'):
             if (cohort/(stem+'-scheduling.json')).exists() and not (cohort/(stem+'-completion.json')).exists():
                 raise ValueError('Finish scheduled cases and full replays before publication')
         if (cohort/'queue-backfill-completion.json').exists() and not (cohort/'queue-replay-verification.json').exists():
             raise ValueError('Account for full duplicate replays before publication')
+        if (cohort/'queue-fluid-completion.json').exists() and not (cohort/'queue-fluid-replay-verification.json').exists():
+            raise ValueError('Account for full fluid replays before publication')
     if digest(si_potential)!=json.loads(PRECISION.read_text())['silicon']['potential_sha256']:
         raise ValueError('Pinned silicon potential changed')
     out.mkdir(parents=True,exist_ok=False)
@@ -41,7 +43,8 @@ def copy_cohorts(native,source,parents,controls,out,si_potential):
         destination=out/kind;destination.mkdir()
         shutil.copyfile(data/'environment.json',destination/'environment.json')
         for name in ('queue-scheduling.json','queue-completion.json',
-                     'queue-backfill-scheduling.json','queue-backfill-completion.json','queue-replay-verification.json'):
+                     'queue-backfill-scheduling.json','queue-backfill-completion.json','queue-replay-verification.json',
+                     'queue-fluid-scheduling.json','queue-fluid-completion.json','queue-fluid-replay-verification.json'):
             if (data/name).exists():shutil.copyfile(data/name,destination/name)
         for summary in sorted(data.glob('*/summary.json')):
             folder=summary.parent;target=destination/folder.name;target.mkdir()

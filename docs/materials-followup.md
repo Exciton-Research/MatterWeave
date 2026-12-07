@@ -104,6 +104,10 @@ work separately from the original twelve-worker dispatcher. The frozen
 native collector and all seed groups, windows and model parameters remain
 unchanged. Complete private records are supplied only while enough earlier
 jobs remain to keep the main queue safely behind.
+The same spare capacity then collects the thirty-two already fixed fluid
+cases while the earlier long silicon jobs run. Fluid scheduling and replay
+records remain separate. This changes neither the 96-case native design
+nor the sixteen seed groups per fluid state.
 The hot stage must disorder the original rocksalt, and every step enforces
 a cell face above twice the cutoff. Source structural statistics use 30
 primary frames per trajectory. The first-seed final endpoint guards use
