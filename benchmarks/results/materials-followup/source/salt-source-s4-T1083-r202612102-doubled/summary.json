@@ -1,0 +1,55 @@
+{
+  "case": "salt-source-s4-T1083-r202612102-doubled",
+  "side": 4,
+  "target": 1083.0,
+  "seed": 202612102,
+  "grid": "doubled",
+  "particles": 512,
+  "dt": 0.002,
+  "warm": 10.0,
+  "end": 40.0,
+  "pilot": false,
+  "hot_order": 0.001753595938926342,
+  "protocol_sha256": "fe531f6d2a20fa75597b38d1186f696be463f51de3d5bdef4c747111abb816b2",
+  "program_sha256": "3eff12b00e25116a371ee28defa975de5495aaac0c1ad168c68ad0649b88bbe1",
+  "lammps_sha256": "64811cf5aa45b3256214d376cc040f32611c3b32a91fb31ef2dd6e38d183708f",
+  "sample_rows": 300,
+  "structure": {
+    "samples": 30,
+    "unlike_coordination": 4.399739583333333,
+    "crystal_order": 0.0015629365513026342
+  },
+  "elapsed_seconds": 3902.054200239014,
+  "means": {
+    "temperature": 1081.044742413747,
+    "potential_per_particle": -3.705719588541015,
+    "pressure_bar": 12.255926538776535,
+    "volume": 17121.30737963995,
+    "density_g_cm3": 1.451352871076841,
+    "lx": 25.773236925236294,
+    "ly": 25.773236925236294,
+    "lz": 25.773236925236294
+  },
+  "late_minus_early": {
+    "temperature": -0.2937097611243189,
+    "potential_per_particle": 0.0010831601749243802,
+    "pressure_bar": -7.3043658187212,
+    "volume": -60.978405622456194,
+    "density_g_cm3": 0.0051980692104292014,
+    "lx": -0.03065648286008127,
+    "ly": -0.03065648286008127,
+    "lz": -0.03065648286008127
+  },
+  "artifacts": {
+    "configurations.dump": "ab23d7a5dcca8a469a6c76ecdaf8af32867c43eda4269377d4c772a036ccab6a",
+    "final.restart": "7d17c63ad9eb76fde20612fff20621f6a00ac84a48d72fa6b997b4f4b3ce7f14",
+    "hot.dump": "c7dde3d623865f4d5f0455fd82a60a7fae1d341f589ace68abd4c0b0dd742833",
+    "in.run": "d4b0fdc28f31a48c470da8332c721fff72c909fcdda171a1b81b27b9aa175dce",
+    "preparation.csv": "c3a4f41ffda9d7128dbace76486f0f7ff3b958695b480f5f2b8bc78d4d5c2ca4",
+    "rdf.csv": "897ff21192f711a5cc7cbae0e38791d5e7af10e63133e42d74458d1e40e8fb36",
+    "scalars.csv": "dc73360bb0916b461167ca6920cbdc5c8cafbea2fe8488214fff64f40bff3fad",
+    "screen.txt": "9fc4c315dc388ca4a5c1e9df9f1616c507602703fdf915bd8776a93dceef3a8d",
+    "structure.csv": "47a71915799e3405137152b2fd685bb690e5a162b2b9cacb7a2a44d64cb94f9d",
+    "system.data": "b46684b4ce3396744a7ad50a1318fc1a307471570e501c6dd1c1c6db5f7052f6"
+  }
+}

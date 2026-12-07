@@ -1,0 +1,45 @@
+units metal
+atom_style full
+boundary p p p
+read_data system.data
+pair_style born/coul/long 9 9
+pair_coeff 1 1 0.26369999999999999 0.317 2.3399999999999999 1.0486 -0.49930000000000002
+pair_coeff 1 2 0.21099999999999999 0.317 2.7549999999999999 6.9905999999999997 -8.6758000000000006
+pair_coeff 2 2 0.15820000000000001 0.317 3.1699999999999999 72.402199999999993 -145.42850000000001
+pair_modify shift yes table 0
+kspace_style pppm 1e-10
+kspace_modify gewald 0.6 mesh 96 96 96 order 5 diff ad
+special_bonds lj/coul 1 1 1
+neighbor .3 bin
+neigh_modify every 1 delay 0 check yes
+compute full all temp
+compute_modify full extra/dof 3
+compute tensor all pressure full
+compute completed_temp all temp
+compute_modify completed_temp extra/dof 3
+compute completed_pressure all pressure completed_temp
+variable facex equal lx
+variable facey equal ly
+variable facez equal lz
+fix boundx all halt 1 v_facex <= 18.0 error hard
+fix boundy all halt 1 v_facey <= 18.0 error hard
+fix boundz all halt 1 v_facez <= 18.0 error hard
+timestep 0.002
+thermo_style custom step c_completed_temp pe ke etotal c_completed_pressure vol density lx ly lz
+thermo_modify norm no format float %.17g
+thermo 50
+fix hot all nvt temp 2500 2500 0.1 tchain 3
+fix_modify hot temp full
+run 1000
+write_dump all custom hot.dump id type xu yu zu vx vy vz modify sort id format float %.17g
+unfix hot
+velocity all zero linear
+velocity all scale 1083 temp full
+reset_timestep 0
+fix bath all npt temp 1083 1083 0.1 iso 1 1 1 tchain 3 pchain 3 fixedpoint 0 0 0 flip no
+fix_modify bath temp full
+fix_modify bath press tensor
+dump frames all custom 500 configurations.dump id type xu yu zu vx vy vz
+dump_modify frames sort id format float %.17g
+run 20000
+write_restart final.restart
