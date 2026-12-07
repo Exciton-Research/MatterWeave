@@ -342,7 +342,7 @@ fixed window rather than proving complete relaxation at all longer times.
 \caption{Fixed fresh precision follow-up. Fluid intervals include reference
 standard error and rounding. Melt intervals are divided by their respective
 unchanged practical margins. Shaded regions denote practical bounds;
-bars are pointwise 95\% intervals.}\end{figure}\FloatBarrier
+bars are pointwise 95\% intervals.}\end{figure}
 '''
     tex+=f'The 512-bead melt has $R_g^2={stat(polymer["observations"]["rg2"])}$ $\\sigma^2$ and mean bond length '
     tex+=f'{stat(polymer["observations"]["bond_length"])} $\\sigma$. '
@@ -351,7 +351,7 @@ bars are pointwise 95\% intervals.}\end{figure}\FloatBarrier
 \includegraphics[width=.96\linewidth]{../benchmarks/results/materials-followup/polymer.pdf}
 \caption{Fresh eight-bead melts at $T^*=0.8$. Sixteen seed groups per cell.
 Gray trace region is excluded from primary means. Ribbons are descriptive
-pointwise intervals across seeds, not simultaneous confidence bands.}\end{figure}\FloatBarrier
+pointwise intervals across seeds, not simultaneous confidence bands.}\end{figure}
 \subsection{Silicon: thermal bath and lattice structure}
 '''
     tex+=f'At target 295.65 K, the 216-atom lattice is {stat(si["observations"]["lattice_A"])}~\\AA. '
@@ -373,7 +373,7 @@ establish the observed thermodynamic state.
 \caption{Silicon lattice, tetrahedral order, measured kinetic temperature
 and radial structure. Four fresh groups per state. The experimental lattice
 marker has metrological uncertainty much smaller than the display scale;
-it does not represent uncertainty in the classical potential.}\end{figure}\FloatBarrier
+it does not represent uncertainty in the classical potential.}\end{figure}
 \subsection{Molten NaCl: density, spatial resolution and disorder}
 '''
     tex+='The largest refined native cell has densities '+stat(salt[0]['observations']['density_g_cm3'])+' and '+stat(salt[1]['observations']['density_g_cm3'])+r' g/cm$^3$ at targets 1083 and 1300 K. '
@@ -400,7 +400,7 @@ windows. Gray density band is the reference's approximate 1\% calibration
 context, not a simulated confidence interval. Only the source grid panel
 pairs original and doubled grids at otherwise common source protocols.
 Bragg order and unlike-ion RDFs assess retained liquid structure.}
-\end{figure}\FloatBarrier
+\end{figure}
 The density comparison must be read together with measured temperature,
 pressure, unlike coordination and disorder. A low finite-cell Bragg order
 is a structural diagnostic, not proof of phase coexistence or a melting point.
@@ -418,7 +418,7 @@ conditions and parameters differ. Our comparison does not isolate polarization
 or establish a microscopic cause. Finite cells, windows, cutoff conventions
 and model choices remain separate possible contributors.
 
-\section{Complete diagnostics and numerical controls}
+\FloatBarrier\section{Complete diagnostics and numerical controls}
 '''
     tex+=r'\small\begin{longtable}{lllll}\toprule Comparison & State & Contrast and 95\% interval & Margin & Outcome\\\midrule\endhead'+'\n'
     for row in decisions['all']:
