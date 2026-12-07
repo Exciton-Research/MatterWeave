@@ -20,6 +20,9 @@ and polymer use sixteen seed groups per state. Silicon and salt use four.
 Salt continuations add zero new independent native parents. The independent
 source cohort has four different seed groups shared across original/doubled
 grids and temperatures; its 32 branches are not 32 independent groups.
+Source queue records retain the scheduling of twelve disjoint existing
+cases on four spare workers, with the same frozen collector and inputs.
+They add no cases or independent groups.
 
 Salt continuation primary time [4,12) ps is measured after the refined
 restart and corresponds to original parent age [12,20) ps. Source primary

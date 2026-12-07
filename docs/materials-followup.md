@@ -80,6 +80,10 @@ python -m benchmarks.materials_followup_controls \
 
 The source seeds are 202612101-202612104. Shared source seeds across
 grid/temperature branches do not multiply the independent group count.
+Retained scheduling records identify twelve already fixed late-queue source
+cases collected on four additional spare workers. The unchanged collector
+and job inputs are reused; the main queue verifies and reuses their complete
+records. This adds no trajectories or independent seed groups.
 The hot stage must disorder the original rocksalt, and every step enforces
 a cell face above twice the cutoff. Source structural statistics use 30
 primary frames per trajectory. The first-seed final endpoint guards use
