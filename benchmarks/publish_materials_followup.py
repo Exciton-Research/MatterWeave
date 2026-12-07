@@ -229,12 +229,16 @@ def complete(data,out):
     write_json(out/'decisions.json',dict(all=decisions,primary=[d for d in decisions if d['primary']],
         scope='Pointwise fixed-margin checks; no familywise coverage. Earlier cohorts remain separate.'))
     figures(data,reports,source,out)
+    import matplotlib
+    from matplotlib import font_manager
+    figure_environment=dict(numpy=np.__version__,matplotlib=matplotlib.__version__,
+        font_family='DejaVu Sans',font_sha256=digest(font_manager.findfont('DejaVu Sans')))
     files=[p for p in sorted(data.rglob('*')) if p.is_file() and p.name!='verification.json']
     write_json(out/'verification.json',dict(passed=True,native_trajectories=96,fresh_native_trajectories=80,
         source_trajectories=32,source_seed_groups_per_state=4,salt_continuations=16,new_independent_native_salt_parents=0,
         original_salt_parent_checkpoints=16,final_native_checkpoints=96,selected_native_histories=4,
         source_coordinate_histories=32,native_modules=len(env['native_modules']),endpoint_guards_passed=controls['passed'],
-        primary_comparisons=4,all_comparisons=len(decisions),
+        primary_comparisons=4,all_comparisons=len(decisions),figure_environment=figure_environment,
         artifacts={str(p.relative_to(data)):digest(p) for p in files},
         programs={str(p.relative_to(ROOT)):digest(p) for p in
             (Path(__file__).resolve(),ROOT/'benchmarks/analyze_materials_followup.py')},
