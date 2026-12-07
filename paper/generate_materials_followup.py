@@ -55,8 +55,8 @@ def generate(data):
     md=f'''# Sampling precision and refined salt thermal results
 
 The completed fixed follow-up contains **96 native trajectories**: 80 fresh
-preparations and 16 refined salt continuations. It also contains **32 independent
-LAMMPS salt trajectories**. A continuation adds zero new native salt parents.
+preparations and 16 refined salt continuations. It also contains **32 LAMMPS
+salt control trajectories from four separate source seed groups**. A continuation adds zero new native salt parents.
 The preceding 92-trajectory campaign and all four original inconclusive
 comparisons remain separate. [Methods](materials-followup.md),
 [selected evidence](../benchmarks/results/materials-followup/README.md),
@@ -188,8 +188,8 @@ classical material models. We ask which unresolved finite-system comparisons
 narrow with fixed fresh sampling, and whether a molten-salt density
 discrepancy changes with electrostatic resolution. We collect 80 fresh
 argon-scaled fluid, silicon and eight-bead-melt trajectories, sixteen
-refined-mesh NaCl thermal continuations and 32 independent source salt
-trajectories. Earlier evidence is preserved without pooling.
+refined-mesh NaCl thermal continuations and 32 LAMMPS salt control
+trajectories from four separate source seed groups. Earlier evidence is preserved without pooling.
 '''+abstract+r'''
 Statistical precision, numerical agreement and physical model accuracy are
 assessed separately, with every inconclusive or adverse outcome retained.

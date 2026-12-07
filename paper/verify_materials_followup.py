@@ -75,7 +75,7 @@ def main():
     if len(document)<7 or '\ufffd' in text:raise ValueError('Incomplete PDF layout or extraction')
     for value in required:
         if normalize(value) not in plain:raise ValueError('PDF omits observed interval value '+value)
-    for phrase in ('80 fresh','sixteen refined-mesh','32 independent source salt trajectories',
+    for phrase in ('80 fresh','sixteen refined-mesh','32 LAMMPS salt control trajectories',
         'zero new independent native salt parents','no multiplicity correction',
         'different preparations/windows','age and mesh together','original coarse salt force failures remain failures',
         'not isolate polarization','Unselected native coordinate histories remain locally retained',
@@ -95,6 +95,7 @@ def main():
             ROOT/'docs/materials-followup-results.md',ROOT/'docs/materials-followup.md']
     receipt=dict(passed=True,pdf_sha256=digest(pdf),pages=len(document),checked_artifacts=checked,
         native_trajectories=96,fresh_native_trajectories=80,source_trajectories=32,
+        source_seed_groups_per_state=4,
         salt_thermal_continuations=16,new_independent_native_salt_parents=0,
         native_modules=len(env['native_modules']),restorable_native_checkpoints=112,
         targeted_practical_comparisons=4,targeted_outcomes=dict(Counter(d['status'] for d in primary)),

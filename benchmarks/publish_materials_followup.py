@@ -226,7 +226,7 @@ def complete(data,out):
     figures(data,reports,source,out)
     files=[p for p in sorted(data.rglob('*')) if p.is_file() and p.name!='verification.json']
     write_json(out/'verification.json',dict(passed=True,native_trajectories=96,fresh_native_trajectories=80,
-        source_trajectories=32,salt_continuations=16,new_independent_native_salt_parents=0,
+        source_trajectories=32,source_seed_groups_per_state=4,salt_continuations=16,new_independent_native_salt_parents=0,
         original_salt_parent_checkpoints=16,final_native_checkpoints=96,selected_native_histories=4,
         source_coordinate_histories=32,native_modules=len(env['native_modules']),endpoint_guards_passed=controls['passed'],
         primary_comparisons=4,all_comparisons=len(decisions),

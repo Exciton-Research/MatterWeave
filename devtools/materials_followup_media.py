@@ -54,7 +54,7 @@ These four illustrations use actual saved particle centers and the browser
 workbench's current WebGL renderer. They come from the completed fixed
 follow-up, separately from the preceding 92-trajectory campaign. The
 [results](../../materials-followup-results.md) report all 96 native runs and
-32 independent source controls. The [methods](../../materials-followup.md)
+32 source controls from four separate seed groups. The [methods](../../materials-followup.md)
 give every cohort, preparation and fixed comparison margin.
 
 Argon, polymer and silicon use fresh seed 202612081. The refined salt uses
