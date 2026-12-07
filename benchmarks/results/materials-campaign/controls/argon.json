@@ -1,0 +1,97 @@
+{
+  "family": "argon",
+  "protocol_sha256": "c2a6067a76b268d5cd5240105f10d9e7deece789f4b6a65b867be554faa92066",
+  "program_sha256": "8e912c3867ce8678a1cc909ac17eb0402e99a3b29d2b3799ed6163cbb4fd2738",
+  "lammps_sha256": "64811cf5aa45b3256214d376cc040f32611c3b32a91fb31ef2dd6e38d183708f",
+  "matched": [
+    {
+      "family": "argon",
+      "side": 3,
+      "ensemble": "NVE",
+      "source_frames": 21,
+      "max_position": 1.0658141036401503e-14,
+      "max_velocity": 5.735689700969715e-14,
+      "max_force": 4.3021142204224816e-15,
+      "max_energy_per_particle": 1.3158198810372225e-16,
+      "max_kinetic_per_particle": 1.439177994884462e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 3.2526065174565133e-18,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "cfd746336a20e9534440caa6e2d23c2cb35c8d119e682121e1663d044e9b1e55",
+      "data_sha256": "3d1cebad9052d78226af753eff134a4eec8315283241677007c299fbfe510f1e"
+    },
+    {
+      "family": "argon",
+      "side": 4,
+      "ensemble": "NVE",
+      "source_frames": 21,
+      "max_position": 1.4210854715202004e-14,
+      "max_velocity": 6.88338275267597e-14,
+      "max_force": 7.577272143066693e-15,
+      "max_energy_per_particle": 2.0816681711721685e-16,
+      "max_kinetic_per_particle": 1.9081958235744878e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 3.848917712323541e-18,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "cfd746336a20e9534440caa6e2d23c2cb35c8d119e682121e1663d044e9b1e55",
+      "data_sha256": "4d2dc9631618a6b10e3bed3defacf2fbdcca81a5e7be2ce5a32f3c6ffdcf78e7"
+    }
+  ],
+  "numerical": [
+    {
+      "side": 3,
+      "source_sha256": "b89f9189f763cc1ec4567bdec2df3ea8bd341368e9a7b391d5cd8fbdd3532fdd",
+      "gradient_error": 2.6029921273984513e-11,
+      "nve": [
+        {
+          "dt": 0.005,
+          "max_excursion_over_initial_kinetic": 5.9779840579461605e-05,
+          "final_change_over_initial_kinetic": -1.3559431681224258e-05,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "argon-s3-dt1.csv",
+          "trace_sha256": "75a81fda3c9071126bfb89e64c11bab62fe2edb000dcbb2b0f2c095837e58b10"
+        },
+        {
+          "dt": 0.0025,
+          "max_excursion_over_initial_kinetic": 1.4948034743005473e-05,
+          "final_change_over_initial_kinetic": -3.4255413472866074e-06,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "argon-s3-dt2.csv",
+          "trace_sha256": "0904ecd1f909e807d424f9f92be86a845debfbb0b87a6e0062570ef39e38d31a"
+        }
+      ]
+    },
+    {
+      "side": 4,
+      "source_sha256": "56425900adccd04a92d6f197fe3a342cf043adb748f526aa92bfa79190144f3a",
+      "gradient_error": 5.448892725912202e-11,
+      "nve": [
+        {
+          "dt": 0.005,
+          "max_excursion_over_initial_kinetic": 2.2047339480359714e-05,
+          "final_change_over_initial_kinetic": 5.265460792616546e-06,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "argon-s4-dt1.csv",
+          "trace_sha256": "3dd9566a76aef6cde6d0e434360b97f41abe394815bb739990ea5401dbb376bb"
+        },
+        {
+          "dt": 0.0025,
+          "max_excursion_over_initial_kinetic": 5.481382068670463e-06,
+          "final_change_over_initial_kinetic": 1.297172358768649e-06,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "argon-s4-dt2.csv",
+          "trace_sha256": "30dcfe8c759f3524d8511ad85edc806882f9cce7a0b1c058db6f2fc7001ba37f"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

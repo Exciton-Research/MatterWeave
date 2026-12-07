@@ -1,0 +1,84 @@
+LAMMPS (13 Nov 2026)
+Reading data file ...
+  orthogonal box = (0 0 0) to (10.826436 10.826436 10.826436)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  64 atoms
+  reading velocities ...
+  64 velocities
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     0 = max # of 1-2 neighbors
+     0 = max # of 1-3 neighbors
+     0 = max # of 1-4 neighbors
+     1 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_data CPU = 0.001 seconds
+Reading sw potential file /home/tshi/lammps/potentials/Si.sw with DATE: 2007-06-11
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    1        1        1       
+  special bond factors coul:  1        1        1       
+     0 = max # of 1-2 neighbors
+     1 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 4.07118
+  ghost atom cutoff = 4.07118
+  binsize = 2.03559, bins = 6 6 6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair sw, perpetual
+      attributes: full, newton on
+      pair build: full/bin
+      stencil: full/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 0.001
+Per MPI rank memory allocation (min/avg/max) = 6.006 | 6.006 | 6.006 Mbytes
+   Step         PotEng         KinEng         TotEng         Press           Pxx            Pyy            Pzz            Pxy            Pxz            Pyz      
+         0  -275.03087797684373 2.2484571032045624 -272.78242087363918 13138.051597513295 13384.683201892907 12878.82447036844 13150.647120278536 -5073.2947629648406 -6899.5833716272182 2353.6052145622684
+         1  -275.08633545094688 2.3034408541011282 -272.78289459684572 13105.748609808716 13259.976774255034 12800.080957625552 13257.188097545555 -4757.7026576061335 -7519.91028764982 2417.793085397524
+         2  -275.14023459801888 2.3561133133785397 -272.78412128464032 12996.261468097759 13061.33217511291 12650.98652807898 13276.465701101388 -4379.003062246662 -8040.1228001200088 2445.6917516838089
+         3  -275.1911209631719 2.4050391289039763 -272.78608183426792 12810.859034507206 12792.306063653492 12434.183828280533 13206.087211587592 -3942.2593099812593 -8452.8257322811605 2436.6398897670056
+         4  -275.23765856273036 2.4489184338022407 -272.78874012892811 12551.118680103453 12456.386212079111 12152.513559864627 13044.456268366621 -3453.2708302447381 -8752.2897622956134 2390.5733830603381
+         5  -275.2786707194374 2.4866269536064367 -272.79204376583095 12218.793341673672 12056.755731160187 11808.896032779145 12790.728261081687 -2918.4864386333479 -8934.6676689183005 2308.0034404300509
+         6  -275.31317490286096 2.5172498289045091 -272.79592507395648 11815.802500608936 11596.234507520476 11406.263918280973 12444.909076025364 -2344.9137928676873 -8998.0398651539617 2190.0122860582783
+         7  -275.34041010146507 2.5401077464234354 -272.80030235504165 11344.372364544404 11077.445423610401 10947.54156683064 12008.13010319217 -1740.0265276295827 -8942.2435449908589 2038.2587392933108
+         8  -275.35985622897283 2.5547748277894038 -272.80508140118343 10807.213293566074 10503.061622609664 10435.642097940958 11482.936160147599 -1111.6670336381269 -8768.6241811277268 1854.9715288235332
+         9  -275.37124630541018 2.5610888965837812 -272.8101574088264 10207.615170887928 9875.9695370584868 9873.4613037590952 10873.414671846205 -467.94250989347233 -8479.8664618119328 1642.9177835862799
+        10  -275.37457253857764 2.5591552008510745 -272.81541733772656 9549.4271274238617 9199.2907792161641 9263.8701681942384 10185.120434861181 182.8856934143864 -8079.9544958253 1405.3526246369449
+Loop time of 0.00104954 on 1 procs for 10 steps with 64 atoms
+
+Performance: 823.218 ns/day, 0.029 hours/ns, 9527.984 timesteps/s, 609.791 katom-step/s
+99.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.00021596 | 0.00021596 | 0.00021596 |   0.0 | 20.58
+Bond    | 2.5e-07    | 2.5e-07    | 2.5e-07    |   0.0 |  0.02
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 5.74e-06   | 5.74e-06   | 5.74e-06   |   0.0 |  0.55
+Output  | 0.00080665 | 0.00080665 | 0.00080665 |   0.0 | 76.86
+Modify  | 1.7925e-05 | 1.7925e-05 | 1.7925e-05 |   0.0 |  1.71
+Other   |            | 3.021e-06  |            |       |  0.29
+
+Nlocal:             64 ave          64 max          64 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            284 ave         284 max         284 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:         1022 ave        1022 max        1022 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 1022
+Ave neighs/atom = 15.96875
+Ave special neighs/atom = 0
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:00

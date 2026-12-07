@@ -1,0 +1,11 @@
+{
+  "schema": "matterweave-salt-numerical-refinement-v1",
+  "reason": "The original 36^3/48^3 salt controls exceeded the fixed 0.0005 eV/A matched-source force bound. Preserve that failure. This bounded follow-up is fixed before new refined source trajectories are computed.",
+  "parents": "Original final checkpoints, first seed, lower temperature, both base salt sizes. No new independent parents.",
+  "mesh_factor": 2,
+  "changes": "Double the existing mesh in both engines. Keep alpha, assignment order, physical parameters, endpoint coordinates/velocities and source-branch protocols unchanged.",
+  "comparisons": "20 matched NVE steps and 10 matched NPT steps per size; atomic energy derivatives; 0.2 ps NVE at dt and dt/2. Record coarse-to-fine energy, force and pressure changes at the same endpoint.",
+  "limits": "Use the original collection protocol's force, energy, gradient and NVE bounds without alteration.",
+  "interpretation": "A refined control can establish numerical resolution for its short branches. It does not replace the failed original control or recompute the 16 original thermal salt trajectories, densities or their confidence intervals. No parameter fitting or parent selection.",
+  "failure_policy": "Retain all original and refined outcomes, including a further failure. No additional mesh factors or thresholds selected within this follow-up."
+}

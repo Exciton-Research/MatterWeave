@@ -1,0 +1,97 @@
+LAMMPS (13 Nov 2026)
+Reading data file ...
+  orthogonal box = (0 0 0) to (25.560232 25.560232 25.560232)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  512 atoms
+  reading velocities ...
+  512 velocities
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     0 = max # of 1-2 neighbors
+     0 = max # of 1-3 neighbors
+     0 = max # of 1-4 neighbors
+     1 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_data CPU = 0.003 seconds
+Updated KSpace settings:
+  KSpace computation is turned:    ON
+  Use MPI collective operations:   OFF
+  Use MPI non-blocking operations: OFF
+  Gewald manually set to:          0.6
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    1        1        1       
+  special bond factors coul:  1        1        1       
+     0 = max # of 1-2 neighbors
+     1 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+PPPM initialization ...
+  using polynomial approximation for long-range coulomb
+  G vector (1/distance) = 0.6
+  grid = 96 96 96
+  stencil order = 5
+  estimated absolute RMS force accuracy = 2.1432194e-05
+  estimated relative force accuracy = 1.4883835e-06
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 1092727 884736
+Generated 0 of 1 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 9.3
+  ghost atom cutoff = 9.3
+  binsize = 4.65, bins = 6 6 6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair born/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+Setting up Verlet run ...
+  Unit style    : metal
+  Current step  : 0
+  Time step     : 0.002
+Per MPI rank memory allocation (min/avg/max) = 104.8 | 104.8 | 104.8 Mbytes
+   Step         PotEng         KinEng         TotEng         Press           Pxx            Pyy            Pzz            Pxy            Pxz            Pyz      
+         0  -1901.2249866383349 69.520068986754552 -1831.7049176515804 712.19774683355854 -522.41477914136601 1500.8474951503476 1158.1605244916946 2127.2027769050023 1645.3342986803943 43.782913703787131
+         1  -1901.2216108966218 69.51726894149698 -1831.7043419551248 703.48357735957461 -471.96985496879472 1449.7144205004988 1132.7061665470169 2065.4374295434204 1707.7445975642672 70.532651030996988
+         2  -1901.1653398514406 69.463488342782668 -1831.7018515086579 700.15144818044223 -418.78981795174502 1400.1838091937757 1119.0603532993027 1999.1715165443316 1757.8087195722085 94.173550684754815
+         3  -1901.0583821743285 69.360932810020387 -1831.6974493643081 702.846211126105 -366.66115590229259 1354.6303830116046 1120.5694062690104 1930.4043546258495 1793.5228075821042 114.83451748288286
+         4  -1900.9078504243748 69.216707308011294 -1831.6911431163635 710.95425438847928 -319.02705838739496 1313.4149923724829 1138.474829180356 1861.8339941671884 1814.0596755610438 133.33043394002104
+         5  -1900.7244188008087 69.041453437190484 -1831.6829653636182 722.8696034269035 -279.62850374672286 1275.3387788419752 1172.898535185474 1796.1320256689391 1819.5790836749572 151.43096654229248
+         6  -1900.52041439404 68.847505495544027 -1831.672908898496 737.04278045647993 -250.26878519632351 1237.967395228141 1223.4297313376176 1735.9585722979391 1811.0729551389952 170.60676590827913
+         7  -1900.3079897413577 68.647074878666899 -1831.6609148626908 751.87579393410476 -232.09677439689173 1199.1708423888026 1288.5533138104165 1684.3307779770632 1790.8876024951212 192.80231472385123
+         8  -1900.0977405030876 68.450864044705867 -1831.6468764583817 765.26218796720229 -225.72953967886147 1156.0258502783349 1365.4902533021332 1643.4823211111977 1761.9518775586289 219.97124833022175
+         9  -1899.8979811816619 68.267330058411147 -1831.6306511232508 775.445736381919 -230.68831033026646 1106.3197290530006 1450.7057904230392 1614.8996872477608 1727.5874535296123 253.0705806287684
+        10  -1899.7146612297838 68.102597778531788 -1831.612063451252 780.56962746529575 -246.30898236480363 1048.1383205731604 1539.8795441875327 1599.3680650648184 1691.451546754877 292.89053854635142
+Loop time of 0.980873 on 1 procs for 10 steps with 512 atoms
+
+Performance: 1.762 ns/day, 13.623 hours/ns, 10.195 timesteps/s, 5.220 katom-step/s
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0052275  | 0.0052275  | 0.0052275  |   0.0 |  0.53
+Bond    | 1.082e-06  | 1.082e-06  | 1.082e-06  |   0.0 |  0.00
+Kspace  | 0.75765    | 0.75765    | 0.75765    |   0.0 | 77.24
+Neigh   | 0.0011407  | 0.0011407  | 0.0011407  |   0.0 |  0.12
+Comm    | 0.00018393 | 0.00018393 | 0.00018393 |   0.0 |  0.02
+Output  | 0.0074812  | 0.0074812  | 0.0074812  |   0.0 |  0.76
+Modify  | 0.20909    | 0.20909    | 0.20909    |   0.0 | 21.32
+Other   |            | 9.373e-05  |            |       |  0.01
+
+Nlocal:            512 ave         512 max         512 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2121 ave        2121 max        2121 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          26154 ave       26154 max       26154 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 26154
+Ave neighs/atom = 51.082031
+Ave special neighs/atom = 0
+Neighbor list builds = 2
+Dangerous builds = 0
+Total wall time: 0:00:01

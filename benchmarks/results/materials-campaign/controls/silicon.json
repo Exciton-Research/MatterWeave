@@ -1,0 +1,133 @@
+{
+  "family": "silicon",
+  "protocol_sha256": "c2a6067a76b268d5cd5240105f10d9e7deece789f4b6a65b867be554faa92066",
+  "program_sha256": "8e912c3867ce8678a1cc909ac17eb0402e99a3b29d2b3799ed6163cbb4fd2738",
+  "lammps_sha256": "64811cf5aa45b3256214d376cc040f32611c3b32a91fb31ef2dd6e38d183708f",
+  "matched": [
+    {
+      "family": "silicon",
+      "side": 2,
+      "ensemble": "NVE",
+      "source_frames": 21,
+      "max_position": 4.551914400963142e-15,
+      "max_velocity": 3.064215547965432e-13,
+      "max_force": 8.1601392309949e-14,
+      "max_energy_per_particle": 8.881784197001252e-15,
+      "max_kinetic_per_particle": 8.326672684688674e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 1.3183898417423734e-16,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "a7894d6c6507c3410e5fa01beda3e385ac9f5be7944e47347f05fe4517bf5c3d",
+      "data_sha256": "6056661373ed4c5a2c2fd67a69892c6697ff81e317e1c5dcaed3e0a17a18fded"
+    },
+    {
+      "family": "silicon",
+      "side": 2,
+      "ensemble": "NPT",
+      "source_frames": 11,
+      "max_position": 8.881784197001252e-15,
+      "max_velocity": 3.064215547965432e-13,
+      "max_force": 1.5210055437364645e-13,
+      "max_energy_per_particle": 8.881784197001252e-15,
+      "max_kinetic_per_particle": 6.245004513516506e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 3.9118014383277e-16,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "e0cae66c6b784e4397241cbf6d1404516aeb602aab0d64568df8bb26cc277cd3",
+      "data_sha256": "6056661373ed4c5a2c2fd67a69892c6697ff81e317e1c5dcaed3e0a17a18fded"
+    },
+    {
+      "family": "silicon",
+      "side": 3,
+      "ensemble": "NVE",
+      "source_frames": 21,
+      "max_position": 8.092485015431805e-15,
+      "max_velocity": 4.636291350834654e-13,
+      "max_force": 1.499356194756274e-13,
+      "max_energy_per_particle": 1.3158198810372226e-14,
+      "max_kinetic_per_particle": 9.046261682130905e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 7.134050294954619e-17,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "a7894d6c6507c3410e5fa01beda3e385ac9f5be7944e47347f05fe4517bf5c3d",
+      "data_sha256": "f7e0f69432ccfc763b762f9f6e2fe1841afb14e72321caa13469cd092dde2b73"
+    },
+    {
+      "family": "silicon",
+      "side": 3,
+      "ensemble": "NPT",
+      "source_frames": 11,
+      "max_position": 1.5987211554602254e-14,
+      "max_velocity": 5.155875726359227e-13,
+      "max_force": 2.72032396608779e-13,
+      "max_energy_per_particle": 1.2105542905542448e-14,
+      "max_kinetic_per_particle": 6.579099405186112e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 4.618701254788249e-16,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "e0cae66c6b784e4397241cbf6d1404516aeb602aab0d64568df8bb26cc277cd3",
+      "data_sha256": "f7e0f69432ccfc763b762f9f6e2fe1841afb14e72321caa13469cd092dde2b73"
+    }
+  ],
+  "numerical": [
+    {
+      "side": 2,
+      "source_sha256": "391efbf6f5e1827f0d17f4b24fd67d198216be59416dc8eb09ea197d32d7d915",
+      "gradient_error": 4.478811099772884e-09,
+      "nve": [
+        {
+          "dt": 0.001,
+          "max_excursion_over_initial_kinetic": 0.0002815276627626271,
+          "final_change_over_initial_kinetic": 0.00014369528684531183,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "silicon-s2-dt1.csv",
+          "trace_sha256": "9595b9559e30dfb5bf6060a3f2b93966cd6de15896d37ee92cb887869ecf80bd"
+        },
+        {
+          "dt": 0.0005,
+          "max_excursion_over_initial_kinetic": 7.104782634485397e-05,
+          "final_change_over_initial_kinetic": 3.559502142416287e-05,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "silicon-s2-dt2.csv",
+          "trace_sha256": "06bbdb1712d375439d55fa68220d66e5655b17446cf7fd5c6dadb897089ed04d"
+        }
+      ]
+    },
+    {
+      "side": 3,
+      "source_sha256": "06abf891d9ff16d75174280481c9c62be359548508db47f206b974712971fb73",
+      "gradient_error": 5.867663022129932e-10,
+      "nve": [
+        {
+          "dt": 0.001,
+          "max_excursion_over_initial_kinetic": 0.00040359803097281624,
+          "final_change_over_initial_kinetic": 2.153325815843805e-05,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "silicon-s3-dt1.csv",
+          "trace_sha256": "ed71028fa2cf71655133905c6ebf998403ad8d434ea40bf9a8721b09e5628e6f"
+        },
+        {
+          "dt": 0.0005,
+          "max_excursion_over_initial_kinetic": 0.00010032375386534867,
+          "final_change_over_initial_kinetic": 4.955085998563814e-06,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "silicon-s3-dt2.csv",
+          "trace_sha256": "d5b1446ee11aaa0c740c2b31a2ea7765e3b1a622febf61b503260ec1a8413733"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

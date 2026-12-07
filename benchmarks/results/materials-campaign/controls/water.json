@@ -1,0 +1,125 @@
+{
+  "family": "water",
+  "protocol_sha256": "c2a6067a76b268d5cd5240105f10d9e7deece789f4b6a65b867be554faa92066",
+  "program_sha256": "8e912c3867ce8678a1cc909ac17eb0402e99a3b29d2b3799ed6163cbb4fd2738",
+  "lammps_sha256": "64811cf5aa45b3256214d376cc040f32611c3b32a91fb31ef2dd6e38d183708f",
+  "matched": [
+    {
+      "family": "water",
+      "side": 4,
+      "ensemble": "NVE",
+      "source_frames": 1,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 0.0,
+      "max_force": 5.640037863563485e-05,
+      "max_energy_per_particle": 6.171500407011384e-08,
+      "max_kinetic_per_particle": 9.25185853854297e-18,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 2.9496869356770983e-09,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "843dffa278acb9a2df64a65ce2b8e4cabfc762e9ac34478fd8d45d63164c21c5",
+      "data_sha256": "df3f8b26f3fe0402ac616bfb11aeb33c964991cbb2cc610460447394175ba9c2"
+    },
+    {
+      "family": "water",
+      "side": 5,
+      "ensemble": "NVE",
+      "source_frames": 1,
+      "max_position": 8.881784197001252e-16,
+      "max_velocity": 0.0,
+      "max_force": 5.6655838475361264e-05,
+      "max_energy_per_particle": 5.902072071724736e-08,
+      "max_kinetic_per_particle": 3.315866100213801e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 2.3831248432970575e-09,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "2c821475da005f866533c1e41af9fc5ba063804b2e8d623ec01df2925451ddf1",
+      "data_sha256": "9df0bd156a6e8354963e60ec021510295f2093f67e1fd2bb06a1a8d502769eb6"
+    }
+  ],
+  "numerical": [
+    {
+      "side": 4,
+      "source_sha256": "d46225161690ab26bb86edd3142970ed044ac81b345cb753dcae0204c64dd11d",
+      "gradient_error": 1.2612199506989441e-08,
+      "nve": [
+        {
+          "dt": 0.0005,
+          "max_excursion_over_initial_kinetic": 9.11859237876017e-05,
+          "final_change_over_initial_kinetic": -2.2639018609224985e-05,
+          "limit": 0.0005,
+          "passed": true,
+          "trace": "water-s4-dt1.csv",
+          "trace_sha256": "a72412f75225c3bc9ca79a2540cb34fc628968530401a5586500855fb895df35"
+        },
+        {
+          "dt": 0.00025,
+          "max_excursion_over_initial_kinetic": 2.227279666454634e-05,
+          "final_change_over_initial_kinetic": -7.082892571060227e-06,
+          "limit": 0.0005,
+          "passed": true,
+          "trace": "water-s4-dt2.csv",
+          "trace_sha256": "548a5ff04eac7b2d32cdb6df1860fd9c3850b3d481b6e31c2ea283a50f668a26"
+        }
+      ],
+      "mesh": {
+        "coarse": [
+          32,
+          32,
+          32
+        ],
+        "fine": [
+          64,
+          64,
+          64
+        ],
+        "energy_change_per_entity": 8.595581704184951e-07,
+        "max_force_change": 7.094371650762099e-05
+      }
+    },
+    {
+      "side": 5,
+      "source_sha256": "f4fe736ccb4a779f48514822f9506ed536e94f98e304c73e9b6f7d03d75590d5",
+      "gradient_error": 2.206031229912142e-08,
+      "nve": [
+        {
+          "dt": 0.0005,
+          "max_excursion_over_initial_kinetic": 9.902010773125352e-05,
+          "final_change_over_initial_kinetic": -2.8310588084803445e-05,
+          "limit": 0.0005,
+          "passed": true,
+          "trace": "water-s5-dt1.csv",
+          "trace_sha256": "28695ed280a33e61c5d7921f0207f0225972c1a8f19a4192558205403b3e923c"
+        },
+        {
+          "dt": 0.00025,
+          "max_excursion_over_initial_kinetic": 2.3390246581324188e-05,
+          "final_change_over_initial_kinetic": -7.14185413806601e-06,
+          "limit": 0.0005,
+          "passed": true,
+          "trace": "water-s5-dt2.csv",
+          "trace_sha256": "89bbd01eaac89ac4102d62bbce14bc85815f943cb1553a868a394f11f5b334f4"
+        }
+      ],
+      "mesh": {
+        "coarse": [
+          40,
+          40,
+          40
+        ],
+        "fine": [
+          80,
+          80,
+          80
+        ],
+        "energy_change_per_entity": -6.002239388180897e-08,
+        "max_force_change": 7.561991273608015e-05
+      }
+    }
+  ],
+  "passed": true
+}
