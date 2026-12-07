@@ -1,0 +1,20 @@
+units metal
+atom_style full
+boundary p p p
+read_data system.data
+pair_style eam/fs
+pair_coeff * * /home/tshi/lammps/potentials/Al_mm.eam.fs Al
+special_bonds lj/coul 1 1 1
+neighbor .3 bin
+neigh_modify every 1 delay 0 check yes
+compute full all temp
+compute_modify full extra/dof 0
+compute tensor all pressure full
+fix integrate all nve
+timestep 0.002
+thermo_style custom step pe ke etotal press pxx pyy pzz pxy pxz pyz
+thermo_modify temp full press tensor norm no format float %.17g
+thermo 1
+dump frames all custom 1 dump id xu yu zu vx vy vz fx fy fz
+dump_modify frames sort id format float %.17g
+run 20
