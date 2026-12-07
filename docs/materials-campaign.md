@@ -116,7 +116,22 @@ separate from the thermal parents and physical-reference comparisons.
 Every frame must satisfy the minimum-image cutoff condition. Water also
 retains explicit rigid-distance error checks.
 
+The protocol's abbreviated static-control label says "LJ analytic pair
+minimum and cutoff force". The implemented analytic pair check is at the
+fixed separation `r = 1.3*sigma`, with the cutoff-shift terms included in
+both energy and force. It does not measure a minimum or separately evaluate
+the force at the cutoff. The retained control records the actual separation;
+this description correction changes no collection setting or margin.
+
 ## Reproduction
+
+A separate [salt numerical-refinement record](../benchmarks/materials-salt-refinement-protocol.json)
+retains the original failed force comparisons and fixes one doubled-mesh
+follow-up at the same two endpoint states. Native analytic mesh forces are
+the derivatives of their mesh energy; LAMMPS additionally subtracts an
+approximate mesh self force. The [mesh guide](mesh-electrostatics.md) documents
+this convention difference. Refinement is tested with the original bounds;
+it does not replace the original settings, thermal traces or density results.
 
 From an engine source checkout with the array extra installed, supply the
 pinned `Si.sw` from the
@@ -129,6 +144,10 @@ python -m benchmarks.materials_campaign \
   --si-potential ../potentials/Si.sw --workers 12
 python -m unittest tests.test_materials_campaign -v
 ```
+
+Choose `--workers` for the available CPU cores; each worker runs a separate
+trajectory. Per-case elapsed times describe this concurrent collection,
+not an isolated kernel-throughput benchmark.
 
 After the thermal collection finishes, run the registered numerical controls
 with a compatible local LAMMPS executable. The static scans are separate:
