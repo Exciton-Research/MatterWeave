@@ -23,6 +23,10 @@ grids and temperatures; its 32 branches are not 32 independent groups.
 Source queue records retain the scheduling of twelve disjoint existing
 cases on four spare workers, with the same frozen collector and inputs.
 They add no cases or independent groups.
+The same spare workers then backfill twelve remaining fixed cases using
+private output. Scheduling records identify completed cases supplied to
+the main queue or any full duplicate replays retained locally. In-progress
+main output is never overwritten, and duplicates never add seed groups.
 
 Salt continuation primary time [4,12) ps is measured after the refined
 restart and corresponds to original parent age [12,20) ps. Source primary

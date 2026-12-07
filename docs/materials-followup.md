@@ -84,6 +84,11 @@ Retained scheduling records identify twelve already fixed late-queue source
 cases collected on four additional spare workers. The unchanged collector
 and job inputs are reused; the main queue verifies and reuses their complete
 records. This adds no trajectories or independent seed groups.
+A subsequent private-output backfill uses the same spare workers for the
+remaining twelve fixed queued cases. Complete outputs are supplied while
+the main queue remains safely behind. In-progress files are never replaced;
+any full duplicate replays stay local and add no independent seed groups.
+The retained scheduling/completion records identify the actual case status.
 The hot stage must disorder the original rocksalt, and every step enforces
 a cell face above twice the cutoff. Source structural statistics use 30
 primary frames per trajectory. The first-seed final endpoint guards use

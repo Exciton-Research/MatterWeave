@@ -34,7 +34,8 @@ def copy_cohorts(native,source,parents,controls,out,si_potential):
     for kind,data in (('native',native),('source',source)):
         destination=out/kind;destination.mkdir()
         shutil.copyfile(data/'environment.json',destination/'environment.json')
-        for name in ('queue-scheduling.json','queue-completion.json'):
+        for name in ('queue-scheduling.json','queue-completion.json',
+                     'queue-backfill-scheduling.json','queue-backfill-completion.json'):
             if (data/name).exists():shutil.copyfile(data/name,destination/name)
         for summary in sorted(data.glob('*/summary.json')):
             folder=summary.parent;target=destination/folder.name;target.mkdir()
