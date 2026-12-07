@@ -83,6 +83,12 @@ def main():
         if normalize(phrase) not in plain:raise ValueError('PDF omits scope statement: '+phrase)
     expected='new endpoint numerical guards '+('pass' if controls['passed'] else 'do not all pass')
     if normalize(expected) not in plain:raise ValueError('Numerical outcome is misstated')
+    for cohort,rows in (('native density-window',reports['salt']['decisions']),
+                        ('paired source-grid',source['decisions'])):
+        counts=Counter(row['status'] for row in rows)
+        expected=(f'four {cohort} checks are {counts["within_margin"]} within margin, '
+            f'{counts["beyond_margin"]} beyond margin and {counts["inconclusive"]} inconclusive')
+        if normalize(expected) not in plain:raise ValueError('Salt uncertainty outcome is misstated: '+cohort)
     log=(ROOT/'paper/materials-followup.log').read_text()
     if any(s in log for s in ('Overfull','Underfull','undefined references')):
         raise ValueError('Resolve PDF layout or reference warnings')
@@ -100,6 +106,8 @@ def main():
         native_modules=len(env['native_modules']),restorable_native_checkpoints=112,
         targeted_practical_comparisons=4,targeted_outcomes=dict(Counter(d['status'] for d in primary)),
         all_declared_comparisons=22,endpoint_numerical_guards_passed=controls['passed'],
+        native_salt_window_outcomes=dict(Counter(d['status'] for d in reports['salt']['decisions'])),
+        source_grid_outcomes=dict(Counter(d['status'] for d in source['decisions'])),
         recorded_movies=4,layout_warnings=False,measured_values_found=required,
         protected_reports_unchanged=protected,inputs={str(p.relative_to(ROOT)):digest(p) for p in inputs},
         scope='Anonymous scientific working manuscript. Evidence identity and PDF checks are not peer review, acceptance or universal force-field validation.')
