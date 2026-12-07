@@ -1,0 +1,49 @@
+{
+  "case": "polymer-s4-T1.2-r202612062",
+  "family": "polymer",
+  "side": 4,
+  "target": 1.2,
+  "seed": 202612062,
+  "half_dt": false,
+  "particles": 64,
+  "dt": 0.005,
+  "time_unit": "tau",
+  "steps": 8000,
+  "sample_rows": 300,
+  "lengths": [
+    4.222668767912003,
+    4.222668767912003,
+    4.222668767912003
+  ],
+  "means": {
+    "temperature": 1.1821955498095398,
+    "potential_per_particle": 18.77990999545898,
+    "total_per_particle": 20.525495611974627,
+    "pressure": 5.8860536436624455,
+    "rg2": 1.5655618697583054,
+    "end_to_end2": 8.21904952033588,
+    "bond_length": 0.9652695681341006,
+    "msd": 1.7188959001536914
+  },
+  "late_minus_early": {
+    "temperature": -0.06712100271562771,
+    "potential_per_particle": -0.0531834421382662,
+    "total_per_particle": -0.15229179771055712,
+    "pressure": -0.13990220727289593,
+    "rg2": 0.09862127214273264,
+    "end_to_end2": 1.5418687368246955,
+    "bond_length": -0.000679321426420465,
+    "msd": 0.9928051456462779
+  },
+  "end_msd": 2.4286588145535193,
+  "max_rigid_error": 0.0,
+  "elapsed_seconds": 5.991745983948931,
+  "protocol_sha256": "0573536064b3e731128a9fe89ba344c24a1baddddb1756bea51e82cbb44db736",
+  "collector_sha256": "c7c7046ee5244e622bd0f1fd9477daf2f280ead33f14eec5702d54259e66ba3a",
+  "artifacts": {
+    "scalars.csv": "40d34308cf4e3da6fbf808023c0494afd8f86304c04ef4f8badff24abda845e2",
+    "configurations.npz": "af6ce4abe4eabde8744e32c75e8e02935040554968ded49c17c033de44333c6f",
+    "rdf.csv": "54a49630669246f1848e0106f9a6ea9cb453bbf4e17bbee1ac0b6bc90fd7c39e",
+    "final-checkpoint.npz": "d4552f8b0e73f13354118f268bad2e11c0818591725c484121bb6f768ff60051"
+  }
+}
