@@ -2,6 +2,16 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
+- A fresh five-family campaign adds 92 thermal trajectories for argon-scaled
+  fluid, SW silicon, molten NaCl, refined water and newly prepared polymer
+  melts. All ten water cutoff/size comparisons meet their fixed margins;
+  four of 22 overall practical comparisons remain inconclusive. Original
+  salt source-force failures remain recorded alongside a separate passing
+  doubled-mesh follow-up. Physical density/lattice differences and measured
+  bath variables remain explicit. Five WebGL MP4/GIF pairs, selected control
+  checkpoints, complete scalar/RDF evidence and a verified twelve-page
+  scientific report are included in the source distribution.
+
 - Additional-system studies collect 48 independent FCC aluminium, eight-bead
   polymer and SPC/E-parameterized water parents across two sizes and two
   temperatures, with source comparisons and numerical controls. Separate

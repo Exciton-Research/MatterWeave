@@ -1,5 +1,20 @@
 # MatterWeave scientific working papers
 
+The fresh-material campaign studies an argon-scaled fluid, SW silicon,
+molten NaCl, refined thermal water and fresh longer polymer sampling:
+[report PDF](materials-campaign.pdf), [source](materials-campaign.tex),
+[physical observations and every practical comparison](../docs/materials-campaign-results.md),
+[data selection](../benchmarks/results/materials-campaign/README.md),
+[recorded movies](../docs/media/materials-campaign/README.md), and
+[PDF verification](materials-campaign-verification.json).
+Its 92 thermal trajectories use four independent seed groups within each
+state; paired branches are not additional independent replicas. Matched
+model references, experimental comparisons and numerical source checks have
+separate interpretations. The report retains measured temperatures,
+finite-window limitations and all inconclusive outcomes. This scientific
+working report has author/affiliation placeholders and is not submitted or
+accepted. Earlier reports and observations remain separate.
+
 The completed additional-system study reports temperature response in
 FCC aluminium, short-chain melts and rigid water with SPC/E parameters:
 [report PDF](system-expansion.pdf), [source](system-expansion.tex),

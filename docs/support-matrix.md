@@ -29,6 +29,9 @@ run its validation controls when adding a new combination.
 
 ## Practical scope and scientific limits
 
+The [studied-system guide](studied-systems.md) connects physical materials
+and model choices with the retained scientific trajectories and references.
+
 MatterWeave describes classical particle models: atoms, coarse-grained beads,
 spheres and rigid bodies with explicit parameters. Selected charge and
 polarization models add classical response variables; they do not solve an

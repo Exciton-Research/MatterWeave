@@ -176,6 +176,17 @@ those locations. Publication uses a new output directory and retains every
 declared practical outcome; it requires all families and numerical reports.
 The published repository copy is `benchmarks/results/materials-campaign`.
 
+Reproduce the separate salt refinement from the ten published checkpoints,
+using a fresh output directory and the same source executable/potential:
+
+```bash
+python -m benchmarks.materials_salt_refinement \
+  --production benchmarks/results/materials-campaign \
+  --original-controls benchmarks/results/materials-campaign/controls/salt.json \
+  --out build/materials-campaign/refined-controls \
+  --si-potential ../potentials/Si.sw --lmp build/reference-facet-audit/lmp
+```
+
 The collector retains scalar and RDF CSVs, coordinates, complete checkpoints,
 preparation traces, source hashes and failures. NPT coordinates use compressed
 LAMMPS dumps with the cell recorded at every saved frame. Fixed-cell arrays

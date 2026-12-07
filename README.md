@@ -5,10 +5,21 @@ can represent an atom, a coarse-grained bead, a sphere or a rigid body.
 Compose explicit interactions, run simulations, analyze physical observations
 and continue saved array-backed runs.
 
-[![Recorded FCC copper at 600 K: latest precision-study preview](docs/media/webgl/main-C.gif)](docs/media/webgl/main-C.mp4)
+[![Recorded molten NaCl at a 1300 K target in the browser renderer](docs/media/materials-campaign/salt.gif)](docs/media/materials-campaign/salt.mp4)
+
+The [fresh-material campaign](docs/materials-campaign-results.md) adds 92
+thermal trajectories across argon-scaled fluid, silicon, molten NaCl,
+refined rigid water and freshly prepared polymer melts. It compares fluid
+properties with a matched NIST model and silicon/salt predictions with
+experimental references, while retaining every water/polymer sampling check.
+See the [five new simulation movies](docs/media/materials-campaign/README.md),
+[fixed methods](docs/materials-campaign.md) and
+[scientific report](paper/materials-campaign.pdf) for measured results and limits.
+
+[![Recorded FCC copper at 600 K: precision-study preview](docs/media/webgl/main-C.gif)](docs/media/webgl/main-C.mp4)
 
 Recorded FCC copper: Mishin EAM1, 864 atoms, 600 K, source NVT replica 0.
-The latest precision-study preview shows the first 81 primary frames from
+The precision-study preview shows the first 81 primary frames from
 800 to 1200 ps at 20 frames/s. The full video retains all 320 primary frames.
 [Full MP4](docs/media/webgl/main-C.mp4) |
 [Simulation videos and scientific figures](docs/gallery.md).
@@ -33,6 +44,8 @@ and intentional differences are documented in [native coverage](docs/native-cove
 
 Start with the [user guide](docs/user-guide.md) or browse the
 [documentation index](docs/README.md). The [scientific working papers](paper/README.md)
+and [studied-system guide](docs/studied-systems.md) identify model choices,
+tested conditions and scientific evidence. The papers
 report interacting-fluid free energies and FCC copper response, with
 recorded protocols, observations and limitations. The
 [copper temperature--volume study](docs/copper-confirmation.md) connects

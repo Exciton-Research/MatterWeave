@@ -4,6 +4,24 @@ These visuals come from retained simulation coordinates and verified
 analysis. Follow the study links for the models, protocols, complete
 observations and interpretation.
 
+## Fresh material states and sampling follow-ups
+
+The [fresh campaign](materials-campaign-results.md) contains 92 thermal
+trajectories with four independent seed groups per state. The current
+browser renderer displays actual saved coordinates from five selected runs.
+Temperature labels are targets; measured temperatures and all sampling
+comparisons remain in the report.
+
+| Argon-scaled fluid, target 119.8 K | Diamond silicon, target 900 K | Molten NaCl, target 1300 K |
+| --- | --- | --- |
+| [![Recorded argon-scaled fluid](media/materials-campaign/argon.gif)](media/materials-campaign/argon.mp4) | [![Recorded silicon](media/materials-campaign/silicon.gif)](media/materials-campaign/silicon.mp4) | [![Recorded molten NaCl](media/materials-campaign/salt.gif)](media/materials-campaign/salt.mp4) |
+
+The [complete five-movie gallery](media/materials-campaign/README.md) also
+includes refined 7.5 A-cutoff water and a fresh long-window polymer melt.
+Silicon and salt movies retain their recorded changing cells. Polymer time
+is reduced tau. Display radii and individual particle motion do not establish
+equilibration, force-field accuracy or macroscopic transport.
+
 ## Aluminium, short-chain melts and rigid water
 
 The [additional-system study](system-expansion-results.md) measures

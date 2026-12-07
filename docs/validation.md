@@ -13,6 +13,13 @@ Keep the distinction when evaluating a new model or publishing results.
 | Installed-package tests | Runtime modules and required archived fixtures work outside the checkout | Remote CI completion or MPI cluster behavior |
 | Performance measurement | Cost for the recorded model, system and environment | Throughput for another model, host or production duration |
 
+The [studied-system guide](studied-systems.md) maps the completed material
+campaigns to their conditions and observations. The
+[fresh-material study](materials-campaign-results.md) adds argon-scaled fluid,
+silicon and molten NaCl, together with refined-water and fresh longer-polymer
+sampling. It retains all 92 thermal trajectories, physical references and
+declared practical comparisons separately from numerical-control outcomes.
+
 ## Frozen explicit NumPy soft-core validation
 
 The added NumPy model has a separate

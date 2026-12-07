@@ -2,6 +2,8 @@
 
 See the [backend support matrix](support-matrix.md) and
 [generated constructor parameters](api-parameters.md) when selecting models.
+The [studied physical systems](studied-systems.md) identify retained material
+trajectories, tested conditions and the associated scientific evidence.
 
 All models on this page run inside MatterWeave. The Python reference engine
 uses the standard library; FFT PPPM requires NumPy. NumPy also adds the array

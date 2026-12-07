@@ -9,6 +9,9 @@ The [visual gallery](gallery.md) brings together recorded simulation videos,
 animated previews and figures from the copper and fluid studies.
 The completed [aluminium, polymer and water studies](system-expansion-results.md)
 add physical observations, sampling diagnostics and six more WebGL movies.
+The [fresh-material follow-up](materials-campaign-results.md) adds argon-scaled
+fluid, silicon and molten salt, with refined thermal water, fresh longer
+polymer sampling, external references and five new recorded movies.
 
 ## Start and run
 
@@ -24,6 +27,9 @@ add physical observations, sampling diagnostics and six more WebGL movies.
 
 ## Models and scientific workflows
 
+- [Physical systems studied, conditions and evidence](studied-systems.md)
+- [Fresh-material methods, physical references and sampling design](materials-campaign.md)
+- [Argon, silicon, molten NaCl, refined water and fresh polymer results](materials-campaign-results.md)
 - [Additional-system methods: aluminium, short-chain melts and water](system-expansion.md)
 - [Completed temperature responses, numerical controls and videos](system-expansion-results.md)
 
