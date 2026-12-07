@@ -1,0 +1,51 @@
+{
+  "family": "polymer",
+  "side": 4,
+  "target": 0.8,
+  "seed": 202612081,
+  "variant": "base",
+  "case": "polymer-s4-T0.8-r202612081-base",
+  "source_sha256": "e7e7544b36c6ea67f12728af808a724d8b7314885bfd7a34396791775df2e24d",
+  "matched": [
+    {
+      "family": "polymer",
+      "side": 4,
+      "ensemble": "NVE",
+      "source_frames": 21,
+      "max_position": 5.329070518200751e-15,
+      "max_velocity": 1.2168044349891716e-13,
+      "max_force": 6.0396132539608516e-12,
+      "max_energy_per_particle": 1.0658141036401503e-14,
+      "max_kinetic_per_particle": 3.3306690738754696e-15,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 1.127986593019159e-13,
+      "force_limit": 1e-07,
+      "energy_limit_per_particle": 1e-08,
+      "passed": true,
+      "input_sha256": "9d620fe4bddff0e0b6d4e6006bcec5a400998b777d32e436431bba85211190fd",
+      "data_sha256": "ed544955f6ba6febdf4366c07f53c4eaefa677c8e98843e68f14ce912a38b28b"
+    }
+  ],
+  "gradient_error": 4.075201687214758e-08,
+  "nve": [
+    {
+      "dt": 0.005,
+      "max_excursion_over_initial_kinetic": 0.0021008631411639765,
+      "final_change_over_initial_kinetic": 0.0007242204344645665,
+      "limit": 0.01,
+      "passed": true,
+      "trace": "polymer-s4-dt1.csv",
+      "trace_sha256": "7daa052615a5f99a00f9dcf099b903c597e5e90921c59c59aecbf28754269f60"
+    },
+    {
+      "dt": 0.0025,
+      "max_excursion_over_initial_kinetic": 0.0005210698500812985,
+      "final_change_over_initial_kinetic": 0.0001031391277460229,
+      "limit": 0.01,
+      "passed": true,
+      "trace": "polymer-s4-dt2.csv",
+      "trace_sha256": "2d77d7790663c0df1e1f6ce86d9bbd96c98d276cba0af958f26d30028d513c04"
+    }
+  ],
+  "passed": true
+}

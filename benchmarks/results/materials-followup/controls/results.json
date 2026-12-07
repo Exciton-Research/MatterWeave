@@ -1,0 +1,551 @@
+{
+  "program_sha256": "6cf8a6977f51fcec99a612c78111922a3e8b56d06f083958ec488763bc84f9d6",
+  "controls_program_sha256": "8e912c3867ce8678a1cc909ac17eb0402e99a3b29d2b3799ed6163cbb4fd2738",
+  "protocols": {
+    "materials-precision-protocol.json": "af2f14893bf248e0eba8b12f091b39ed236ee917ceae72f807b2fc5ffb22e9b3",
+    "materials-salt-thermal-protocol.json": "fe531f6d2a20fa75597b38d1186f696be463f51de3d5bdef4c747111abb816b2"
+  },
+  "lammps_sha256": "64811cf5aa45b3256214d376cc040f32611c3b32a91fb31ef2dd6e38d183708f",
+  "cases": [
+    {
+      "family": "salt",
+      "side": 3,
+      "target": 1083.0,
+      "seed": 202612071,
+      "variant": "fine"
+    },
+    {
+      "family": "salt",
+      "side": 4,
+      "target": 1083.0,
+      "seed": 202612071,
+      "variant": "fine"
+    },
+    {
+      "family": "silicon",
+      "side": 2,
+      "target": 295.65,
+      "seed": 202612081,
+      "variant": "base"
+    },
+    {
+      "family": "silicon",
+      "side": 3,
+      "target": 295.65,
+      "seed": 202612081,
+      "variant": "base"
+    },
+    {
+      "family": "argon",
+      "side": 3,
+      "target": 89.85,
+      "seed": 202612081,
+      "variant": "base"
+    },
+    {
+      "family": "polymer",
+      "side": 4,
+      "target": 0.8,
+      "seed": 202612081,
+      "variant": "base"
+    },
+    {
+      "family": "polymer",
+      "side": 8,
+      "target": 0.8,
+      "seed": 202612081,
+      "variant": "base"
+    }
+  ],
+  "parents": [
+    {
+      "family": "argon",
+      "side": 3,
+      "target": 89.85,
+      "seed": 202612081,
+      "variant": "base",
+      "case": "argon-s3-T89.85-r202612081-base",
+      "source_sha256": "5141725d100e4859d48065e1575bbb09fbad63b4676753ebbe07056869e0fc15",
+      "matched": [
+        {
+          "family": "argon",
+          "side": 3,
+          "ensemble": "NVE",
+          "source_frames": 21,
+          "max_position": 1.4210854715202004e-14,
+          "max_velocity": 6.150635556423367e-14,
+          "max_force": 5.9119376061289586e-15,
+          "max_energy_per_particle": 1.4802973661668753e-16,
+          "max_kinetic_per_particle": 1.850371707708594e-17,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 6.5052130349130266e-18,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "cfd746336a20e9534440caa6e2d23c2cb35c8d119e682121e1663d044e9b1e55",
+          "data_sha256": "7f3d1e59990f54cd34dd0ca528125c6e49ac6dff3f54ae0ae479c4d30304b8bd"
+        }
+      ],
+      "gradient_error": 7.485765479708917e-12,
+      "nve": [
+        {
+          "dt": 0.005,
+          "max_excursion_over_initial_kinetic": 1.936179968738862e-05,
+          "final_change_over_initial_kinetic": -3.074243559908132e-06,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "argon-s3-dt1.csv",
+          "trace_sha256": "d91a16550128ce149c86359f85649701f313dbc36b57f8c678519c0a5693e5c5"
+        },
+        {
+          "dt": 0.0025,
+          "max_excursion_over_initial_kinetic": 4.8318441615967005e-06,
+          "final_change_over_initial_kinetic": -7.816086264789429e-07,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "argon-s3-dt2.csv",
+          "trace_sha256": "a83581737dd0c8f4a1def3a3788804f094f353ae0f869eff0a41e8258a6296e7"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "family": "polymer",
+      "side": 4,
+      "target": 0.8,
+      "seed": 202612081,
+      "variant": "base",
+      "case": "polymer-s4-T0.8-r202612081-base",
+      "source_sha256": "e7e7544b36c6ea67f12728af808a724d8b7314885bfd7a34396791775df2e24d",
+      "matched": [
+        {
+          "family": "polymer",
+          "side": 4,
+          "ensemble": "NVE",
+          "source_frames": 21,
+          "max_position": 5.329070518200751e-15,
+          "max_velocity": 1.2168044349891716e-13,
+          "max_force": 6.0396132539608516e-12,
+          "max_energy_per_particle": 1.0658141036401503e-14,
+          "max_kinetic_per_particle": 3.3306690738754696e-15,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 1.127986593019159e-13,
+          "force_limit": 1e-07,
+          "energy_limit_per_particle": 1e-08,
+          "passed": true,
+          "input_sha256": "9d620fe4bddff0e0b6d4e6006bcec5a400998b777d32e436431bba85211190fd",
+          "data_sha256": "ed544955f6ba6febdf4366c07f53c4eaefa677c8e98843e68f14ce912a38b28b"
+        }
+      ],
+      "gradient_error": 4.075201687214758e-08,
+      "nve": [
+        {
+          "dt": 0.005,
+          "max_excursion_over_initial_kinetic": 0.0021008631411639765,
+          "final_change_over_initial_kinetic": 0.0007242204344645665,
+          "limit": 0.01,
+          "passed": true,
+          "trace": "polymer-s4-dt1.csv",
+          "trace_sha256": "7daa052615a5f99a00f9dcf099b903c597e5e90921c59c59aecbf28754269f60"
+        },
+        {
+          "dt": 0.0025,
+          "max_excursion_over_initial_kinetic": 0.0005210698500812985,
+          "final_change_over_initial_kinetic": 0.0001031391277460229,
+          "limit": 0.01,
+          "passed": true,
+          "trace": "polymer-s4-dt2.csv",
+          "trace_sha256": "2d77d7790663c0df1e1f6ce86d9bbd96c98d276cba0af958f26d30028d513c04"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "family": "polymer",
+      "side": 8,
+      "target": 0.8,
+      "seed": 202612081,
+      "variant": "base",
+      "case": "polymer-s8-T0.8-r202612081-base",
+      "source_sha256": "820647024179e0f9e4a2b408099530e17a2efd84825d08c31758fc655564a099",
+      "matched": [
+        {
+          "family": "polymer",
+          "side": 8,
+          "ensemble": "NVE",
+          "source_frames": 21,
+          "max_position": 1.0658141036401503e-14,
+          "max_velocity": 2.511324481702104e-13,
+          "max_force": 9.954703727999004e-12,
+          "max_energy_per_particle": 4.973799150320701e-14,
+          "max_kinetic_per_particle": 3.9968028886505635e-15,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 2.6645352591003757e-14,
+          "force_limit": 1e-07,
+          "energy_limit_per_particle": 1e-08,
+          "passed": true,
+          "input_sha256": "9d620fe4bddff0e0b6d4e6006bcec5a400998b777d32e436431bba85211190fd",
+          "data_sha256": "eeb32f5c612df0fbfd59554d026dac90e621f2f5c984db24b972b5422692890d"
+        }
+      ],
+      "gradient_error": 1.9002817452928866e-07,
+      "nve": [
+        {
+          "dt": 0.005,
+          "max_excursion_over_initial_kinetic": 0.0009496907125456555,
+          "final_change_over_initial_kinetic": 0.0007991609524645732,
+          "limit": 0.01,
+          "passed": true,
+          "trace": "polymer-s8-dt1.csv",
+          "trace_sha256": "59755a0b79fbb9e01fb11b0ed2e6bc2c641dcfdb4227945c8002c73279c0eb66"
+        },
+        {
+          "dt": 0.0025,
+          "max_excursion_over_initial_kinetic": 0.00017480288507313034,
+          "final_change_over_initial_kinetic": 0.000172725471785211,
+          "limit": 0.01,
+          "passed": true,
+          "trace": "polymer-s8-dt2.csv",
+          "trace_sha256": "4370e10595e7398fca3f4089c8281eab9e108b877bf235df81634e2d8d39ebe3"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "family": "salt",
+      "side": 3,
+      "target": 1083.0,
+      "seed": 202612071,
+      "variant": "fine",
+      "case": "salt-s3-T1083-r202612071-fine",
+      "source_sha256": "c2a31046607e207f4dfc7af571356d716b0132d5035932772609009acbd4cb18",
+      "matched": [
+        {
+          "family": "salt",
+          "side": 3,
+          "ensemble": "NVE",
+          "source_frames": 21,
+          "max_position": 3.6430261829423216e-06,
+          "max_velocity": 0.00017526107807608327,
+          "max_force": 2.29233361629666e-05,
+          "max_energy_per_particle": 1.1265220970707795e-06,
+          "max_kinetic_per_particle": 5.5370742887869594e-08,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 1.2548164692917103e-08,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "9accb5303a8621d5db690a415d12d5efc718b37ce10b2ba5bad376ca78f87d62",
+          "data_sha256": "fbe9203e3e870c0254915d80f06bcbd47bba14500f52f2e30c84dcc1b816475c"
+        },
+        {
+          "family": "salt",
+          "side": 3,
+          "ensemble": "NPT",
+          "source_frames": 11,
+          "max_position": 9.130633991105697e-07,
+          "max_velocity": 9.219691566908494e-05,
+          "max_force": 1.4338129777913267e-05,
+          "max_energy_per_particle": 1.1143805054374482e-06,
+          "max_kinetic_per_particle": 4.794954079880266e-08,
+          "max_cell": 1.3299555234880245e-08,
+          "max_pressure_tensor": 1.2548164692917103e-08,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "15d89190f3653fa7da96839fcd9216fed44d4e7753b263acde12b72fa4d79f7a",
+          "data_sha256": "fbe9203e3e870c0254915d80f06bcbd47bba14500f52f2e30c84dcc1b816475c"
+        }
+      ],
+      "gradient_error": 5.021014048978145e-09,
+      "nve": [
+        {
+          "dt": 0.002,
+          "max_excursion_over_initial_kinetic": 0.0001740221421935799,
+          "final_change_over_initial_kinetic": -0.00010920695398410002,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "salt-s3-dt1.csv",
+          "trace_sha256": "8f29422aa99bc286117cfeeb6a8e3d99f3ec4b65af4b259ea163afd4c9ba7e9b"
+        },
+        {
+          "dt": 0.001,
+          "max_excursion_over_initial_kinetic": 4.317975700557477e-05,
+          "final_change_over_initial_kinetic": -2.7872245126874673e-05,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "salt-s3-dt2.csv",
+          "trace_sha256": "7812b5997e9b3a63fbf76001841fac28323eb289d8f50ea6e0be1a41991c7158"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "family": "salt",
+      "side": 4,
+      "target": 1083.0,
+      "seed": 202612071,
+      "variant": "fine",
+      "case": "salt-s4-T1083-r202612071-fine",
+      "source_sha256": "81855796a396ee3d827026c6dfbe42589f188627d81dda0a6a4e7d80a51fae0b",
+      "matched": [
+        {
+          "family": "salt",
+          "side": 4,
+          "ensemble": "NVE",
+          "source_frames": 21,
+          "max_position": 3.925096088153168e-06,
+          "max_velocity": 0.0001978912778596853,
+          "max_force": 2.9104449378897224e-05,
+          "max_energy_per_particle": 1.097725597087873e-06,
+          "max_kinetic_per_particle": 3.828008574013886e-08,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 1.5071979422116508e-08,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "d6511e4083399cf8ea7cd8bda03564b54d04d44b0bdd7361caa10379e280e05c",
+          "data_sha256": "bb924267a064fb292e5d7c9d9144c825caa471da50981031dbb6617e219eb146"
+        },
+        {
+          "family": "salt",
+          "side": 4,
+          "ensemble": "NPT",
+          "source_frames": 11,
+          "max_position": 9.871424389018557e-07,
+          "max_velocity": 9.72415700407625e-05,
+          "max_force": 1.7903806417418622e-05,
+          "max_energy_per_particle": 1.097725597087873e-06,
+          "max_kinetic_per_particle": 3.795357725322468e-08,
+          "max_cell": 2.0344977258446306e-08,
+          "max_pressure_tensor": 1.2153626718767368e-08,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "f6636edf152108104cb5f24207a108d7331bda32b36eac21fd9daef30fa30afb",
+          "data_sha256": "bb924267a064fb292e5d7c9d9144c825caa471da50981031dbb6617e219eb146"
+        }
+      ],
+      "gradient_error": 1.626634205109667e-08,
+      "nve": [
+        {
+          "dt": 0.002,
+          "max_excursion_over_initial_kinetic": 0.00012678140440364237,
+          "final_change_over_initial_kinetic": 3.7366426435878296e-05,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "salt-s4-dt1.csv",
+          "trace_sha256": "875625efa221fae9c7d46b57a63b352744aaa931d0772d5827f44f8aafe6dc98"
+        },
+        {
+          "dt": 0.001,
+          "max_excursion_over_initial_kinetic": 3.143405469241808e-05,
+          "final_change_over_initial_kinetic": 9.119266960617898e-06,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "salt-s4-dt2.csv",
+          "trace_sha256": "62ab782f25072f5141e6f6db2a937c759435eca514003d704c40cd247be67079"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "family": "silicon",
+      "side": 2,
+      "target": 295.65,
+      "seed": 202612081,
+      "variant": "base",
+      "case": "silicon-s2-T295.65-r202612081-base",
+      "source_sha256": "b643e1fbb7a0721086fe2edd5a83fe909f97b1603c884ed136ed01eca6cd2447",
+      "matched": [
+        {
+          "family": "silicon",
+          "side": 2,
+          "ensemble": "NVE",
+          "source_frames": 21,
+          "max_position": 3.0531133177191805e-15,
+          "max_velocity": 2.091660178393795e-13,
+          "max_force": 6.311617894994015e-14,
+          "max_energy_per_particle": 7.993605777301127e-15,
+          "max_kinetic_per_particle": 4.163336342344337e-17,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 8.760353553682876e-17,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "a7894d6c6507c3410e5fa01beda3e385ac9f5be7944e47347f05fe4517bf5c3d",
+          "data_sha256": "f3def23651c3c28b9bf79eb271b08113e9318ee8bd81e3ed09cc85a1f0ca80ad"
+        },
+        {
+          "family": "silicon",
+          "side": 2,
+          "ensemble": "NPT",
+          "source_frames": 11,
+          "max_position": 7.105427357601002e-15,
+          "max_velocity": 3.637090628672013e-13,
+          "max_force": 1.6159296123419153e-13,
+          "max_energy_per_particle": 8.881784197001252e-15,
+          "max_kinetic_per_particle": 7.632783294297951e-17,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 5.221517662690189e-16,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "e0cae66c6b784e4397241cbf6d1404516aeb602aab0d64568df8bb26cc277cd3",
+          "data_sha256": "f3def23651c3c28b9bf79eb271b08113e9318ee8bd81e3ed09cc85a1f0ca80ad"
+        }
+      ],
+      "gradient_error": 3.6484528731506316e-09,
+      "nve": [
+        {
+          "dt": 0.001,
+          "max_excursion_over_initial_kinetic": 0.0002443775862825614,
+          "final_change_over_initial_kinetic": -0.00017992513473540753,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "silicon-s2-dt1.csv",
+          "trace_sha256": "3aa8e6576eff398c5faf18317184a3e5ba90fc5601b2ff19dcab8d259f607e5d"
+        },
+        {
+          "dt": 0.0005,
+          "max_excursion_over_initial_kinetic": 6.144859104317046e-05,
+          "final_change_over_initial_kinetic": -4.5846224628367686e-05,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "silicon-s2-dt2.csv",
+          "trace_sha256": "a8a23fbfe7e85697709a4c9fce42e77c2248dfc91720bc0402d4012c6ea13008"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "family": "silicon",
+      "side": 3,
+      "target": 295.65,
+      "seed": 202612081,
+      "variant": "base",
+      "case": "silicon-s3-T295.65-r202612081-base",
+      "source_sha256": "91714d9420237d5dd3c2e1c256f2aabf1c6289e47071fec99f30eb7d4b5217df",
+      "matched": [
+        {
+          "family": "silicon",
+          "side": 3,
+          "ensemble": "NVE",
+          "source_frames": 21,
+          "max_position": 9.395262345890387e-15,
+          "max_velocity": 6.427081089555031e-13,
+          "max_force": 1.4210854715202004e-13,
+          "max_energy_per_particle": 1.1579214953127558e-14,
+          "max_kinetic_per_particle": 6.579099405186112e-17,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 8.61940727125976e-17,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "a7894d6c6507c3410e5fa01beda3e385ac9f5be7944e47347f05fe4517bf5c3d",
+          "data_sha256": "71b73d6583260524fbd8e025fd2f5584d8c6d0a2035e70c4abc6984d0efdc127"
+        },
+        {
+          "family": "silicon",
+          "side": 3,
+          "ensemble": "NPT",
+          "source_frames": 11,
+          "max_position": 1.53106693989713e-14,
+          "max_velocity": 4.5197179332490123e-13,
+          "max_force": 2.627342787775433e-13,
+          "max_energy_per_particle": 2.3684757858670007e-14,
+          "max_kinetic_per_particle": 9.868649107779169e-17,
+          "max_cell": 0.0,
+          "max_pressure_tensor": 2.0838365755171395e-16,
+          "force_limit": 0.0005,
+          "energy_limit_per_particle": 2e-05,
+          "passed": true,
+          "input_sha256": "e0cae66c6b784e4397241cbf6d1404516aeb602aab0d64568df8bb26cc277cd3",
+          "data_sha256": "71b73d6583260524fbd8e025fd2f5584d8c6d0a2035e70c4abc6984d0efdc127"
+        }
+      ],
+      "gradient_error": 9.218101310048965e-09,
+      "nve": [
+        {
+          "dt": 0.001,
+          "max_excursion_over_initial_kinetic": 0.000166393094178322,
+          "final_change_over_initial_kinetic": 4.100790252324146e-05,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "silicon-s3-dt1.csv",
+          "trace_sha256": "7c06655cabf348b105666949af5e89f564067bf0db02d37369fea9150b40075e"
+        },
+        {
+          "dt": 0.0005,
+          "max_excursion_over_initial_kinetic": 4.110555308074091e-05,
+          "final_change_over_initial_kinetic": 9.794245314986428e-06,
+          "limit": 0.001,
+          "passed": true,
+          "trace": "silicon-s3-dt2.csv",
+          "trace_sha256": "41648496fed4749941715eb36625e83d47c7d973d0e2e73d5527f1fb0e60f8f2"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "new_independent_parents": 0,
+  "passed": true,
+  "scope": "Endpoint numerical checks with the original tolerances. No thermal parents added.",
+  "artifacts": {
+    "argon-s3-T89.85-r202612081-base/argon-s3-dt1.csv": "d91a16550128ce149c86359f85649701f313dbc36b57f8c678519c0a5693e5c5",
+    "argon-s3-T89.85-r202612081-base/argon-s3-dt2.csv": "a83581737dd0c8f4a1def3a3788804f094f353ae0f869eff0a41e8258a6296e7",
+    "argon-s3-T89.85-r202612081-base/results.json": "e70a8cfc8da33364a04c3c7de42d753f5654a6970902ff4fb5032df9fab4dc1a",
+    "argon-s3-T89.85-r202612081-base/source-nve/in.run": "cfd746336a20e9534440caa6e2d23c2cb35c8d119e682121e1663d044e9b1e55",
+    "argon-s3-T89.85-r202612081-base/source-nve/screen.txt": "55e0f65329a77c243a737f2379b4175a5a9739ddec3aa1ba9293478ca48fa2db",
+    "argon-s3-T89.85-r202612081-base/source-nve/system.data": "7f3d1e59990f54cd34dd0ca528125c6e49ac6dff3f54ae0ae479c4d30304b8bd",
+    "environment.json": "67b6107be617bee30e1225c3fcd1adad0c543379f51c54e70cc00fa16f1e282c",
+    "polymer-s4-T0.8-r202612081-base/polymer-s4-dt1.csv": "7daa052615a5f99a00f9dcf099b903c597e5e90921c59c59aecbf28754269f60",
+    "polymer-s4-T0.8-r202612081-base/polymer-s4-dt2.csv": "2d77d7790663c0df1e1f6ce86d9bbd96c98d276cba0af958f26d30028d513c04",
+    "polymer-s4-T0.8-r202612081-base/results.json": "d21a7c78a06bf76780df903aa0b4c3aa652c2535fce9ad39bf696c6a65fbb03a",
+    "polymer-s4-T0.8-r202612081-base/source-nve/in.run": "9d620fe4bddff0e0b6d4e6006bcec5a400998b777d32e436431bba85211190fd",
+    "polymer-s4-T0.8-r202612081-base/source-nve/screen.txt": "7c42bc98e3f6755876c3871a8e57435d1ab31181df12dca2bafcd8948970efac",
+    "polymer-s4-T0.8-r202612081-base/source-nve/system.data": "ed544955f6ba6febdf4366c07f53c4eaefa677c8e98843e68f14ce912a38b28b",
+    "polymer-s8-T0.8-r202612081-base/polymer-s8-dt1.csv": "59755a0b79fbb9e01fb11b0ed2e6bc2c641dcfdb4227945c8002c73279c0eb66",
+    "polymer-s8-T0.8-r202612081-base/polymer-s8-dt2.csv": "4370e10595e7398fca3f4089c8281eab9e108b877bf235df81634e2d8d39ebe3",
+    "polymer-s8-T0.8-r202612081-base/results.json": "edd4cf1e1e3ef2194bf6505a744d4841e56d1d8245ddb5626fc087866bd73e7b",
+    "polymer-s8-T0.8-r202612081-base/source-nve/in.run": "9d620fe4bddff0e0b6d4e6006bcec5a400998b777d32e436431bba85211190fd",
+    "polymer-s8-T0.8-r202612081-base/source-nve/screen.txt": "4ec2c6bff387f1da4a795249f605e72c8ca53c751475519d4e5c712faa757493",
+    "polymer-s8-T0.8-r202612081-base/source-nve/system.data": "eeb32f5c612df0fbfd59554d026dac90e621f2f5c984db24b972b5422692890d",
+    "salt-s3-T1083-r202612071-fine/results.json": "da36e8d7d319560094dbcce192319425e68d3b4174b2663b6df4ca2bedf02a39",
+    "salt-s3-T1083-r202612071-fine/salt-s3-dt1.csv": "8f29422aa99bc286117cfeeb6a8e3d99f3ec4b65af4b259ea163afd4c9ba7e9b",
+    "salt-s3-T1083-r202612071-fine/salt-s3-dt2.csv": "7812b5997e9b3a63fbf76001841fac28323eb289d8f50ea6e0be1a41991c7158",
+    "salt-s3-T1083-r202612071-fine/source-npt/in.run": "15d89190f3653fa7da96839fcd9216fed44d4e7753b263acde12b72fa4d79f7a",
+    "salt-s3-T1083-r202612071-fine/source-npt/screen.txt": "81bcca224e639917bd594ee5d90b746c6f0297e2ae257878ccdcb7f690014c01",
+    "salt-s3-T1083-r202612071-fine/source-npt/system.data": "fbe9203e3e870c0254915d80f06bcbd47bba14500f52f2e30c84dcc1b816475c",
+    "salt-s3-T1083-r202612071-fine/source-nve/in.run": "9accb5303a8621d5db690a415d12d5efc718b37ce10b2ba5bad376ca78f87d62",
+    "salt-s3-T1083-r202612071-fine/source-nve/screen.txt": "a30b42183f3e3ab8f3bcb5680232943dadfeaed85c0990977ed503c02af132d7",
+    "salt-s3-T1083-r202612071-fine/source-nve/system.data": "fbe9203e3e870c0254915d80f06bcbd47bba14500f52f2e30c84dcc1b816475c",
+    "salt-s4-T1083-r202612071-fine/results.json": "9af6048fae9769388a2809720198bde77a3c47b16c49213fd84b3ff4d8de26d6",
+    "salt-s4-T1083-r202612071-fine/salt-s4-dt1.csv": "875625efa221fae9c7d46b57a63b352744aaa931d0772d5827f44f8aafe6dc98",
+    "salt-s4-T1083-r202612071-fine/salt-s4-dt2.csv": "62ab782f25072f5141e6f6db2a937c759435eca514003d704c40cd247be67079",
+    "salt-s4-T1083-r202612071-fine/source-npt/in.run": "f6636edf152108104cb5f24207a108d7331bda32b36eac21fd9daef30fa30afb",
+    "salt-s4-T1083-r202612071-fine/source-npt/screen.txt": "5cfcd03883838204396777c15d2ea7006ee520c44cc93de463402f4b75287a1f",
+    "salt-s4-T1083-r202612071-fine/source-npt/system.data": "bb924267a064fb292e5d7c9d9144c825caa471da50981031dbb6617e219eb146",
+    "salt-s4-T1083-r202612071-fine/source-nve/in.run": "d6511e4083399cf8ea7cd8bda03564b54d04d44b0bdd7361caa10379e280e05c",
+    "salt-s4-T1083-r202612071-fine/source-nve/screen.txt": "cdaa3a683cf1983970205d4d6696c81a11d6b706bd59aaf6ab737d8d41b78408",
+    "salt-s4-T1083-r202612071-fine/source-nve/system.data": "bb924267a064fb292e5d7c9d9144c825caa471da50981031dbb6617e219eb146",
+    "silicon-s2-T295.65-r202612081-base/results.json": "fb1408ca137ec847c8ead5b4c6bd34e6bb8ce757b4e4212ac757ba330f4679f4",
+    "silicon-s2-T295.65-r202612081-base/silicon-s2-dt1.csv": "3aa8e6576eff398c5faf18317184a3e5ba90fc5601b2ff19dcab8d259f607e5d",
+    "silicon-s2-T295.65-r202612081-base/silicon-s2-dt2.csv": "a8a23fbfe7e85697709a4c9fce42e77c2248dfc91720bc0402d4012c6ea13008",
+    "silicon-s2-T295.65-r202612081-base/source-npt/in.run": "e0cae66c6b784e4397241cbf6d1404516aeb602aab0d64568df8bb26cc277cd3",
+    "silicon-s2-T295.65-r202612081-base/source-npt/screen.txt": "6ea4693fe00998a3139b946f9b8254c67ffbc77b3b5a859f1402837ae5bf921c",
+    "silicon-s2-T295.65-r202612081-base/source-npt/system.data": "f3def23651c3c28b9bf79eb271b08113e9318ee8bd81e3ed09cc85a1f0ca80ad",
+    "silicon-s2-T295.65-r202612081-base/source-nve/in.run": "a7894d6c6507c3410e5fa01beda3e385ac9f5be7944e47347f05fe4517bf5c3d",
+    "silicon-s2-T295.65-r202612081-base/source-nve/screen.txt": "39417ad8781c6a7d68cba14074bd3ce1c3416a27c67f3ba7d3891bf090f9dbb0",
+    "silicon-s2-T295.65-r202612081-base/source-nve/system.data": "f3def23651c3c28b9bf79eb271b08113e9318ee8bd81e3ed09cc85a1f0ca80ad",
+    "silicon-s3-T295.65-r202612081-base/results.json": "572a6664eb8d88786f4325778af7013fc012fa8e0da3dd090c76a16a658b1fff",
+    "silicon-s3-T295.65-r202612081-base/silicon-s3-dt1.csv": "7c06655cabf348b105666949af5e89f564067bf0db02d37369fea9150b40075e",
+    "silicon-s3-T295.65-r202612081-base/silicon-s3-dt2.csv": "41648496fed4749941715eb36625e83d47c7d973d0e2e73d5527f1fb0e60f8f2",
+    "silicon-s3-T295.65-r202612081-base/source-npt/in.run": "e0cae66c6b784e4397241cbf6d1404516aeb602aab0d64568df8bb26cc277cd3",
+    "silicon-s3-T295.65-r202612081-base/source-npt/screen.txt": "c63e337347a0049972c78b413802d3de85ec29ca350a188d7f94dd8ae0469d50",
+    "silicon-s3-T295.65-r202612081-base/source-npt/system.data": "71b73d6583260524fbd8e025fd2f5584d8c6d0a2035e70c4abc6984d0efdc127",
+    "silicon-s3-T295.65-r202612081-base/source-nve/in.run": "a7894d6c6507c3410e5fa01beda3e385ac9f5be7944e47347f05fe4517bf5c3d",
+    "silicon-s3-T295.65-r202612081-base/source-nve/screen.txt": "4c5753f8f72fff091d32ad6914fbd2238bb9afa6c08642dc462e380525864229",
+    "silicon-s3-T295.65-r202612081-base/source-nve/system.data": "71b73d6583260524fbd8e025fd2f5584d8c6d0a2035e70c4abc6984d0efdc127"
+  }
+}

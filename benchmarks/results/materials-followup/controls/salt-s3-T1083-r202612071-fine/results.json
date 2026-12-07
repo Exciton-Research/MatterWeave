@@ -1,0 +1,69 @@
+{
+  "family": "salt",
+  "side": 3,
+  "target": 1083.0,
+  "seed": 202612071,
+  "variant": "fine",
+  "case": "salt-s3-T1083-r202612071-fine",
+  "source_sha256": "c2a31046607e207f4dfc7af571356d716b0132d5035932772609009acbd4cb18",
+  "matched": [
+    {
+      "family": "salt",
+      "side": 3,
+      "ensemble": "NVE",
+      "source_frames": 21,
+      "max_position": 3.6430261829423216e-06,
+      "max_velocity": 0.00017526107807608327,
+      "max_force": 2.29233361629666e-05,
+      "max_energy_per_particle": 1.1265220970707795e-06,
+      "max_kinetic_per_particle": 5.5370742887869594e-08,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 1.2548164692917103e-08,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "9accb5303a8621d5db690a415d12d5efc718b37ce10b2ba5bad376ca78f87d62",
+      "data_sha256": "fbe9203e3e870c0254915d80f06bcbd47bba14500f52f2e30c84dcc1b816475c"
+    },
+    {
+      "family": "salt",
+      "side": 3,
+      "ensemble": "NPT",
+      "source_frames": 11,
+      "max_position": 9.130633991105697e-07,
+      "max_velocity": 9.219691566908494e-05,
+      "max_force": 1.4338129777913267e-05,
+      "max_energy_per_particle": 1.1143805054374482e-06,
+      "max_kinetic_per_particle": 4.794954079880266e-08,
+      "max_cell": 1.3299555234880245e-08,
+      "max_pressure_tensor": 1.2548164692917103e-08,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "15d89190f3653fa7da96839fcd9216fed44d4e7753b263acde12b72fa4d79f7a",
+      "data_sha256": "fbe9203e3e870c0254915d80f06bcbd47bba14500f52f2e30c84dcc1b816475c"
+    }
+  ],
+  "gradient_error": 5.021014048978145e-09,
+  "nve": [
+    {
+      "dt": 0.002,
+      "max_excursion_over_initial_kinetic": 0.0001740221421935799,
+      "final_change_over_initial_kinetic": -0.00010920695398410002,
+      "limit": 0.001,
+      "passed": true,
+      "trace": "salt-s3-dt1.csv",
+      "trace_sha256": "8f29422aa99bc286117cfeeb6a8e3d99f3ec4b65af4b259ea163afd4c9ba7e9b"
+    },
+    {
+      "dt": 0.001,
+      "max_excursion_over_initial_kinetic": 4.317975700557477e-05,
+      "final_change_over_initial_kinetic": -2.7872245126874673e-05,
+      "limit": 0.001,
+      "passed": true,
+      "trace": "salt-s3-dt2.csv",
+      "trace_sha256": "7812b5997e9b3a63fbf76001841fac28323eb289d8f50ea6e0be1a41991c7158"
+    }
+  ],
+  "passed": true
+}

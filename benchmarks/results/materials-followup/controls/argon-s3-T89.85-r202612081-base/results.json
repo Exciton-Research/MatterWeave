@@ -1,0 +1,51 @@
+{
+  "family": "argon",
+  "side": 3,
+  "target": 89.85,
+  "seed": 202612081,
+  "variant": "base",
+  "case": "argon-s3-T89.85-r202612081-base",
+  "source_sha256": "5141725d100e4859d48065e1575bbb09fbad63b4676753ebbe07056869e0fc15",
+  "matched": [
+    {
+      "family": "argon",
+      "side": 3,
+      "ensemble": "NVE",
+      "source_frames": 21,
+      "max_position": 1.4210854715202004e-14,
+      "max_velocity": 6.150635556423367e-14,
+      "max_force": 5.9119376061289586e-15,
+      "max_energy_per_particle": 1.4802973661668753e-16,
+      "max_kinetic_per_particle": 1.850371707708594e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 6.5052130349130266e-18,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "cfd746336a20e9534440caa6e2d23c2cb35c8d119e682121e1663d044e9b1e55",
+      "data_sha256": "7f3d1e59990f54cd34dd0ca528125c6e49ac6dff3f54ae0ae479c4d30304b8bd"
+    }
+  ],
+  "gradient_error": 7.485765479708917e-12,
+  "nve": [
+    {
+      "dt": 0.005,
+      "max_excursion_over_initial_kinetic": 1.936179968738862e-05,
+      "final_change_over_initial_kinetic": -3.074243559908132e-06,
+      "limit": 0.001,
+      "passed": true,
+      "trace": "argon-s3-dt1.csv",
+      "trace_sha256": "d91a16550128ce149c86359f85649701f313dbc36b57f8c678519c0a5693e5c5"
+    },
+    {
+      "dt": 0.0025,
+      "max_excursion_over_initial_kinetic": 4.8318441615967005e-06,
+      "final_change_over_initial_kinetic": -7.816086264789429e-07,
+      "limit": 0.001,
+      "passed": true,
+      "trace": "argon-s3-dt2.csv",
+      "trace_sha256": "a83581737dd0c8f4a1def3a3788804f094f353ae0f869eff0a41e8258a6296e7"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,69 @@
+{
+  "family": "silicon",
+  "side": 3,
+  "target": 295.65,
+  "seed": 202612081,
+  "variant": "base",
+  "case": "silicon-s3-T295.65-r202612081-base",
+  "source_sha256": "91714d9420237d5dd3c2e1c256f2aabf1c6289e47071fec99f30eb7d4b5217df",
+  "matched": [
+    {
+      "family": "silicon",
+      "side": 3,
+      "ensemble": "NVE",
+      "source_frames": 21,
+      "max_position": 9.395262345890387e-15,
+      "max_velocity": 6.427081089555031e-13,
+      "max_force": 1.4210854715202004e-13,
+      "max_energy_per_particle": 1.1579214953127558e-14,
+      "max_kinetic_per_particle": 6.579099405186112e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 8.61940727125976e-17,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "a7894d6c6507c3410e5fa01beda3e385ac9f5be7944e47347f05fe4517bf5c3d",
+      "data_sha256": "71b73d6583260524fbd8e025fd2f5584d8c6d0a2035e70c4abc6984d0efdc127"
+    },
+    {
+      "family": "silicon",
+      "side": 3,
+      "ensemble": "NPT",
+      "source_frames": 11,
+      "max_position": 1.53106693989713e-14,
+      "max_velocity": 4.5197179332490123e-13,
+      "max_force": 2.627342787775433e-13,
+      "max_energy_per_particle": 2.3684757858670007e-14,
+      "max_kinetic_per_particle": 9.868649107779169e-17,
+      "max_cell": 0.0,
+      "max_pressure_tensor": 2.0838365755171395e-16,
+      "force_limit": 0.0005,
+      "energy_limit_per_particle": 2e-05,
+      "passed": true,
+      "input_sha256": "e0cae66c6b784e4397241cbf6d1404516aeb602aab0d64568df8bb26cc277cd3",
+      "data_sha256": "71b73d6583260524fbd8e025fd2f5584d8c6d0a2035e70c4abc6984d0efdc127"
+    }
+  ],
+  "gradient_error": 9.218101310048965e-09,
+  "nve": [
+    {
+      "dt": 0.001,
+      "max_excursion_over_initial_kinetic": 0.000166393094178322,
+      "final_change_over_initial_kinetic": 4.100790252324146e-05,
+      "limit": 0.001,
+      "passed": true,
+      "trace": "silicon-s3-dt1.csv",
+      "trace_sha256": "7c06655cabf348b105666949af5e89f564067bf0db02d37369fea9150b40075e"
+    },
+    {
+      "dt": 0.0005,
+      "max_excursion_over_initial_kinetic": 4.110555308074091e-05,
+      "final_change_over_initial_kinetic": 9.794245314986428e-06,
+      "limit": 0.001,
+      "passed": true,
+      "trace": "silicon-s3-dt2.csv",
+      "trace_sha256": "41648496fed4749941715eb36625e83d47c7d973d0e2e73d5527f1fb0e60f8f2"
+    }
+  ],
+  "passed": true
+}

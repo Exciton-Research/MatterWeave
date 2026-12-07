@@ -1,0 +1,60 @@
+{
+  "program_sha256": "6cf8a6977f51fcec99a612c78111922a3e8b56d06f083958ec488763bc84f9d6",
+  "controls_program_sha256": "8e912c3867ce8678a1cc909ac17eb0402e99a3b29d2b3799ed6163cbb4fd2738",
+  "protocols": {
+    "materials-precision-protocol.json": "af2f14893bf248e0eba8b12f091b39ed236ee917ceae72f807b2fc5ffb22e9b3",
+    "materials-salt-thermal-protocol.json": "fe531f6d2a20fa75597b38d1186f696be463f51de3d5bdef4c747111abb816b2"
+  },
+  "lammps_sha256": "64811cf5aa45b3256214d376cc040f32611c3b32a91fb31ef2dd6e38d183708f",
+  "cases": [
+    {
+      "family": "salt",
+      "side": 3,
+      "target": 1083.0,
+      "seed": 202612071,
+      "variant": "fine"
+    },
+    {
+      "family": "salt",
+      "side": 4,
+      "target": 1083.0,
+      "seed": 202612071,
+      "variant": "fine"
+    },
+    {
+      "family": "silicon",
+      "side": 2,
+      "target": 295.65,
+      "seed": 202612081,
+      "variant": "base"
+    },
+    {
+      "family": "silicon",
+      "side": 3,
+      "target": 295.65,
+      "seed": 202612081,
+      "variant": "base"
+    },
+    {
+      "family": "argon",
+      "side": 3,
+      "target": 89.85,
+      "seed": 202612081,
+      "variant": "base"
+    },
+    {
+      "family": "polymer",
+      "side": 4,
+      "target": 0.8,
+      "seed": 202612081,
+      "variant": "base"
+    },
+    {
+      "family": "polymer",
+      "side": 8,
+      "target": 0.8,
+      "seed": 202612081,
+      "variant": "base"
+    }
+  ]
+}
