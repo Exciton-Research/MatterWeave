@@ -1,0 +1,15 @@
+{
+  "schema": "matterweave-water-spatial-v1",
+  "purpose": "Numerical follow-up after the original rigid-water NVE energy excursion did not decrease on halving timestep. Test whether spatial electrostatic truncation sets the error floor.",
+  "parents": "Original first-seed 300 K final states, both sizes; no new independent parents",
+  "sides": [4, 5],
+  "seed": 202612061,
+  "target": 300,
+  "duration_ps": 0.2,
+  "timesteps_ps": [0.0005, 0.00025],
+  "treatments": [{"name": "original", "alpha": 0.4, "mesh_per_side": 4, "order": 4}, {"name": "mesh-only", "alpha": 0.4, "mesh_per_side": 8, "order": 4}, {"name": "split-and-mesh", "alpha": 0.6, "mesh_per_side": 8, "order": 5}],
+  "retained": "Same positions, velocities, masses, rigid geometry, charges, 6 A cutoffs and shifted LJ; do not overwrite original runs",
+  "measurements": "Static per-molecule energy and maximum force change relative to original; maximum NVE energy excursion divided by initial kinetic energy; final change; raw energy traces",
+  "interpretation": "A mesh-only comparison cannot bound real-space Ewald truncation. Alpha changes the Ewald partition, not the intended infinite-sum Hamiltonian. Finite-cutoff residuals depend on alpha. These short NVE controls do not establish thermal-ensemble agreement or bulk-water accuracy.",
+  "failure_policy": "Retain every treatment at both timesteps and sizes; no additional endpoint choice or threshold selected from outcomes"
+}

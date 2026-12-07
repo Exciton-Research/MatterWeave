@@ -1,0 +1,227 @@
+{
+  "protocol_sha256": "bbfa77629e32e305f25fe4576df3058ca2d43cbd625bc77ddbaece79177a305f",
+  "program_sha256": "5ce60aacb9efe7a721b6fc42852144aee61c3a24fad8ff4970322efa2a0c9e7f",
+  "sources": {
+    "4": "dc85fddb5aa803c3a04fa3ae03ac4c672e76d6379e954de7b1df53be5b3dfcb4",
+    "5": "0def809342f5e23947328e1975b87a2ec305a558378d6567812b20ee866c2b07"
+  },
+  "runs": [
+    {
+      "side": 4,
+      "treatment": "original",
+      "dt_ps": 0.0005,
+      "alpha": 0.4,
+      "mesh": [
+        16,
+        16,
+        16
+      ],
+      "order": 4,
+      "static_energy_change_eV_per_molecule": 0.0,
+      "static_max_force_change_eV_per_A": 0.0,
+      "max_energy_excursion_over_initial_kinetic": 0.008512023363338922,
+      "final_energy_change_over_initial_kinetic": -0.004232599036736025,
+      "trace": "water-s4-original-dt0.0005.csv",
+      "trace_sha256": "3748ba3376ea95727e4f8dc0fe39f301deedd3b86d00a30ac4d081c70f591086"
+    },
+    {
+      "side": 4,
+      "treatment": "original",
+      "dt_ps": 0.00025,
+      "alpha": 0.4,
+      "mesh": [
+        16,
+        16,
+        16
+      ],
+      "order": 4,
+      "static_energy_change_eV_per_molecule": 0.0,
+      "static_max_force_change_eV_per_A": 0.0,
+      "max_energy_excursion_over_initial_kinetic": 0.008503922588295708,
+      "final_energy_change_over_initial_kinetic": -0.00413621065271315,
+      "trace": "water-s4-original-dt0.00025.csv",
+      "trace_sha256": "461fd715ee4d97955d17aea1ea735f11189beb24f32f668a5f4b51867951e3e2"
+    },
+    {
+      "side": 4,
+      "treatment": "mesh-only",
+      "dt_ps": 0.0005,
+      "alpha": 0.4,
+      "mesh": [
+        32,
+        32,
+        32
+      ],
+      "order": 4,
+      "static_energy_change_eV_per_molecule": 6.772543965638533e-07,
+      "static_max_force_change_eV_per_A": 0.0005826147104119883,
+      "max_energy_excursion_over_initial_kinetic": 0.008387182420309868,
+      "final_energy_change_over_initial_kinetic": -0.003847217980032494,
+      "trace": "water-s4-mesh-only-dt0.0005.csv",
+      "trace_sha256": "af641cef80651cecb1cc472e3f53aa06f1a61e9053faad96773f3d9651e76264"
+    },
+    {
+      "side": 4,
+      "treatment": "mesh-only",
+      "dt_ps": 0.00025,
+      "alpha": 0.4,
+      "mesh": [
+        32,
+        32,
+        32
+      ],
+      "order": 4,
+      "static_energy_change_eV_per_molecule": 6.772543965638533e-07,
+      "static_max_force_change_eV_per_A": 0.0005826147104119883,
+      "max_energy_excursion_over_initial_kinetic": 0.00849828878573767,
+      "final_energy_change_over_initial_kinetic": -0.003805450007421468,
+      "trace": "water-s4-mesh-only-dt0.00025.csv",
+      "trace_sha256": "f9fb99ba49a26f7bffc4923a0c4ff0f61ec9a586fe05214f3fc5ab78378702f8"
+    },
+    {
+      "side": 4,
+      "treatment": "split-and-mesh",
+      "dt_ps": 0.0005,
+      "alpha": 0.6,
+      "mesh": [
+        32,
+        32,
+        32
+      ],
+      "order": 5,
+      "static_energy_change_eV_per_molecule": 0.00014774564704644888,
+      "static_max_force_change_eV_per_A": 0.008634958341480647,
+      "max_energy_excursion_over_initial_kinetic": 8.016609298497086e-05,
+      "final_energy_change_over_initial_kinetic": -5.9978459302652295e-05,
+      "trace": "water-s4-split-and-mesh-dt0.0005.csv",
+      "trace_sha256": "f447410c5f7834b59d8e1b4395c7c489b8a78d086b3215c716ceac887e306312"
+    },
+    {
+      "side": 4,
+      "treatment": "split-and-mesh",
+      "dt_ps": 0.00025,
+      "alpha": 0.6,
+      "mesh": [
+        32,
+        32,
+        32
+      ],
+      "order": 5,
+      "static_energy_change_eV_per_molecule": 0.00014774564704644888,
+      "static_max_force_change_eV_per_A": 0.008634958341480647,
+      "max_energy_excursion_over_initial_kinetic": 2.183300011637049e-05,
+      "final_energy_change_over_initial_kinetic": -1.6679175821341546e-05,
+      "trace": "water-s4-split-and-mesh-dt0.00025.csv",
+      "trace_sha256": "730dfa5f509f55c7bdae660a0670ecfd73a0236285d567192a58a68959e085b3"
+    },
+    {
+      "side": 5,
+      "treatment": "original",
+      "dt_ps": 0.0005,
+      "alpha": 0.4,
+      "mesh": [
+        20,
+        20,
+        20
+      ],
+      "order": 4,
+      "static_energy_change_eV_per_molecule": 0.0,
+      "static_max_force_change_eV_per_A": 0.0,
+      "max_energy_excursion_over_initial_kinetic": 0.006773103578939555,
+      "final_energy_change_over_initial_kinetic": 0.0022767800376395303,
+      "trace": "water-s5-original-dt0.0005.csv",
+      "trace_sha256": "0ad8e36eb4fc2c028c9654546cb1c4a47ef9d3c0ac71ceca11b3ab4bdc87bd49"
+    },
+    {
+      "side": 5,
+      "treatment": "original",
+      "dt_ps": 0.00025,
+      "alpha": 0.4,
+      "mesh": [
+        20,
+        20,
+        20
+      ],
+      "order": 4,
+      "static_energy_change_eV_per_molecule": 0.0,
+      "static_max_force_change_eV_per_A": 0.0,
+      "max_energy_excursion_over_initial_kinetic": 0.007193224238638939,
+      "final_energy_change_over_initial_kinetic": 0.0023263167465918926,
+      "trace": "water-s5-original-dt0.00025.csv",
+      "trace_sha256": "0e35ad2e331df8148dbffe943a004d4444867b901a7cddecf53a520deecb9ffb"
+    },
+    {
+      "side": 5,
+      "treatment": "mesh-only",
+      "dt_ps": 0.0005,
+      "alpha": 0.4,
+      "mesh": [
+        40,
+        40,
+        40
+      ],
+      "order": 4,
+      "static_energy_change_eV_per_molecule": -7.121016406017588e-07,
+      "static_max_force_change_eV_per_A": 0.0006914821713763786,
+      "max_energy_excursion_over_initial_kinetic": 0.006656342590328644,
+      "final_energy_change_over_initial_kinetic": 0.0026271849944377356,
+      "trace": "water-s5-mesh-only-dt0.0005.csv",
+      "trace_sha256": "cfbb03e10e65ef6e10d45dabe6f43e4f96ce5b696c74c60168f96ff62576befa"
+    },
+    {
+      "side": 5,
+      "treatment": "mesh-only",
+      "dt_ps": 0.00025,
+      "alpha": 0.4,
+      "mesh": [
+        40,
+        40,
+        40
+      ],
+      "order": 4,
+      "static_energy_change_eV_per_molecule": -7.121016406017588e-07,
+      "static_max_force_change_eV_per_A": 0.0006914821713763786,
+      "max_energy_excursion_over_initial_kinetic": 0.0069214883241395355,
+      "final_energy_change_over_initial_kinetic": 0.0027542058247070063,
+      "trace": "water-s5-mesh-only-dt0.00025.csv",
+      "trace_sha256": "07a68db36d1501e852493e8868aa52cd3f7df5320d46adc9f8a80a9146d57621"
+    },
+    {
+      "side": 5,
+      "treatment": "split-and-mesh",
+      "dt_ps": 0.0005,
+      "alpha": 0.6,
+      "mesh": [
+        40,
+        40,
+        40
+      ],
+      "order": 5,
+      "static_energy_change_eV_per_molecule": 0.000397250559517488,
+      "static_max_force_change_eV_per_A": 0.008933545289169675,
+      "max_energy_excursion_over_initial_kinetic": 6.83632034878657e-05,
+      "final_energy_change_over_initial_kinetic": 1.7315006800844853e-05,
+      "trace": "water-s5-split-and-mesh-dt0.0005.csv",
+      "trace_sha256": "35a17aef06d89b00642c2a6fc92016a88001ac6d5bdbd2f795f1d677ccb12849"
+    },
+    {
+      "side": 5,
+      "treatment": "split-and-mesh",
+      "dt_ps": 0.00025,
+      "alpha": 0.6,
+      "mesh": [
+        40,
+        40,
+        40
+      ],
+      "order": 5,
+      "static_energy_change_eV_per_molecule": 0.000397250559517488,
+      "static_max_force_change_eV_per_A": 0.008933545289169675,
+      "max_energy_excursion_over_initial_kinetic": 1.6015624899435252e-05,
+      "final_energy_change_over_initial_kinetic": 4.336027537722066e-06,
+      "trace": "water-s5-split-and-mesh-dt0.00025.csv",
+      "trace_sha256": "d31c2f7dcdd860a1d542c0129a7a1d03b448dabd08c269df54590ac0126ab5eb"
+    }
+  ],
+  "scope": "Two existing parents and twelve diagnostic branches; no new thermal sampling or independent replica count. Original study is unchanged."
+}
