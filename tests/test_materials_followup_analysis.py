@@ -53,7 +53,7 @@ class FollowupIntervals(TestCase):
             for sample,valid in ((.02,True),(.04,False)):
                 times=np.arange(round(12/sample)+1)*sample
                 values=2*times+3
-                np.savetxt(folder/'scalars.csv',np.column_stack((times/.002,times,values)),
+                np.savetxt(folder/'scalars.csv',np.column_stack((np.rint(times/.002),times,values)),
                     delimiter=',',header='step,time,toy',comments='')
                 (folder/'rdf.csv').write_text('r,g\n1,1\n')
                 mask=(times>=4)&(times<12);late=times>=8
