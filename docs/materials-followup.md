@@ -89,6 +89,12 @@ remaining twelve fixed queued cases. Complete outputs are supplied while
 the main queue remains safely behind. In-progress files are never replaced;
 any full duplicate replays stay local and add no independent seed groups.
 The retained scheduling/completion records identify the actual case status.
+After source backfill, the same four spare workers collect the sixteen
+already fixed 64-bead melt cases. Native scheduling records identify this
+work separately from the original twelve-worker dispatcher. The frozen
+native collector and all seed groups, windows and model parameters remain
+unchanged. Complete private records are supplied only while enough earlier
+jobs remain to keep the main queue safely behind.
 The hot stage must disorder the original rocksalt, and every step enforces
 a cell face above twice the cutoff. Source structural statistics use 30
 primary frames per trajectory. The first-seed final endpoint guards use

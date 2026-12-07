@@ -24,9 +24,10 @@ def copy_cohorts(native,source,parents,controls,out,si_potential):
     if list(native.glob('*.failed.json')) or list(source.glob('*.failed.json')):
         raise ValueError('Retained failed cases require a separate explicit failure report')
     if not (controls/'results.json').exists():raise ValueError('Complete endpoint guards before publication')
-    for stem in ('queue','queue-backfill'):
-        if (source/(stem+'-scheduling.json')).exists() and not (source/(stem+'-completion.json')).exists():
-            raise ValueError('Finish scheduled source cases and full replays before publication')
+    for cohort in (native,source):
+        for stem in ('queue','queue-backfill'):
+            if (cohort/(stem+'-scheduling.json')).exists() and not (cohort/(stem+'-completion.json')).exists():
+                raise ValueError('Finish scheduled cases and full replays before publication')
     if digest(si_potential)!=json.loads(PRECISION.read_text())['silicon']['potential_sha256']:
         raise ValueError('Pinned silicon potential changed')
     out.mkdir(parents=True,exist_ok=False)
