@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,array,booktabs,graphicx,longtable,hyperref,placeins}
+\setlength{\emergencystretch}{2em}
+\title{Thermal response and sampling sensitivity across\\
+simple fluids, covalent and ionic matter}
+\author{Author names and affiliations to be supplied}
+\date{Scientific working report, December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Different interaction laws couple temperature to pressure, local order,
+volume and collective conformation. We measure these responses in an
+argon-scaled force-shifted Lennard-Jones fluid, Stillinger-Weber silicon,
+Tosi--Fumi molten NaCl, rigid SPC/E-parameterized water and eight-bead
+polymer melts. The campaign comprises 92 thermal trajectories with four
+independent seed groups within each state; temperatures and cutoff branches
+share preparations. Matched external equation-of-state data, experimental
+lattice and density references, source trajectories and analytic controls
+assess distinct parts of the calculation. Fresh longer polymer sampling and
+refined thermal water runs test the earlier initialization and spatial-error
+diagnostics. All declared practical intervals, including inconclusive
+comparisons, remain in the report. The observations characterize specified
+finite models and sampling windows, with model error distinguished from
+numerical agreement and statistical precision.
+Of eight matched-fluid reference comparisons, 6 meet the declared practical bounds. The larger silicon cell's near-room-temperature lattice differs from the experimental reference by 0.114 percent. Larger-cell NaCl density deviations are -6.6 and -6.1 percent. The ten water cutoff/size checks yield 10 within their margins, 0 beyond and 0 inconclusive; the four polymer window/size checks yield 2, 0 and 2, respectively. The original salt mesh fails the fixed source-force bound; separate doubled-mesh controls meet the unchanged bounds without replacing its thermal data.
+\end{abstract}
+
+\section{Physical question}
+Heating can raise pressure at fixed density, change the volume of a solid
+or ionic liquid at fixed pressure, weaken angular bonding, and alter polymer
+shape. These responses involve different physical constraints and relaxation
+times. Local bond geometry alone does not establish representative collective
+conformation. Likewise, a small integration step cannot remove spatial
+electrostatic truncation error. We examine these issues across five classical
+descriptions, using observed properties and explicit reference comparisons.
+The study broadens the preceding aluminium, polymer and water campaign;
+the original observations remain separate rather than being replaced by
+later sampling.
+
+\section{Models and protocols}
+The collection parameters were fixed after cost/preparation pilots and
+before the campaign. Two base sizes and two temperatures, with four seeds
+within each state, give 80 thermal trajectories. Eight paired water cutoff
+branches and four larger water trajectories give 92 in total. A seed is the
+independent statistical unit within a state, not a frame or molecule.
+The temperature and cutoff branches share their seed-specific preparations.
+They do not increase the independent count of the parent groups.
+
+\subsection{Argon-scaled simple fluid}
+The Lennard-Jones energy is $u(r)=4\epsilon[(\sigma/r)^{12}-(\sigma/r)^6]$.
+The simulated interaction is explicitly linearly force-shifted,
+\begin{equation}
+ u_{\rm LFS}(r)=u(r)-u(r_c)-(r-r_c)u'(r_c),\quad r<r_c=2.5\sigma,
+\end{equation}
+and zero beyond the cutoff. The conventional argon scale uses
+$\epsilon/k_B=119.8$~K, $\sigma=3.405$~\AA\ and mass
+39.948~amu~\cite{verlet}. At density $\rho\sigma^3=0.8$, the 108- and
+256-atom NVT cells have targets 89.85 and 119.8~K, corresponding to reduced
+temperatures 0.75 and 1.00. A 4~ps hot stage disorders the initial FCC
+configuration. The subsequent sampling window is 20--100~ps, using 5~fs steps.
+The external comparison is NIST's same-Hamiltonian equation of state with
+10000 particles and much longer sampling~\cite{nistlj}, rather than an
+experimental equation of state for real argon.
+
+\subsection{Covalent silicon}
+The Stillinger--Weber potential combines pair and angular terms, with the
+three-body penalty proportional to
+$(\cos\theta+1/3)^2$ and exponential radial envelopes~\cite{sw}.
+The original pinned \texttt{Si.sw} parameters describe 64- and 216-atom
+diamond cells. NPT targets are 295.65 and 900~K at zero external pressure,
+with 1~fs steps and a 2--6~ps sampling window. Three-element thermostat
+and piston chains use damping times 0.1 and 0.5~ps. Four-neighbor
+tetrahedral order is
+\begin{equation}
+ q=1-\frac{3}{8}\sum_{j<k}^{4}(\cos\theta_{jk}+1/3)^2.
+\end{equation}
+The same-model zero-temperature lattice/energy reference~\cite{nistsi}
+is distinguished from the experimental CODATA lattice at 22.5~C in
+vacuum~\cite{codata}. Measured kinetic temperatures are retained; short
+windows do not imply exact thermal equilibration.
+
+\subsection{Ionic liquid NaCl}
+The short-range law is
+\begin{equation}
+ u_{ij}=A_{ij}\exp[(\sigma_{ij}-r)/\rho]-C_{ij}/r^6+D_{ij}/r^8,
+\end{equation}
+with $\rho=0.317$~\AA\ and signed coefficients from Table I in
+Shah et al.~\cite{shah}. Unit charges add long-range Coulomb interactions.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Pair & $A$ (eV) & $\sigma$ (\AA) & $C$ (eV\,\AA$^6$) & $D$ (eV\,\AA$^8$)\\\midrule
+Na--Na & 0.2637 & 2.340 & 1.0486 & -0.4993\\
+Na--Cl & 0.2110 & 2.755 & 6.9906 & -8.6758\\
+Cl--Cl & 0.1582 & 3.170 & 72.4022 & -145.4285\\
+\bottomrule\end{tabular}\end{center}
+Short-range energy is shifted at 9~\AA\ without a dispersion tail. PPPM
+uses $\alpha=0.6$~\AA$^{-1}$, order five and meshes $36^3/48^3$.
+The source parameter paper uses a different electrostatic approximation;
+its predicted properties are not used as matched-Hamiltonian references.
+A 2~ps, 2500~K NVT stage at initial density 1.5~g/cm$^3$ disorders the
+rocksalt configuration. Its number-density Bragg order must fall below the
+fixed 0.1 preparation bound. Velocities are rescaled to target temperature
+before initializing fresh NPT chains. The 216- and 512-ion measurements
+use 1083/1300~K, 1~bar, 2~fs steps and a 3--8~ps sampling window.
+The density is predicted, not constrained. Opposite-ion coordination uses
+a fixed 3.8~\AA\ radius. The Janz ambient-pressure density correlation
+provides a physical comparison within its 1080--1300~K range~\cite{janz}.
+
+\subsection{Water and polymer follow-ups}
+Fresh rigid-water seeds use SPC/E charges, masses and geometry~\cite{spce},
+energy-shifted O--O LJ, no dispersion tail and no constant polarization
+energy. The 64- and 125-molecule NVT states have density 1~g/cm$^3$,
+targets 300/350~K, 0.5~fs steps and a 2--8~ps sampling window.
+Refined PPPM settings are $\alpha=0.6$~\AA$^{-1}$, order five and
+meshes $32^3/40^3$. Paired 125-molecule branches extend the cutoff
+from 6 to 7.5~\AA; a 216-molecule 300~K state with $48^3$ mesh tests
+size at the longer cutoff. Directed hydrogen bonds require OO below
+3.5~\AA\ and donor OH within $30^\circ$ of donor-to-acceptor OO.
+Each directed bond is counted once and divided by molecule count.
+
+The Kremer--Grest melts~\cite{kg} retain eight-bead chains, density
+$0.85\sigma^{-3}$, WCA repulsion and FENE bonds with $K=30$,
+$R_0=1.5$, unit mass, energy and length. Legal exchanges of equal-length
+chain tails on an occupied lattice, followed by independent small jitter,
+create new paths. This initialization is not assumed to sample equilibrium.
+The 64- and 512-bead states use reduced temperatures 0.8/1.2, step
+$0.005\tau$ and a fresh 500--1000~$\tau$ primary window. Each chain is
+unwrapped through consecutive minimum-image bonds before calculating
+$R_g^2=n^{-1}\sum_i|\mathbf r_i-\mathbf r_{\rm cm}|^2$.
+
+All initial velocities have zero mass-weighted center velocity and the
+prescribed temperature after any rigid projection. Three COM modes are
+subtracted once; water excludes three distance constraints per molecule.
+There are no later momentum resets. Radial distributions use finite-particle
+pair normalization and the instantaneous volume. NPT displacements subtract
+affine dilation. No long-time diffusion coefficient or phase-transition
+temperature is fitted.
+
+\section{Uncertainty and practical comparisons}
+Four-parent means use pointwise Student intervals
+$\bar y\pm t_{0.975,3}s/\sqrt{4}$. Temperature, cutoff and window
+contrasts pair the aligned seed means. Before computing new size contrasts,
+an explicit analysis clarification addressed shared random seeds across sizes:
+the originally declared independent-group interval is retained and a paired
+seed interval is added. The envelope of both intervals is used for the
+practical size decision. This conservative sensitivity does not change any
+collection parameter or erase the originally declared interval.
+
+The complete interval must lie within both practical bounds: large-polymer
+window and size margins are 0.05 and 0.10~$\sigma^2$; water margins are
+0.05 directed hydrogen bonds and 0.20 O neighbors. LJ reference pressure
+and energy margins are 0.08 and 0.03 in reduced units. Published NIST
+standard errors and displayed rounding are included separately in the LJ
+comparison. Experimental metrological uncertainty and historical calibration
+accuracy are distinguished from seed uncertainty and potential error.
+There is no multiplicity correction. A nonzero difference can be practically
+small, and zero inclusion alone does not establish equivalence.
+
+\section{Physical observations}
+\subsection{Simple-fluid reference}
+Of eight pressure/energy comparisons, 6 meet the declared bounds, 0 are beyond them and 2 are inconclusive. Every size and temperature is retained in Table~\ref{tab:decisions}. Finite-cell and finite-sampling effects remain distinct from the much larger reference system.
+The 256-atom high-minus-low reduced pressure contrast is 1.2692 [1.2322, 1.3062], with potential-energy contrast 0.22969 [0.2255, 0.23387]~$\epsilon$. These paired responses describe heating the specified fixed-density model.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../benchmarks/results/materials-campaign/argon.pdf}
+\caption{Argon-scaled LFS fluid: pressure and energy versus the matched NIST
+model reference, with displacement and radial structure. Error bars/bands
+represent four seed groups, not independent frames.}\end{figure}
+\subsection{Silicon lattice response}
+The zero-temperature fit gives $a_0=5.4309489$~\AA, energy $-4.3366006$~eV/atom and $B=101.5339$~GPa. Its fit residual is 7.18e-07~eV/atom. At target 295.65~K, the larger-cell lattice mean is 5.4372 [5.437, 5.4375]~\AA, or 0.11446 [0.11031, 0.11861] percent above the experimental reference. Its measured kinetic temperature is 292.53 [289.01, 296.05]~K. The reference's metrological precision is not a model-accuracy tolerance. Some finite-window temperature intervals exclude their thermostat targets, so the temperature labels denote targets rather than exact equilibration. The larger-temperature lattice and angular-order observations remain conditioned on the stated windows.
+The larger-cell high-minus-low lattice contrast is 0.011077 [0.010402, 0.011752]~\AA, accompanied by a tetrahedral-order change of -0.010904 [-0.011775, -0.010034]. These are paired finite-window responses over the target range.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../benchmarks/results/materials-campaign/silicon.pdf}
+\caption{Zero-pressure SW silicon: lattice, angular order, time dependence
+and radial structure. The CODATA point is a physical reference, while the
+zero-temperature NIST comparison concerns the same classical model.}\end{figure}
+\subsection{Density and local order of molten salt}
+The larger-cell NaCl density means are 1.449 [1.4427, 1.4553] and 1.3463 [1.3118, 1.3808]~g/cm$^3$ at targets 1083 and 1300~K. The reference correlation is $\rho=2.1389-0.0005426T$~g/cm$^3$. The full ionic crystal fit gives $a_0=5.6203797$~\AA. Its potential energy is defined relative to ions, rather than neutral-atom atomization. The pure-Coulomb Madelung residual is 9.281e-06~eV per ion pair. Number-density Bragg order, unlike-ion coordination and the partial RDF distinguish the disordered liquid from the starting rocksalt. Density-reference differences include classical-potential and cutoff effects, with historical calibration accuracy kept separate from statistical intervals.
+The larger-cell relative density differences from that reference are -6.5921 [-6.9989, -6.1853] and -6.086 [-8.4937, -3.6782] percent. The respective number-density Bragg orders are 0.0017773 [0.001344, 0.0022105] and 0.0016516 [0.0015113, 0.0017919].
+The paired high-minus-low density contrast is -0.10273 [-0.13912, -0.066333]~g/cm$^3$, with an unlike-coordination contrast of -0.25401 [-0.31288, -0.19514] neighbors.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../benchmarks/results/materials-campaign/salt.pdf}
+\caption{NaCl at 1 bar: predicted density, unlike coordination, number-density
+order and unlike-ion radial structure. The gray density band is historical
+calibration context; colored intervals describe the four simulation groups.}\end{figure}
+\subsection{Thermal water after spatial refinement}
+The long-minus-short cutoff hydrogen-bond differences are -0.0099467 [-0.029297, 0.0094041] at 300~K and 0.0032 [-0.012479, 0.018879] at 350~K. Across ten cutoff/size checks, 10 meet the practical bounds, 0 exceed them and 0 remain inconclusive. These measurements test refined electrostatics during thermal sampling and robustness over the specified cutoffs and cells. They do not certify all bulk-water properties, tail corrections or a long-time transport limit.
+At the base 6~\AA\ cutoff, the 125-molecule temperature contrasts are -0.095927 [-0.11537, -0.076485] directed bonds per molecule and 0.15339 [0.11076, 0.19601] oxygen neighbors.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../benchmarks/results/materials-campaign/water.pdf}
+\caption{Refined water: angular/radial coordination at paired cutoffs,
+same-origin oxygen displacement and OO structure. No diffusion fit is made.}
+\end{figure}
+\subsection{Fresh polymer conformation}
+The larger-cell $R_g^2$ means are 1.6703 [1.6451, 1.6955] and 1.6577 [1.6433, 1.6721]~$\sigma^2$. Of four large-window/size checks, 2 meet their bounds, 0 are beyond them and 2 remain inconclusive. This new cohort tests the earlier chain-relaxation diagnostic with fresh preparations and a fixed longer window. The preceding 10--40 and 160--240~$\tau$ values remain separate. Any practical agreement concerns these short melts and declared resolution, rather than exact convergence or entangled-polymer dynamics.
+The larger-cell temperature contrasts are -0.012595 [-0.048851, 0.02366]~$\sigma^2$ for gyration and 0.0020154 [0.001864, 0.0021667]~$\sigma$ for bond length.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../benchmarks/results/materials-campaign/polymer.pdf}
+\caption{Fresh short-chain melts: gyration means, large-cell early/late
+contrast, long-time trace and radial structure. The shaded window margin is
+fixed before this collection; decisions use full-precision intervals.}\end{figure}
+\FloatBarrier
+\section{Local order, volume response and conformation}
+The models connect thermal motion to different physical constraints.
+Fixed-density fluid pressure and energy test a specified pair Hamiltonian
+against a much larger same-model reference. Zero-pressure silicon combines
+volume relaxation with an angular preference for tetrahedral order; its
+experimental lattice comparison exposes a physical-model discrepancy that
+source-force agreement cannot remove. NaCl adds ionic screening and local
+charge ordering while allowing density to emerge at fixed pressure. Its
+partial radial structure and number-density order accompany the density
+comparison, so density is not the sole description of the sampled state.
+
+The water and polymer studies probe two different limits of a stable local
+structure. Water's radial and angular neighbor counts can change when the
+spatial treatment changes, even if a trajectory is stable in time. A polymer
+bond distribution can appear stationary while its collective chain shape
+still depends on preparation and sampling window. Consequently the fresh
+cohort tests complete practical intervals for the declared observables.
+The polymer follow-up changes both preparation and duration; it does not
+isolate their separate causal contributions. Its eight-bead chains do not
+test an entangled-chain limit. Water's cutoff checks do not identify a
+long-time transport coefficient or establish every bulk-water property.
+
+These finite windows also constrain physical reference comparisons. The
+measured-temperature table exposes deviations from thermostat targets;
+experimental precision, historical calibration accuracy and simulation seed
+precision are separate quantities. The resulting observations characterize
+thermal response and sensitivity in the stated finite systems. Additional
+phases, pressures, chain lengths and force-field transferability remain
+outside this campaign.
+\section{Complete practical decisions}
+Argon entries use reduced pressure/energy, polymer entries use
+$\sigma^2$, and water entries use counts per molecule.
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{2.0cm}r>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.1cm}}
+\caption{Every declared pointwise practical comparison. Difference intervals
+retain the registered and sensitivity conventions. No familywise inference
+is claimed.}\label{tab:decisions}\\
+\toprule Family & Contrast & Target & Observable & Mean [95\% interval] & Outcome\\\midrule
+\endfirsthead
+\toprule Family & Contrast & Target & Observable & Mean [95\% interval] & Outcome\\\midrule
+\endhead
+argon & NIST, N=108 & 89.85 & pressure & -0.04929 [-0.1128, 0.01424] & inconclusive \\
+argon & NIST, N=108 & 89.85 & energy & -0.002057 [-0.01408, 0.009964] & within \\
+argon & NIST, N=108 & 119.8 & pressure & -0.04542 [-0.1051, 0.0143] & inconclusive \\
+argon & NIST, N=108 & 119.8 & energy & -0.003224 [-0.01514, 0.008693] & within \\
+argon & NIST, N=256 & 89.85 & pressure & -0.01023 [-0.05542, 0.03496] & within \\
+argon & NIST, N=256 & 89.85 & energy & -0.0004922 [-0.007549, 0.006565] & within \\
+argon & NIST, N=256 & 119.8 & pressure & -0.01895 [-0.05035, 0.01245] & within \\
+argon & NIST, N=256 & 119.8 & energy & -0.002806 [-0.007026, 0.001413] & within \\
+water & size, 6 A & 300 & H bonds & 0.008268 [-0.006171, 0.02271] & within \\
+water & size, 6 A & 300 & O neighbors & -0.04244 [-0.1132, 0.02833] & within \\
+water & size, 6 A & 350 & H bonds & 0.0006748 [-0.01776, 0.01911] & within \\
+water & size, 6 A & 350 & O neighbors & -0.03919 [-0.1401, 0.06171] & within \\
+water & cutoff & 300 & H bonds & -0.009947 [-0.0293, 0.009404] & within \\
+water & cutoff & 300 & O neighbors & 0.05115 [0.001899, 0.1004] & within \\
+water & cutoff & 350 & H bonds & 0.0032 [-0.01248, 0.01888] & within \\
+water & cutoff & 350 & O neighbors & 0.00108 [-0.05915, 0.06131] & within \\
+water & size, 7.5 A & 300 & H bonds & 0.007031 [-0.01501, 0.02907] & within \\
+water & size, 7.5 A & 300 & O neighbors & -0.02757 [-0.09492, 0.03978] & within \\
+polymer & window, N=512 & 0.8 & $R_g^2$ & 0.003231 [-0.06359, 0.07005] & inconclusive \\
+polymer & window, N=512 & 1.2 & $R_g^2$ & 6.429e-05 [-0.01028, 0.01041] & within \\
+polymer & size & 0.8 & $R_g^2$ & 0.003273 [-0.1409, 0.1475] & inconclusive \\
+polymer & size & 1.2 & $R_g^2$ & -0.0008968 [-0.06403, 0.06224] & within \\
+\bottomrule\end{longtable}\normalsize
+\section{Measured thermal states}
+Temperature labels in the figures and decision table denote thermostat targets.
+The measured temperatures below use the same primary window and four seed
+groups as the physical observations. Silicon and salt density/lattice
+comparisons with experimental values retain these finite-window limitations.
+All temperatures are in K except the explicitly reduced polymer rows.
+\small
+\begin{longtable}{llrrl}
+\caption{Every sampled state and its measured kinetic temperature.}\label{tab:temperatures}\\
+\toprule Family & Variant & Particles & Target & Measured [95\% interval]\\\midrule
+\endfirsthead
+\toprule Family & Variant & Particles & Target & Measured [95\% interval]\\\midrule
+\endhead
+argon & base & 108 & 89.85 & 90.055 [89.609, 90.501] \\
+argon & base & 108 & 119.8 & 120.06 [119.28, 120.84] \\
+argon & base & 256 & 89.85 & 89.82 [89.275, 90.365] \\
+argon & base & 256 & 119.8 & 119.83 [119.32, 120.35] \\
+silicon & base & 64 & 295.65 & 301.64 [296.47, 306.81] \\
+silicon & base & 64 & 900 & 915.89 [899.35, 932.43] \\
+silicon & base & 216 & 295.65 & 292.53 [289.01, 296.05] \\
+silicon & base & 216 & 900 & 889.18 [883.17, 895.19] \\
+salt & base & 216 & 1083 & 1082.9 [1073.9, 1092] \\
+salt & base & 216 & 1300 & 1300.3 [1293.1, 1307.5] \\
+salt & base & 512 & 1083 & 1083.5 [1079.4, 1087.6] \\
+salt & base & 512 & 1300 & 1296.7 [1289.7, 1303.7] \\
+water & base & 192 & 300 & 298.81 [296.69, 300.92] \\
+water & base & 192 & 350 & 351.09 [345.72, 356.46] \\
+water & base & 375 & 300 & 299.63 [299.49, 299.76] \\
+water & longcut & 375 & 300 & 300.17 [298.71, 301.63] \\
+water & base & 375 & 350 & 350.3 [347.86, 352.74] \\
+water & longcut & 375 & 350 & 350.21 [347.08, 353.33] \\
+water & larger & 648 & 300 & 300.02 [297.82, 302.22] \\
+polymer & base & 64 & 0.8 & 0.79703 [0.79259, 0.80147] \\
+polymer & base & 64 & 1.2 & 1.1991 [1.1972, 1.201] \\
+polymer & base & 512 & 0.8 & 0.79989 [0.79775, 0.80204] \\
+polymer & base & 512 & 1.2 & 1.1997 [1.1953, 1.2041] \\
+\bottomrule\end{longtable}\normalsize
+The corresponding measured pressures in every NPT state are retained below.
+Some pressure intervals, including near-room-temperature silicon, exclude
+the imposed target. Bath settings are not claims of exact finite-window
+temperature or pressure equilibration.
+\small
+\begin{longtable}{lrrrl}
+\caption{Imposed and measured pressures for all NPT states, in bar.}\\
+\toprule Family & Particles & Target $T$ (K) & Target $P$ & Measured $P$ [95\% interval]\\\midrule
+\endfirsthead
+\toprule Family & Particles & Target $T$ (K) & Target $P$ & Measured $P$ [95\% interval]\\\midrule
+\endhead
+silicon & 64 & 295.65 & 0 & -50.374 [-73.681, -27.068] \\
+silicon & 64 & 900 & 0 & 74.615 [-29.744, 178.97] \\
+silicon & 216 & 295.65 & 0 & -14.216 [-17.977, -10.454] \\
+silicon & 216 & 900 & 0 & 45.534 [-24.106, 115.17] \\
+salt & 216 & 1083 & 1 & 1.2718 [-51.275, 53.819] \\
+salt & 216 & 1300 & 1 & 44.208 [-94.282, 182.7] \\
+salt & 512 & 1083 & 1 & -10.328 [-72.058, 51.401] \\
+salt & 512 & 1300 & 1 & 20.515 [-17.208, 58.238] \\
+\bottomrule\end{longtable}\normalsize
+\section{Numerical controls and limits}
+Final lower-temperature states at both sizes undergo matched LAMMPS source
+checks: 20 NVE steps except static atomic water checks, with ten additional
+NPT steps for Si/NaCl. Controls reset the integration/bath state identically
+in both engines; they are not additional independent thermal parents.
+All five families also have independent atomic energy derivatives and paired
+NVE timesteps. Water and salt have mesh-refinement measurements. Analytic
+LFS pair values and the NaCl Madelung energy provide independent controls.
+The pure-Coulomb energy per ion pair is $-M k_e e^2/(a/2)$, using
+$M=1.747564594633182$, $k_e e^2=14.3996454784255$~eV\,\AA\ and
+$a=5.64$~\AA. Static energy--volume scans use 13 equally spaced lattice
+constants: 5.38--5.48~\AA\ for Si and 5.50--5.74~\AA\ for NaCl.
+A cubic fit in volume per atom/ion yields the interior energy minimum
+and $B=V\,d^2 E/dV^2$; these are classical zero-temperature model fits.
+\begin{center}\begin{tabular}{lllll}\toprule
+System & Maximum source force residual & Limit & Units & Force guard\\\midrule
+argon & 7.577e-15 & 0.0005 & eV/\AA & pass \\
+silicon & 2.72e-13 & 0.0005 & eV/\AA & pass \\
+salt & 0.0009653 & 0.0005 & eV/\AA & \textbf{FAIL} \\
+water & 5.666e-05 & 0.0005 & eV/\AA & pass \\
+polymer & 9.777e-12 & 1e-07 & $\epsilon/\sigma$ & pass \\
+salt, refined & 2.315e-05 & 0.0005 & eV/\AA & pass \\
+\bottomrule\end{tabular}\end{center}
+Individual limits, energies, cells, pressure tensors and NVE excursions remain in the data reports. The original salt force guard fails in all four matched branches, with maximum difference 0.0009653~eV/\AA. Its energy, independent energy derivatives and NVE conservation remain within the original bounds. Native analytic forces differentiate the mesh energy; LAMMPS additionally subtracts an approximate self force. The separate fixed refinement doubles the meshes to $72^3/96^3$ at the same endpoint states. Its maximum source force difference is 2.315e-05~eV/\AA; the refined controls meet the unchanged bounds. The original thermal salt trajectories were not rerun at the refined mesh. No new independent parents are added, and the original failed controls and thermal density statistics remain unchanged. Numerical agreement concerns the specified equations. It does not establish a force field's transferability or remove finite sampling, finite cells, quantum effects, classical potential error or uncertainty in reference measurements.
+\section{Data and reproducibility}
+The source checkout stores the complete selected evidence under
+\begin{quote}\small\path{benchmarks/results/materials-campaign}\end{quote}
+It contains all 92 scalar/RDF traces and summaries, hot-stage traces, source
+inputs and console output, numerical energy traces and five selected native
+coordinate histories. Ten first-seed, lower-temperature checkpoints support
+direct control reruns. All checkpoints and other coordinates also remain
+locally retained and can be regenerated. Code/protocol hashes identify the
+calculation. CSV reanalysis recomputes every parent mean and window contrast.
+The documentation gives commands to collect the experiments, regenerate
+figures, compile this report and render five WebGL movies from the actual
+saved positions. Arbitrary display radii and a fixed camera do not measure
+equilibration. Reduced polymer time is explicitly labeled as tau.
+
+\begin{thebibliography}{9}
+\bibitem{verlet} L. Verlet, Computer experiments on classical fluids. I.
+Thermodynamical properties of Lennard-Jones molecules, Phys. Rev. 159, 98
+(1967), DOI: 10.1103/PhysRev.159.98.
+\bibitem{nistlj} NIST, LAMMPS MD equation of state, linear-force-shifted LJ
+at $2.5\sigma$, table at $\rho^*=0.8$.
+\href{https://www.nist.gov/mml/csd-mml/informatics/lammps-md-equation-state-pressure-vs-density-linear-force-shifted-potential}{Reference dataset}.
+\bibitem{sw} F. H. Stillinger and T. A. Weber, Computer simulation of local
+order in condensed phases of silicon, Phys. Rev. B 31, 5262 (1985),
+DOI: 10.1103/PhysRevB.31.5262.
+\bibitem{nistsi} NIST Interatomic Potentials Repository, SW Si LAMMPS ipr1,
+\href{https://www.ctcms.nist.gov/potentials/entry/1985--Stillinger-F-H-Weber-T-A--Si/1985--Stillinger-F-H--Si--LAMMPS--ipr1.html}{computed diamond properties}.
+\bibitem{codata} P. J. Mohr et al., CODATA recommended values of the
+fundamental physical constants: 2022, Rev. Mod. Phys. 97, 025002 (2025),
+DOI: 10.1103/RevModPhys.97.025002.
+\bibitem{shah} T. Shah et al., First-principles molten salt phase diagrams
+through thermodynamic integration (2023), arXiv:2306.02406.
+\bibitem{janz} G. J. Janz, Molten Salts Data as Reference Standards for
+Density, Surface Tension, Viscosity, and Electrical Conductance:
+KNO$_3$ and NaCl, J. Phys. Chem. Ref. Data 9, 791 (1980),
+DOI: 10.1063/1.555634, Table 18.1.
+\href{https://srd.nist.gov/jpcrdreprint/1.555634.pdf}{NIST reference reprint}.
+\bibitem{spce} H. J. C. Berendsen, J. R. Grigera and T. P. Straatsma,
+The missing term in effective pair potentials, J. Phys. Chem. 91, 6269
+(1987), DOI: 10.1021/j100308a038.
+\bibitem{kg} K. Kremer and G. S. Grest, Dynamics of entangled linear polymer
+melts, J. Chem. Phys. 92, 5057 (1990), DOI: 10.1063/1.458541.
+\end{thebibliography}\end{document}
