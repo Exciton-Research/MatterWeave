@@ -1,5 +1,28 @@
 # MatterWeave scientific working papers
 
+The latest [material article](materials-followup.pdf) studies sampling
+precision and electrostatic resolution in fluids, silicon, molten NaCl and
+short-chain melts. It adds 80 fresh native trajectories, sixteen refined
+salt thermal continuations and 32 long source controls with four seed groups per state.
+The four targeted comparisons are 3 within the unchanged practical margins, 0 beyond and 1 inconclusive.
+See the [source](materials-followup.tex),
+[complete results](../docs/materials-followup-results.md),
+[fixed methods](../docs/materials-followup.md),
+[evidence](../benchmarks/results/materials-followup/README.md),
+[four recorded movies](../docs/media/materials-followup/README.md) and
+[PDF verification](materials-followup-verification.json).
+This is an anonymous working manuscript; author and affiliation metadata
+have not been supplied. It has not been submitted or accepted. Earlier
+reports and original adverse/inconclusive observations remain unchanged.
+
+Regenerate the latest article from the complete archived evidence:
+
+```bash
+python paper/generate_materials_followup.py
+tectonic --keep-logs paper/materials-followup.tex
+python paper/verify_materials_followup.py
+```
+
 The fresh-material campaign studies an argon-scaled fluid, SW silicon,
 molten NaCl, refined thermal water and fresh longer polymer sampling:
 [report PDF](materials-campaign.pdf), [source](materials-campaign.tex),

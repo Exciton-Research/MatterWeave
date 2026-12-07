@@ -2,6 +2,16 @@
 
 ## Unreleased changes after the audited 0.2.0 snapshot
 
+- A separate fixed follow-up adds 80 fresh native material trajectories,
+  sixteen doubled-mesh salt thermal continuations and 32 long source
+  controls from four separate source seed groups. Three of four targeted
+  comparisons meet their original bounds; one remains inconclusive.
+  All 22 declared diagnostics, measured bath/structure observations and
+  original failed/inconclusive results remain explicit. Four current WebGL
+  MP4/GIF pairs, 112 native final/initial checkpoints, pinned silicon input,
+  complete source coordinate histories and a verified 9-page
+  anonymous material article are included in the source distribution.
+
 - A fresh five-family campaign adds 92 thermal trajectories for argon-scaled
   fluid, SW silicon, molten NaCl, refined water and newly prepared polymer
   melts. All ten water cutoff/size comparisons meet their fixed margins;

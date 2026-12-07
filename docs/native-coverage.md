@@ -1,5 +1,10 @@
 # Native interaction coverage
 
+The [fixed precision and refined-salt follow-up](materials-followup-results.md)
+adds fresh fluid, polymer and silicon sampling, actual refined salt thermal
+continuations and independent long source-grid controls. Numerical agreement,
+practical sampling intervals and experimental model accuracy remain distinct.
+
 See the [backend support matrix](support-matrix.md) and
 [generated constructor parameters](api-parameters.md) when selecting models.
 The [studied physical systems](studied-systems.md) identify retained material

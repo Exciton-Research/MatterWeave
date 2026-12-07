@@ -4,6 +4,32 @@ These visuals come from retained simulation coordinates and verified
 analysis. Follow the study links for the models, protocols, complete
 observations and interpretation.
 
+## Fixed fresh precision and refined salt thermal runs
+
+The [latest follow-up](materials-followup-results.md) retains 96 native and
+32 source control trajectories. Four predetermined native selections
+use the current browser renderer and actual saved coordinates. Salt time
+starts at the refined restart; add 8 ps for original parent age. Polymer
+time is reduced tau. Targets label settings, not measured temperatures.
+
+| 108-atom argon-scaled fluid, 89.85 K | 512-bead melt, reduced temperature 0.8 |
+| --- | --- |
+| [![Fresh argon precision run](media/materials-followup/argon.gif)](media/materials-followup/argon.mp4) | [![Fresh polymer shape run](media/materials-followup/polymer.gif)](media/materials-followup/polymer.mp4) |
+
+| 216-atom silicon, 295.65 K | 512-ion NaCl, 1300 K, refined 96^3 mesh |
+| --- | --- |
+| [![Fresh silicon thermal run](media/materials-followup/silicon.gif)](media/materials-followup/silicon.mp4) | [![Refined salt thermal continuation](media/materials-followup/salt.gif)](media/materials-followup/salt.mp4) |
+
+The [full movie record](media/materials-followup/README.md) gives exact
+frame selections, times and verification. The MP4s include all selected
+saved frames without interpolation; GIFs preview their first 81 frames.
+Density, lattice, shape and numerical-control results remain separate from
+these illustrations.
+
+![Fixed fresh pressure, polymer window and size comparisons](../benchmarks/results/materials-followup/precision.png)
+
+![Salt density, paired source grid response and liquid disorder](../benchmarks/results/materials-followup/salt-source.png)
+
 ## Fresh material states and sampling follow-ups
 
 The [fresh campaign](materials-campaign-results.md) contains 92 thermal

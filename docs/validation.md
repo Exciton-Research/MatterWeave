@@ -1,5 +1,10 @@
 # Validation and reproducible results
 
+The [fixed precision and refined-salt follow-up](materials-followup-results.md)
+adds fresh fluid, polymer and silicon sampling, actual refined salt thermal
+continuations and independent long source-grid controls. Numerical agreement,
+practical sampling intervals and experimental model accuracy remain distinct.
+
 MatterWeave uses analytic controls, differential checks, matched LAMMPS
 calculations and continuation tests. These answer different questions.
 Keep the distinction when evaluating a new model or publishing results.

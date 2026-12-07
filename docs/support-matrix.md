@@ -1,5 +1,10 @@
 # Model and backend support
 
+The [fixed precision and refined-salt follow-up](materials-followup-results.md)
+adds fresh fluid, polymer and silicon sampling, actual refined salt thermal
+continuations and independent long source-grid controls. Numerical agreement,
+practical sampling intervals and experimental model accuracy remain distinct.
+
 Choose the execution path for a calculation before choosing its size. The
 NumPy interface also accepts reference models through adapters; accepting a
 model does not imply a vectorized implementation. The table summarizes

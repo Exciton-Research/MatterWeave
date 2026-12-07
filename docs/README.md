@@ -13,6 +13,12 @@ The [fresh-material follow-up](materials-campaign-results.md) adds argon-scaled
 fluid, silicon and molten salt, with refined thermal water, fresh longer
 polymer sampling, external references and five new recorded movies.
 
+The [fixed precision and refined-salt follow-up](materials-followup-results.md)
+adds 80 fresh native trajectories, sixteen salt thermal continuations and
+32 long source controls with four seed groups per state. Its [methods](materials-followup.md),
+[article](../paper/materials-followup.pdf) and
+[four recorded movies](media/materials-followup/README.md) retain all outcomes.
+
 ## Start and run
 
 - [Installation and optional dependencies](installation.md)
@@ -28,6 +34,8 @@ polymer sampling, external references and five new recorded movies.
 ## Models and scientific workflows
 
 - [Physical systems studied, conditions and evidence](studied-systems.md)
+- [Fixed precision and refined-salt methods](materials-followup.md)
+- [Complete fresh precision, bath and salt source-control results](materials-followup-results.md)
 - [Fresh-material methods, physical references and sampling design](materials-campaign.md)
 - [Argon, silicon, molten NaCl, refined water and fresh polymer results](materials-campaign-results.md)
 - [Additional-system methods: aluminium, short-chain melts and water](system-expansion.md)

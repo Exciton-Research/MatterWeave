@@ -5,7 +5,20 @@ can represent an atom, a coarse-grained bead, a sphere or a rigid body.
 Compose explicit interactions, run simulations, analyze physical observations
 and continue saved array-backed runs.
 
-[![Recorded molten NaCl at a 1300 K target in the browser renderer](docs/media/materials-campaign/salt.gif)](docs/media/materials-campaign/salt.mp4)
+[![Recorded refined-mesh molten NaCl continuation in the browser renderer](docs/media/materials-followup/salt.gif)](docs/media/materials-followup/salt.mp4)
+
+The [fixed precision and salt follow-up](docs/materials-followup-results.md)
+adds 80 fresh native trajectories, sixteen refined salt thermal continuations
+and 32 LAMMPS salt controls from four source seed groups. Three of the four
+targeted comparisons meet their unchanged practical bounds; the remaining
+fluid pressure comparison is inconclusive. All four native salt density-window
+checks also remain inconclusive.
+Independent fine-grid source calculations retain about a 6.5%
+density deficit relative to experiment. All original evidence remains
+separate. The [article](paper/materials-followup.pdf),
+[methods](docs/materials-followup.md) and
+[four recorded movies](docs/media/materials-followup/README.md) report measured
+bath variables, salt density/structure and every numerical or practical limit.
 
 The [fresh-material campaign](docs/materials-campaign-results.md) adds 92
 thermal trajectories across argon-scaled fluid, silicon, molten NaCl,
