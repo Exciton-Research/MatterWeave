@@ -18,13 +18,16 @@ SELECTED=('argon-s3-T89.85-r202612081-base','polymer-s8-T0.8-r202612081-base',
           'silicon-s3-T295.65-r202612081-base','salt-s4-T1300-r202612071-fine')
 
 
-def copy_cohorts(native,source,parents,controls,out):
+def copy_cohorts(native,source,parents,controls,out,si_potential):
     if len(list(native.glob('*/summary.json')))!=96 or len(list(source.glob('*/summary.json')))!=32:
         raise ValueError('Publish only the full fixed native and source cohorts')
     if list(native.glob('*.failed.json')) or list(source.glob('*.failed.json')):
         raise ValueError('Retained failed cases require a separate explicit failure report')
     if not (controls/'results.json').exists():raise ValueError('Complete endpoint guards before publication')
+    if digest(si_potential)!=json.loads(PRECISION.read_text())['silicon']['potential_sha256']:
+        raise ValueError('Pinned silicon potential changed')
     out.mkdir(parents=True,exist_ok=False)
+    (out/'inputs').mkdir();shutil.copyfile(si_potential,out/'inputs/Si.sw')
     for kind,data in (('native',native),('source',source)):
         destination=out/kind;destination.mkdir()
         shutil.copyfile(data/'environment.json',destination/'environment.json')
@@ -61,6 +64,8 @@ def copy_cohorts(native,source,parents,controls,out):
 
 def verify_inputs(data):
     env=json.loads((data/'native/environment.json').read_text())
+    if digest(data/'inputs/Si.sw')!=json.loads(PRECISION.read_text())['silicon']['potential_sha256']:
+        raise ValueError('Archived silicon parameters changed')
     for relative,sha in dict(env['programs'],**env['native_modules']).items():
         if digest(ROOT/relative)!=sha:raise ValueError('Native producer changed: '+relative)
     source_env=json.loads((data/'source/environment.json').read_text())
@@ -220,6 +225,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--native',type=Path);parser.add_argument('--source',type=Path)
     parser.add_argument('--parents',type=Path);parser.add_argument('--controls',type=Path)
+    parser.add_argument('--si-potential',type=Path,default=ROOT.parent/'potentials/Si.sw')
     parser.add_argument('--data',type=Path);parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
     if args.data is not None:
@@ -228,7 +234,7 @@ def main():
     else:
         if any(x is None for x in (args.native,args.source,args.parents,args.controls)):
             parser.error('Publication requires --native --source --parents --controls')
-        copy_cohorts(args.native,args.source,args.parents,args.controls,args.out)
+        copy_cohorts(args.native,args.source,args.parents,args.controls,args.out,args.si_potential)
         complete(args.out,args.out)
 
 

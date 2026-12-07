@@ -113,6 +113,8 @@ python -m benchmarks.publish_materials_followup \
 An archived checkout also contains the original salt restart checkpoints:
 use `benchmarks/results/materials-followup/initial-native-parents` for
 `--parents` when rerunning the native cohort into a new output folder.
+Use `benchmarks/results/materials-followup/inputs/Si.sw` for
+`--si-potential`; its digest is checked against the fixed protocol.
 The source executable is identified by its SHA256 in the collection
 environment and version in the retained console output; rebuilding another version may change floating-point
 trajectories. The source coordinate dumps are compressed without changing

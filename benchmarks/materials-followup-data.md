@@ -10,6 +10,7 @@ comparisons, papers and movies remain unchanged.
 | `initial-native-parents/` | All sixteen original salt endpoint checkpoints and original summaries |
 | `source/` | All 32 source inputs, system data, console outputs, hot-stage traces/endpoints, scalar/structure/RDF records and compressed coordinate histories |
 | `controls/` | Seven first-seed lower-temperature endpoint selections, matched source inputs/output, energy-gradient and both NVE-timestep records |
+| `inputs/Si.sw` | Original pinned silicon potential, with its source header and unchanged bytes |
 | Root JSON/PDF/PNG files | Protocol/reference copies, seed intervals, every comparison, figures and evidence identities |
 
 The 96 native trajectories comprise 32 fresh argon-scaled fluid, 32 fresh
@@ -64,8 +65,8 @@ python -m benchmarks.publish_materials_followup \
 
 To rerun native dynamics, the archived original salt checkpoints are in
 `benchmarks/results/materials-followup/initial-native-parents`. Use that
-directory for `--parents` and choose a new output directory. The pinned
-silicon potential is identified by its SHA256; LAMMPS is a separate
+directory for `--parents` and choose a new output directory. Use the pinned
+`inputs/Si.sw` for `--si-potential`; its SHA256 is checked. LAMMPS is a separate
 reference executable, identified by its digest and retained version output.
 The array extra supplies NumPy; figures additionally need Matplotlib,
 the PDF checks need PyMuPDF and the recorded movies need the sibling GUI's
