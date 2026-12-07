@@ -1,0 +1,22 @@
+{
+  "schema": "matterweave-polymer-relaxation-v1",
+  "purpose": "Follow-up fixed after the original 10-40 tau large-cell gyration window differences excluded zero at both temperatures. Preserve the first study and assess longer chain relaxation.",
+  "original_protocol": "system-expansion-protocol.json",
+  "source": "Exact NVT continuation of the 16 original independent polymer parents at time 40 tau; no new independent seeds",
+  "sides": [4, 8],
+  "temperatures": [0.8, 1.2],
+  "seeds": [202612061, 202612062, 202612063, 202612064],
+  "dt": 0.005,
+  "source_time": 40.0,
+  "warm": 160.0,
+  "end": 240.0,
+  "scalar_stride_steps": 20,
+  "configuration_stride_steps": 200,
+  "primary": "Chain Rg squared, bond length, end-to-end squared; primary means from 160 <= time < 240 tau",
+  "window": "Paired 200-240 minus 160-200 tau mean per original parent",
+  "size": "Large-minus-small mean with independent-group standard error and conservative Student t(3) multiplier",
+  "temperature": "Paired high-minus-low parent means at each size",
+  "interval": "Four-parent pointwise Student t intervals, df=3; exploratory, no multiplicity correction",
+  "equivalence": "No practical equivalence margin declared; an interval including zero does not establish convergence",
+  "failure_policy": "Retain all 16 outcomes, do not extend these windows or select parents based on results"
+}

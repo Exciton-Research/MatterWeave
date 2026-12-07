@@ -1,15 +1,29 @@
 """Analytic geometry and thermal conventions used by the new system studies."""
 
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    np = None
 
-from benchmarks.system_studies import (KB, build_system, chain_coordinates,
-    polymer_observations, rdf_normalization, water_observations)
-from matterweave.array_md import periodic_md
+if np is not None:
+    from benchmarks.system_studies import (KB, build_system, chain_coordinates,
+        polymer_observations, rdf_normalization, water_observations)
+    from benchmarks.analyze_system_studies import interval
+    from matterweave.array_md import periodic_md
 
 
+@skipUnless(np is not None, 'requires NumPy array extra')
 class StudyObservations(TestCase):
+    def test_four_parent_interval_uses_between_parent_scatter(self):
+        result = interval([1., 2., 3., 4.])
+        self.assertAlmostEqual(result['mean'], 2.5)
+        self.assertAlmostEqual(result['standard_error'], np.sqrt(5/3)/2)
+        self.assertAlmostEqual(result['high']-result['mean'], 3.182446305284263*np.sqrt(5/3)/2)
+        with self.assertRaises(ValueError):
+            interval([1.]*300)  # A long trace is not 300 independent parents.
+
     def test_periodic_straight_chain_has_analytic_gyration(self):
         # Eight equally spaced beads: Rg^2=(n^2-1)*b^2/12.
         x = np.zeros((8, 3)); x[:, 0] = np.arange(8)*.8+3.7
