@@ -59,7 +59,78 @@ python -m benchmarks.materials_followup \
 ```
 
 The parent directory must contain all sixteen original salt checkpoints.
-They remain in the local preceding production output; the completed
-follow-up will retain its selected initial checkpoints with the evidence.
-Individual scalar/RDF traces, native coordinates, complete final checkpoints
-and any failed cases remain local until the completed publication selection.
+The evidence selection retains all sixteen initial salt checkpoints and
+all 96 native final checkpoints. It retains every scalar/RDF trace and
+summary, four native coordinate histories and all 32 source histories,
+inputs, console outputs and structural records. Unselected native
+coordinates remain local and can be regenerated. Original data are never
+overwritten by the follow-up.
+
+Run the independent source cohort with a LAMMPS executable that includes
+KSPACE, MANYBODY, MOLECULE and EXTRA-PAIR:
+
+```bash
+python -m benchmarks.materials_source_followup \
+  --out build/materials-followup/source --lmp /path/to/lmp --workers 4
+python -m benchmarks.materials_followup_controls \
+  --production build/materials-followup/production \
+  --out build/materials-followup/controls --lmp /path/to/lmp \
+  --si-potential ../potentials/Si.sw
+```
+
+The source seeds are 202612101-202612104. Shared source seeds across
+grid/temperature branches do not multiply the independent group count.
+The hot stage must disorder the original rocksalt, and every step enforces
+a cell face above twice the cutoff. Source structural statistics use 30
+primary frames per trajectory. The first-seed final endpoint guards use
+the original force, energy, independent derivative and NVE tolerances at
+both timesteps. Their seven selected parent states add no thermal replicas.
+
+Publish only complete fixed cohorts into a new directory, then regenerate
+the outcome-bound article and results guide:
+
+```bash
+python -m benchmarks.publish_materials_followup \
+  --native build/materials-followup/production \
+  --source build/materials-followup/source \
+  --parents build/materials-campaign/production \
+  --controls build/materials-followup/controls \
+  --out benchmarks/results/materials-followup
+python paper/generate_materials_followup.py
+tectonic --keep-logs paper/materials-followup.tex
+python devtools/materials_followup_media.py --out docs/media/materials-followup
+python paper/verify_materials_followup.py
+```
+
+Reanalysis from the published evidence does not need to rerun dynamics:
+
+```bash
+python -m benchmarks.publish_materials_followup \
+  --data benchmarks/results/materials-followup \
+  --out build/materials-followup-reanalysis
+```
+
+An archived checkout also contains the original salt restart checkpoints:
+use `benchmarks/results/materials-followup/initial-native-parents` for
+`--parents` when rerunning the native cohort into a new output folder.
+The source executable is identified by its SHA256 in the collection
+environment and version in the retained console output; rebuilding another version may change floating-point
+trajectories. The source coordinate dumps are compressed without changing
+their original decompressed byte identities.
+
+The four targeted fresh comparisons retain the original margins. Eighteen
+additional declared diagnostics retain fluid energy checks, silicon bath
+bounds, native salt density-window bounds and source density-grid bounds.
+All 22 outcomes are reported pointwise, without familywise error control.
+Experimental reference uncertainty remains separate. Native versus source
+uses independent seed intervals and different preparations/windows; it is
+not a pure engine-effect estimate. The native parent-to-continuation
+contrast changes age and mesh together. Only the separately controlled
+source grid branches address that grid comparison.
+
+The supplementary [literature record](../benchmarks/materials-followup-literature.json)
+corrects the earlier frozen reference file's informal Janz `et al.` label
+to the single author G. J. Janz, without changing its density correlation.
+It also records qualitative historical pair-model context. No parameter
+is fitted to remove the physical density error, and no microscopic cause
+is inferred from source agreement alone.

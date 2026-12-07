@@ -16,6 +16,8 @@ include benchmarks/materials-analysis-protocol.json
 include benchmarks/materials-salt-refinement-protocol.json
 include benchmarks/materials-precision-protocol.json
 include benchmarks/materials-salt-thermal-protocol.json
+include benchmarks/materials-followup-literature.json
+include benchmarks/materials-followup-data.md
 include benchmarks/materials-campaign-data.md
 include benchmarks/requirements-science.txt
 prune benchmarks/results
@@ -34,6 +36,8 @@ recursive-include benchmarks/results/system-expansion *.md *.json *.csv *.npz *.
 recursive-include docs/media/system-expansion *.mjs
 recursive-include benchmarks/results/materials-campaign *
 recursive-include docs/media/materials-campaign *.mjs
+recursive-include benchmarks/results/materials-followup *
+recursive-include docs/media/materials-followup *.mjs
 include benchmarks/results/copper-ensemble/analysis.json
 include benchmarks/results/copper-mechanism/analysis.json
 include benchmarks/results/copper-sampling/analysis.json
