@@ -1,0 +1,20 @@
+{
+  "schema": "matterweave-salt-submission-analysis-v1",
+  "design": "Retrospective secondary analysis of the complete published material follow-up. No new trajectories, optional stopping, parameter fitting or changes to the original 22 decisions.",
+  "evidence_commit": "25f02ea53fa53c92b41884d874680d276ee687bc",
+  "source_groups": [202612101, 202612102, 202612103, 202612104],
+  "sides": [3, 4],
+  "temperatures_K": [1083, 1300],
+  "grids": ["original", "doubled"],
+  "windows_ps": [[10, 40], [10, 25], [25, 40], [20, 40], [30, 40]],
+  "central_density_intervals": {
+    "states": "Both 512-ion doubled-grid source states over [10,40) ps",
+    "method": "Bonferroni Student intervals across these two state means, conditional on independent approximately normal seed means. The set is chosen retrospectively and is not a preregistered confirmatory hypothesis.",
+    "family_alpha": 0.05,
+    "degrees_of_freedom": 3,
+    "comparisons": 2
+  },
+  "other_intervals": "Pointwise Student 95% intervals across four seed means; no simultaneous claim across states, windows or observables.",
+  "calibration_context": "The historical approximately 1% Janz band is a calibration-accuracy context, not a random confidence interval. Do not combine it in quadrature with simulation uncertainty.",
+  "scope": "Finite-window density underprediction and sensitivity to the tested mesh and windows. No established equilibrium density, isolated engine effect, first discovery of rigid-ion density error or microscopic cause."
+}
