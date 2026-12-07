@@ -1,0 +1,984 @@
+{
+  "family": "salt",
+  "states": [
+    {
+      "side": 3,
+      "target": 1083.0,
+      "groups": 4,
+      "particles": 216,
+      "observations": {
+        "temperature": {
+          "mean": 1083.8329664424948,
+          "standard_error": 2.026713137705343,
+          "low": 1077.3830607055334,
+          "high": 1090.2828721794563,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": -3.709800426090887,
+          "standard_error": 0.0014227355443885987,
+          "low": -3.714328205567523,
+          "high": -3.705272646614251,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 4.20036968660944e-06,
+          "standard_error": 1.8836740634091395e-06,
+          "low": -1.7943218768467696e-06,
+          "high": 1.019506125006565e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 7140.836451040241,
+          "standard_error": 48.46972581557014,
+          "low": 6986.584151200338,
+          "high": 7295.088750880143,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": 1.4689031405465887,
+          "standard_error": 0.009881399851463822,
+          "low": 1.437456116098261,
+          "high": 1.5003501649949162,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": 4.431232638888888,
+          "standard_error": 0.021883372505699904,
+          "low": 4.361589980910964,
+          "high": 4.500875296866812,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": 0.003889778456482045,
+          "standard_error": 0.00013702176156999153,
+          "low": 0.003453714057630084,
+          "high": 0.004325842855334006,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 16.954181693436055,
+          "standard_error": 0.256356777772772,
+          "low": 16.138340013178517,
+          "high": 17.770023373693594,
+          "groups": 4
+        }
+      },
+      "late_minus_early": {
+        "temperature": {
+          "mean": 8.882527073509493,
+          "standard_error": 5.524129632162265,
+          "low": -8.69771886427662,
+          "high": 26.462773011295607,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": -0.0005610052789327691,
+          "standard_error": 0.0020945032067071464,
+          "low": -0.007226649270523968,
+          "high": 0.00610463871265843,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 2.5275821288984484e-05,
+          "standard_error": 6.216809876441655e-05,
+          "low": -0.0001725708149303801,
+          "high": 0.00022312245750834905,
+          "groups": 4
+        },
+        "volume": {
+          "mean": -43.56325392227973,
+          "standard_error": 66.9976069018942,
+          "low": -256.77954047010036,
+          "high": 169.6530326255409,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": 0.009061352284263413,
+          "standard_error": 0.013991834862416962,
+          "low": -0.03546691087778299,
+          "high": 0.053589615446309816,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": 0.012719907407407804,
+          "standard_error": 0.029801143100099178,
+          "low": -0.08212063034475042,
+          "high": 0.10756044515956603,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": -0.000831429282241786,
+          "standard_error": 0.00025434527026240274,
+          "low": -0.001640869447854897,
+          "high": -2.198911662867507e-05,
+          "groups": 4
+        }
+      },
+      "reference": {
+        "reference_g_cm3": 1.5512642,
+        "reference_accuracy_context_fraction": 0.01,
+        "difference": {
+          "mean": -0.08236105945341143,
+          "low": -0.11380808390173902,
+          "high": -0.050914035005083846
+        },
+        "relative_difference_percent": {
+          "mean": -5.30928641642161,
+          "low": -7.336473303628033,
+          "high": -3.282099529215199
+        },
+        "scope": "Simulation seed interval. Historical calibration accuracy and model/sampling error remain separate."
+      }
+    },
+    {
+      "side": 3,
+      "target": 1300.0,
+      "groups": 4,
+      "particles": 216,
+      "observations": {
+        "temperature": {
+          "mean": 1302.9454724202083,
+          "standard_error": 5.842025987692662,
+          "low": 1284.3535384003012,
+          "high": 1321.5374064401153,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": -3.660417757718522,
+          "standard_error": 0.0004432437546218749,
+          "low": -3.661828357167759,
+          "high": -3.659007158269285,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 1.6743579260839526e-05,
+          "standard_error": 1.9189320201600364e-05,
+          "low": -4.432540191566021e-05,
+          "high": 7.781256043733927e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 7711.282885910085,
+          "standard_error": 9.273975356189666,
+          "low": 7681.768957302482,
+          "high": 7740.796814517687,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": 1.360177373963192,
+          "standard_error": 0.0015918157889978541,
+          "low": 1.3551115056868026,
+          "high": 1.3652432422395813,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": 4.169108796296296,
+          "standard_error": 0.0007587568440846905,
+          "low": 4.1666940933812295,
+          "high": 4.171523499211363,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": 0.0038410759585331957,
+          "standard_error": 0.00012000535086129308,
+          "low": 0.0034591653730703317,
+          "high": 0.00422298654399606,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 29.049521899055954,
+          "standard_error": 0.4536389982681806,
+          "low": 27.605840145084528,
+          "high": 30.49320365302738,
+          "groups": 4
+        }
+      },
+      "late_minus_early": {
+        "temperature": {
+          "mean": -2.143390519000718,
+          "standard_error": 7.168525044627742,
+          "low": -24.956836561613983,
+          "high": 20.670055523612547,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": -0.0011179143709256767,
+          "standard_error": 0.002165276502666188,
+          "low": -0.008008790576754517,
+          "high": 0.005772961834903164,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": -5.7106588582149014e-05,
+          "standard_error": 3.633342787006857e-05,
+          "low": -0.000172735771865561,
+          "high": 5.852259470126298e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 5.415919943163317,
+          "standard_error": 61.229114851463926,
+          "low": -189.44245039170383,
+          "high": 200.27429027803046,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": -0.0007215137623071688,
+          "standard_error": 0.010747902487017869,
+          "low": -0.03492613632167273,
+          "high": 0.03348310879705839,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": -0.009814814814814499,
+          "standard_error": 0.02116580559744746,
+          "low": -0.07717385463677613,
+          "high": 0.057544225007147135,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": 0.0003841592440110311,
+          "standard_error": 0.0003293774955078682,
+          "low": -0.0006640669496117678,
+          "high": 0.0014323854376338302,
+          "groups": 4
+        }
+      },
+      "reference": {
+        "reference_g_cm3": 1.4335200000000001,
+        "reference_accuracy_context_fraction": 0.01,
+        "difference": {
+          "mean": -0.07334262603680819,
+          "low": -0.07840849431319752,
+          "high": -0.06827675776041886
+        },
+        "relative_difference_percent": {
+          "mean": -5.116261094146446,
+          "low": -5.469647742145034,
+          "high": -4.762874446147869
+        },
+        "scope": "Simulation seed interval. Historical calibration accuracy and model/sampling error remain separate."
+      }
+    },
+    {
+      "side": 4,
+      "target": 1083.0,
+      "groups": 4,
+      "particles": 512,
+      "observations": {
+        "temperature": {
+          "mean": 1082.836467963928,
+          "standard_error": 1.923596963339643,
+          "low": 1076.7147239150918,
+          "high": 1088.9582120127643,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": -3.7067983329218936,
+          "standard_error": 0.0010877489655483003,
+          "low": -3.7102600355983797,
+          "high": -3.7033366302454076,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 5.309460762821946e-06,
+          "standard_error": 3.508159051009361e-06,
+          "low": -5.855067047412341e-06,
+          "high": 1.6473988573056233e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 17077.327468861477,
+          "standard_error": 41.32097496997916,
+          "low": 16945.825684737523,
+          "high": 17208.82925298543,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": 1.4552088405260142,
+          "standard_error": 0.003569983258782917,
+          "low": 1.4438475604941738,
+          "high": 1.4665701205578545,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": 4.3965869140625,
+          "standard_error": 0.010682491638503948,
+          "low": 4.362590458016313,
+          "high": 4.430583370108686,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": 0.0016445332230755677,
+          "standard_error": 3.0481354587934954e-05,
+          "low": 0.0015475279487871345,
+          "high": 0.0017415384973640008,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 19.283048068299056,
+          "standard_error": 0.4637891480716042,
+          "low": 17.807064007587645,
+          "high": 20.759032129010468,
+          "groups": 4
+        }
+      },
+      "late_minus_early": {
+        "temperature": {
+          "mean": -5.980883440026901,
+          "standard_error": 0.48043016344077305,
+          "low": -7.5098266386161034,
+          "high": -4.451940241437698,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": -0.001107712178535336,
+          "standard_error": 0.0008130198374075848,
+          "low": -0.0036951041562159163,
+          "high": 0.0014796797991452441,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 3.8055549901842e-05,
+          "standard_error": 1.8206779692613866e-05,
+          "low": -1.988654886204155e-05,
+          "high": 9.599764866572555e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": -148.69141549419965,
+          "standard_error": 94.30108368232956,
+          "low": -448.7995508433315,
+          "high": 151.41671985493218,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": 0.012702830859993075,
+          "standard_error": 0.008160138299219374,
+          "low": -0.013266371120966229,
+          "high": 0.03867203284095238,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": 0.014013671874999911,
+          "standard_error": 0.017172057641689234,
+          "low": -0.040635479520922384,
+          "high": 0.06866282327092221,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": -0.0001515518263759734,
+          "standard_error": 8.957496252724606e-05,
+          "low": -0.00043661933491678394,
+          "high": 0.00013351568216483716,
+          "groups": 4
+        }
+      },
+      "reference": {
+        "reference_g_cm3": 1.5512642,
+        "reference_accuracy_context_fraction": 0.01,
+        "difference": {
+          "mean": -0.09605535947398591,
+          "low": -0.10741663950582625,
+          "high": -0.08469407944214558
+        },
+        "relative_difference_percent": {
+          "mean": -6.192069634172304,
+          "low": -6.924458097197517,
+          "high": -5.459681171147091
+        },
+        "scope": "Simulation seed interval. Historical calibration accuracy and model/sampling error remain separate."
+      }
+    },
+    {
+      "side": 4,
+      "target": 1300.0,
+      "groups": 4,
+      "particles": 512,
+      "observations": {
+        "temperature": {
+          "mean": 1306.3583826916988,
+          "standard_error": 2.6244719470578457,
+          "low": 1298.0061416404624,
+          "high": 1314.7106237429352,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": -3.655648270843538,
+          "standard_error": 0.0014664803317121714,
+          "low": -3.6603152657569673,
+          "high": -3.650981275930109,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 8.575626036446953e-06,
+          "standard_error": 1.1005976697834543e-05,
+          "low": -2.6450303841621282e-05,
+          "high": 4.3601555914515184e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 18612.42441415183,
+          "standard_error": 93.9683439614503,
+          "low": 18313.37520509803,
+          "high": 18911.473623205628,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": 1.3355356391851527,
+          "standard_error": 0.006726376065120449,
+          "low": 1.3141293085287578,
+          "high": 1.3569419698415477,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": 4.11039306640625,
+          "standard_error": 0.01095390134591406,
+          "low": 4.075532863539497,
+          "high": 4.145253269273002,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": 0.0015965982111169489,
+          "standard_error": 7.959779152109729e-05,
+          "low": 0.0013432825135818458,
+          "high": 0.001849913908652052,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 30.37103386564933,
+          "standard_error": 0.8255048836162224,
+          "low": 27.743908898790767,
+          "high": 32.99815883250789,
+          "groups": 4
+        }
+      },
+      "late_minus_early": {
+        "temperature": {
+          "mean": 1.4535020389145075,
+          "standard_error": 2.5470579724804674,
+          "low": -6.652373194950782,
+          "high": 9.559377272779797,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": 0.00022745798740042567,
+          "standard_error": 0.001742320535636041,
+          "low": -0.005317383563855391,
+          "high": 0.005772299538656243,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": -2.9718597464471484e-05,
+          "standard_error": 5.101276726944902e-06,
+          "low": -4.5953136736369886e-05,
+          "high": -1.3484058192573083e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": -9.760616141824357,
+          "standard_error": 136.7880630353054,
+          "low": -445.0812819555229,
+          "high": 425.5600496718742,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": 0.0008323614643047095,
+          "standard_error": 0.009847919182186075,
+          "low": -0.03050811255178139,
+          "high": 0.03217283548039081,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": 0.011127929687499538,
+          "standard_error": 0.016997109588165565,
+          "low": -0.04296445892186968,
+          "high": 0.06522031829686875,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": -1.9052615682925357e-05,
+          "standard_error": 0.00020198281553083846,
+          "low": -0.0006618520806999551,
+          "high": 0.0006237468493341042,
+          "groups": 4
+        }
+      },
+      "reference": {
+        "reference_g_cm3": 1.4335200000000001,
+        "reference_accuracy_context_fraction": 0.01,
+        "difference": {
+          "mean": -0.0979843608148474,
+          "low": -0.11939069147124237,
+          "high": -0.07657803015845244
+        },
+        "relative_difference_percent": {
+          "mean": -6.835228027153262,
+          "low": -8.328498484237567,
+          "high": -5.341957570068956
+        },
+        "scope": "Simulation seed interval. Historical calibration accuracy and model/sampling error remain separate."
+      }
+    }
+  ],
+  "temperature_response": [
+    {
+      "side": 3,
+      "high_minus_low": {
+        "temperature": {
+          "mean": 219.11250597771357,
+          "standard_error": 6.817162834678704,
+          "low": 197.41725130196915,
+          "high": 240.807760653458,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": 0.04938266837236516,
+          "standard_error": 0.0012957729318503902,
+          "low": 0.045258940592910524,
+          "high": 0.05350639615181979,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 1.2543209574230083e-05,
+          "standard_error": 2.0691088084649528e-05,
+          "low": -5.3305067253074046e-05,
+          "high": 7.839148640153422e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 570.4464348698439,
+          "standard_error": 41.65882540248995,
+          "low": 437.86945988520756,
+          "high": 703.0234098544802,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": -0.10872576658339694,
+          "standard_error": 0.00867875915988085,
+          "low": -0.1363454516062117,
+          "high": -0.08110608156058219,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": -0.26212384259259225,
+          "standard_error": 0.02207086073797271,
+          "low": -0.332363171802597,
+          "high": -0.1918845133825875,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": -4.870249794884933e-05,
+          "standard_error": 0.00012268685137623717,
+          "low": -0.0004391468148181148,
+          "high": 0.00034174181892041613,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 12.0953402056199,
+          "standard_error": 0.6084933695495437,
+          "low": 10.158842729906983,
+          "high": 14.031837681332817,
+          "groups": 4
+        }
+      },
+      "secant_volume_expansion_per_K": {
+        "mean": 0.00036871930432825253,
+        "standard_error": 2.8988165872487482e-05,
+        "low": 0.00027646602295038736,
+        "high": 0.0004609725857061177,
+        "groups": 4
+      }
+    },
+    {
+      "side": 4,
+      "high_minus_low": {
+        "temperature": {
+          "mean": 223.52191472777093,
+          "standard_error": 2.5348501844844247,
+          "low": 215.45489012370933,
+          "high": 231.58893933183253,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": 0.05115006207835604,
+          "standard_error": 0.0008882473540101371,
+          "low": 0.04832326256840796,
+          "high": 0.05397686158830412,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 3.266165273625007e-06,
+          "standard_error": 1.087882582955261e-05,
+          "low": -3.1355113793465706e-05,
+          "high": 3.7887444340715716e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 1535.0969452903528,
+          "standard_error": 59.71260617577367,
+          "low": 1345.0647823873676,
+          "high": 1725.129108193338,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": -0.11967320134086135,
+          "standard_error": 0.003881066409675859,
+          "low": -0.13202448679689716,
+          "high": -0.10732191588482555,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": -0.28619384765625,
+          "standard_error": 0.005781148789353249,
+          "low": -0.30459204326122585,
+          "high": -0.26779565205127415,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": -4.793501195861892e-05,
+          "standard_error": 6.482779298580489e-05,
+          "low": -0.00025424598222602675,
+          "high": 0.00015837595830878892,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 11.087985797350274,
+          "standard_error": 1.176223869078451,
+          "low": 7.344716491014397,
+          "high": 14.831255103686152,
+          "groups": 4
+        }
+      },
+      "secant_volume_expansion_per_K": {
+        "mean": 0.0004141667759557198,
+        "standard_error": 1.5421671765610095e-05,
+        "low": 0.0003650881336239473,
+        "high": 0.0004632454182874923,
+        "groups": 4
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "comparison": "density-window",
+      "side": 3,
+      "target": 1083.0,
+      "primary": false,
+      "contrast": {
+        "mean": 0.009061352284263413,
+        "standard_error": 0.013991834862416962,
+        "low": -0.03546691087778299,
+        "high": 0.053589615446309816,
+        "groups": 4
+      },
+      "status": "inconclusive",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "comparison": "density-window",
+      "side": 3,
+      "target": 1300.0,
+      "primary": false,
+      "contrast": {
+        "mean": -0.0007215137623071688,
+        "standard_error": 0.010747902487017869,
+        "low": -0.03492613632167273,
+        "high": 0.03348310879705839,
+        "groups": 4
+      },
+      "status": "inconclusive",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "comparison": "density-window",
+      "side": 4,
+      "target": 1083.0,
+      "primary": false,
+      "contrast": {
+        "mean": 0.012702830859993075,
+        "standard_error": 0.008160138299219374,
+        "low": -0.013266371120966229,
+        "high": 0.03867203284095238,
+        "groups": 4
+      },
+      "status": "inconclusive",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "comparison": "density-window",
+      "side": 4,
+      "target": 1300.0,
+      "primary": false,
+      "contrast": {
+        "mean": 0.0008323614643047095,
+        "standard_error": 0.009847919182186075,
+        "low": -0.03050811255178139,
+        "high": 0.03217283548039081,
+        "groups": 4
+      },
+      "status": "inconclusive",
+      "margin": 0.02,
+      "excludes_zero": false
+    }
+  ],
+  "trajectories": 16,
+  "protocol_sha256": "fe531f6d2a20fa75597b38d1186f696be463f51de3d5bdef4c747111abb816b2",
+  "analysis_program_sha256": "6ec7f33ed9b1c375f2278721885ad9a7bcb2ba9867e23c0f5f36b0b631ef13f8",
+  "reference_sha256": "cb56b163bd2313fe4c618bc57cc608efa3b73aeed50081476f1b5efcd5268fc7",
+  "parent_to_continuation": [
+    {
+      "side": 3,
+      "target": 1083.0,
+      "high_minus_low": {
+        "temperature": {
+          "mean": 0.9107523277058363,
+          "standard_error": 3.8781979427181392,
+          "low": -11.431404386258535,
+          "high": 13.252909041670208,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": 0.0011283669157058362,
+          "standard_error": 0.0014850660777465205,
+          "low": -0.0035977761365215697,
+          "high": 0.005854509967933242,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 3.4065999214389597e-06,
+          "standard_error": 9.013500868260455e-06,
+          "low": -2.527838261443302e-05,
+          "high": 3.209158245731094e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 35.228112538186,
+          "standard_error": 33.050035233860115,
+          "low": -69.95184998132683,
+          "high": 140.40807505769882,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": -0.007109077306456879,
+          "standard_error": 0.006705225157404863,
+          "low": -0.028448096334739076,
+          "high": 0.014229941721825318,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": -0.003628472222222623,
+          "standard_error": 0.01843905243235667,
+          "low": -0.0623097665085189,
+          "high": 0.05505282206407366,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": -0.00019686896428591436,
+          "standard_error": 0.00041922103133050525,
+          "low": -0.001531017386541139,
+          "high": 0.0011372794579693102,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 5.823697906114301,
+          "standard_error": 0.3805346177654016,
+          "low": 4.61266691777404,
+          "high": 7.034728894454562,
+          "groups": 4
+        }
+      }
+    },
+    {
+      "side": 3,
+      "target": 1300.0,
+      "high_minus_low": {
+        "temperature": {
+          "mean": 2.6112545079486154,
+          "standard_error": 6.0921091423514415,
+          "low": -16.77655572351621,
+          "high": 21.99906473941344,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": 0.004736226494790774,
+          "standard_error": 0.0014523525598962445,
+          "low": 0.00011419245657882937,
+          "high": 0.009358260533002719,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": -1.0848933193449922e-05,
+          "standard_error": 4.1966979084462835e-05,
+          "low": -0.0001444065907247406,
+          "high": 0.00012270872433784078,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 98.92116902583803,
+          "standard_error": 51.26380660448111,
+          "low": -64.22314289739987,
+          "high": 262.0654809490759,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": -0.017766963258792567,
+          "standard_error": 0.009175923515989696,
+          "low": -0.04696884714982496,
+          "high": 0.011434920632239824,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": -0.03416898148148162,
+          "standard_error": 0.019818842120224823,
+          "low": -0.09724138236200323,
+          "high": 0.028903419399039995,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": 0.00019004965373418242,
+          "standard_error": 0.00021849596794191423,
+          "low": -0.0005053020321620713,
+          "high": 0.0008854013396304361,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 12.543665643386477,
+          "standard_error": 0.7062608730602408,
+          "low": 10.296028337349076,
+          "high": 14.791302949423878,
+          "groups": 4
+        }
+      }
+    },
+    {
+      "side": 4,
+      "target": 1083.0,
+      "high_minus_low": {
+        "temperature": {
+          "mean": -0.6651666036078154,
+          "standard_error": 2.815690094146237,
+          "low": -9.625949140549006,
+          "high": 8.295615933333375,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": -0.0002766218892252814,
+          "standard_error": 0.0005842538178829218,
+          "low": -0.002135978293295011,
+          "high": 0.0015827345148444478,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": 1.1756001198640009e-05,
+          "standard_error": 1.4185489168468887e-05,
+          "low": -3.338855639420373e-05,
+          "high": 5.690055879148375e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": -73.04895317661158,
+          "standard_error": 29.4967196353598,
+          "low": -166.92067959816814,
+          "high": 20.822773244944983,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": 0.006205790217705565,
+          "standard_error": 0.0025659521048076455,
+          "low": -0.0019602145777759036,
+          "high": 0.014371795013187033,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": 0.0010166015624999414,
+          "standard_error": 0.005113487307498606,
+          "low": -0.015256797226366973,
+          "high": 0.017290000351366856,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": -0.0001327192963531704,
+          "standard_error": 0.00010882079490711532,
+          "low": -0.0004790356330434161,
+          "high": 0.00021359704033707525,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 7.365255348053555,
+          "standard_error": 0.44554785738592106,
+          "low": 5.947323215488411,
+          "high": 8.7831874806187,
+          "groups": 4
+        }
+      }
+    },
+    {
+      "side": 4,
+      "target": 1300.0,
+      "high_minus_low": {
+        "temperature": {
+          "mean": 9.643920957696025,
+          "standard_error": 2.5330569030249515,
+          "low": 1.5826033755894713,
+          "high": 17.70523853980258,
+          "groups": 4
+        },
+        "potential_per_particle": {
+          "mean": 0.003753027145264487,
+          "standard_error": 0.0014695447701257357,
+          "low": -0.0009237201788719722,
+          "high": 0.008429774469400946,
+          "groups": 4
+        },
+        "pressure": {
+          "mean": -4.228875937081516e-06,
+          "standard_error": 1.2578599159437751e-05,
+          "low": -4.4259592357685924e-05,
+          "high": 3.580184048352289e-05,
+          "groups": 4
+        },
+        "volume": {
+          "mean": 147.00964551106608,
+          "standard_error": 110.67207417872497,
+          "low": -205.19828805716304,
+          "high": 499.2175790792952,
+          "groups": 4
+        },
+        "density_g_cm3": {
+          "mean": -0.010740906575413822,
+          "standard_error": 0.007948062642450031,
+          "low": -0.0360351891660468,
+          "high": 0.014553376015219156,
+          "groups": 4
+        },
+        "unlike_coordination": {
+          "mean": -0.031169433593750018,
+          "standard_error": 0.0221656840549992,
+          "low": -0.10171053291868053,
+          "high": 0.03937166573118049,
+          "groups": 4
+        },
+        "crystal_order": {
+          "mean": -5.499627407967787e-05,
+          "standard_error": 5.577237746713985e-05,
+          "low": -0.00023248887068689635,
+          "high": 0.0001224963225275406,
+          "groups": 4
+        },
+        "msd": {
+          "mean": 12.713753067898427,
+          "standard_error": 1.376614855531125,
+          "low": 8.332750207113968,
+          "high": 17.094755928682886,
+          "groups": 4
+        }
+      }
+    }
+  ],
+  "parent_to_continuation_scope": "Paired descriptive age-and-mesh change. Not an isolated grid effect; no new independent parents."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "matterweave-materials-reference-build-v1",
+  "source_repository": "https://github.com/lammps/lammps",
+  "source_revision": "06428256f980b63d014d81b9ad973a6141976a1b",
+  "version": "13 Nov 2026",
+  "binary_sha256": "64811cf5aa45b3256214d376cc040f32611c3b32a91fb31ef2dd6e38d183708f",
+  "compiler": "GNU C++ 15.2.0",
+  "mpi": "Serial LAMMPS MPI STUBS",
+  "fft": "KISS, double precision",
+  "required_packages": [
+    "KSPACE",
+    "MANYBODY",
+    "MOLECULE",
+    "EXTRA-PAIR"
+  ],
+  "preexisting_unrelated_wall_audit": {
+    "file": "src/GRANULAR/fix_wall_gran_region.cpp",
+    "original_source_sha256": "a6815c99a37c1d38a8f83eb3930da31b5a5ad60d891242c8ef1b720291d96337",
+    "patched_source_sha256": "fab639118613620036382ee3f2b88209e77f355050890bf42b6c298bc5e715e2",
+    "patch_file": "materials-followup-reference-wall.patch",
+    "patch_sha256": "d464ada3f8eb2051950850f17e3c7195ce182e5a707d618a529b2060ab4b789f",
+    "scope": "Two contact-history index assignments in a granular region-wall fix. This fix is not invoked by any atomistic material trajectory or endpoint control in this follow-up. No pair, bonded, electrostatic or NPT routine is modified by this patch."
+  },
+  "scope": "Reference executable identity for the retained runs. Rebuilding from this revision and patch does not promise a byte-identical executable or floating-point trajectory on another compiler or host."
+}

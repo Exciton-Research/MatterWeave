@@ -1,0 +1,465 @@
+{
+  "all": [
+    {
+      "family": "argon",
+      "comparison": "NIST-reference",
+      "target": 89.85,
+      "observable": "pressure_reduced",
+      "primary": true,
+      "contrast": {
+        "mean": -0.06930036520177107,
+        "low": -0.08042912313036674,
+        "high": -0.058171607273175406,
+        "reference_standard_error": 0.0004624,
+        "rounding_half_step": 5e-05
+      },
+      "status": "inconclusive",
+      "margin": 0.08,
+      "excludes_zero": true
+    },
+    {
+      "family": "argon",
+      "comparison": "NIST-reference",
+      "target": 89.85,
+      "observable": "energy_reduced",
+      "primary": false,
+      "contrast": {
+        "mean": -0.004677225478968872,
+        "low": -0.007339593564707699,
+        "high": -0.002014857393230045,
+        "reference_standard_error": 7.03e-05,
+        "rounding_half_step": 0.0005
+      },
+      "status": "within_margin",
+      "margin": 0.03,
+      "excludes_zero": true
+    },
+    {
+      "family": "argon",
+      "comparison": "NIST-reference",
+      "target": 119.8,
+      "observable": "pressure_reduced",
+      "primary": true,
+      "contrast": {
+        "mean": -0.06226691897210079,
+        "low": -0.07029534027983944,
+        "high": -0.054238497664362145,
+        "reference_standard_error": 0.0003675,
+        "rounding_half_step": 0.0005
+      },
+      "status": "within_margin",
+      "margin": 0.08,
+      "excludes_zero": true
+    },
+    {
+      "family": "argon",
+      "comparison": "NIST-reference",
+      "target": 119.8,
+      "observable": "energy_reduced",
+      "primary": false,
+      "contrast": {
+        "mean": -0.004674296644532561,
+        "low": -0.006543169103301823,
+        "high": -0.0028054241857632988,
+        "reference_standard_error": 6.115e-05,
+        "rounding_half_step": 0.0005
+      },
+      "status": "within_margin",
+      "margin": 0.03,
+      "excludes_zero": true
+    },
+    {
+      "family": "polymer",
+      "comparison": "window",
+      "target": 0.8,
+      "observable": "rg2",
+      "primary": true,
+      "contrast": {
+        "mean": 0.0039002221157711237,
+        "standard_error": 0.006673035979346234,
+        "low": -0.01032301738990742,
+        "high": 0.018123461621449666,
+        "groups": 16
+      },
+      "status": "within_margin",
+      "margin": 0.05,
+      "excludes_zero": false
+    },
+    {
+      "family": "polymer",
+      "comparison": "size",
+      "target": 0.8,
+      "observable": "rg2",
+      "primary": true,
+      "contrast": {
+        "mean": -0.005806607750774573,
+        "low": -0.023269745630225817,
+        "high": 0.0116565301286767,
+        "registered_interval": {
+          "mean": -0.005806607750774573,
+          "standard_error": 0.007304644428839378,
+          "low": -0.021376088799096707,
+          "high": 0.00976287329754756,
+          "groups": [
+            16,
+            16
+          ]
+        },
+        "paired_sensitivity_interval": {
+          "mean": -0.005806607750774559,
+          "standard_error": 0.00819308058022489,
+          "low": -0.023269745630225817,
+          "high": 0.0116565301286767,
+          "groups": 16
+        },
+        "interval": "envelope_of_independent_and_paired"
+      },
+      "status": "within_margin",
+      "margin": 0.1,
+      "excludes_zero": false
+    },
+    {
+      "family": "silicon",
+      "comparison": "temperature",
+      "side": 2,
+      "target": 295.65,
+      "primary": false,
+      "contrast": {
+        "mean": 3.10040721250499,
+        "low": 0.28536537678223795,
+        "high": 5.915449048227742
+      },
+      "status": "inconclusive",
+      "margin": 2.9564999999999997,
+      "excludes_zero": true
+    },
+    {
+      "family": "silicon",
+      "comparison": "pressure-bar",
+      "side": 2,
+      "target": 295.65,
+      "primary": false,
+      "contrast": {
+        "mean": -1.8600224627540027,
+        "low": -19.341777585733794,
+        "high": 15.62173266022579
+      },
+      "status": "within_margin",
+      "margin": 100.0,
+      "excludes_zero": false
+    },
+    {
+      "family": "silicon",
+      "comparison": "temperature",
+      "side": 2,
+      "target": 900.0,
+      "primary": false,
+      "contrast": {
+        "mean": -0.6906991604654422,
+        "low": -12.480225746340693,
+        "high": 11.098827425409809
+      },
+      "status": "inconclusive",
+      "margin": 9.0,
+      "excludes_zero": false
+    },
+    {
+      "family": "silicon",
+      "comparison": "pressure-bar",
+      "side": 2,
+      "target": 900.0,
+      "primary": false,
+      "contrast": {
+        "mean": 23.36168527531986,
+        "low": 0.6547033564225222,
+        "high": 46.0686671942172
+      },
+      "status": "within_margin",
+      "margin": 100.0,
+      "excludes_zero": true
+    },
+    {
+      "family": "silicon",
+      "comparison": "temperature",
+      "side": 3,
+      "target": 295.65,
+      "primary": false,
+      "contrast": {
+        "mean": 1.2877617095945197,
+        "low": -0.1685201398796039,
+        "high": 2.7440435590686434
+      },
+      "status": "within_margin",
+      "margin": 2.9564999999999997,
+      "excludes_zero": false
+    },
+    {
+      "family": "silicon",
+      "comparison": "pressure-bar",
+      "side": 3,
+      "target": 295.65,
+      "primary": false,
+      "contrast": {
+        "mean": 1.0780384700344205,
+        "low": -5.798732029793355,
+        "high": 7.954808969862196
+      },
+      "status": "within_margin",
+      "margin": 100.0,
+      "excludes_zero": false
+    },
+    {
+      "family": "silicon",
+      "comparison": "temperature",
+      "side": 3,
+      "target": 900.0,
+      "primary": false,
+      "contrast": {
+        "mean": -2.2261361928115093,
+        "low": -7.562501860015118,
+        "high": 3.1102294743920993
+      },
+      "status": "within_margin",
+      "margin": 9.0,
+      "excludes_zero": false
+    },
+    {
+      "family": "silicon",
+      "comparison": "pressure-bar",
+      "side": 3,
+      "target": 900.0,
+      "primary": false,
+      "contrast": {
+        "mean": 1.6608658252909245,
+        "low": -17.460305538257852,
+        "high": 20.782037188839702
+      },
+      "status": "within_margin",
+      "margin": 100.0,
+      "excludes_zero": false
+    },
+    {
+      "family": "salt",
+      "comparison": "density-window",
+      "side": 3,
+      "target": 1083.0,
+      "primary": false,
+      "contrast": {
+        "mean": 0.009061352284263413,
+        "standard_error": 0.013991834862416962,
+        "low": -0.03546691087778299,
+        "high": 0.053589615446309816,
+        "groups": 4
+      },
+      "status": "inconclusive",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "family": "salt",
+      "comparison": "density-window",
+      "side": 3,
+      "target": 1300.0,
+      "primary": false,
+      "contrast": {
+        "mean": -0.0007215137623071688,
+        "standard_error": 0.010747902487017869,
+        "low": -0.03492613632167273,
+        "high": 0.03348310879705839,
+        "groups": 4
+      },
+      "status": "inconclusive",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "family": "salt",
+      "comparison": "density-window",
+      "side": 4,
+      "target": 1083.0,
+      "primary": false,
+      "contrast": {
+        "mean": 0.012702830859993075,
+        "standard_error": 0.008160138299219374,
+        "low": -0.013266371120966229,
+        "high": 0.03867203284095238,
+        "groups": 4
+      },
+      "status": "inconclusive",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "family": "salt",
+      "comparison": "density-window",
+      "side": 4,
+      "target": 1300.0,
+      "primary": false,
+      "contrast": {
+        "mean": 0.0008323614643047095,
+        "standard_error": 0.009847919182186075,
+        "low": -0.03050811255178139,
+        "high": 0.03217283548039081,
+        "groups": 4
+      },
+      "status": "inconclusive",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "family": "salt-source",
+      "comparison": "source-density-grid",
+      "side": 3,
+      "target": 1083.0,
+      "primary": false,
+      "contrast": {
+        "mean": -0.0064241734693335495,
+        "standard_error": 0.0033092307352018944,
+        "low": -0.016955622595909943,
+        "high": 0.004107275657242844,
+        "groups": 4
+      },
+      "status": "within_margin",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "family": "salt-source",
+      "comparison": "source-density-grid",
+      "side": 3,
+      "target": 1300.0,
+      "primary": false,
+      "contrast": {
+        "mean": 0.0022500351426514853,
+        "standard_error": 0.004569799929979598,
+        "low": -0.012293107760400369,
+        "high": 0.01679317804570334,
+        "groups": 4
+      },
+      "status": "within_margin",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "family": "salt-source",
+      "comparison": "source-density-grid",
+      "side": 4,
+      "target": 1083.0,
+      "primary": false,
+      "contrast": {
+        "mean": -2.4224109834769525e-05,
+        "standard_error": 0.0057482482768278585,
+        "low": -0.018317715600282218,
+        "high": 0.01826926738061268,
+        "groups": 4
+      },
+      "status": "within_margin",
+      "margin": 0.02,
+      "excludes_zero": false
+    },
+    {
+      "family": "salt-source",
+      "comparison": "source-density-grid",
+      "side": 4,
+      "target": 1300.0,
+      "primary": false,
+      "contrast": {
+        "mean": 0.005145336191873295,
+        "standard_error": 0.0036372625445620366,
+        "low": -0.006430056554416995,
+        "high": 0.016720728938163586,
+        "groups": 4
+      },
+      "status": "within_margin",
+      "margin": 0.02,
+      "excludes_zero": false
+    }
+  ],
+  "primary": [
+    {
+      "family": "argon",
+      "comparison": "NIST-reference",
+      "target": 89.85,
+      "observable": "pressure_reduced",
+      "primary": true,
+      "contrast": {
+        "mean": -0.06930036520177107,
+        "low": -0.08042912313036674,
+        "high": -0.058171607273175406,
+        "reference_standard_error": 0.0004624,
+        "rounding_half_step": 5e-05
+      },
+      "status": "inconclusive",
+      "margin": 0.08,
+      "excludes_zero": true
+    },
+    {
+      "family": "argon",
+      "comparison": "NIST-reference",
+      "target": 119.8,
+      "observable": "pressure_reduced",
+      "primary": true,
+      "contrast": {
+        "mean": -0.06226691897210079,
+        "low": -0.07029534027983944,
+        "high": -0.054238497664362145,
+        "reference_standard_error": 0.0003675,
+        "rounding_half_step": 0.0005
+      },
+      "status": "within_margin",
+      "margin": 0.08,
+      "excludes_zero": true
+    },
+    {
+      "family": "polymer",
+      "comparison": "window",
+      "target": 0.8,
+      "observable": "rg2",
+      "primary": true,
+      "contrast": {
+        "mean": 0.0039002221157711237,
+        "standard_error": 0.006673035979346234,
+        "low": -0.01032301738990742,
+        "high": 0.018123461621449666,
+        "groups": 16
+      },
+      "status": "within_margin",
+      "margin": 0.05,
+      "excludes_zero": false
+    },
+    {
+      "family": "polymer",
+      "comparison": "size",
+      "target": 0.8,
+      "observable": "rg2",
+      "primary": true,
+      "contrast": {
+        "mean": -0.005806607750774573,
+        "low": -0.023269745630225817,
+        "high": 0.0116565301286767,
+        "registered_interval": {
+          "mean": -0.005806607750774573,
+          "standard_error": 0.007304644428839378,
+          "low": -0.021376088799096707,
+          "high": 0.00976287329754756,
+          "groups": [
+            16,
+            16
+          ]
+        },
+        "paired_sensitivity_interval": {
+          "mean": -0.005806607750774559,
+          "standard_error": 0.00819308058022489,
+          "low": -0.023269745630225817,
+          "high": 0.0116565301286767,
+          "groups": 16
+        },
+        "interval": "envelope_of_independent_and_paired"
+      },
+      "status": "within_margin",
+      "margin": 0.1,
+      "excludes_zero": false
+    }
+  ],
+  "scope": "Pointwise fixed-margin checks; no familywise coverage. Earlier cohorts remain separate."
+}
