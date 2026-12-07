@@ -80,7 +80,8 @@ still execute. Run MPI checks and external LAMMPS comparisons separately.
 
 For benchmark programs that read upstream potential tables or conversion
 tools, set `LAMMPS_SOURCE` to the absolute path of a separate LAMMPS source
-checkout. A containing LAMMPS checkout is also detected automatically. Any
+checkout. The `lammps/` checkout in a MatterWeave workspace is detected
+automatically, as is a containing LAMMPS checkout in the older layout. Any
 explicit file or directory arguments still take precedence. The copper
 density-symmetry control uses the registered LAMMPS potential files and skips
 if they are absent. It still verifies their checksums before running.

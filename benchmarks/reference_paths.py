@@ -12,9 +12,10 @@ def lammps_source(engine_root=ROOT):
     if override:
         return Path(override).expanduser().resolve()
     parents = Path(engine_root).resolve().parents
-    for candidate in parents:
+    workspace_reference = (parents[1]/'lammps',) if parents[0].name == 'modules' else ()
+    for candidate in (*workspace_reference, *parents):
         if (candidate/'src/lammps.cpp').is_file() and (candidate/'potentials').is_dir():
-            return candidate
+            return candidate.resolve()
     # Retain the legacy default for CLI help and direct path overrides.
     return parents[0]
 
