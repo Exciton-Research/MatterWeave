@@ -1,0 +1,49 @@
+{
+  "case": "salt-s3-T1300-r202612071-base",
+  "family": "salt",
+  "side": 3,
+  "target": 1300.0,
+  "seed": 202612071,
+  "variant": "base",
+  "particles": 216,
+  "dt": 0.002,
+  "time_unit": "ps",
+  "ensemble": "NPT",
+  "protocol_sha256": "c2a6067a76b268d5cd5240105f10d9e7deece789f4b6a65b867be554faa92066",
+  "program_sha256": "8d275723a57a466b6bdcaaa0a72c6f4ca2282945b831657a48789b61303200d0",
+  "preparation": {
+    "spacing": 6.372593368263511,
+    "variant": "base"
+  },
+  "sample_rows": 250,
+  "elapsed_seconds": 565.5052382829599,
+  "means": {
+    "temperature": 1298.842887681505,
+    "potential_per_particle": -3.6670573191233578,
+    "pressure": 1.6542117791901726e-05,
+    "volume": 7715.226449585227,
+    "density_g_cm3": 1.359090307320218,
+    "unlike_coordination": 4.173481481481482,
+    "crystal_order": 0.0035022508823797116,
+    "msd": 17.18539663516676
+  },
+  "late_minus_early": {
+    "temperature": -13.898890367743434,
+    "potential_per_particle": -0.004796719889433199,
+    "pressure": 1.2232870887207241e-05,
+    "volume": -59.56756394745571,
+    "density_g_cm3": 0.010588617266747535,
+    "unlike_coordination": 0.07066666666666599,
+    "crystal_order": 0.0002374728852786146,
+    "msd": 17.535422159331972
+  },
+  "end_msd": 35.79218247677722,
+  "max_rigid_error": 0.0,
+  "artifacts": {
+    "scalars.csv": "be477325b31ae05de824088e0f5215a1e6efdb50feb72bc29e2325ad591da9a2",
+    "rdf.csv": "281c7fb0ef71bea8394bbc3a778788b125b9c84180a9e1cfb675582f25597063",
+    "final-checkpoint.npz": "4965fed97f954da918f51d7a3cd3a1f2bf6cb4815cf31cbba59906382564dc14",
+    "configurations.dump.gz": "1dcadd8bc7a625a28829793acadbaad85c5394d6c1c351884b58ab63e1a9e31e",
+    "preparation.csv": "8064ab78aa4fe02199166a8395ee79108a5e52ee122be0ec5d149c5557c88565"
+  }
+}

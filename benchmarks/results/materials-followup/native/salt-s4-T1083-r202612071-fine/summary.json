@@ -1,0 +1,52 @@
+{
+  "case": "salt-s4-T1083-r202612071-fine",
+  "family": "salt",
+  "side": 4,
+  "target": 1083.0,
+  "seed": 202612071,
+  "variant": "fine",
+  "particles": 512,
+  "dt": 0.002,
+  "time_unit": "ps",
+  "ensemble": "NPT",
+  "protocol_sha256": "fe531f6d2a20fa75597b38d1186f696be463f51de3d5bdef4c747111abb816b2",
+  "program_sha256": "8d275723a57a466b6bdcaaa0a72c6f4ca2282945b831657a48789b61303200d0",
+  "preparation": {
+    "source_checkpoint_sha256": "8ef26b6ede18e40e3d098f927cef31617d04ae29a177c430f0774c016788b471",
+    "source_case": "salt-s4-T1083-r202612071-base",
+    "parent_age_ps": 8.0,
+    "reset": "Preserved positions, velocities and cell; fresh thermostat/piston chains; no velocity rescaling."
+  },
+  "sample_rows": 400,
+  "elapsed_seconds": 8681.54582442413,
+  "means": {
+    "temperature": 1088.4636904709064,
+    "potential_per_particle": -3.7038618014561258,
+    "pressure": 9.887464468619851e-06,
+    "volume": 17175.334687016657,
+    "density_g_cm3": 1.4467716522922558,
+    "unlike_coordination": 4.374853515625,
+    "crystal_order": 0.001655663310229333,
+    "msd": 18.194666208345676
+  },
+  "late_minus_early": {
+    "temperature": -6.875216786571173,
+    "potential_per_particle": -0.0009546269320370726,
+    "pressure": 3.3200872182265355e-05,
+    "volume": -274.08282031389535,
+    "density_g_cm3": 0.023042752890392704,
+    "unlike_coordination": 0.026386718749999538,
+    "crystal_order": -0.00033141058631496346,
+    "msd": 18.150789092929593
+  },
+  "end_msd": 37.51396502908281,
+  "max_rigid_error": 0.0,
+  "artifacts": {
+    "scalars.csv": "7c3987ebecf57d149f723b922ec00230d7d50886c47162b072d4cfc65affb927",
+    "rdf.csv": "4081e81bb272162ff1c424e9bc436b7c4a886467d30f079878cace113ef563e8",
+    "final-checkpoint.npz": "81855796a396ee3d827026c6dfbe42589f188627d81dda0a6a4e7d80a51fae0b",
+    "configurations.dump.gz": "9011cfc0c15c5007e1e5cb5f264250fafda5d2ac1a046ba8e693b4d7c96e0726"
+  },
+  "driver_sha256": "e46dc7f9afcfec97023e9c04e871e7c0ec415c1675ebb79b2b8d19129834323c",
+  "protocol_kind": "salt"
+}
