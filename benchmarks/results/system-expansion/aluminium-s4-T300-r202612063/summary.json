@@ -1,0 +1,43 @@
+{
+  "case": "aluminium-s4-T300-r202612063",
+  "family": "aluminium",
+  "side": 4,
+  "target": 300,
+  "seed": 202612063,
+  "half_dt": false,
+  "particles": 256,
+  "dt": 0.002,
+  "time_unit": "ps",
+  "steps": 4000,
+  "sample_rows": 150,
+  "lengths": [
+    16.18108,
+    16.18108,
+    16.18108
+  ],
+  "means": {
+    "temperature": 298.27342474392765,
+    "potential_per_particle": -3.373605255382457,
+    "total_per_particle": -3.3352009941962386,
+    "pressure": 0.01086246922112322,
+    "msd": 0.0522291961511978
+  },
+  "late_minus_early": {
+    "temperature": 5.744211882281888,
+    "potential_per_particle": 0.0007342954274749403,
+    "total_per_particle": 0.0014738927068020935,
+    "pressure": 0.00020277814916116153,
+    "msd": 0.0011818317208193707
+  },
+  "end_msd": 0.04923528351110463,
+  "max_rigid_error": 0.0,
+  "elapsed_seconds": 11.771520950831473,
+  "protocol_sha256": "0573536064b3e731128a9fe89ba344c24a1baddddb1756bea51e82cbb44db736",
+  "collector_sha256": "c7c7046ee5244e622bd0f1fd9477daf2f280ead33f14eec5702d54259e66ba3a",
+  "artifacts": {
+    "scalars.csv": "ebcb87830655aa0486d92545a4ccd396c3b4b1de9296d2ed7c84b0a3d356b2a1",
+    "configurations.npz": "2640ea7104cc707500b4a635775cc01a9b5734f73285bcb32e1876e9a8f8fe97",
+    "rdf.csv": "1eeade12dc008233af21db6e28f97bddf9f1a12cc62eee8af44e410b69d1c83e",
+    "final-checkpoint.npz": "ac45aaa37bebe52984139e3b5e6aff177c306916ca1249abdc94d73315e316c6"
+  }
+}

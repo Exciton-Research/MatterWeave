@@ -13,3 +13,9 @@ benchmarks/results/copper-path/** -text
 benchmarks/results/copper-path-validation/** -text
 # Preserve the interrupted unittest progress line in the original timeout log.
 benchmarks/results/copper-path-validation/additional/copper-followup-suite-python310-tests.test_neural_images.log -whitespace
+
+# Keep recorded scientific bytes and CSV record terminators identical.
+benchmarks/results/system-expansion/** -text
+benchmarks/results/system-expansion/**/scalars.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Third-party reference output retains the executable's original spacing.
+benchmarks/results/system-expansion/controls/**/screen.txt -whitespace
