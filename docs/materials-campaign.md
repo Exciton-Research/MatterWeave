@@ -130,6 +130,33 @@ python -m benchmarks.materials_campaign \
 python -m unittest tests.test_materials_campaign -v
 ```
 
+After the thermal collection finishes, run the registered numerical controls
+with a compatible local LAMMPS executable. The static scans are separate:
+
+```bash
+python -m benchmarks.materials_controls \
+  --production build/materials-campaign/production \
+  --out build/materials-campaign/controls \
+  --si-potential ../potentials/Si.sw --lmp build/reference-facet-audit/lmp \
+  --static-only
+python -m benchmarks.materials_controls \
+  --production build/materials-campaign/production \
+  --out build/materials-campaign/controls \
+  --si-potential ../potentials/Si.sw --lmp build/reference-facet-audit/lmp
+python -m benchmarks.analyze_materials_campaign \
+  --data build/materials-campaign/production \
+  --controls build/materials-campaign/controls \
+  --out build/materials-campaign/published --publish
+```
+
+The executable path is an example local build, not a bundled binary. Build
+LAMMPS out of source with KSPACE, MANYBODY, MOLECULE and EXTRA-PAIR support,
+or supply an existing compatible executable. Replace both local executable
+and potential paths as needed. The controls generate new source inputs for
+those locations. Publication uses a new output directory and retains every
+declared practical outcome; it requires all families and numerical reports.
+The published repository copy is `benchmarks/results/materials-campaign`.
+
 The collector retains scalar and RDF CSVs, coordinates, complete checkpoints,
 preparation traces, source hashes and failures. NPT coordinates use compressed
 LAMMPS dumps with the cell recorded at every saved frame. Fixed-cell arrays

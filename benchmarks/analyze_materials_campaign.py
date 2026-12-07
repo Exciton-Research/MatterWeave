@@ -268,8 +268,11 @@ def figures(data, reports, out):
             rows = [trace(f) for f in folders]
             key = 'rg2' if family == 'polymer' else 'crystal_order' if family == 'salt' else 'lattice_A' if family == 'silicon' else 'msd'
             values = np.array([r[key] for r in rows]); mean = values.mean(axis=0); half = T95*values.std(axis=0, ddof=1)/2
-            axes[1, 0].plot(rows[0]['time'], mean, color=colors[index], label=f'T={target:g}')
-            axes[1, 0].fill_between(rows[0]['time'], mean-half, mean+half, color=colors[index], alpha=.12)
+            keep = rows[0]['time'] >= p['warm']-1e-12 if key == 'msd' else np.ones(len(mean), dtype=bool)
+            # MSD has no origin until the primary window begins; earlier zeros
+            # are file placeholders and must not look like measured immobility.
+            axes[1, 0].plot(rows[0]['time'][keep], mean[keep], color=colors[index], label=f'T={target:g}')
+            axes[1, 0].fill_between(rows[0]['time'][keep], (mean-half)[keep], (mean+half)[keep], color=colors[index], alpha=.12)
             curves = [np.loadtxt(f/'rdf.csv', delimiter=',', skiprows=1) for f in folders]
             col = 2 if family == 'salt' else 1
             g = np.array([v[:, col] for v in curves]); average = g.mean(axis=0); error = T95*g.std(axis=0, ddof=1)/2
@@ -278,7 +281,7 @@ def figures(data, reports, out):
         axes[1, 0].axvspan(0, p['warm'], color='gray', alpha=.1)
         axes[1, 0].set(xlabel='Time (tau)' if family == 'polymer' else 'Time (ps)',
             ylabel={'polymer':'Mean Rg^2 (sigma^2)', 'salt':'Number-density Bragg order',
-                    'silicon':'Lattice constant (A)'}.get(family, 'Oxygen displacement (A^2)' if family == 'water' else 'Displacement (A^2)'))
+                    'silicon':'Lattice constant (A)'}.get(family, 'Oxygen mean squared displacement (A^2)' if family == 'water' else 'Mean squared displacement (A^2)'))
         axes[1, 1].set(xlabel='Distance (sigma)' if family == 'polymer' else 'Distance (A)',
                        ylabel='g_NaCl(r)' if family == 'salt' else 'g_OO(r)' if family == 'water' else 'g(r)')
         axes[1, 0].legend(frameon=False); axes[1, 1].legend(frameon=False)
