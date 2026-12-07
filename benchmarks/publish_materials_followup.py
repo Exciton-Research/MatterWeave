@@ -28,6 +28,8 @@ def copy_cohorts(native,source,parents,controls,out,si_potential):
         for stem in ('queue','queue-backfill'):
             if (cohort/(stem+'-scheduling.json')).exists() and not (cohort/(stem+'-completion.json')).exists():
                 raise ValueError('Finish scheduled cases and full replays before publication')
+        if (cohort/'queue-backfill-completion.json').exists() and not (cohort/'queue-replay-verification.json').exists():
+            raise ValueError('Account for full duplicate replays before publication')
     if digest(si_potential)!=json.loads(PRECISION.read_text())['silicon']['potential_sha256']:
         raise ValueError('Pinned silicon potential changed')
     out.mkdir(parents=True,exist_ok=False)
@@ -39,7 +41,7 @@ def copy_cohorts(native,source,parents,controls,out,si_potential):
         destination=out/kind;destination.mkdir()
         shutil.copyfile(data/'environment.json',destination/'environment.json')
         for name in ('queue-scheduling.json','queue-completion.json',
-                     'queue-backfill-scheduling.json','queue-backfill-completion.json'):
+                     'queue-backfill-scheduling.json','queue-backfill-completion.json','queue-replay-verification.json'):
             if (data/name).exists():shutil.copyfile(data/name,destination/name)
         for summary in sorted(data.glob('*/summary.json')):
             folder=summary.parent;target=destination/folder.name;target.mkdir()
