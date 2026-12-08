@@ -1,0 +1,162 @@
+{
+  "scope": "Documentation categories for the software paper and user navigation",
+  "categories": [
+    {
+      "id": "installation",
+      "title": "Installation and environments",
+      "status": "present",
+      "guides": [
+        "installation.md"
+      ],
+      "coverage": "Core, optional dependencies and offline installation"
+    },
+    {
+      "id": "tutorials",
+      "title": "Tutorials and user workflows",
+      "status": "present",
+      "guides": [
+        "user-guide.md",
+        "first-simulation.md",
+        "run-files.md"
+      ],
+      "coverage": "From an explicit input to a recorded calculation"
+    },
+    {
+      "id": "architecture",
+      "title": "Software architecture",
+      "status": "present",
+      "guides": [
+        "architecture.md"
+      ],
+      "coverage": "State, evaluation, integration, observations and the separate workbench"
+    },
+    {
+      "id": "api",
+      "title": "Public API and conventions",
+      "status": "present",
+      "guides": [
+        "reference.md",
+        "api-parameters.md"
+      ],
+      "coverage": "Constructor parameters, particle identity, units and numerical definitions"
+    },
+    {
+      "id": "models",
+      "title": "Models and backend scope",
+      "status": "present",
+      "guides": [
+        "features.md",
+        "native-coverage.md",
+        "support-matrix.md"
+      ],
+      "coverage": "Interaction families, geometry restrictions and execution limits"
+    },
+    {
+      "id": "files",
+      "title": "Files and interoperability",
+      "status": "present",
+      "guides": [
+        "system-import.md",
+        "general-data.md",
+        "general-dump.md",
+        "coordinate-formats.md"
+      ],
+      "coverage": "Coordinates, topology, parameters and supported conversions"
+    },
+    {
+      "id": "continuation",
+      "title": "Protocols and continuation",
+      "status": "present",
+      "guides": [
+        "run-files.md",
+        "large-systems.md",
+        "system-campaign.md"
+      ],
+      "coverage": "Staged calculations, checkpoint phase and tested restarts"
+    },
+    {
+      "id": "validation",
+      "title": "Numerical validation",
+      "status": "present",
+      "guides": [
+        "validation.md",
+        "engine-validation.md",
+        "lammps-comparison.md",
+        "system-campaign.md"
+      ],
+      "coverage": "Analytic, derivative, external-reference and continuation evidence"
+    },
+    {
+      "id": "physics",
+      "title": "Physics studies and evidence",
+      "status": "present",
+      "guides": [
+        "studied-systems.md",
+        "package-physics.md"
+      ],
+      "coverage": "Measured physical observables, intervals, conditions and retained limitations"
+    },
+    {
+      "id": "performance",
+      "title": "Performance and parallel execution",
+      "status": "present",
+      "guides": [
+        "reference-performance.md",
+        "reference-benchmarks.md",
+        "large-systems.md",
+        "mpi.md"
+      ],
+      "coverage": "Model-specific cost and documented CPU and MPI scope"
+    },
+    {
+      "id": "workbench",
+      "title": "Workbench and analysis",
+      "status": "present",
+      "guides": [
+        "workbench.md"
+      ],
+      "coverage": "Local server, builder, recorded playback, analysis and export"
+    },
+    {
+      "id": "extension",
+      "title": "Extension and development",
+      "status": "present",
+      "guides": [
+        "custom-potential.md",
+        "custom-integrator.md",
+        "development.md",
+        "contributing.md"
+      ],
+      "coverage": "Add models and integration hooks and validate them locally"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "status": "present",
+      "guides": [
+        "troubleshooting.md"
+      ],
+      "coverage": "Dependencies, backend choices, imported files, restart and rendering problems"
+    },
+    {
+      "id": "release",
+      "title": "Release and citation preparation",
+      "status": "owner_metadata_pending",
+      "guides": [
+        "releasing.md"
+      ],
+      "coverage": "Release workflow is documented; license and author metadata remain unconfirmed"
+    }
+  ],
+  "gui_guides": [
+    "docs/workbench.md",
+    "docs/system-builder.md",
+    "docs/builder-examples.md",
+    "docs/analysis.md"
+  ],
+  "audit_limits": [
+    "A guide being present does not establish exhaustive documentation of every parameter combination",
+    "Runnable examples and linked validation records have their own execution scope",
+    "A public license, citation authors, release tag and archival DOI are not supplied by this index"
+  ]
+}

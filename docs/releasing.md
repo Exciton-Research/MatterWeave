@@ -30,8 +30,9 @@ python devtools/release.py --dist dist --out build/release-manifest.json --final
 ```
 
 The inventory compares every runtime module in the wheel and source archive
-with the checkout and records SHA256 digests. It also checks selected docs,
-the paper and fixture files in the archive. The default creates a draft
+with the checkout and records SHA256 digests. It also checks selected docs
+and fixture files in the archive. Manuscripts are maintained separately in
+the workspace papers directory. The default creates a draft
 inventory and lists missing owner metadata. Use `--final` only when those
 fields and files are complete and the working tree is clean. These content
 checks supplement the separately run local tests; they do not establish
