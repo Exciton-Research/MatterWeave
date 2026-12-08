@@ -70,6 +70,7 @@ def secondary(base,results):
 
 
 def documentation(results,paper,media):
+    """Publish study results without rewriting package navigation or user guides."""
     from papers.generate_copper_precision import verified
     main=verified(results/'copper-precision'); native=verified(results/'copper-native-precision')
     if len(main['cases'])!=576 or len(native['cases'])!=32 or not read(media/'verification.json')['passed']:
@@ -84,31 +85,6 @@ def documentation(results,paper,media):
     report+='and [source warm](media/precision/warm-lammps.mp4). Each GIF shows the first 81 primary frames. '
     report+='No interpolation is used; motion illustrates a trajectory, not equilibration.\n'
     (ROOT/'docs/copper-precision-results.md').write_text(report,encoding='ascii')
-    index=ROOT/'docs/README.md'; text=index.read_text(); link='- [Completed copper precision results](copper-precision-results.md)'
-    if link not in text: text+='\n'+link+'\n'; index.write_text(text,encoding='ascii')
-    guide=ROOT/'docs/copper-precision-reporting.md'; text=guide.read_text()
-    text=text.replace('The independent precision campaigns are running.',
-        'The independent precision campaigns have completed their fixed endpoints; '
-        'see the [complete outcomes](copper-precision-results.md).')
-    text=text.replace('The active\npaper PDFs retain the earlier findings until the new cohorts finish and pass\nintegrity checks.',
-        'The active\npaper PDFs now use the complete verified precision outcomes, including every\nfailed and inconclusive comparison.')
-    guide.write_text(text,encoding='ascii')
-    readme=ROOT/'README.md'; text=readme.read_text()
-    start='<!-- copper-precision-results:start -->'; end='<!-- copper-precision-results:end -->'
-    if text.count(start)!=1 or text.count(end)!=1: raise ValueError('Preserve the README precision section markers')
-    replacement=('The [independent precision studies](docs/copper-precision-results.md) have completed '
-        '64 fresh NPT preparations, 576 source four-corner branches and 32 native/source warm branches. '
-        'The complete results retain the original margin and every inconclusive comparison. '
-        'The companion reuses sixteen main warm parents. Full parent analyses and an explicit raw subset '
-        'are published; the remaining full raw arrays are retained locally by hash.\n\n'
-        '![Full microscopic four-corner interactions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-precision-interaction.png)\n\n'
-        '![Recorded 300 K primary crystal motion](docs/media/precision/main-A.gif)\n\n'
-        '![Recorded 600 K primary crystal motion](docs/media/precision/main-C.gif)\n\n'
-        'These GIFs show the first 81 recorded primary frames, without interpolation. '
-        'The [full videos and interpretation](docs/copper-precision-results.md) distinguish recorded motion '
-        'from ensemble uncertainty and sampling convergence.')
-    before,remaining=text.split(start); _,after=remaining.split(end)
-    readme.write_text(before+start+'\n'+replacement+'\n'+end+after,encoding='ascii')
 
 
 def peers(base):
