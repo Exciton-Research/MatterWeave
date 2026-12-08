@@ -6,7 +6,7 @@ salt control trajectories from four separate source seed groups**. A continuatio
 The preceding 92-trajectory campaign and all four original inconclusive
 comparisons remain separate. [Methods](materials-followup.md),
 [selected evidence](../benchmarks/results/materials-followup/README.md),
-[article PDF](../paper/materials-followup.pdf) and
+[article PDF](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-followup.pdf) and
 [four recorded movies](media/materials-followup/README.md) give the full context.
 
 Of the four targeted comparisons, 3 fall wholly within the unchanged practical bounds, 0 lie beyond a bound and 1 remain inconclusive. The refined 512-ion liquid has simulation-minus-reference density differences of -6.19 and -6.84 percent at 1083 and 1300 K. Independent fine-grid source calculations give corresponding differences of -6.53 and -6.5 percent. The native density-window checks are 0 within margin, 0 beyond margin and 4 inconclusive; source-grid checks are 4 within margin, 0 beyond margin and 0 inconclusive. The new endpoint numerical guards pass.

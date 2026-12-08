@@ -75,7 +75,7 @@ def publish(data, analysis, out, kind, gates=None, workers=2):
     out.mkdir(parents=True)
     helpers = ['benchmarks/publish_copper_sampling.py', 'benchmarks/copper_mechanism.py',
         'benchmarks/copper_ensemble_curvature.py', 'benchmarks/copper_ensemble_statistics.py',
-        'benchmarks/copper_confirmation_analysis.py', 'paper/copper-sampling-analysis-protocol.json']
+        'benchmarks/copper_confirmation_analysis.py', 'benchmarks/protocols/copper-sampling-analysis-protocol.json']
     shutil.copy2(analysis/'analysis.json', out/'analysis.json'); shutil.copytree(analysis/'cases', out/'cases')
     if kind == 'sampling':
         if gates is None:
@@ -89,13 +89,13 @@ def publish(data, analysis, out, kind, gates=None, workers=2):
             shutil.copytree(data/engine, out/engine)
         shutil.copytree(gates, out/'implementation-gates')
         helpers.extend(['benchmarks/copper_sampling.py', 'benchmarks/copper_sampling_analysis.py',
-            'benchmarks/copper_stress_conventions.py', 'paper/copper-sampling-protocol.json'])
+            'benchmarks/copper_stress_conventions.py', 'benchmarks/protocols/copper-sampling-protocol.json'])
         if report['configurations_checked'] != 5832:
             raise ValueError('complete configuration checks required')
     elif kind != 'mechanism' or report['primary_configurations'] != 3072:
         raise ValueError('registered analysis kind or configuration count differs')
     for protocol in ('copper-sampling-protocol.json', 'copper-sampling-analysis-protocol.json'):
-        shutil.copy2(ROOT/'paper'/protocol, out/protocol)
+        shutil.copy2((ROOT/'benchmarks/protocols')/protocol, out/protocol)
     (out/'README.md').write_text('# Copper '+kind+' evidence\n\n'+report['scope']+'\n\n'
         'Original histories remain under `../copper-ensemble`. No independent NPT parents are added. '
         'The protocols, per-parent analyses and all failed statistical diagnostics are retained. '

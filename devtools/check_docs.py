@@ -40,7 +40,7 @@ def anchors(text):
 
 
 def check_links():
-    documents = [ROOT/'README.md', *sorted((ROOT/'docs').glob('*.md')), *sorted((ROOT/'paper').glob('*.md'))]
+    documents = [ROOT/'README.md', *sorted((ROOT/'docs').glob('*.md'))]
     errors = []; checked = 0
     for document in documents:
         text = prose(document.read_text(encoding='utf-8'))

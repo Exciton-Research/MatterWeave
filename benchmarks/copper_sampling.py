@@ -25,10 +25,10 @@ from matterweave.array_md import periodic_md
 from matterweave.checkpoint import restart, save_checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT/'paper/copper-sampling-protocol.json'
+PROTOCOL = ROOT/'benchmarks/protocols/copper-sampling-protocol.json'
 FIELDS = ('step', 'elapsed_ps', 'potential', 'kinetic', 'temperature', 'volume',
           'pxx', 'pyy', 'pzz', 'pxy', 'pxz', 'pyz', 'wxy', 'wyy')
-HELPERS = ('benchmarks/copper_sampling.py', 'paper/copper-sampling-protocol.json',
+HELPERS = ('benchmarks/copper_sampling.py', 'benchmarks/protocols/copper-sampling-protocol.json',
     'benchmarks/copper_path.py', 'benchmarks/copper_temperature.py',
     'benchmarks/copper_elasticity.py', 'benchmarks/native_physics.py',
     'benchmarks/research_followup.py')

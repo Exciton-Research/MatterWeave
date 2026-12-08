@@ -111,5 +111,5 @@ prediction, a phase boundary or a prediction for a particular material.
 Published records: `benchmarks/results/fluid-pilot/` and
 `benchmarks/results/fluid-free-energy/`. They include observations, pair
 distributions, replica estimates, overlap matrices, prefix analyses, seeds
-and runtime digests. See [the paper guide](../paper/README.md) for the main
+and runtime digests. See [the paper guide](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/README.md) for the main
 scientific manuscript and its reproduction commands.

@@ -11,7 +11,7 @@ import subprocess
 from benchmarks.reference_throughput import provenance
 from benchmarks.research_followup import ROOT, bridge_job, digest, write_json
 
-PROTOCOL = ROOT/"paper/bridge-refinement-protocol.json"
+PROTOCOL = ROOT/"benchmarks/protocols/bridge-refinement-protocol.json"
 
 
 def verify_replay(source, out, old_grid, new_grid):

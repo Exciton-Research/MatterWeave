@@ -16,7 +16,7 @@ from benchmarks.copper_precision_statistics import interval, uncertainty
 from benchmarks.research_followup import digest, write_json
 
 ROOT=study.ROOT
-PROTOCOL=ROOT/'paper/copper-density-response-protocol.json'
+PROTOCOL=ROOT/'benchmarks/protocols/copper-density-response-protocol.json'
 
 
 def analyze_case(data,analysis,out,case):
@@ -94,7 +94,7 @@ def analyze(data,analysis,out,workers):
         raise ValueError('Registered primary protocols changed')
     if digest(ROOT/'benchmarks/copper_density_symmetry.py')!=p['approximation_helper_sha256']:
         raise ValueError('Registered approximation changed')
-    for name in ('benchmarks/copper_density_response.py','benchmarks/copper_density_symmetry.py','paper/copper-density-response-protocol.json'):
+    for name in ('benchmarks/copper_density_response.py','benchmarks/copper_density_symmetry.py','benchmarks/protocols/copper-density-response-protocol.json'):
         if subprocess.check_output(['git','show','HEAD:'+name],cwd=ROOT)!=(ROOT/name).read_bytes():
             raise ValueError('Commit secondary analysis before inference: '+name)
     report=json.loads((analysis/'analysis.json').read_text())

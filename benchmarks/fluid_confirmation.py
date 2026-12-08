@@ -13,7 +13,7 @@ from benchmarks.fluid_free_energy import analyze,sample
 from benchmarks.reference_throughput import provenance
 
 ROOT=Path(__file__).resolve().parents[1]
-PROTOCOL=ROOT/'paper/confirmation-protocol.json'
+PROTOCOL=ROOT/'benchmarks/protocols/confirmation-protocol.json'
 
 
 def settings_for(particles):
@@ -45,10 +45,10 @@ def verify_replica(folder,expected_identity=None):
 def collect(out,particles,cpu=None,replica=None):
     if cpu is not None:os.sched_setaffinity(0,{cpu})
     settings=settings_for(particles);digest=hashlib.sha256(PROTOCOL.read_bytes()).hexdigest();out.mkdir(parents=True,exist_ok=True)
-    frozen=subprocess.check_output(['git','show','HEAD:paper/confirmation-protocol.json'],cwd=ROOT)
+    frozen=subprocess.check_output(['git','show','HEAD:benchmarks/protocols/confirmation-protocol.json'],cwd=ROOT)
     if frozen!=PROTOCOL.read_bytes():raise ValueError('commit the frozen protocol before collection')
     common=dict(environment=provenance(),settings=settings,protocol_sha256=digest,
-                protocol_commit=subprocess.check_output(['git','log','-1','--format=%H','--','paper/confirmation-protocol.json'],cwd=ROOT,text=True).strip(),
+                protocol_commit=subprocess.check_output(['git','log','-1','--format=%H','--','benchmarks/protocols/confirmation-protocol.json'],cwd=ROOT,text=True).strip(),
                 program_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 collector_sha256=hashlib.sha256((ROOT/'benchmarks/fluid_free_energy.py').read_bytes()).hexdigest())
     indices=range(settings['replicas']) if replica is None else [replica]

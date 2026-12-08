@@ -152,7 +152,7 @@ def publish(data,analysis,verification,gates,out,kind):
         helpers[name]=digest(ROOT/name)
     for name in ('copper-precision-protocol.json','copper-precision-analysis-protocol.json',
             'copper-precision-planning.json')+(() if kind=='main' else ('copper-native-precision-protocol.json',)):
-        shutil.copy2(ROOT/'paper'/name,out/name)
+        shutil.copy2((ROOT/'benchmarks/protocols')/name,out/name)
     raw=[]
     for c in cases:
         ident=case_id(c,kind); source=data/'raw'/ident

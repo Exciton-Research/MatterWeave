@@ -12,11 +12,12 @@ import subprocess
 from benchmarks.reference_throughput import provenance
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT/"paper/followup-protocol.json"
+PROTOCOL = ROOT/"benchmarks/protocols/followup-protocol.json"
 
 
 def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    from benchmarks.research_paths import recorded_path
+    return hashlib.sha256(recorded_path(path).read_bytes()).hexdigest()
 
 
 def write_json(path, value):

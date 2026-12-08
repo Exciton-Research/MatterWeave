@@ -5,8 +5,8 @@ can represent an atom, a coarse-grained bead, a sphere or a rigid body.
 Compose explicit interactions, run simulations, analyze physical observations
 and continue saved array-backed runs.
 
-The [focused molten-NaCl manuscript](paper/submission/manuscript.pdf) and
-[supporting information](paper/submission/supporting-information.pdf) now
+The [focused molten-NaCl manuscript](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/manuscript.pdf) and
+[supporting information](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/supporting-information.pdf) now
 separate the density discrepancy from numerical and window sensitivity.
 The [submission guide](docs/paper-submission.md) gives the author-review
 package and the metadata and confirmations still needed before submission.
@@ -21,7 +21,7 @@ fluid pressure comparison is inconclusive. All four native salt density-window
 checks also remain inconclusive.
 Independent fine-grid source calculations retain about a 6.5%
 density deficit relative to experiment. All original evidence remains
-separate. The [article](paper/materials-followup.pdf),
+separate. The [article](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-followup.pdf),
 [methods](docs/materials-followup.md) and
 [four recorded movies](docs/media/materials-followup/README.md) report measured
 bath variables, salt density/structure and every numerical or practical limit.
@@ -33,7 +33,7 @@ properties with a matched NIST model and silicon/salt predictions with
 experimental references, while retaining every water/polymer sampling check.
 See the [five new simulation movies](docs/media/materials-campaign/README.md),
 [fixed methods](docs/materials-campaign.md) and
-[scientific report](paper/materials-campaign.pdf) for measured results and limits.
+[scientific report](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-campaign.pdf) for measured results and limits.
 
 [![Recorded FCC copper at 600 K: precision-study preview](docs/media/webgl/main-C.gif)](docs/media/webgl/main-C.mp4)
 
@@ -50,7 +50,7 @@ add 48 independent primary trajectories across two sizes and temperatures,
 with matched source calculations, longer chain-relaxation measurements and
 electrostatic precision controls. See the
 [six recorded simulation movies](docs/media/system-expansion/README.md) and
-[scientific study report](paper/system-expansion.pdf) for the observations
+[scientific study report](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/system-expansion.pdf) for the observations
 and their stated sampling limits.
 
 These movies now use the browser workbench's WebGL renderer.
@@ -62,7 +62,7 @@ reference calculations for comparable models. Supported combinations, bounds
 and intentional differences are documented in [native coverage](docs/native-coverage.md).
 
 Start with the [user guide](docs/user-guide.md) or browse the
-[documentation index](docs/README.md). The [scientific working papers](paper/README.md)
+[documentation index](docs/README.md). The [scientific working papers](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/README.md)
 and [studied-system guide](docs/studied-systems.md) identify model choices,
 tested conditions and scientific evidence. The papers
 report interacting-fluid free energies and FCC copper response, with
@@ -104,7 +104,7 @@ the complete microscopic interaction was unresolved in that earlier cohort.
 <!-- copper-precision-results:start -->
 The [independent precision studies](docs/copper-precision-results.md) have completed 64 fresh NPT preparations, 576 source four-corner branches and 32 native/source warm branches. The complete results retain the original margin and every inconclusive comparison. The companion reuses sixteen main warm parents. Full parent analyses and an explicit raw subset are published; the remaining full raw arrays are retained locally by hash.
 
-![Full microscopic four-corner interactions](paper/copper-precision-interaction.png)
+![Full microscopic four-corner interactions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-precision-interaction.png)
 
 ![Recorded 300 K primary crystal motion](docs/media/webgl/main-A.gif)
 
@@ -118,10 +118,10 @@ Full WebGL videos: [300 K](docs/media/webgl/main-A.mp4),
 The [results and interpretation](docs/copper-precision-results.md) distinguish
 recorded motion from ensemble uncertainty and sampling convergence.
 
-![Registered window, size and sampler comparisons](paper/copper-precision-diagnostics.png)
+![Registered window, size and sampler comparisons](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-precision-diagnostics.png)
 <!-- copper-precision-results:end -->
 
-![Copper shear responses and volume assignments under two stress conventions](paper/copper-ensemble-paths.png)
+![Copper shear responses and volume assignments under two stress conventions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-ensemble-paths.png)
 
 The same loaded states give different volume assignments under Cauchy and
 second Piola stress. These are results for two identified copper models;

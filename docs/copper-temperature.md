@@ -207,7 +207,7 @@ be curated and verified as follows:
 ```sh
 python3 -m benchmarks.publish_copper_temperature publish --data build/cu-temperature --drift build/cu-temperature/timestep-controls --timing build/cu-temperature/throughput --out build/cu-temperature-published
 python3 -m benchmarks.publish_copper_temperature verify --out build/cu-temperature-published
-python3 paper/generate_copper_temperature.py --data build/cu-temperature-published
+python3 ../../papers/generate_copper_temperature.py --data build/cu-temperature-published
 ```
 
 Open the dataset's `summary.json` in MatterWeave desktop. Matching NPT

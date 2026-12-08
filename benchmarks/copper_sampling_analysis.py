@@ -21,7 +21,7 @@ from benchmarks.research_followup import digest, write_json
 from matterweave import Cell
 
 ROOT = study.ROOT
-PROTOCOL = ROOT/'paper/copper-sampling-analysis-protocol.json'
+PROTOCOL = ROOT/'benchmarks/protocols/copper-sampling-analysis-protocol.json'
 HELPERS = ('benchmarks/copper_sampling_analysis.py', 'benchmarks/copper_mechanism.py',
     'benchmarks/copper_ensemble_curvature.py', 'benchmarks/copper_confirmation_analysis.py',
     'benchmarks/copper_ensemble_statistics.py', 'benchmarks/copper_stress_conventions.py')

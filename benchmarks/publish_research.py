@@ -112,13 +112,13 @@ def publish(args):
         environment = json.loads((source/"environment.json").read_text())
         if environment["environment"]["module_sha256"] != current["module_sha256"]:
             raise ValueError("runtime differs from the measured collection: "+name)
-        if digest(ROOT/"paper"/protocols[name]) != environment["protocol_sha256"]:
+        if digest((ROOT/'benchmarks/protocols')/protocols[name]) != environment["protocol_sha256"]:
             raise ValueError("committed protocol differs from the collection: "+name)
         for filename in ("environment.json", "protocol.json", "analysis.json", "results.json", "collection.json", "replay.json",
                          "equilibrium-probes.json", "equation-of-state.csv", "summary.json"):
             if (source/filename).exists():
                 shutil.copyfile(source/filename, target/filename)
-        shutil.copyfile(ROOT/"paper"/protocols[name], target/"protocol.json")
+        shutil.copyfile((ROOT/'benchmarks/protocols')/protocols[name], target/"protocol.json")
         if name.startswith("bridge"):
             for filename in ("samples.csv", "structure.csv"):
                 compress(source/filename, target/(filename+".gz"))

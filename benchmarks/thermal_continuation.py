@@ -12,7 +12,7 @@ from benchmarks.followup_analysis import replica_interval
 from benchmarks.reference_throughput import provenance
 from benchmarks.research_followup import ROOT, digest, write_json
 
-PROTOCOL = ROOT/"paper/thermal-continuation-protocol.json"
+PROTOCOL = ROOT/"benchmarks/protocols/thermal-continuation-protocol.json"
 
 
 def collect(source, out):

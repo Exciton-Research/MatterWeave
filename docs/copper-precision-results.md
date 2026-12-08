@@ -20,9 +20,9 @@ All state, route, size, sampler, cadence and half-window contrasts are in `coppe
 
 The complete raw cohort is retained and independently checked locally. Public bundles distribute all parent analyses and an explicit full-raw subset; complete public raw-to-curvature reanalysis requires the remaining retained raw arrays. Individual movies illustrate recorded configurations, not sampling convergence or confidence-interval coverage.
 
-![Complete microscopic interactions](../paper/copper-precision-interaction.png)
+![Complete microscopic interactions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-precision-interaction.png)
 
-![Fixed primary sensitivity comparisons](../paper/copper-precision-diagnostics.png)
+![Fixed primary sensitivity comparisons](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-precision-diagnostics.png)
 
 ![Recorded main A crystal motion](media/webgl/main-A.gif)
 

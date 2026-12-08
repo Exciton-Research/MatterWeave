@@ -207,7 +207,7 @@ and publish the complete new cohort:
 ```bash
 python -m benchmarks.publish_copper_response \
   --source build/copper-response --dest benchmarks/results/copper-response
-python paper/generate_copper_response.py
+python ../../papers/generate_copper_response.py
 python -m unittest tests.test_copper_response -v
 ```
 

@@ -112,10 +112,10 @@ python -m benchmarks.publish_materials_followup \
   --parents build/materials-campaign/production \
   --controls build/materials-followup/controls \
   --out benchmarks/results/materials-followup
-python paper/generate_materials_followup.py
-tectonic --keep-logs paper/materials-followup.tex
+python ../../papers/generate_materials_followup.py
+tectonic --keep-logs ../../papers/materials-followup.tex
 python devtools/materials_followup_media.py --out docs/media/materials-followup
-python paper/verify_materials_followup.py
+python ../../papers/verify_materials_followup.py
 ```
 
 Reanalysis from the published evidence does not need to rerun dynamics:

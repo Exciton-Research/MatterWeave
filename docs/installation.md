@@ -98,10 +98,8 @@ benchmark records and external LAMMPS executables, data and potential files
 remain checkout resources; external comparisons require those separately.
 The runtime wheel contains the engine and command, without development files.
 
-The research manuscript is included with its LaTeX source, bibliography,
-generated tables and plot data, and compiled PDFs. Rebuilding its data from
-the full benchmark records requires the checkout; compiling its included
-LaTeX does not. See the [manuscript instructions](../paper/README.md).
+Manuscripts, LaTeX sources, figures, and submission bundles are maintained in
+the workspace papers directory and are excluded from engine packages. See the [manuscript instructions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/README.md).
 
 The [complete local validation matrices](../benchmarks/results/copper-path-validation/README.md)
 record Python 3.10 and 3.14 with NumPy, an isolated installed Python 3.14

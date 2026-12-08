@@ -25,7 +25,7 @@ from matterweave.trajectory import write_dump_frame
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT / "paper/copper-temperature-protocol.json"
+PROTOCOL = ROOT / "benchmarks/protocols/copper-temperature-protocol.json"
 KB = 8.617343e-5
 FIELDS = ("step", "potential", "kinetic", "total", "temperature", "pressure", "lattice", "volume",
           "pxx", "pyy", "pzz", "pxy", "pxz", "pyz", "com_kinetic_fraction")

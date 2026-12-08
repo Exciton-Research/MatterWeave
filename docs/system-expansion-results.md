@@ -14,7 +14,7 @@ The [methods](system-expansion.md) give parameters and definitions. The
 [water spatial protocol](../benchmarks/water-spatial-protocol.json) retain the
 order of the studies. The two follow-ups were fixed after observing specific
 diagnostics in the first study; they are not independent confirmations of that
-study. The [study report](../paper/system-expansion.pdf) develops the physical
+study. The [study report](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/system-expansion.pdf) develops the physical
 interpretation and its limits.
 
 ## Aluminium: heating raises pressure at fixed volume

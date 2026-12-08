@@ -251,9 +251,9 @@ silicon pressure. These deviations remain part of the sampling limitations.
 
 - [Data selection and units](../benchmarks/results/materials-campaign/README.md).
 - [Recorded WebGL movies and GIFs](media/materials-campaign/README.md).
-- [Scientific report PDF](../paper/materials-campaign.pdf),
-  [source](../paper/materials-campaign.tex), and
-  [PDF verification](../paper/materials-campaign-verification.json).
+- [Scientific report PDF](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-campaign.pdf),
+  [source](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-campaign.tex), and
+  [PDF verification](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-campaign-verification.json).
 
 From a source checkout with NumPy and Matplotlib, regenerate all parent
 statistics and figures using the published scalar and RDF traces:

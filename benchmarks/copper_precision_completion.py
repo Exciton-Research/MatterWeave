@@ -17,6 +17,7 @@ import sys
 import time
 import traceback
 
+from benchmarks.research_paths import research_papers
 from benchmarks import copper_precision as study
 from benchmarks.publish_copper_precision import artifacts,read
 from benchmarks.research_followup import digest,write_json
@@ -25,7 +26,7 @@ ROOT=study.ROOT
 PROGRAMS=('benchmarks/copper_precision_completion.py','benchmarks/verify_copper_precision.py',
     'benchmarks/publish_copper_precision.py','benchmarks/copper_precision_stress.py',
     'benchmarks/copper_density_response.py','benchmarks/copper_density_symmetry.py',
-    'paper/copper-density-response-protocol.json','paper/generate_copper_precision.py',
+    'benchmarks/protocols/copper-density-response-protocol.json','paper/generate_copper_precision.py',
     'paper/verify_copper_precision_documents.py','paper/templates/copper-precision-article.tex',
     'paper/templates/copper-precision-si.tex','paper/references.bib','devtools/build_precision_media.py',
     'devtools/check_docs.py','paper/verify_documents.py',
@@ -57,7 +58,7 @@ def secondary(base,results):
     out.mkdir(parents=True); shutil.copytree(density,out/'density')
     (out/'stress-conventions.json.gz').write_bytes(gzip.compress(stress.read_bytes(),mtime=0))
     shutil.copy2(control,out/'density-static-controls.json')
-    shutil.copy2(ROOT/'paper/copper-density-response-protocol.json',out/'copper-density-response-protocol.json')
+    shutil.copy2(ROOT/'benchmarks/protocols/copper-density-response-protocol.json',out/'copper-density-response-protocol.json')
     (out/'README.md').write_text('# Secondary copper precision interpretations\n\n'
         'Complete pressure-corrected paths and guarded fractions, plus the registered secondary '
         'density-displacement interpretation. The primary source analysis is identified by hash. '
@@ -69,13 +70,13 @@ def secondary(base,results):
 
 
 def documentation(results,paper,media):
-    from paper.generate_copper_precision import verified
+    from papers.generate_copper_precision import verified
     main=verified(results/'copper-precision'); native=verified(results/'copper-native-precision')
     if len(main['cases'])!=576 or len(native['cases'])!=32 or not read(media/'verification.json')['passed']:
         raise ValueError('Complete verified results and media required for documentation')
     report=(paper/'copper-precision-results.md').read_text()
-    report+='\n![Complete microscopic interactions](../paper/copper-precision-interaction.png)\n\n'
-    report+='![Fixed primary sensitivity comparisons](../paper/copper-precision-diagnostics.png)\n\n'
+    report+='\n![Complete microscopic interactions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-precision-interaction.png)\n\n'
+    report+='![Fixed primary sensitivity comparisons](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-precision-diagnostics.png)\n\n'
     report+='![Recorded main A crystal motion](media/precision/main-A.gif)\n\n'
     report+='![Recorded main C crystal motion](media/precision/main-C.gif)\n\n'
     report+='The full videos retain all primary frames: [main A](media/precision/main-A.mp4), '
@@ -100,7 +101,7 @@ def documentation(results,paper,media):
         'The complete results retain the original margin and every inconclusive comparison. '
         'The companion reuses sixteen main warm parents. Full parent analyses and an explicit raw subset '
         'are published; the remaining full raw arrays are retained locally by hash.\n\n'
-        '![Full microscopic four-corner interactions](paper/copper-precision-interaction.png)\n\n'
+        '![Full microscopic four-corner interactions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-precision-interaction.png)\n\n'
         '![Recorded 300 K primary crystal motion](docs/media/precision/main-A.gif)\n\n'
         '![Recorded 600 K primary crystal motion](docs/media/precision/main-C.gif)\n\n'
         'These GIFs show the first 81 recorded primary frames, without interpolation. '
@@ -158,7 +159,7 @@ def complete(base,results,paper,media,out,tex_engine,workers,watch,resume):
     add('density-static',['main-raw'],[py,'-m','benchmarks.copper_density_symmetry','--out',base/'copper-density-symmetry-final.json'],[base/'copper-density-symmetry-final.json'])
     add('density',['main-raw'],[py,'-m','benchmarks.copper_density_response','--data',main,'--analysis',ma,'--out',base/'copper-density-response','--workers',workers],[base/'copper-density-response/analysis.json'])
     add('secondary',['stress','density-static','density'],[py,'-m','benchmarks.copper_precision_completion','secondary','--base',base,'--results',results],[sec/'evidence.json'])
-    add('figures',['main-public','native-public','secondary'],[py,'-m','paper.generate_copper_precision','--main',mp,'--native',npub,'--stress',sec/'stress-conventions.json.gz','--density',sec/'density','--out',paper,'--render-manuscripts'],[paper/'copper-precision-evidence.json',paper/'copper-elasticity.tex',paper/'copper-confirmation-si.tex'])
+    add('figures',['main-public','native-public','secondary'],[py,'-m','papers.generate_copper_precision','--main',mp,'--native',npub,'--stress',sec/'stress-conventions.json.gz','--density',sec/'density','--out',paper,'--render-manuscripts'],[paper/'copper-precision-evidence.json',paper/'copper-elasticity.tex',paper/'copper-confirmation-si.tex'])
     add('media',['main-public','native-public'],[py,'-m','devtools.build_precision_media','--main',mp,'--native',npub,'--out',media],[media/'verification.json',media/'manifest.json'])
     add('documentation',['figures','media'],[py,'-m','benchmarks.copper_precision_completion','documentation','--results',results,'--paper',paper,'--media',media],[ROOT/'docs/copper-precision-results.md'])
     for stem in ('copper-elasticity','copper-confirmation-si'):
@@ -225,7 +226,7 @@ def complete(base,results,paper,media,out,tex_engine,workers,watch,resume):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('action',choices=('run','secondary','documentation'))
     parser.add_argument('--base',type=Path,default=ROOT/'build'); parser.add_argument('--results',type=Path,default=ROOT/'benchmarks/results')
-    parser.add_argument('--paper',type=Path,default=ROOT/'paper'); parser.add_argument('--media',type=Path,default=ROOT/'docs/media/precision')
+    parser.add_argument('--paper',type=Path,default=research_papers()); parser.add_argument('--media',type=Path,default=ROOT/'docs/media/precision')
     parser.add_argument('--out',type=Path,default=ROOT/'build/copper-precision-completion'); parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--tex-engine',type=Path); parser.add_argument('--watch',action='store_true'); parser.add_argument('--resume',action='store_true')
     args=parser.parse_args()

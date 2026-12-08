@@ -60,7 +60,7 @@ This resolves a regular contribution, not the complete microscopic origin
 of the independently measured finite-strain interaction. The two groups do
 not identify unique electronic or phonon mechanisms.
 
-![Gauge-invariant thermal changes and mixed curvature contrasts for both copper models](../paper/copper-mechanism-components.png)
+![Gauge-invariant thermal changes and mixed curvature contrasts for both copper models](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-mechanism-components.png)
 
 The figure uses the original four-corner configurations. It is separate
 from the conditional longer-trajectory experiment described above.
@@ -95,7 +95,7 @@ fields. Configuration energy, virial, regular closure and gauge checks pass
 at every saved unstrained frame. These recording and derivative checks
 remain separate from statistical and physical conclusions.
 
-![Primary Mishin curvature and finite-strain responses, with registered half-window contrasts](../paper/copper-sampling-controls.png)
+![Primary Mishin curvature and finite-strain responses, with registered half-window contrasts](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-sampling-controls.png)
 
 The source A Langevin curvature-minus-strain intervals include zero and lie
 inside the declared margin at both amplitudes. Halving the strain changes
@@ -142,7 +142,7 @@ both group variances enter each thermal interval. These are conditional
 unstrained curvature measurements and do not supply the missing B/D
 continuations or new four-corner volume fractions. All 222 registered
 pointwise contrasts, including failed margins, remain in the
-[full-precision diagnostic CSV](../paper/copper-sampling-diagnostics.csv)
+[full-precision diagnostic CSV](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-sampling-diagnostics.csv)
 and supporting information. Repeated branches are eight reused parent
 clusters per state, with uncalibrated coverage and no simultaneous guarantee.
 The 2048-atom result changes size and fresh preparation together at C.

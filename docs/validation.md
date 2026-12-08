@@ -208,6 +208,6 @@ output and neighbor rebuilding were included.
 Before interpreting a thermodynamic estimate, assess equilibration, time
 correlation and uncertainty independently of solver residuals. Before
 interpreting a material prediction, justify the physical model independently
-of software agreement. The [paper draft](../paper/README.md) maps each of its
+of software agreement. The [paper draft](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/README.md) maps each of its
 reported numerical claims to the saved evidence and states the remaining
 limits.

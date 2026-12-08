@@ -25,7 +25,7 @@ from matterweave.array_md import periodic_md
 from matterweave.checkpoint import save_checkpoint
 
 ROOT = prior.ROOT
-PROTOCOL = ROOT/'paper/copper-response-protocol.json'
+PROTOCOL = ROOT/'benchmarks/protocols/copper-response-protocol.json'
 
 
 def cases(p):

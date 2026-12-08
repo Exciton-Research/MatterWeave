@@ -26,8 +26,8 @@ from matterweave.checkpoint import save_checkpoint
 from matterweave.trajectory import write_dump_frame
 
 ROOT=prior.ROOT
-PROTOCOL=ROOT/'paper/copper-ensemble-protocol.json'
-HELPERS=('benchmarks/copper_ensemble.py','benchmarks/copper_ensemble_gates.py','paper/copper-ensemble-protocol.json',
+PROTOCOL=ROOT/'benchmarks/protocols/copper-ensemble-protocol.json'
+HELPERS=('benchmarks/copper_ensemble.py','benchmarks/copper_ensemble_gates.py','benchmarks/protocols/copper-ensemble-protocol.json',
     'benchmarks/copper_path.py','benchmarks/copper_confirmation.py',*prior.HELPERS)
 
 

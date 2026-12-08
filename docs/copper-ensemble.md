@@ -194,7 +194,7 @@ potential files and derivative definitions remain the scientific inputs.
 
 ## Verified fresh-cohort results
 
-![Shear response and dilation fractions along both paths and stress conventions](../paper/copper-ensemble-paths.png)
+![Shear response and dilation fractions along both paths and stress conventions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-ensemble-paths.png)
 
 The upper panels show all four states; the lower panels show the two
 orders of heating and dilation. Bars retain parent-level uncertainty.

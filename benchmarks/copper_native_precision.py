@@ -19,9 +19,9 @@ from benchmarks.research_followup import digest, write_json
 from matterweave.checkpoint import restart, save_checkpoint
 
 ROOT=main.ROOT
-PROTOCOL=ROOT/'paper/copper-native-precision-protocol.json'
+PROTOCOL=ROOT/'benchmarks/protocols/copper-native-precision-protocol.json'
 HELPERS=('benchmarks/copper_native_precision.py','benchmarks/copper_native_precision_analysis.py',
-    'paper/copper-native-precision-protocol.json',*main.HELPERS,
+    'benchmarks/protocols/copper-native-precision-protocol.json',*main.HELPERS,
     'benchmarks/copper_ensemble_curvature.py','benchmarks/copper_mechanism.py',
     'benchmarks/copper_sampling_analysis.py','benchmarks/copper_precision_analysis.py')
 

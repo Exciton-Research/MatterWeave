@@ -18,7 +18,7 @@ from matterweave import Cell, EAM, State, evaluate
 from matterweave.pressure import pressure_tensor
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT/"paper/copper-protocol.json"
+PROTOCOL = ROOT/"benchmarks/protocols/copper-protocol.json"
 GPA = 160.2176634
 LAMMPS_PRESSURE = 1.6021765e6
 

@@ -16,9 +16,9 @@ from benchmarks.copper_temperature_analysis import measurements,interval_rows
 from benchmarks.research_followup import digest
 from matterweave import Cell
 
-ANALYSIS_PROTOCOL=cohort.ROOT/'paper/copper-ensemble-analysis-protocol.json'
+ANALYSIS_PROTOCOL=cohort.ROOT/'benchmarks/protocols/copper-ensemble-analysis-protocol.json'
 HELPERS=('benchmarks/copper_ensemble_case.py','benchmarks/copper_ensemble_curvature.py',
-    'paper/copper-ensemble-analysis-protocol.json')
+    'benchmarks/protocols/copper-ensemble-analysis-protocol.json')
 
 
 def analyze_case(data,case,write=True):

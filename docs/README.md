@@ -16,7 +16,7 @@ polymer sampling, external references and five new recorded movies.
 The [fixed precision and refined-salt follow-up](materials-followup-results.md)
 adds 80 fresh native trajectories, sixteen salt thermal continuations and
 32 long source controls with four seed groups per state. Its [methods](materials-followup.md),
-[article](../paper/materials-followup.pdf) and
+[article](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-followup.pdf) and
 [four recorded movies](media/materials-followup/README.md) retain all outcomes.
 
 The [focused molten-NaCl author-review package](paper-submission.md) adds
@@ -95,7 +95,7 @@ remain separate from its technical checks.
 - [Interleaved NumPy soft-core timings and larger-system controls](softcore-benchmarks.md)
 - [Conservative dynamics and engine checks](engine-validation.md)
 - [Custom potentials](custom-potential.md) and [custom integration](custom-integrator.md)
-- [Research manuscript and evidence map](../paper/README.md)
+- [Research manuscript and evidence map](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/README.md)
 
 ## Working with MatterWeave in Python
 

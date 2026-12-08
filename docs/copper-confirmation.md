@@ -75,8 +75,8 @@ compared with about 0.707 for C11 and 0.866 for B. The C12 fixed-volume
 interval spans zero; it does not prove an exactly zero temperature effect.
 The warm-at-cold-volume state can carry prestress, so these are Cauchy-stress
 tangents at the specified states rather than unstressed energy Hessians.
-The [article](../paper/copper-elasticity.pdf) and
-[Supporting Information](../paper/copper-confirmation-si.pdf) retain both
+The [article](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-elasticity.pdf) and
+[Supporting Information](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-confirmation-si.pdf) retain both
 implementations, every component, size/window/strain sensitivity and all controls.
 
 The smallest cell retains window sensitivity: its late-minus-early C44
@@ -175,7 +175,7 @@ python -m benchmarks.publish_copper_confirmation publish \
   --legacy build/copper-default-regression/comparison.json
 python -m benchmarks.publish_copper_confirmation verify \
   --out build/copper-confirmation-curated
-python paper/generate_copper_confirmation.py --data build/copper-confirmation-curated
+python ../../papers/generate_copper_confirmation.py --data build/copper-confirmation-curated
 ```
 
 Initial JSON, source data files and console screens are losslessly compressed;

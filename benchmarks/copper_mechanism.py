@@ -22,7 +22,7 @@ from benchmarks.research_followup import digest, write_json
 from matterweave import Cell
 
 ROOT = cohort.ROOT
-PROTOCOL = ROOT/'paper/copper-sampling-analysis-protocol.json'
+PROTOCOL = ROOT/'benchmarks/protocols/copper-sampling-analysis-protocol.json'
 LABELS = ('nonlinear_density', 'remaining_regular', 'cutoff_boundary', 'fluctuation')
 
 

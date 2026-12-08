@@ -110,7 +110,7 @@ all source frames and checks video decoding against actual browser renders.
 
 ## Heating, dilation and the stress observable
 
-![Measured shear responses and path-dependent volume assignments for two copper potentials](../paper/copper-ensemble-paths.png)
+![Measured shear responses and path-dependent volume assignments for two copper potentials](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-ensemble-paths.png)
 
 The four states separate temperature and volume interventions. Transforming
 the same loaded tensors changes the response and its volume assignment;
@@ -120,23 +120,23 @@ every parent interval.
 
 ## Curvature components and experimental context
 
-![Thermal and mixed contrasts of gauge-invariant copper curvature components](../paper/copper-mechanism-components.png)
+![Thermal and mixed contrasts of gauge-invariant copper curvature components](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-mechanism-components.png)
 
 The explicit nonlinear-density term opposes softening between the own-volume
 endpoints. The remaining regular term still contains embedding and pair
 contributions. The [mechanism and sampling guide](copper-sampling.md)
 explains why the complete microscopic interaction remains unresolved.
 
-![Own-volume model shear responses compared with temperature-matched ultrasonic reference values](../paper/copper-ensemble-experiment.png)
+![Own-volume model shear responses compared with temperature-matched ultrasonic reference values](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-ensemble-experiment.png)
 
 The experimental symbols use the smoothed primary-report values at 300 and
 600 K. The model intervals represent parent sampling; they are not combined
 experimental-model confidence intervals. See the
-[materials paper and supporting information](../paper/README.md).
+[materials paper and supporting information](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/README.md).
 
 ## Longer Mishin sampling diagnostics
 
-![Conditional 800-ps Mishin responses and half-window contrasts](../paper/copper-sampling-controls.png)
+![Conditional 800-ps Mishin responses and half-window contrasts](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-sampling-controls.png)
 
 The upper panels compare curvature and source finite-strain responses; the
 lower panels retain the registered late-minus-early intervals and the
@@ -148,7 +148,7 @@ These measurements are separate from the 160-ps NPT videos above.
 
 ## Fluid free-energy sampling
 
-![Paired alchemical schedules, adjacent overlap, free-energy endpoints and independent solver comparisons](../paper/followup-bridge-figure.png)
+![Paired alchemical schedules, adjacent overlap, free-energy endpoints and independent solver comparisons](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/followup-bridge-figure.png)
 
 Four paired replicas compare nested state schedules and an adaptive
 fifteen-state refinement. The [fluid study guide](bridge-refinement.md)

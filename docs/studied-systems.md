@@ -9,7 +9,7 @@ interactions; this table describes the material studies themselves.
 
 | System and model | Studied conditions | Observations and evidence |
 | --- | --- | --- |
-| FCC copper, two identified EAM parameterizations | 300/600 K, multiple cells and registered sampling windows | Expansion, shear response, stress conventions and microscopic temperature/volume interactions; [precision results](copper-precision-results.md) and [material article](../paper/copper-elasticity.pdf) |
+| FCC copper, two identified EAM parameterizations | 300/600 K, multiple cells and registered sampling windows | Expansion, shear response, stress conventions and microscopic temperature/volume interactions; [precision results](copper-precision-results.md) and [material article](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-elasticity.pdf) |
 | FCC aluminium, Mendelev 2008 EAM | 256/500 atoms, 300/600 K at fixed volume | Thermal pressure and radial structure, source controls and static energy-volume fit; [additional-system results](system-expansion-results.md) |
 | Argon-scaled, linearly force-shifted LJ fluid | 108/256 atoms, reduced density 0.8, targets 89.85/119.8 K | Pressure and energy versus the same-Hamiltonian NIST equation of state, radial structure and displacement; [original campaign](materials-campaign-results.md) and [fixed follow-up](materials-followup-results.md) |
 | Diamond silicon, original Stillinger-Weber parameters | 64/216 atoms, zero pressure, targets 295.65/900 K | Lattice response, tetrahedral order, static energy-volume scan and room-temperature CODATA comparison; [original campaign](materials-campaign-results.md) and [fixed follow-up](materials-followup-results.md) |
@@ -25,7 +25,7 @@ restart. Four different source seed groups support 32 long salt controls
 with both meshes and [10,40) ps primary windows. Fresh fluid/polymer states
 have sixteen seed groups; silicon and salt have four. Continuations add
 zero new independent native salt parents. The four targeted comparisons are
-3 within the unchanged practical margins, 0 beyond and 1 inconclusive. The [article](../paper/materials-followup.pdf)
+3 within the unchanged practical margins, 0 beyond and 1 inconclusive. The [article](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-followup.pdf)
 and [four current movies](media/materials-followup/README.md) retain the
 experimental density/lattice comparisons and every declared diagnostic.
 

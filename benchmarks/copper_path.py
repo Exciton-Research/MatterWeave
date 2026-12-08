@@ -28,7 +28,7 @@ from matterweave.checkpoint import save_checkpoint, restart
 from matterweave.trajectory import write_dump_frame
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT/'paper/copper-path-protocol.json'
+PROTOCOL = ROOT/'benchmarks/protocols/copper-path-protocol.json'
 BASELINE = ROOT/'benchmarks/results/copper-confirmation'
 HELPERS = ('benchmarks/copper_confirmation.py', 'benchmarks/copper_confirmation_analysis.py',
            'benchmarks/copper_momentum.py',

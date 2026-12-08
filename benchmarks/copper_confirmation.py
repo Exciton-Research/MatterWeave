@@ -24,7 +24,7 @@ from matterweave.checkpoint import save_checkpoint
 from matterweave.trajectory import write_dump_frame
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT/'paper/copper-confirmation-protocol.json'
+PROTOCOL = ROOT/'benchmarks/protocols/copper-confirmation-protocol.json'
 FIELDS = ('step', 'potential', 'kinetic', 'total', 'temperature', 'internal_temperature', 'full_temperature',
           'pressure', 'lattice', 'volume', 'pxx', 'pyy', 'pzz', 'pxy', 'pxz', 'pyz',
           'com_kinetic_fraction', 'com_px', 'com_py', 'com_pz')

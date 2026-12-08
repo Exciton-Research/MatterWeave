@@ -158,8 +158,8 @@ Nominal zero-pressure preparation does not force every NVT endpoint to zero. Res
 
 These are approximate pointwise intervals across correlated comparisons,
 without simultaneous coverage or combined model/experimental uncertainty.
-The [material article](../paper/copper-elasticity.pdf),
-[supporting information](../paper/copper-confirmation-si.pdf) and
+The [material article](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-elasticity.pdf),
+[supporting information](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/copper-confirmation-si.pdf) and
 [complete archive guide](../benchmarks/results/copper-path/README.md)
 retain the state values, both implementations and every registered case.
 
@@ -224,7 +224,7 @@ python3 -m benchmarks.copper_path robust_branches --out build/path-study --lmp b
 python3 -m benchmarks.copper_path_analysis --data build/path-study
 python3 -m benchmarks.publish_copper_path publish --data build/path-study --gates build/path-gates --out build/path-published
 python3 -m benchmarks.publish_copper_path verify --out build/path-published
-python3 paper/generate_copper_path.py --data build/path-published
+python3 ../../papers/generate_copper_path.py --data build/path-published
 ```
 
 Inspect the eight deterministic source gates before production. They cover

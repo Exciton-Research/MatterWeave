@@ -1,13 +1,13 @@
 # Focused molten-NaCl submission preparation
 
-The [main manuscript](../paper/submission/manuscript.pdf) asks whether the
+The [main manuscript](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/manuscript.pdf) asks whether the
 finite-window density discrepancy of a recorded rigid-ion model persists
 after electrostatic refinement. The
-[supporting information](../paper/submission/supporting-information.pdf)
+[supporting information](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/supporting-information.pdf)
 retains every original comparison, every new window, model parameters,
 measured bath variables and numerical-control context. The
-[cover letter](../paper/submission/cover-letter.md) and
-[portable source bundle](../paper/submission/submission-source.zip) are
+[cover letter](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/cover-letter.md) and
+[portable source bundle](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/submission-source.zip) are
 prepared for author review. Nothing has been submitted.
 
 The focused paper is a retrospective replication and numerical-resolution
@@ -47,7 +47,7 @@ journal-specific instructions endpoint was inaccessible during automated
 review; the submitting author must confirm the target and current format
 requirements before upload.
 
-Complete [author metadata](../paper/submission/authors.json) with names in
+Complete [author metadata](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/authors.json) with names in
 order, affiliations, corresponding-author email, contributions, funding,
 conflicts and confirmed software/data reuse licenses. No identity, funding
 absence, conflict absence, copyright permission, DOI or coauthor consent is
@@ -71,7 +71,7 @@ With Python 3.10+, Tectonic on PATH, the engine arrays extra, NumPy, SciPy,
 Matplotlib and PyMuPDF installed, run from the engine checkout:
 
 ```bash
-python paper/build_salt_submission.py
+python ../../papers/build_salt_submission.py
 ```
 
 Use `--tectonic /path/to/tectonic` if needed. The command reanalyzes the
@@ -79,16 +79,16 @@ published observations, generates the article and SI, compiles both PDFs,
 checks signed numerical values and claim limits, and creates a portable
 ZIP with local figure paths. It never sends files to a journal.
 
-The [readiness receipt](../paper/submission/readiness.json) separates
+The [readiness receipt](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/readiness.json) separates
 `technical_integrity_passed` from `ready_for_submission`. After genuine
 author review and metadata completion, require the latter explicitly:
 
 ```bash
-python paper/build_salt_submission.py --require-ready
+python ../../papers/build_salt_submission.py --require-ready
 ```
 
 That command must fail while required author items are missing. The
-[claim map](../paper/submission/claims.json) records the limited conclusions
+[claim map](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/submission/claims.json) records the limited conclusions
 and every outstanding author item. The
 [derived data](../benchmarks/results/salt-submission/README.md) include all
 160 seed-window means and three vector/raster figures. The ZIP contains

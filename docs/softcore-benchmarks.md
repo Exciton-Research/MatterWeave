@@ -72,5 +72,5 @@ sample above 10% background use. Other hosts require an explicit
 recorded idle measurement. `--smoke` is only an execution check.
 
 Raw measurements: [results.json](../benchmarks/results/softcore-numpy-throughput/results.json).
-Regenerate with `python3 paper/generate_numpy_throughput.py`.
+Regenerate with `python3 ../../papers/generate_numpy_throughput.py`.
 Use `--historical-snapshot` in a Git checkout after runtime changes.

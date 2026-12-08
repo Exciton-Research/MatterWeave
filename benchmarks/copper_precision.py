@@ -30,11 +30,11 @@ from matterweave.array_md import periodic_md
 from matterweave.checkpoint import restart, save_checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL = ROOT/'paper/copper-precision-protocol.json'
-ANALYSIS = ROOT/'paper/copper-precision-analysis-protocol.json'
-HELPERS = ('benchmarks/copper_precision.py', 'paper/copper-precision-protocol.json',
+PROTOCOL = ROOT/'benchmarks/protocols/copper-precision-protocol.json'
+ANALYSIS = ROOT/'benchmarks/protocols/copper-precision-analysis-protocol.json'
+HELPERS = ('benchmarks/copper_precision.py', 'benchmarks/protocols/copper-precision-protocol.json',
     'benchmarks/copper_precision_statistics.py',
-    'paper/copper-precision-analysis-protocol.json', 'paper/copper-precision-planning.json',
+    'benchmarks/protocols/copper-precision-analysis-protocol.json', 'benchmarks/protocols/copper-precision-planning.json',
     'benchmarks/copper_sampling.py', 'benchmarks/copper_elasticity.py',
     'benchmarks/copper_path.py', 'benchmarks/native_physics.py',
     'benchmarks/reference_throughput.py', 'benchmarks/research_followup.py')

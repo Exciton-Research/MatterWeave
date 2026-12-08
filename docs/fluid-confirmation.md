@@ -193,7 +193,7 @@ The changing refined means across particle counts cannot be assigned solely
 to finite-system thermodynamics while sampling and protocol sensitivity
 remain unresolved. No bulk extrapolation or material-specific prediction
 is made. Rebuild the scientific tables and figures with
-`python3 paper/generate_confirmation.py`; `paper/confirmation-evidence.json`
+`python3 ../../papers/generate_confirmation.py`; `paper/confirmation-evidence.json`
 records every input digest and the resulting summaries.
 
 All three follow-up ideal-pressure intervals contain the analytic value
