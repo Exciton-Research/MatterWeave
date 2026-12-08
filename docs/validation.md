@@ -1,5 +1,9 @@
 # Validation and reproducible results
 
+The [four-family physics campaign](package-physics.md) studies physical
+observables with independent seeded runs, deterministic controls, and explicit
+sampling limits. It complements the short bundled-configuration sweep below.
+
 The [broad bundled-system campaign](system-campaign.md) exercises 277 example
 configurations through short CLI runs and checkpoint continuations. All pass
 after seven external parameter paths are repaired; the initial failures are

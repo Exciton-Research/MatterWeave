@@ -5,6 +5,10 @@ or the [stretched-bond tutorial](first-simulation.md) for a minimal example
 with an analytic solution. The guides below organize the existing detailed
 documentation by task.
 
+The [four-family physics demonstrations](package-physics.md) add 68 fresh
+cases of interacting-fluid structure, polymer memory, granular restitution
+and nonlinear field alignment, with measured-data figures and complete traces.
+
 The [277-configuration system campaign](system-campaign.md) records broad
 short-run execution, Python/NumPy observations and checkpoint continuation,
 including the original failures and their repairs.
