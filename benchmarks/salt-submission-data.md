@@ -1,4 +1,4 @@
-# Retrospective analysis for the focused molten-NaCl manuscript
+# Retrospective molten-NaCl density analysis
 
 This is a derived analysis of the complete, unchanged
 [material follow-up](../materials-followup/README.md). It adds no trajectories,
@@ -22,10 +22,8 @@ Reproduce from the engine checkout with the scientific dependencies installed:
 
 ```bash
 python -m benchmarks.analyze_salt_submission --out build/salt-reanalysis
-python paper/generate_salt_submission.py
 ```
 
-See the [submission preparation guide](../../../docs/paper-submission.md)
-for the manuscript, supporting information, citations and outstanding
-author-supplied metadata. The verification receipt checks evidence identity;
-it does not establish publication novelty, editorial acceptance or author approval.
+The verification receipt records input and derived-artifact hashes. This
+retrospective analysis uses the existing trajectories and does not add
+independent samples.

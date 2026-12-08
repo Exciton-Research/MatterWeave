@@ -31,7 +31,6 @@ centers on heating, dilation, stress convention and the complete microscopic
 interaction. Software controls and the full diagnostic record belong in the
 supplement. Generated decisions can remain inconclusive: rendering never
 changes a margin, sampling window, model or outcome to make the paper pass.
-Author metadata remains pending before external submission.
 
 The current README and gallery show WebGL renderings of the same retained
 coordinates. Build and verify fresh copies with the sibling GUI and its

@@ -98,7 +98,7 @@ benchmark records and external LAMMPS executables, data and potential files
 remain checkout resources; external comparisons require those separately.
 The runtime wheel contains the engine and command, without development files.
 
-Manuscripts, LaTeX sources, figures, and submission bundles are maintained in
+Manuscripts, LaTeX sources and figures are maintained in
 the workspace papers directory and are excluded from engine packages. See the [manuscript instructions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/README.md).
 
 The [complete local validation matrices](../benchmarks/results/copper-path-validation/README.md)

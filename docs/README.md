@@ -31,11 +31,6 @@ adds 80 fresh native trajectories, sixteen salt thermal continuations and
 [article](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-followup.pdf) and
 [four recorded movies](media/materials-followup/README.md) retain all outcomes.
 
-The [focused molten-NaCl author-review package](paper-submission.md) adds
-a physical manuscript, supporting information, all retrospective windows,
-a cover letter and portable sources. Required author metadata and approvals
-remain separate from its technical checks.
-
 ## Start and run
 
 - [Installation and optional dependencies](installation.md)
