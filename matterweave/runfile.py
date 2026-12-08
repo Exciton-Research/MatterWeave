@@ -640,7 +640,15 @@ def read_run(path):
                         if isinstance(entry.get(name),dict))
                     for name in ('file','template_file','parameter_file','control_file','gaussian_file','library_file'):
                         if isinstance(entry.get(name),str):
-                            sources.append((directory/entry[name]).resolve())
+                            path = (directory/entry[name]).resolve()
+                            if name=='file' and entry.get('style')=='neural_network' and entry.get('format')=='n2p2':
+                                settings = path/'input.nn' if path.is_dir() else path
+                                sources.append(settings.resolve())
+                                scaling = settings.parent/'scaling.data'
+                                if scaling.is_file():sources.append(scaling.resolve())
+                                sources.extend(p.resolve() for p in sorted(settings.parent.glob('weights.*.data')) if p.is_file())
+                            else:
+                                sources.append(path)
                     if entry.get('style')=='comb3' and isinstance(entry.get('file'),str) and 'library_file' not in entry:
                         library=(directory/entry['file']).parent/'lib.comb3'
                         if library.is_file():sources.append(library.resolve())

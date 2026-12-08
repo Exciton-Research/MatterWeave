@@ -123,6 +123,24 @@ def expected_energies(s,scaling,normalize_nodes,length=.8,energy=1.6):
 
 
 class TrainedFiles(TestCase):
+    def test_runfile_tracks_model_files_instead_of_the_directory(self):
+        from matterweave.runfile import read_run
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            directory = root/'model'
+            fixture(directory)
+            source = root/'run.json'
+            for filename in ('model', 'model/input.nn'):
+                source.write_text(json.dumps(dict(version=1, positions=[[0,0,0]],
+                    masses=[1], types=[1], potentials=dict(neural_network=dict(
+                        file=filename, format='n2p2', type_elements=MAPPING)), steps=0)))
+                with self.subTest(filename=filename):
+                    run = read_run(source)
+                    expected = {source, *(directory/name for name in
+                        ('input.nn','scaling.data','weights.001.data','weights.008.data'))}
+                    self.assertEqual(set(run.source_paths), expected)
+                    self.assertTrue(all(path.is_file() for path in run.source_paths))
+
     def test_aliases_sorted_functions_scaling_normalization_and_units(self):
         s = state()
         for scaling in ('none','center','range','range_center','sigma'):

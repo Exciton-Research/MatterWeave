@@ -93,10 +93,11 @@ a replacement for testing an installed package.
 ## Source archives and package validation
 
 The source distribution includes runtime modules, tests and their internal
-fixtures, bundled examples, guides and benchmark programs. Large generated
-benchmark records and external LAMMPS executables, data and potential files
+fixtures, bundled examples, guides, benchmark programs, selected research
+records and media. These records make the source archive substantially larger
+than the runtime wheel, which contains the engine and command. Additional
+research records and external LAMMPS executables, data and potential files
 remain checkout resources; external comparisons require those separately.
-The runtime wheel contains the engine and command, without development files.
 
 Manuscripts, LaTeX sources and figures are maintained in
 the workspace papers directory and are excluded from engine packages. See the [manuscript instructions](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/README.md).
