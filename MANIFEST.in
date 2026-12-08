@@ -1,11 +1,13 @@
 include README.md AGENTS.md CHANGELOG.md pyproject.toml
 recursive-include release *.json
 recursive-include docs *.md *.json *.png *.gif *.mp4
+recursive-include docs/media/package-physics *.pdf
 recursive-include devtools *.py
 recursive-include examples *
 recursive-include tests *.py
 recursive-include tests/fixtures *
 include benchmarks/*.py
+include benchmarks/package-physics-protocol.json
 recursive-include benchmarks/protocols *.json
 include benchmarks/system-expansion-protocol.json
 include benchmarks/polymer-relaxation-protocol.json
