@@ -1,5 +1,11 @@
 # Validation and reproducible results
 
+The [broad bundled-system campaign](system-campaign.md) exercises 277 example
+configurations through short CLI runs and checkpoint continuations. All pass
+after seven external parameter paths are repaired; the initial failures are
+retained. The report separates 239 Python/NumPy comparisons from 38 array-only
+inputs and does not treat short execution as material validation.
+
 The [fixed precision and refined-salt follow-up](materials-followup-results.md)
 adds fresh fluid, polymer and silicon sampling, actual refined salt thermal
 continuations and independent long source-grid controls. Numerical agreement,

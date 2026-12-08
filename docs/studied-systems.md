@@ -1,5 +1,11 @@
 # Physical systems studied with MatterWeave
 
+For broad software coverage, the separate
+[277-configuration campaign](system-campaign.md) checks short execution,
+backend observations and exact checkpoint-state continuation. It covers many
+more model configurations than the physical studies listed here, with its
+own explicit limits.
+
 MatterWeave can represent metals, simple fluids, covalent solids, ionic
 liquids, molecular liquids and coarse-grained chains when an appropriate
 explicit model is supplied. The table identifies systems with retained

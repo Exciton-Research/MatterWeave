@@ -5,6 +5,10 @@ or the [stretched-bond tutorial](first-simulation.md) for a minimal example
 with an analytic solution. The guides below organize the existing detailed
 documentation by task.
 
+The [277-configuration system campaign](system-campaign.md) records broad
+short-run execution, Python/NumPy observations and checkpoint continuation,
+including the original failures and their repairs.
+
 The [visual gallery](gallery.md) brings together recorded simulation videos,
 animated previews and figures from the copper and fluid studies.
 The completed [aluminium, polymer and water studies](system-expansion-results.md)
