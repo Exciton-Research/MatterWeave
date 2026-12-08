@@ -1,6 +1,6 @@
 # Documentation map
 
-Use this map to choose a guide for installation, model selection, execution, analysis or development. The software paper summarizes these categories and links to the manuals. The detailed model guides remain the authority for supported numerical combinations.
+Use this map to choose a guide for installation, model selection, execution, analysis or development. The detailed model guides describe supported numerical combinations.
 
 | Documentation type | Guides | Coverage |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Use this map to choose a guide for installation, model selection, execution, ana
 | Workbench and analysis | [workbench](workbench.md) | Local server, builder, recorded playback, analysis and export |
 | Extension and development | [custom-potential](custom-potential.md), [custom-integrator](custom-integrator.md), [development](development.md), [contributing](contributing.md) | Add models and integration hooks and validate them locally |
 | Troubleshooting | [troubleshooting](troubleshooting.md) | Dependencies, backend choices, imported files, restart and rendering problems |
-| Release and citation preparation | [releasing](releasing.md) | Release workflow is documented; license and author metadata remain unconfirmed |
+| Release and packaging | [releasing](releasing.md) | Distribution builds, installed-package validation and release inventories |
 
 ## Workbench documentation
 
@@ -28,8 +28,8 @@ The separate workbench also provides focused guides for input building, worked e
 - [builder-examples](https://github.com/Exciton-Research/MatterWeave-GUI/blob/main/docs/builder-examples.md)
 - [analysis](https://github.com/Exciton-Research/MatterWeave-GUI/blob/main/docs/analysis.md)
 
-## Coverage and remaining decisions
+## Choosing models and validating runs
 
-The architecture, troubleshooting and contribution guides provide entry points for cross-cutting questions. Individual features still require their named guides and validation records. A documentation category being present is not a guarantee that every parameter combination has been documented or tested.
+The architecture, troubleshooting and contribution guides address questions that span multiple models. Use each model guide together with the backend support matrix and its validation record when choosing a calculation.
 
-The release process is documented, while license, citation authors, release tag and archival DOI decisions remain pending. See [release preparation](releasing.md).
+The [release guide](releasing.md) describes distribution builds, installed-package validation, release inventories and package metadata.

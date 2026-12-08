@@ -1,10 +1,5 @@
 # Model and backend support
 
-The [fixed precision and refined-salt follow-up](materials-followup-results.md)
-adds fresh fluid, polymer and silicon sampling, actual refined salt thermal
-continuations and independent long source-grid controls. Numerical agreement,
-practical sampling intervals and experimental model accuracy remain distinct.
-
 Choose the execution path for a calculation before choosing its size. The
 NumPy interface also accepts reference models through adapters; accepting a
 model does not imply a vectorized implementation. The table summarizes
@@ -71,8 +66,8 @@ correlation analysis. It establishes neither a universal sampling improvement
 nor a bulk or material-specific free energy. The [validation guide](validation.md)
 separates these scientific questions from package correctness tests.
 
-The separate desktop currently adds local run control, scalar plots and
-recorded particle-center playback with optional video export. Its center
-rendering does not establish bond connectivity, body orientation, particle
-size or a chemical mechanism. Consult the desktop README for its supported
+The separate [browser workbench](workbench.md) provides input building, run
+control, measurement plots, saved-result analysis and particle playback.
+The particle view displays centers; it does not infer bonds, body orientation,
+particle size or a chemical mechanism. The workbench guide documents supported
 trajectory formats and display limits.

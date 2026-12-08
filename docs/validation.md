@@ -10,11 +10,6 @@ after seven external parameter paths are repaired; the initial failures are
 retained. The report separates 239 Python/NumPy comparisons from 38 array-only
 inputs and does not treat short execution as material validation.
 
-The [fixed precision and refined-salt follow-up](materials-followup-results.md)
-adds fresh fluid, polymer and silicon sampling, actual refined salt thermal
-continuations and independent long source-grid controls. Numerical agreement,
-practical sampling intervals and experimental model accuracy remain distinct.
-
 MatterWeave uses analytic controls, differential checks, matched LAMMPS
 calculations and continuation tests. These answer different questions.
 Keep the distinction when evaluating a new model or publishing results.
@@ -79,7 +74,7 @@ The [finite-temperature copper study](copper-temperature.md) retains 16 NPT root
 The [EAM validation record](../benchmarks/results/copper-eam-validation/README.md)
 separately identifies all 310 current runtime modules, focused source and
 isolated installed-wheel checks, Python 3.10/3.14 coverage, documentation
-examples and desktop checks. These focused runs do not replace the earlier
+examples and historical desktop checks. These focused runs do not replace the earlier
 frozen complete-suite counts above.
 
 The subsequent [complete local matrices](../benchmarks/results/copper-path-validation/README.md)

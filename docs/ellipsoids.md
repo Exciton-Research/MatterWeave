@@ -2,7 +2,7 @@
 
 [Integrated RE-squared](resquared.md) adds Hamaker interactions between finite ellipsoidal bodies with analytic forces, torques and full cell work.
 
-Regular ellipsoids now have native translation, orientation, angular
+Regular ellipsoids have native translation, orientation, angular
 momentum, torques, NVE and Nose-Hoover NVT dynamics. `GayBerne` implements
 anisotropic pair energy with analytic Cartesian forces and torques,
 including mixtures of ellipsoids and spheres represented as ellipsoids.

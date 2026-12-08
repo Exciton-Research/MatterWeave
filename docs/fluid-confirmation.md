@@ -1,7 +1,7 @@
 # Independent confirmation of fluid sampling
 
 The follow-up study fixes the two alchemical schedules before collecting
-fresh trajectories. The plan is in `paper/confirmation-protocol.json` and
+fresh trajectories. The plan is in `benchmarks/protocols/confirmation-protocol.json` and
 will be identified by its Git commit and SHA256 in each calculation record.
 This is a dated repository protocol, not an external preregistration.
 
@@ -193,7 +193,7 @@ The changing refined means across particle counts cannot be assigned solely
 to finite-system thermodynamics while sampling and protocol sensitivity
 remain unresolved. No bulk extrapolation or material-specific prediction
 is made. Rebuild the scientific tables and figures with
-`python3 ../../papers/generate_confirmation.py`; `paper/confirmation-evidence.json`
+`python3 ../../papers/generate_confirmation.py`; [confirmation evidence](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/confirmation-evidence.json)
 records every input digest and the resulting summaries.
 
 All three follow-up ideal-pressure intervals contain the analytic value

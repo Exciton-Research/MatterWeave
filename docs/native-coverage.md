@@ -1,10 +1,5 @@
 # Native interaction coverage
 
-The [fixed precision and refined-salt follow-up](materials-followup-results.md)
-adds fresh fluid, polymer and silicon sampling, actual refined salt thermal
-continuations and independent long source-grid controls. Numerical agreement,
-practical sampling intervals and experimental model accuracy remain distinct.
-
 See the [backend support matrix](support-matrix.md) and
 [generated constructor parameters](api-parameters.md) when selecting models.
 The [studied physical systems](studied-systems.md) identify retained material
@@ -17,11 +12,11 @@ external development validation.
 
 Users can supply their own coordinates, masses, charges, particle types,
 topology and coefficients through [JSON run files](run-files.md) or Python.
-The engine does not infer a force field from coordinates. It now reads
+The engine does not infer a force field from coordinates. It reads
 [LAMMPS data files](system-import.md), with explicit supported
 coefficient conversion. Native [PDB/XYZ readers](coordinate-formats.md) add
 explicit mappings, model/frame selection, written connectivity and embedded
-continuation. LAMMPS scripts and general force-field assignment are not yet supported.
+continuation. LAMMPS scripts and general force-field assignment are not supported.
 
 | Family | Native classes / run-file styles |
 | --- | --- |
@@ -444,7 +439,7 @@ This page tracks
 implemented behavior; it is not a claim of compatibility with arbitrary
 LAMMPS systems.
 
-[Long-range charge equilibration](longrange-qeq.md) now minimizes complete
+[Long-range charge equilibration](longrange-qeq.md) minimizes complete
 Ewald/analytic-PPPM energies, including backgrounds, charge slabs, molecular
 corrections, active/fixed groups and primitive-cell images, with exact restart.
 

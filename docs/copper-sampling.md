@@ -1,7 +1,7 @@
 # Diagnostic sampling follow-up for copper shear
 
-The registered design is `paper/copper-sampling-protocol.json`, with analysis
-definitions in `paper/copper-sampling-analysis-protocol.json`. It follows the
+The registered design is `benchmarks/protocols/copper-sampling-protocol.json`, with analysis
+definitions in `benchmarks/protocols/copper-sampling-analysis-protocol.json`. It follows the
 complete common-window study and addresses two findings: the Mishin A
 curvature-minus-strain interval excludes zero, while the D interval includes
 zero; the Mishin C curvature has a positive late-minus-early window contrast.
@@ -78,7 +78,7 @@ from the response.
 The original paper's A/D interval wording is corrected using generated
 full-precision decisions, with a regression against the original parent
 values. The reviewed sources, PDFs and receipts remain byte-exact under
-`paper/history/copper-ensemble-2026-12-03`. The original Mishin C late-minus-
+[archived common-window report](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/history/copper-ensemble-2026-12-03/README.md). The original Mishin C late-minus-
 early response is 0.689 [0.179,1.198] GPa; agreeing derivative routes on the
 same data cannot remove that sampling qualification.
 

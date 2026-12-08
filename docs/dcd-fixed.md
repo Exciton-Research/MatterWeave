@@ -1,6 +1,6 @@
 # Fixed-atom CHARMM DCD records
 
-The DCD reader now accepts fixed-atom trajectories. The first frame stores
+The DCD reader accepts fixed-atom trajectories. The first frame stores
 all particle coordinates; later frames store only the free rows, whose
 one-based indices follow the atom-count header. Imported snapshots always
 contain complete coordinates in file order, retaining fixed rows from the

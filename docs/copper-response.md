@@ -1,6 +1,6 @@
 # Stress conventions and independent shear response
 
-The frozen follow-up in `paper/copper-response-protocol.json` retains all eight
+The frozen follow-up in `benchmarks/protocols/copper-response-protocol.json` retains all eight
 parents in three selected conditions: universal-3 Cu with 108 atoms at 300 and
 600 K, and Mishin Cu with 864 atoms at 600 K, each at its original native mean
 NPT cell. It uses the original phase and bath seed. These are conditional
@@ -109,7 +109,7 @@ The 80 matching strain prefixes reproduce every original numeric scalar
 observation in both engines, totaling 6.912 ns per engine. The eight Mishin
 unstrained controls use a different bath seed from the earlier prestress
 runs and are not replayed prefixes. All controls still reuse their original
-parents. The three copper archives now contain 1060 records and 78.656 ns
+parents. The three copper archives contain 1060 records and 78.656 ns
 per engine, including 11.008 ns of replayed prefixes across both follow-ups.
 
 Every new 1-fs-minus-2-fs response interval and every native-minus-source
@@ -169,14 +169,14 @@ contrasts and the exact stress transformation remain separate measurements.
 All 28 additional curvature comparisons, selection rules and original
 source energies are retained and exactly reanalyzed.
 
-## Desktop inspection
+## Inspect in the browser workbench
 
-Open the published `summary.json` in the separate desktop's Experiments
-tab to inspect the 120 records and filter by model, target and atom count.
-For the four-corner comparison, open `stress-conventions.json` in its
-Elastic response tab and select the program and stress measure. The table
-shows A--D, both routes, the interaction and untrimmed volume fractions
-with their saved parent-level intervals.
+In **Analysis**, choose **Experiment summary** and load the published
+`summary.json` to inspect the 120 records and filter by model, target and atom
+count. For the four-corner comparison, choose **Four-state scientific results**
+and load `stress-conventions.json`. Select the program and stress measure.
+The table shows A--D, both routes, the interaction and untrimmed volume
+fractions with their saved parent-level intervals.
 
 ## Reproduction
 
@@ -228,4 +228,4 @@ python -m benchmarks.verify_copper_curvature --out build/copper-curvature-check
 The second command recomputes static derivatives and reparses retained
 source energies without running LAMMPS or dynamics. Use a fresh output
 directory for the first command. The paper generator
-`paper/generate_copper_curvature.py` uses the verified published diagnostic.
+[figure generator](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/generate_copper_curvature.py) uses the verified published diagnostic.

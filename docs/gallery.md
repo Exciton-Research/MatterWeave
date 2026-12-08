@@ -4,9 +4,9 @@ These visuals come from retained simulation coordinates and verified
 analysis. Follow the study links for the models, protocols, complete
 observations and interpretation.
 
-## Fixed fresh precision and refined salt thermal runs
+## Precision controls and refined-salt thermal runs
 
-The [latest follow-up](materials-followup-results.md) retains 96 native and
+The [precision and salt study](materials-followup-results.md) retains 96 native and
 32 source control trajectories. Four predetermined native selections
 use the current browser renderer and actual saved coordinates. Salt time
 starts at the refined restart; add 8 ps for original parent age. Polymer
@@ -30,7 +30,7 @@ these illustrations.
 
 ![Salt density, paired source grid response and liquid disorder](../benchmarks/results/materials-followup/salt-source.png)
 
-## Fresh material states and sampling follow-ups
+## Material states and sampling controls
 
 The [fresh campaign](materials-campaign-results.md) contains 92 thermal
 trajectories with four independent seed groups per state. The current

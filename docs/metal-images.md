@@ -1,6 +1,6 @@
 # Periodic EAM and ADP environments
 
-`PeriodicImages` (`periodic_images`) now accepts `EAM` and `ADP`. Every
+`PeriodicImages` (`periodic_images`) accepts `EAM` and `ADP`. Every
 periodic copy strictly inside the table cutoff contributes to the local
 environment, including copies of the same physical particle. This permits
 primitive metal cells with cutoffs larger than half a periodic face height.
@@ -21,7 +21,7 @@ relative to the run file. Inline tables work as well; the
 [Multiple funcfl files](funcfl-alloy.md) use `format: "funcfl_alloy"` and
 named `files` rows inside the same wrapper.
 
-EAM now accepts explicit `null`/`"NULL"` mappings with or without the wrapper.
+EAM accepts explicit `null`/`"NULL"` mappings with or without the wrapper.
 As in ADP, an excluded particle contributes no density, angular moment,
 energy, force or cell work. Unknown types remain errors. Aliases may map
 multiple types to the same element. At least one included mapping is required;

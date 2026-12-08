@@ -31,7 +31,7 @@ These results address the new experiment's warm-window criterion. The older
 eight-parent result remains an inconclusive historical observation. This
 experiment does not establish exact canonical sampling or resolve the main
 campaign's size and complete microscopic interaction comparisons. Those
-source trajectories are now complete, with separate
+source trajectories are complete, with separate
 [precision results](copper-precision-results.md). Their timestep and windows
 differ, and their observations are not pooled with this companion.
 

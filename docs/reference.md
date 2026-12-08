@@ -681,7 +681,7 @@ linear target schedule. `target(step)` returns the target at a nonnegative
 absolute integration step. Temperature counts all `3*N` velocity components;
 no center-of-mass subtraction or constrained degrees of freedom is applied.
 
-`IsotropicNPT` now accepts `tchain`, `pchain`, `tloop`, and `ploop`. The first
+`IsotropicNPT` accepts `tchain`, `pchain`, `tloop`, and `ploop`. The first
 two select the number of thermostats controlling particles and the piston;
 the other two subdivide each chain half-step. All four must be positive
 integers. Defaults remain 1 for existing NPT runs. NVT defaults to three
@@ -694,7 +694,7 @@ Particle chain masses follow the temperature target. Piston and piston-chain
 masses retain the initial reference temperature. The first piston-chain
 half-step uses the previous target. Higher-link accelerations are retained
 between half-steps and across checkpoints, including during ramps. Thermostat
-coordinates do not affect the particle trajectories, but are now stored for
+coordinates do not affect the particle trajectories, but are stored for
 the extended-energy diagnostic and its restart continuity.
 
 For constant-target NVT/NPT, `Frame.extended_energy` includes physical energy

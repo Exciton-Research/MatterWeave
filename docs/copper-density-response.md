@@ -66,4 +66,4 @@ python -m benchmarks.copper_density_response --data build/copper-precision \
 The secondary analysis requires the complete primary cohort and checks its
 source receipts and registered protocols. The physical tables, interpolation
 and primary microscopic response are unchanged. Its definitions are recorded
-in `paper/copper-density-response-protocol.json`.
+in `benchmarks/protocols/copper-density-response-protocol.json`.

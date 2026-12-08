@@ -1,6 +1,6 @@
 # Rotating MDR boundaries
 
-MDRContact now accepts MovingRegion angle expressions for every supported
+MDRContact accepts MovingRegion angle expressions for every supported
 primitive region, including multi-face blocks, prisms and capped cylinders.
 Rotation can be combined with translation:
 

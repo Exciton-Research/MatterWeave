@@ -1,6 +1,6 @@
 # Copper temperature and volume confirmation
 
-The frozen design in `paper/copper-confirmation-protocol.json` tests how much
+The frozen design in `benchmarks/protocols/copper-confirmation-protocol.json` tests how much
 the isothermal response of FCC copper changes with temperature at fixed volume,
 and how much changes when the material expands. It uses the existing
 `Cu_u3.eam` potential; this is a simulation study of that model.
@@ -164,7 +164,7 @@ previous.short_control(Path("build/copper-default-regression"),
     case, settings, lmp, potential)
 ```
 
-With the desktop's optional media dependencies available, curate all scalar
+With the GUI's optional media dependencies available, curate all scalar
 records, native final checkpoints, original inputs, controls and four native
 coordinate movies into a new archive:
 

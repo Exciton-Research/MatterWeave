@@ -1,23 +1,23 @@
 # Engine reliability, conservative forces and MPI fluids
 
-Native [ADP](angular-metals.md) now runs real nickel and Al-Cu parameter
-files. [Independent-axis NPT](anisotropic-pressure.md) matches LAMMPS for
+Native [ADP](angular-metals.md) supports the nickel and Al-Cu parameter
+files used in the linked comparisons. [Independent-axis NPT](anisotropic-pressure.md) matches LAMMPS for
 LJ fluids and ADP nickel, including chains, ramps and exact restart.
 
 Native [point and shielded charge equilibration](charge-equilibration.md)
-now includes atomic self energy and matching forces, minimization and
+includes atomic self energy and matching forces, minimization and
 updated charges throughout dynamics, output and exact restart.
 [Measured LAMMPS comparisons](../benchmarks/results/charge-equilibration/README.md)
 
-For the later native molecular additions, see
+For molecular models, see
 [CHARMM conventions](charmm.md) and
 [constraint/peptide measurements](../benchmarks/results/constraints-and-charmm/README.md).
-The 1500-molecule constrained water case now runs 4.72 times faster than
-the pre-batching installed baseline, with exact agreement in all stored
+In the recorded 1500-molecule constrained-water benchmark, the batched
+implementation ran 4.72 times faster than the pre-batching installed baseline, with exact agreement in all stored
 state, force, pressure and energy values. This comparison includes three
 full-trajectory trials rather than isolated projection timing.
 
-The engine now rejects nonfinite particle states before publishing completed
+The engine rejects nonfinite particle states before publishing completed
 frames, validates checkpoint metadata, and checks frame contents before atomic
 checkpoint replacement. Failed writes preserve the previous file. Tests cover
 drift overflow, composed-force overflow, malformed metadata, and CLI errors.
@@ -121,7 +121,7 @@ formatting and writing took about 0.00024 and 0.00031 seconds, respectively,
 to a temporary local file. Force and neighbor work dominate these examples.
 These measurements do not cover large trajectory dumps or network storage.
 
-MPI now transports masses and types with particle IDs, supports LJ mixtures,
+MPI transports masses and types with particle IDs, supports LJ mixtures,
 and reuses candidate neighbors with a positive skin. Its fixed-box x-slab
 decomposition requires slab width at least cutoff plus skin. Cache rebuilds
 also track changes in local and halo membership. Communication remains

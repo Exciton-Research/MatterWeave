@@ -24,6 +24,11 @@ See [custom potentials](custom-potential.md),
 
 ## Local validation and evidence
 
+Write public documentation for package users. Describe capabilities,
+requirements, commands and limits directly. Keep research progress in the
+corresponding evidence guides. Avoid unrelated project comparisons and
+development-history language in installation and usage instructions.
+
 Run the relevant tests first, then the appropriate package and documentation
 checks. Complete runnable documentation examples are listed in `docs/examples.json`.
 The development guide provides the full suite and archive validation commands.
@@ -40,5 +45,5 @@ mistaken for a new execution of a historical study.
 Commit verified implementation, tests and documentation in focused changes.
 Keep large generated evidence separate from implementation commits. Verify the
 committed tree before pushing and do not rewrite published history.
-License, author and citation metadata belong to the owners' release decisions.
-The [release guide](releasing.md) describes the remaining publication steps.
+Use confirmed project information for license and citation metadata. The
+[release guide](releasing.md) describes package builds, metadata and validation.

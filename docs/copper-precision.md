@@ -72,9 +72,9 @@ increments, cutoff shells and reporting targets are fixed before new
 production. Failures and inconclusive outcomes are retained. No parameter
 or preferred time window is selected after examining results.
 
-Protocols: `paper/copper-precision-protocol.json`,
-`paper/copper-precision-analysis-protocol.json`, and
-`paper/copper-precision-planning.json`. The old protocols and inference
+Protocols: `benchmarks/protocols/copper-precision-protocol.json`,
+`benchmarks/protocols/copper-precision-analysis-protocol.json`, and
+`benchmarks/protocols/copper-precision-planning.json`. The old protocols and inference
 helpers are unchanged.
 
 Run from the repository root with NumPy installed and a serial LAMMPS

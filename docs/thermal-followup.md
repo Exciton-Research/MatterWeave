@@ -1,13 +1,13 @@
 # Diagnosing the finite-duration temperature offset
 
-The desktop model-fluid collection produced a mean of 1.6276 in three
+The GUI model-fluid collection produced a mean of 1.6276 in three
 cold-start runs targeting T=1.6 over the retained part of a 20-time-unit run.
 The follow-up investigates that observation without changing the thermostat,
 interaction or random seeds to obtain a favorable result.
 
 ## Fixed fresh-seed experiment
 
-`paper/followup-protocol.json` fixes 48 runs before collection: 108 particles,
+`benchmarks/protocols/followup-protocol.json` fixes 48 runs before collection: 108 particles,
 density 0.5, target 1.6, initial temperatures 0.2 and 3.0, timesteps 0.001 and
 0.002, LJ and ideal-gas models, and six independent replicas per condition.
 Each run lasts 100 time units. The primary interval is [20,100), observed
@@ -35,7 +35,7 @@ independent replicas.
 ## Continue the exact original trajectories
 
 A separate, explicitly later diagnostic is fixed in
-`paper/thermal-continuation-protocol.json`. It continues all three original
+`benchmarks/protocols/thermal-continuation-protocol.json`. It continues all three original
 offset-producing checkpoints from time 20 to 100 with their saved physical
 phase. Original checkpoint hashes are required. The continued replica means
 are 1.5991, 1.5955 and 1.5827; their mean is 1.5924, with an approximate
@@ -70,7 +70,8 @@ complete scalar observations, whose original hashes are verified. Original
 coordinate and input receipts remain in the records; only selected coordinate
 series are published.
 
-The desktop reads compressed observations directly. Open the study's
-`summary.json`, select matching replicas and use its declared analysis window.
+In the browser workbench's **Analysis** page, choose **Experiment summary**,
+load the study's `summary.json`, select matching replicas and use its declared
+analysis window. Compressed observation files are supported.
 The [validation guide](validation.md) separates these sampling diagnostics
 from software correctness and material accuracy.

@@ -2,7 +2,7 @@
 
 This experiment follows the stress and curvature study in
 [copper-response.md](copper-response.md). Its frozen design is
-`paper/copper-ensemble-protocol.json`. The two identified original copper
+`benchmarks/protocols/copper-ensemble-protocol.json`. The two identified original copper
 tabulations are unchanged. Both use 864 atoms, eight fresh parents at each
 of 300 and 600 K, and a common [64,160) ps interval for every NPT and NVT
 mean. The halves are [64,112) and [112,160) ps. The integration step is 2 fs.
@@ -109,7 +109,7 @@ result even if this criterion fails. This declared margin is a numerical
 diagnostic, not a universal accuracy standard or a simultaneous confidence
 statement. Do not select a preferred increment or extend sampling based on
 which outcomes look favorable.
-The separately frozen `paper/copper-ensemble-analysis-protocol.json` also
+The separately frozen `benchmarks/protocols/copper-ensemble-analysis-protocol.json` also
 checks the primary analytic-plus-shell estimate against the primary energy
 estimate, using the same margin. This prevents an internally stable shell
 sweep from being mistaken for agreement between the different routes.
@@ -232,4 +232,4 @@ The full six-check numerical diagnostic is met in 8/8 states. Each check uses th
 | Mishin EAM1 | MatterWeave | 3.631853 | 3.650567 | 17.132 [17.095, 17.169] |
 | Mishin EAM1 | LAMMPS | 3.631859 | 3.650551 | 17.112 [17.082, 17.141] |
 
-The four new movies in `benchmarks/results/copper-ensemble/media/` replay all recorded frames from individual NPT parents, with source steps and physical-time labels. The Curvature desktop view reads all eight fresh conditions and exports their original bounds and diagnostic decisions.
+The four movies in `benchmarks/results/copper-ensemble/media/` replay all recorded frames from individual NPT parents, with source steps and physical-time labels. The browser Analysis page supports all eight conditions through **Curvature and cutoff diagnostics**, with their recorded bounds and diagnostic decisions.

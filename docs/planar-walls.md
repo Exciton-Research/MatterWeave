@@ -114,7 +114,7 @@ through `Evaluation.virial_lower`. It is the coordinate-work tensor for
 a wall held fixed while particle coordinates deform in that image.
 `virial_mode="none"` excludes the external contribution.
 
-Point-particle triclinic/stress integration now consumes the supplied
+Point-particle triclinic/stress integration consumes the supplied
 lower cell-work components, as finite-body integration already did.
 For `h_dot=G*h`, an upper-triangular `G_ab` couples to `W_ba`.
 Earlier point integration discarded those components, which could

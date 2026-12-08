@@ -1,6 +1,6 @@
 # Copper convergence and the reverse temperature-volume path
 
-The frozen design in `paper/copper-path-protocol.json` specifies 544 matched
+The frozen design in `benchmarks/protocols/copper-path-protocol.json` specifies 544 matched
 native/LAMMPS case pairs, or 39.680 ns per implementation. It follows the
 [eight-parent copper study](copper-confirmation.md). The original observations,
 including small-cell window shifts and component differences between programs,
@@ -183,19 +183,18 @@ The prepared zero-pressure cells belong to each model. Relative expansion
 and absolute reference geometry answer different questions, and changing
 potential also changes the response at a fixed reference volume.
 
-## Inspect with the desktop
+## Inspect in the browser workbench
 
-In MatterWeave GUI, choose **Experiments**, then **Open experiment summary...**
-and open the published `benchmarks/results/copper-path/summary.json`.
+In **Analysis**, choose **Experiment summary** and load
+`benchmarks/results/copper-path/summary.json` relative to the workspace.
 The index contains one native saved result for each of the 544 matched case
-pairs. Source observations remain in each case's `lammps/` directory.
+pairs. LAMMPS observations remain in each case's `lammps/` directory.
 
-To compare timestep conditions, select a 256-atom, 300-K positive-shear run
-and choose **Open selected run**. This loads its units, declared window and
-all numeric observables. In **Measurements**, select `pxy`. Return to
-**Experiments**, select the eight `long2` and eight `fine1` positive-shear
-runs at that same size and temperature, then choose
-**Compare paired conditions (4-16 runs)**.
+To compare timesteps, filter to the 256-atom, 300-K positive-shear runs.
+Select the eight `long2` and eight `fine1` runs and compare them as two paired
+conditions. Select `pxy` as the observable and use matching analysis windows.
+The [analysis guide](https://github.com/Exciton-Research/MatterWeave-GUI/blob/main/docs/analysis.md)
+describes selection, pairing and observable controls.
 
 The comparison matches their eight explicit parent identities and uses
 [32,96) ps at the common 0.05-ps observation cadence. Timesteps differ

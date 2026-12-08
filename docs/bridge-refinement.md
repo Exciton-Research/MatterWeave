@@ -14,7 +14,7 @@ not add replicas.
 
 ## Fresh eleven-state collection
 
-The committed `paper/followup-protocol.json` defines four fresh replicas at
+The committed `benchmarks/protocols/followup-protocol.json` defines four fresh replicas at
 N=256, rho=0.2 and T=1.5. The force-shifted Beutler LJ model, timestep 0.002,
 eight equilibration units, 32 production units and 0.1 observation interval
 match the stated model conventions. Adding activation 0.1, 0.25 and 0.35
@@ -31,7 +31,7 @@ connection, with individual minimum adjacent overlaps as small as about
 ## Data-informed paired expansion
 
 After observing that bottleneck, a separately committed design in
-`paper/bridge-refinement-protocol.json` adds 0.45, 0.5, 0.55 and 0.7. Its
+`benchmarks/protocols/bridge-refinement-protocol.json` adds 0.45, 0.5, 0.55 and 0.7. Its
 timing and adaptive status are explicit. Sixteen new window trajectories
 supplement exact replays of the original 44, needed to evaluate the new
 cross-state energies. Replays do not add independent replicas.
@@ -85,7 +85,7 @@ reanalysis; `published.json` verifies their original complete-content hashes
 without requiring unpublished per-replica directories. Raw replica receipts
 were checked before publication.
 
-The desktop's free-energy records display the multistate endpoint in the
-table. Opening one shows lambda=0.3 scalar trajectory observations; that curve
-is not an instantaneous MBAR free energy. Coordinate frames were not retained
-for this collection.
+The saved free-energy records include the multistate endpoint and
+lambda=0.3 scalar trajectory observations. Those observations are not an
+instantaneous MBAR free energy. Coordinate frames were not retained for this
+collection.

@@ -4,8 +4,8 @@ This study measures the equilibrium FCC structure, elastic stiffnesses and
 directional Young moduli of copper under the Foiles-Baskes-Daw universal-3
 embedded-atom model. It separates implementation agreement from physical
 model discrepancy. The complete design is committed in
-`paper/copper-protocol.json`; the material working manuscript is
-`paper/historical-copper-elasticity.pdf`. The current
+`benchmarks/protocols/copper-protocol.json`; the material working manuscript is
+[historical copper manuscript](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/historical-copper-elasticity.pdf). The current
 [temperature--volume article](copper-confirmation.md) incorporates this static
 reference while asking a separate finite-temperature question.
 
@@ -63,19 +63,18 @@ Use the arrays extra and a LAMMPS build containing MANYBODY/EAM:
 
 ```sh
 python3 -m benchmarks.copper_elasticity --lmp build/reference-extra/lmp --potential /path/to/lammps/potentials/Cu_u3.eam --out build/copper-reproduction
-python3 ../../papers/generate_followup.py
-tectonic paper/historical-copper-elasticity.tex
 ```
 
 The benchmark requires its committed program/protocol and the specified
 potential digest. A differently configured executable is a new source
 comparison; its version and hash are recorded.
 
-Open `benchmarks/results/research-followup/copper/summary.json` in the desktop.
-The two size-specific views synchronize static configurations and measured
-energy/pressure values. Their step numbers are configuration indices, not
+In the browser workbench, open
+`benchmarks/results/research-followup/copper/summary.json` in **Analysis** as
+an **Experiment summary**. The two size-specific results contain static
+configurations and measured energy/pressure values. Their step numbers are configuration indices, not
 molecular-dynamics time. Units and observable names are carried by `run.json`.
-The orthographic view fits each current cell, so quantitative volume changes
+The particle view fits the cell, so quantitative volume changes
 must be read from the configurations and measurements rather than apparent
 screen dimensions. Full data and source controls are under the same result
-directory; editable plot source is `paper/generate_followup.py`.
+directory; editable plot source is [figure generator](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/generate_followup.py).

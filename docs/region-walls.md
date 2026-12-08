@@ -102,7 +102,7 @@ Nested `tabulated_wall` file paths are relative to the run file, for example
 `"wall":{"style":"tabulated_wall","file":"wall.dat","section":"WALL"}`.
 File samples and every region/radial setting are embedded in checkpoints.
 Continuation does not need the original files. Nested table files and
-Gaussian charge exponent files now join the CLI's protected input paths,
+Gaussian charge exponent files join the CLI's protected input paths,
 so a checkpoint output cannot overwrite these potential inputs.
 
 [OpenRegion](open-regions.md) permits selected faces to be removed.

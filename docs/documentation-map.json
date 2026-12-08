@@ -140,12 +140,12 @@
     },
     {
       "id": "release",
-      "title": "Release and citation preparation",
-      "status": "owner_metadata_pending",
+      "title": "Release and packaging",
+      "status": "present",
       "guides": [
         "releasing.md"
       ],
-      "coverage": "Release workflow is documented; license and author metadata remain unconfirmed"
+      "coverage": "Distribution builds, installed-package validation and release inventories"
     }
   ],
   "gui_guides": [
@@ -157,6 +157,6 @@
   "audit_limits": [
     "A guide being present does not establish exhaustive documentation of every parameter combination",
     "Runnable examples and linked validation records have their own execution scope",
-    "A public license, citation authors, release tag and archival DOI are not supplied by this index"
+    "Package metadata is tracked separately in release/metadata.json"
   ]
 }

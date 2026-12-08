@@ -44,7 +44,7 @@ charge-dependent companion potentials are rejected.
 COMB and [COMB3](comb3.md) support their complete nonlinear charge functionals and explicit
 energy conventions. ReaxFF supports `qeq`, `qtpie` and `qeq_relative`
 charge energies. ACKS2's auxiliary kinetic constraints require a separate
-joint formulation and are rejected here. ReaxFF now also exposes
+joint formulation and are rejected here. ReaxFF also exposes
 `charge_gradient(state, charges=None)` for these three complete scaled
 charge energies.
 

@@ -5,7 +5,7 @@ observations. The separate [eight-parent temperature--volume study](copper-confi
 uses longer runs, projected center momentum, explicit 3N-3 thermal counts
 and warm-at-cold-volume controls. Those changed conditions define a new cohort.
 
-The committed design in `paper/copper-temperature-protocol.json` measures
+The committed design in `benchmarks/protocols/copper-temperature-protocol.json` measures
 expansion between 300 and 600 K and finite-strain isothermal stiffness under
 the same `Cu_u3.eam` potential as the static study. Four independent replicas
 at 108 and 256 atoms give 16 NPT trajectories. Each lasts 16 ps at a 2-fs
@@ -34,7 +34,7 @@ source bar conversion retains its separately recorded constant.
 The study collector performs the explicit Kelvin and GPa conversions in
 its CSV output. Generic engine/checkpoint workflows retain native numeric
 units; preserve the same conversions when creating a new physical-observation
-CSV. Desktop metadata supplies labels and does not transform numeric values.
+CSV. Workbench metadata supplies labels and does not transform numeric values.
 
 Initial velocities are independent Gaussian Maxwell draws over all 3N
 degrees of freedom. Neither center momentum nor speed is projected out.
@@ -123,7 +123,7 @@ temperature effects, larger sizes and longer sampling remain limitations.
 
 Run from the engine repository root so the benchmark modules resolve. Install
 the arrays extra for collection and analysis, Matplotlib for the figures,
-and the sibling desktop's media extra for movie publication and verification:
+and the GUI's media extra for movie publication and verification:
 
 ```sh
 python3 -m pip install -e '.[arrays]'
@@ -191,7 +191,7 @@ The six source integration loops last 0.10-0.28 s. Their short duration and
 the unreserved host limit precision of speed comparisons; retain all trials
 and their observed ranges.
 
-## Published observations and desktop inspection
+## Published observations and browser analysis
 
 The curated dataset is `benchmarks/results/copper-temperature/`. It retains
 complete native and source scalar observations for all 124 cases, original
@@ -201,7 +201,7 @@ excluded in the local build directory. Published reanalysis verifies the
 complete scalar records and reproduces the stored estimates without needing
 unpublished source screens or dump files.
 
-With the separate desktop's media extra available, a fresh reproduction can
+With the GUI's media extra available, a reproduction can
 be curated and verified as follows:
 
 ```sh
@@ -210,7 +210,8 @@ python3 -m benchmarks.publish_copper_temperature verify --out build/cu-temperatu
 python3 ../../papers/generate_copper_temperature.py --data build/cu-temperature-published
 ```
 
-Open the dataset's `summary.json` in MatterWeave desktop. Matching NPT
+In the browser workbench's **Analysis** page, choose **Experiment summary**
+and load the dataset's `summary.json`. Matching NPT
 replicas support lattice and volume comparisons; select individual tensor
 components to inspect strain branches. Declared units are angstrom, eV,
 GPa, K and ps. Analysis windows remain integration-step bounds even when

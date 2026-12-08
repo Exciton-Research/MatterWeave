@@ -9,27 +9,10 @@ The [documentation map](documentation-map.md) groups the manuals into fourteen
 categories, including [architecture](architecture.md),
 [troubleshooting](troubleshooting.md), and [contribution guidance](contributing.md).
 
-The [four-family physics demonstrations](package-physics.md) add 68 fresh
-cases of interacting-fluid structure, polymer memory, granular restitution
-and nonlinear field alignment, with measured-data figures and complete traces.
-
-The [277-configuration system campaign](system-campaign.md) records broad
-short-run execution, Python/NumPy observations and checkpoint continuation,
-including the original failures and their repairs.
-
-The [visual gallery](gallery.md) brings together recorded simulation videos,
-animated previews and figures from the copper and fluid studies.
-The completed [aluminium, polymer and water studies](system-expansion-results.md)
-add physical observations, sampling diagnostics and six more WebGL movies.
-The [fresh-material follow-up](materials-campaign-results.md) adds argon-scaled
-fluid, silicon and molten salt, with refined thermal water, fresh longer
-polymer sampling, external references and five new recorded movies.
-
-The [fixed precision and refined-salt follow-up](materials-followup-results.md)
-adds 80 fresh native trajectories, sixteen salt thermal continuations and
-32 long source controls with four seed groups per state. Its [methods](materials-followup.md),
-[article](https://github.com/Exciton-Research/matterweave-micro-repo/blob/main/papers/materials-followup.pdf) and
-[four recorded movies](media/materials-followup/README.md) retain all outcomes.
+Choose a task below or consult the [backend support matrix](support-matrix.md)
+before combining models and execution paths. The
+[gallery](gallery.md) shows recorded simulations and figures; the
+[studied-system guide](studied-systems.md) links their conditions and evidence.
 
 ## Start and run
 
@@ -47,8 +30,8 @@ adds 80 fresh native trajectories, sixteen salt thermal continuations and
 
 - [Physical systems studied, conditions and evidence](studied-systems.md)
 - [Fixed precision and refined-salt methods](materials-followup.md)
-- [Complete fresh precision, bath and salt source-control results](materials-followup-results.md)
-- [Fresh-material methods, physical references and sampling design](materials-campaign.md)
+- [Precision, thermal and salt source-control results](materials-followup-results.md)
+- [Multi-system methods, physical references and sampling design](materials-campaign.md)
 - [Argon, silicon, molten NaCl, refined water and fresh polymer results](materials-campaign-results.md)
 - [Additional-system methods: aluminium, short-chain melts and water](system-expansion.md)
 - [Completed temperature responses, numerical controls and videos](system-expansion-results.md)
@@ -66,7 +49,7 @@ adds 80 fresh native trajectories, sixteen salt thermal continuations and
 - [NumPy EAM and conserved-momentum temperature controls](eam-numpy.md)
 - [Sampled harmonic free energy and replica uncertainty](scientific-example.md)
 - [Interacting-fluid free energy, overlap and local structure](fluid-free-energy.md)
-- [Fresh-seed confirmation, particle count and independent analysis](fluid-confirmation.md)
+- [Independent-seed confirmation, particle count and analysis](fluid-confirmation.md)
 - [Longer thermal controls and original-run continuation](thermal-followup.md)
 - [Paired refinement of remaining overlap bottlenecks](bridge-refinement.md)
 - [Static copper elasticity and experimental context](copper-elasticity.md)
@@ -74,14 +57,15 @@ adds 80 fresh native trajectories, sixteen salt thermal continuations and
 - [Copper temperature--volume response, results and reproduction](copper-confirmation.md)
 - [Copper convergence, reverse paths and prestress](copper-path.md)
 - [Stress conventions and independent shear response](copper-response.md)
-- [Fresh common-window copper confirmation and cutoff-aware curvature](copper-ensemble.md)
+- [Common-window copper confirmation and cutoff-aware curvature](copper-ensemble.md)
 - [Diagnostic copper sampling, timestep and strain controls](copper-sampling.md)
 - [Independent copper precision confirmation and balanced-size design](copper-precision.md)
+- [Copper precision results and comparison outcomes](copper-precision-results.md)
 - [Native/source warm-state precision companion](copper-native-precision.md)
 - [Cubic symmetry and the density-curvature channel](copper-density-response.md)
 - [Stress observables and thermal fractions in the precision study](copper-precision-stress.md)
 - [Publishing and independently checking precision evidence](copper-precision-evidence.md)
-- [Precision figures, manuscripts and recorded movies](copper-precision-reporting.md)
+- [Precision figures and recorded trajectories](copper-precision-reporting.md)
 - [MBAR conventions](multistate.md) and [MBAR files](mbar-files.md)
 
 ## Files and interoperability

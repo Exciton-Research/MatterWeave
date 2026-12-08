@@ -101,7 +101,7 @@ both use the same specified real-space cutoff and alpha.
 Tests also cover analytic Born derivatives, signed parameters, affine
 work, per-child cutoffs, invalid tables, molecular weights, primitive
 images and imported protocol continuation after deleting source files.
-The soft law now returns exactly zero force at its cutoff, preserving
+The soft law returns exactly zero force at its cutoff, preserving
 the smooth overlapping-center limit when force shifting is selected.
 
 References: LAMMPS manuals

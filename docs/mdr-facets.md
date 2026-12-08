@@ -47,7 +47,7 @@ add exposed nested surfaces and independent child motion.
 
 ## State, input and continuation
 
-wall_count now reports physical face slots, including Cartesian entries.
+wall_count reports physical face slots, including Cartesian entries.
 Particle self rows contain the original 18 properties, then 34 values per
 face and the existing format marker. Thus one six-face block uses the same
 223-value payload as six Cartesian walls. A capped cylinder with both caps

@@ -58,8 +58,9 @@ that output with the example's saved CSV. Unit labels do not convert values.
 The script checks the potential digest, builds a 108-atom FCC cell, projects
 the initial center velocity and selects the NumPy EAM path with `extra_dof=3`.
 It writes full scalar records, a coordinate trajectory, a final checkpoint
-and units/thermal metadata. In the desktop, choose **Open saved result** and
-select `build/copper-usage` to inspect temperatures, momentum and coordinates.
+and units/thermal metadata. In the browser workbench, open
+`build/copper-usage` from **Runs** to inspect temperatures, momentum and
+coordinates.
 Output directories must be new; existing results are not overwritten.
 
 The default 1000 steps span only 2 ps. This is a usage example with startup

@@ -1,9 +1,8 @@
 # Prepare a release
 
-The current development version is 0.2.0. No public release tag or archival
-DOI has been assigned. The distribution license and citation authors need
-confirmation in `release/metadata.json`; these are decisions for the owners.
-The paper's authors and affiliations also need to be supplied.
+Before publishing a release, complete `release/metadata.json` with the
+confirmed version, repository, distribution license and citation authors.
+Record an archival DOI only after the archive has issued one.
 
 After confirmation, add the matching `LICENSE` and `CITATION.cff`, include
 them in `MANIFEST.in`, and record the license in `pyproject.toml`. Citation

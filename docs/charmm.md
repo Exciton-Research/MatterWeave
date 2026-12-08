@@ -1,7 +1,7 @@
 # Native CHARMM molecular terms
 
 The original energy-switched CHARMM model used by LAMMPS's solvated peptide
-example now runs inside MatterWeave. It includes ordinary/1-4 LJ parameters,
+example runs inside MatterWeave. It includes ordinary/1-4 LJ parameters,
 Urey-Bradley angles, weighted 1-4 LJ/Coulomb terms and typed impropers,
 combined with harmonic bonds and Ewald/PPPM electrostatics.
 

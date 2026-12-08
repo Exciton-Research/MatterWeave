@@ -60,7 +60,7 @@ it explicitly. With no topology, only each own core/Drude pair is excluded.
 Use its `special_bonds` in the other electric terms, as above.
 
 Explicit spring energy is `k*(r-r0)^2/2`. `HarmonicBonds` and `TypedBonds`
-now accept nonnegative stiffness and rest length. At `r0=0` the force is
+accept nonnegative stiffness and rest length. At `r0=0` the force is
 `-k*(x_i-x_j)`, including zero force at coincidence. A zero-stiffness bond
 has zero energy and force. Native spring stiffness is twice source
 `bond_style harmonic` K. Finite positive-rest-length bonds still reject

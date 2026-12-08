@@ -643,7 +643,7 @@ donor-acceptor-H terms, angle offsets and complete periodic cell work.
 [CHARMM switched charges](charmm-coulomb.md) add explicit/implicit
 electrostatics, implicit 1-4 terms, image sums and TIP4P projection.
 
-Native models now include Coulomb/DSF, direct Ewald and FFT PPPM electrostatics,
+Native models include Coulomb/DSF, direct Ewald and FFT PPPM electrostatics,
 heterogeneous molecular topology, fixed-distance RATTLE constraints, EAM
 alloy/FS metals, conventional, multi-state and spline MEAM, Stillinger-Weber/Tersoff
 covalent materials and mixtures, and reactive C/H REBO and AIREBO interactions,
@@ -934,7 +934,7 @@ It works with minimization, dynamics, staged runs and exact restart.
 
 Optional force-shifted LJ and conservative Hermite tables support smoother
 energy-conserving dynamics. Constant-target NVT/NPT can report extended energy.
-MPI fluids now support unequal masses, mixtures and reusable neighbor lists.
+MPI fluids support unequal masses, mixtures and reusable neighbor lists.
 [Numerical conventions, measurements, and reproduction commands](engine-validation.md)
 
 - [Simulate a stretched bond](first-simulation.md) and check your results against the motion of two masses connected by a spring.
